@@ -120,7 +120,7 @@ public struct DataExchange: AWSService {
     /// This operation accepts a data grant.
     @Sendable
     @inlinable
-    public func acceptDataGrant(_ input: AcceptDataGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptDataGrantResponse {
+    public func acceptDataGrant(_ input: AcceptDataGrantRequest, logger: Logger = .current) async throws -> AcceptDataGrantResponse {
         try await self.client.execute(
             operation: "AcceptDataGrant", 
             path: "/v1/data-grants/{DataGrantArn}/accept", 
@@ -138,7 +138,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func acceptDataGrant(
         dataGrantArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptDataGrantResponse {
         let input = AcceptDataGrantRequest(
             dataGrantArn: dataGrantArn
@@ -149,7 +149,7 @@ public struct DataExchange: AWSService {
     /// This operation cancels a job. Jobs can be cancelled only when they are in the WAITING state.
     @Sendable
     @inlinable
-    public func cancelJob(_ input: CancelJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelJob(_ input: CancelJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelJob", 
             path: "/v1/jobs/{JobId}", 
@@ -167,7 +167,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func cancelJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelJobRequest(
             jobId: jobId
@@ -178,7 +178,7 @@ public struct DataExchange: AWSService {
     /// This operation creates a data grant.
     @Sendable
     @inlinable
-    public func createDataGrant(_ input: CreateDataGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataGrantResponse {
+    public func createDataGrant(_ input: CreateDataGrantRequest, logger: Logger = .current) async throws -> CreateDataGrantResponse {
         try await self.client.execute(
             operation: "CreateDataGrant", 
             path: "/v1/data-grants", 
@@ -208,7 +208,7 @@ public struct DataExchange: AWSService {
         receiverPrincipal: String,
         sourceDataSetId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataGrantResponse {
         let input = CreateDataGrantRequest(
             description: description, 
@@ -225,7 +225,7 @@ public struct DataExchange: AWSService {
     /// This operation creates a data set.
     @Sendable
     @inlinable
-    public func createDataSet(_ input: CreateDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSetResponse {
+    public func createDataSet(_ input: CreateDataSetRequest, logger: Logger = .current) async throws -> CreateDataSetResponse {
         try await self.client.execute(
             operation: "CreateDataSet", 
             path: "/v1/data-sets", 
@@ -249,7 +249,7 @@ public struct DataExchange: AWSService {
         description: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSetResponse {
         let input = CreateDataSetRequest(
             assetType: assetType, 
@@ -263,7 +263,7 @@ public struct DataExchange: AWSService {
     /// This operation creates an event action.
     @Sendable
     @inlinable
-    public func createEventAction(_ input: CreateEventActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventActionResponse {
+    public func createEventAction(_ input: CreateEventActionRequest, logger: Logger = .current) async throws -> CreateEventActionResponse {
         try await self.client.execute(
             operation: "CreateEventAction", 
             path: "/v1/event-actions", 
@@ -285,7 +285,7 @@ public struct DataExchange: AWSService {
         action: Action,
         event: Event,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventActionResponse {
         let input = CreateEventActionRequest(
             action: action, 
@@ -298,7 +298,7 @@ public struct DataExchange: AWSService {
     /// This operation creates a job.
     @Sendable
     @inlinable
-    public func createJob(_ input: CreateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobResponse {
+    public func createJob(_ input: CreateJobRequest, logger: Logger = .current) async throws -> CreateJobResponse {
         try await self.client.execute(
             operation: "CreateJob", 
             path: "/v1/jobs", 
@@ -320,7 +320,7 @@ public struct DataExchange: AWSService {
         assetConfiguration: AssetConfiguration? = nil,
         details: RequestDetails,
         type: `Type`,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobResponse {
         let input = CreateJobRequest(
             assetConfiguration: assetConfiguration, 
@@ -333,7 +333,7 @@ public struct DataExchange: AWSService {
     /// This operation creates a revision for a data set.
     @Sendable
     @inlinable
-    public func createRevision(_ input: CreateRevisionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRevisionResponse {
+    public func createRevision(_ input: CreateRevisionRequest, logger: Logger = .current) async throws -> CreateRevisionResponse {
         try await self.client.execute(
             operation: "CreateRevision", 
             path: "/v1/data-sets/{DataSetId}/revisions", 
@@ -355,7 +355,7 @@ public struct DataExchange: AWSService {
         comment: String? = nil,
         dataSetId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRevisionResponse {
         let input = CreateRevisionRequest(
             comment: comment, 
@@ -368,7 +368,7 @@ public struct DataExchange: AWSService {
     /// This operation deletes an asset.
     @Sendable
     @inlinable
-    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAsset", 
             path: "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}", 
@@ -390,7 +390,7 @@ public struct DataExchange: AWSService {
         assetId: String,
         dataSetId: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAssetRequest(
             assetId: assetId, 
@@ -403,7 +403,7 @@ public struct DataExchange: AWSService {
     /// This operation deletes a data grant.
     @Sendable
     @inlinable
-    public func deleteDataGrant(_ input: DeleteDataGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDataGrant(_ input: DeleteDataGrantRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDataGrant", 
             path: "/v1/data-grants/{DataGrantId}", 
@@ -421,7 +421,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func deleteDataGrant(
         dataGrantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDataGrantRequest(
             dataGrantId: dataGrantId
@@ -432,7 +432,7 @@ public struct DataExchange: AWSService {
     /// This operation deletes a data set.
     @Sendable
     @inlinable
-    public func deleteDataSet(_ input: DeleteDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDataSet(_ input: DeleteDataSetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDataSet", 
             path: "/v1/data-sets/{DataSetId}", 
@@ -450,7 +450,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func deleteDataSet(
         dataSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDataSetRequest(
             dataSetId: dataSetId
@@ -461,7 +461,7 @@ public struct DataExchange: AWSService {
     /// This operation deletes the event action.
     @Sendable
     @inlinable
-    public func deleteEventAction(_ input: DeleteEventActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEventAction(_ input: DeleteEventActionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEventAction", 
             path: "/v1/event-actions/{EventActionId}", 
@@ -479,7 +479,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func deleteEventAction(
         eventActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEventActionRequest(
             eventActionId: eventActionId
@@ -490,7 +490,7 @@ public struct DataExchange: AWSService {
     /// This operation deletes a revision.
     @Sendable
     @inlinable
-    public func deleteRevision(_ input: DeleteRevisionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRevision(_ input: DeleteRevisionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRevision", 
             path: "/v1/data-sets/{DataSetId}/revisions/{RevisionId}", 
@@ -510,7 +510,7 @@ public struct DataExchange: AWSService {
     public func deleteRevision(
         dataSetId: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRevisionRequest(
             dataSetId: dataSetId, 
@@ -522,7 +522,7 @@ public struct DataExchange: AWSService {
     /// This operation returns information about an asset.
     @Sendable
     @inlinable
-    public func getAsset(_ input: GetAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetResponse {
+    public func getAsset(_ input: GetAssetRequest, logger: Logger = .current) async throws -> GetAssetResponse {
         try await self.client.execute(
             operation: "GetAsset", 
             path: "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}", 
@@ -544,7 +544,7 @@ public struct DataExchange: AWSService {
         assetId: String,
         dataSetId: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetResponse {
         let input = GetAssetRequest(
             assetId: assetId, 
@@ -557,7 +557,7 @@ public struct DataExchange: AWSService {
     /// This operation returns information about a data grant.
     @Sendable
     @inlinable
-    public func getDataGrant(_ input: GetDataGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataGrantResponse {
+    public func getDataGrant(_ input: GetDataGrantRequest, logger: Logger = .current) async throws -> GetDataGrantResponse {
         try await self.client.execute(
             operation: "GetDataGrant", 
             path: "/v1/data-grants/{DataGrantId}", 
@@ -575,7 +575,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func getDataGrant(
         dataGrantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataGrantResponse {
         let input = GetDataGrantRequest(
             dataGrantId: dataGrantId
@@ -586,7 +586,7 @@ public struct DataExchange: AWSService {
     /// This operation returns information about a data set.
     @Sendable
     @inlinable
-    public func getDataSet(_ input: GetDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSetResponse {
+    public func getDataSet(_ input: GetDataSetRequest, logger: Logger = .current) async throws -> GetDataSetResponse {
         try await self.client.execute(
             operation: "GetDataSet", 
             path: "/v1/data-sets/{DataSetId}", 
@@ -604,7 +604,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func getDataSet(
         dataSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSetResponse {
         let input = GetDataSetRequest(
             dataSetId: dataSetId
@@ -615,7 +615,7 @@ public struct DataExchange: AWSService {
     /// This operation retrieves information about an event action.
     @Sendable
     @inlinable
-    public func getEventAction(_ input: GetEventActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventActionResponse {
+    public func getEventAction(_ input: GetEventActionRequest, logger: Logger = .current) async throws -> GetEventActionResponse {
         try await self.client.execute(
             operation: "GetEventAction", 
             path: "/v1/event-actions/{EventActionId}", 
@@ -633,7 +633,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func getEventAction(
         eventActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventActionResponse {
         let input = GetEventActionRequest(
             eventActionId: eventActionId
@@ -644,7 +644,7 @@ public struct DataExchange: AWSService {
     /// This operation returns information about a job.
     @Sendable
     @inlinable
-    public func getJob(_ input: GetJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobResponse {
+    public func getJob(_ input: GetJobRequest, logger: Logger = .current) async throws -> GetJobResponse {
         try await self.client.execute(
             operation: "GetJob", 
             path: "/v1/jobs/{JobId}", 
@@ -662,7 +662,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func getJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobResponse {
         let input = GetJobRequest(
             jobId: jobId
@@ -673,7 +673,7 @@ public struct DataExchange: AWSService {
     /// This operation returns information about a received data grant.
     @Sendable
     @inlinable
-    public func getReceivedDataGrant(_ input: GetReceivedDataGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReceivedDataGrantResponse {
+    public func getReceivedDataGrant(_ input: GetReceivedDataGrantRequest, logger: Logger = .current) async throws -> GetReceivedDataGrantResponse {
         try await self.client.execute(
             operation: "GetReceivedDataGrant", 
             path: "/v1/received-data-grants/{DataGrantArn}", 
@@ -691,7 +691,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func getReceivedDataGrant(
         dataGrantArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReceivedDataGrantResponse {
         let input = GetReceivedDataGrantRequest(
             dataGrantArn: dataGrantArn
@@ -702,7 +702,7 @@ public struct DataExchange: AWSService {
     /// This operation returns information about a revision.
     @Sendable
     @inlinable
-    public func getRevision(_ input: GetRevisionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevisionResponse {
+    public func getRevision(_ input: GetRevisionRequest, logger: Logger = .current) async throws -> GetRevisionResponse {
         try await self.client.execute(
             operation: "GetRevision", 
             path: "/v1/data-sets/{DataSetId}/revisions/{RevisionId}", 
@@ -722,7 +722,7 @@ public struct DataExchange: AWSService {
     public func getRevision(
         dataSetId: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRevisionResponse {
         let input = GetRevisionRequest(
             dataSetId: dataSetId, 
@@ -734,7 +734,7 @@ public struct DataExchange: AWSService {
     /// This operation returns information about all data grants.
     @Sendable
     @inlinable
-    public func listDataGrants(_ input: ListDataGrantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataGrantsResponse {
+    public func listDataGrants(_ input: ListDataGrantsRequest, logger: Logger = .current) async throws -> ListDataGrantsResponse {
         try await self.client.execute(
             operation: "ListDataGrants", 
             path: "/v1/data-grants", 
@@ -754,7 +754,7 @@ public struct DataExchange: AWSService {
     public func listDataGrants(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataGrantsResponse {
         let input = ListDataGrantsRequest(
             maxResults: maxResults, 
@@ -766,7 +766,7 @@ public struct DataExchange: AWSService {
     /// This operation lists a data set's revisions sorted by CreatedAt in descending order.
     @Sendable
     @inlinable
-    public func listDataSetRevisions(_ input: ListDataSetRevisionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSetRevisionsResponse {
+    public func listDataSetRevisions(_ input: ListDataSetRevisionsRequest, logger: Logger = .current) async throws -> ListDataSetRevisionsResponse {
         try await self.client.execute(
             operation: "ListDataSetRevisions", 
             path: "/v1/data-sets/{DataSetId}/revisions", 
@@ -788,7 +788,7 @@ public struct DataExchange: AWSService {
         dataSetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSetRevisionsResponse {
         let input = ListDataSetRevisionsRequest(
             dataSetId: dataSetId, 
@@ -801,7 +801,7 @@ public struct DataExchange: AWSService {
     /// This operation lists your data sets. When listing by origin OWNED, results are sorted by CreatedAt in descending order. When listing by origin ENTITLED, there is no order.
     @Sendable
     @inlinable
-    public func listDataSets(_ input: ListDataSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSetsResponse {
+    public func listDataSets(_ input: ListDataSetsRequest, logger: Logger = .current) async throws -> ListDataSetsResponse {
         try await self.client.execute(
             operation: "ListDataSets", 
             path: "/v1/data-sets", 
@@ -823,7 +823,7 @@ public struct DataExchange: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         origin: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSetsResponse {
         let input = ListDataSetsRequest(
             maxResults: maxResults, 
@@ -836,7 +836,7 @@ public struct DataExchange: AWSService {
     /// This operation lists your event actions.
     @Sendable
     @inlinable
-    public func listEventActions(_ input: ListEventActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventActionsResponse {
+    public func listEventActions(_ input: ListEventActionsRequest, logger: Logger = .current) async throws -> ListEventActionsResponse {
         try await self.client.execute(
             operation: "ListEventActions", 
             path: "/v1/event-actions", 
@@ -858,7 +858,7 @@ public struct DataExchange: AWSService {
         eventSourceId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventActionsResponse {
         let input = ListEventActionsRequest(
             eventSourceId: eventSourceId, 
@@ -871,7 +871,7 @@ public struct DataExchange: AWSService {
     /// This operation lists your jobs sorted by CreatedAt in descending order.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResponse {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResponse {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/v1/jobs", 
@@ -895,7 +895,7 @@ public struct DataExchange: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         revisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResponse {
         let input = ListJobsRequest(
             dataSetId: dataSetId, 
@@ -909,7 +909,7 @@ public struct DataExchange: AWSService {
     /// This operation returns information about all received data grants.
     @Sendable
     @inlinable
-    public func listReceivedDataGrants(_ input: ListReceivedDataGrantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReceivedDataGrantsResponse {
+    public func listReceivedDataGrants(_ input: ListReceivedDataGrantsRequest, logger: Logger = .current) async throws -> ListReceivedDataGrantsResponse {
         try await self.client.execute(
             operation: "ListReceivedDataGrants", 
             path: "/v1/received-data-grants", 
@@ -931,7 +931,7 @@ public struct DataExchange: AWSService {
         acceptanceState: [AcceptanceStateFilterValue]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReceivedDataGrantsResponse {
         let input = ListReceivedDataGrantsRequest(
             acceptanceState: acceptanceState, 
@@ -944,7 +944,7 @@ public struct DataExchange: AWSService {
     /// This operation lists a revision's assets sorted alphabetically in descending order.
     @Sendable
     @inlinable
-    public func listRevisionAssets(_ input: ListRevisionAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRevisionAssetsResponse {
+    public func listRevisionAssets(_ input: ListRevisionAssetsRequest, logger: Logger = .current) async throws -> ListRevisionAssetsResponse {
         try await self.client.execute(
             operation: "ListRevisionAssets", 
             path: "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets", 
@@ -968,7 +968,7 @@ public struct DataExchange: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRevisionAssetsResponse {
         let input = ListRevisionAssetsRequest(
             dataSetId: dataSetId, 
@@ -982,7 +982,7 @@ public struct DataExchange: AWSService {
     /// This operation lists the tags on the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -1000,7 +1000,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1011,7 +1011,7 @@ public struct DataExchange: AWSService {
     /// This operation revokes subscribers' access to a revision.
     @Sendable
     @inlinable
-    public func revokeRevision(_ input: RevokeRevisionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeRevisionResponse {
+    public func revokeRevision(_ input: RevokeRevisionRequest, logger: Logger = .current) async throws -> RevokeRevisionResponse {
         try await self.client.execute(
             operation: "RevokeRevision", 
             path: "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/revoke", 
@@ -1033,7 +1033,7 @@ public struct DataExchange: AWSService {
         dataSetId: String,
         revisionId: String,
         revocationComment: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeRevisionResponse {
         let input = RevokeRevisionRequest(
             dataSetId: dataSetId, 
@@ -1046,7 +1046,7 @@ public struct DataExchange: AWSService {
     /// This operation invokes an API Gateway API asset. The request is proxied to the provider’s API Gateway API.
     @Sendable
     @inlinable
-    public func sendApiAsset(_ input: SendApiAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendApiAssetResponse {
+    public func sendApiAsset(_ input: SendApiAssetRequest, logger: Logger = .current) async throws -> SendApiAssetResponse {
         try await self.client.execute(
             operation: "SendApiAsset", 
             path: "/v1", 
@@ -1079,7 +1079,7 @@ public struct DataExchange: AWSService {
         queryStringParameters: [String: String]? = nil,
         requestHeaders: [String: String]? = nil,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendApiAssetResponse {
         let input = SendApiAssetRequest(
             assetId: assetId, 
@@ -1097,7 +1097,7 @@ public struct DataExchange: AWSService {
     /// The type of event associated with the data set.
     @Sendable
     @inlinable
-    public func sendDataSetNotification(_ input: SendDataSetNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendDataSetNotificationResponse {
+    public func sendDataSetNotification(_ input: SendDataSetNotificationRequest, logger: Logger = .current) async throws -> SendDataSetNotificationResponse {
         try await self.client.execute(
             operation: "SendDataSetNotification", 
             path: "/v1/data-sets/{DataSetId}/notification", 
@@ -1125,7 +1125,7 @@ public struct DataExchange: AWSService {
         details: NotificationDetails? = nil,
         scope: ScopeDetails? = nil,
         type: NotificationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendDataSetNotificationResponse {
         let input = SendDataSetNotificationRequest(
             clientToken: clientToken, 
@@ -1141,7 +1141,7 @@ public struct DataExchange: AWSService {
     /// This operation starts a job.
     @Sendable
     @inlinable
-    public func startJob(_ input: StartJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartJobResponse {
+    public func startJob(_ input: StartJobRequest, logger: Logger = .current) async throws -> StartJobResponse {
         try await self.client.execute(
             operation: "StartJob", 
             path: "/v1/jobs/{JobId}", 
@@ -1159,7 +1159,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func startJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartJobResponse {
         let input = StartJobRequest(
             jobId: jobId
@@ -1170,7 +1170,7 @@ public struct DataExchange: AWSService {
     /// This operation tags a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1190,7 +1190,7 @@ public struct DataExchange: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1202,7 +1202,7 @@ public struct DataExchange: AWSService {
     /// This operation removes one or more tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1222,7 +1222,7 @@ public struct DataExchange: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1234,7 +1234,7 @@ public struct DataExchange: AWSService {
     /// This operation updates an asset.
     @Sendable
     @inlinable
-    public func updateAsset(_ input: UpdateAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssetResponse {
+    public func updateAsset(_ input: UpdateAssetRequest, logger: Logger = .current) async throws -> UpdateAssetResponse {
         try await self.client.execute(
             operation: "UpdateAsset", 
             path: "/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}", 
@@ -1258,7 +1258,7 @@ public struct DataExchange: AWSService {
         dataSetId: String,
         name: String,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssetResponse {
         let input = UpdateAssetRequest(
             assetId: assetId, 
@@ -1272,7 +1272,7 @@ public struct DataExchange: AWSService {
     /// This operation updates a data set.
     @Sendable
     @inlinable
-    public func updateDataSet(_ input: UpdateDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSetResponse {
+    public func updateDataSet(_ input: UpdateDataSetRequest, logger: Logger = .current) async throws -> UpdateDataSetResponse {
         try await self.client.execute(
             operation: "UpdateDataSet", 
             path: "/v1/data-sets/{DataSetId}", 
@@ -1294,7 +1294,7 @@ public struct DataExchange: AWSService {
         dataSetId: String,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSetResponse {
         let input = UpdateDataSetRequest(
             dataSetId: dataSetId, 
@@ -1307,7 +1307,7 @@ public struct DataExchange: AWSService {
     /// This operation updates the event action.
     @Sendable
     @inlinable
-    public func updateEventAction(_ input: UpdateEventActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventActionResponse {
+    public func updateEventAction(_ input: UpdateEventActionRequest, logger: Logger = .current) async throws -> UpdateEventActionResponse {
         try await self.client.execute(
             operation: "UpdateEventAction", 
             path: "/v1/event-actions/{EventActionId}", 
@@ -1327,7 +1327,7 @@ public struct DataExchange: AWSService {
     public func updateEventAction(
         action: Action? = nil,
         eventActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventActionResponse {
         let input = UpdateEventActionRequest(
             action: action, 
@@ -1339,7 +1339,7 @@ public struct DataExchange: AWSService {
     /// This operation updates a revision.
     @Sendable
     @inlinable
-    public func updateRevision(_ input: UpdateRevisionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRevisionResponse {
+    public func updateRevision(_ input: UpdateRevisionRequest, logger: Logger = .current) async throws -> UpdateRevisionResponse {
         try await self.client.execute(
             operation: "UpdateRevision", 
             path: "/v1/data-sets/{DataSetId}/revisions/{RevisionId}", 
@@ -1363,7 +1363,7 @@ public struct DataExchange: AWSService {
         dataSetId: String,
         finalized: Bool? = nil,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRevisionResponse {
         let input = UpdateRevisionRequest(
             comment: comment, 
@@ -1396,7 +1396,7 @@ extension DataExchange {
     @inlinable
     public func listDataGrantsPaginator(
         _ input: ListDataGrantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataGrantsRequest, ListDataGrantsResponse> {
         return .init(
             input: input,
@@ -1414,7 +1414,7 @@ extension DataExchange {
     @inlinable
     public func listDataGrantsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataGrantsRequest, ListDataGrantsResponse> {
         let input = ListDataGrantsRequest(
             maxResults: maxResults
@@ -1430,7 +1430,7 @@ extension DataExchange {
     @inlinable
     public func listDataSetRevisionsPaginator(
         _ input: ListDataSetRevisionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSetRevisionsRequest, ListDataSetRevisionsResponse> {
         return .init(
             input: input,
@@ -1450,7 +1450,7 @@ extension DataExchange {
     public func listDataSetRevisionsPaginator(
         dataSetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSetRevisionsRequest, ListDataSetRevisionsResponse> {
         let input = ListDataSetRevisionsRequest(
             dataSetId: dataSetId, 
@@ -1467,7 +1467,7 @@ extension DataExchange {
     @inlinable
     public func listDataSetsPaginator(
         _ input: ListDataSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSetsRequest, ListDataSetsResponse> {
         return .init(
             input: input,
@@ -1487,7 +1487,7 @@ extension DataExchange {
     public func listDataSetsPaginator(
         maxResults: Int? = nil,
         origin: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSetsRequest, ListDataSetsResponse> {
         let input = ListDataSetsRequest(
             maxResults: maxResults, 
@@ -1504,7 +1504,7 @@ extension DataExchange {
     @inlinable
     public func listEventActionsPaginator(
         _ input: ListEventActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventActionsRequest, ListEventActionsResponse> {
         return .init(
             input: input,
@@ -1524,7 +1524,7 @@ extension DataExchange {
     public func listEventActionsPaginator(
         eventSourceId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventActionsRequest, ListEventActionsResponse> {
         let input = ListEventActionsRequest(
             eventSourceId: eventSourceId, 
@@ -1541,7 +1541,7 @@ extension DataExchange {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         return .init(
             input: input,
@@ -1563,7 +1563,7 @@ extension DataExchange {
         dataSetId: String? = nil,
         maxResults: Int? = nil,
         revisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         let input = ListJobsRequest(
             dataSetId: dataSetId, 
@@ -1581,7 +1581,7 @@ extension DataExchange {
     @inlinable
     public func listReceivedDataGrantsPaginator(
         _ input: ListReceivedDataGrantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReceivedDataGrantsRequest, ListReceivedDataGrantsResponse> {
         return .init(
             input: input,
@@ -1601,7 +1601,7 @@ extension DataExchange {
     public func listReceivedDataGrantsPaginator(
         acceptanceState: [AcceptanceStateFilterValue]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReceivedDataGrantsRequest, ListReceivedDataGrantsResponse> {
         let input = ListReceivedDataGrantsRequest(
             acceptanceState: acceptanceState, 
@@ -1618,7 +1618,7 @@ extension DataExchange {
     @inlinable
     public func listRevisionAssetsPaginator(
         _ input: ListRevisionAssetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRevisionAssetsRequest, ListRevisionAssetsResponse> {
         return .init(
             input: input,
@@ -1640,7 +1640,7 @@ extension DataExchange {
         dataSetId: String,
         maxResults: Int? = nil,
         revisionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRevisionAssetsRequest, ListRevisionAssetsResponse> {
         let input = ListRevisionAssetsRequest(
             dataSetId: dataSetId, 

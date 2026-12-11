@@ -120,7 +120,7 @@ public struct DSQL: AWSService {
     /// The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the multiRegionProperties parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.  Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the Required permissions section below.   Required permissions   dsql:CreateCluster  Required to create a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:TagResource  Permission to add tags to a resource. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/*   dsql:AddPeerCluster  When specifying multiRegionProperties.clusters, permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/*    Each peer cluster: exact ARN of each specified peer cluster    dsql:PutWitnessRegion  When specifying multiRegionProperties.witnessRegion, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region. Resources: arn:aws:dsql:region:account-id:cluster/*  Condition Keys: dsql:WitnessRegion (matching the specified witness region)      The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterOutput {
+    public func createCluster(_ input: CreateClusterInput, logger: Logger = .current) async throws -> CreateClusterOutput {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/cluster", 
@@ -150,7 +150,7 @@ public struct DSQL: AWSService {
         multiRegionProperties: MultiRegionProperties? = nil,
         policy: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterOutput {
         let input = CreateClusterInput(
             bypassPolicyLockoutSafetyCheck: bypassPolicyLockoutSafetyCheck, 
@@ -167,7 +167,7 @@ public struct DSQL: AWSService {
     /// Creates a new change data capture (CDC) stream for a cluster. The stream captures database changes and delivers them to the specified target destination.  Required permissions   dsql:CreateStream  Permission to create a new stream. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   iam:PassRole  Permission to pass the IAM role specified in the target definition to the service. Resources: ARN of the IAM role specified in targetDefinition.kinesis.roleArn   kms:Decrypt  Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK. Resources: ARN of the KMS key used by the cluster
     @Sendable
     @inlinable
-    public func createStream(_ input: CreateStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStreamOutput {
+    public func createStream(_ input: CreateStreamInput, logger: Logger = .current) async throws -> CreateStreamOutput {
         try await self.client.execute(
             operation: "CreateStream", 
             path: "/stream/{clusterIdentifier}", 
@@ -195,7 +195,7 @@ public struct DSQL: AWSService {
         ordering: StreamOrdering,
         tags: [String: String]? = nil,
         targetDefinition: TargetDefinition,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStreamOutput {
         let input = CreateStreamInput(
             clientToken: clientToken, 
@@ -211,7 +211,7 @@ public struct DSQL: AWSService {
     /// Deletes a cluster in Amazon Aurora DSQL.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterOutput {
+    public func deleteCluster(_ input: DeleteClusterInput, logger: Logger = .current) async throws -> DeleteClusterOutput {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/cluster/{identifier}", 
@@ -231,7 +231,7 @@ public struct DSQL: AWSService {
     public func deleteCluster(
         clientToken: String? = DeleteClusterInput.idempotencyToken(),
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterOutput {
         let input = DeleteClusterInput(
             clientToken: clientToken, 
@@ -243,7 +243,7 @@ public struct DSQL: AWSService {
     /// Deletes the resource-based policy attached to a cluster. This removes all access permissions defined by the policy, reverting to default access controls.
     @Sendable
     @inlinable
-    public func deleteClusterPolicy(_ input: DeleteClusterPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterPolicyOutput {
+    public func deleteClusterPolicy(_ input: DeleteClusterPolicyInput, logger: Logger = .current) async throws -> DeleteClusterPolicyOutput {
         try await self.client.execute(
             operation: "DeleteClusterPolicy", 
             path: "/cluster/{identifier}/policy", 
@@ -265,7 +265,7 @@ public struct DSQL: AWSService {
         clientToken: String? = DeleteClusterPolicyInput.idempotencyToken(),
         expectedPolicyVersion: String? = nil,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterPolicyOutput {
         let input = DeleteClusterPolicyInput(
             clientToken: clientToken, 
@@ -278,7 +278,7 @@ public struct DSQL: AWSService {
     /// Deletes a stream from a cluster.
     @Sendable
     @inlinable
-    public func deleteStream(_ input: DeleteStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStreamOutput {
+    public func deleteStream(_ input: DeleteStreamInput, logger: Logger = .current) async throws -> DeleteStreamOutput {
         try await self.client.execute(
             operation: "DeleteStream", 
             path: "/stream/{clusterIdentifier}/{streamIdentifier}", 
@@ -300,7 +300,7 @@ public struct DSQL: AWSService {
         clientToken: String? = DeleteStreamInput.idempotencyToken(),
         clusterIdentifier: String,
         streamIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStreamOutput {
         let input = DeleteStreamInput(
             clientToken: clientToken, 
@@ -313,7 +313,7 @@ public struct DSQL: AWSService {
     /// Retrieves information about a cluster.
     @Sendable
     @inlinable
-    public func getCluster(_ input: GetClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClusterOutput {
+    public func getCluster(_ input: GetClusterInput, logger: Logger = .current) async throws -> GetClusterOutput {
         try await self.client.execute(
             operation: "GetCluster", 
             path: "/cluster/{identifier}", 
@@ -331,7 +331,7 @@ public struct DSQL: AWSService {
     @inlinable
     public func getCluster(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClusterOutput {
         let input = GetClusterInput(
             identifier: identifier
@@ -342,7 +342,7 @@ public struct DSQL: AWSService {
     /// Retrieves the resource-based policy document attached to a cluster. This policy defines the access permissions and conditions for the cluster.
     @Sendable
     @inlinable
-    public func getClusterPolicy(_ input: GetClusterPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClusterPolicyOutput {
+    public func getClusterPolicy(_ input: GetClusterPolicyInput, logger: Logger = .current) async throws -> GetClusterPolicyOutput {
         try await self.client.execute(
             operation: "GetClusterPolicy", 
             path: "/cluster/{identifier}/policy", 
@@ -360,7 +360,7 @@ public struct DSQL: AWSService {
     @inlinable
     public func getClusterPolicy(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClusterPolicyOutput {
         let input = GetClusterPolicyInput(
             identifier: identifier
@@ -371,7 +371,7 @@ public struct DSQL: AWSService {
     /// Retrieves information about a stream.
     @Sendable
     @inlinable
-    public func getStream(_ input: GetStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStreamOutput {
+    public func getStream(_ input: GetStreamInput, logger: Logger = .current) async throws -> GetStreamOutput {
         try await self.client.execute(
             operation: "GetStream", 
             path: "/stream/{clusterIdentifier}/{streamIdentifier}", 
@@ -391,7 +391,7 @@ public struct DSQL: AWSService {
     public func getStream(
         clusterIdentifier: String,
         streamIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStreamOutput {
         let input = GetStreamInput(
             clusterIdentifier: clusterIdentifier, 
@@ -403,7 +403,7 @@ public struct DSQL: AWSService {
     /// Retrieves the VPC endpoint service name.
     @Sendable
     @inlinable
-    public func getVpcEndpointServiceName(_ input: GetVpcEndpointServiceNameInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVpcEndpointServiceNameOutput {
+    public func getVpcEndpointServiceName(_ input: GetVpcEndpointServiceNameInput, logger: Logger = .current) async throws -> GetVpcEndpointServiceNameOutput {
         try await self.client.execute(
             operation: "GetVpcEndpointServiceName", 
             path: "/clusters/{identifier}/vpc-endpoint-service-name", 
@@ -421,7 +421,7 @@ public struct DSQL: AWSService {
     @inlinable
     public func getVpcEndpointServiceName(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVpcEndpointServiceNameOutput {
         let input = GetVpcEndpointServiceNameInput(
             identifier: identifier
@@ -432,7 +432,7 @@ public struct DSQL: AWSService {
     /// Retrieves information about a list of clusters.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersOutput {
+    public func listClusters(_ input: ListClustersInput, logger: Logger = .current) async throws -> ListClustersOutput {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/cluster", 
@@ -452,7 +452,7 @@ public struct DSQL: AWSService {
     public func listClusters(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersOutput {
         let input = ListClustersInput(
             maxResults: maxResults, 
@@ -464,7 +464,7 @@ public struct DSQL: AWSService {
     /// Retrieves information about a list of streams for a cluster.
     @Sendable
     @inlinable
-    public func listStreams(_ input: ListStreamsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamsOutput {
+    public func listStreams(_ input: ListStreamsInput, logger: Logger = .current) async throws -> ListStreamsOutput {
         try await self.client.execute(
             operation: "ListStreams", 
             path: "/stream/{clusterIdentifier}", 
@@ -486,7 +486,7 @@ public struct DSQL: AWSService {
         clusterIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamsOutput {
         let input = ListStreamsInput(
             clusterIdentifier: clusterIdentifier, 
@@ -499,7 +499,7 @@ public struct DSQL: AWSService {
     /// Lists all of the tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -517,7 +517,7 @@ public struct DSQL: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -528,7 +528,7 @@ public struct DSQL: AWSService {
     /// Attaches a resource-based policy to a cluster. This policy defines access permissions and conditions for the cluster, allowing you to control which principals can perform actions on the cluster.
     @Sendable
     @inlinable
-    public func putClusterPolicy(_ input: PutClusterPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutClusterPolicyOutput {
+    public func putClusterPolicy(_ input: PutClusterPolicyInput, logger: Logger = .current) async throws -> PutClusterPolicyOutput {
         try await self.client.execute(
             operation: "PutClusterPolicy", 
             path: "/cluster/{identifier}/policy", 
@@ -554,7 +554,7 @@ public struct DSQL: AWSService {
         expectedPolicyVersion: String? = nil,
         identifier: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutClusterPolicyOutput {
         let input = PutClusterPolicyInput(
             bypassPolicyLockoutSafetyCheck: bypassPolicyLockoutSafetyCheck, 
@@ -569,7 +569,7 @@ public struct DSQL: AWSService {
     /// Tags a resource with a map of key and value pairs.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -589,7 +589,7 @@ public struct DSQL: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -601,7 +601,7 @@ public struct DSQL: AWSService {
     /// Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -621,7 +621,7 @@ public struct DSQL: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -633,7 +633,7 @@ public struct DSQL: AWSService {
     /// The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. With the multiRegionProperties parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions.  Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.   Required permissions   dsql:UpdateCluster  Permission to update a DSQL cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:PutMultiRegionProperties  Permission to configure multi-Region properties for a cluster. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id      dsql:GetCluster  Permission to retrieve cluster information. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id    dsql:AddPeerCluster  Permission to add peer clusters. Resources:   Local cluster: arn:aws:dsql:region:account-id:cluster/cluster-id     Each peer cluster: exact ARN of each specified peer cluster    dsql:RemovePeerCluster  Permission to remove peer clusters. When you list peer clusters in multiRegionProperties.clusters, you need this permission for each current peer cluster that your list omits. Resources:   Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region      dsql:PutWitnessRegion  Permission to set a witness Region. Resources: arn:aws:dsql:region:account-id:cluster/cluster-id   Condition Keys: dsql:WitnessRegion (matching the specified witness Region)  This permission is checked both in the cluster Region and in the witness Region.       The witness Region specified in multiRegionProperties.witnessRegion cannot be the same as the cluster's Region.   When you list peer clusters in multiRegionProperties.clusters, you need dsql:AddPeerCluster for every peer cluster in your request. You need dsql:RemovePeerCluster only for the peer clusters that the update removes.
     @Sendable
     @inlinable
-    public func updateCluster(_ input: UpdateClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterOutput {
+    public func updateCluster(_ input: UpdateClusterInput, logger: Logger = .current) async throws -> UpdateClusterOutput {
         try await self.client.execute(
             operation: "UpdateCluster", 
             path: "/cluster/{identifier}", 
@@ -659,7 +659,7 @@ public struct DSQL: AWSService {
         identifier: String,
         kmsEncryptionKey: String? = nil,
         multiRegionProperties: MultiRegionProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterOutput {
         let input = UpdateClusterInput(
             clientToken: clientToken, 
@@ -693,7 +693,7 @@ extension DSQL {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersInput, ListClustersOutput> {
         return .init(
             input: input,
@@ -711,7 +711,7 @@ extension DSQL {
     @inlinable
     public func listClustersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersInput, ListClustersOutput> {
         let input = ListClustersInput(
             maxResults: maxResults
@@ -727,7 +727,7 @@ extension DSQL {
     @inlinable
     public func listStreamsPaginator(
         _ input: ListStreamsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamsInput, ListStreamsOutput> {
         return .init(
             input: input,
@@ -747,7 +747,7 @@ extension DSQL {
     public func listStreamsPaginator(
         clusterIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamsInput, ListStreamsOutput> {
         let input = ListStreamsInput(
             clusterIdentifier: clusterIdentifier, 
@@ -791,7 +791,7 @@ extension DSQL {
     public func waitUntilClusterActive(
         _ input: GetClusterInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetClusterInput, _>(
             acceptors: [
@@ -809,7 +809,7 @@ extension DSQL {
     @inlinable
     public func waitUntilClusterActive(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetClusterInput(
             identifier: identifier
@@ -826,7 +826,7 @@ extension DSQL {
     public func waitUntilClusterNotExists(
         _ input: GetClusterInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetClusterInput, _>(
             acceptors: [
@@ -844,7 +844,7 @@ extension DSQL {
     @inlinable
     public func waitUntilClusterNotExists(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetClusterInput(
             identifier: identifier
@@ -861,7 +861,7 @@ extension DSQL {
     public func waitUntilStreamActive(
         _ input: GetStreamInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetStreamInput, _>(
             acceptors: [
@@ -881,7 +881,7 @@ extension DSQL {
     public func waitUntilStreamActive(
         clusterIdentifier: String,
         streamIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetStreamInput(
             clusterIdentifier: clusterIdentifier, 
@@ -899,7 +899,7 @@ extension DSQL {
     public func waitUntilStreamNotExists(
         _ input: GetStreamInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetStreamInput, _>(
             acceptors: [
@@ -919,7 +919,7 @@ extension DSQL {
     public func waitUntilStreamNotExists(
         clusterIdentifier: String,
         streamIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetStreamInput(
             clusterIdentifier: clusterIdentifier, 

@@ -128,7 +128,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Creates a media pipeline.
     @Sendable
     @inlinable
-    public func createMediaCapturePipeline(_ input: CreateMediaCapturePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMediaCapturePipelineResponse {
+    public func createMediaCapturePipeline(_ input: CreateMediaCapturePipelineRequest, logger: Logger = .current) async throws -> CreateMediaCapturePipelineResponse {
         try await self.client.execute(
             operation: "CreateMediaCapturePipeline", 
             path: "/sdk-media-capture-pipelines", 
@@ -162,7 +162,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         sourceType: MediaPipelineSourceType,
         sseAwsKeyManagementParams: SseAwsKeyManagementParams? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMediaCapturePipelineResponse {
         let input = CreateMediaCapturePipelineRequest(
             chimeSdkMeetingConfiguration: chimeSdkMeetingConfiguration, 
@@ -181,7 +181,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Creates a media concatenation pipeline.
     @Sendable
     @inlinable
-    public func createMediaConcatenationPipeline(_ input: CreateMediaConcatenationPipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMediaConcatenationPipelineResponse {
+    public func createMediaConcatenationPipeline(_ input: CreateMediaConcatenationPipelineRequest, logger: Logger = .current) async throws -> CreateMediaConcatenationPipelineResponse {
         try await self.client.execute(
             operation: "CreateMediaConcatenationPipeline", 
             path: "/sdk-media-concatenation-pipelines", 
@@ -205,7 +205,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         sinks: [ConcatenationSink],
         sources: [ConcatenationSource],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMediaConcatenationPipelineResponse {
         let input = CreateMediaConcatenationPipelineRequest(
             clientRequestToken: clientRequestToken, 
@@ -219,7 +219,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Creates a media insights pipeline.
     @Sendable
     @inlinable
-    public func createMediaInsightsPipeline(_ input: CreateMediaInsightsPipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMediaInsightsPipelineResponse {
+    public func createMediaInsightsPipeline(_ input: CreateMediaInsightsPipelineRequest, logger: Logger = .current) async throws -> CreateMediaInsightsPipelineResponse {
         try await self.client.execute(
             operation: "CreateMediaInsightsPipeline", 
             path: "/media-insights-pipelines", 
@@ -249,7 +249,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         mediaInsightsRuntimeMetadata: [String: String]? = nil,
         s3RecordingSinkRuntimeConfiguration: S3RecordingSinkRuntimeConfiguration? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMediaInsightsPipelineResponse {
         let input = CreateMediaInsightsPipelineRequest(
             clientRequestToken: clientRequestToken, 
@@ -266,7 +266,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// A structure that contains the static configurations for a media insights pipeline.
     @Sendable
     @inlinable
-    public func createMediaInsightsPipelineConfiguration(_ input: CreateMediaInsightsPipelineConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMediaInsightsPipelineConfigurationResponse {
+    public func createMediaInsightsPipelineConfiguration(_ input: CreateMediaInsightsPipelineConfigurationRequest, logger: Logger = .current) async throws -> CreateMediaInsightsPipelineConfigurationResponse {
         try await self.client.execute(
             operation: "CreateMediaInsightsPipelineConfiguration", 
             path: "/media-insights-pipeline-configurations", 
@@ -294,7 +294,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         realTimeAlertConfiguration: RealTimeAlertConfiguration? = nil,
         resourceAccessRoleArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMediaInsightsPipelineConfigurationResponse {
         let input = CreateMediaInsightsPipelineConfigurationRequest(
             clientRequestToken: clientRequestToken, 
@@ -310,7 +310,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Creates a media live connector pipeline in an Amazon Chime SDK meeting.
     @Sendable
     @inlinable
-    public func createMediaLiveConnectorPipeline(_ input: CreateMediaLiveConnectorPipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMediaLiveConnectorPipelineResponse {
+    public func createMediaLiveConnectorPipeline(_ input: CreateMediaLiveConnectorPipelineRequest, logger: Logger = .current) async throws -> CreateMediaLiveConnectorPipelineResponse {
         try await self.client.execute(
             operation: "CreateMediaLiveConnectorPipeline", 
             path: "/sdk-media-live-connector-pipelines", 
@@ -334,7 +334,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         sinks: [LiveConnectorSinkConfiguration],
         sources: [LiveConnectorSourceConfiguration],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMediaLiveConnectorPipelineResponse {
         let input = CreateMediaLiveConnectorPipelineRequest(
             clientRequestToken: clientRequestToken, 
@@ -348,7 +348,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Creates an Amazon Kinesis Video Stream pool for use with media stream pipelines.  If a meeting uses an opt-in Region as its   MediaRegion,  the KVS stream must be in that same Region. For example, if a meeting uses the af-south-1 Region, the KVS stream must also be in af-south-1. However, if the meeting uses a  Region that AWS turns on by default, the KVS stream can be in any available Region, including an opt-in Region. For example, if the meeting uses ca-central-1, the KVS stream can be in  eu-west-2, us-east-1, af-south-1, or any other Region that the Amazon Chime SDK supports. To learn  which AWS Region a meeting uses, call the GetMeeting API and  use the MediaRegion  parameter from the response. For more information about opt-in Regions, refer to Available Regions in the  Amazon Chime SDK Developer Guide, and  Specify which AWS Regions your account can use,  in the AWS Account Management Reference Guide.
     @Sendable
     @inlinable
-    public func createMediaPipelineKinesisVideoStreamPool(_ input: CreateMediaPipelineKinesisVideoStreamPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMediaPipelineKinesisVideoStreamPoolResponse {
+    public func createMediaPipelineKinesisVideoStreamPool(_ input: CreateMediaPipelineKinesisVideoStreamPoolRequest, logger: Logger = .current) async throws -> CreateMediaPipelineKinesisVideoStreamPoolResponse {
         try await self.client.execute(
             operation: "CreateMediaPipelineKinesisVideoStreamPool", 
             path: "/media-pipeline-kinesis-video-stream-pools", 
@@ -372,7 +372,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         poolName: String,
         streamConfiguration: KinesisVideoStreamConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMediaPipelineKinesisVideoStreamPoolResponse {
         let input = CreateMediaPipelineKinesisVideoStreamPoolRequest(
             clientRequestToken: clientRequestToken, 
@@ -386,7 +386,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Creates a streaming media pipeline.
     @Sendable
     @inlinable
-    public func createMediaStreamPipeline(_ input: CreateMediaStreamPipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMediaStreamPipelineResponse {
+    public func createMediaStreamPipeline(_ input: CreateMediaStreamPipelineRequest, logger: Logger = .current) async throws -> CreateMediaStreamPipelineResponse {
         try await self.client.execute(
             operation: "CreateMediaStreamPipeline", 
             path: "/sdk-media-stream-pipelines", 
@@ -410,7 +410,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         sinks: [MediaStreamSink],
         sources: [MediaStreamSource],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMediaStreamPipelineResponse {
         let input = CreateMediaStreamPipelineRequest(
             clientRequestToken: clientRequestToken, 
@@ -424,7 +424,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Deletes the media pipeline.
     @Sendable
     @inlinable
-    public func deleteMediaCapturePipeline(_ input: DeleteMediaCapturePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMediaCapturePipeline(_ input: DeleteMediaCapturePipelineRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMediaCapturePipeline", 
             path: "/sdk-media-capture-pipelines/{MediaPipelineId}", 
@@ -442,7 +442,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     @inlinable
     public func deleteMediaCapturePipeline(
         mediaPipelineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMediaCapturePipelineRequest(
             mediaPipelineId: mediaPipelineId
@@ -453,7 +453,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Deletes the specified configuration settings.
     @Sendable
     @inlinable
-    public func deleteMediaInsightsPipelineConfiguration(_ input: DeleteMediaInsightsPipelineConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMediaInsightsPipelineConfiguration(_ input: DeleteMediaInsightsPipelineConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMediaInsightsPipelineConfiguration", 
             path: "/media-insights-pipeline-configurations/{Identifier}", 
@@ -471,7 +471,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     @inlinable
     public func deleteMediaInsightsPipelineConfiguration(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMediaInsightsPipelineConfigurationRequest(
             identifier: identifier
@@ -482,7 +482,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Deletes the media pipeline.
     @Sendable
     @inlinable
-    public func deleteMediaPipeline(_ input: DeleteMediaPipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMediaPipeline(_ input: DeleteMediaPipelineRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMediaPipeline", 
             path: "/sdk-media-pipelines/{MediaPipelineId}", 
@@ -500,7 +500,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     @inlinable
     public func deleteMediaPipeline(
         mediaPipelineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMediaPipelineRequest(
             mediaPipelineId: mediaPipelineId
@@ -511,7 +511,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Deletes an Amazon Kinesis Video Stream pool.
     @Sendable
     @inlinable
-    public func deleteMediaPipelineKinesisVideoStreamPool(_ input: DeleteMediaPipelineKinesisVideoStreamPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMediaPipelineKinesisVideoStreamPool(_ input: DeleteMediaPipelineKinesisVideoStreamPoolRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMediaPipelineKinesisVideoStreamPool", 
             path: "/media-pipeline-kinesis-video-stream-pools/{Identifier}", 
@@ -529,7 +529,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     @inlinable
     public func deleteMediaPipelineKinesisVideoStreamPool(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMediaPipelineKinesisVideoStreamPoolRequest(
             identifier: identifier
@@ -540,7 +540,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Gets an existing media pipeline.
     @Sendable
     @inlinable
-    public func getMediaCapturePipeline(_ input: GetMediaCapturePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMediaCapturePipelineResponse {
+    public func getMediaCapturePipeline(_ input: GetMediaCapturePipelineRequest, logger: Logger = .current) async throws -> GetMediaCapturePipelineResponse {
         try await self.client.execute(
             operation: "GetMediaCapturePipeline", 
             path: "/sdk-media-capture-pipelines/{MediaPipelineId}", 
@@ -558,7 +558,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     @inlinable
     public func getMediaCapturePipeline(
         mediaPipelineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMediaCapturePipelineResponse {
         let input = GetMediaCapturePipelineRequest(
             mediaPipelineId: mediaPipelineId
@@ -569,7 +569,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Gets the configuration settings for a media insights pipeline.
     @Sendable
     @inlinable
-    public func getMediaInsightsPipelineConfiguration(_ input: GetMediaInsightsPipelineConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMediaInsightsPipelineConfigurationResponse {
+    public func getMediaInsightsPipelineConfiguration(_ input: GetMediaInsightsPipelineConfigurationRequest, logger: Logger = .current) async throws -> GetMediaInsightsPipelineConfigurationResponse {
         try await self.client.execute(
             operation: "GetMediaInsightsPipelineConfiguration", 
             path: "/media-insights-pipeline-configurations/{Identifier}", 
@@ -587,7 +587,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     @inlinable
     public func getMediaInsightsPipelineConfiguration(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMediaInsightsPipelineConfigurationResponse {
         let input = GetMediaInsightsPipelineConfigurationRequest(
             identifier: identifier
@@ -598,7 +598,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Gets an existing media pipeline.
     @Sendable
     @inlinable
-    public func getMediaPipeline(_ input: GetMediaPipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMediaPipelineResponse {
+    public func getMediaPipeline(_ input: GetMediaPipelineRequest, logger: Logger = .current) async throws -> GetMediaPipelineResponse {
         try await self.client.execute(
             operation: "GetMediaPipeline", 
             path: "/sdk-media-pipelines/{MediaPipelineId}", 
@@ -616,7 +616,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     @inlinable
     public func getMediaPipeline(
         mediaPipelineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMediaPipelineResponse {
         let input = GetMediaPipelineRequest(
             mediaPipelineId: mediaPipelineId
@@ -627,7 +627,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Gets an Kinesis video stream pool.
     @Sendable
     @inlinable
-    public func getMediaPipelineKinesisVideoStreamPool(_ input: GetMediaPipelineKinesisVideoStreamPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMediaPipelineKinesisVideoStreamPoolResponse {
+    public func getMediaPipelineKinesisVideoStreamPool(_ input: GetMediaPipelineKinesisVideoStreamPoolRequest, logger: Logger = .current) async throws -> GetMediaPipelineKinesisVideoStreamPoolResponse {
         try await self.client.execute(
             operation: "GetMediaPipelineKinesisVideoStreamPool", 
             path: "/media-pipeline-kinesis-video-stream-pools/{Identifier}", 
@@ -645,7 +645,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     @inlinable
     public func getMediaPipelineKinesisVideoStreamPool(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMediaPipelineKinesisVideoStreamPoolResponse {
         let input = GetMediaPipelineKinesisVideoStreamPoolRequest(
             identifier: identifier
@@ -656,7 +656,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Retrieves the details of the specified speaker search task.
     @Sendable
     @inlinable
-    public func getSpeakerSearchTask(_ input: GetSpeakerSearchTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSpeakerSearchTaskResponse {
+    public func getSpeakerSearchTask(_ input: GetSpeakerSearchTaskRequest, logger: Logger = .current) async throws -> GetSpeakerSearchTaskResponse {
         try await self.client.execute(
             operation: "GetSpeakerSearchTask", 
             path: "/media-insights-pipelines/{Identifier}/speaker-search-tasks/{SpeakerSearchTaskId}", 
@@ -676,7 +676,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func getSpeakerSearchTask(
         identifier: String,
         speakerSearchTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSpeakerSearchTaskResponse {
         let input = GetSpeakerSearchTaskRequest(
             identifier: identifier, 
@@ -688,7 +688,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Retrieves the details of a voice tone analysis task.
     @Sendable
     @inlinable
-    public func getVoiceToneAnalysisTask(_ input: GetVoiceToneAnalysisTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceToneAnalysisTaskResponse {
+    public func getVoiceToneAnalysisTask(_ input: GetVoiceToneAnalysisTaskRequest, logger: Logger = .current) async throws -> GetVoiceToneAnalysisTaskResponse {
         try await self.client.execute(
             operation: "GetVoiceToneAnalysisTask", 
             path: "/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}", 
@@ -708,7 +708,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func getVoiceToneAnalysisTask(
         identifier: String,
         voiceToneAnalysisTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceToneAnalysisTaskResponse {
         let input = GetVoiceToneAnalysisTaskRequest(
             identifier: identifier, 
@@ -720,7 +720,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Returns a list of media pipelines.
     @Sendable
     @inlinable
-    public func listMediaCapturePipelines(_ input: ListMediaCapturePipelinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMediaCapturePipelinesResponse {
+    public func listMediaCapturePipelines(_ input: ListMediaCapturePipelinesRequest, logger: Logger = .current) async throws -> ListMediaCapturePipelinesResponse {
         try await self.client.execute(
             operation: "ListMediaCapturePipelines", 
             path: "/sdk-media-capture-pipelines", 
@@ -740,7 +740,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func listMediaCapturePipelines(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMediaCapturePipelinesResponse {
         let input = ListMediaCapturePipelinesRequest(
             maxResults: maxResults, 
@@ -752,7 +752,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Lists the available media insights pipeline configurations.
     @Sendable
     @inlinable
-    public func listMediaInsightsPipelineConfigurations(_ input: ListMediaInsightsPipelineConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMediaInsightsPipelineConfigurationsResponse {
+    public func listMediaInsightsPipelineConfigurations(_ input: ListMediaInsightsPipelineConfigurationsRequest, logger: Logger = .current) async throws -> ListMediaInsightsPipelineConfigurationsResponse {
         try await self.client.execute(
             operation: "ListMediaInsightsPipelineConfigurations", 
             path: "/media-insights-pipeline-configurations", 
@@ -772,7 +772,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func listMediaInsightsPipelineConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMediaInsightsPipelineConfigurationsResponse {
         let input = ListMediaInsightsPipelineConfigurationsRequest(
             maxResults: maxResults, 
@@ -784,7 +784,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Lists the video stream pools in the media pipeline.
     @Sendable
     @inlinable
-    public func listMediaPipelineKinesisVideoStreamPools(_ input: ListMediaPipelineKinesisVideoStreamPoolsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMediaPipelineKinesisVideoStreamPoolsResponse {
+    public func listMediaPipelineKinesisVideoStreamPools(_ input: ListMediaPipelineKinesisVideoStreamPoolsRequest, logger: Logger = .current) async throws -> ListMediaPipelineKinesisVideoStreamPoolsResponse {
         try await self.client.execute(
             operation: "ListMediaPipelineKinesisVideoStreamPools", 
             path: "/media-pipeline-kinesis-video-stream-pools", 
@@ -804,7 +804,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func listMediaPipelineKinesisVideoStreamPools(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMediaPipelineKinesisVideoStreamPoolsResponse {
         let input = ListMediaPipelineKinesisVideoStreamPoolsRequest(
             maxResults: maxResults, 
@@ -816,7 +816,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Returns a list of media pipelines.
     @Sendable
     @inlinable
-    public func listMediaPipelines(_ input: ListMediaPipelinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMediaPipelinesResponse {
+    public func listMediaPipelines(_ input: ListMediaPipelinesRequest, logger: Logger = .current) async throws -> ListMediaPipelinesResponse {
         try await self.client.execute(
             operation: "ListMediaPipelines", 
             path: "/sdk-media-pipelines", 
@@ -836,7 +836,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func listMediaPipelines(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMediaPipelinesResponse {
         let input = ListMediaPipelinesRequest(
             maxResults: maxResults, 
@@ -848,7 +848,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Lists the tags available for a media pipeline.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -866,7 +866,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -877,7 +877,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Starts a speaker search task.  Before starting any speaker search tasks, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the AWS service terms for the Amazon Chime SDK.
     @Sendable
     @inlinable
-    public func startSpeakerSearchTask(_ input: StartSpeakerSearchTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSpeakerSearchTaskResponse {
+    public func startSpeakerSearchTask(_ input: StartSpeakerSearchTaskRequest, logger: Logger = .current) async throws -> StartSpeakerSearchTaskResponse {
         try await self.client.execute(
             operation: "StartSpeakerSearchTask", 
             path: "/media-insights-pipelines/{Identifier}/speaker-search-tasks?operation=start", 
@@ -901,7 +901,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         identifier: String,
         kinesisVideoStreamSourceTaskConfiguration: KinesisVideoStreamSourceTaskConfiguration? = nil,
         voiceProfileDomainArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSpeakerSearchTaskResponse {
         let input = StartSpeakerSearchTaskRequest(
             clientRequestToken: clientRequestToken, 
@@ -915,7 +915,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Starts a voice tone analysis task. For more information about voice tone analysis, see Using Amazon Chime SDK voice analytics in the Amazon Chime SDK Developer Guide.  Before starting any voice tone analysis tasks, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the AWS service terms for the Amazon Chime SDK.
     @Sendable
     @inlinable
-    public func startVoiceToneAnalysisTask(_ input: StartVoiceToneAnalysisTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartVoiceToneAnalysisTaskResponse {
+    public func startVoiceToneAnalysisTask(_ input: StartVoiceToneAnalysisTaskRequest, logger: Logger = .current) async throws -> StartVoiceToneAnalysisTaskResponse {
         try await self.client.execute(
             operation: "StartVoiceToneAnalysisTask", 
             path: "/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks?operation=start", 
@@ -939,7 +939,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         identifier: String,
         kinesisVideoStreamSourceTaskConfiguration: KinesisVideoStreamSourceTaskConfiguration? = nil,
         languageCode: VoiceAnalyticsLanguageCode,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartVoiceToneAnalysisTaskResponse {
         let input = StartVoiceToneAnalysisTaskRequest(
             clientRequestToken: clientRequestToken, 
@@ -953,7 +953,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Stops a speaker search task.
     @Sendable
     @inlinable
-    public func stopSpeakerSearchTask(_ input: StopSpeakerSearchTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopSpeakerSearchTask(_ input: StopSpeakerSearchTaskRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopSpeakerSearchTask", 
             path: "/media-insights-pipelines/{Identifier}/speaker-search-tasks/{SpeakerSearchTaskId}?operation=stop", 
@@ -973,7 +973,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func stopSpeakerSearchTask(
         identifier: String,
         speakerSearchTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopSpeakerSearchTaskRequest(
             identifier: identifier, 
@@ -985,7 +985,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Stops a voice tone analysis task.
     @Sendable
     @inlinable
-    public func stopVoiceToneAnalysisTask(_ input: StopVoiceToneAnalysisTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopVoiceToneAnalysisTask(_ input: StopVoiceToneAnalysisTaskRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopVoiceToneAnalysisTask", 
             path: "/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}?operation=stop", 
@@ -1005,7 +1005,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func stopVoiceToneAnalysisTask(
         identifier: String,
         voiceToneAnalysisTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopVoiceToneAnalysisTaskRequest(
             identifier: identifier, 
@@ -1017,7 +1017,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// The ARN of the media pipeline that you want to tag. Consists of the pipeline's endpoint region, resource ID, and pipeline ID.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags?operation=tag-resource", 
@@ -1037,7 +1037,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1049,7 +1049,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Removes any tags from a media pipeline.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags?operation=untag-resource", 
@@ -1069,7 +1069,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1081,7 +1081,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Updates the media insights pipeline's configuration settings.
     @Sendable
     @inlinable
-    public func updateMediaInsightsPipelineConfiguration(_ input: UpdateMediaInsightsPipelineConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMediaInsightsPipelineConfigurationResponse {
+    public func updateMediaInsightsPipelineConfiguration(_ input: UpdateMediaInsightsPipelineConfigurationRequest, logger: Logger = .current) async throws -> UpdateMediaInsightsPipelineConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateMediaInsightsPipelineConfiguration", 
             path: "/media-insights-pipeline-configurations/{Identifier}", 
@@ -1105,7 +1105,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
         identifier: String,
         realTimeAlertConfiguration: RealTimeAlertConfiguration? = nil,
         resourceAccessRoleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMediaInsightsPipelineConfigurationResponse {
         let input = UpdateMediaInsightsPipelineConfigurationRequest(
             elements: elements, 
@@ -1119,7 +1119,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Updates the status of a media insights pipeline.
     @Sendable
     @inlinable
-    public func updateMediaInsightsPipelineStatus(_ input: UpdateMediaInsightsPipelineStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateMediaInsightsPipelineStatus(_ input: UpdateMediaInsightsPipelineStatusRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateMediaInsightsPipelineStatus", 
             path: "/media-insights-pipeline-status/{Identifier}", 
@@ -1139,7 +1139,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func updateMediaInsightsPipelineStatus(
         identifier: String,
         updateStatus: MediaPipelineStatusUpdate,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateMediaInsightsPipelineStatusRequest(
             identifier: identifier, 
@@ -1151,7 +1151,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     /// Updates an Amazon Kinesis Video Stream pool in a media pipeline.
     @Sendable
     @inlinable
-    public func updateMediaPipelineKinesisVideoStreamPool(_ input: UpdateMediaPipelineKinesisVideoStreamPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMediaPipelineKinesisVideoStreamPoolResponse {
+    public func updateMediaPipelineKinesisVideoStreamPool(_ input: UpdateMediaPipelineKinesisVideoStreamPoolRequest, logger: Logger = .current) async throws -> UpdateMediaPipelineKinesisVideoStreamPoolResponse {
         try await self.client.execute(
             operation: "UpdateMediaPipelineKinesisVideoStreamPool", 
             path: "/media-pipeline-kinesis-video-stream-pools/{Identifier}", 
@@ -1171,7 +1171,7 @@ public struct ChimeSDKMediaPipelines: AWSService {
     public func updateMediaPipelineKinesisVideoStreamPool(
         identifier: String,
         streamConfiguration: KinesisVideoStreamConfigurationUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMediaPipelineKinesisVideoStreamPoolResponse {
         let input = UpdateMediaPipelineKinesisVideoStreamPoolRequest(
             identifier: identifier, 
@@ -1202,7 +1202,7 @@ extension ChimeSDKMediaPipelines {
     @inlinable
     public func listMediaCapturePipelinesPaginator(
         _ input: ListMediaCapturePipelinesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMediaCapturePipelinesRequest, ListMediaCapturePipelinesResponse> {
         return .init(
             input: input,
@@ -1220,7 +1220,7 @@ extension ChimeSDKMediaPipelines {
     @inlinable
     public func listMediaCapturePipelinesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMediaCapturePipelinesRequest, ListMediaCapturePipelinesResponse> {
         let input = ListMediaCapturePipelinesRequest(
             maxResults: maxResults
@@ -1236,7 +1236,7 @@ extension ChimeSDKMediaPipelines {
     @inlinable
     public func listMediaInsightsPipelineConfigurationsPaginator(
         _ input: ListMediaInsightsPipelineConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMediaInsightsPipelineConfigurationsRequest, ListMediaInsightsPipelineConfigurationsResponse> {
         return .init(
             input: input,
@@ -1254,7 +1254,7 @@ extension ChimeSDKMediaPipelines {
     @inlinable
     public func listMediaInsightsPipelineConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMediaInsightsPipelineConfigurationsRequest, ListMediaInsightsPipelineConfigurationsResponse> {
         let input = ListMediaInsightsPipelineConfigurationsRequest(
             maxResults: maxResults
@@ -1270,7 +1270,7 @@ extension ChimeSDKMediaPipelines {
     @inlinable
     public func listMediaPipelineKinesisVideoStreamPoolsPaginator(
         _ input: ListMediaPipelineKinesisVideoStreamPoolsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMediaPipelineKinesisVideoStreamPoolsRequest, ListMediaPipelineKinesisVideoStreamPoolsResponse> {
         return .init(
             input: input,
@@ -1288,7 +1288,7 @@ extension ChimeSDKMediaPipelines {
     @inlinable
     public func listMediaPipelineKinesisVideoStreamPoolsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMediaPipelineKinesisVideoStreamPoolsRequest, ListMediaPipelineKinesisVideoStreamPoolsResponse> {
         let input = ListMediaPipelineKinesisVideoStreamPoolsRequest(
             maxResults: maxResults
@@ -1304,7 +1304,7 @@ extension ChimeSDKMediaPipelines {
     @inlinable
     public func listMediaPipelinesPaginator(
         _ input: ListMediaPipelinesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMediaPipelinesRequest, ListMediaPipelinesResponse> {
         return .init(
             input: input,
@@ -1322,7 +1322,7 @@ extension ChimeSDKMediaPipelines {
     @inlinable
     public func listMediaPipelinesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMediaPipelinesRequest, ListMediaPipelinesResponse> {
         let input = ListMediaPipelinesRequest(
             maxResults: maxResults

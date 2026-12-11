@@ -121,7 +121,7 @@ public struct MarketplaceDeployment: AWSService {
     /// Lists all tags that have been added to a deployment parameter resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -139,7 +139,7 @@ public struct MarketplaceDeployment: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -150,7 +150,7 @@ public struct MarketplaceDeployment: AWSService {
     /// Creates or updates a deployment parameter and is targeted by catalog and agreementId.
     @Sendable
     @inlinable
-    public func putDeploymentParameter(_ input: PutDeploymentParameterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDeploymentParameterResponse {
+    public func putDeploymentParameter(_ input: PutDeploymentParameterRequest, logger: Logger = .current) async throws -> PutDeploymentParameterResponse {
         try await self.client.execute(
             operation: "PutDeploymentParameter", 
             path: "/catalogs/{catalog}/products/{productId}/deployment-parameters", 
@@ -180,7 +180,7 @@ public struct MarketplaceDeployment: AWSService {
         expirationDate: Date? = nil,
         productId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDeploymentParameterResponse {
         let input = PutDeploymentParameterRequest(
             agreementId: agreementId, 
@@ -197,7 +197,7 @@ public struct MarketplaceDeployment: AWSService {
     /// Tags a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -217,7 +217,7 @@ public struct MarketplaceDeployment: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -229,7 +229,7 @@ public struct MarketplaceDeployment: AWSService {
     /// Removes a tag or list of tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -249,7 +249,7 @@ public struct MarketplaceDeployment: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 

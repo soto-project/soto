@@ -207,7 +207,7 @@ public struct Snowball: AWSService {
     /// Cancels a cluster job. You can only cancel a cluster job while it's in the AwaitingQuorum status. You'll have at least an hour after creating a cluster job to cancel it.
     @Sendable
     @inlinable
-    public func cancelCluster(_ input: CancelClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelClusterResult {
+    public func cancelCluster(_ input: CancelClusterRequest, logger: Logger = .current) async throws -> CancelClusterResult {
         try await self.client.execute(
             operation: "CancelCluster", 
             path: "/", 
@@ -225,7 +225,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func cancelCluster(
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelClusterResult {
         let input = CancelClusterRequest(
             clusterId: clusterId
@@ -236,7 +236,7 @@ public struct Snowball: AWSService {
     /// Cancels the specified job. You can only cancel a job before its JobState value changes to PreparingAppliance. Requesting the ListJobs or DescribeJob action returns a job's JobState as part of the response element data returned.
     @Sendable
     @inlinable
-    public func cancelJob(_ input: CancelJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelJobResult {
+    public func cancelJob(_ input: CancelJobRequest, logger: Logger = .current) async throws -> CancelJobResult {
         try await self.client.execute(
             operation: "CancelJob", 
             path: "/", 
@@ -254,7 +254,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func cancelJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelJobResult {
         let input = CancelJobRequest(
             jobId: jobId
@@ -265,7 +265,7 @@ public struct Snowball: AWSService {
     /// Creates an address for a Snow device to be shipped to. In most regions, addresses are validated at the time of creation. The address you provide must be located within the serviceable area of your region. If the address is invalid or unsupported, then an exception is thrown. If providing an address as a JSON file through the cli-input-json option, include the full file path. For example, --cli-input-json file://create-address.json.
     @Sendable
     @inlinable
-    public func createAddress(_ input: CreateAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAddressResult {
+    public func createAddress(_ input: CreateAddressRequest, logger: Logger = .current) async throws -> CreateAddressResult {
         try await self.client.execute(
             operation: "CreateAddress", 
             path: "/", 
@@ -283,7 +283,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func createAddress(
         address: Address,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAddressResult {
         let input = CreateAddressRequest(
             address: address
@@ -294,7 +294,7 @@ public struct Snowball: AWSService {
     /// Creates an empty cluster. Each cluster supports five nodes. You use the CreateJob action separately to create the jobs for each of these nodes. The cluster does not ship until these five node jobs have been created.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResult {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResult {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/", 
@@ -344,7 +344,7 @@ public struct Snowball: AWSService {
         snowballCapacityPreference: SnowballCapacity? = nil,
         snowballType: SnowballType,
         taxDocuments: TaxDocuments? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResult {
         let input = CreateClusterRequest(
             addressId: addressId, 
@@ -371,7 +371,7 @@ public struct Snowball: AWSService {
     /// Creates a job to import or export data between Amazon S3 and your on-premises data center. Your Amazon Web Services account must have the right trust policies and permissions in place to create a job for a Snow device. If you're creating a job for a node in a cluster, you only need to provide the clusterId value; the other job attributes are inherited from the cluster.   Only the Snowball; Edge device type is supported when ordering clustered jobs. The device capacity is optional. Availability of device types differ by Amazon Web Services Region. For more information about Region availability, see Amazon Web Services Regional Services.    Snow Family devices and their capacities.    Device type: SNC1_SSD    Capacity: T14   Description: Snowcone       Device type: SNC1_HDD    Capacity: T8   Description: Snowcone       Device type: EDGE_S    Capacity: T98   Description: Snowball Edge Storage Optimized for data transfer only       Device type: EDGE_CG    Capacity: T42   Description: Snowball Edge Compute Optimized with GPU      Device type: EDGE_C    Capacity: T42   Description: Snowball Edge Compute Optimized without GPU      Device type: EDGE    Capacity: T100   Description: Snowball Edge Storage Optimized with EC2 Compute    This device is replaced with T98.     Device type: STANDARD    Capacity: T50   Description: Original Snowball device  This device is only available in the Ningxia, Beijing, and Singapore Amazon Web Services Region        Device type: STANDARD    Capacity: T80   Description: Original Snowball device  This device is only available in the Ningxia, Beijing, and Singapore Amazon Web Services Region.        Snow Family device type: RACK_5U_C    Capacity: T13    Description: Snowblade.     Device type: V3_5S    Capacity: T240   Description: Snowball Edge Storage Optimized 210TB
     @Sendable
     @inlinable
-    public func createJob(_ input: CreateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobResult {
+    public func createJob(_ input: CreateJobRequest, logger: Logger = .current) async throws -> CreateJobResult {
         try await self.client.execute(
             operation: "CreateJob", 
             path: "/", 
@@ -425,7 +425,7 @@ public struct Snowball: AWSService {
         snowballCapacityPreference: SnowballCapacity? = nil,
         snowballType: SnowballType? = nil,
         taxDocuments: TaxDocuments? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobResult {
         let input = CreateJobRequest(
             addressId: addressId, 
@@ -454,7 +454,7 @@ public struct Snowball: AWSService {
     /// Creates a job with the long-term usage option for a device. The long-term usage is a 1-year or 3-year long-term pricing type for the device. You are billed upfront, and Amazon Web Services provides discounts for long-term pricing.
     @Sendable
     @inlinable
-    public func createLongTermPricing(_ input: CreateLongTermPricingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLongTermPricingResult {
+    public func createLongTermPricing(_ input: CreateLongTermPricingRequest, logger: Logger = .current) async throws -> CreateLongTermPricingResult {
         try await self.client.execute(
             operation: "CreateLongTermPricing", 
             path: "/", 
@@ -476,7 +476,7 @@ public struct Snowball: AWSService {
         isLongTermPricingAutoRenew: Bool? = nil,
         longTermPricingType: LongTermPricingType,
         snowballType: SnowballType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLongTermPricingResult {
         let input = CreateLongTermPricingRequest(
             isLongTermPricingAutoRenew: isLongTermPricingAutoRenew, 
@@ -489,7 +489,7 @@ public struct Snowball: AWSService {
     /// Creates a shipping label that will be used to return the Snow device to Amazon Web Services.
     @Sendable
     @inlinable
-    public func createReturnShippingLabel(_ input: CreateReturnShippingLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReturnShippingLabelResult {
+    public func createReturnShippingLabel(_ input: CreateReturnShippingLabelRequest, logger: Logger = .current) async throws -> CreateReturnShippingLabelResult {
         try await self.client.execute(
             operation: "CreateReturnShippingLabel", 
             path: "/", 
@@ -509,7 +509,7 @@ public struct Snowball: AWSService {
     public func createReturnShippingLabel(
         jobId: String,
         shippingOption: ShippingOption? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReturnShippingLabelResult {
         let input = CreateReturnShippingLabelRequest(
             jobId: jobId, 
@@ -521,7 +521,7 @@ public struct Snowball: AWSService {
     /// Takes an AddressId and returns specific details about that address in the form of an Address object.
     @Sendable
     @inlinable
-    public func describeAddress(_ input: DescribeAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAddressResult {
+    public func describeAddress(_ input: DescribeAddressRequest, logger: Logger = .current) async throws -> DescribeAddressResult {
         try await self.client.execute(
             operation: "DescribeAddress", 
             path: "/", 
@@ -539,7 +539,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func describeAddress(
         addressId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAddressResult {
         let input = DescribeAddressRequest(
             addressId: addressId
@@ -550,7 +550,7 @@ public struct Snowball: AWSService {
     /// Returns a specified number of ADDRESS objects. Calling this API in one of the US regions will return addresses from the list of all addresses associated with this account in all US regions.
     @Sendable
     @inlinable
-    public func describeAddresses(_ input: DescribeAddressesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAddressesResult {
+    public func describeAddresses(_ input: DescribeAddressesRequest, logger: Logger = .current) async throws -> DescribeAddressesResult {
         try await self.client.execute(
             operation: "DescribeAddresses", 
             path: "/", 
@@ -570,7 +570,7 @@ public struct Snowball: AWSService {
     public func describeAddresses(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAddressesResult {
         let input = DescribeAddressesRequest(
             maxResults: maxResults, 
@@ -582,7 +582,7 @@ public struct Snowball: AWSService {
     /// Returns information about a specific cluster including shipping information, cluster status, and other important metadata.
     @Sendable
     @inlinable
-    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterResult {
+    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = .current) async throws -> DescribeClusterResult {
         try await self.client.execute(
             operation: "DescribeCluster", 
             path: "/", 
@@ -600,7 +600,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func describeCluster(
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterResult {
         let input = DescribeClusterRequest(
             clusterId: clusterId
@@ -611,7 +611,7 @@ public struct Snowball: AWSService {
     /// Returns information about a specific job including shipping information, job status, and other important metadata.
     @Sendable
     @inlinable
-    public func describeJob(_ input: DescribeJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobResult {
+    public func describeJob(_ input: DescribeJobRequest, logger: Logger = .current) async throws -> DescribeJobResult {
         try await self.client.execute(
             operation: "DescribeJob", 
             path: "/", 
@@ -629,7 +629,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func describeJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobResult {
         let input = DescribeJobRequest(
             jobId: jobId
@@ -640,7 +640,7 @@ public struct Snowball: AWSService {
     /// Information on the shipping label of a Snow device that is being returned to Amazon Web Services.
     @Sendable
     @inlinable
-    public func describeReturnShippingLabel(_ input: DescribeReturnShippingLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReturnShippingLabelResult {
+    public func describeReturnShippingLabel(_ input: DescribeReturnShippingLabelRequest, logger: Logger = .current) async throws -> DescribeReturnShippingLabelResult {
         try await self.client.execute(
             operation: "DescribeReturnShippingLabel", 
             path: "/", 
@@ -658,7 +658,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func describeReturnShippingLabel(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReturnShippingLabelResult {
         let input = DescribeReturnShippingLabelRequest(
             jobId: jobId
@@ -669,7 +669,7 @@ public struct Snowball: AWSService {
     /// Returns a link to an Amazon S3 presigned URL for the manifest file associated with the specified JobId value. You can access the manifest file for up to 60 minutes after this request has been made. To access the manifest file after 60 minutes have passed, you'll have to make another call to the GetJobManifest action. The manifest is an encrypted file that you can download after your job enters the WithCustomer status. This is the only valid status for calling this API as the manifest and UnlockCode code value are used for securing your device and should only be used when you have the device.  The manifest is decrypted by using the UnlockCode code value, when you pass both values to the Snow device through the Snowball client when the client is started for the first time.  As a best practice, we recommend that you don't save a copy of an UnlockCode value in the same location as the manifest file for that job. Saving these separately helps prevent unauthorized parties from gaining access to the Snow device associated with that job. The credentials of a given job, including its manifest file and unlock code, expire 360 days after the job is created.
     @Sendable
     @inlinable
-    public func getJobManifest(_ input: GetJobManifestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobManifestResult {
+    public func getJobManifest(_ input: GetJobManifestRequest, logger: Logger = .current) async throws -> GetJobManifestResult {
         try await self.client.execute(
             operation: "GetJobManifest", 
             path: "/", 
@@ -687,7 +687,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func getJobManifest(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobManifestResult {
         let input = GetJobManifestRequest(
             jobId: jobId
@@ -698,7 +698,7 @@ public struct Snowball: AWSService {
     /// Returns the UnlockCode code value for the specified job. A particular UnlockCode value can be accessed for up to 360 days after the associated job has been created. The UnlockCode value is a 29-character code with 25 alphanumeric characters and 4 hyphens. This code is used to decrypt the manifest file when it is passed along with the manifest to the Snow device through the Snowball client when the client is started for the first time. The only valid status for calling this API is WithCustomer as the manifest and Unlock code values are used for securing your device and should only be used when you have the device. As a best practice, we recommend that you don't save a copy of the UnlockCode in the same location as the manifest file for that job. Saving these separately helps prevent unauthorized parties from gaining access to the Snow device associated with that job.
     @Sendable
     @inlinable
-    public func getJobUnlockCode(_ input: GetJobUnlockCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobUnlockCodeResult {
+    public func getJobUnlockCode(_ input: GetJobUnlockCodeRequest, logger: Logger = .current) async throws -> GetJobUnlockCodeResult {
         try await self.client.execute(
             operation: "GetJobUnlockCode", 
             path: "/", 
@@ -716,7 +716,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func getJobUnlockCode(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobUnlockCodeResult {
         let input = GetJobUnlockCodeRequest(
             jobId: jobId
@@ -727,7 +727,7 @@ public struct Snowball: AWSService {
     /// Returns information about the Snow Family service limit for your account, and also the number of Snow devices your account has in use. The default service limit for the number of Snow devices that you can have at one time is 1. If you want to increase your service limit, contact Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func getSnowballUsage(logger: Logger = AWSClient.loggingDisabled) async throws -> GetSnowballUsageResult {
+    public func getSnowballUsage(logger: Logger = .current) async throws -> GetSnowballUsageResult {
         try await self.client.execute(
             operation: "GetSnowballUsage", 
             path: "/", 
@@ -740,7 +740,7 @@ public struct Snowball: AWSService {
     /// Returns an Amazon S3 presigned URL for an update file associated with a specified JobId.
     @Sendable
     @inlinable
-    public func getSoftwareUpdates(_ input: GetSoftwareUpdatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSoftwareUpdatesResult {
+    public func getSoftwareUpdates(_ input: GetSoftwareUpdatesRequest, logger: Logger = .current) async throws -> GetSoftwareUpdatesResult {
         try await self.client.execute(
             operation: "GetSoftwareUpdates", 
             path: "/", 
@@ -758,7 +758,7 @@ public struct Snowball: AWSService {
     @inlinable
     public func getSoftwareUpdates(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSoftwareUpdatesResult {
         let input = GetSoftwareUpdatesRequest(
             jobId: jobId
@@ -769,7 +769,7 @@ public struct Snowball: AWSService {
     /// Returns an array of JobListEntry objects of the specified length. Each JobListEntry object is for a job in the specified cluster and contains a job's state, a job's ID, and other information.
     @Sendable
     @inlinable
-    public func listClusterJobs(_ input: ListClusterJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClusterJobsResult {
+    public func listClusterJobs(_ input: ListClusterJobsRequest, logger: Logger = .current) async throws -> ListClusterJobsResult {
         try await self.client.execute(
             operation: "ListClusterJobs", 
             path: "/", 
@@ -791,7 +791,7 @@ public struct Snowball: AWSService {
         clusterId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClusterJobsResult {
         let input = ListClusterJobsRequest(
             clusterId: clusterId, 
@@ -804,7 +804,7 @@ public struct Snowball: AWSService {
     /// Returns an array of ClusterListEntry objects of the specified length. Each ClusterListEntry object contains a cluster's state, a cluster's ID, and other important status information.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersResult {
+    public func listClusters(_ input: ListClustersRequest, logger: Logger = .current) async throws -> ListClustersResult {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/", 
@@ -824,7 +824,7 @@ public struct Snowball: AWSService {
     public func listClusters(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersResult {
         let input = ListClustersRequest(
             maxResults: maxResults, 
@@ -836,7 +836,7 @@ public struct Snowball: AWSService {
     /// This action returns a list of the different Amazon EC2-compatible Amazon Machine Images (AMIs) that are owned by your Amazon Web Services accountthat would be supported for use on a Snow device. Currently, supported AMIs are based on the Amazon Linux-2, Ubuntu 20.04 LTS - Focal, or Ubuntu 22.04 LTS - Jammy images, available on the Amazon Web Services Marketplace. Ubuntu 16.04 LTS - Xenial (HVM) images are no longer supported in the Market, but still supported for use on devices through Amazon EC2 VM Import/Export and running locally in AMIs.
     @Sendable
     @inlinable
-    public func listCompatibleImages(_ input: ListCompatibleImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCompatibleImagesResult {
+    public func listCompatibleImages(_ input: ListCompatibleImagesRequest, logger: Logger = .current) async throws -> ListCompatibleImagesResult {
         try await self.client.execute(
             operation: "ListCompatibleImages", 
             path: "/", 
@@ -856,7 +856,7 @@ public struct Snowball: AWSService {
     public func listCompatibleImages(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCompatibleImagesResult {
         let input = ListCompatibleImagesRequest(
             maxResults: maxResults, 
@@ -868,7 +868,7 @@ public struct Snowball: AWSService {
     /// Returns an array of JobListEntry objects of the specified length. Each JobListEntry object contains a job's state, a job's ID, and a value that indicates whether the job is a job part, in the case of export jobs. Calling this API action in one of the US regions will return jobs from the list of all jobs associated with this account in all US regions.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResult {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResult {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/", 
@@ -888,7 +888,7 @@ public struct Snowball: AWSService {
     public func listJobs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResult {
         let input = ListJobsRequest(
             maxResults: maxResults, 
@@ -900,7 +900,7 @@ public struct Snowball: AWSService {
     /// Lists all long-term pricing types.
     @Sendable
     @inlinable
-    public func listLongTermPricing(_ input: ListLongTermPricingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLongTermPricingResult {
+    public func listLongTermPricing(_ input: ListLongTermPricingRequest, logger: Logger = .current) async throws -> ListLongTermPricingResult {
         try await self.client.execute(
             operation: "ListLongTermPricing", 
             path: "/", 
@@ -920,7 +920,7 @@ public struct Snowball: AWSService {
     public func listLongTermPricing(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLongTermPricingResult {
         let input = ListLongTermPricingRequest(
             maxResults: maxResults, 
@@ -932,7 +932,7 @@ public struct Snowball: AWSService {
     /// A list of locations from which the customer can choose to pickup a device.
     @Sendable
     @inlinable
-    public func listPickupLocations(_ input: ListPickupLocationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPickupLocationsResult {
+    public func listPickupLocations(_ input: ListPickupLocationsRequest, logger: Logger = .current) async throws -> ListPickupLocationsResult {
         try await self.client.execute(
             operation: "ListPickupLocations", 
             path: "/", 
@@ -952,7 +952,7 @@ public struct Snowball: AWSService {
     public func listPickupLocations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPickupLocationsResult {
         let input = ListPickupLocationsRequest(
             maxResults: maxResults, 
@@ -964,7 +964,7 @@ public struct Snowball: AWSService {
     /// Lists all supported versions for Snow on-device services. Returns an array of ServiceVersion object containing the supported versions for a particular service.
     @Sendable
     @inlinable
-    public func listServiceVersions(_ input: ListServiceVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceVersionsResult {
+    public func listServiceVersions(_ input: ListServiceVersionsRequest, logger: Logger = .current) async throws -> ListServiceVersionsResult {
         try await self.client.execute(
             operation: "ListServiceVersions", 
             path: "/", 
@@ -988,7 +988,7 @@ public struct Snowball: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceName: ServiceName,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceVersionsResult {
         let input = ListServiceVersionsRequest(
             dependentServices: dependentServices, 
@@ -1002,7 +1002,7 @@ public struct Snowball: AWSService {
     /// While a cluster's ClusterState value is in the AwaitingQuorum state, you can update some of the information associated with a cluster. Once the cluster changes to a different job state, usually 60 minutes after the cluster being created, this action is no longer available.
     @Sendable
     @inlinable
-    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterResult {
+    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = .current) async throws -> UpdateClusterResult {
         try await self.client.execute(
             operation: "UpdateCluster", 
             path: "/", 
@@ -1036,7 +1036,7 @@ public struct Snowball: AWSService {
         resources: JobResource? = nil,
         roleARN: String? = nil,
         shippingOption: ShippingOption? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterResult {
         let input = UpdateClusterRequest(
             addressId: addressId, 
@@ -1055,7 +1055,7 @@ public struct Snowball: AWSService {
     /// While a job's JobState value is New, you can update some of the information associated with a job. Once the job changes to a different job state, usually within 60 minutes of the job being created, this action is no longer available.
     @Sendable
     @inlinable
-    public func updateJob(_ input: UpdateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJobResult {
+    public func updateJob(_ input: UpdateJobRequest, logger: Logger = .current) async throws -> UpdateJobResult {
         try await self.client.execute(
             operation: "UpdateJob", 
             path: "/", 
@@ -1093,7 +1093,7 @@ public struct Snowball: AWSService {
         roleARN: String? = nil,
         shippingOption: ShippingOption? = nil,
         snowballCapacityPreference: SnowballCapacity? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJobResult {
         let input = UpdateJobRequest(
             addressId: addressId, 
@@ -1114,7 +1114,7 @@ public struct Snowball: AWSService {
     /// Updates the state when a shipment state changes to a different state.
     @Sendable
     @inlinable
-    public func updateJobShipmentState(_ input: UpdateJobShipmentStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJobShipmentStateResult {
+    public func updateJobShipmentState(_ input: UpdateJobShipmentStateRequest, logger: Logger = .current) async throws -> UpdateJobShipmentStateResult {
         try await self.client.execute(
             operation: "UpdateJobShipmentState", 
             path: "/", 
@@ -1134,7 +1134,7 @@ public struct Snowball: AWSService {
     public func updateJobShipmentState(
         jobId: String,
         shipmentState: ShipmentState,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJobShipmentStateResult {
         let input = UpdateJobShipmentStateRequest(
             jobId: jobId, 
@@ -1146,7 +1146,7 @@ public struct Snowball: AWSService {
     /// Updates the long-term pricing type.
     @Sendable
     @inlinable
-    public func updateLongTermPricing(_ input: UpdateLongTermPricingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLongTermPricingResult {
+    public func updateLongTermPricing(_ input: UpdateLongTermPricingRequest, logger: Logger = .current) async throws -> UpdateLongTermPricingResult {
         try await self.client.execute(
             operation: "UpdateLongTermPricing", 
             path: "/", 
@@ -1168,7 +1168,7 @@ public struct Snowball: AWSService {
         isLongTermPricingAutoRenew: Bool? = nil,
         longTermPricingId: String,
         replacementJob: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLongTermPricingResult {
         let input = UpdateLongTermPricingRequest(
             isLongTermPricingAutoRenew: isLongTermPricingAutoRenew, 
@@ -1200,7 +1200,7 @@ extension Snowball {
     @inlinable
     public func describeAddressesPaginator(
         _ input: DescribeAddressesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAddressesRequest, DescribeAddressesResult> {
         return .init(
             input: input,
@@ -1218,7 +1218,7 @@ extension Snowball {
     @inlinable
     public func describeAddressesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAddressesRequest, DescribeAddressesResult> {
         let input = DescribeAddressesRequest(
             maxResults: maxResults
@@ -1234,7 +1234,7 @@ extension Snowball {
     @inlinable
     public func listClusterJobsPaginator(
         _ input: ListClusterJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClusterJobsRequest, ListClusterJobsResult> {
         return .init(
             input: input,
@@ -1254,7 +1254,7 @@ extension Snowball {
     public func listClusterJobsPaginator(
         clusterId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClusterJobsRequest, ListClusterJobsResult> {
         let input = ListClusterJobsRequest(
             clusterId: clusterId, 
@@ -1271,7 +1271,7 @@ extension Snowball {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResult> {
         return .init(
             input: input,
@@ -1289,7 +1289,7 @@ extension Snowball {
     @inlinable
     public func listClustersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResult> {
         let input = ListClustersRequest(
             maxResults: maxResults
@@ -1305,7 +1305,7 @@ extension Snowball {
     @inlinable
     public func listCompatibleImagesPaginator(
         _ input: ListCompatibleImagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCompatibleImagesRequest, ListCompatibleImagesResult> {
         return .init(
             input: input,
@@ -1323,7 +1323,7 @@ extension Snowball {
     @inlinable
     public func listCompatibleImagesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCompatibleImagesRequest, ListCompatibleImagesResult> {
         let input = ListCompatibleImagesRequest(
             maxResults: maxResults
@@ -1339,7 +1339,7 @@ extension Snowball {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResult> {
         return .init(
             input: input,
@@ -1357,7 +1357,7 @@ extension Snowball {
     @inlinable
     public func listJobsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResult> {
         let input = ListJobsRequest(
             maxResults: maxResults
@@ -1373,7 +1373,7 @@ extension Snowball {
     @inlinable
     public func listLongTermPricingPaginator(
         _ input: ListLongTermPricingRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLongTermPricingRequest, ListLongTermPricingResult> {
         return .init(
             input: input,
@@ -1391,7 +1391,7 @@ extension Snowball {
     @inlinable
     public func listLongTermPricingPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLongTermPricingRequest, ListLongTermPricingResult> {
         let input = ListLongTermPricingRequest(
             maxResults: maxResults
@@ -1407,7 +1407,7 @@ extension Snowball {
     @inlinable
     public func listPickupLocationsPaginator(
         _ input: ListPickupLocationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPickupLocationsRequest, ListPickupLocationsResult> {
         return .init(
             input: input,
@@ -1425,7 +1425,7 @@ extension Snowball {
     @inlinable
     public func listPickupLocationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPickupLocationsRequest, ListPickupLocationsResult> {
         let input = ListPickupLocationsRequest(
             maxResults: maxResults

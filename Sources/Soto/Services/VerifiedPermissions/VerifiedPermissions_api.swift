@@ -134,7 +134,7 @@ public struct VerifiedPermissions: AWSService {
     /// Retrieves information about a group (batch) of policies.  The BatchGetPolicy operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission verifiedpermissions:GetPolicy in their IAM policies.
     @Sendable
     @inlinable
-    public func batchGetPolicy(_ input: BatchGetPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetPolicyOutput {
+    public func batchGetPolicy(_ input: BatchGetPolicyInput, logger: Logger = .current) async throws -> BatchGetPolicyOutput {
         try await self.client.execute(
             operation: "BatchGetPolicy", 
             path: "/", 
@@ -152,7 +152,7 @@ public struct VerifiedPermissions: AWSService {
     @inlinable
     public func batchGetPolicy(
         requests: [BatchGetPolicyInputItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetPolicyOutput {
         let input = BatchGetPolicyInput(
             requests: requests
@@ -163,7 +163,7 @@ public struct VerifiedPermissions: AWSService {
     /// Makes a series of decisions about multiple authorization requests for one principal or resource. Each request contains the equivalent content of an IsAuthorized request: principal, action, resource, and context. Either the principal or the resource parameter must be identical across all requests. For example, Verified Permissions won't evaluate a pair of requests where bob views photo1 and alice views photo2. Authorization of bob to view photo1 and photo2, or bob and alice to view photo1, are valid batches.  The request is evaluated against all policies in the specified policy store that match the entities that you declare. The result of the decisions is a series of Allow or Deny responses, along with the IDs of the policies that produced each decision. The entities of a BatchIsAuthorized API request can contain up to 100 principals and up to 100 resources. The requests of a BatchIsAuthorized API request can contain up to 30 requests.  The BatchIsAuthorized operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission verifiedpermissions:IsAuthorized in their IAM policies.
     @Sendable
     @inlinable
-    public func batchIsAuthorized(_ input: BatchIsAuthorizedInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchIsAuthorizedOutput {
+    public func batchIsAuthorized(_ input: BatchIsAuthorizedInput, logger: Logger = .current) async throws -> BatchIsAuthorizedOutput {
         try await self.client.execute(
             operation: "BatchIsAuthorized", 
             path: "/", 
@@ -185,7 +185,7 @@ public struct VerifiedPermissions: AWSService {
         entities: EntitiesDefinition? = nil,
         policyStoreId: String,
         requests: [BatchIsAuthorizedInputItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchIsAuthorizedOutput {
         let input = BatchIsAuthorizedInput(
             entities: entities, 
@@ -198,7 +198,7 @@ public struct VerifiedPermissions: AWSService {
     /// Makes a series of decisions about multiple authorization requests for one token. The principal in this request comes from an external identity source in the form of an identity or access token, formatted as a JSON web token (JWT). The information in the parameters can also define additional context that Verified Permissions can include in the evaluations. The request is evaluated against all policies in the specified policy store that match the entities that you provide in the entities declaration and in the token. The result of the decisions is a series of Allow or Deny responses, along with the IDs of the policies that produced each decision. The entities of a BatchIsAuthorizedWithToken API request can contain up to 100 resources and up to 99 user groups. The requests of a BatchIsAuthorizedWithToken API request can contain up to 30 requests.  The BatchIsAuthorizedWithToken operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission verifiedpermissions:IsAuthorizedWithToken in their IAM policies.
     @Sendable
     @inlinable
-    public func batchIsAuthorizedWithToken(_ input: BatchIsAuthorizedWithTokenInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchIsAuthorizedWithTokenOutput {
+    public func batchIsAuthorizedWithToken(_ input: BatchIsAuthorizedWithTokenInput, logger: Logger = .current) async throws -> BatchIsAuthorizedWithTokenOutput {
         try await self.client.execute(
             operation: "BatchIsAuthorizedWithToken", 
             path: "/", 
@@ -224,7 +224,7 @@ public struct VerifiedPermissions: AWSService {
         identityToken: String? = nil,
         policyStoreId: String,
         requests: [BatchIsAuthorizedWithTokenInputItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchIsAuthorizedWithTokenOutput {
         let input = BatchIsAuthorizedWithTokenInput(
             accessToken: accessToken, 
@@ -239,7 +239,7 @@ public struct VerifiedPermissions: AWSService {
     /// Adds an identity source to a policy store–an Amazon Cognito user pool or OpenID Connect (OIDC) identity provider (IdP).  After you create an identity source, you can use the identities provided by the IdP as proxies for the principal in authorization queries that use the IsAuthorizedWithToken or BatchIsAuthorizedWithToken API operations. These identities take the form of tokens that contain claims about the user, such as IDs, attributes and group memberships. Identity sources provide identity (ID) tokens and access tokens. Verified Permissions derives information about your user and session from token claims. Access tokens provide action context to your policies, and ID tokens provide principal Attributes.  Tokens from an identity source user continue to be usable until they expire. Token revocation and resource deletion have no effect on the validity of a token in your policy store   To reference a user from this identity source in your Cedar policies, refer to the following syntax examples.   Amazon Cognito user pool: Namespace::[Entity type]::[User pool ID]|[user principal attribute], for example MyCorp::User::us-east-1_EXAMPLE|a1b2c3d4-5678-90ab-cdef-EXAMPLE11111.   OpenID Connect (OIDC) provider: Namespace::[Entity type]::[entityIdPrefix]|[user principal attribute], for example MyCorp::User::MyOIDCProvider|a1b2c3d4-5678-90ab-cdef-EXAMPLE22222.     Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func createIdentitySource(_ input: CreateIdentitySourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIdentitySourceOutput {
+    public func createIdentitySource(_ input: CreateIdentitySourceInput, logger: Logger = .current) async throws -> CreateIdentitySourceOutput {
         try await self.client.execute(
             operation: "CreateIdentitySource", 
             path: "/", 
@@ -263,7 +263,7 @@ public struct VerifiedPermissions: AWSService {
         configuration: Configuration,
         policyStoreId: String,
         principalEntityType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIdentitySourceOutput {
         let input = CreateIdentitySourceInput(
             clientToken: clientToken, 
@@ -277,7 +277,7 @@ public struct VerifiedPermissions: AWSService {
     /// Creates a Cedar policy and saves it in the specified policy store. You can create either a static policy or a policy linked to a policy template.   To create a static policy, provide the Cedar policy text in the StaticPolicy section of the PolicyDefinition.   To create a policy that is dynamically linked to a policy template, specify the policy template ID and the principal and resource to associate with this policy in the templateLinked section of the PolicyDefinition. If the policy template is ever updated, any policies linked to the policy template automatically use the updated template.    Creating a policy causes it to be validated against the schema in the policy store. If the policy doesn't pass validation, the operation fails and the policy isn't stored.   Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func createPolicy(_ input: CreatePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyOutput {
+    public func createPolicy(_ input: CreatePolicyInput, logger: Logger = .current) async throws -> CreatePolicyOutput {
         try await self.client.execute(
             operation: "CreatePolicy", 
             path: "/", 
@@ -301,7 +301,7 @@ public struct VerifiedPermissions: AWSService {
         definition: PolicyDefinition,
         name: String? = nil,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyOutput {
         let input = CreatePolicyInput(
             clientToken: clientToken, 
@@ -315,7 +315,7 @@ public struct VerifiedPermissions: AWSService {
     /// Creates a policy store. A policy store is a container for policy resources.  As of May 2026, Verified Permissions has aligned with Cedar and now supports multiple namespaces.   Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func createPolicyStore(_ input: CreatePolicyStoreInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyStoreOutput {
+    public func createPolicyStore(_ input: CreatePolicyStoreInput, logger: Logger = .current) async throws -> CreatePolicyStoreOutput {
         try await self.client.execute(
             operation: "CreatePolicyStore", 
             path: "/", 
@@ -343,7 +343,7 @@ public struct VerifiedPermissions: AWSService {
         encryptionSettings: EncryptionSettings? = nil,
         tags: [String: String]? = nil,
         validationSettings: ValidationSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyStoreOutput {
         let input = CreatePolicyStoreInput(
             clientToken: clientToken, 
@@ -359,7 +359,7 @@ public struct VerifiedPermissions: AWSService {
     /// Creates a policy store alias for the specified policy store. A policy store alias is an alternative identifier that you can use to reference a policy store in API operations. This operation is idempotent. If multiple CreatePolicyStoreAlias requests are made where the aliasName and policyStoreId fields are the same between the requests, subsequent requests will be ignored. For each duplicate CreatePolicyStoreAlias request, a Success response will be returned and a new policy store alias will not be created.  Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func createPolicyStoreAlias(_ input: CreatePolicyStoreAliasInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyStoreAliasOutput {
+    public func createPolicyStoreAlias(_ input: CreatePolicyStoreAliasInput, logger: Logger = .current) async throws -> CreatePolicyStoreAliasOutput {
         try await self.client.execute(
             operation: "CreatePolicyStoreAlias", 
             path: "/", 
@@ -379,7 +379,7 @@ public struct VerifiedPermissions: AWSService {
     public func createPolicyStoreAlias(
         aliasName: String,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyStoreAliasOutput {
         let input = CreatePolicyStoreAliasInput(
             aliasName: aliasName, 
@@ -391,7 +391,7 @@ public struct VerifiedPermissions: AWSService {
     /// Creates a policy template. A template can use placeholders for the principal and resource. A template must be instantiated into a policy by associating it with specific principals and resources to use for the placeholders. That instantiated policy can then be considered in authorization decisions. The instantiated policy works identically to any other policy, except that it is dynamically linked to the template. If the template changes, then any policies that are linked to that template are immediately updated as well.  Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func createPolicyTemplate(_ input: CreatePolicyTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyTemplateOutput {
+    public func createPolicyTemplate(_ input: CreatePolicyTemplateInput, logger: Logger = .current) async throws -> CreatePolicyTemplateOutput {
         try await self.client.execute(
             operation: "CreatePolicyTemplate", 
             path: "/", 
@@ -417,7 +417,7 @@ public struct VerifiedPermissions: AWSService {
         name: String? = nil,
         policyStoreId: String,
         statement: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyTemplateOutput {
         let input = CreatePolicyTemplateInput(
             clientToken: clientToken, 
@@ -432,7 +432,7 @@ public struct VerifiedPermissions: AWSService {
     /// Deletes an identity source that references an identity provider (IdP) such as Amazon Cognito. After you delete the identity source, you can no longer use tokens for identities from that identity source to represent principals in authorization queries made using IsAuthorizedWithToken. operations.
     @Sendable
     @inlinable
-    public func deleteIdentitySource(_ input: DeleteIdentitySourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdentitySourceOutput {
+    public func deleteIdentitySource(_ input: DeleteIdentitySourceInput, logger: Logger = .current) async throws -> DeleteIdentitySourceOutput {
         try await self.client.execute(
             operation: "DeleteIdentitySource", 
             path: "/", 
@@ -452,7 +452,7 @@ public struct VerifiedPermissions: AWSService {
     public func deleteIdentitySource(
         identitySourceId: String,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdentitySourceOutput {
         let input = DeleteIdentitySourceInput(
             identitySourceId: identitySourceId, 
@@ -464,7 +464,7 @@ public struct VerifiedPermissions: AWSService {
     /// Deletes the specified policy from the policy store. This operation is idempotent; if you specify a policy that doesn't exist, the request response returns a successful HTTP 200 status code.
     @Sendable
     @inlinable
-    public func deletePolicy(_ input: DeletePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyOutput {
+    public func deletePolicy(_ input: DeletePolicyInput, logger: Logger = .current) async throws -> DeletePolicyOutput {
         try await self.client.execute(
             operation: "DeletePolicy", 
             path: "/", 
@@ -484,7 +484,7 @@ public struct VerifiedPermissions: AWSService {
     public func deletePolicy(
         policyId: String,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePolicyOutput {
         let input = DeletePolicyInput(
             policyId: policyId, 
@@ -496,7 +496,7 @@ public struct VerifiedPermissions: AWSService {
     /// Deletes the specified policy store. This operation is idempotent. If you specify a policy store that does not exist, the request response will still return a successful HTTP 200 status code.
     @Sendable
     @inlinable
-    public func deletePolicyStore(_ input: DeletePolicyStoreInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyStoreOutput {
+    public func deletePolicyStore(_ input: DeletePolicyStoreInput, logger: Logger = .current) async throws -> DeletePolicyStoreOutput {
         try await self.client.execute(
             operation: "DeletePolicyStore", 
             path: "/", 
@@ -514,7 +514,7 @@ public struct VerifiedPermissions: AWSService {
     @inlinable
     public func deletePolicyStore(
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePolicyStoreOutput {
         let input = DeletePolicyStoreInput(
             policyStoreId: policyStoreId
@@ -525,7 +525,7 @@ public struct VerifiedPermissions: AWSService {
     /// Deletes the specified policy store alias. This operation is idempotent. If you specify a policy store alias that does not exist, the request response will still return a successful HTTP 200 status code. By default, when a policy store alias is deleted, it enters the PendingDeletion state. When a policy store alias is in the PendingDeletion state, new policy store aliases cannot be created with the same name. If the policy store alias is used in an API that has a policyStoreId field, the operation will fail with a ResourceNotFound exception. To immediately delete a policy store alias and bypass the PendingDeletion state, set the deletionMode parameter to HardDelete.  Verified Permissions is eventually consistent. If you hard delete a policy store alias and then immediately recreate it to be associated with a different policy store, requests that reference this alias may continue to be evaluated against the previously associated policy store for a short period of time.
     @Sendable
     @inlinable
-    public func deletePolicyStoreAlias(_ input: DeletePolicyStoreAliasInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyStoreAliasOutput {
+    public func deletePolicyStoreAlias(_ input: DeletePolicyStoreAliasInput, logger: Logger = .current) async throws -> DeletePolicyStoreAliasOutput {
         try await self.client.execute(
             operation: "DeletePolicyStoreAlias", 
             path: "/", 
@@ -545,7 +545,7 @@ public struct VerifiedPermissions: AWSService {
     public func deletePolicyStoreAlias(
         aliasName: String,
         deletionMode: DeletionMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePolicyStoreAliasOutput {
         let input = DeletePolicyStoreAliasInput(
             aliasName: aliasName, 
@@ -557,7 +557,7 @@ public struct VerifiedPermissions: AWSService {
     /// Deletes the specified policy template from the policy store.  This operation also deletes any policies that were created from the specified policy template. Those policies are immediately removed from all future API responses, and are asynchronously deleted from the policy store.
     @Sendable
     @inlinable
-    public func deletePolicyTemplate(_ input: DeletePolicyTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyTemplateOutput {
+    public func deletePolicyTemplate(_ input: DeletePolicyTemplateInput, logger: Logger = .current) async throws -> DeletePolicyTemplateOutput {
         try await self.client.execute(
             operation: "DeletePolicyTemplate", 
             path: "/", 
@@ -577,7 +577,7 @@ public struct VerifiedPermissions: AWSService {
     public func deletePolicyTemplate(
         policyStoreId: String,
         policyTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePolicyTemplateOutput {
         let input = DeletePolicyTemplateInput(
             policyStoreId: policyStoreId, 
@@ -589,7 +589,7 @@ public struct VerifiedPermissions: AWSService {
     /// Retrieves the details about the specified identity source.
     @Sendable
     @inlinable
-    public func getIdentitySource(_ input: GetIdentitySourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentitySourceOutput {
+    public func getIdentitySource(_ input: GetIdentitySourceInput, logger: Logger = .current) async throws -> GetIdentitySourceOutput {
         try await self.client.execute(
             operation: "GetIdentitySource", 
             path: "/", 
@@ -609,7 +609,7 @@ public struct VerifiedPermissions: AWSService {
     public func getIdentitySource(
         identitySourceId: String,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentitySourceOutput {
         let input = GetIdentitySourceInput(
             identitySourceId: identitySourceId, 
@@ -621,7 +621,7 @@ public struct VerifiedPermissions: AWSService {
     /// Retrieves information about the specified policy.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyOutput {
+    public func getPolicy(_ input: GetPolicyInput, logger: Logger = .current) async throws -> GetPolicyOutput {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/", 
@@ -641,7 +641,7 @@ public struct VerifiedPermissions: AWSService {
     public func getPolicy(
         policyId: String,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyOutput {
         let input = GetPolicyInput(
             policyId: policyId, 
@@ -653,7 +653,7 @@ public struct VerifiedPermissions: AWSService {
     /// Retrieves details about a policy store.
     @Sendable
     @inlinable
-    public func getPolicyStore(_ input: GetPolicyStoreInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyStoreOutput {
+    public func getPolicyStore(_ input: GetPolicyStoreInput, logger: Logger = .current) async throws -> GetPolicyStoreOutput {
         try await self.client.execute(
             operation: "GetPolicyStore", 
             path: "/", 
@@ -673,7 +673,7 @@ public struct VerifiedPermissions: AWSService {
     public func getPolicyStore(
         policyStoreId: String,
         tags: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyStoreOutput {
         let input = GetPolicyStoreInput(
             policyStoreId: policyStoreId, 
@@ -685,7 +685,7 @@ public struct VerifiedPermissions: AWSService {
     /// Retrieves details about the specified policy store alias.
     @Sendable
     @inlinable
-    public func getPolicyStoreAlias(_ input: GetPolicyStoreAliasInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyStoreAliasOutput {
+    public func getPolicyStoreAlias(_ input: GetPolicyStoreAliasInput, logger: Logger = .current) async throws -> GetPolicyStoreAliasOutput {
         try await self.client.execute(
             operation: "GetPolicyStoreAlias", 
             path: "/", 
@@ -703,7 +703,7 @@ public struct VerifiedPermissions: AWSService {
     @inlinable
     public func getPolicyStoreAlias(
         aliasName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyStoreAliasOutput {
         let input = GetPolicyStoreAliasInput(
             aliasName: aliasName
@@ -714,7 +714,7 @@ public struct VerifiedPermissions: AWSService {
     /// Retrieve the details for the specified policy template in the specified policy store.
     @Sendable
     @inlinable
-    public func getPolicyTemplate(_ input: GetPolicyTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyTemplateOutput {
+    public func getPolicyTemplate(_ input: GetPolicyTemplateInput, logger: Logger = .current) async throws -> GetPolicyTemplateOutput {
         try await self.client.execute(
             operation: "GetPolicyTemplate", 
             path: "/", 
@@ -734,7 +734,7 @@ public struct VerifiedPermissions: AWSService {
     public func getPolicyTemplate(
         policyStoreId: String,
         policyTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyTemplateOutput {
         let input = GetPolicyTemplateInput(
             policyStoreId: policyStoreId, 
@@ -746,7 +746,7 @@ public struct VerifiedPermissions: AWSService {
     /// Retrieve the details for the specified schema in the specified policy store.
     @Sendable
     @inlinable
-    public func getSchema(_ input: GetSchemaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaOutput {
+    public func getSchema(_ input: GetSchemaInput, logger: Logger = .current) async throws -> GetSchemaOutput {
         try await self.client.execute(
             operation: "GetSchema", 
             path: "/", 
@@ -764,7 +764,7 @@ public struct VerifiedPermissions: AWSService {
     @inlinable
     public func getSchema(
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaOutput {
         let input = GetSchemaInput(
             policyStoreId: policyStoreId
@@ -775,7 +775,7 @@ public struct VerifiedPermissions: AWSService {
     /// Makes an authorization decision about a service request described in the parameters. The information in the parameters can also define additional context that Verified Permissions can include in the evaluation. The request is evaluated against all matching policies in the specified policy store. The result of the decision is either Allow or Deny, along with a list of the policies that resulted in the decision.
     @Sendable
     @inlinable
-    public func isAuthorized(_ input: IsAuthorizedInput, logger: Logger = AWSClient.loggingDisabled) async throws -> IsAuthorizedOutput {
+    public func isAuthorized(_ input: IsAuthorizedInput, logger: Logger = .current) async throws -> IsAuthorizedOutput {
         try await self.client.execute(
             operation: "IsAuthorized", 
             path: "/", 
@@ -803,7 +803,7 @@ public struct VerifiedPermissions: AWSService {
         policyStoreId: String,
         principal: EntityIdentifier? = nil,
         resource: EntityIdentifier? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IsAuthorizedOutput {
         let input = IsAuthorizedInput(
             action: action, 
@@ -819,7 +819,7 @@ public struct VerifiedPermissions: AWSService {
     /// Makes an authorization decision about a service request described in the parameters. The principal in this request comes from an external identity source in the form of an identity token formatted as a JSON web token (JWT). The information in the parameters can also define additional context that Verified Permissions can include in the evaluation. The request is evaluated against all matching policies in the specified policy store. The result of the decision is either Allow or Deny, along with a list of the policies that resulted in the decision. Verified Permissions validates each token that is specified in a request by checking its expiration date and its signature.  Tokens from an identity source user continue to be usable until they expire. Token revocation and resource deletion have no effect on the validity of a token in your policy store
     @Sendable
     @inlinable
-    public func isAuthorizedWithToken(_ input: IsAuthorizedWithTokenInput, logger: Logger = AWSClient.loggingDisabled) async throws -> IsAuthorizedWithTokenOutput {
+    public func isAuthorizedWithToken(_ input: IsAuthorizedWithTokenInput, logger: Logger = .current) async throws -> IsAuthorizedWithTokenOutput {
         try await self.client.execute(
             operation: "IsAuthorizedWithToken", 
             path: "/", 
@@ -849,7 +849,7 @@ public struct VerifiedPermissions: AWSService {
         identityToken: String? = nil,
         policyStoreId: String,
         resource: EntityIdentifier? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IsAuthorizedWithTokenOutput {
         let input = IsAuthorizedWithTokenInput(
             accessToken: accessToken, 
@@ -866,7 +866,7 @@ public struct VerifiedPermissions: AWSService {
     /// Returns a paginated list of all of the identity sources defined in the specified policy store.
     @Sendable
     @inlinable
-    public func listIdentitySources(_ input: ListIdentitySourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentitySourcesOutput {
+    public func listIdentitySources(_ input: ListIdentitySourcesInput, logger: Logger = .current) async throws -> ListIdentitySourcesOutput {
         try await self.client.execute(
             operation: "ListIdentitySources", 
             path: "/", 
@@ -890,7 +890,7 @@ public struct VerifiedPermissions: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentitySourcesOutput {
         let input = ListIdentitySourcesInput(
             filters: filters, 
@@ -904,7 +904,7 @@ public struct VerifiedPermissions: AWSService {
     /// Returns a paginated list of all policies stored in the specified policy store.
     @Sendable
     @inlinable
-    public func listPolicies(_ input: ListPoliciesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoliciesOutput {
+    public func listPolicies(_ input: ListPoliciesInput, logger: Logger = .current) async throws -> ListPoliciesOutput {
         try await self.client.execute(
             operation: "ListPolicies", 
             path: "/", 
@@ -928,7 +928,7 @@ public struct VerifiedPermissions: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoliciesOutput {
         let input = ListPoliciesInput(
             filter: filter, 
@@ -942,7 +942,7 @@ public struct VerifiedPermissions: AWSService {
     /// Returns a paginated list of all policy store aliases in the calling Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listPolicyStoreAliases(_ input: ListPolicyStoreAliasesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyStoreAliasesOutput {
+    public func listPolicyStoreAliases(_ input: ListPolicyStoreAliasesInput, logger: Logger = .current) async throws -> ListPolicyStoreAliasesOutput {
         try await self.client.execute(
             operation: "ListPolicyStoreAliases", 
             path: "/", 
@@ -964,7 +964,7 @@ public struct VerifiedPermissions: AWSService {
         filter: PolicyStoreAliasFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyStoreAliasesOutput {
         let input = ListPolicyStoreAliasesInput(
             filter: filter, 
@@ -977,7 +977,7 @@ public struct VerifiedPermissions: AWSService {
     /// Returns a paginated list of all policy stores in the calling Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listPolicyStores(_ input: ListPolicyStoresInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyStoresOutput {
+    public func listPolicyStores(_ input: ListPolicyStoresInput, logger: Logger = .current) async throws -> ListPolicyStoresOutput {
         try await self.client.execute(
             operation: "ListPolicyStores", 
             path: "/", 
@@ -997,7 +997,7 @@ public struct VerifiedPermissions: AWSService {
     public func listPolicyStores(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyStoresOutput {
         let input = ListPolicyStoresInput(
             maxResults: maxResults, 
@@ -1009,7 +1009,7 @@ public struct VerifiedPermissions: AWSService {
     /// Returns a paginated list of all policy templates in the specified policy store.
     @Sendable
     @inlinable
-    public func listPolicyTemplates(_ input: ListPolicyTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyTemplatesOutput {
+    public func listPolicyTemplates(_ input: ListPolicyTemplatesInput, logger: Logger = .current) async throws -> ListPolicyTemplatesOutput {
         try await self.client.execute(
             operation: "ListPolicyTemplates", 
             path: "/", 
@@ -1031,7 +1031,7 @@ public struct VerifiedPermissions: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyTemplatesOutput {
         let input = ListPolicyTemplatesInput(
             maxResults: maxResults, 
@@ -1044,7 +1044,7 @@ public struct VerifiedPermissions: AWSService {
     /// Returns the tags associated with the specified Amazon Verified Permissions resource. In Verified Permissions, policy stores can be tagged.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1062,7 +1062,7 @@ public struct VerifiedPermissions: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -1073,7 +1073,7 @@ public struct VerifiedPermissions: AWSService {
     /// Creates or updates the policy schema in the specified policy store. The schema is used to validate any Cedar policies and policy templates submitted to the policy store. Any changes to the schema validate only policies and templates submitted after the schema change. Existing policies and templates are not re-evaluated against the changed schema. If you later update a policy, then it is evaluated against the new schema at that time.  Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func putSchema(_ input: PutSchemaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSchemaOutput {
+    public func putSchema(_ input: PutSchemaInput, logger: Logger = .current) async throws -> PutSchemaOutput {
         try await self.client.execute(
             operation: "PutSchema", 
             path: "/", 
@@ -1093,7 +1093,7 @@ public struct VerifiedPermissions: AWSService {
     public func putSchema(
         definition: SchemaDefinition,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSchemaOutput {
         let input = PutSchemaInput(
             definition: definition, 
@@ -1105,7 +1105,7 @@ public struct VerifiedPermissions: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified Amazon Verified Permissions resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In Verified Permissions, policy stores can be tagged. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the TagResource action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag. You can associate as many as 50 tags with a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1125,7 +1125,7 @@ public struct VerifiedPermissions: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -1137,7 +1137,7 @@ public struct VerifiedPermissions: AWSService {
     /// Removes one or more tags from the specified Amazon Verified Permissions resource. In Verified Permissions, policy stores can be tagged.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1157,7 +1157,7 @@ public struct VerifiedPermissions: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1169,7 +1169,7 @@ public struct VerifiedPermissions: AWSService {
     /// Updates the specified identity source to use a new identity provider (IdP), or to change the mapping of identities from the IdP to a different principal entity type.  Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func updateIdentitySource(_ input: UpdateIdentitySourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIdentitySourceOutput {
+    public func updateIdentitySource(_ input: UpdateIdentitySourceInput, logger: Logger = .current) async throws -> UpdateIdentitySourceOutput {
         try await self.client.execute(
             operation: "UpdateIdentitySource", 
             path: "/", 
@@ -1193,7 +1193,7 @@ public struct VerifiedPermissions: AWSService {
         policyStoreId: String,
         principalEntityType: String? = nil,
         updateConfiguration: UpdateConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIdentitySourceOutput {
         let input = UpdateIdentitySourceInput(
             identitySourceId: identitySourceId, 
@@ -1207,7 +1207,7 @@ public struct VerifiedPermissions: AWSService {
     /// Modifies a Cedar static policy in the specified policy store. You can change only certain elements of the UpdatePolicyDefinition parameter. You can directly update only static policies. To change a template-linked policy, you must update the template instead, using UpdatePolicyTemplate.    If policy validation is enabled in the policy store, then updating a static policy causes Verified Permissions to validate the policy against the schema in the policy store. If the updated static policy doesn't pass validation, the operation fails and the update isn't stored.   When you edit a static policy, you can change only certain elements of a static policy:   The action referenced by the policy.    A condition clause, such as when and unless.    You can't change these elements of a static policy:    Changing a policy from a static policy to a template-linked policy.    Changing the effect of a static policy from permit or forbid.    The principal referenced by a static policy.    The resource referenced by a static policy.      To update a template-linked policy, you must update the template instead.      Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func updatePolicy(_ input: UpdatePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePolicyOutput {
+    public func updatePolicy(_ input: UpdatePolicyInput, logger: Logger = .current) async throws -> UpdatePolicyOutput {
         try await self.client.execute(
             operation: "UpdatePolicy", 
             path: "/", 
@@ -1231,7 +1231,7 @@ public struct VerifiedPermissions: AWSService {
         name: String? = nil,
         policyId: String,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePolicyOutput {
         let input = UpdatePolicyInput(
             definition: definition, 
@@ -1245,7 +1245,7 @@ public struct VerifiedPermissions: AWSService {
     /// Modifies the validation setting for a policy store.  Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func updatePolicyStore(_ input: UpdatePolicyStoreInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePolicyStoreOutput {
+    public func updatePolicyStore(_ input: UpdatePolicyStoreInput, logger: Logger = .current) async throws -> UpdatePolicyStoreOutput {
         try await self.client.execute(
             operation: "UpdatePolicyStore", 
             path: "/", 
@@ -1269,7 +1269,7 @@ public struct VerifiedPermissions: AWSService {
         description: String? = nil,
         policyStoreId: String,
         validationSettings: ValidationSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePolicyStoreOutput {
         let input = UpdatePolicyStoreInput(
             deletionProtection: deletionProtection, 
@@ -1283,7 +1283,7 @@ public struct VerifiedPermissions: AWSService {
     /// Updates the specified policy template. You can update only the description and the some elements of the policyBody.   Changes you make to the policy template content are immediately (within the constraints of eventual consistency) reflected in authorization decisions that involve all template-linked policies instantiated from this template.   Verified Permissions is  eventually consistent . It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.
     @Sendable
     @inlinable
-    public func updatePolicyTemplate(_ input: UpdatePolicyTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePolicyTemplateOutput {
+    public func updatePolicyTemplate(_ input: UpdatePolicyTemplateInput, logger: Logger = .current) async throws -> UpdatePolicyTemplateOutput {
         try await self.client.execute(
             operation: "UpdatePolicyTemplate", 
             path: "/", 
@@ -1309,7 +1309,7 @@ public struct VerifiedPermissions: AWSService {
         policyStoreId: String,
         policyTemplateId: String,
         statement: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePolicyTemplateOutput {
         let input = UpdatePolicyTemplateInput(
             description: description, 
@@ -1343,7 +1343,7 @@ extension VerifiedPermissions {
     @inlinable
     public func listIdentitySourcesPaginator(
         _ input: ListIdentitySourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdentitySourcesInput, ListIdentitySourcesOutput> {
         return .init(
             input: input,
@@ -1365,7 +1365,7 @@ extension VerifiedPermissions {
         filters: [IdentitySourceFilter]? = nil,
         maxResults: Int? = nil,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdentitySourcesInput, ListIdentitySourcesOutput> {
         let input = ListIdentitySourcesInput(
             filters: filters, 
@@ -1383,7 +1383,7 @@ extension VerifiedPermissions {
     @inlinable
     public func listPoliciesPaginator(
         _ input: ListPoliciesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPoliciesInput, ListPoliciesOutput> {
         return .init(
             input: input,
@@ -1405,7 +1405,7 @@ extension VerifiedPermissions {
         filter: PolicyFilter? = nil,
         maxResults: Int? = nil,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPoliciesInput, ListPoliciesOutput> {
         let input = ListPoliciesInput(
             filter: filter, 
@@ -1423,7 +1423,7 @@ extension VerifiedPermissions {
     @inlinable
     public func listPolicyStoreAliasesPaginator(
         _ input: ListPolicyStoreAliasesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyStoreAliasesInput, ListPolicyStoreAliasesOutput> {
         return .init(
             input: input,
@@ -1443,7 +1443,7 @@ extension VerifiedPermissions {
     public func listPolicyStoreAliasesPaginator(
         filter: PolicyStoreAliasFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyStoreAliasesInput, ListPolicyStoreAliasesOutput> {
         let input = ListPolicyStoreAliasesInput(
             filter: filter, 
@@ -1460,7 +1460,7 @@ extension VerifiedPermissions {
     @inlinable
     public func listPolicyStoresPaginator(
         _ input: ListPolicyStoresInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyStoresInput, ListPolicyStoresOutput> {
         return .init(
             input: input,
@@ -1478,7 +1478,7 @@ extension VerifiedPermissions {
     @inlinable
     public func listPolicyStoresPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyStoresInput, ListPolicyStoresOutput> {
         let input = ListPolicyStoresInput(
             maxResults: maxResults
@@ -1494,7 +1494,7 @@ extension VerifiedPermissions {
     @inlinable
     public func listPolicyTemplatesPaginator(
         _ input: ListPolicyTemplatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyTemplatesInput, ListPolicyTemplatesOutput> {
         return .init(
             input: input,
@@ -1514,7 +1514,7 @@ extension VerifiedPermissions {
     public func listPolicyTemplatesPaginator(
         maxResults: Int? = nil,
         policyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyTemplatesInput, ListPolicyTemplatesOutput> {
         let input = ListPolicyTemplatesInput(
             maxResults: maxResults, 

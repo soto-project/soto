@@ -130,7 +130,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// 			registered to your account.
     @Sendable
     @inlinable
-    public func deregisterSubscriptionProvider(_ input: DeregisterSubscriptionProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterSubscriptionProviderResponse {
+    public func deregisterSubscriptionProvider(_ input: DeregisterSubscriptionProviderRequest, logger: Logger = .current) async throws -> DeregisterSubscriptionProviderResponse {
         try await self.client.execute(
             operation: "DeregisterSubscriptionProvider", 
             path: "/subscription/DeregisterSubscriptionProvider", 
@@ -149,7 +149,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     @inlinable
     public func deregisterSubscriptionProvider(
         subscriptionProviderArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterSubscriptionProviderResponse {
         let input = DeregisterSubscriptionProviderRequest(
             subscriptionProviderArn: subscriptionProviderArn
@@ -160,7 +160,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// Get details for a Bring Your Own License (BYOL) subscription that's registered to your account.
     @Sendable
     @inlinable
-    public func getRegisteredSubscriptionProvider(_ input: GetRegisteredSubscriptionProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegisteredSubscriptionProviderResponse {
+    public func getRegisteredSubscriptionProvider(_ input: GetRegisteredSubscriptionProviderRequest, logger: Logger = .current) async throws -> GetRegisteredSubscriptionProviderResponse {
         try await self.client.execute(
             operation: "GetRegisteredSubscriptionProvider", 
             path: "/subscription/GetRegisteredSubscriptionProvider", 
@@ -178,7 +178,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     @inlinable
     public func getRegisteredSubscriptionProvider(
         subscriptionProviderArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegisteredSubscriptionProviderResponse {
         let input = GetRegisteredSubscriptionProviderRequest(
             subscriptionProviderArn: subscriptionProviderArn
@@ -189,7 +189,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// Lists the Linux subscriptions service settings for your account.
     @Sendable
     @inlinable
-    public func getServiceSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceSettingsResponse {
+    public func getServiceSettings(logger: Logger = .current) async throws -> GetServiceSettingsResponse {
         try await self.client.execute(
             operation: "GetServiceSettings", 
             path: "/subscription/GetServiceSettings", 
@@ -202,7 +202,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// Lists the running Amazon EC2 instances that were discovered with commercial Linux subscriptions.
     @Sendable
     @inlinable
-    public func listLinuxSubscriptionInstances(_ input: ListLinuxSubscriptionInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLinuxSubscriptionInstancesResponse {
+    public func listLinuxSubscriptionInstances(_ input: ListLinuxSubscriptionInstancesRequest, logger: Logger = .current) async throws -> ListLinuxSubscriptionInstancesResponse {
         try await self.client.execute(
             operation: "ListLinuxSubscriptionInstances", 
             path: "/subscription/ListLinuxSubscriptionInstances", 
@@ -224,7 +224,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLinuxSubscriptionInstancesResponse {
         let input = ListLinuxSubscriptionInstancesRequest(
             filters: filters, 
@@ -237,7 +237,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// Lists the Linux subscriptions that have been discovered. If you have linked your organization, the returned results will include data aggregated across your accounts in Organizations.
     @Sendable
     @inlinable
-    public func listLinuxSubscriptions(_ input: ListLinuxSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLinuxSubscriptionsResponse {
+    public func listLinuxSubscriptions(_ input: ListLinuxSubscriptionsRequest, logger: Logger = .current) async throws -> ListLinuxSubscriptionsResponse {
         try await self.client.execute(
             operation: "ListLinuxSubscriptions", 
             path: "/subscription/ListLinuxSubscriptions", 
@@ -259,7 +259,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLinuxSubscriptionsResponse {
         let input = ListLinuxSubscriptionsRequest(
             filters: filters, 
@@ -272,7 +272,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// List Bring Your Own License (BYOL) subscription registration resources for your account.
     @Sendable
     @inlinable
-    public func listRegisteredSubscriptionProviders(_ input: ListRegisteredSubscriptionProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegisteredSubscriptionProvidersResponse {
+    public func listRegisteredSubscriptionProviders(_ input: ListRegisteredSubscriptionProvidersRequest, logger: Logger = .current) async throws -> ListRegisteredSubscriptionProvidersResponse {
         try await self.client.execute(
             operation: "ListRegisteredSubscriptionProviders", 
             path: "/subscription/ListRegisteredSubscriptionProviders", 
@@ -294,7 +294,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         subscriptionProviderSources: [SubscriptionProviderSource]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegisteredSubscriptionProvidersResponse {
         let input = ListRegisteredSubscriptionProvidersRequest(
             maxResults: maxResults, 
@@ -308,7 +308,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// 			specified Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -327,7 +327,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -338,7 +338,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// Register the supported third-party subscription provider for your Bring Your Own License (BYOL) subscription.
     @Sendable
     @inlinable
-    public func registerSubscriptionProvider(_ input: RegisterSubscriptionProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterSubscriptionProviderResponse {
+    public func registerSubscriptionProvider(_ input: RegisterSubscriptionProviderRequest, logger: Logger = .current) async throws -> RegisterSubscriptionProviderResponse {
         try await self.client.execute(
             operation: "RegisterSubscriptionProvider", 
             path: "/subscription/RegisterSubscriptionProvider", 
@@ -360,7 +360,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
         secretArn: String,
         subscriptionProviderSource: SubscriptionProviderSource,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterSubscriptionProviderResponse {
         let input = RegisterSubscriptionProviderRequest(
             secretArn: secretArn, 
@@ -373,7 +373,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// Add metadata tags to the specified Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -393,7 +393,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -405,7 +405,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// Remove one or more metadata tag from the specified Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -425,7 +425,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -437,7 +437,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
     /// Updates the service settings for Linux subscriptions.
     @Sendable
     @inlinable
-    public func updateServiceSettings(_ input: UpdateServiceSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceSettingsResponse {
+    public func updateServiceSettings(_ input: UpdateServiceSettingsRequest, logger: Logger = .current) async throws -> UpdateServiceSettingsResponse {
         try await self.client.execute(
             operation: "UpdateServiceSettings", 
             path: "/subscription/UpdateServiceSettings", 
@@ -459,7 +459,7 @@ public struct LicenseManagerLinuxSubscriptions: AWSService {
         allowUpdate: Bool? = nil,
         linuxSubscriptionsDiscovery: LinuxSubscriptionsDiscovery,
         linuxSubscriptionsDiscoverySettings: LinuxSubscriptionsDiscoverySettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceSettingsResponse {
         let input = UpdateServiceSettingsRequest(
             allowUpdate: allowUpdate, 
@@ -491,7 +491,7 @@ extension LicenseManagerLinuxSubscriptions {
     @inlinable
     public func listLinuxSubscriptionInstancesPaginator(
         _ input: ListLinuxSubscriptionInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLinuxSubscriptionInstancesRequest, ListLinuxSubscriptionInstancesResponse> {
         return .init(
             input: input,
@@ -511,7 +511,7 @@ extension LicenseManagerLinuxSubscriptions {
     public func listLinuxSubscriptionInstancesPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLinuxSubscriptionInstancesRequest, ListLinuxSubscriptionInstancesResponse> {
         let input = ListLinuxSubscriptionInstancesRequest(
             filters: filters, 
@@ -528,7 +528,7 @@ extension LicenseManagerLinuxSubscriptions {
     @inlinable
     public func listLinuxSubscriptionsPaginator(
         _ input: ListLinuxSubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLinuxSubscriptionsRequest, ListLinuxSubscriptionsResponse> {
         return .init(
             input: input,
@@ -548,7 +548,7 @@ extension LicenseManagerLinuxSubscriptions {
     public func listLinuxSubscriptionsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLinuxSubscriptionsRequest, ListLinuxSubscriptionsResponse> {
         let input = ListLinuxSubscriptionsRequest(
             filters: filters, 
@@ -565,7 +565,7 @@ extension LicenseManagerLinuxSubscriptions {
     @inlinable
     public func listRegisteredSubscriptionProvidersPaginator(
         _ input: ListRegisteredSubscriptionProvidersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegisteredSubscriptionProvidersRequest, ListRegisteredSubscriptionProvidersResponse> {
         return .init(
             input: input,
@@ -585,7 +585,7 @@ extension LicenseManagerLinuxSubscriptions {
     public func listRegisteredSubscriptionProvidersPaginator(
         maxResults: Int? = nil,
         subscriptionProviderSources: [SubscriptionProviderSource]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegisteredSubscriptionProvidersRequest, ListRegisteredSubscriptionProvidersResponse> {
         let input = ListRegisteredSubscriptionProvidersRequest(
             maxResults: maxResults, 

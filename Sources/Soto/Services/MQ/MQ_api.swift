@@ -131,7 +131,7 @@ public struct MQ: AWSService {
     /// Creates a broker. Note: This API is asynchronous. To create a broker, you must either use the AmazonMQFullAccess IAM policy or include the following EC2 permissions in your IAM policy. ec2:CreateNetworkInterface This permission is required to allow Amazon MQ to create an elastic network interface (ENI) on behalf of your account. ec2:CreateNetworkInterfacePermission This permission is required to attach the ENI to the broker instance. ec2:DeleteNetworkInterface ec2:DeleteNetworkInterfacePermission ec2:DetachNetworkInterface ec2:DescribeInternetGateways ec2:DescribeNetworkInterfaces ec2:DescribeNetworkInterfacePermissions ec2:DescribeRouteTables ec2:DescribeSecurityGroups ec2:DescribeSubnets ec2:DescribeVpcs For more information, see Create an IAM User and Get Your Amazon Web Services Credentials and Never Modify or Delete the Amazon MQ Elastic Network Interface in the Amazon MQ Developer Guide.
     @Sendable
     @inlinable
-    public func createBroker(_ input: CreateBrokerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBrokerResponse {
+    public func createBroker(_ input: CreateBrokerRequest, logger: Logger = .current) async throws -> CreateBrokerResponse {
         try await self.client.execute(
             operation: "CreateBroker", 
             path: "/v1/brokers", 
@@ -191,7 +191,7 @@ public struct MQ: AWSService {
         subnetIds: [String]? = nil,
         tags: [String: String]? = nil,
         users: [User]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBrokerResponse {
         let input = CreateBrokerRequest(
             authenticationStrategy: authenticationStrategy, 
@@ -223,7 +223,7 @@ public struct MQ: AWSService {
     /// Creates a new configuration for the specified configuration name. Amazon MQ uses the default configuration (the engine type and version).
     @Sendable
     @inlinable
-    public func createConfiguration(_ input: CreateConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationResponse {
+    public func createConfiguration(_ input: CreateConfigurationRequest, logger: Logger = .current) async throws -> CreateConfigurationResponse {
         try await self.client.execute(
             operation: "CreateConfiguration", 
             path: "/v1/configurations", 
@@ -249,7 +249,7 @@ public struct MQ: AWSService {
         engineVersion: String? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationResponse {
         let input = CreateConfigurationRequest(
             authenticationStrategy: authenticationStrategy, 
@@ -264,7 +264,7 @@ public struct MQ: AWSService {
     /// Add a tag to a resource.
     @Sendable
     @inlinable
-    public func createTags(_ input: CreateTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createTags(_ input: CreateTagsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateTags", 
             path: "/v1/tags/{ResourceArn}", 
@@ -284,7 +284,7 @@ public struct MQ: AWSService {
     public func createTags(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateTagsRequest(
             resourceArn: resourceArn, 
@@ -296,7 +296,7 @@ public struct MQ: AWSService {
     /// Creates an ActiveMQ user. Do not add personally identifiable information (PII) or other confidential or sensitive information in broker usernames. Broker usernames are accessible to other Amazon Web Services services, including CloudWatch Logs. Broker usernames are not intended to be used for private or sensitive data.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/v1/brokers/{BrokerId}/users/{Username}", 
@@ -324,7 +324,7 @@ public struct MQ: AWSService {
         password: String? = nil,
         replicationUser: Bool? = nil,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             brokerId: brokerId, 
@@ -340,7 +340,7 @@ public struct MQ: AWSService {
     /// Deletes a broker. Note: This API is asynchronous.
     @Sendable
     @inlinable
-    public func deleteBroker(_ input: DeleteBrokerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBrokerResponse {
+    public func deleteBroker(_ input: DeleteBrokerRequest, logger: Logger = .current) async throws -> DeleteBrokerResponse {
         try await self.client.execute(
             operation: "DeleteBroker", 
             path: "/v1/brokers/{BrokerId}", 
@@ -358,7 +358,7 @@ public struct MQ: AWSService {
     @inlinable
     public func deleteBroker(
         brokerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBrokerResponse {
         let input = DeleteBrokerRequest(
             brokerId: brokerId
@@ -369,7 +369,7 @@ public struct MQ: AWSService {
     /// Deletes the specified configuration.
     @Sendable
     @inlinable
-    public func deleteConfiguration(_ input: DeleteConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationResponse {
+    public func deleteConfiguration(_ input: DeleteConfigurationRequest, logger: Logger = .current) async throws -> DeleteConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteConfiguration", 
             path: "/v1/configurations/{ConfigurationId}", 
@@ -387,7 +387,7 @@ public struct MQ: AWSService {
     @inlinable
     public func deleteConfiguration(
         configurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationResponse {
         let input = DeleteConfigurationRequest(
             configurationId: configurationId
@@ -398,7 +398,7 @@ public struct MQ: AWSService {
     /// Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func deleteTags(_ input: DeleteTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTags(_ input: DeleteTagsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTags", 
             path: "/v1/tags/{ResourceArn}", 
@@ -418,7 +418,7 @@ public struct MQ: AWSService {
     public func deleteTags(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTagsRequest(
             resourceArn: resourceArn, 
@@ -430,7 +430,7 @@ public struct MQ: AWSService {
     /// Deletes an ActiveMQ user.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserResponse {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws -> DeleteUserResponse {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/v1/brokers/{BrokerId}/users/{Username}", 
@@ -450,7 +450,7 @@ public struct MQ: AWSService {
     public func deleteUser(
         brokerId: String,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserResponse {
         let input = DeleteUserRequest(
             brokerId: brokerId, 
@@ -462,7 +462,7 @@ public struct MQ: AWSService {
     /// Returns information about the specified broker.
     @Sendable
     @inlinable
-    public func describeBroker(_ input: DescribeBrokerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBrokerResponse {
+    public func describeBroker(_ input: DescribeBrokerRequest, logger: Logger = .current) async throws -> DescribeBrokerResponse {
         try await self.client.execute(
             operation: "DescribeBroker", 
             path: "/v1/brokers/{BrokerId}", 
@@ -480,7 +480,7 @@ public struct MQ: AWSService {
     @inlinable
     public func describeBroker(
         brokerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBrokerResponse {
         let input = DescribeBrokerRequest(
             brokerId: brokerId
@@ -491,7 +491,7 @@ public struct MQ: AWSService {
     /// Describe available engine types and versions.
     @Sendable
     @inlinable
-    public func describeBrokerEngineTypes(_ input: DescribeBrokerEngineTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBrokerEngineTypesResponse {
+    public func describeBrokerEngineTypes(_ input: DescribeBrokerEngineTypesRequest, logger: Logger = .current) async throws -> DescribeBrokerEngineTypesResponse {
         try await self.client.execute(
             operation: "DescribeBrokerEngineTypes", 
             path: "/v1/broker-engine-types", 
@@ -513,7 +513,7 @@ public struct MQ: AWSService {
         engineType: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBrokerEngineTypesResponse {
         let input = DescribeBrokerEngineTypesRequest(
             engineType: engineType, 
@@ -526,7 +526,7 @@ public struct MQ: AWSService {
     /// Describe available broker instance options.
     @Sendable
     @inlinable
-    public func describeBrokerInstanceOptions(_ input: DescribeBrokerInstanceOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBrokerInstanceOptionsResponse {
+    public func describeBrokerInstanceOptions(_ input: DescribeBrokerInstanceOptionsRequest, logger: Logger = .current) async throws -> DescribeBrokerInstanceOptionsResponse {
         try await self.client.execute(
             operation: "DescribeBrokerInstanceOptions", 
             path: "/v1/broker-instance-options", 
@@ -552,7 +552,7 @@ public struct MQ: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         storageType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBrokerInstanceOptionsResponse {
         let input = DescribeBrokerInstanceOptionsRequest(
             engineType: engineType, 
@@ -567,7 +567,7 @@ public struct MQ: AWSService {
     /// Returns information about the specified configuration.
     @Sendable
     @inlinable
-    public func describeConfiguration(_ input: DescribeConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationResponse {
+    public func describeConfiguration(_ input: DescribeConfigurationRequest, logger: Logger = .current) async throws -> DescribeConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeConfiguration", 
             path: "/v1/configurations/{ConfigurationId}", 
@@ -585,7 +585,7 @@ public struct MQ: AWSService {
     @inlinable
     public func describeConfiguration(
         configurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationResponse {
         let input = DescribeConfigurationRequest(
             configurationId: configurationId
@@ -596,7 +596,7 @@ public struct MQ: AWSService {
     /// Returns the specified configuration revision for the specified configuration.
     @Sendable
     @inlinable
-    public func describeConfigurationRevision(_ input: DescribeConfigurationRevisionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationRevisionResponse {
+    public func describeConfigurationRevision(_ input: DescribeConfigurationRevisionRequest, logger: Logger = .current) async throws -> DescribeConfigurationRevisionResponse {
         try await self.client.execute(
             operation: "DescribeConfigurationRevision", 
             path: "/v1/configurations/{ConfigurationId}/revisions/{ConfigurationRevision}", 
@@ -616,7 +616,7 @@ public struct MQ: AWSService {
     public func describeConfigurationRevision(
         configurationId: String,
         configurationRevision: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationRevisionResponse {
         let input = DescribeConfigurationRevisionRequest(
             configurationId: configurationId, 
@@ -628,7 +628,7 @@ public struct MQ: AWSService {
     /// Returns the resources shared to a broker.
     @Sendable
     @inlinable
-    public func describeSharedResources(_ input: DescribeSharedResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSharedResourcesResponse {
+    public func describeSharedResources(_ input: DescribeSharedResourcesRequest, logger: Logger = .current) async throws -> DescribeSharedResourcesResponse {
         try await self.client.execute(
             operation: "DescribeSharedResources", 
             path: "/v1/brokers/{BrokerId}/shared-resources", 
@@ -650,7 +650,7 @@ public struct MQ: AWSService {
         brokerId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSharedResourcesResponse {
         let input = DescribeSharedResourcesRequest(
             brokerId: brokerId, 
@@ -663,7 +663,7 @@ public struct MQ: AWSService {
     /// Returns information about an ActiveMQ user.
     @Sendable
     @inlinable
-    public func describeUser(_ input: DescribeUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserResponse {
+    public func describeUser(_ input: DescribeUserRequest, logger: Logger = .current) async throws -> DescribeUserResponse {
         try await self.client.execute(
             operation: "DescribeUser", 
             path: "/v1/brokers/{BrokerId}/users/{Username}", 
@@ -683,7 +683,7 @@ public struct MQ: AWSService {
     public func describeUser(
         brokerId: String,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserResponse {
         let input = DescribeUserRequest(
             brokerId: brokerId, 
@@ -695,7 +695,7 @@ public struct MQ: AWSService {
     /// Returns a list of all brokers.
     @Sendable
     @inlinable
-    public func listBrokers(_ input: ListBrokersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBrokersResponse {
+    public func listBrokers(_ input: ListBrokersRequest, logger: Logger = .current) async throws -> ListBrokersResponse {
         try await self.client.execute(
             operation: "ListBrokers", 
             path: "/v1/brokers", 
@@ -715,7 +715,7 @@ public struct MQ: AWSService {
     public func listBrokers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBrokersResponse {
         let input = ListBrokersRequest(
             maxResults: maxResults, 
@@ -727,7 +727,7 @@ public struct MQ: AWSService {
     /// Returns a list of all revisions for the specified configuration.
     @Sendable
     @inlinable
-    public func listConfigurationRevisions(_ input: ListConfigurationRevisionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationRevisionsResponse {
+    public func listConfigurationRevisions(_ input: ListConfigurationRevisionsRequest, logger: Logger = .current) async throws -> ListConfigurationRevisionsResponse {
         try await self.client.execute(
             operation: "ListConfigurationRevisions", 
             path: "/v1/configurations/{ConfigurationId}/revisions", 
@@ -749,7 +749,7 @@ public struct MQ: AWSService {
         configurationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationRevisionsResponse {
         let input = ListConfigurationRevisionsRequest(
             configurationId: configurationId, 
@@ -762,7 +762,7 @@ public struct MQ: AWSService {
     /// Returns a list of all configurations.
     @Sendable
     @inlinable
-    public func listConfigurations(_ input: ListConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationsResponse {
+    public func listConfigurations(_ input: ListConfigurationsRequest, logger: Logger = .current) async throws -> ListConfigurationsResponse {
         try await self.client.execute(
             operation: "ListConfigurations", 
             path: "/v1/configurations", 
@@ -782,7 +782,7 @@ public struct MQ: AWSService {
     public func listConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationsResponse {
         let input = ListConfigurationsRequest(
             maxResults: maxResults, 
@@ -794,7 +794,7 @@ public struct MQ: AWSService {
     /// Lists tags for a resource.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/v1/tags/{ResourceArn}", 
@@ -812,7 +812,7 @@ public struct MQ: AWSService {
     @inlinable
     public func listTags(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             resourceArn: resourceArn
@@ -823,7 +823,7 @@ public struct MQ: AWSService {
     /// Returns a list of all ActiveMQ users.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/v1/brokers/{BrokerId}/users", 
@@ -845,7 +845,7 @@ public struct MQ: AWSService {
         brokerId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             brokerId: brokerId, 
@@ -858,7 +858,7 @@ public struct MQ: AWSService {
     /// Promotes a data replication replica broker to the primary broker role.
     @Sendable
     @inlinable
-    public func promote(_ input: PromoteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PromoteResponse {
+    public func promote(_ input: PromoteRequest, logger: Logger = .current) async throws -> PromoteResponse {
         try await self.client.execute(
             operation: "Promote", 
             path: "/v1/brokers/{BrokerId}/promote", 
@@ -878,7 +878,7 @@ public struct MQ: AWSService {
     public func promote(
         brokerId: String,
         mode: PromoteMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PromoteResponse {
         let input = PromoteRequest(
             brokerId: brokerId, 
@@ -890,7 +890,7 @@ public struct MQ: AWSService {
     /// Reboots a broker. Note: This API is asynchronous.
     @Sendable
     @inlinable
-    public func rebootBroker(_ input: RebootBrokerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootBrokerResponse {
+    public func rebootBroker(_ input: RebootBrokerRequest, logger: Logger = .current) async throws -> RebootBrokerResponse {
         try await self.client.execute(
             operation: "RebootBroker", 
             path: "/v1/brokers/{BrokerId}/reboot", 
@@ -908,7 +908,7 @@ public struct MQ: AWSService {
     @inlinable
     public func rebootBroker(
         brokerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootBrokerResponse {
         let input = RebootBrokerRequest(
             brokerId: brokerId
@@ -919,7 +919,7 @@ public struct MQ: AWSService {
     /// Adds a pending configuration change to a broker.
     @Sendable
     @inlinable
-    public func updateBroker(_ input: UpdateBrokerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBrokerResponse {
+    public func updateBroker(_ input: UpdateBrokerRequest, logger: Logger = .current) async throws -> UpdateBrokerResponse {
         try await self.client.execute(
             operation: "UpdateBroker", 
             path: "/v1/brokers/{BrokerId}", 
@@ -961,7 +961,7 @@ public struct MQ: AWSService {
         resourceShareArns: [String]? = nil,
         securityGroups: [String]? = nil,
         storageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBrokerResponse {
         let input = UpdateBrokerRequest(
             authenticationStrategy: authenticationStrategy, 
@@ -984,7 +984,7 @@ public struct MQ: AWSService {
     /// Updates the specified configuration.
     @Sendable
     @inlinable
-    public func updateConfiguration(_ input: UpdateConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationResponse {
+    public func updateConfiguration(_ input: UpdateConfigurationRequest, logger: Logger = .current) async throws -> UpdateConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateConfiguration", 
             path: "/v1/configurations/{ConfigurationId}", 
@@ -1006,7 +1006,7 @@ public struct MQ: AWSService {
         configurationId: String,
         data: String? = nil,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationResponse {
         let input = UpdateConfigurationRequest(
             configurationId: configurationId, 
@@ -1019,7 +1019,7 @@ public struct MQ: AWSService {
     /// Updates the information for an ActiveMQ user.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/v1/brokers/{BrokerId}/users/{Username}", 
@@ -1047,7 +1047,7 @@ public struct MQ: AWSService {
         password: String? = nil,
         replicationUser: Bool? = nil,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             brokerId: brokerId, 
@@ -1082,7 +1082,7 @@ extension MQ {
     @inlinable
     public func describeSharedResourcesPaginator(
         _ input: DescribeSharedResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSharedResourcesRequest, DescribeSharedResourcesResponse> {
         return .init(
             input: input,
@@ -1102,7 +1102,7 @@ extension MQ {
     public func describeSharedResourcesPaginator(
         brokerId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSharedResourcesRequest, DescribeSharedResourcesResponse> {
         let input = DescribeSharedResourcesRequest(
             brokerId: brokerId, 
@@ -1119,7 +1119,7 @@ extension MQ {
     @inlinable
     public func listBrokersPaginator(
         _ input: ListBrokersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBrokersRequest, ListBrokersResponse> {
         return .init(
             input: input,
@@ -1137,7 +1137,7 @@ extension MQ {
     @inlinable
     public func listBrokersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBrokersRequest, ListBrokersResponse> {
         let input = ListBrokersRequest(
             maxResults: maxResults

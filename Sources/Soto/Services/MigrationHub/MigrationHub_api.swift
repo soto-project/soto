@@ -121,7 +121,7 @@ public struct MigrationHub: AWSService {
     /// Associates a created artifact of an AWS cloud resource, the target receiving the migration, with the migration task performed by a migration tool. This API has the following traits:   Migration tools can call the AssociateCreatedArtifact operation to indicate which AWS artifact is associated with a migration task.   The created artifact name must be provided in ARN (Amazon Resource Name) format which will contain information about type and region; for example: arn:aws:ec2:us-east-1:488216288981:image/ami-6d0ba87b.   Examples of the AWS resource behind the created artifact are, AMI's, EC2 instance, or DMS endpoint, etc.
     @Sendable
     @inlinable
-    public func associateCreatedArtifact(_ input: AssociateCreatedArtifactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateCreatedArtifactResult {
+    public func associateCreatedArtifact(_ input: AssociateCreatedArtifactRequest, logger: Logger = .current) async throws -> AssociateCreatedArtifactResult {
         try await self.client.execute(
             operation: "AssociateCreatedArtifact", 
             path: "/", 
@@ -145,7 +145,7 @@ public struct MigrationHub: AWSService {
         dryRun: Bool? = nil,
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateCreatedArtifactResult {
         let input = AssociateCreatedArtifactRequest(
             createdArtifact: createdArtifact, 
@@ -159,7 +159,7 @@ public struct MigrationHub: AWSService {
     /// Associates a discovered resource ID from Application Discovery Service with a migration task.
     @Sendable
     @inlinable
-    public func associateDiscoveredResource(_ input: AssociateDiscoveredResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateDiscoveredResourceResult {
+    public func associateDiscoveredResource(_ input: AssociateDiscoveredResourceRequest, logger: Logger = .current) async throws -> AssociateDiscoveredResourceResult {
         try await self.client.execute(
             operation: "AssociateDiscoveredResource", 
             path: "/", 
@@ -183,7 +183,7 @@ public struct MigrationHub: AWSService {
         dryRun: Bool? = nil,
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateDiscoveredResourceResult {
         let input = AssociateDiscoveredResourceRequest(
             discoveredResource: discoveredResource, 
@@ -197,7 +197,7 @@ public struct MigrationHub: AWSService {
     /// Associates a source resource with a migration task. For example, the source resource can be a source server, an application, or a migration wave.
     @Sendable
     @inlinable
-    public func associateSourceResource(_ input: AssociateSourceResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSourceResourceResult {
+    public func associateSourceResource(_ input: AssociateSourceResourceRequest, logger: Logger = .current) async throws -> AssociateSourceResourceResult {
         try await self.client.execute(
             operation: "AssociateSourceResource", 
             path: "/", 
@@ -221,7 +221,7 @@ public struct MigrationHub: AWSService {
         migrationTaskName: String,
         progressUpdateStream: String,
         sourceResource: SourceResource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSourceResourceResult {
         let input = AssociateSourceResourceRequest(
             dryRun: dryRun, 
@@ -235,7 +235,7 @@ public struct MigrationHub: AWSService {
     /// Creates a progress update stream which is an AWS resource used for access control as well as a namespace for migration task names that is implicitly linked to your AWS account. It must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.
     @Sendable
     @inlinable
-    public func createProgressUpdateStream(_ input: CreateProgressUpdateStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProgressUpdateStreamResult {
+    public func createProgressUpdateStream(_ input: CreateProgressUpdateStreamRequest, logger: Logger = .current) async throws -> CreateProgressUpdateStreamResult {
         try await self.client.execute(
             operation: "CreateProgressUpdateStream", 
             path: "/", 
@@ -255,7 +255,7 @@ public struct MigrationHub: AWSService {
     public func createProgressUpdateStream(
         dryRun: Bool? = nil,
         progressUpdateStreamName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProgressUpdateStreamResult {
         let input = CreateProgressUpdateStreamRequest(
             dryRun: dryRun, 
@@ -267,7 +267,7 @@ public struct MigrationHub: AWSService {
     /// Deletes a progress update stream, including all of its tasks, which was previously created as an AWS resource used for access control. This API has the following traits:   The only parameter needed for DeleteProgressUpdateStream is the stream name (same as a CreateProgressUpdateStream call).   The call will return, and a background process will asynchronously delete the stream and all of its resources (tasks, associated resources, resource attributes, created artifacts).   If the stream takes time to be deleted, it might still show up on a ListProgressUpdateStreams call.    CreateProgressUpdateStream, ImportMigrationTask, NotifyMigrationTaskState, and all Associate[*] APIs related to the tasks belonging to the stream will throw "InvalidInputException" if the stream of the same name is in the process of being deleted.   Once the stream and all of its resources are deleted, CreateProgressUpdateStream for a stream of the same name will succeed, and that stream will be an entirely new logical resource (without any resources associated with the old stream).
     @Sendable
     @inlinable
-    public func deleteProgressUpdateStream(_ input: DeleteProgressUpdateStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProgressUpdateStreamResult {
+    public func deleteProgressUpdateStream(_ input: DeleteProgressUpdateStreamRequest, logger: Logger = .current) async throws -> DeleteProgressUpdateStreamResult {
         try await self.client.execute(
             operation: "DeleteProgressUpdateStream", 
             path: "/", 
@@ -287,7 +287,7 @@ public struct MigrationHub: AWSService {
     public func deleteProgressUpdateStream(
         dryRun: Bool? = nil,
         progressUpdateStreamName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProgressUpdateStreamResult {
         let input = DeleteProgressUpdateStreamRequest(
             dryRun: dryRun, 
@@ -299,7 +299,7 @@ public struct MigrationHub: AWSService {
     /// Gets the migration status of an application.
     @Sendable
     @inlinable
-    public func describeApplicationState(_ input: DescribeApplicationStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationStateResult {
+    public func describeApplicationState(_ input: DescribeApplicationStateRequest, logger: Logger = .current) async throws -> DescribeApplicationStateResult {
         try await self.client.execute(
             operation: "DescribeApplicationState", 
             path: "/", 
@@ -317,7 +317,7 @@ public struct MigrationHub: AWSService {
     @inlinable
     public func describeApplicationState(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationStateResult {
         let input = DescribeApplicationStateRequest(
             applicationId: applicationId
@@ -328,7 +328,7 @@ public struct MigrationHub: AWSService {
     /// Retrieves a list of all attributes associated with a specific migration task.
     @Sendable
     @inlinable
-    public func describeMigrationTask(_ input: DescribeMigrationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMigrationTaskResult {
+    public func describeMigrationTask(_ input: DescribeMigrationTaskRequest, logger: Logger = .current) async throws -> DescribeMigrationTaskResult {
         try await self.client.execute(
             operation: "DescribeMigrationTask", 
             path: "/", 
@@ -348,7 +348,7 @@ public struct MigrationHub: AWSService {
     public func describeMigrationTask(
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMigrationTaskResult {
         let input = DescribeMigrationTaskRequest(
             migrationTaskName: migrationTaskName, 
@@ -360,7 +360,7 @@ public struct MigrationHub: AWSService {
     /// Disassociates a created artifact of an AWS resource with a migration task performed by a migration tool that was previously associated. This API has the following traits:   A migration user can call the DisassociateCreatedArtifacts operation to disassociate a created AWS Artifact from a migration task.   The created artifact name must be provided in ARN (Amazon Resource Name) format which will contain information about type and region; for example: arn:aws:ec2:us-east-1:488216288981:image/ami-6d0ba87b.   Examples of the AWS resource behind the created artifact are, AMI's, EC2 instance, or RDS instance, etc.
     @Sendable
     @inlinable
-    public func disassociateCreatedArtifact(_ input: DisassociateCreatedArtifactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateCreatedArtifactResult {
+    public func disassociateCreatedArtifact(_ input: DisassociateCreatedArtifactRequest, logger: Logger = .current) async throws -> DisassociateCreatedArtifactResult {
         try await self.client.execute(
             operation: "DisassociateCreatedArtifact", 
             path: "/", 
@@ -384,7 +384,7 @@ public struct MigrationHub: AWSService {
         dryRun: Bool? = nil,
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateCreatedArtifactResult {
         let input = DisassociateCreatedArtifactRequest(
             createdArtifactName: createdArtifactName, 
@@ -398,7 +398,7 @@ public struct MigrationHub: AWSService {
     /// Disassociate an Application Discovery Service discovered resource from a migration task.
     @Sendable
     @inlinable
-    public func disassociateDiscoveredResource(_ input: DisassociateDiscoveredResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateDiscoveredResourceResult {
+    public func disassociateDiscoveredResource(_ input: DisassociateDiscoveredResourceRequest, logger: Logger = .current) async throws -> DisassociateDiscoveredResourceResult {
         try await self.client.execute(
             operation: "DisassociateDiscoveredResource", 
             path: "/", 
@@ -422,7 +422,7 @@ public struct MigrationHub: AWSService {
         dryRun: Bool? = nil,
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateDiscoveredResourceResult {
         let input = DisassociateDiscoveredResourceRequest(
             configurationId: configurationId, 
@@ -436,7 +436,7 @@ public struct MigrationHub: AWSService {
     /// Removes the association between a source resource and a migration task.
     @Sendable
     @inlinable
-    public func disassociateSourceResource(_ input: DisassociateSourceResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSourceResourceResult {
+    public func disassociateSourceResource(_ input: DisassociateSourceResourceRequest, logger: Logger = .current) async throws -> DisassociateSourceResourceResult {
         try await self.client.execute(
             operation: "DisassociateSourceResource", 
             path: "/", 
@@ -460,7 +460,7 @@ public struct MigrationHub: AWSService {
         migrationTaskName: String,
         progressUpdateStream: String,
         sourceResourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSourceResourceResult {
         let input = DisassociateSourceResourceRequest(
             dryRun: dryRun, 
@@ -474,7 +474,7 @@ public struct MigrationHub: AWSService {
     /// Registers a new migration task which represents a server, database, etc., being migrated to AWS by a migration tool. This API is a prerequisite to calling the NotifyMigrationTaskState API as the migration tool must first register the migration task with Migration Hub.
     @Sendable
     @inlinable
-    public func importMigrationTask(_ input: ImportMigrationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportMigrationTaskResult {
+    public func importMigrationTask(_ input: ImportMigrationTaskRequest, logger: Logger = .current) async throws -> ImportMigrationTaskResult {
         try await self.client.execute(
             operation: "ImportMigrationTask", 
             path: "/", 
@@ -496,7 +496,7 @@ public struct MigrationHub: AWSService {
         dryRun: Bool? = nil,
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportMigrationTaskResult {
         let input = ImportMigrationTaskRequest(
             dryRun: dryRun, 
@@ -509,7 +509,7 @@ public struct MigrationHub: AWSService {
     /// Lists all the migration statuses for your applications. If you use the optional ApplicationIds parameter, only the migration statuses for those applications will be returned.
     @Sendable
     @inlinable
-    public func listApplicationStates(_ input: ListApplicationStatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationStatesResult {
+    public func listApplicationStates(_ input: ListApplicationStatesRequest, logger: Logger = .current) async throws -> ListApplicationStatesResult {
         try await self.client.execute(
             operation: "ListApplicationStates", 
             path: "/", 
@@ -531,7 +531,7 @@ public struct MigrationHub: AWSService {
         applicationIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationStatesResult {
         let input = ListApplicationStatesRequest(
             applicationIds: applicationIds, 
@@ -544,7 +544,7 @@ public struct MigrationHub: AWSService {
     /// Lists the created artifacts attached to a given migration task in an update stream. This API has the following traits:   Gets the list of the created artifacts while migration is taking place.   Shows the artifacts created by the migration tool that was associated by the AssociateCreatedArtifact API.    Lists created artifacts in a paginated interface.
     @Sendable
     @inlinable
-    public func listCreatedArtifacts(_ input: ListCreatedArtifactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCreatedArtifactsResult {
+    public func listCreatedArtifacts(_ input: ListCreatedArtifactsRequest, logger: Logger = .current) async throws -> ListCreatedArtifactsResult {
         try await self.client.execute(
             operation: "ListCreatedArtifacts", 
             path: "/", 
@@ -568,7 +568,7 @@ public struct MigrationHub: AWSService {
         migrationTaskName: String,
         nextToken: String? = nil,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCreatedArtifactsResult {
         let input = ListCreatedArtifactsRequest(
             maxResults: maxResults, 
@@ -582,7 +582,7 @@ public struct MigrationHub: AWSService {
     /// Lists discovered resources associated with the given MigrationTask.
     @Sendable
     @inlinable
-    public func listDiscoveredResources(_ input: ListDiscoveredResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDiscoveredResourcesResult {
+    public func listDiscoveredResources(_ input: ListDiscoveredResourcesRequest, logger: Logger = .current) async throws -> ListDiscoveredResourcesResult {
         try await self.client.execute(
             operation: "ListDiscoveredResources", 
             path: "/", 
@@ -606,7 +606,7 @@ public struct MigrationHub: AWSService {
         migrationTaskName: String,
         nextToken: String? = nil,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDiscoveredResourcesResult {
         let input = ListDiscoveredResourcesRequest(
             maxResults: maxResults, 
@@ -620,7 +620,7 @@ public struct MigrationHub: AWSService {
     /// This is a paginated API that returns all the migration-task states for the specified MigrationTaskName and ProgressUpdateStream.
     @Sendable
     @inlinable
-    public func listMigrationTaskUpdates(_ input: ListMigrationTaskUpdatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMigrationTaskUpdatesResult {
+    public func listMigrationTaskUpdates(_ input: ListMigrationTaskUpdatesRequest, logger: Logger = .current) async throws -> ListMigrationTaskUpdatesResult {
         try await self.client.execute(
             operation: "ListMigrationTaskUpdates", 
             path: "/", 
@@ -644,7 +644,7 @@ public struct MigrationHub: AWSService {
         migrationTaskName: String,
         nextToken: String? = nil,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMigrationTaskUpdatesResult {
         let input = ListMigrationTaskUpdatesRequest(
             maxResults: maxResults, 
@@ -658,7 +658,7 @@ public struct MigrationHub: AWSService {
     /// Lists all, or filtered by resource name, migration tasks associated with the user account making this call. This API has the following traits:   Can show a summary list of the most recent migration tasks.   Can show a summary list of migration tasks associated with a given discovered resource.   Lists migration tasks in a paginated interface.
     @Sendable
     @inlinable
-    public func listMigrationTasks(_ input: ListMigrationTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMigrationTasksResult {
+    public func listMigrationTasks(_ input: ListMigrationTasksRequest, logger: Logger = .current) async throws -> ListMigrationTasksResult {
         try await self.client.execute(
             operation: "ListMigrationTasks", 
             path: "/", 
@@ -680,7 +680,7 @@ public struct MigrationHub: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMigrationTasksResult {
         let input = ListMigrationTasksRequest(
             maxResults: maxResults, 
@@ -693,7 +693,7 @@ public struct MigrationHub: AWSService {
     /// Lists progress update streams associated with the user account making this call.
     @Sendable
     @inlinable
-    public func listProgressUpdateStreams(_ input: ListProgressUpdateStreamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProgressUpdateStreamsResult {
+    public func listProgressUpdateStreams(_ input: ListProgressUpdateStreamsRequest, logger: Logger = .current) async throws -> ListProgressUpdateStreamsResult {
         try await self.client.execute(
             operation: "ListProgressUpdateStreams", 
             path: "/", 
@@ -713,7 +713,7 @@ public struct MigrationHub: AWSService {
     public func listProgressUpdateStreams(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProgressUpdateStreamsResult {
         let input = ListProgressUpdateStreamsRequest(
             maxResults: maxResults, 
@@ -725,7 +725,7 @@ public struct MigrationHub: AWSService {
     /// Lists all the source resource that are associated with the specified MigrationTaskName and ProgressUpdateStream.
     @Sendable
     @inlinable
-    public func listSourceResources(_ input: ListSourceResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSourceResourcesResult {
+    public func listSourceResources(_ input: ListSourceResourcesRequest, logger: Logger = .current) async throws -> ListSourceResourcesResult {
         try await self.client.execute(
             operation: "ListSourceResources", 
             path: "/", 
@@ -749,7 +749,7 @@ public struct MigrationHub: AWSService {
         migrationTaskName: String,
         nextToken: String? = nil,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSourceResourcesResult {
         let input = ListSourceResourcesRequest(
             maxResults: maxResults, 
@@ -763,7 +763,7 @@ public struct MigrationHub: AWSService {
     /// Sets the migration state of an application. For a given application identified by the value passed to ApplicationId, its status is set or updated by passing one of three values to Status: NOT_STARTED | IN_PROGRESS | COMPLETED.
     @Sendable
     @inlinable
-    public func notifyApplicationState(_ input: NotifyApplicationStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> NotifyApplicationStateResult {
+    public func notifyApplicationState(_ input: NotifyApplicationStateRequest, logger: Logger = .current) async throws -> NotifyApplicationStateResult {
         try await self.client.execute(
             operation: "NotifyApplicationState", 
             path: "/", 
@@ -787,7 +787,7 @@ public struct MigrationHub: AWSService {
         dryRun: Bool? = nil,
         status: ApplicationStatus,
         updateDateTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotifyApplicationStateResult {
         let input = NotifyApplicationStateRequest(
             applicationId: applicationId, 
@@ -801,7 +801,7 @@ public struct MigrationHub: AWSService {
     /// Notifies Migration Hub of the current status, progress, or other detail regarding a migration task. This API has the following traits:   Migration tools will call the NotifyMigrationTaskState API to share the latest progress and status.    MigrationTaskName is used for addressing updates to the correct target.    ProgressUpdateStream is used for access control and to provide a namespace for each migration tool.
     @Sendable
     @inlinable
-    public func notifyMigrationTaskState(_ input: NotifyMigrationTaskStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> NotifyMigrationTaskStateResult {
+    public func notifyMigrationTaskState(_ input: NotifyMigrationTaskStateRequest, logger: Logger = .current) async throws -> NotifyMigrationTaskStateResult {
         try await self.client.execute(
             operation: "NotifyMigrationTaskState", 
             path: "/", 
@@ -829,7 +829,7 @@ public struct MigrationHub: AWSService {
         progressUpdateStream: String,
         task: Task,
         updateDateTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotifyMigrationTaskStateResult {
         let input = NotifyMigrationTaskStateRequest(
             dryRun: dryRun, 
@@ -845,7 +845,7 @@ public struct MigrationHub: AWSService {
     /// Provides identifying details of the resource being migrated so that it can be associated in the Application Discovery Service repository. This association occurs asynchronously after PutResourceAttributes returns.    Keep in mind that subsequent calls to PutResourceAttributes will override previously stored attributes. For example, if it is first called with a MAC address, but later, it is desired to add an IP address, it will then be required to call it with both the IP and MAC addresses to prevent overriding the MAC address.   Note the instructions regarding the special use case of the  ResourceAttributeList parameter when specifying any "VM" related value.     Because this is an asynchronous call, it will always return 200, whether an association occurs or not. To confirm if an association was found based on the provided details, call ListDiscoveredResources.
     @Sendable
     @inlinable
-    public func putResourceAttributes(_ input: PutResourceAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourceAttributesResult {
+    public func putResourceAttributes(_ input: PutResourceAttributesRequest, logger: Logger = .current) async throws -> PutResourceAttributesResult {
         try await self.client.execute(
             operation: "PutResourceAttributes", 
             path: "/", 
@@ -869,7 +869,7 @@ public struct MigrationHub: AWSService {
         migrationTaskName: String,
         progressUpdateStream: String,
         resourceAttributeList: [ResourceAttribute],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourceAttributesResult {
         let input = PutResourceAttributesRequest(
             dryRun: dryRun, 
@@ -902,7 +902,7 @@ extension MigrationHub {
     @inlinable
     public func listApplicationStatesPaginator(
         _ input: ListApplicationStatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationStatesRequest, ListApplicationStatesResult> {
         return .init(
             input: input,
@@ -922,7 +922,7 @@ extension MigrationHub {
     public func listApplicationStatesPaginator(
         applicationIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationStatesRequest, ListApplicationStatesResult> {
         let input = ListApplicationStatesRequest(
             applicationIds: applicationIds, 
@@ -939,7 +939,7 @@ extension MigrationHub {
     @inlinable
     public func listCreatedArtifactsPaginator(
         _ input: ListCreatedArtifactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCreatedArtifactsRequest, ListCreatedArtifactsResult> {
         return .init(
             input: input,
@@ -961,7 +961,7 @@ extension MigrationHub {
         maxResults: Int? = nil,
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCreatedArtifactsRequest, ListCreatedArtifactsResult> {
         let input = ListCreatedArtifactsRequest(
             maxResults: maxResults, 
@@ -979,7 +979,7 @@ extension MigrationHub {
     @inlinable
     public func listDiscoveredResourcesPaginator(
         _ input: ListDiscoveredResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDiscoveredResourcesRequest, ListDiscoveredResourcesResult> {
         return .init(
             input: input,
@@ -1001,7 +1001,7 @@ extension MigrationHub {
         maxResults: Int? = nil,
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDiscoveredResourcesRequest, ListDiscoveredResourcesResult> {
         let input = ListDiscoveredResourcesRequest(
             maxResults: maxResults, 
@@ -1019,7 +1019,7 @@ extension MigrationHub {
     @inlinable
     public func listMigrationTaskUpdatesPaginator(
         _ input: ListMigrationTaskUpdatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMigrationTaskUpdatesRequest, ListMigrationTaskUpdatesResult> {
         return .init(
             input: input,
@@ -1041,7 +1041,7 @@ extension MigrationHub {
         maxResults: Int? = nil,
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMigrationTaskUpdatesRequest, ListMigrationTaskUpdatesResult> {
         let input = ListMigrationTaskUpdatesRequest(
             maxResults: maxResults, 
@@ -1059,7 +1059,7 @@ extension MigrationHub {
     @inlinable
     public func listMigrationTasksPaginator(
         _ input: ListMigrationTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMigrationTasksRequest, ListMigrationTasksResult> {
         return .init(
             input: input,
@@ -1079,7 +1079,7 @@ extension MigrationHub {
     public func listMigrationTasksPaginator(
         maxResults: Int? = nil,
         resourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMigrationTasksRequest, ListMigrationTasksResult> {
         let input = ListMigrationTasksRequest(
             maxResults: maxResults, 
@@ -1096,7 +1096,7 @@ extension MigrationHub {
     @inlinable
     public func listProgressUpdateStreamsPaginator(
         _ input: ListProgressUpdateStreamsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProgressUpdateStreamsRequest, ListProgressUpdateStreamsResult> {
         return .init(
             input: input,
@@ -1114,7 +1114,7 @@ extension MigrationHub {
     @inlinable
     public func listProgressUpdateStreamsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProgressUpdateStreamsRequest, ListProgressUpdateStreamsResult> {
         let input = ListProgressUpdateStreamsRequest(
             maxResults: maxResults
@@ -1130,7 +1130,7 @@ extension MigrationHub {
     @inlinable
     public func listSourceResourcesPaginator(
         _ input: ListSourceResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSourceResourcesRequest, ListSourceResourcesResult> {
         return .init(
             input: input,
@@ -1152,7 +1152,7 @@ extension MigrationHub {
         maxResults: Int? = nil,
         migrationTaskName: String,
         progressUpdateStream: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSourceResourcesRequest, ListSourceResourcesResult> {
         let input = ListSourceResourcesRequest(
             maxResults: maxResults, 

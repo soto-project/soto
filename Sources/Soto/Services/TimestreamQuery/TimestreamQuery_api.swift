@@ -126,7 +126,7 @@ public struct TimestreamQuery: AWSService {
     ///  Cancels a query that has been issued. Cancellation is provided only if the query has not completed running before the cancellation request was issued. Because cancellation is an idempotent operation, subsequent cancellation requests will return a CancellationMessage, indicating that the query has already been canceled. See code sample for details.
     @Sendable
     @inlinable
-    public func cancelQuery(_ input: CancelQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelQueryResponse {
+    public func cancelQuery(_ input: CancelQueryRequest, logger: Logger = .current) async throws -> CancelQueryResponse {
         try await self.client.execute(
             operation: "CancelQuery", 
             path: "/", 
@@ -146,7 +146,7 @@ public struct TimestreamQuery: AWSService {
     @inlinable
     public func cancelQuery(
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelQueryResponse {
         let input = CancelQueryRequest(
             queryId: queryId
@@ -157,7 +157,7 @@ public struct TimestreamQuery: AWSService {
     ///  Create a scheduled query that will be run on your behalf at the configured schedule. Timestream assumes the execution role provided as part of the ScheduledQueryExecutionRoleArn parameter to run the query. You can use the NotificationConfiguration parameter to configure notification for your scheduled query operations.
     @Sendable
     @inlinable
-    public func createScheduledQuery(_ input: CreateScheduledQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScheduledQueryResponse {
+    public func createScheduledQuery(_ input: CreateScheduledQueryRequest, logger: Logger = .current) async throws -> CreateScheduledQueryResponse {
         try await self.client.execute(
             operation: "CreateScheduledQuery", 
             path: "/", 
@@ -195,7 +195,7 @@ public struct TimestreamQuery: AWSService {
         scheduledQueryExecutionRoleArn: String,
         tags: [Tag]? = nil,
         targetConfiguration: TargetConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScheduledQueryResponse {
         let input = CreateScheduledQueryRequest(
             clientToken: clientToken, 
@@ -215,7 +215,7 @@ public struct TimestreamQuery: AWSService {
     /// Deletes a given scheduled query. This is an irreversible operation.
     @Sendable
     @inlinable
-    public func deleteScheduledQuery(_ input: DeleteScheduledQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteScheduledQuery(_ input: DeleteScheduledQueryRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteScheduledQuery", 
             path: "/", 
@@ -235,7 +235,7 @@ public struct TimestreamQuery: AWSService {
     @inlinable
     public func deleteScheduledQuery(
         scheduledQueryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteScheduledQueryRequest(
             scheduledQueryArn: scheduledQueryArn
@@ -246,7 +246,7 @@ public struct TimestreamQuery: AWSService {
     /// Describes the settings for your account that include the query pricing model and the configured maximum TCUs the service can use for your query workload. You're charged only for the duration of compute units used for your workloads.
     @Sendable
     @inlinable
-    public func describeAccountSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountSettingsResponse {
+    public func describeAccountSettings(logger: Logger = .current) async throws -> DescribeAccountSettingsResponse {
         try await self.client.execute(
             operation: "DescribeAccountSettings", 
             path: "/", 
@@ -261,7 +261,7 @@ public struct TimestreamQuery: AWSService {
     /// DescribeEndpoints returns a list of available endpoints to make Timestream API calls against. This API is available through both Write and Query. Because the Timestream SDKs are designed to transparently work with the service’s architecture, including the management and mapping of the service endpoints, it is not recommended that you use this API unless:   You are using VPC endpoints (Amazon Web Services PrivateLink) with Timestream     Your application uses a programming language that does not yet have SDK support   You require better control over the client-side implementation   For detailed information on how and when to use and implement DescribeEndpoints, see The Endpoint Discovery Pattern.
     @Sendable
     @inlinable
-    public func describeEndpoints(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointsResponse {
+    public func describeEndpoints(logger: Logger = .current) async throws -> DescribeEndpointsResponse {
         try await self.client.execute(
             operation: "DescribeEndpoints", 
             path: "/", 
@@ -274,7 +274,7 @@ public struct TimestreamQuery: AWSService {
     /// Provides detailed information about a scheduled query.
     @Sendable
     @inlinable
-    public func describeScheduledQuery(_ input: DescribeScheduledQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScheduledQueryResponse {
+    public func describeScheduledQuery(_ input: DescribeScheduledQueryRequest, logger: Logger = .current) async throws -> DescribeScheduledQueryResponse {
         try await self.client.execute(
             operation: "DescribeScheduledQuery", 
             path: "/", 
@@ -294,7 +294,7 @@ public struct TimestreamQuery: AWSService {
     @inlinable
     public func describeScheduledQuery(
         scheduledQueryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScheduledQueryResponse {
         let input = DescribeScheduledQueryRequest(
             scheduledQueryArn: scheduledQueryArn
@@ -305,7 +305,7 @@ public struct TimestreamQuery: AWSService {
     ///  You can use this API to run a scheduled query manually.  If you enabled QueryInsights, this API also returns insights and metrics related to the query that you executed as part of an Amazon SNS notification. QueryInsights helps with performance tuning of your query. For more information about QueryInsights, see Using query insights to optimize queries in Amazon Timestream.
     @Sendable
     @inlinable
-    public func executeScheduledQuery(_ input: ExecuteScheduledQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func executeScheduledQuery(_ input: ExecuteScheduledQueryRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ExecuteScheduledQuery", 
             path: "/", 
@@ -331,7 +331,7 @@ public struct TimestreamQuery: AWSService {
         invocationTime: Date,
         queryInsights: ScheduledQueryInsights? = nil,
         scheduledQueryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ExecuteScheduledQueryRequest(
             clientToken: clientToken, 
@@ -345,7 +345,7 @@ public struct TimestreamQuery: AWSService {
     /// Gets a list of all scheduled queries in the caller's Amazon account and Region. ListScheduledQueries is eventually consistent.
     @Sendable
     @inlinable
-    public func listScheduledQueries(_ input: ListScheduledQueriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScheduledQueriesResponse {
+    public func listScheduledQueries(_ input: ListScheduledQueriesRequest, logger: Logger = .current) async throws -> ListScheduledQueriesResponse {
         try await self.client.execute(
             operation: "ListScheduledQueries", 
             path: "/", 
@@ -367,7 +367,7 @@ public struct TimestreamQuery: AWSService {
     public func listScheduledQueries(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScheduledQueriesResponse {
         let input = ListScheduledQueriesRequest(
             maxResults: maxResults, 
@@ -379,7 +379,7 @@ public struct TimestreamQuery: AWSService {
     /// List all tags on a Timestream query resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -403,7 +403,7 @@ public struct TimestreamQuery: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -416,7 +416,7 @@ public struct TimestreamQuery: AWSService {
     /// A synchronous operation that allows you to submit a query with parameters to be stored by Timestream for later running. Timestream only supports using this operation with ValidateOnly set to true.
     @Sendable
     @inlinable
-    public func prepareQuery(_ input: PrepareQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PrepareQueryResponse {
+    public func prepareQuery(_ input: PrepareQueryRequest, logger: Logger = .current) async throws -> PrepareQueryResponse {
         try await self.client.execute(
             operation: "PrepareQuery", 
             path: "/", 
@@ -438,7 +438,7 @@ public struct TimestreamQuery: AWSService {
     public func prepareQuery(
         queryString: String,
         validateOnly: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PrepareQueryResponse {
         let input = PrepareQueryRequest(
             queryString: queryString, 
@@ -450,7 +450,7 @@ public struct TimestreamQuery: AWSService {
     ///  Query is a synchronous operation that enables you to run a query against your Amazon Timestream data. If you enabled QueryInsights, this API also returns insights and metrics related to the query that you executed. QueryInsights helps with performance tuning of your query. For more information about QueryInsights, see Using query insights to optimize queries in Amazon Timestream.  The maximum number of Query API requests you're allowed to make with QueryInsights enabled is 1 query per second (QPS). If you exceed this query rate, it might result in throttling.   Query will time out after 60 seconds. You must update the default timeout in the SDK to support a timeout of 60 seconds. See the code sample for details.  Your query request will fail in the following cases:   If you submit a Query request with the same client token outside of the 5-minute idempotency window.    If you submit a Query request with the same client token, but change other parameters, within the 5-minute idempotency window.    If the size of the row (including the query metadata) exceeds 1 MB, then the query will fail with the following error message:   Query aborted as max page response size has been exceeded by the output result row    If the IAM principal of the query initiator and the result reader are not the same and/or the query initiator and the result reader do not have the same query string in the query requests, the query will fail with an Invalid pagination token error.
     @Sendable
     @inlinable
-    public func query(_ input: QueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> QueryResponse {
+    public func query(_ input: QueryRequest, logger: Logger = .current) async throws -> QueryResponse {
         try await self.client.execute(
             operation: "Query", 
             path: "/", 
@@ -478,7 +478,7 @@ public struct TimestreamQuery: AWSService {
         nextToken: String? = nil,
         queryInsights: QueryInsights? = nil,
         queryString: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> QueryResponse {
         let input = QueryRequest(
             clientToken: clientToken, 
@@ -493,7 +493,7 @@ public struct TimestreamQuery: AWSService {
     /// Associate a set of tags with a Timestream resource. You can then activate these user-defined tags so that they appear on the Billing and Cost Management console for cost allocation tracking.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -515,7 +515,7 @@ public struct TimestreamQuery: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -527,7 +527,7 @@ public struct TimestreamQuery: AWSService {
     /// Removes the association of tags from a Timestream query resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -549,7 +549,7 @@ public struct TimestreamQuery: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -561,7 +561,7 @@ public struct TimestreamQuery: AWSService {
     /// Transitions your account to use TCUs for query pricing and modifies the maximum query compute units that you've configured. If you reduce the value of MaxQueryTCU to a desired configuration, the new value can take up to 24 hours to be effective.  After you've transitioned your account to use TCUs for query pricing, you can't transition to using bytes scanned for query pricing.
     @Sendable
     @inlinable
-    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountSettingsResponse {
+    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = .current) async throws -> UpdateAccountSettingsResponse {
         try await self.client.execute(
             operation: "UpdateAccountSettings", 
             path: "/", 
@@ -585,7 +585,7 @@ public struct TimestreamQuery: AWSService {
         maxQueryTCU: Int? = nil,
         queryCompute: QueryComputeRequest? = nil,
         queryPricingModel: QueryPricingModel? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountSettingsResponse {
         let input = UpdateAccountSettingsRequest(
             maxQueryTCU: maxQueryTCU, 
@@ -598,7 +598,7 @@ public struct TimestreamQuery: AWSService {
     /// Update a scheduled query.
     @Sendable
     @inlinable
-    public func updateScheduledQuery(_ input: UpdateScheduledQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateScheduledQuery(_ input: UpdateScheduledQueryRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateScheduledQuery", 
             path: "/", 
@@ -620,7 +620,7 @@ public struct TimestreamQuery: AWSService {
     public func updateScheduledQuery(
         scheduledQueryArn: String,
         state: ScheduledQueryState,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateScheduledQueryRequest(
             scheduledQueryArn: scheduledQueryArn, 
@@ -661,7 +661,7 @@ extension TimestreamQuery {
     @inlinable
     public func listScheduledQueriesPaginator(
         _ input: ListScheduledQueriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScheduledQueriesRequest, ListScheduledQueriesResponse> {
         return .init(
             input: input,
@@ -679,7 +679,7 @@ extension TimestreamQuery {
     @inlinable
     public func listScheduledQueriesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScheduledQueriesRequest, ListScheduledQueriesResponse> {
         let input = ListScheduledQueriesRequest(
             maxResults: maxResults
@@ -695,7 +695,7 @@ extension TimestreamQuery {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -715,7 +715,7 @@ extension TimestreamQuery {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -732,7 +732,7 @@ extension TimestreamQuery {
     @inlinable
     public func queryPaginator(
         _ input: QueryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<QueryRequest, QueryResponse> {
         return .init(
             input: input,
@@ -756,7 +756,7 @@ extension TimestreamQuery {
         maxRows: Int? = nil,
         queryInsights: QueryInsights? = nil,
         queryString: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<QueryRequest, QueryResponse> {
         let input = QueryRequest(
             clientToken: clientToken, 

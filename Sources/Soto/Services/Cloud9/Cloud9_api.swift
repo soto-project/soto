@@ -162,7 +162,7 @@ public struct Cloud9: AWSService {
     /// Creates an Cloud9 development environment, launches an Amazon Elastic Compute Cloud (Amazon EC2) instance, and then connects from the instance to the environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func createEnvironmentEC2(_ input: CreateEnvironmentEC2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentEC2Result {
+    public func createEnvironmentEC2(_ input: CreateEnvironmentEC2Request, logger: Logger = .current) async throws -> CreateEnvironmentEC2Result {
         try await self.client.execute(
             operation: "CreateEnvironmentEC2", 
             path: "/", 
@@ -200,7 +200,7 @@ public struct Cloud9: AWSService {
         ownerArn: String? = nil,
         subnetId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentEC2Result {
         let input = CreateEnvironmentEC2Request(
             automaticStopTimeMinutes: automaticStopTimeMinutes, 
@@ -221,7 +221,7 @@ public struct Cloud9: AWSService {
     /// Adds an environment member to an Cloud9 development environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func createEnvironmentMembership(_ input: CreateEnvironmentMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentMembershipResult {
+    public func createEnvironmentMembership(_ input: CreateEnvironmentMembershipRequest, logger: Logger = .current) async throws -> CreateEnvironmentMembershipResult {
         try await self.client.execute(
             operation: "CreateEnvironmentMembership", 
             path: "/", 
@@ -243,7 +243,7 @@ public struct Cloud9: AWSService {
         environmentId: String,
         permissions: MemberPermissions,
         userArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentMembershipResult {
         let input = CreateEnvironmentMembershipRequest(
             environmentId: environmentId, 
@@ -256,7 +256,7 @@ public struct Cloud9: AWSService {
     /// Deletes an Cloud9 development environment. If an Amazon EC2 instance is connected to the environment, also terminates the instance.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentResult {
+    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = .current) async throws -> DeleteEnvironmentResult {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/", 
@@ -274,7 +274,7 @@ public struct Cloud9: AWSService {
     @inlinable
     public func deleteEnvironment(
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentResult {
         let input = DeleteEnvironmentRequest(
             environmentId: environmentId
@@ -285,7 +285,7 @@ public struct Cloud9: AWSService {
     /// Deletes an environment member from a development environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func deleteEnvironmentMembership(_ input: DeleteEnvironmentMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentMembershipResult {
+    public func deleteEnvironmentMembership(_ input: DeleteEnvironmentMembershipRequest, logger: Logger = .current) async throws -> DeleteEnvironmentMembershipResult {
         try await self.client.execute(
             operation: "DeleteEnvironmentMembership", 
             path: "/", 
@@ -305,7 +305,7 @@ public struct Cloud9: AWSService {
     public func deleteEnvironmentMembership(
         environmentId: String,
         userArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentMembershipResult {
         let input = DeleteEnvironmentMembershipRequest(
             environmentId: environmentId, 
@@ -317,7 +317,7 @@ public struct Cloud9: AWSService {
     /// Gets information about environment members for an Cloud9 development environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func describeEnvironmentMemberships(_ input: DescribeEnvironmentMembershipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEnvironmentMembershipsResult {
+    public func describeEnvironmentMemberships(_ input: DescribeEnvironmentMembershipsRequest, logger: Logger = .current) async throws -> DescribeEnvironmentMembershipsResult {
         try await self.client.execute(
             operation: "DescribeEnvironmentMemberships", 
             path: "/", 
@@ -343,7 +343,7 @@ public struct Cloud9: AWSService {
         nextToken: String? = nil,
         permissions: [Permissions]? = nil,
         userArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEnvironmentMembershipsResult {
         let input = DescribeEnvironmentMembershipsRequest(
             environmentId: environmentId, 
@@ -358,7 +358,7 @@ public struct Cloud9: AWSService {
     /// Gets status information for an Cloud9 development environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func describeEnvironmentStatus(_ input: DescribeEnvironmentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEnvironmentStatusResult {
+    public func describeEnvironmentStatus(_ input: DescribeEnvironmentStatusRequest, logger: Logger = .current) async throws -> DescribeEnvironmentStatusResult {
         try await self.client.execute(
             operation: "DescribeEnvironmentStatus", 
             path: "/", 
@@ -376,7 +376,7 @@ public struct Cloud9: AWSService {
     @inlinable
     public func describeEnvironmentStatus(
         environmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEnvironmentStatusResult {
         let input = DescribeEnvironmentStatusRequest(
             environmentId: environmentId
@@ -387,7 +387,7 @@ public struct Cloud9: AWSService {
     /// Gets information about Cloud9 development environments.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func describeEnvironments(_ input: DescribeEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEnvironmentsResult {
+    public func describeEnvironments(_ input: DescribeEnvironmentsRequest, logger: Logger = .current) async throws -> DescribeEnvironmentsResult {
         try await self.client.execute(
             operation: "DescribeEnvironments", 
             path: "/", 
@@ -405,7 +405,7 @@ public struct Cloud9: AWSService {
     @inlinable
     public func describeEnvironments(
         environmentIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEnvironmentsResult {
         let input = DescribeEnvironmentsRequest(
             environmentIds: environmentIds
@@ -416,7 +416,7 @@ public struct Cloud9: AWSService {
     /// Gets a list of Cloud9 development environment identifiers.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"    Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsResult {
+    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = .current) async throws -> ListEnvironmentsResult {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/", 
@@ -436,7 +436,7 @@ public struct Cloud9: AWSService {
     public func listEnvironments(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsResult {
         let input = ListEnvironmentsRequest(
             maxResults: maxResults, 
@@ -448,7 +448,7 @@ public struct Cloud9: AWSService {
     /// Gets a list of the tags associated with an Cloud9 development environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -466,7 +466,7 @@ public struct Cloud9: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -477,7 +477,7 @@ public struct Cloud9: AWSService {
     /// Adds tags to an Cloud9 development environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"    Tags that you add to an Cloud9 environment by using this method will NOT be automatically propagated to underlying resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -497,7 +497,7 @@ public struct Cloud9: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -509,7 +509,7 @@ public struct Cloud9: AWSService {
     /// Removes tags from an Cloud9 development environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -529,7 +529,7 @@ public struct Cloud9: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -541,7 +541,7 @@ public struct Cloud9: AWSService {
     /// Changes the settings of an existing Cloud9 development environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentResult {
+    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = .current) async throws -> UpdateEnvironmentResult {
         try await self.client.execute(
             operation: "UpdateEnvironment", 
             path: "/", 
@@ -565,7 +565,7 @@ public struct Cloud9: AWSService {
         environmentId: String,
         managedCredentialsAction: ManagedCredentialsAction? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentResult {
         let input = UpdateEnvironmentRequest(
             description: description, 
@@ -579,7 +579,7 @@ public struct Cloud9: AWSService {
     /// Changes the settings of an existing environment member for an Cloud9 development environment.  Cloud9 is no longer available to new customers. Existing customers of  Cloud9 can continue to use the service as normal.  Learn more"
     @Sendable
     @inlinable
-    public func updateEnvironmentMembership(_ input: UpdateEnvironmentMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentMembershipResult {
+    public func updateEnvironmentMembership(_ input: UpdateEnvironmentMembershipRequest, logger: Logger = .current) async throws -> UpdateEnvironmentMembershipResult {
         try await self.client.execute(
             operation: "UpdateEnvironmentMembership", 
             path: "/", 
@@ -601,7 +601,7 @@ public struct Cloud9: AWSService {
         environmentId: String,
         permissions: MemberPermissions,
         userArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentMembershipResult {
         let input = UpdateEnvironmentMembershipRequest(
             environmentId: environmentId, 
@@ -633,7 +633,7 @@ extension Cloud9 {
     @inlinable
     public func describeEnvironmentMembershipsPaginator(
         _ input: DescribeEnvironmentMembershipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEnvironmentMembershipsRequest, DescribeEnvironmentMembershipsResult> {
         return .init(
             input: input,
@@ -657,7 +657,7 @@ extension Cloud9 {
         maxResults: Int? = nil,
         permissions: [Permissions]? = nil,
         userArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEnvironmentMembershipsRequest, DescribeEnvironmentMembershipsResult> {
         let input = DescribeEnvironmentMembershipsRequest(
             environmentId: environmentId, 
@@ -676,7 +676,7 @@ extension Cloud9 {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResult> {
         return .init(
             input: input,
@@ -694,7 +694,7 @@ extension Cloud9 {
     @inlinable
     public func listEnvironmentsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResult> {
         let input = ListEnvironmentsRequest(
             maxResults: maxResults

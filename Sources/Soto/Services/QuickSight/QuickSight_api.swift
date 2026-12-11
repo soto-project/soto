@@ -120,7 +120,7 @@ public struct QuickSight: AWSService {
     /// Creates new reviewed answers for a Q Topic.
     @Sendable
     @inlinable
-    public func batchCreateTopicReviewedAnswer(_ input: BatchCreateTopicReviewedAnswerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateTopicReviewedAnswerResponse {
+    public func batchCreateTopicReviewedAnswer(_ input: BatchCreateTopicReviewedAnswerRequest, logger: Logger = .current) async throws -> BatchCreateTopicReviewedAnswerResponse {
         try await self.client.execute(
             operation: "BatchCreateTopicReviewedAnswer", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/batch-create-reviewed-answers", 
@@ -142,7 +142,7 @@ public struct QuickSight: AWSService {
         answers: [CreateTopicReviewedAnswer],
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateTopicReviewedAnswerResponse {
         let input = BatchCreateTopicReviewedAnswerRequest(
             answers: answers, 
@@ -155,7 +155,7 @@ public struct QuickSight: AWSService {
     /// Deletes one or more knowledge bases.
     @Sendable
     @inlinable
-    public func batchDeleteKnowledgeBase(_ input: BatchDeleteKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteKnowledgeBaseResponse {
+    public func batchDeleteKnowledgeBase(_ input: BatchDeleteKnowledgeBaseRequest, logger: Logger = .current) async throws -> BatchDeleteKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "BatchDeleteKnowledgeBase", 
             path: "/v1/accounts/{AwsAccountId}/knowledge-bases/batch-delete", 
@@ -175,7 +175,7 @@ public struct QuickSight: AWSService {
     public func batchDeleteKnowledgeBase(
         awsAccountId: String,
         knowledgeBaseIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteKnowledgeBaseResponse {
         let input = BatchDeleteKnowledgeBaseRequest(
             awsAccountId: awsAccountId, 
@@ -187,7 +187,7 @@ public struct QuickSight: AWSService {
     /// Deletes reviewed answers for Q Topic.
     @Sendable
     @inlinable
-    public func batchDeleteTopicReviewedAnswer(_ input: BatchDeleteTopicReviewedAnswerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteTopicReviewedAnswerResponse {
+    public func batchDeleteTopicReviewedAnswer(_ input: BatchDeleteTopicReviewedAnswerRequest, logger: Logger = .current) async throws -> BatchDeleteTopicReviewedAnswerResponse {
         try await self.client.execute(
             operation: "BatchDeleteTopicReviewedAnswer", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/batch-delete-reviewed-answers", 
@@ -209,7 +209,7 @@ public struct QuickSight: AWSService {
         answerIds: [String]? = nil,
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteTopicReviewedAnswerResponse {
         let input = BatchDeleteTopicReviewedAnswerRequest(
             answerIds: answerIds, 
@@ -222,7 +222,7 @@ public struct QuickSight: AWSService {
     /// Describes the effective resource limits for one or more Amazon Quick Sight users, including the limits that apply to each user based on their profile assignments.
     @Sendable
     @inlinable
-    public func batchDescribeUserLimits(_ input: BatchDescribeUserLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDescribeUserLimitsResponse {
+    public func batchDescribeUserLimits(_ input: BatchDescribeUserLimitsRequest, logger: Logger = .current) async throws -> BatchDescribeUserLimitsResponse {
         try await self.client.execute(
             operation: "BatchDescribeUserLimits", 
             path: "/governance/limits/accounts/{accountId}/user-limits", 
@@ -244,7 +244,7 @@ public struct QuickSight: AWSService {
         accountId: String,
         resourceTypes: [ResourceType]? = nil,
         users: [UserLimitsEntry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDescribeUserLimitsResponse {
         let input = BatchDescribeUserLimitsRequest(
             accountId: accountId, 
@@ -257,7 +257,7 @@ public struct QuickSight: AWSService {
     /// Cancels an ongoing ingestion of data into SPICE.
     @Sendable
     @inlinable
-    public func cancelIngestion(_ input: CancelIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelIngestionResponse {
+    public func cancelIngestion(_ input: CancelIngestionRequest, logger: Logger = .current) async throws -> CancelIngestionResponse {
         try await self.client.execute(
             operation: "CancelIngestion", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/ingestions/{IngestionId}", 
@@ -279,7 +279,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dataSetId: String,
         ingestionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelIngestionResponse {
         let input = CancelIngestionRequest(
             awsAccountId: awsAccountId, 
@@ -292,7 +292,7 @@ public struct QuickSight: AWSService {
     /// Creates Amazon Quick Sight customizations. Currently, you can add a custom default theme by using the CreateAccountCustomization or UpdateAccountCustomization API operation. To further customize Amazon Quick Sight by removing Amazon Quick Sight sample assets and videos for all new users, see Customizing Quick Sight in the Amazon Quick Sight User Guide.  You can create customizations for your Amazon Web Services account or, if you specify a namespace, for a Quick Sight namespace instead. Customizations that apply to a namespace always override customizations that apply to an Amazon Web Services account. To find out which customizations apply, use the DescribeAccountCustomization API operation. Before you use the CreateAccountCustomization API operation to add a theme as the namespace default, make sure that you first share the theme with the namespace. If you don't share it with the namespace, the theme isn't visible to your users even if you make it the default theme. To check if the theme is shared, view the current permissions by using the  DescribeThemePermissions  API operation. To share the theme, grant permissions by using the  UpdateThemePermissions  API operation.
     @Sendable
     @inlinable
-    public func createAccountCustomization(_ input: CreateAccountCustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccountCustomizationResponse {
+    public func createAccountCustomization(_ input: CreateAccountCustomizationRequest, logger: Logger = .current) async throws -> CreateAccountCustomizationResponse {
         try await self.client.execute(
             operation: "CreateAccountCustomization", 
             path: "/accounts/{AwsAccountId}/customizations", 
@@ -316,7 +316,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccountCustomizationResponse {
         let input = CreateAccountCustomizationRequest(
             accountCustomization: accountCustomization, 
@@ -330,7 +330,7 @@ public struct QuickSight: AWSService {
     /// Creates an Amazon Quick Sight account, or subscribes to Amazon Quick Sight Q. The Amazon Web Services Region for the account is derived from what is configured in the CLI or SDK. Before you use this operation, make sure that you can connect to an existing Amazon Web Services account. If you don't have an Amazon Web Services account, see Sign up for Amazon Web Services in the Amazon Quick Sight User Guide. The person who signs up for Amazon Quick Sight needs to have the correct Identity and Access Management (IAM) permissions. For more information, see IAM Policy Examples for Amazon Quick Sight in the Amazon Quick Sight User Guide. If your IAM policy includes both the Subscribe and CreateAccountSubscription actions, make sure that both actions are set to Allow. If either action is set to Deny, the Deny action prevails and your API call fails. You can't pass an existing IAM role to access other Amazon Web Services services using this API operation. To pass your existing IAM role to Amazon Quick Sight, see Passing IAM roles to Amazon Quick Sight in the Amazon Quick Sight User Guide. You can't set default resource access on the new account from the Amazon Quick Sight API. Instead, add default resource access from the Amazon Quick Sight console. For more information about setting default resource access to Amazon Web Services services, see Setting default resource access to Amazon Web Services services in the Amazon Quick Sight User Guide.
     @Sendable
     @inlinable
-    public func createAccountSubscription(_ input: CreateAccountSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccountSubscriptionResponse {
+    public func createAccountSubscription(_ input: CreateAccountSubscriptionRequest, logger: Logger = .current) async throws -> CreateAccountSubscriptionResponse {
         try await self.client.execute(
             operation: "CreateAccountSubscription", 
             path: "/account/{AwsAccountId}", 
@@ -384,7 +384,7 @@ public struct QuickSight: AWSService {
         readerGroup: [String]? = nil,
         readerProGroup: [String]? = nil,
         realm: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccountSubscriptionResponse {
         let input = CreateAccountSubscriptionRequest(
             accountName: accountName, 
@@ -415,7 +415,7 @@ public struct QuickSight: AWSService {
     /// 	          like Amazon S3, Salesforce, JIRA.
     @Sendable
     @inlinable
-    public func createActionConnector(_ input: CreateActionConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateActionConnectorResponse {
+    public func createActionConnector(_ input: CreateActionConnectorRequest, logger: Logger = .current) async throws -> CreateActionConnectorResponse {
         try await self.client.execute(
             operation: "CreateActionConnector", 
             path: "/accounts/{AwsAccountId}/action-connectors", 
@@ -451,7 +451,7 @@ public struct QuickSight: AWSService {
         tags: [Tag]? = nil,
         type: ActionConnectorType,
         vpcConnectionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateActionConnectorResponse {
         let input = CreateActionConnectorRequest(
             actionConnectorId: actionConnectorId, 
@@ -470,7 +470,7 @@ public struct QuickSight: AWSService {
     /// Creates an agent in Amazon QuickSight.
     @Sendable
     @inlinable
-    public func createAgent(_ input: CreateAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentResponse {
+    public func createAgent(_ input: CreateAgentRequest, logger: Logger = .current) async throws -> CreateAgentResponse {
         try await self.client.execute(
             operation: "CreateAgent", 
             path: "/accounts/{AwsAccountId}/agents", 
@@ -508,7 +508,7 @@ public struct QuickSight: AWSService {
         spaces: [String]? = nil,
         starterPrompts: [String]? = nil,
         welcomeMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentResponse {
         let input = CreateAgentRequest(
             actionConnectors: actionConnectors, 
@@ -529,7 +529,7 @@ public struct QuickSight: AWSService {
     /// Creates an analysis in Amazon Quick Sight. Analyses can be created either from a template or from an AnalysisDefinition.
     @Sendable
     @inlinable
-    public func createAnalysis(_ input: CreateAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnalysisResponse {
+    public func createAnalysis(_ input: CreateAnalysisRequest, logger: Logger = .current) async throws -> CreateAnalysisResponse {
         try await self.client.execute(
             operation: "CreateAnalysis", 
             path: "/accounts/{AwsAccountId}/analyses/{AnalysisId}", 
@@ -567,7 +567,7 @@ public struct QuickSight: AWSService {
         tags: [Tag]? = nil,
         themeArn: String? = nil,
         validationStrategy: ValidationStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnalysisResponse {
         let input = CreateAnalysisRequest(
             analysisId: analysisId, 
@@ -588,7 +588,7 @@ public struct QuickSight: AWSService {
     /// Creates an approval policy in Quick Sight.
     @Sendable
     @inlinable
-    public func createApprovalPolicy(_ input: CreateApprovalPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApprovalPolicyResponse {
+    public func createApprovalPolicy(_ input: CreateApprovalPolicyRequest, logger: Logger = .current) async throws -> CreateApprovalPolicyResponse {
         try await self.client.execute(
             operation: "CreateApprovalPolicy", 
             path: "/governance/approvalworkflows/policies", 
@@ -618,7 +618,7 @@ public struct QuickSight: AWSService {
         description: String? = nil,
         name: String,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApprovalPolicyResponse {
         let input = CreateApprovalPolicyRequest(
             actions: actions, 
@@ -635,7 +635,7 @@ public struct QuickSight: AWSService {
     /// Creates an Quick Sight brand.
     @Sendable
     @inlinable
-    public func createBrand(_ input: CreateBrandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBrandResponse {
+    public func createBrand(_ input: CreateBrandRequest, logger: Logger = .current) async throws -> CreateBrandResponse {
         try await self.client.execute(
             operation: "CreateBrand", 
             path: "/accounts/{AwsAccountId}/brands/{BrandId}", 
@@ -659,7 +659,7 @@ public struct QuickSight: AWSService {
         brandDefinition: BrandDefinition? = nil,
         brandId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBrandResponse {
         let input = CreateBrandRequest(
             awsAccountId: awsAccountId, 
@@ -673,7 +673,7 @@ public struct QuickSight: AWSService {
     /// Creates a custom permissions profile.
     @Sendable
     @inlinable
-    public func createCustomPermissions(_ input: CreateCustomPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomPermissionsResponse {
+    public func createCustomPermissions(_ input: CreateCustomPermissionsRequest, logger: Logger = .current) async throws -> CreateCustomPermissionsResponse {
         try await self.client.execute(
             operation: "CreateCustomPermissions", 
             path: "/accounts/{AwsAccountId}/custom-permissions", 
@@ -699,7 +699,7 @@ public struct QuickSight: AWSService {
         customPermissionsName: String,
         governance: Governance? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomPermissionsResponse {
         let input = CreateCustomPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -714,7 +714,7 @@ public struct QuickSight: AWSService {
     /// Creates a dashboard from either a template or directly with a DashboardDefinition. To first create a template, see the  CreateTemplate API operation. A dashboard is an entity in Amazon Quick Sight that identifies Amazon Quick Sight reports, created from analyses. You can share Amazon Quick Sight dashboards. With the right permissions, you can create scheduled email reports from them. If you have the correct permissions, you can create a dashboard from a template that exists in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func createDashboard(_ input: CreateDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDashboardResponse {
+    public func createDashboard(_ input: CreateDashboardRequest, logger: Logger = .current) async throws -> CreateDashboardResponse {
         try await self.client.execute(
             operation: "CreateDashboard", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}", 
@@ -760,7 +760,7 @@ public struct QuickSight: AWSService {
         themeArn: String? = nil,
         validationStrategy: ValidationStrategy? = nil,
         versionDescription: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDashboardResponse {
         let input = CreateDashboardRequest(
             awsAccountId: awsAccountId, 
@@ -785,7 +785,7 @@ public struct QuickSight: AWSService {
     /// Creates a dataset.
     @Sendable
     @inlinable
-    public func createDataSet(_ input: CreateDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSetResponse {
+    public func createDataSet(_ input: CreateDataSetRequest, logger: Logger = .current) async throws -> CreateDataSetResponse {
         try await self.client.execute(
             operation: "CreateDataSet", 
             path: "/accounts/{AwsAccountId}/data-sets", 
@@ -835,7 +835,7 @@ public struct QuickSight: AWSService {
         semanticModelConfiguration: SemanticModelConfiguration? = nil,
         tags: [Tag]? = nil,
         useAs: DataSetUseAs? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSetResponse {
         let input = CreateDataSetRequest(
             awsAccountId: awsAccountId, 
@@ -862,7 +862,7 @@ public struct QuickSight: AWSService {
     /// Creates a data source.
     @Sendable
     @inlinable
-    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSourceResponse {
+    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = .current) async throws -> CreateDataSourceResponse {
         try await self.client.execute(
             operation: "CreateDataSource", 
             path: "/accounts/{AwsAccountId}/data-sources", 
@@ -900,7 +900,7 @@ public struct QuickSight: AWSService {
         tags: [Tag]? = nil,
         type: DataSourceType,
         vpcConnectionProperties: VpcConnectionProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSourceResponse {
         let input = CreateDataSourceRequest(
             awsAccountId: awsAccountId, 
@@ -921,7 +921,7 @@ public struct QuickSight: AWSService {
     /// Creates a data loss prevention (DLP) setting configuration for an Amazon Web Services account. A DLP setting defines the DLP provider, the enforcement behavior, and the Quick capabilities that the setting applies to.
     @Sendable
     @inlinable
-    public func createDlpSetting(_ input: CreateDlpSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDlpSettingResponse {
+    public func createDlpSetting(_ input: CreateDlpSettingRequest, logger: Logger = .current) async throws -> CreateDlpSettingResponse {
         try await self.client.execute(
             operation: "CreateDlpSetting", 
             path: "/accounts/{AwsAccountId}/data-loss-prevention/settings/{DlpSettingId}", 
@@ -953,7 +953,7 @@ public struct QuickSight: AWSService {
         providerOutageAction: DlpAction,
         providerType: DlpProviderType,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDlpSettingResponse {
         let input = CreateDlpSettingRequest(
             awsAccountId: awsAccountId, 
@@ -971,7 +971,7 @@ public struct QuickSight: AWSService {
     /// Creates a new flow in the specified Amazon Web Services account. Creates both a DRAFT and PUBLISHED (auto-published) version. This operation is idempotent. Supply a ClientToken to safely retry without creating duplicate resources.
     @Sendable
     @inlinable
-    public func createFlow(_ input: CreateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFlowResponse {
+    public func createFlow(_ input: CreateFlowRequest, logger: Logger = .current) async throws -> CreateFlowResponse {
         try await self.client.execute(
             operation: "CreateFlow", 
             path: "/accounts/{AwsAccountId}/flows", 
@@ -999,7 +999,7 @@ public struct QuickSight: AWSService {
         flowDefinition: AWSDocument,
         name: String,
         permissions: [Permission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFlowResponse {
         let input = CreateFlowRequest(
             awsAccountId: awsAccountId, 
@@ -1015,7 +1015,7 @@ public struct QuickSight: AWSService {
     /// Creates an empty shared folder.
     @Sendable
     @inlinable
-    public func createFolder(_ input: CreateFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFolderResponse {
+    public func createFolder(_ input: CreateFolderRequest, logger: Logger = .current) async throws -> CreateFolderResponse {
         try await self.client.execute(
             operation: "CreateFolder", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}", 
@@ -1047,7 +1047,7 @@ public struct QuickSight: AWSService {
         permissions: [ResourcePermission]? = nil,
         sharingModel: SharingModel? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFolderResponse {
         let input = CreateFolderRequest(
             awsAccountId: awsAccountId, 
@@ -1065,7 +1065,7 @@ public struct QuickSight: AWSService {
     /// Adds an asset, such as a dashboard, analysis, or dataset into a folder.
     @Sendable
     @inlinable
-    public func createFolderMembership(_ input: CreateFolderMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFolderMembershipResponse {
+    public func createFolderMembership(_ input: CreateFolderMembershipRequest, logger: Logger = .current) async throws -> CreateFolderMembershipResponse {
         try await self.client.execute(
             operation: "CreateFolderMembership", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}/members/{MemberType}/{MemberId}", 
@@ -1089,7 +1089,7 @@ public struct QuickSight: AWSService {
         folderId: String,
         memberId: String,
         memberType: MemberType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFolderMembershipResponse {
         let input = CreateFolderMembershipRequest(
             awsAccountId: awsAccountId, 
@@ -1104,7 +1104,7 @@ public struct QuickSight: AWSService {
     /// 					arn:aws:quicksight:::group/default/ . The response is a group object.
     @Sendable
     @inlinable
-    public func createGroup(_ input: CreateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupResponse {
+    public func createGroup(_ input: CreateGroupRequest, logger: Logger = .current) async throws -> CreateGroupResponse {
         try await self.client.execute(
             operation: "CreateGroup", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups", 
@@ -1129,7 +1129,7 @@ public struct QuickSight: AWSService {
         description: String? = nil,
         groupName: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupResponse {
         let input = CreateGroupRequest(
             awsAccountId: awsAccountId, 
@@ -1143,7 +1143,7 @@ public struct QuickSight: AWSService {
     /// Adds an Amazon Quick Sight user to an Amazon Quick Sight group.
     @Sendable
     @inlinable
-    public func createGroupMembership(_ input: CreateGroupMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupMembershipResponse {
+    public func createGroupMembership(_ input: CreateGroupMembershipRequest, logger: Logger = .current) async throws -> CreateGroupMembershipResponse {
         try await self.client.execute(
             operation: "CreateGroupMembership", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups/{GroupName}/members/{MemberName}", 
@@ -1167,7 +1167,7 @@ public struct QuickSight: AWSService {
         groupName: String,
         memberName: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupMembershipResponse {
         let input = CreateGroupMembershipRequest(
             awsAccountId: awsAccountId, 
@@ -1185,7 +1185,7 @@ public struct QuickSight: AWSService {
     /// 			unique.
     @Sendable
     @inlinable
-    public func createIAMPolicyAssignment(_ input: CreateIAMPolicyAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIAMPolicyAssignmentResponse {
+    public func createIAMPolicyAssignment(_ input: CreateIAMPolicyAssignmentRequest, logger: Logger = .current) async throws -> CreateIAMPolicyAssignmentResponse {
         try await self.client.execute(
             operation: "CreateIAMPolicyAssignment", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/iam-policy-assignments", 
@@ -1217,7 +1217,7 @@ public struct QuickSight: AWSService {
         identities: [String: [String]]? = nil,
         namespace: String,
         policyArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIAMPolicyAssignmentResponse {
         let input = CreateIAMPolicyAssignmentRequest(
             assignmentName: assignmentName, 
@@ -1238,7 +1238,7 @@ public struct QuickSight: AWSService {
     /// 				tags? in the Amazon Web Services Knowledge Center. Tags are visible on the tagged dataset, but not on the ingestion resource.
     @Sendable
     @inlinable
-    public func createIngestion(_ input: CreateIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIngestionResponse {
+    public func createIngestion(_ input: CreateIngestionRequest, logger: Logger = .current) async throws -> CreateIngestionResponse {
         try await self.client.execute(
             operation: "CreateIngestion", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/ingestions/{IngestionId}", 
@@ -1267,7 +1267,7 @@ public struct QuickSight: AWSService {
         dataSetId: String,
         ingestionId: String,
         ingestionType: IngestionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIngestionResponse {
         let input = CreateIngestionRequest(
             awsAccountId: awsAccountId, 
@@ -1281,7 +1281,7 @@ public struct QuickSight: AWSService {
     /// Creates a knowledge base from a specified data source. Supported data source connector types include:    S3_KNOWLEDGE_BASE – Uses an Amazon S3 bucket as the data source.    WEB_CRAWLER – Uses web pages indexed by the built-in web crawler as the data source.    GOOGLE_DRIVE – Uses Google Drive as the data source. Supports service account authentication only.    SHAREPOINT – Uses SharePoint as the data source. Supports two-legged OAuth only.    ONE_DRIVE – Uses OneDrive as the data source. Supports two-legged OAuth only.
     @Sendable
     @inlinable
-    public func createKnowledgeBase(_ input: CreateKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKnowledgeBaseResponse {
+    public func createKnowledgeBase(_ input: CreateKnowledgeBaseRequest, logger: Logger = .current) async throws -> CreateKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "CreateKnowledgeBase", 
             path: "/v1/accounts/{AwsAccountId}/knowledge-bases", 
@@ -1319,7 +1319,7 @@ public struct QuickSight: AWSService {
         permissions: [ResourcePermission]? = nil,
         primaryOwnerArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKnowledgeBaseResponse {
         let input = CreateKnowledgeBaseRequest(
             accessControlConfiguration: accessControlConfiguration, 
@@ -1340,7 +1340,7 @@ public struct QuickSight: AWSService {
     /// Creates a limits profile that defines resource usage limits for Amazon Quick Sight users.
     @Sendable
     @inlinable
-    public func createLimitsProfile(_ input: CreateLimitsProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLimitsProfileResponse {
+    public func createLimitsProfile(_ input: CreateLimitsProfileRequest, logger: Logger = .current) async throws -> CreateLimitsProfileResponse {
         try await self.client.execute(
             operation: "CreateLimitsProfile", 
             path: "/governance/limits/accounts/{accountId}/profiles", 
@@ -1366,7 +1366,7 @@ public struct QuickSight: AWSService {
         description: String? = nil,
         profileName: String,
         resourceLimits: [ResourceType: ProfileLimitValue],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLimitsProfileResponse {
         let input = CreateLimitsProfileRequest(
             accountId: accountId, 
@@ -1381,7 +1381,7 @@ public struct QuickSight: AWSService {
     /// (Enterprise edition only) Creates a new namespace for you to use with Amazon Quick Sight. A namespace allows you to isolate the Quick Sight users and groups that are registered for that namespace. Users that access the namespace can share assets only with other users or groups in the same namespace. They can't see users and groups in other namespaces. You can create a namespace after your Amazon Web Services account is subscribed to Quick Sight. The namespace must be unique within the Amazon Web Services account. By default, there is a limit of 100 namespaces per Amazon Web Services account. To increase your limit, create a ticket with Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func createNamespace(_ input: CreateNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNamespaceResponse {
+    public func createNamespace(_ input: CreateNamespaceRequest, logger: Logger = .current) async throws -> CreateNamespaceResponse {
         try await self.client.execute(
             operation: "CreateNamespace", 
             path: "/accounts/{AwsAccountId}", 
@@ -1405,7 +1405,7 @@ public struct QuickSight: AWSService {
         identityStore: IdentityStore,
         namespace: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNamespaceResponse {
         let input = CreateNamespaceRequest(
             awsAccountId: awsAccountId, 
@@ -1419,7 +1419,7 @@ public struct QuickSight: AWSService {
     /// Creates an OAuthClientApplication.
     @Sendable
     @inlinable
-    public func createOAuthClientApplication(_ input: CreateOAuthClientApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOAuthClientApplicationResponse {
+    public func createOAuthClientApplication(_ input: CreateOAuthClientApplicationRequest, logger: Logger = .current) async throws -> CreateOAuthClientApplicationResponse {
         try await self.client.execute(
             operation: "CreateOAuthClientApplication", 
             path: "/accounts/{AwsAccountId}/oauth-client-applications", 
@@ -1459,7 +1459,7 @@ public struct QuickSight: AWSService {
         oAuthScopes: String? = nil,
         oAuthTokenEndpointUrl: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOAuthClientApplicationResponse {
         let input = CreateOAuthClientApplicationRequest(
             awsAccountId: awsAccountId, 
@@ -1481,7 +1481,7 @@ public struct QuickSight: AWSService {
     /// Creates a refresh schedule for a dataset. You can create up to 5 different schedules for a single dataset.
     @Sendable
     @inlinable
-    public func createRefreshSchedule(_ input: CreateRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRefreshScheduleResponse {
+    public func createRefreshSchedule(_ input: CreateRefreshScheduleRequest, logger: Logger = .current) async throws -> CreateRefreshScheduleResponse {
         try await self.client.execute(
             operation: "CreateRefreshSchedule", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/refresh-schedules", 
@@ -1503,7 +1503,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dataSetId: String,
         schedule: RefreshSchedule,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRefreshScheduleResponse {
         let input = CreateRefreshScheduleRequest(
             awsAccountId: awsAccountId, 
@@ -1516,7 +1516,7 @@ public struct QuickSight: AWSService {
     /// Use CreateRoleMembership to add an existing Quick Sight group to an existing role.
     @Sendable
     @inlinable
-    public func createRoleMembership(_ input: CreateRoleMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRoleMembershipResponse {
+    public func createRoleMembership(_ input: CreateRoleMembershipRequest, logger: Logger = .current) async throws -> CreateRoleMembershipResponse {
         try await self.client.execute(
             operation: "CreateRoleMembership", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/roles/{Role}/members/{MemberName}", 
@@ -1540,7 +1540,7 @@ public struct QuickSight: AWSService {
         memberName: String,
         namespace: String,
         role: Role,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRoleMembershipResponse {
         let input = CreateRoleMembershipRequest(
             awsAccountId: awsAccountId, 
@@ -1554,7 +1554,7 @@ public struct QuickSight: AWSService {
     /// Creates a new Amazon QuickSight space. A space is a collection of resources that can be used to organize and manage QuickSight assets.
     @Sendable
     @inlinable
-    public func createSpace(_ input: CreateSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSpaceResponse {
+    public func createSpace(_ input: CreateSpaceRequest, logger: Logger = .current) async throws -> CreateSpaceResponse {
         try await self.client.execute(
             operation: "CreateSpace", 
             path: "/v1/accounts/{AwsAccountId}/spaces", 
@@ -1578,7 +1578,7 @@ public struct QuickSight: AWSService {
         description: String? = nil,
         name: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSpaceResponse {
         let input = CreateSpaceRequest(
             awsAccountId: awsAccountId, 
@@ -1598,7 +1598,7 @@ public struct QuickSight: AWSService {
     /// 			and template.
     @Sendable
     @inlinable
-    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateResponse {
+    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = .current) async throws -> CreateTemplateResponse {
         try await self.client.execute(
             operation: "CreateTemplate", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}", 
@@ -1638,7 +1638,7 @@ public struct QuickSight: AWSService {
         templateId: String,
         validationStrategy: ValidationStrategy? = nil,
         versionDescription: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateResponse {
         let input = CreateTemplateRequest(
             awsAccountId: awsAccountId, 
@@ -1657,7 +1657,7 @@ public struct QuickSight: AWSService {
     /// Creates a template alias for a template.
     @Sendable
     @inlinable
-    public func createTemplateAlias(_ input: CreateTemplateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateAliasResponse {
+    public func createTemplateAlias(_ input: CreateTemplateAliasRequest, logger: Logger = .current) async throws -> CreateTemplateAliasResponse {
         try await self.client.execute(
             operation: "CreateTemplateAlias", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}/aliases/{AliasName}", 
@@ -1681,7 +1681,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         templateId: String,
         templateVersionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateAliasResponse {
         let input = CreateTemplateAliasRequest(
             aliasName: aliasName, 
@@ -1697,7 +1697,7 @@ public struct QuickSight: AWSService {
     /// 			Themes in Amazon Quick Sight in the Amazon Quick Sight User Guide.
     @Sendable
     @inlinable
-    public func createTheme(_ input: CreateThemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThemeResponse {
+    public func createTheme(_ input: CreateThemeRequest, logger: Logger = .current) async throws -> CreateThemeResponse {
         try await self.client.execute(
             operation: "CreateTheme", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}", 
@@ -1731,7 +1731,7 @@ public struct QuickSight: AWSService {
         tags: [Tag]? = nil,
         themeId: String,
         versionDescription: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThemeResponse {
         let input = CreateThemeRequest(
             awsAccountId: awsAccountId, 
@@ -1749,7 +1749,7 @@ public struct QuickSight: AWSService {
     /// Creates a theme alias for a theme.
     @Sendable
     @inlinable
-    public func createThemeAlias(_ input: CreateThemeAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThemeAliasResponse {
+    public func createThemeAlias(_ input: CreateThemeAliasRequest, logger: Logger = .current) async throws -> CreateThemeAliasResponse {
         try await self.client.execute(
             operation: "CreateThemeAlias", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}/aliases/{AliasName}", 
@@ -1773,7 +1773,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         themeId: String,
         themeVersionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThemeAliasResponse {
         let input = CreateThemeAliasRequest(
             aliasName: aliasName, 
@@ -1787,7 +1787,7 @@ public struct QuickSight: AWSService {
     /// Creates a new Q topic.
     @Sendable
     @inlinable
-    public func createTopic(_ input: CreateTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTopicResponse {
+    public func createTopic(_ input: CreateTopicRequest, logger: Logger = .current) async throws -> CreateTopicResponse {
         try await self.client.execute(
             operation: "CreateTopic", 
             path: "/accounts/{AwsAccountId}/topics", 
@@ -1815,7 +1815,7 @@ public struct QuickSight: AWSService {
         tags: [Tag]? = nil,
         topic: TopicDetails,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTopicResponse {
         let input = CreateTopicRequest(
             awsAccountId: awsAccountId, 
@@ -1831,7 +1831,7 @@ public struct QuickSight: AWSService {
     /// Creates a topic refresh schedule.
     @Sendable
     @inlinable
-    public func createTopicRefreshSchedule(_ input: CreateTopicRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTopicRefreshScheduleResponse {
+    public func createTopicRefreshSchedule(_ input: CreateTopicRefreshScheduleRequest, logger: Logger = .current) async throws -> CreateTopicRefreshScheduleResponse {
         try await self.client.execute(
             operation: "CreateTopicRefreshSchedule", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/schedules", 
@@ -1857,7 +1857,7 @@ public struct QuickSight: AWSService {
         datasetName: String? = nil,
         refreshSchedule: TopicRefreshSchedule,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTopicRefreshScheduleResponse {
         let input = CreateTopicRefreshScheduleRequest(
             awsAccountId: awsAccountId, 
@@ -1872,7 +1872,7 @@ public struct QuickSight: AWSService {
     /// Creates a new Q topic.
     @Sendable
     @inlinable
-    public func createTopicV2(_ input: CreateTopicV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTopicV2Response {
+    public func createTopicV2(_ input: CreateTopicV2Request, logger: Logger = .current) async throws -> CreateTopicV2Response {
         try await self.client.execute(
             operation: "CreateTopicV2", 
             path: "/accounts/{AwsAccountId}/topicsV2", 
@@ -1900,7 +1900,7 @@ public struct QuickSight: AWSService {
         tags: [Tag]? = nil,
         topic: TopicV2Details,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTopicV2Response {
         let input = CreateTopicV2Request(
             awsAccountId: awsAccountId, 
@@ -1916,7 +1916,7 @@ public struct QuickSight: AWSService {
     /// Creates a new VPC connection.
     @Sendable
     @inlinable
-    public func createVPCConnection(_ input: CreateVPCConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVPCConnectionResponse {
+    public func createVPCConnection(_ input: CreateVPCConnectionRequest, logger: Logger = .current) async throws -> CreateVPCConnectionResponse {
         try await self.client.execute(
             operation: "CreateVPCConnection", 
             path: "/accounts/{AwsAccountId}/vpc-connections", 
@@ -1948,7 +1948,7 @@ public struct QuickSight: AWSService {
         subnetIds: [String],
         tags: [Tag]? = nil,
         vpcConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVPCConnectionResponse {
         let input = CreateVPCConnectionRequest(
             awsAccountId: awsAccountId, 
@@ -1966,7 +1966,7 @@ public struct QuickSight: AWSService {
     /// Unapplies a custom permissions profile from an account.
     @Sendable
     @inlinable
-    public func deleteAccountCustomPermission(_ input: DeleteAccountCustomPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountCustomPermissionResponse {
+    public func deleteAccountCustomPermission(_ input: DeleteAccountCustomPermissionRequest, logger: Logger = .current) async throws -> DeleteAccountCustomPermissionResponse {
         try await self.client.execute(
             operation: "DeleteAccountCustomPermission", 
             path: "/accounts/{AwsAccountId}/custom-permission", 
@@ -1984,7 +1984,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func deleteAccountCustomPermission(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccountCustomPermissionResponse {
         let input = DeleteAccountCustomPermissionRequest(
             awsAccountId: awsAccountId
@@ -1995,7 +1995,7 @@ public struct QuickSight: AWSService {
     ///  This API permanently deletes all Quick Sight customizations for the specified Amazon Web Services account and namespace. When you delete account customizations:   All customizations are removed including themes, branding, and visual settings   This action cannot be undone through the API   Users will see default Quick Sight styling after customizations are deleted    Before proceeding: Ensure you have backups of any custom themes or branding elements you may want to recreate.  Deletes all Amazon Quick Sight customizations for the specified Amazon Web Services account and Quick Sight namespace.
     @Sendable
     @inlinable
-    public func deleteAccountCustomization(_ input: DeleteAccountCustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountCustomizationResponse {
+    public func deleteAccountCustomization(_ input: DeleteAccountCustomizationRequest, logger: Logger = .current) async throws -> DeleteAccountCustomizationResponse {
         try await self.client.execute(
             operation: "DeleteAccountCustomization", 
             path: "/accounts/{AwsAccountId}/customizations", 
@@ -2015,7 +2015,7 @@ public struct QuickSight: AWSService {
     public func deleteAccountCustomization(
         awsAccountId: String,
         namespace: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccountCustomizationResponse {
         let input = DeleteAccountCustomizationRequest(
             awsAccountId: awsAccountId, 
@@ -2027,7 +2027,7 @@ public struct QuickSight: AWSService {
     ///  Deleting your Quick Sight account subscription has permanent, irreversible consequences across all Amazon Web Services regions:   Global deletion – Running this operation from any single region will delete your Quick Sight account and all data in every Amazon Web Services region where you have Quick Sight resources.   Complete data loss – All dashboards, analyses, datasets, data sources, and custom visuals will be permanently deleted across all regions.   Embedded content failure – All embedded dashboards and visuals in your applications will immediately stop working and display errors to end users.   Shared resources removed – All shared dashboards, folders, and resources will become inaccessible to other users and external recipients.   User access terminated – All Quick Sight users in your account will lose access immediately, including authors, readers, and administrators.    No recovery possible – Once deleted, your Quick Sight account and all associated data cannot be restored.   Consider exporting critical dashboards and data before proceeding with account deletion.  Use the DeleteAccountSubscription operation to delete an Quick Sight account. This operation will result in an error message if you have configured your account termination protection settings to True. To change this setting and delete your account, call the UpdateAccountSettings API and set the value of the TerminationProtectionEnabled parameter to False, then make another call to the DeleteAccountSubscription API.
     @Sendable
     @inlinable
-    public func deleteAccountSubscription(_ input: DeleteAccountSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountSubscriptionResponse {
+    public func deleteAccountSubscription(_ input: DeleteAccountSubscriptionRequest, logger: Logger = .current) async throws -> DeleteAccountSubscriptionResponse {
         try await self.client.execute(
             operation: "DeleteAccountSubscription", 
             path: "/account/{AwsAccountId}", 
@@ -2045,7 +2045,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func deleteAccountSubscription(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccountSubscriptionResponse {
         let input = DeleteAccountSubscriptionRequest(
             awsAccountId: awsAccountId
@@ -2056,7 +2056,7 @@ public struct QuickSight: AWSService {
     /// Hard deletes an action connector, making it unrecoverable. This operation removes the connector and all its associated configurations. Any resources currently using this action connector will no longer be able to perform actions through it.
     @Sendable
     @inlinable
-    public func deleteActionConnector(_ input: DeleteActionConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteActionConnectorResponse {
+    public func deleteActionConnector(_ input: DeleteActionConnectorRequest, logger: Logger = .current) async throws -> DeleteActionConnectorResponse {
         try await self.client.execute(
             operation: "DeleteActionConnector", 
             path: "/accounts/{AwsAccountId}/action-connectors/{ActionConnectorId}", 
@@ -2076,7 +2076,7 @@ public struct QuickSight: AWSService {
     public func deleteActionConnector(
         actionConnectorId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteActionConnectorResponse {
         let input = DeleteActionConnectorRequest(
             actionConnectorId: actionConnectorId, 
@@ -2088,7 +2088,7 @@ public struct QuickSight: AWSService {
     /// Deletes an agent.
     @Sendable
     @inlinable
-    public func deleteAgent(_ input: DeleteAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentResponse {
+    public func deleteAgent(_ input: DeleteAgentRequest, logger: Logger = .current) async throws -> DeleteAgentResponse {
         try await self.client.execute(
             operation: "DeleteAgent", 
             path: "/accounts/{AwsAccountId}/agents/{AgentId}", 
@@ -2108,7 +2108,7 @@ public struct QuickSight: AWSService {
     public func deleteAgent(
         agentId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentResponse {
         let input = DeleteAgentRequest(
             agentId: agentId, 
@@ -2120,7 +2120,7 @@ public struct QuickSight: AWSService {
     /// Deletes an analysis from Amazon Quick Sight. You can optionally include a recovery window during which you can restore the analysis. If you don't specify a recovery window value, the operation defaults to 30 days. Amazon Quick Sight attaches a DeletionTime stamp to the response that specifies the end of the recovery window. At the end of the recovery window, Amazon Quick Sight deletes the analysis permanently. At any time before recovery window ends, you can use the RestoreAnalysis API operation to remove the DeletionTime stamp and cancel the deletion of the analysis. The analysis remains visible in the API until it's deleted, so you can describe it but you can't make a template from it. An analysis that's scheduled for deletion isn't accessible in the Amazon Quick Sight console. To access it in the console, restore it. Deleting an analysis doesn't delete the dashboards that you publish from it.
     @Sendable
     @inlinable
-    public func deleteAnalysis(_ input: DeleteAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAnalysisResponse {
+    public func deleteAnalysis(_ input: DeleteAnalysisRequest, logger: Logger = .current) async throws -> DeleteAnalysisResponse {
         try await self.client.execute(
             operation: "DeleteAnalysis", 
             path: "/accounts/{AwsAccountId}/analyses/{AnalysisId}", 
@@ -2144,7 +2144,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         forceDeleteWithoutRecovery: Bool? = nil,
         recoveryWindowInDays: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAnalysisResponse {
         let input = DeleteAnalysisRequest(
             analysisId: analysisId, 
@@ -2158,7 +2158,7 @@ public struct QuickSight: AWSService {
     /// Deletes an app.
     @Sendable
     @inlinable
-    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAppResponse {
+    public func deleteApp(_ input: DeleteAppRequest, logger: Logger = .current) async throws -> DeleteAppResponse {
         try await self.client.execute(
             operation: "DeleteApp", 
             path: "/accounts/{AwsAccountId}/apps/{AppId}", 
@@ -2178,7 +2178,7 @@ public struct QuickSight: AWSService {
     public func deleteApp(
         appId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAppResponse {
         let input = DeleteAppRequest(
             appId: appId, 
@@ -2190,7 +2190,7 @@ public struct QuickSight: AWSService {
     /// Deletes an approval policy in Quick Sight.
     @Sendable
     @inlinable
-    public func deleteApprovalPolicy(_ input: DeleteApprovalPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApprovalPolicyResponse {
+    public func deleteApprovalPolicy(_ input: DeleteApprovalPolicyRequest, logger: Logger = .current) async throws -> DeleteApprovalPolicyResponse {
         try await self.client.execute(
             operation: "DeleteApprovalPolicy", 
             path: "/governance/approvalworkflows/policies/{PolicyId}", 
@@ -2208,7 +2208,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func deleteApprovalPolicy(
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApprovalPolicyResponse {
         let input = DeleteApprovalPolicyRequest(
             policyId: policyId
@@ -2219,7 +2219,7 @@ public struct QuickSight: AWSService {
     ///  This API permanently deletes the specified Quick Sight brand. When you delete a brand:   The brand and all its associated branding elements are permanently removed   Any applications or dashboards using this brand will revert to default styling   This action cannot be undone through the API    Before proceeding: Verify that the brand is no longer needed and consider the impact on any applications currently using this brand.  Deletes an Quick Sight brand.
     @Sendable
     @inlinable
-    public func deleteBrand(_ input: DeleteBrandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBrandResponse {
+    public func deleteBrand(_ input: DeleteBrandRequest, logger: Logger = .current) async throws -> DeleteBrandResponse {
         try await self.client.execute(
             operation: "DeleteBrand", 
             path: "/accounts/{AwsAccountId}/brands/{BrandId}", 
@@ -2239,7 +2239,7 @@ public struct QuickSight: AWSService {
     public func deleteBrand(
         awsAccountId: String,
         brandId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBrandResponse {
         let input = DeleteBrandRequest(
             awsAccountId: awsAccountId, 
@@ -2251,7 +2251,7 @@ public struct QuickSight: AWSService {
     /// Deletes a brand assignment.
     @Sendable
     @inlinable
-    public func deleteBrandAssignment(_ input: DeleteBrandAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBrandAssignmentResponse {
+    public func deleteBrandAssignment(_ input: DeleteBrandAssignmentRequest, logger: Logger = .current) async throws -> DeleteBrandAssignmentResponse {
         try await self.client.execute(
             operation: "DeleteBrandAssignment", 
             path: "/accounts/{AwsAccountId}/brandassignments", 
@@ -2269,7 +2269,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func deleteBrandAssignment(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBrandAssignmentResponse {
         let input = DeleteBrandAssignmentRequest(
             awsAccountId: awsAccountId
@@ -2280,7 +2280,7 @@ public struct QuickSight: AWSService {
     /// Deletes a custom permissions profile.
     @Sendable
     @inlinable
-    public func deleteCustomPermissions(_ input: DeleteCustomPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomPermissionsResponse {
+    public func deleteCustomPermissions(_ input: DeleteCustomPermissionsRequest, logger: Logger = .current) async throws -> DeleteCustomPermissionsResponse {
         try await self.client.execute(
             operation: "DeleteCustomPermissions", 
             path: "/accounts/{AwsAccountId}/custom-permissions/{CustomPermissionsName}", 
@@ -2300,7 +2300,7 @@ public struct QuickSight: AWSService {
     public func deleteCustomPermissions(
         awsAccountId: String,
         customPermissionsName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomPermissionsResponse {
         let input = DeleteCustomPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -2312,7 +2312,7 @@ public struct QuickSight: AWSService {
     /// Deletes a dashboard.
     @Sendable
     @inlinable
-    public func deleteDashboard(_ input: DeleteDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDashboardResponse {
+    public func deleteDashboard(_ input: DeleteDashboardRequest, logger: Logger = .current) async throws -> DeleteDashboardResponse {
         try await self.client.execute(
             operation: "DeleteDashboard", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}", 
@@ -2334,7 +2334,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dashboardId: String,
         versionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDashboardResponse {
         let input = DeleteDashboardRequest(
             awsAccountId: awsAccountId, 
@@ -2347,7 +2347,7 @@ public struct QuickSight: AWSService {
     /// Deletes a dataset.
     @Sendable
     @inlinable
-    public func deleteDataSet(_ input: DeleteDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSetResponse {
+    public func deleteDataSet(_ input: DeleteDataSetRequest, logger: Logger = .current) async throws -> DeleteDataSetResponse {
         try await self.client.execute(
             operation: "DeleteDataSet", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}", 
@@ -2367,7 +2367,7 @@ public struct QuickSight: AWSService {
     public func deleteDataSet(
         awsAccountId: String,
         dataSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataSetResponse {
         let input = DeleteDataSetRequest(
             awsAccountId: awsAccountId, 
@@ -2379,7 +2379,7 @@ public struct QuickSight: AWSService {
     /// Deletes the dataset refresh properties of the dataset.
     @Sendable
     @inlinable
-    public func deleteDataSetRefreshProperties(_ input: DeleteDataSetRefreshPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSetRefreshPropertiesResponse {
+    public func deleteDataSetRefreshProperties(_ input: DeleteDataSetRefreshPropertiesRequest, logger: Logger = .current) async throws -> DeleteDataSetRefreshPropertiesResponse {
         try await self.client.execute(
             operation: "DeleteDataSetRefreshProperties", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/refresh-properties", 
@@ -2399,7 +2399,7 @@ public struct QuickSight: AWSService {
     public func deleteDataSetRefreshProperties(
         awsAccountId: String,
         dataSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataSetRefreshPropertiesResponse {
         let input = DeleteDataSetRefreshPropertiesRequest(
             awsAccountId: awsAccountId, 
@@ -2412,7 +2412,7 @@ public struct QuickSight: AWSService {
     /// 			reference the deleted data source.
     @Sendable
     @inlinable
-    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSourceResponse {
+    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = .current) async throws -> DeleteDataSourceResponse {
         try await self.client.execute(
             operation: "DeleteDataSource", 
             path: "/accounts/{AwsAccountId}/data-sources/{DataSourceId}", 
@@ -2433,7 +2433,7 @@ public struct QuickSight: AWSService {
     public func deleteDataSource(
         awsAccountId: String,
         dataSourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataSourceResponse {
         let input = DeleteDataSourceRequest(
             awsAccountId: awsAccountId, 
@@ -2445,7 +2445,7 @@ public struct QuickSight: AWSService {
     /// Deletes a linked Amazon Q Business application from an Quick Sight account
     @Sendable
     @inlinable
-    public func deleteDefaultQBusinessApplication(_ input: DeleteDefaultQBusinessApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDefaultQBusinessApplicationResponse {
+    public func deleteDefaultQBusinessApplication(_ input: DeleteDefaultQBusinessApplicationRequest, logger: Logger = .current) async throws -> DeleteDefaultQBusinessApplicationResponse {
         try await self.client.execute(
             operation: "DeleteDefaultQBusinessApplication", 
             path: "/accounts/{AwsAccountId}/default-qbusiness-application", 
@@ -2465,7 +2465,7 @@ public struct QuickSight: AWSService {
     public func deleteDefaultQBusinessApplication(
         awsAccountId: String,
         namespace: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDefaultQBusinessApplicationResponse {
         let input = DeleteDefaultQBusinessApplicationRequest(
             awsAccountId: awsAccountId, 
@@ -2477,7 +2477,7 @@ public struct QuickSight: AWSService {
     /// Deletes a DLP setting configuration from an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteDlpSetting(_ input: DeleteDlpSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDlpSettingResponse {
+    public func deleteDlpSetting(_ input: DeleteDlpSettingRequest, logger: Logger = .current) async throws -> DeleteDlpSettingResponse {
         try await self.client.execute(
             operation: "DeleteDlpSetting", 
             path: "/accounts/{AwsAccountId}/data-loss-prevention/settings/{DlpSettingId}", 
@@ -2497,7 +2497,7 @@ public struct QuickSight: AWSService {
     public func deleteDlpSetting(
         awsAccountId: String,
         dlpSettingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDlpSettingResponse {
         let input = DeleteDlpSettingRequest(
             awsAccountId: awsAccountId, 
@@ -2509,7 +2509,7 @@ public struct QuickSight: AWSService {
     /// Permanently deletes a flow from the specified Amazon Web Services account. This operation cannot be undone.
     @Sendable
     @inlinable
-    public func deleteFlow(_ input: DeleteFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFlowResponse {
+    public func deleteFlow(_ input: DeleteFlowRequest, logger: Logger = .current) async throws -> DeleteFlowResponse {
         try await self.client.execute(
             operation: "DeleteFlow", 
             path: "/accounts/{AwsAccountId}/flows/{FlowId}", 
@@ -2529,7 +2529,7 @@ public struct QuickSight: AWSService {
     public func deleteFlow(
         awsAccountId: String,
         flowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFlowResponse {
         let input = DeleteFlowRequest(
             awsAccountId: awsAccountId, 
@@ -2541,7 +2541,7 @@ public struct QuickSight: AWSService {
     /// Deletes an empty folder.
     @Sendable
     @inlinable
-    public func deleteFolder(_ input: DeleteFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFolderResponse {
+    public func deleteFolder(_ input: DeleteFolderRequest, logger: Logger = .current) async throws -> DeleteFolderResponse {
         try await self.client.execute(
             operation: "DeleteFolder", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}", 
@@ -2561,7 +2561,7 @@ public struct QuickSight: AWSService {
     public func deleteFolder(
         awsAccountId: String,
         folderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFolderResponse {
         let input = DeleteFolderRequest(
             awsAccountId: awsAccountId, 
@@ -2573,7 +2573,7 @@ public struct QuickSight: AWSService {
     /// Removes an asset, such as a dashboard, analysis, or dataset, from a folder.
     @Sendable
     @inlinable
-    public func deleteFolderMembership(_ input: DeleteFolderMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFolderMembershipResponse {
+    public func deleteFolderMembership(_ input: DeleteFolderMembershipRequest, logger: Logger = .current) async throws -> DeleteFolderMembershipResponse {
         try await self.client.execute(
             operation: "DeleteFolderMembership", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}/members/{MemberType}/{MemberId}", 
@@ -2597,7 +2597,7 @@ public struct QuickSight: AWSService {
         folderId: String,
         memberId: String,
         memberType: MemberType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFolderMembershipResponse {
         let input = DeleteFolderMembershipRequest(
             awsAccountId: awsAccountId, 
@@ -2611,7 +2611,7 @@ public struct QuickSight: AWSService {
     /// Removes a user group from Amazon Quick Sight.
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupResponse {
+    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = .current) async throws -> DeleteGroupResponse {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups/{GroupName}", 
@@ -2633,7 +2633,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         groupName: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupResponse {
         let input = DeleteGroupRequest(
             awsAccountId: awsAccountId, 
@@ -2646,7 +2646,7 @@ public struct QuickSight: AWSService {
     /// Removes a user from a group so that the user is no longer a member of the group.
     @Sendable
     @inlinable
-    public func deleteGroupMembership(_ input: DeleteGroupMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupMembershipResponse {
+    public func deleteGroupMembership(_ input: DeleteGroupMembershipRequest, logger: Logger = .current) async throws -> DeleteGroupMembershipResponse {
         try await self.client.execute(
             operation: "DeleteGroupMembership", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups/{GroupName}/members/{MemberName}", 
@@ -2670,7 +2670,7 @@ public struct QuickSight: AWSService {
         groupName: String,
         memberName: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupMembershipResponse {
         let input = DeleteGroupMembershipRequest(
             awsAccountId: awsAccountId, 
@@ -2684,7 +2684,7 @@ public struct QuickSight: AWSService {
     /// Deletes an existing IAM policy assignment.
     @Sendable
     @inlinable
-    public func deleteIAMPolicyAssignment(_ input: DeleteIAMPolicyAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIAMPolicyAssignmentResponse {
+    public func deleteIAMPolicyAssignment(_ input: DeleteIAMPolicyAssignmentRequest, logger: Logger = .current) async throws -> DeleteIAMPolicyAssignmentResponse {
         try await self.client.execute(
             operation: "DeleteIAMPolicyAssignment", 
             path: "/accounts/{AwsAccountId}/namespace/{Namespace}/iam-policy-assignments/{AssignmentName}", 
@@ -2706,7 +2706,7 @@ public struct QuickSight: AWSService {
         assignmentName: String,
         awsAccountId: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIAMPolicyAssignmentResponse {
         let input = DeleteIAMPolicyAssignmentRequest(
             assignmentName: assignmentName, 
@@ -2719,7 +2719,7 @@ public struct QuickSight: AWSService {
     /// Deletes all access scopes and authorized targets that are associated with a service from the Quick Sight IAM Identity Center application. This operation is only supported for Quick Sight accounts that use IAM Identity Center.
     @Sendable
     @inlinable
-    public func deleteIdentityPropagationConfig(_ input: DeleteIdentityPropagationConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdentityPropagationConfigResponse {
+    public func deleteIdentityPropagationConfig(_ input: DeleteIdentityPropagationConfigRequest, logger: Logger = .current) async throws -> DeleteIdentityPropagationConfigResponse {
         try await self.client.execute(
             operation: "DeleteIdentityPropagationConfig", 
             path: "/accounts/{AwsAccountId}/identity-propagation-config/{Service}", 
@@ -2739,7 +2739,7 @@ public struct QuickSight: AWSService {
     public func deleteIdentityPropagationConfig(
         awsAccountId: String,
         service: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdentityPropagationConfigResponse {
         let input = DeleteIdentityPropagationConfigRequest(
             awsAccountId: awsAccountId, 
@@ -2751,7 +2751,7 @@ public struct QuickSight: AWSService {
     /// Deletes a knowledge base.
     @Sendable
     @inlinable
-    public func deleteKnowledgeBase(_ input: DeleteKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKnowledgeBaseResponse {
+    public func deleteKnowledgeBase(_ input: DeleteKnowledgeBaseRequest, logger: Logger = .current) async throws -> DeleteKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "DeleteKnowledgeBase", 
             path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}", 
@@ -2771,7 +2771,7 @@ public struct QuickSight: AWSService {
     public func deleteKnowledgeBase(
         awsAccountId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKnowledgeBaseResponse {
         let input = DeleteKnowledgeBaseRequest(
             awsAccountId: awsAccountId, 
@@ -2783,7 +2783,7 @@ public struct QuickSight: AWSService {
     /// Deletes a limits profile.
     @Sendable
     @inlinable
-    public func deleteLimitsProfile(_ input: DeleteLimitsProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLimitsProfileResponse {
+    public func deleteLimitsProfile(_ input: DeleteLimitsProfileRequest, logger: Logger = .current) async throws -> DeleteLimitsProfileResponse {
         try await self.client.execute(
             operation: "DeleteLimitsProfile", 
             path: "/governance/limits/accounts/{accountId}/profiles/{profileId}", 
@@ -2803,7 +2803,7 @@ public struct QuickSight: AWSService {
     public func deleteLimitsProfile(
         accountId: String,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLimitsProfileResponse {
         let input = DeleteLimitsProfileRequest(
             accountId: accountId, 
@@ -2815,7 +2815,7 @@ public struct QuickSight: AWSService {
     /// Deletes a namespace and the users and groups that are associated with the namespace. This is an asynchronous process. Assets including dashboards, analyses, datasets and data sources are not  deleted. To delete these assets, you use the API operations for the relevant asset.
     @Sendable
     @inlinable
-    public func deleteNamespace(_ input: DeleteNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNamespaceResponse {
+    public func deleteNamespace(_ input: DeleteNamespaceRequest, logger: Logger = .current) async throws -> DeleteNamespaceResponse {
         try await self.client.execute(
             operation: "DeleteNamespace", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}", 
@@ -2835,7 +2835,7 @@ public struct QuickSight: AWSService {
     public func deleteNamespace(
         awsAccountId: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNamespaceResponse {
         let input = DeleteNamespaceRequest(
             awsAccountId: awsAccountId, 
@@ -2847,7 +2847,7 @@ public struct QuickSight: AWSService {
     /// Deletes an OAuthClientApplication.
     @Sendable
     @inlinable
-    public func deleteOAuthClientApplication(_ input: DeleteOAuthClientApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOAuthClientApplicationResponse {
+    public func deleteOAuthClientApplication(_ input: DeleteOAuthClientApplicationRequest, logger: Logger = .current) async throws -> DeleteOAuthClientApplicationResponse {
         try await self.client.execute(
             operation: "DeleteOAuthClientApplication", 
             path: "/accounts/{AwsAccountId}/oauth-client-applications/{OAuthClientApplicationId}", 
@@ -2867,7 +2867,7 @@ public struct QuickSight: AWSService {
     public func deleteOAuthClientApplication(
         awsAccountId: String,
         oAuthClientApplicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOAuthClientApplicationResponse {
         let input = DeleteOAuthClientApplicationRequest(
             awsAccountId: awsAccountId, 
@@ -2879,7 +2879,7 @@ public struct QuickSight: AWSService {
     /// Deletes a refresh schedule from a dataset.
     @Sendable
     @inlinable
-    public func deleteRefreshSchedule(_ input: DeleteRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRefreshScheduleResponse {
+    public func deleteRefreshSchedule(_ input: DeleteRefreshScheduleRequest, logger: Logger = .current) async throws -> DeleteRefreshScheduleResponse {
         try await self.client.execute(
             operation: "DeleteRefreshSchedule", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/refresh-schedules/{ScheduleId}", 
@@ -2901,7 +2901,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dataSetId: String,
         scheduleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRefreshScheduleResponse {
         let input = DeleteRefreshScheduleRequest(
             awsAccountId: awsAccountId, 
@@ -2914,7 +2914,7 @@ public struct QuickSight: AWSService {
     /// Removes custom permissions from the role.
     @Sendable
     @inlinable
-    public func deleteRoleCustomPermission(_ input: DeleteRoleCustomPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRoleCustomPermissionResponse {
+    public func deleteRoleCustomPermission(_ input: DeleteRoleCustomPermissionRequest, logger: Logger = .current) async throws -> DeleteRoleCustomPermissionResponse {
         try await self.client.execute(
             operation: "DeleteRoleCustomPermission", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/roles/{Role}/custom-permission", 
@@ -2936,7 +2936,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String,
         role: Role,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRoleCustomPermissionResponse {
         let input = DeleteRoleCustomPermissionRequest(
             awsAccountId: awsAccountId, 
@@ -2949,7 +2949,7 @@ public struct QuickSight: AWSService {
     /// Removes a group from a role.
     @Sendable
     @inlinable
-    public func deleteRoleMembership(_ input: DeleteRoleMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRoleMembershipResponse {
+    public func deleteRoleMembership(_ input: DeleteRoleMembershipRequest, logger: Logger = .current) async throws -> DeleteRoleMembershipResponse {
         try await self.client.execute(
             operation: "DeleteRoleMembership", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/roles/{Role}/members/{MemberName}", 
@@ -2973,7 +2973,7 @@ public struct QuickSight: AWSService {
         memberName: String,
         namespace: String,
         role: Role,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRoleMembershipResponse {
         let input = DeleteRoleMembershipRequest(
             awsAccountId: awsAccountId, 
@@ -2987,7 +2987,7 @@ public struct QuickSight: AWSService {
     /// Deletes an Amazon QuickSight space.
     @Sendable
     @inlinable
-    public func deleteSpace(_ input: DeleteSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSpaceResponse {
+    public func deleteSpace(_ input: DeleteSpaceRequest, logger: Logger = .current) async throws -> DeleteSpaceResponse {
         try await self.client.execute(
             operation: "DeleteSpace", 
             path: "/v1/accounts/{AwsAccountId}/spaces/{SpaceId}", 
@@ -3007,7 +3007,7 @@ public struct QuickSight: AWSService {
     public func deleteSpace(
         awsAccountId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSpaceResponse {
         let input = DeleteSpaceRequest(
             awsAccountId: awsAccountId, 
@@ -3019,7 +3019,7 @@ public struct QuickSight: AWSService {
     /// Deletes a template.
     @Sendable
     @inlinable
-    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTemplateResponse {
+    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = .current) async throws -> DeleteTemplateResponse {
         try await self.client.execute(
             operation: "DeleteTemplate", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}", 
@@ -3041,7 +3041,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         templateId: String,
         versionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTemplateResponse {
         let input = DeleteTemplateRequest(
             awsAccountId: awsAccountId, 
@@ -3055,7 +3055,7 @@ public struct QuickSight: AWSService {
     /// 			alias, you delete the version of the template that the alias points to.
     @Sendable
     @inlinable
-    public func deleteTemplateAlias(_ input: DeleteTemplateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTemplateAliasResponse {
+    public func deleteTemplateAlias(_ input: DeleteTemplateAliasRequest, logger: Logger = .current) async throws -> DeleteTemplateAliasResponse {
         try await self.client.execute(
             operation: "DeleteTemplateAlias", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}/aliases/{AliasName}", 
@@ -3078,7 +3078,7 @@ public struct QuickSight: AWSService {
         aliasName: String,
         awsAccountId: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTemplateAliasResponse {
         let input = DeleteTemplateAliasRequest(
             aliasName: aliasName, 
@@ -3091,7 +3091,7 @@ public struct QuickSight: AWSService {
     /// Deletes a theme.
     @Sendable
     @inlinable
-    public func deleteTheme(_ input: DeleteThemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteThemeResponse {
+    public func deleteTheme(_ input: DeleteThemeRequest, logger: Logger = .current) async throws -> DeleteThemeResponse {
         try await self.client.execute(
             operation: "DeleteTheme", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}", 
@@ -3113,7 +3113,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         themeId: String,
         versionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteThemeResponse {
         let input = DeleteThemeRequest(
             awsAccountId: awsAccountId, 
@@ -3128,7 +3128,7 @@ public struct QuickSight: AWSService {
     /// 			that the alias points to.
     @Sendable
     @inlinable
-    public func deleteThemeAlias(_ input: DeleteThemeAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteThemeAliasResponse {
+    public func deleteThemeAlias(_ input: DeleteThemeAliasRequest, logger: Logger = .current) async throws -> DeleteThemeAliasResponse {
         try await self.client.execute(
             operation: "DeleteThemeAlias", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}/aliases/{AliasName}", 
@@ -3152,7 +3152,7 @@ public struct QuickSight: AWSService {
         aliasName: String,
         awsAccountId: String,
         themeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteThemeAliasResponse {
         let input = DeleteThemeAliasRequest(
             aliasName: aliasName, 
@@ -3165,7 +3165,7 @@ public struct QuickSight: AWSService {
     /// Deletes a topic.
     @Sendable
     @inlinable
-    public func deleteTopic(_ input: DeleteTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTopicResponse {
+    public func deleteTopic(_ input: DeleteTopicRequest, logger: Logger = .current) async throws -> DeleteTopicResponse {
         try await self.client.execute(
             operation: "DeleteTopic", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}", 
@@ -3185,7 +3185,7 @@ public struct QuickSight: AWSService {
     public func deleteTopic(
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTopicResponse {
         let input = DeleteTopicRequest(
             awsAccountId: awsAccountId, 
@@ -3197,7 +3197,7 @@ public struct QuickSight: AWSService {
     /// Deletes a topic refresh schedule.
     @Sendable
     @inlinable
-    public func deleteTopicRefreshSchedule(_ input: DeleteTopicRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTopicRefreshScheduleResponse {
+    public func deleteTopicRefreshSchedule(_ input: DeleteTopicRefreshScheduleRequest, logger: Logger = .current) async throws -> DeleteTopicRefreshScheduleResponse {
         try await self.client.execute(
             operation: "DeleteTopicRefreshSchedule", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/schedules/{DatasetId}", 
@@ -3219,7 +3219,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         datasetId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTopicRefreshScheduleResponse {
         let input = DeleteTopicRefreshScheduleRequest(
             awsAccountId: awsAccountId, 
@@ -3232,7 +3232,7 @@ public struct QuickSight: AWSService {
     /// Deletes a Q topic.
     @Sendable
     @inlinable
-    public func deleteTopicV2(_ input: DeleteTopicV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTopicV2Response {
+    public func deleteTopicV2(_ input: DeleteTopicV2Request, logger: Logger = .current) async throws -> DeleteTopicV2Response {
         try await self.client.execute(
             operation: "DeleteTopicV2", 
             path: "/accounts/{AwsAccountId}/topicsV2/{TopicId}", 
@@ -3252,7 +3252,7 @@ public struct QuickSight: AWSService {
     public func deleteTopicV2(
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTopicV2Response {
         let input = DeleteTopicV2Request(
             awsAccountId: awsAccountId, 
@@ -3266,7 +3266,7 @@ public struct QuickSight: AWSService {
     /// 			isn't deleted as a result of this call.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserResponse {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws -> DeleteUserResponse {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/users/{UserName}", 
@@ -3290,7 +3290,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserResponse {
         let input = DeleteUserRequest(
             awsAccountId: awsAccountId, 
@@ -3303,7 +3303,7 @@ public struct QuickSight: AWSService {
     /// Deletes a user identified by its principal ID.
     @Sendable
     @inlinable
-    public func deleteUserByPrincipalId(_ input: DeleteUserByPrincipalIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserByPrincipalIdResponse {
+    public func deleteUserByPrincipalId(_ input: DeleteUserByPrincipalIdRequest, logger: Logger = .current) async throws -> DeleteUserByPrincipalIdResponse {
         try await self.client.execute(
             operation: "DeleteUserByPrincipalId", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/user-principals/{PrincipalId}", 
@@ -3325,7 +3325,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String,
         principalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserByPrincipalIdResponse {
         let input = DeleteUserByPrincipalIdRequest(
             awsAccountId: awsAccountId, 
@@ -3338,7 +3338,7 @@ public struct QuickSight: AWSService {
     /// Deletes a custom permissions profile from a user.
     @Sendable
     @inlinable
-    public func deleteUserCustomPermission(_ input: DeleteUserCustomPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserCustomPermissionResponse {
+    public func deleteUserCustomPermission(_ input: DeleteUserCustomPermissionRequest, logger: Logger = .current) async throws -> DeleteUserCustomPermissionResponse {
         try await self.client.execute(
             operation: "DeleteUserCustomPermission", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/users/{UserName}/custom-permission", 
@@ -3360,7 +3360,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserCustomPermissionResponse {
         let input = DeleteUserCustomPermissionRequest(
             awsAccountId: awsAccountId, 
@@ -3373,7 +3373,7 @@ public struct QuickSight: AWSService {
     /// Deletes a VPC connection.
     @Sendable
     @inlinable
-    public func deleteVPCConnection(_ input: DeleteVPCConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVPCConnectionResponse {
+    public func deleteVPCConnection(_ input: DeleteVPCConnectionRequest, logger: Logger = .current) async throws -> DeleteVPCConnectionResponse {
         try await self.client.execute(
             operation: "DeleteVPCConnection", 
             path: "/accounts/{AwsAccountId}/vpc-connections/{VPCConnectionId}", 
@@ -3393,7 +3393,7 @@ public struct QuickSight: AWSService {
     public func deleteVPCConnection(
         awsAccountId: String,
         vpcConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVPCConnectionResponse {
         let input = DeleteVPCConnectionRequest(
             awsAccountId: awsAccountId, 
@@ -3405,7 +3405,7 @@ public struct QuickSight: AWSService {
     /// Describes the custom permissions profile that is applied to an account.
     @Sendable
     @inlinable
-    public func describeAccountCustomPermission(_ input: DescribeAccountCustomPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountCustomPermissionResponse {
+    public func describeAccountCustomPermission(_ input: DescribeAccountCustomPermissionRequest, logger: Logger = .current) async throws -> DescribeAccountCustomPermissionResponse {
         try await self.client.execute(
             operation: "DescribeAccountCustomPermission", 
             path: "/accounts/{AwsAccountId}/custom-permission", 
@@ -3423,7 +3423,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func describeAccountCustomPermission(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountCustomPermissionResponse {
         let input = DescribeAccountCustomPermissionRequest(
             awsAccountId: awsAccountId
@@ -3434,7 +3434,7 @@ public struct QuickSight: AWSService {
     /// Describes the customizations associated with the provided Amazon Web Services account and Amazon Quick Sight namespace. The Quick Sight console evaluates which customizations to apply by running this API operation with the Resolved flag included.  To determine what customizations display when you run this command, it can help to visualize the relationship of the entities involved.     Amazon Web Services account - The Amazon Web Services account exists at the top of the hierarchy. It has the potential to use all of the Amazon Web Services Regions and Amazon Web Services Services. When you subscribe to Quick Sight, you choose one Amazon Web Services Region to use as your home Region. That's where your free SPICE capacity is located. You can use Quick Sight in any supported Amazon Web Services Region.     Amazon Web Services Region - You can sign in to Quick Sight in any Amazon Web Services Region. If you have a user directory, it resides in us-east-1, which is US East (N. Virginia). Generally speaking, these users have access to Quick Sight in any Amazon Web Services Region, unless they are constrained to a namespace.  To run the command in a different Amazon Web Services Region, you change your Region settings. If you're using the CLI, you can use one of the following options:   Use command line options.    Use named profiles.    Run aws configure to change your default Amazon Web Services Region. Use Enter to key the same settings for your keys. For more information, see Configuring the CLI.      Namespace - A Quick Sight namespace is a partition that contains users and assets (data sources, datasets, dashboards, and so on). To access assets that are in a specific namespace, users and groups must also be part of the same namespace. People who share a namespace are completely isolated from users and assets in other namespaces, even if they are in the same Amazon Web Services account and Amazon Web Services Region.    Applied customizations - Quick Sight customizations can apply to an Amazon Web Services account or to a namespace. Settings that you apply to a namespace override settings that you apply to an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describeAccountCustomization(_ input: DescribeAccountCustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountCustomizationResponse {
+    public func describeAccountCustomization(_ input: DescribeAccountCustomizationRequest, logger: Logger = .current) async throws -> DescribeAccountCustomizationResponse {
         try await self.client.execute(
             operation: "DescribeAccountCustomization", 
             path: "/accounts/{AwsAccountId}/customizations", 
@@ -3456,7 +3456,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String? = nil,
         resolved: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountCustomizationResponse {
         let input = DescribeAccountCustomizationRequest(
             awsAccountId: awsAccountId, 
@@ -3469,7 +3469,7 @@ public struct QuickSight: AWSService {
     /// Describes the settings that were used when your Quick Sight subscription was first created in this Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describeAccountSettings(_ input: DescribeAccountSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountSettingsResponse {
+    public func describeAccountSettings(_ input: DescribeAccountSettingsRequest, logger: Logger = .current) async throws -> DescribeAccountSettingsResponse {
         try await self.client.execute(
             operation: "DescribeAccountSettings", 
             path: "/accounts/{AwsAccountId}/settings", 
@@ -3487,7 +3487,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func describeAccountSettings(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountSettingsResponse {
         let input = DescribeAccountSettingsRequest(
             awsAccountId: awsAccountId
@@ -3498,7 +3498,7 @@ public struct QuickSight: AWSService {
     /// Use the DescribeAccountSubscription operation to receive a description of an Quick Sight account's subscription. A successful API call returns an AccountInfo object that includes an account's name, subscription status, authentication type, edition, and notification email address.
     @Sendable
     @inlinable
-    public func describeAccountSubscription(_ input: DescribeAccountSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountSubscriptionResponse {
+    public func describeAccountSubscription(_ input: DescribeAccountSubscriptionRequest, logger: Logger = .current) async throws -> DescribeAccountSubscriptionResponse {
         try await self.client.execute(
             operation: "DescribeAccountSubscription", 
             path: "/account/{AwsAccountId}", 
@@ -3516,7 +3516,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func describeAccountSubscription(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountSubscriptionResponse {
         let input = DescribeAccountSubscriptionRequest(
             awsAccountId: awsAccountId
@@ -3527,7 +3527,7 @@ public struct QuickSight: AWSService {
     /// Retrieves detailed information about an action connector, including its configuration, authentication settings, enabled actions, and current status.
     @Sendable
     @inlinable
-    public func describeActionConnector(_ input: DescribeActionConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeActionConnectorResponse {
+    public func describeActionConnector(_ input: DescribeActionConnectorRequest, logger: Logger = .current) async throws -> DescribeActionConnectorResponse {
         try await self.client.execute(
             operation: "DescribeActionConnector", 
             path: "/accounts/{AwsAccountId}/action-connectors/{ActionConnectorId}", 
@@ -3547,7 +3547,7 @@ public struct QuickSight: AWSService {
     public func describeActionConnector(
         actionConnectorId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeActionConnectorResponse {
         let input = DescribeActionConnectorRequest(
             actionConnectorId: actionConnectorId, 
@@ -3559,7 +3559,7 @@ public struct QuickSight: AWSService {
     /// Retrieves the permissions configuration for an action connector, showing which users, groups, and namespaces have access and what operations they can perform.
     @Sendable
     @inlinable
-    public func describeActionConnectorPermissions(_ input: DescribeActionConnectorPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeActionConnectorPermissionsResponse {
+    public func describeActionConnectorPermissions(_ input: DescribeActionConnectorPermissionsRequest, logger: Logger = .current) async throws -> DescribeActionConnectorPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeActionConnectorPermissions", 
             path: "/accounts/{AwsAccountId}/action-connectors/{ActionConnectorId}/permissions", 
@@ -3579,7 +3579,7 @@ public struct QuickSight: AWSService {
     public func describeActionConnectorPermissions(
         actionConnectorId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeActionConnectorPermissionsResponse {
         let input = DescribeActionConnectorPermissionsRequest(
             actionConnectorId: actionConnectorId, 
@@ -3591,7 +3591,7 @@ public struct QuickSight: AWSService {
     /// Describes an agent.
     @Sendable
     @inlinable
-    public func describeAgent(_ input: DescribeAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAgentResponse {
+    public func describeAgent(_ input: DescribeAgentRequest, logger: Logger = .current) async throws -> DescribeAgentResponse {
         try await self.client.execute(
             operation: "DescribeAgent", 
             path: "/accounts/{AwsAccountId}/agents/{AgentId}", 
@@ -3611,7 +3611,7 @@ public struct QuickSight: AWSService {
     public func describeAgent(
         agentId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAgentResponse {
         let input = DescribeAgentRequest(
             agentId: agentId, 
@@ -3623,7 +3623,7 @@ public struct QuickSight: AWSService {
     /// Describes the resource permissions for an agent.
     @Sendable
     @inlinable
-    public func describeAgentPermissions(_ input: DescribeAgentPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAgentPermissionsResponse {
+    public func describeAgentPermissions(_ input: DescribeAgentPermissionsRequest, logger: Logger = .current) async throws -> DescribeAgentPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeAgentPermissions", 
             path: "/accounts/{AwsAccountId}/agents/{AgentId}/permissions", 
@@ -3643,7 +3643,7 @@ public struct QuickSight: AWSService {
     public func describeAgentPermissions(
         agentId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAgentPermissionsResponse {
         let input = DescribeAgentPermissionsRequest(
             agentId: agentId, 
@@ -3655,7 +3655,7 @@ public struct QuickSight: AWSService {
     /// Provides a summary of the metadata for an analysis.
     @Sendable
     @inlinable
-    public func describeAnalysis(_ input: DescribeAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAnalysisResponse {
+    public func describeAnalysis(_ input: DescribeAnalysisRequest, logger: Logger = .current) async throws -> DescribeAnalysisResponse {
         try await self.client.execute(
             operation: "DescribeAnalysis", 
             path: "/accounts/{AwsAccountId}/analyses/{AnalysisId}", 
@@ -3675,7 +3675,7 @@ public struct QuickSight: AWSService {
     public func describeAnalysis(
         analysisId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAnalysisResponse {
         let input = DescribeAnalysisRequest(
             analysisId: analysisId, 
@@ -3687,7 +3687,7 @@ public struct QuickSight: AWSService {
     /// Provides a detailed description of the definition of an analysis.  If you do not need to know details about the content of an Analysis, for instance if you are trying to check the status of a recently created or updated Analysis, use the  DescribeAnalysis instead.
     @Sendable
     @inlinable
-    public func describeAnalysisDefinition(_ input: DescribeAnalysisDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAnalysisDefinitionResponse {
+    public func describeAnalysisDefinition(_ input: DescribeAnalysisDefinitionRequest, logger: Logger = .current) async throws -> DescribeAnalysisDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeAnalysisDefinition", 
             path: "/accounts/{AwsAccountId}/analyses/{AnalysisId}/definition", 
@@ -3707,7 +3707,7 @@ public struct QuickSight: AWSService {
     public func describeAnalysisDefinition(
         analysisId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAnalysisDefinitionResponse {
         let input = DescribeAnalysisDefinitionRequest(
             analysisId: analysisId, 
@@ -3719,7 +3719,7 @@ public struct QuickSight: AWSService {
     /// Provides the read and write permissions for an analysis.
     @Sendable
     @inlinable
-    public func describeAnalysisPermissions(_ input: DescribeAnalysisPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAnalysisPermissionsResponse {
+    public func describeAnalysisPermissions(_ input: DescribeAnalysisPermissionsRequest, logger: Logger = .current) async throws -> DescribeAnalysisPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeAnalysisPermissions", 
             path: "/accounts/{AwsAccountId}/analyses/{AnalysisId}/permissions", 
@@ -3739,7 +3739,7 @@ public struct QuickSight: AWSService {
     public func describeAnalysisPermissions(
         analysisId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAnalysisPermissionsResponse {
         let input = DescribeAnalysisPermissionsRequest(
             analysisId: analysisId, 
@@ -3751,7 +3751,7 @@ public struct QuickSight: AWSService {
     /// Describes an app.
     @Sendable
     @inlinable
-    public func describeApp(_ input: DescribeAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppResponse {
+    public func describeApp(_ input: DescribeAppRequest, logger: Logger = .current) async throws -> DescribeAppResponse {
         try await self.client.execute(
             operation: "DescribeApp", 
             path: "/accounts/{AwsAccountId}/apps/{AppId}", 
@@ -3771,7 +3771,7 @@ public struct QuickSight: AWSService {
     public func describeApp(
         appId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppResponse {
         let input = DescribeAppRequest(
             appId: appId, 
@@ -3783,7 +3783,7 @@ public struct QuickSight: AWSService {
     /// Describes the resource permissions for an app.
     @Sendable
     @inlinable
-    public func describeAppPermissions(_ input: DescribeAppPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAppPermissionsResponse {
+    public func describeAppPermissions(_ input: DescribeAppPermissionsRequest, logger: Logger = .current) async throws -> DescribeAppPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeAppPermissions", 
             path: "/accounts/{AwsAccountId}/apps/{AppId}/permissions", 
@@ -3803,7 +3803,7 @@ public struct QuickSight: AWSService {
     public func describeAppPermissions(
         appId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAppPermissionsResponse {
         let input = DescribeAppPermissionsRequest(
             appId: appId, 
@@ -3815,7 +3815,7 @@ public struct QuickSight: AWSService {
     /// Describes an approval policy in Quick Sight.
     @Sendable
     @inlinable
-    public func describeApprovalPolicy(_ input: DescribeApprovalPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApprovalPolicyResponse {
+    public func describeApprovalPolicy(_ input: DescribeApprovalPolicyRequest, logger: Logger = .current) async throws -> DescribeApprovalPolicyResponse {
         try await self.client.execute(
             operation: "DescribeApprovalPolicy", 
             path: "/governance/approvalworkflows/policies/{PolicyId}", 
@@ -3833,7 +3833,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func describeApprovalPolicy(
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApprovalPolicyResponse {
         let input = DescribeApprovalPolicyRequest(
             policyId: policyId
@@ -3844,7 +3844,7 @@ public struct QuickSight: AWSService {
     /// Describes an existing export job. Poll job descriptions after a job starts to know the status of the job. When a job succeeds, a URL is provided to download the exported assets' data from. Download URLs are valid for five minutes after they are generated. You can call the DescribeAssetBundleExportJob API for a new download URL as needed. Job descriptions are available for 14 days after the job starts.
     @Sendable
     @inlinable
-    public func describeAssetBundleExportJob(_ input: DescribeAssetBundleExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssetBundleExportJobResponse {
+    public func describeAssetBundleExportJob(_ input: DescribeAssetBundleExportJobRequest, logger: Logger = .current) async throws -> DescribeAssetBundleExportJobResponse {
         try await self.client.execute(
             operation: "DescribeAssetBundleExportJob", 
             path: "/accounts/{AwsAccountId}/asset-bundle-export-jobs/{AssetBundleExportJobId}", 
@@ -3864,7 +3864,7 @@ public struct QuickSight: AWSService {
     public func describeAssetBundleExportJob(
         assetBundleExportJobId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssetBundleExportJobResponse {
         let input = DescribeAssetBundleExportJobRequest(
             assetBundleExportJobId: assetBundleExportJobId, 
@@ -3876,7 +3876,7 @@ public struct QuickSight: AWSService {
     /// Describes an existing import job. Poll job descriptions after starting a job to know when it has succeeded or failed. Job descriptions are available for 14 days after job starts.
     @Sendable
     @inlinable
-    public func describeAssetBundleImportJob(_ input: DescribeAssetBundleImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssetBundleImportJobResponse {
+    public func describeAssetBundleImportJob(_ input: DescribeAssetBundleImportJobRequest, logger: Logger = .current) async throws -> DescribeAssetBundleImportJobResponse {
         try await self.client.execute(
             operation: "DescribeAssetBundleImportJob", 
             path: "/accounts/{AwsAccountId}/asset-bundle-import-jobs/{AssetBundleImportJobId}", 
@@ -3896,7 +3896,7 @@ public struct QuickSight: AWSService {
     public func describeAssetBundleImportJob(
         assetBundleImportJobId: String,
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssetBundleImportJobResponse {
         let input = DescribeAssetBundleImportJobRequest(
             assetBundleImportJobId: assetBundleImportJobId, 
@@ -3908,7 +3908,7 @@ public struct QuickSight: AWSService {
     /// Retrieves the status and details of a specified automation job, including its status and outputs.
     @Sendable
     @inlinable
-    public func describeAutomationJob(_ input: DescribeAutomationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAutomationJobResponse {
+    public func describeAutomationJob(_ input: DescribeAutomationJobRequest, logger: Logger = .current) async throws -> DescribeAutomationJobResponse {
         try await self.client.execute(
             operation: "DescribeAutomationJob", 
             path: "/accounts/{AwsAccountId}/automation-groups/{AutomationGroupId}/automations/{AutomationId}/jobs/{JobId}", 
@@ -3936,7 +3936,7 @@ public struct QuickSight: AWSService {
         includeInputPayload: Bool? = nil,
         includeOutputPayload: Bool? = nil,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAutomationJobResponse {
         let input = DescribeAutomationJobRequest(
             automationGroupId: automationGroupId, 
@@ -3952,7 +3952,7 @@ public struct QuickSight: AWSService {
     /// Describes a brand.
     @Sendable
     @inlinable
-    public func describeBrand(_ input: DescribeBrandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBrandResponse {
+    public func describeBrand(_ input: DescribeBrandRequest, logger: Logger = .current) async throws -> DescribeBrandResponse {
         try await self.client.execute(
             operation: "DescribeBrand", 
             path: "/accounts/{AwsAccountId}/brands/{BrandId}", 
@@ -3974,7 +3974,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         brandId: String,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBrandResponse {
         let input = DescribeBrandRequest(
             awsAccountId: awsAccountId, 
@@ -3987,7 +3987,7 @@ public struct QuickSight: AWSService {
     /// Describes a brand assignment.
     @Sendable
     @inlinable
-    public func describeBrandAssignment(_ input: DescribeBrandAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBrandAssignmentResponse {
+    public func describeBrandAssignment(_ input: DescribeBrandAssignmentRequest, logger: Logger = .current) async throws -> DescribeBrandAssignmentResponse {
         try await self.client.execute(
             operation: "DescribeBrandAssignment", 
             path: "/accounts/{AwsAccountId}/brandassignments", 
@@ -4005,7 +4005,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func describeBrandAssignment(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBrandAssignmentResponse {
         let input = DescribeBrandAssignmentRequest(
             awsAccountId: awsAccountId
@@ -4016,7 +4016,7 @@ public struct QuickSight: AWSService {
     /// Describes the published version of the brand.
     @Sendable
     @inlinable
-    public func describeBrandPublishedVersion(_ input: DescribeBrandPublishedVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBrandPublishedVersionResponse {
+    public func describeBrandPublishedVersion(_ input: DescribeBrandPublishedVersionRequest, logger: Logger = .current) async throws -> DescribeBrandPublishedVersionResponse {
         try await self.client.execute(
             operation: "DescribeBrandPublishedVersion", 
             path: "/accounts/{AwsAccountId}/brands/{BrandId}/publishedversion", 
@@ -4036,7 +4036,7 @@ public struct QuickSight: AWSService {
     public func describeBrandPublishedVersion(
         awsAccountId: String,
         brandId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBrandPublishedVersionResponse {
         let input = DescribeBrandPublishedVersionRequest(
             awsAccountId: awsAccountId, 
@@ -4048,7 +4048,7 @@ public struct QuickSight: AWSService {
     /// Describes a custom permissions profile.
     @Sendable
     @inlinable
-    public func describeCustomPermissions(_ input: DescribeCustomPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomPermissionsResponse {
+    public func describeCustomPermissions(_ input: DescribeCustomPermissionsRequest, logger: Logger = .current) async throws -> DescribeCustomPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeCustomPermissions", 
             path: "/accounts/{AwsAccountId}/custom-permissions/{CustomPermissionsName}", 
@@ -4068,7 +4068,7 @@ public struct QuickSight: AWSService {
     public func describeCustomPermissions(
         awsAccountId: String,
         customPermissionsName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomPermissionsResponse {
         let input = DescribeCustomPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -4080,7 +4080,7 @@ public struct QuickSight: AWSService {
     /// Provides a summary for a dashboard.
     @Sendable
     @inlinable
-    public func describeDashboard(_ input: DescribeDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDashboardResponse {
+    public func describeDashboard(_ input: DescribeDashboardRequest, logger: Logger = .current) async throws -> DescribeDashboardResponse {
         try await self.client.execute(
             operation: "DescribeDashboard", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}", 
@@ -4104,7 +4104,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dashboardId: String,
         versionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDashboardResponse {
         let input = DescribeDashboardRequest(
             aliasName: aliasName, 
@@ -4118,7 +4118,7 @@ public struct QuickSight: AWSService {
     /// Provides a detailed description of the definition of a dashboard.  If you do not need to know details about the content of a dashboard, for instance if you are trying to check the status of a recently created or updated dashboard, use the  DescribeDashboard instead.
     @Sendable
     @inlinable
-    public func describeDashboardDefinition(_ input: DescribeDashboardDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDashboardDefinitionResponse {
+    public func describeDashboardDefinition(_ input: DescribeDashboardDefinitionRequest, logger: Logger = .current) async throws -> DescribeDashboardDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeDashboardDefinition", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/definition", 
@@ -4142,7 +4142,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dashboardId: String,
         versionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDashboardDefinitionResponse {
         let input = DescribeDashboardDefinitionRequest(
             aliasName: aliasName, 
@@ -4156,7 +4156,7 @@ public struct QuickSight: AWSService {
     /// Describes read and write permissions for a dashboard.
     @Sendable
     @inlinable
-    public func describeDashboardPermissions(_ input: DescribeDashboardPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDashboardPermissionsResponse {
+    public func describeDashboardPermissions(_ input: DescribeDashboardPermissionsRequest, logger: Logger = .current) async throws -> DescribeDashboardPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeDashboardPermissions", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/permissions", 
@@ -4176,7 +4176,7 @@ public struct QuickSight: AWSService {
     public func describeDashboardPermissions(
         awsAccountId: String,
         dashboardId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDashboardPermissionsResponse {
         let input = DescribeDashboardPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -4188,7 +4188,7 @@ public struct QuickSight: AWSService {
     /// Describes an existing snapshot job. Poll job descriptions after a job starts to know the status of the job. For information on available status codes, see JobStatus.  Registered user support  This API can be called as before to get status of a job started by the same Quick Sight user.  Possible error scenarios  Request will fail with an Access Denied error in the following scenarios:   The credentials have expired.   Job has been started by a different user.   Impersonated Quick Sight user doesn't have access to the specified dashboard in the job.
     @Sendable
     @inlinable
-    public func describeDashboardSnapshotJob(_ input: DescribeDashboardSnapshotJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDashboardSnapshotJobResponse {
+    public func describeDashboardSnapshotJob(_ input: DescribeDashboardSnapshotJobRequest, logger: Logger = .current) async throws -> DescribeDashboardSnapshotJobResponse {
         try await self.client.execute(
             operation: "DescribeDashboardSnapshotJob", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/snapshot-jobs/{SnapshotJobId}", 
@@ -4210,7 +4210,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dashboardId: String,
         snapshotJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDashboardSnapshotJobResponse {
         let input = DescribeDashboardSnapshotJobRequest(
             awsAccountId: awsAccountId, 
@@ -4223,7 +4223,7 @@ public struct QuickSight: AWSService {
     /// Describes the result of an existing snapshot job that has finished running. A finished snapshot job will return a COMPLETED or FAILED status when you poll the job with a DescribeDashboardSnapshotJob API call. If the job has not finished running, this operation returns a message that says Dashboard Snapshot Job with id  has not reached a terminal state..  Registered user support  This API can be called as before to get the result of a job started by the same Quick Sight user. The result for the user will be returned in RegisteredUsers response attribute. The attribute will contain a list with at most one object in it.  Possible error scenarios  The request fails with an Access Denied error in the following scenarios:   The credentials have expired.   The job was started by a different user.   The registered user doesn't have access to the specified dashboard.   The request succeeds but the job fails in the following scenarios:    DASHBOARD_ACCESS_DENIED - The registered user lost access to the dashboard.    CAPABILITY_RESTRICTED - The registered user is restricted from exporting data in all selected formats.   The request succeeds but the response contains an error code in the following scenarios:    CAPABILITY_RESTRICTED - The registered user is restricted from exporting data in some selected formats.    RLS_CHANGED - Row-level security settings have changed. Re-run the job with current settings.    CLS_CHANGED - Column-level security settings have changed. Re-run the job with current settings.    DATASET_DELETED - The dataset has been deleted. Verify the dataset exists before re-running the job.
     @Sendable
     @inlinable
-    public func describeDashboardSnapshotJobResult(_ input: DescribeDashboardSnapshotJobResultRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDashboardSnapshotJobResultResponse {
+    public func describeDashboardSnapshotJobResult(_ input: DescribeDashboardSnapshotJobResultRequest, logger: Logger = .current) async throws -> DescribeDashboardSnapshotJobResultResponse {
         try await self.client.execute(
             operation: "DescribeDashboardSnapshotJobResult", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/snapshot-jobs/{SnapshotJobId}/result", 
@@ -4245,7 +4245,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dashboardId: String,
         snapshotJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDashboardSnapshotJobResultResponse {
         let input = DescribeDashboardSnapshotJobResultRequest(
             awsAccountId: awsAccountId, 
@@ -4258,7 +4258,7 @@ public struct QuickSight: AWSService {
     /// Describes an existing dashboard QA configuration.
     @Sendable
     @inlinable
-    public func describeDashboardsQAConfiguration(_ input: DescribeDashboardsQAConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDashboardsQAConfigurationResponse {
+    public func describeDashboardsQAConfiguration(_ input: DescribeDashboardsQAConfigurationRequest, logger: Logger = .current) async throws -> DescribeDashboardsQAConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeDashboardsQAConfiguration", 
             path: "/accounts/{AwsAccountId}/dashboards-qa-configuration", 
@@ -4276,7 +4276,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func describeDashboardsQAConfiguration(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDashboardsQAConfigurationResponse {
         let input = DescribeDashboardsQAConfigurationRequest(
             awsAccountId: awsAccountId
@@ -4287,7 +4287,7 @@ public struct QuickSight: AWSService {
     /// Describes a dataset.
     @Sendable
     @inlinable
-    public func describeDataSet(_ input: DescribeDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSetResponse {
+    public func describeDataSet(_ input: DescribeDataSetRequest, logger: Logger = .current) async throws -> DescribeDataSetResponse {
         try await self.client.execute(
             operation: "DescribeDataSet", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}", 
@@ -4307,7 +4307,7 @@ public struct QuickSight: AWSService {
     public func describeDataSet(
         awsAccountId: String,
         dataSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSetResponse {
         let input = DescribeDataSetRequest(
             awsAccountId: awsAccountId, 
@@ -4320,7 +4320,7 @@ public struct QuickSight: AWSService {
     /// 				arn:aws:quicksight:region:aws-account-id:dataset/data-set-id.
     @Sendable
     @inlinable
-    public func describeDataSetPermissions(_ input: DescribeDataSetPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSetPermissionsResponse {
+    public func describeDataSetPermissions(_ input: DescribeDataSetPermissionsRequest, logger: Logger = .current) async throws -> DescribeDataSetPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeDataSetPermissions", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/permissions", 
@@ -4341,7 +4341,7 @@ public struct QuickSight: AWSService {
     public func describeDataSetPermissions(
         awsAccountId: String,
         dataSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSetPermissionsResponse {
         let input = DescribeDataSetPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -4353,7 +4353,7 @@ public struct QuickSight: AWSService {
     /// Describes the refresh properties of a dataset.
     @Sendable
     @inlinable
-    public func describeDataSetRefreshProperties(_ input: DescribeDataSetRefreshPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSetRefreshPropertiesResponse {
+    public func describeDataSetRefreshProperties(_ input: DescribeDataSetRefreshPropertiesRequest, logger: Logger = .current) async throws -> DescribeDataSetRefreshPropertiesResponse {
         try await self.client.execute(
             operation: "DescribeDataSetRefreshProperties", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/refresh-properties", 
@@ -4373,7 +4373,7 @@ public struct QuickSight: AWSService {
     public func describeDataSetRefreshProperties(
         awsAccountId: String,
         dataSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSetRefreshPropertiesResponse {
         let input = DescribeDataSetRefreshPropertiesRequest(
             awsAccountId: awsAccountId, 
@@ -4385,7 +4385,7 @@ public struct QuickSight: AWSService {
     /// Describes a data source.
     @Sendable
     @inlinable
-    public func describeDataSource(_ input: DescribeDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSourceResponse {
+    public func describeDataSource(_ input: DescribeDataSourceRequest, logger: Logger = .current) async throws -> DescribeDataSourceResponse {
         try await self.client.execute(
             operation: "DescribeDataSource", 
             path: "/accounts/{AwsAccountId}/data-sources/{DataSourceId}", 
@@ -4405,7 +4405,7 @@ public struct QuickSight: AWSService {
     public func describeDataSource(
         awsAccountId: String,
         dataSourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSourceResponse {
         let input = DescribeDataSourceRequest(
             awsAccountId: awsAccountId, 
@@ -4417,7 +4417,7 @@ public struct QuickSight: AWSService {
     /// Describes the resource permissions for a data source.
     @Sendable
     @inlinable
-    public func describeDataSourcePermissions(_ input: DescribeDataSourcePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSourcePermissionsResponse {
+    public func describeDataSourcePermissions(_ input: DescribeDataSourcePermissionsRequest, logger: Logger = .current) async throws -> DescribeDataSourcePermissionsResponse {
         try await self.client.execute(
             operation: "DescribeDataSourcePermissions", 
             path: "/accounts/{AwsAccountId}/data-sources/{DataSourceId}/permissions", 
@@ -4437,7 +4437,7 @@ public struct QuickSight: AWSService {
     public func describeDataSourcePermissions(
         awsAccountId: String,
         dataSourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSourcePermissionsResponse {
         let input = DescribeDataSourcePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -4449,7 +4449,7 @@ public struct QuickSight: AWSService {
     /// Describes a Amazon Q Business application that is linked to an Quick Sight account.
     @Sendable
     @inlinable
-    public func describeDefaultQBusinessApplication(_ input: DescribeDefaultQBusinessApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDefaultQBusinessApplicationResponse {
+    public func describeDefaultQBusinessApplication(_ input: DescribeDefaultQBusinessApplicationRequest, logger: Logger = .current) async throws -> DescribeDefaultQBusinessApplicationResponse {
         try await self.client.execute(
             operation: "DescribeDefaultQBusinessApplication", 
             path: "/accounts/{AwsAccountId}/default-qbusiness-application", 
@@ -4469,7 +4469,7 @@ public struct QuickSight: AWSService {
     public func describeDefaultQBusinessApplication(
         awsAccountId: String,
         namespace: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDefaultQBusinessApplicationResponse {
         let input = DescribeDefaultQBusinessApplicationRequest(
             awsAccountId: awsAccountId, 
@@ -4481,7 +4481,7 @@ public struct QuickSight: AWSService {
     /// Describes the full configuration of a DLP setting in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describeDlpSetting(_ input: DescribeDlpSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDlpSettingResponse {
+    public func describeDlpSetting(_ input: DescribeDlpSettingRequest, logger: Logger = .current) async throws -> DescribeDlpSettingResponse {
         try await self.client.execute(
             operation: "DescribeDlpSetting", 
             path: "/accounts/{AwsAccountId}/data-loss-prevention/settings/{DlpSettingId}", 
@@ -4501,7 +4501,7 @@ public struct QuickSight: AWSService {
     public func describeDlpSetting(
         awsAccountId: String,
         dlpSettingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDlpSettingResponse {
         let input = DescribeDlpSettingRequest(
             awsAccountId: awsAccountId, 
@@ -4513,7 +4513,7 @@ public struct QuickSight: AWSService {
     /// Returns the full details of a flow for the latest version of the requested publish state.
     @Sendable
     @inlinable
-    public func describeFlow(_ input: DescribeFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlowResponse {
+    public func describeFlow(_ input: DescribeFlowRequest, logger: Logger = .current) async throws -> DescribeFlowResponse {
         try await self.client.execute(
             operation: "DescribeFlow", 
             path: "/accounts/{AwsAccountId}/flows/{FlowId}", 
@@ -4535,7 +4535,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         flowId: String,
         publishState: FlowPublishState,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlowResponse {
         let input = DescribeFlowRequest(
             awsAccountId: awsAccountId, 
@@ -4548,7 +4548,7 @@ public struct QuickSight: AWSService {
     /// Describes a folder.
     @Sendable
     @inlinable
-    public func describeFolder(_ input: DescribeFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFolderResponse {
+    public func describeFolder(_ input: DescribeFolderRequest, logger: Logger = .current) async throws -> DescribeFolderResponse {
         try await self.client.execute(
             operation: "DescribeFolder", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}", 
@@ -4568,7 +4568,7 @@ public struct QuickSight: AWSService {
     public func describeFolder(
         awsAccountId: String,
         folderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFolderResponse {
         let input = DescribeFolderRequest(
             awsAccountId: awsAccountId, 
@@ -4580,7 +4580,7 @@ public struct QuickSight: AWSService {
     /// Describes permissions for a folder.
     @Sendable
     @inlinable
-    public func describeFolderPermissions(_ input: DescribeFolderPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFolderPermissionsResponse {
+    public func describeFolderPermissions(_ input: DescribeFolderPermissionsRequest, logger: Logger = .current) async throws -> DescribeFolderPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeFolderPermissions", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}/permissions", 
@@ -4606,7 +4606,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         namespace: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFolderPermissionsResponse {
         let input = DescribeFolderPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -4621,7 +4621,7 @@ public struct QuickSight: AWSService {
     /// Describes the folder resolved permissions. Permissions consists of both folder direct permissions and the inherited permissions from the ancestor folders.
     @Sendable
     @inlinable
-    public func describeFolderResolvedPermissions(_ input: DescribeFolderResolvedPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFolderResolvedPermissionsResponse {
+    public func describeFolderResolvedPermissions(_ input: DescribeFolderResolvedPermissionsRequest, logger: Logger = .current) async throws -> DescribeFolderResolvedPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeFolderResolvedPermissions", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}/resolved-permissions", 
@@ -4647,7 +4647,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         namespace: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFolderResolvedPermissionsResponse {
         let input = DescribeFolderResolvedPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -4662,7 +4662,7 @@ public struct QuickSight: AWSService {
     /// Returns an Amazon Quick Sight group's description and Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func describeGroup(_ input: DescribeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGroupResponse {
+    public func describeGroup(_ input: DescribeGroupRequest, logger: Logger = .current) async throws -> DescribeGroupResponse {
         try await self.client.execute(
             operation: "DescribeGroup", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups/{GroupName}", 
@@ -4684,7 +4684,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         groupName: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGroupResponse {
         let input = DescribeGroupRequest(
             awsAccountId: awsAccountId, 
@@ -4699,7 +4699,7 @@ public struct QuickSight: AWSService {
     /// 			group, an associated GroupMember object is returned.
     @Sendable
     @inlinable
-    public func describeGroupMembership(_ input: DescribeGroupMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGroupMembershipResponse {
+    public func describeGroupMembership(_ input: DescribeGroupMembershipRequest, logger: Logger = .current) async throws -> DescribeGroupMembershipResponse {
         try await self.client.execute(
             operation: "DescribeGroupMembership", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups/{GroupName}/members/{MemberName}", 
@@ -4725,7 +4725,7 @@ public struct QuickSight: AWSService {
         groupName: String,
         memberName: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGroupMembershipResponse {
         let input = DescribeGroupMembershipRequest(
             awsAccountId: awsAccountId, 
@@ -4740,7 +4740,7 @@ public struct QuickSight: AWSService {
     /// 			assignment name.
     @Sendable
     @inlinable
-    public func describeIAMPolicyAssignment(_ input: DescribeIAMPolicyAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIAMPolicyAssignmentResponse {
+    public func describeIAMPolicyAssignment(_ input: DescribeIAMPolicyAssignmentRequest, logger: Logger = .current) async throws -> DescribeIAMPolicyAssignmentResponse {
         try await self.client.execute(
             operation: "DescribeIAMPolicyAssignment", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/iam-policy-assignments/{AssignmentName}", 
@@ -4763,7 +4763,7 @@ public struct QuickSight: AWSService {
         assignmentName: String,
         awsAccountId: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIAMPolicyAssignmentResponse {
         let input = DescribeIAMPolicyAssignmentRequest(
             assignmentName: assignmentName, 
@@ -4776,7 +4776,7 @@ public struct QuickSight: AWSService {
     /// Describes a SPICE ingestion.
     @Sendable
     @inlinable
-    public func describeIngestion(_ input: DescribeIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIngestionResponse {
+    public func describeIngestion(_ input: DescribeIngestionRequest, logger: Logger = .current) async throws -> DescribeIngestionResponse {
         try await self.client.execute(
             operation: "DescribeIngestion", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/ingestions/{IngestionId}", 
@@ -4798,7 +4798,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dataSetId: String,
         ingestionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIngestionResponse {
         let input = DescribeIngestionRequest(
             awsAccountId: awsAccountId, 
@@ -4811,7 +4811,7 @@ public struct QuickSight: AWSService {
     /// Provides a summary and status of IP rules.
     @Sendable
     @inlinable
-    public func describeIpRestriction(_ input: DescribeIpRestrictionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIpRestrictionResponse {
+    public func describeIpRestriction(_ input: DescribeIpRestrictionRequest, logger: Logger = .current) async throws -> DescribeIpRestrictionResponse {
         try await self.client.execute(
             operation: "DescribeIpRestriction", 
             path: "/accounts/{AwsAccountId}/ip-restriction", 
@@ -4829,7 +4829,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func describeIpRestriction(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIpRestrictionResponse {
         let input = DescribeIpRestrictionRequest(
             awsAccountId: awsAccountId
@@ -4840,7 +4840,7 @@ public struct QuickSight: AWSService {
     /// Describes all customer managed key registrations in a Quick Sight account.
     @Sendable
     @inlinable
-    public func describeKeyRegistration(_ input: DescribeKeyRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKeyRegistrationResponse {
+    public func describeKeyRegistration(_ input: DescribeKeyRegistrationRequest, logger: Logger = .current) async throws -> DescribeKeyRegistrationResponse {
         try await self.client.execute(
             operation: "DescribeKeyRegistration", 
             path: "/accounts/{AwsAccountId}/key-registration", 
@@ -4860,7 +4860,7 @@ public struct QuickSight: AWSService {
     public func describeKeyRegistration(
         awsAccountId: String,
         defaultKeyOnly: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeKeyRegistrationResponse {
         let input = DescribeKeyRegistrationRequest(
             awsAccountId: awsAccountId, 
@@ -4872,7 +4872,7 @@ public struct QuickSight: AWSService {
     /// Describes a knowledge base.
     @Sendable
     @inlinable
-    public func describeKnowledgeBase(_ input: DescribeKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKnowledgeBaseResponse {
+    public func describeKnowledgeBase(_ input: DescribeKnowledgeBaseRequest, logger: Logger = .current) async throws -> DescribeKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "DescribeKnowledgeBase", 
             path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}", 
@@ -4892,7 +4892,7 @@ public struct QuickSight: AWSService {
     public func describeKnowledgeBase(
         awsAccountId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeKnowledgeBaseResponse {
         let input = DescribeKnowledgeBaseRequest(
             awsAccountId: awsAccountId, 
@@ -4904,7 +4904,7 @@ public struct QuickSight: AWSService {
     /// Describes the resource permissions for a knowledge base.
     @Sendable
     @inlinable
-    public func describeKnowledgeBasePermissions(_ input: DescribeKnowledgeBasePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKnowledgeBasePermissionsResponse {
+    public func describeKnowledgeBasePermissions(_ input: DescribeKnowledgeBasePermissionsRequest, logger: Logger = .current) async throws -> DescribeKnowledgeBasePermissionsResponse {
         try await self.client.execute(
             operation: "DescribeKnowledgeBasePermissions", 
             path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}/permissions", 
@@ -4924,7 +4924,7 @@ public struct QuickSight: AWSService {
     public func describeKnowledgeBasePermissions(
         awsAccountId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeKnowledgeBasePermissionsResponse {
         let input = DescribeKnowledgeBasePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -4936,7 +4936,7 @@ public struct QuickSight: AWSService {
     /// Describes the properties of an existing limits profile.
     @Sendable
     @inlinable
-    public func describeLimitsProfile(_ input: DescribeLimitsProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLimitsProfileResponse {
+    public func describeLimitsProfile(_ input: DescribeLimitsProfileRequest, logger: Logger = .current) async throws -> DescribeLimitsProfileResponse {
         try await self.client.execute(
             operation: "DescribeLimitsProfile", 
             path: "/governance/limits/accounts/{accountId}/profiles/{profileId}", 
@@ -4956,7 +4956,7 @@ public struct QuickSight: AWSService {
     public func describeLimitsProfile(
         accountId: String,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLimitsProfileResponse {
         let input = DescribeLimitsProfileRequest(
             accountId: accountId, 
@@ -4968,7 +4968,7 @@ public struct QuickSight: AWSService {
     /// Describes the current namespace.
     @Sendable
     @inlinable
-    public func describeNamespace(_ input: DescribeNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNamespaceResponse {
+    public func describeNamespace(_ input: DescribeNamespaceRequest, logger: Logger = .current) async throws -> DescribeNamespaceResponse {
         try await self.client.execute(
             operation: "DescribeNamespace", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}", 
@@ -4988,7 +4988,7 @@ public struct QuickSight: AWSService {
     public func describeNamespace(
         awsAccountId: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNamespaceResponse {
         let input = DescribeNamespaceRequest(
             awsAccountId: awsAccountId, 
@@ -5000,7 +5000,7 @@ public struct QuickSight: AWSService {
     /// Describes an OAuthClientApplication.
     @Sendable
     @inlinable
-    public func describeOAuthClientApplication(_ input: DescribeOAuthClientApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOAuthClientApplicationResponse {
+    public func describeOAuthClientApplication(_ input: DescribeOAuthClientApplicationRequest, logger: Logger = .current) async throws -> DescribeOAuthClientApplicationResponse {
         try await self.client.execute(
             operation: "DescribeOAuthClientApplication", 
             path: "/accounts/{AwsAccountId}/oauth-client-applications/{OAuthClientApplicationId}", 
@@ -5020,7 +5020,7 @@ public struct QuickSight: AWSService {
     public func describeOAuthClientApplication(
         awsAccountId: String,
         oAuthClientApplicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOAuthClientApplicationResponse {
         let input = DescribeOAuthClientApplicationRequest(
             awsAccountId: awsAccountId, 
@@ -5032,7 +5032,7 @@ public struct QuickSight: AWSService {
     /// Describes a personalization configuration.
     @Sendable
     @inlinable
-    public func describeQPersonalizationConfiguration(_ input: DescribeQPersonalizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQPersonalizationConfigurationResponse {
+    public func describeQPersonalizationConfiguration(_ input: DescribeQPersonalizationConfigurationRequest, logger: Logger = .current) async throws -> DescribeQPersonalizationConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeQPersonalizationConfiguration", 
             path: "/accounts/{AwsAccountId}/q-personalization-configuration", 
@@ -5050,7 +5050,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func describeQPersonalizationConfiguration(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQPersonalizationConfigurationResponse {
         let input = DescribeQPersonalizationConfigurationRequest(
             awsAccountId: awsAccountId
@@ -5061,7 +5061,7 @@ public struct QuickSight: AWSService {
     /// Describes the state of a Quick Sight Q Search configuration.
     @Sendable
     @inlinable
-    public func describeQuickSightQSearchConfiguration(_ input: DescribeQuickSightQSearchConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQuickSightQSearchConfigurationResponse {
+    public func describeQuickSightQSearchConfiguration(_ input: DescribeQuickSightQSearchConfigurationRequest, logger: Logger = .current) async throws -> DescribeQuickSightQSearchConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeQuickSightQSearchConfiguration", 
             path: "/accounts/{AwsAccountId}/quicksight-q-search-configuration", 
@@ -5079,7 +5079,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func describeQuickSightQSearchConfiguration(
         awsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQuickSightQSearchConfigurationResponse {
         let input = DescribeQuickSightQSearchConfigurationRequest(
             awsAccountId: awsAccountId
@@ -5090,7 +5090,7 @@ public struct QuickSight: AWSService {
     /// Provides a summary of a refresh schedule.
     @Sendable
     @inlinable
-    public func describeRefreshSchedule(_ input: DescribeRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRefreshScheduleResponse {
+    public func describeRefreshSchedule(_ input: DescribeRefreshScheduleRequest, logger: Logger = .current) async throws -> DescribeRefreshScheduleResponse {
         try await self.client.execute(
             operation: "DescribeRefreshSchedule", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/refresh-schedules/{ScheduleId}", 
@@ -5112,7 +5112,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dataSetId: String,
         scheduleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRefreshScheduleResponse {
         let input = DescribeRefreshScheduleRequest(
             awsAccountId: awsAccountId, 
@@ -5125,7 +5125,7 @@ public struct QuickSight: AWSService {
     /// Describes all custom permissions that are  mapped to a role.
     @Sendable
     @inlinable
-    public func describeRoleCustomPermission(_ input: DescribeRoleCustomPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRoleCustomPermissionResponse {
+    public func describeRoleCustomPermission(_ input: DescribeRoleCustomPermissionRequest, logger: Logger = .current) async throws -> DescribeRoleCustomPermissionResponse {
         try await self.client.execute(
             operation: "DescribeRoleCustomPermission", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/roles/{Role}/custom-permission", 
@@ -5147,7 +5147,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String,
         role: Role,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRoleCustomPermissionResponse {
         let input = DescribeRoleCustomPermissionRequest(
             awsAccountId: awsAccountId, 
@@ -5160,7 +5160,7 @@ public struct QuickSight: AWSService {
     /// Describes the self-upgrade configuration for a Quick account.
     @Sendable
     @inlinable
-    public func describeSelfUpgradeConfiguration(_ input: DescribeSelfUpgradeConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSelfUpgradeConfigurationResponse {
+    public func describeSelfUpgradeConfiguration(_ input: DescribeSelfUpgradeConfigurationRequest, logger: Logger = .current) async throws -> DescribeSelfUpgradeConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeSelfUpgradeConfiguration", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/self-upgrade-configuration", 
@@ -5180,7 +5180,7 @@ public struct QuickSight: AWSService {
     public func describeSelfUpgradeConfiguration(
         awsAccountId: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSelfUpgradeConfigurationResponse {
         let input = DescribeSelfUpgradeConfigurationRequest(
             awsAccountId: awsAccountId, 
@@ -5192,7 +5192,7 @@ public struct QuickSight: AWSService {
     /// Describes an Amazon QuickSight space.
     @Sendable
     @inlinable
-    public func describeSpace(_ input: DescribeSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSpaceResponse {
+    public func describeSpace(_ input: DescribeSpaceRequest, logger: Logger = .current) async throws -> DescribeSpaceResponse {
         try await self.client.execute(
             operation: "DescribeSpace", 
             path: "/v1/accounts/{AwsAccountId}/spaces/{SpaceId}", 
@@ -5214,7 +5214,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxContributors: Int? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSpaceResponse {
         let input = DescribeSpaceRequest(
             awsAccountId: awsAccountId, 
@@ -5227,7 +5227,7 @@ public struct QuickSight: AWSService {
     /// Describes the permissions for an Amazon QuickSight space.
     @Sendable
     @inlinable
-    public func describeSpacePermissions(_ input: DescribeSpacePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSpacePermissionsResponse {
+    public func describeSpacePermissions(_ input: DescribeSpacePermissionsRequest, logger: Logger = .current) async throws -> DescribeSpacePermissionsResponse {
         try await self.client.execute(
             operation: "DescribeSpacePermissions", 
             path: "/v1/accounts/{AwsAccountId}/spaces/{SpaceId}/permissions", 
@@ -5247,7 +5247,7 @@ public struct QuickSight: AWSService {
     public func describeSpacePermissions(
         awsAccountId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSpacePermissionsResponse {
         let input = DescribeSpacePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -5259,7 +5259,7 @@ public struct QuickSight: AWSService {
     /// Describes a template's metadata.
     @Sendable
     @inlinable
-    public func describeTemplate(_ input: DescribeTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTemplateResponse {
+    public func describeTemplate(_ input: DescribeTemplateRequest, logger: Logger = .current) async throws -> DescribeTemplateResponse {
         try await self.client.execute(
             operation: "DescribeTemplate", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}", 
@@ -5283,7 +5283,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         templateId: String,
         versionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTemplateResponse {
         let input = DescribeTemplateRequest(
             aliasName: aliasName, 
@@ -5297,7 +5297,7 @@ public struct QuickSight: AWSService {
     /// Describes the template alias for a template.
     @Sendable
     @inlinable
-    public func describeTemplateAlias(_ input: DescribeTemplateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTemplateAliasResponse {
+    public func describeTemplateAlias(_ input: DescribeTemplateAliasRequest, logger: Logger = .current) async throws -> DescribeTemplateAliasResponse {
         try await self.client.execute(
             operation: "DescribeTemplateAlias", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}/aliases/{AliasName}", 
@@ -5319,7 +5319,7 @@ public struct QuickSight: AWSService {
         aliasName: String,
         awsAccountId: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTemplateAliasResponse {
         let input = DescribeTemplateAliasRequest(
             aliasName: aliasName, 
@@ -5335,7 +5335,7 @@ public struct QuickSight: AWSService {
     ///
     @Sendable
     @inlinable
-    public func describeTemplateDefinition(_ input: DescribeTemplateDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTemplateDefinitionResponse {
+    public func describeTemplateDefinition(_ input: DescribeTemplateDefinitionRequest, logger: Logger = .current) async throws -> DescribeTemplateDefinitionResponse {
         try await self.client.execute(
             operation: "DescribeTemplateDefinition", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}/definition", 
@@ -5362,7 +5362,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         templateId: String,
         versionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTemplateDefinitionResponse {
         let input = DescribeTemplateDefinitionRequest(
             aliasName: aliasName, 
@@ -5376,7 +5376,7 @@ public struct QuickSight: AWSService {
     /// Describes read and write permissions on a template.
     @Sendable
     @inlinable
-    public func describeTemplatePermissions(_ input: DescribeTemplatePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTemplatePermissionsResponse {
+    public func describeTemplatePermissions(_ input: DescribeTemplatePermissionsRequest, logger: Logger = .current) async throws -> DescribeTemplatePermissionsResponse {
         try await self.client.execute(
             operation: "DescribeTemplatePermissions", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}/permissions", 
@@ -5396,7 +5396,7 @@ public struct QuickSight: AWSService {
     public func describeTemplatePermissions(
         awsAccountId: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTemplatePermissionsResponse {
         let input = DescribeTemplatePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -5408,7 +5408,7 @@ public struct QuickSight: AWSService {
     /// Describes a theme.
     @Sendable
     @inlinable
-    public func describeTheme(_ input: DescribeThemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThemeResponse {
+    public func describeTheme(_ input: DescribeThemeRequest, logger: Logger = .current) async throws -> DescribeThemeResponse {
         try await self.client.execute(
             operation: "DescribeTheme", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}", 
@@ -5432,7 +5432,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         themeId: String,
         versionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThemeResponse {
         let input = DescribeThemeRequest(
             aliasName: aliasName, 
@@ -5446,7 +5446,7 @@ public struct QuickSight: AWSService {
     /// Describes the alias for a theme.
     @Sendable
     @inlinable
-    public func describeThemeAlias(_ input: DescribeThemeAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThemeAliasResponse {
+    public func describeThemeAlias(_ input: DescribeThemeAliasRequest, logger: Logger = .current) async throws -> DescribeThemeAliasResponse {
         try await self.client.execute(
             operation: "DescribeThemeAlias", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}/aliases/{AliasName}", 
@@ -5468,7 +5468,7 @@ public struct QuickSight: AWSService {
         aliasName: String,
         awsAccountId: String,
         themeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThemeAliasResponse {
         let input = DescribeThemeAliasRequest(
             aliasName: aliasName, 
@@ -5481,7 +5481,7 @@ public struct QuickSight: AWSService {
     /// Describes the read and write permissions for a theme.
     @Sendable
     @inlinable
-    public func describeThemePermissions(_ input: DescribeThemePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThemePermissionsResponse {
+    public func describeThemePermissions(_ input: DescribeThemePermissionsRequest, logger: Logger = .current) async throws -> DescribeThemePermissionsResponse {
         try await self.client.execute(
             operation: "DescribeThemePermissions", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}/permissions", 
@@ -5501,7 +5501,7 @@ public struct QuickSight: AWSService {
     public func describeThemePermissions(
         awsAccountId: String,
         themeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThemePermissionsResponse {
         let input = DescribeThemePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -5513,7 +5513,7 @@ public struct QuickSight: AWSService {
     /// Describes a topic.
     @Sendable
     @inlinable
-    public func describeTopic(_ input: DescribeTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicResponse {
+    public func describeTopic(_ input: DescribeTopicRequest, logger: Logger = .current) async throws -> DescribeTopicResponse {
         try await self.client.execute(
             operation: "DescribeTopic", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}", 
@@ -5533,7 +5533,7 @@ public struct QuickSight: AWSService {
     public func describeTopic(
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTopicResponse {
         let input = DescribeTopicRequest(
             awsAccountId: awsAccountId, 
@@ -5545,7 +5545,7 @@ public struct QuickSight: AWSService {
     /// Describes the permissions of a topic.
     @Sendable
     @inlinable
-    public func describeTopicPermissions(_ input: DescribeTopicPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicPermissionsResponse {
+    public func describeTopicPermissions(_ input: DescribeTopicPermissionsRequest, logger: Logger = .current) async throws -> DescribeTopicPermissionsResponse {
         try await self.client.execute(
             operation: "DescribeTopicPermissions", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/permissions", 
@@ -5565,7 +5565,7 @@ public struct QuickSight: AWSService {
     public func describeTopicPermissions(
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTopicPermissionsResponse {
         let input = DescribeTopicPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -5577,7 +5577,7 @@ public struct QuickSight: AWSService {
     /// Describes the permissions of a topic.
     @Sendable
     @inlinable
-    public func describeTopicPermissionsV2(_ input: DescribeTopicPermissionsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicPermissionsV2Response {
+    public func describeTopicPermissionsV2(_ input: DescribeTopicPermissionsV2Request, logger: Logger = .current) async throws -> DescribeTopicPermissionsV2Response {
         try await self.client.execute(
             operation: "DescribeTopicPermissionsV2", 
             path: "/accounts/{AwsAccountId}/topicsV2/{TopicId}/permissions", 
@@ -5597,7 +5597,7 @@ public struct QuickSight: AWSService {
     public func describeTopicPermissionsV2(
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTopicPermissionsV2Response {
         let input = DescribeTopicPermissionsV2Request(
             awsAccountId: awsAccountId, 
@@ -5609,7 +5609,7 @@ public struct QuickSight: AWSService {
     /// Describes the status of a topic refresh.
     @Sendable
     @inlinable
-    public func describeTopicRefresh(_ input: DescribeTopicRefreshRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicRefreshResponse {
+    public func describeTopicRefresh(_ input: DescribeTopicRefreshRequest, logger: Logger = .current) async throws -> DescribeTopicRefreshResponse {
         try await self.client.execute(
             operation: "DescribeTopicRefresh", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/refresh/{RefreshId}", 
@@ -5631,7 +5631,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         refreshId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTopicRefreshResponse {
         let input = DescribeTopicRefreshRequest(
             awsAccountId: awsAccountId, 
@@ -5644,7 +5644,7 @@ public struct QuickSight: AWSService {
     /// Deletes a topic refresh schedule.
     @Sendable
     @inlinable
-    public func describeTopicRefreshSchedule(_ input: DescribeTopicRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicRefreshScheduleResponse {
+    public func describeTopicRefreshSchedule(_ input: DescribeTopicRefreshScheduleRequest, logger: Logger = .current) async throws -> DescribeTopicRefreshScheduleResponse {
         try await self.client.execute(
             operation: "DescribeTopicRefreshSchedule", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/schedules/{DatasetId}", 
@@ -5666,7 +5666,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         datasetId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTopicRefreshScheduleResponse {
         let input = DescribeTopicRefreshScheduleRequest(
             awsAccountId: awsAccountId, 
@@ -5679,7 +5679,7 @@ public struct QuickSight: AWSService {
     /// Describes a Q topic.
     @Sendable
     @inlinable
-    public func describeTopicV2(_ input: DescribeTopicV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicV2Response {
+    public func describeTopicV2(_ input: DescribeTopicV2Request, logger: Logger = .current) async throws -> DescribeTopicV2Response {
         try await self.client.execute(
             operation: "DescribeTopicV2", 
             path: "/accounts/{AwsAccountId}/topicsV2/{TopicId}", 
@@ -5699,7 +5699,7 @@ public struct QuickSight: AWSService {
     public func describeTopicV2(
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTopicV2Response {
         let input = DescribeTopicV2Request(
             awsAccountId: awsAccountId, 
@@ -5711,7 +5711,7 @@ public struct QuickSight: AWSService {
     /// Returns information about a user, given the user name.
     @Sendable
     @inlinable
-    public func describeUser(_ input: DescribeUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserResponse {
+    public func describeUser(_ input: DescribeUserRequest, logger: Logger = .current) async throws -> DescribeUserResponse {
         try await self.client.execute(
             operation: "DescribeUser", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/users/{UserName}", 
@@ -5733,7 +5733,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserResponse {
         let input = DescribeUserRequest(
             awsAccountId: awsAccountId, 
@@ -5746,7 +5746,7 @@ public struct QuickSight: AWSService {
     /// Describes a VPC connection.
     @Sendable
     @inlinable
-    public func describeVPCConnection(_ input: DescribeVPCConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVPCConnectionResponse {
+    public func describeVPCConnection(_ input: DescribeVPCConnectionRequest, logger: Logger = .current) async throws -> DescribeVPCConnectionResponse {
         try await self.client.execute(
             operation: "DescribeVPCConnection", 
             path: "/accounts/{AwsAccountId}/vpc-connections/{VPCConnectionId}", 
@@ -5766,7 +5766,7 @@ public struct QuickSight: AWSService {
     public func describeVPCConnection(
         awsAccountId: String,
         vpcConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVPCConnectionResponse {
         let input = DescribeVPCConnectionRequest(
             awsAccountId: awsAccountId, 
@@ -5778,7 +5778,7 @@ public struct QuickSight: AWSService {
     /// Generates an embed URL that you can use to embed an Amazon Quick dashboard or visual in your website, without having to register any reader users. Before you use this action, make sure that you have configured the dashboards and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Amazon Quick.   For more information, see Embedded Analytics in the Amazon Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
     @Sendable
     @inlinable
-    public func generateEmbedUrlForAnonymousUser(_ input: GenerateEmbedUrlForAnonymousUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateEmbedUrlForAnonymousUserResponse {
+    public func generateEmbedUrlForAnonymousUser(_ input: GenerateEmbedUrlForAnonymousUserRequest, logger: Logger = .current) async throws -> GenerateEmbedUrlForAnonymousUserResponse {
         try await self.client.execute(
             operation: "GenerateEmbedUrlForAnonymousUser", 
             path: "/accounts/{AwsAccountId}/embed-url/anonymous-user", 
@@ -5808,7 +5808,7 @@ public struct QuickSight: AWSService {
         namespace: String,
         sessionLifetimeInMinutes: Int64? = nil,
         sessionTags: [SessionTag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateEmbedUrlForAnonymousUserResponse {
         let input = GenerateEmbedUrlForAnonymousUserRequest(
             allowedDomains: allowedDomains, 
@@ -5825,7 +5825,7 @@ public struct QuickSight: AWSService {
     /// Generates an embed URL that you can use to embed an Amazon Quick experience in your website. This action can be used for any type of user registered in an Amazon Quick account. Before you use this action, make sure that you have configured the relevant Amazon Quick resource and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Amazon Quick.   For more information, see Embedded Analytics in the Amazon Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
     @Sendable
     @inlinable
-    public func generateEmbedUrlForRegisteredUser(_ input: GenerateEmbedUrlForRegisteredUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateEmbedUrlForRegisteredUserResponse {
+    public func generateEmbedUrlForRegisteredUser(_ input: GenerateEmbedUrlForRegisteredUserRequest, logger: Logger = .current) async throws -> GenerateEmbedUrlForRegisteredUserResponse {
         try await self.client.execute(
             operation: "GenerateEmbedUrlForRegisteredUser", 
             path: "/accounts/{AwsAccountId}/embed-url/registered-user", 
@@ -5851,7 +5851,7 @@ public struct QuickSight: AWSService {
         experienceConfiguration: RegisteredUserEmbeddingExperienceConfiguration,
         sessionLifetimeInMinutes: Int64? = nil,
         userArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateEmbedUrlForRegisteredUserResponse {
         let input = GenerateEmbedUrlForRegisteredUserRequest(
             allowedDomains: allowedDomains, 
@@ -5866,7 +5866,7 @@ public struct QuickSight: AWSService {
     /// Generates an embed URL that you can use to embed an Amazon Quick Sight experience in your website. This action can be used for any type of user that is registered in an Amazon Quick Sight account that uses IAM Identity Center for authentication. This API requires identity-enhanced IAM Role sessions for the authenticated user that the API call is being made for. This API uses trusted identity propagation to ensure that an end user is authenticated and receives the embed URL that is specific to that user. The IAM Identity Center application that the user has logged into needs to have trusted Identity Propagation enabled for Amazon Quick Sight with the scope value set to quicksight:read. Before you use this action, make sure that you have configured the relevant Amazon Quick Sight resource and permissions.
     @Sendable
     @inlinable
-    public func generateEmbedUrlForRegisteredUserWithIdentity(_ input: GenerateEmbedUrlForRegisteredUserWithIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateEmbedUrlForRegisteredUserWithIdentityResponse {
+    public func generateEmbedUrlForRegisteredUserWithIdentity(_ input: GenerateEmbedUrlForRegisteredUserWithIdentityRequest, logger: Logger = .current) async throws -> GenerateEmbedUrlForRegisteredUserWithIdentityResponse {
         try await self.client.execute(
             operation: "GenerateEmbedUrlForRegisteredUserWithIdentity", 
             path: "/accounts/{AwsAccountId}/embed-url/registered-user-with-identity", 
@@ -5890,7 +5890,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         experienceConfiguration: RegisteredUserEmbeddingExperienceConfiguration,
         sessionLifetimeInMinutes: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateEmbedUrlForRegisteredUserWithIdentityResponse {
         let input = GenerateEmbedUrlForRegisteredUserWithIdentityRequest(
             allowedDomains: allowedDomains, 
@@ -5904,7 +5904,7 @@ public struct QuickSight: AWSService {
     /// Generates a temporary session URL and authorization code(bearer token) that you can use to embed an Amazon Quick Sight read-only dashboard in your website or application. Before you use this command, make sure that you have configured the dashboards and permissions.  Currently, you can use GetDashboardEmbedURL only from the server, not from the user's browser. The following rules apply to the generated URL:   They must be used together.   They can be used one time only.   They are valid for 5 minutes after you run this command.   You are charged only when the URL is used or there is interaction with Quick.   The resulting user session is valid for 15 minutes (default) up to 10 hours (maximum). You can use the optional SessionLifetimeInMinutes parameter to customize session duration.   For more information, see Embedding Analytics Using GetDashboardEmbedUrl in the Amazon Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
     @Sendable
     @inlinable
-    public func getDashboardEmbedUrl(_ input: GetDashboardEmbedUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDashboardEmbedUrlResponse {
+    public func getDashboardEmbedUrl(_ input: GetDashboardEmbedUrlRequest, logger: Logger = .current) async throws -> GetDashboardEmbedUrlResponse {
         try await self.client.execute(
             operation: "GetDashboardEmbedUrl", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/embed-url", 
@@ -5940,7 +5940,7 @@ public struct QuickSight: AWSService {
         statePersistenceEnabled: Bool? = nil,
         undoRedoDisabled: Bool? = nil,
         userArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDashboardEmbedUrlResponse {
         let input = GetDashboardEmbedUrlRequest(
             additionalDashboardIds: additionalDashboardIds, 
@@ -5960,7 +5960,7 @@ public struct QuickSight: AWSService {
     /// Retrieves the metadata of a flow, not including its definition specifying the steps.
     @Sendable
     @inlinable
-    public func getFlowMetadata(_ input: GetFlowMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowMetadataOutput {
+    public func getFlowMetadata(_ input: GetFlowMetadataInput, logger: Logger = .current) async throws -> GetFlowMetadataOutput {
         try await self.client.execute(
             operation: "GetFlowMetadata", 
             path: "/accounts/{AwsAccountId}/flows/{FlowId}/metadata", 
@@ -5980,7 +5980,7 @@ public struct QuickSight: AWSService {
     public func getFlowMetadata(
         awsAccountId: String,
         flowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFlowMetadataOutput {
         let input = GetFlowMetadataInput(
             awsAccountId: awsAccountId, 
@@ -5992,7 +5992,7 @@ public struct QuickSight: AWSService {
     /// Get permissions for a flow.
     @Sendable
     @inlinable
-    public func getFlowPermissions(_ input: GetFlowPermissionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowPermissionsOutput {
+    public func getFlowPermissions(_ input: GetFlowPermissionsInput, logger: Logger = .current) async throws -> GetFlowPermissionsOutput {
         try await self.client.execute(
             operation: "GetFlowPermissions", 
             path: "/accounts/{AwsAccountId}/flows/{FlowId}/permissions", 
@@ -6012,7 +6012,7 @@ public struct QuickSight: AWSService {
     public func getFlowPermissions(
         awsAccountId: String,
         flowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFlowPermissionsOutput {
         let input = GetFlowPermissionsInput(
             awsAccountId: awsAccountId, 
@@ -6024,7 +6024,7 @@ public struct QuickSight: AWSService {
     /// Retrieves the identity context for a Quick Sight user in a specified namespace, allowing you to obtain identity tokens that can be used with identity-enhanced IAM role sessions to call identity-aware APIs. Currently, you can call the following APIs with identity-enhanced Credentials    StartDashboardSnapshotJob     DescribeDashboardSnapshotJob     DescribeDashboardSnapshotJobResult     Supported Authentication Methods  This API supports Quick Sight native users, IAM federated users, and Active Directory users. For Quick Sight users authenticated by Amazon Web Services Identity Center, see Identity Center documentation on identity-enhanced IAM role sessions.  Supported Regions  The GetIdentityContext API works only in regions that support at least one of these identity types:   Amazon Quick Sight native identity   IAM federated identity   Active Directory   To use this API successfully, call it in the same region where your user's identity resides. For example, if your user's identity is in us-east-1, make the API call in us-east-1. For more information about managing identities in Amazon Quick Sight, see Identity and access management in Amazon Quick Sight in the Amazon Quick Sight User Guide.  Getting Identity-Enhanced Credentials  To obtain identity-enhanced credentials, follow these steps:   Call the GetIdentityContext API to retrieve an identity token for the specified user.   Use the identity token with the STS AssumeRole API to obtain identity-enhanced IAM role session credentials.    Usage with STS AssumeRole  The identity token returned by this API should be used with the STS AssumeRole API to obtain credentials for an identity-enhanced IAM role session. When calling AssumeRole, include the identity token in the ProvidedContexts parameter with ProviderArn set to arn:aws:iam::aws:contextProvider/QuickSight and ContextAssertion set to the identity token received from this API. The assumed role must allow the sts:SetContext action in addition to sts:AssumeRole in its trust relationship policy. The trust policy should include both actions for the principal that will be assuming the role.
     @Sendable
     @inlinable
-    public func getIdentityContext(_ input: GetIdentityContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityContextResponse {
+    public func getIdentityContext(_ input: GetIdentityContextRequest, logger: Logger = .current) async throws -> GetIdentityContextResponse {
         try await self.client.execute(
             operation: "GetIdentityContext", 
             path: "/accounts/{AwsAccountId}/identity-context", 
@@ -6050,7 +6050,7 @@ public struct QuickSight: AWSService {
         namespace: String? = nil,
         sessionExpiresAt: Date? = nil,
         userIdentifier: UserIdentifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityContextResponse {
         let input = GetIdentityContextRequest(
             awsAccountId: awsAccountId, 
@@ -6065,7 +6065,7 @@ public struct QuickSight: AWSService {
     /// Generates a session URL and authorization code that you can use to embed the Amazon Amazon Quick Sight console in your web server code. Use GetSessionEmbedUrl where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who access an embedded Amazon Quick Sight console need belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the  UpdateUser API operation. Use  RegisterUser API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the Amazon Quick User Guide:    Embedding Analytics     Customizing Access to the Amazon Quick Console
     @Sendable
     @inlinable
-    public func getSessionEmbedUrl(_ input: GetSessionEmbedUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionEmbedUrlResponse {
+    public func getSessionEmbedUrl(_ input: GetSessionEmbedUrlRequest, logger: Logger = .current) async throws -> GetSessionEmbedUrlResponse {
         try await self.client.execute(
             operation: "GetSessionEmbedUrl", 
             path: "/accounts/{AwsAccountId}/session-embed-url", 
@@ -6089,7 +6089,7 @@ public struct QuickSight: AWSService {
         entryPoint: String? = nil,
         sessionLifetimeInMinutes: Int64? = nil,
         userArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionEmbedUrlResponse {
         let input = GetSessionEmbedUrlRequest(
             awsAccountId: awsAccountId, 
@@ -6103,7 +6103,7 @@ public struct QuickSight: AWSService {
     /// Lists all action connectors in the specified Amazon Web Services account. Returns summary information for each connector including its name, type, creation time, and status.
     @Sendable
     @inlinable
-    public func listActionConnectors(_ input: ListActionConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActionConnectorsResponse {
+    public func listActionConnectors(_ input: ListActionConnectorsRequest, logger: Logger = .current) async throws -> ListActionConnectorsResponse {
         try await self.client.execute(
             operation: "ListActionConnectors", 
             path: "/accounts/{AwsAccountId}/action-connectors", 
@@ -6125,7 +6125,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActionConnectorsResponse {
         let input = ListActionConnectorsRequest(
             awsAccountId: awsAccountId, 
@@ -6138,7 +6138,7 @@ public struct QuickSight: AWSService {
     /// Lists all agents in an Amazon QuickSight account.
     @Sendable
     @inlinable
-    public func listAgents(_ input: ListAgentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentsResponse {
+    public func listAgents(_ input: ListAgentsRequest, logger: Logger = .current) async throws -> ListAgentsResponse {
         try await self.client.execute(
             operation: "ListAgents", 
             path: "/accounts/{AwsAccountId}/agents", 
@@ -6160,7 +6160,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentsResponse {
         let input = ListAgentsRequest(
             awsAccountId: awsAccountId, 
@@ -6173,7 +6173,7 @@ public struct QuickSight: AWSService {
     /// Lists Amazon Quick Sight analyses that exist in the specified Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listAnalyses(_ input: ListAnalysesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnalysesResponse {
+    public func listAnalyses(_ input: ListAnalysesRequest, logger: Logger = .current) async throws -> ListAnalysesResponse {
         try await self.client.execute(
             operation: "ListAnalyses", 
             path: "/accounts/{AwsAccountId}/analyses", 
@@ -6195,7 +6195,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnalysesResponse {
         let input = ListAnalysesRequest(
             awsAccountId: awsAccountId, 
@@ -6208,7 +6208,7 @@ public struct QuickSight: AWSService {
     /// Lists all approval policies in the specified Quick Sight account. The results are paginated. If the response includes a NextToken value, pass it in a subsequent call to retrieve the next set of results.
     @Sendable
     @inlinable
-    public func listApprovalPolicies(_ input: ListApprovalPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApprovalPoliciesResponse {
+    public func listApprovalPolicies(_ input: ListApprovalPoliciesRequest, logger: Logger = .current) async throws -> ListApprovalPoliciesResponse {
         try await self.client.execute(
             operation: "ListApprovalPolicies", 
             path: "/governance/approvalworkflows/policies", 
@@ -6228,7 +6228,7 @@ public struct QuickSight: AWSService {
     public func listApprovalPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApprovalPoliciesResponse {
         let input = ListApprovalPoliciesRequest(
             maxResults: maxResults, 
@@ -6240,7 +6240,7 @@ public struct QuickSight: AWSService {
     /// Lists the apps in an Amazon Web Services account. Results are paginated; use the NextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listApps(_ input: ListAppsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppsResponse {
+    public func listApps(_ input: ListAppsRequest, logger: Logger = .current) async throws -> ListAppsResponse {
         try await self.client.execute(
             operation: "ListApps", 
             path: "/accounts/{AwsAccountId}/apps", 
@@ -6262,7 +6262,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppsResponse {
         let input = ListAppsRequest(
             awsAccountId: awsAccountId, 
@@ -6275,7 +6275,7 @@ public struct QuickSight: AWSService {
     /// Lists all asset bundle export jobs that have been taken place in the last 14 days. Jobs created more than 14 days ago are deleted forever and are not returned. If you are using the same job ID for multiple jobs, ListAssetBundleExportJobs only returns the most recent job that uses the repeated job ID.
     @Sendable
     @inlinable
-    public func listAssetBundleExportJobs(_ input: ListAssetBundleExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetBundleExportJobsResponse {
+    public func listAssetBundleExportJobs(_ input: ListAssetBundleExportJobsRequest, logger: Logger = .current) async throws -> ListAssetBundleExportJobsResponse {
         try await self.client.execute(
             operation: "ListAssetBundleExportJobs", 
             path: "/accounts/{AwsAccountId}/asset-bundle-export-jobs", 
@@ -6297,7 +6297,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetBundleExportJobsResponse {
         let input = ListAssetBundleExportJobsRequest(
             awsAccountId: awsAccountId, 
@@ -6310,7 +6310,7 @@ public struct QuickSight: AWSService {
     /// Lists all asset bundle import jobs that have taken place in the last 14 days. Jobs created more than 14 days ago are deleted forever and are not returned. If you are using the same job ID for multiple jobs, ListAssetBundleImportJobs only returns the most recent job that uses the repeated job ID.
     @Sendable
     @inlinable
-    public func listAssetBundleImportJobs(_ input: ListAssetBundleImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetBundleImportJobsResponse {
+    public func listAssetBundleImportJobs(_ input: ListAssetBundleImportJobsRequest, logger: Logger = .current) async throws -> ListAssetBundleImportJobsResponse {
         try await self.client.execute(
             operation: "ListAssetBundleImportJobs", 
             path: "/accounts/{AwsAccountId}/asset-bundle-import-jobs", 
@@ -6332,7 +6332,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetBundleImportJobsResponse {
         let input = ListAssetBundleImportJobsRequest(
             awsAccountId: awsAccountId, 
@@ -6345,7 +6345,7 @@ public struct QuickSight: AWSService {
     /// Lists all brands in an Quick Sight account.
     @Sendable
     @inlinable
-    public func listBrands(_ input: ListBrandsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBrandsResponse {
+    public func listBrands(_ input: ListBrandsRequest, logger: Logger = .current) async throws -> ListBrandsResponse {
         try await self.client.execute(
             operation: "ListBrands", 
             path: "/accounts/{AwsAccountId}/brands", 
@@ -6367,7 +6367,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBrandsResponse {
         let input = ListBrandsRequest(
             awsAccountId: awsAccountId, 
@@ -6380,7 +6380,7 @@ public struct QuickSight: AWSService {
     /// Returns a list of all the custom permissions profiles.
     @Sendable
     @inlinable
-    public func listCustomPermissions(_ input: ListCustomPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomPermissionsResponse {
+    public func listCustomPermissions(_ input: ListCustomPermissionsRequest, logger: Logger = .current) async throws -> ListCustomPermissionsResponse {
         try await self.client.execute(
             operation: "ListCustomPermissions", 
             path: "/accounts/{AwsAccountId}/custom-permissions", 
@@ -6402,7 +6402,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomPermissionsResponse {
         let input = ListCustomPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -6415,7 +6415,7 @@ public struct QuickSight: AWSService {
     /// Lists all the versions of the dashboards in the Amazon Quick Sight subscription.
     @Sendable
     @inlinable
-    public func listDashboardVersions(_ input: ListDashboardVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDashboardVersionsResponse {
+    public func listDashboardVersions(_ input: ListDashboardVersionsRequest, logger: Logger = .current) async throws -> ListDashboardVersionsResponse {
         try await self.client.execute(
             operation: "ListDashboardVersions", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/versions", 
@@ -6439,7 +6439,7 @@ public struct QuickSight: AWSService {
         dashboardId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDashboardVersionsResponse {
         let input = ListDashboardVersionsRequest(
             awsAccountId: awsAccountId, 
@@ -6453,7 +6453,7 @@ public struct QuickSight: AWSService {
     /// Lists dashboards in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listDashboards(_ input: ListDashboardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDashboardsResponse {
+    public func listDashboards(_ input: ListDashboardsRequest, logger: Logger = .current) async throws -> ListDashboardsResponse {
         try await self.client.execute(
             operation: "ListDashboards", 
             path: "/accounts/{AwsAccountId}/dashboards", 
@@ -6475,7 +6475,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDashboardsResponse {
         let input = ListDashboardsRequest(
             awsAccountId: awsAccountId, 
@@ -6490,7 +6490,7 @@ public struct QuickSight: AWSService {
     /// 				arn:aws:quicksight:region:aws-account-id:dataset/*.
     @Sendable
     @inlinable
-    public func listDataSets(_ input: ListDataSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSetsResponse {
+    public func listDataSets(_ input: ListDataSetsRequest, logger: Logger = .current) async throws -> ListDataSetsResponse {
         try await self.client.execute(
             operation: "ListDataSets", 
             path: "/accounts/{AwsAccountId}/data-sets", 
@@ -6514,7 +6514,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSetsResponse {
         let input = ListDataSetsRequest(
             awsAccountId: awsAccountId, 
@@ -6527,7 +6527,7 @@ public struct QuickSight: AWSService {
     /// Lists data sources in current Amazon Web Services Region that belong to this Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourcesResponse {
+    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = .current) async throws -> ListDataSourcesResponse {
         try await self.client.execute(
             operation: "ListDataSources", 
             path: "/accounts/{AwsAccountId}/data-sources", 
@@ -6549,7 +6549,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourcesResponse {
         let input = ListDataSourcesRequest(
             awsAccountId: awsAccountId, 
@@ -6562,7 +6562,7 @@ public struct QuickSight: AWSService {
     /// Lists all DLP settings in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listDlpSettings(_ input: ListDlpSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDlpSettingsResponse {
+    public func listDlpSettings(_ input: ListDlpSettingsRequest, logger: Logger = .current) async throws -> ListDlpSettingsResponse {
         try await self.client.execute(
             operation: "ListDlpSettings", 
             path: "/accounts/{AwsAccountId}/data-loss-prevention/settings", 
@@ -6584,7 +6584,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDlpSettingsResponse {
         let input = ListDlpSettingsRequest(
             awsAccountId: awsAccountId, 
@@ -6597,7 +6597,7 @@ public struct QuickSight: AWSService {
     /// Lists flows in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listFlows(_ input: ListFlowsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowsOutput {
+    public func listFlows(_ input: ListFlowsInput, logger: Logger = .current) async throws -> ListFlowsOutput {
         try await self.client.execute(
             operation: "ListFlows", 
             path: "/accounts/{AwsAccountId}/flows", 
@@ -6619,7 +6619,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowsOutput {
         let input = ListFlowsInput(
             awsAccountId: awsAccountId, 
@@ -6632,7 +6632,7 @@ public struct QuickSight: AWSService {
     /// List all assets (DASHBOARD, ANALYSIS, and DATASET) in a folder.
     @Sendable
     @inlinable
-    public func listFolderMembers(_ input: ListFolderMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFolderMembersResponse {
+    public func listFolderMembers(_ input: ListFolderMembersRequest, logger: Logger = .current) async throws -> ListFolderMembersResponse {
         try await self.client.execute(
             operation: "ListFolderMembers", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}/members", 
@@ -6656,7 +6656,7 @@ public struct QuickSight: AWSService {
         folderId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFolderMembersResponse {
         let input = ListFolderMembersRequest(
             awsAccountId: awsAccountId, 
@@ -6670,7 +6670,7 @@ public struct QuickSight: AWSService {
     /// Lists all folders in an account.
     @Sendable
     @inlinable
-    public func listFolders(_ input: ListFoldersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFoldersResponse {
+    public func listFolders(_ input: ListFoldersRequest, logger: Logger = .current) async throws -> ListFoldersResponse {
         try await self.client.execute(
             operation: "ListFolders", 
             path: "/accounts/{AwsAccountId}/folders", 
@@ -6692,7 +6692,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFoldersResponse {
         let input = ListFoldersRequest(
             awsAccountId: awsAccountId, 
@@ -6705,7 +6705,7 @@ public struct QuickSight: AWSService {
     /// List all folders that a resource is a member of.
     @Sendable
     @inlinable
-    public func listFoldersForResource(_ input: ListFoldersForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFoldersForResourceResponse {
+    public func listFoldersForResource(_ input: ListFoldersForResourceRequest, logger: Logger = .current) async throws -> ListFoldersForResourceResponse {
         try await self.client.execute(
             operation: "ListFoldersForResource", 
             path: "/accounts/{AwsAccountId}/resource/{ResourceArn}/folders", 
@@ -6729,7 +6729,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFoldersForResourceResponse {
         let input = ListFoldersForResourceRequest(
             awsAccountId: awsAccountId, 
@@ -6743,7 +6743,7 @@ public struct QuickSight: AWSService {
     /// Lists member users in a group.
     @Sendable
     @inlinable
-    public func listGroupMemberships(_ input: ListGroupMembershipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupMembershipsResponse {
+    public func listGroupMemberships(_ input: ListGroupMembershipsRequest, logger: Logger = .current) async throws -> ListGroupMembershipsResponse {
         try await self.client.execute(
             operation: "ListGroupMemberships", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups/{GroupName}/members", 
@@ -6769,7 +6769,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         namespace: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupMembershipsResponse {
         let input = ListGroupMembershipsRequest(
             awsAccountId: awsAccountId, 
@@ -6784,7 +6784,7 @@ public struct QuickSight: AWSService {
     /// Lists all user groups in Amazon Quick Sight.
     @Sendable
     @inlinable
-    public func listGroups(_ input: ListGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsResponse {
+    public func listGroups(_ input: ListGroupsRequest, logger: Logger = .current) async throws -> ListGroupsResponse {
         try await self.client.execute(
             operation: "ListGroups", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups", 
@@ -6808,7 +6808,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         namespace: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsResponse {
         let input = ListGroupsRequest(
             awsAccountId: awsAccountId, 
@@ -6824,7 +6824,7 @@ public struct QuickSight: AWSService {
     /// 			account.
     @Sendable
     @inlinable
-    public func listIAMPolicyAssignments(_ input: ListIAMPolicyAssignmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIAMPolicyAssignmentsResponse {
+    public func listIAMPolicyAssignments(_ input: ListIAMPolicyAssignmentsRequest, logger: Logger = .current) async throws -> ListIAMPolicyAssignmentsResponse {
         try await self.client.execute(
             operation: "ListIAMPolicyAssignments", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/v2/iam-policy-assignments", 
@@ -6852,7 +6852,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         namespace: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIAMPolicyAssignmentsResponse {
         let input = ListIAMPolicyAssignmentsRequest(
             assignmentStatus: assignmentStatus, 
@@ -6873,7 +6873,7 @@ public struct QuickSight: AWSService {
     /// 			or groups that the user belongs to.
     @Sendable
     @inlinable
-    public func listIAMPolicyAssignmentsForUser(_ input: ListIAMPolicyAssignmentsForUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIAMPolicyAssignmentsForUserResponse {
+    public func listIAMPolicyAssignmentsForUser(_ input: ListIAMPolicyAssignmentsForUserRequest, logger: Logger = .current) async throws -> ListIAMPolicyAssignmentsForUserResponse {
         try await self.client.execute(
             operation: "ListIAMPolicyAssignmentsForUser", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/users/{UserName}/iam-policy-assignments", 
@@ -6905,7 +6905,7 @@ public struct QuickSight: AWSService {
         namespace: String,
         nextToken: String? = nil,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIAMPolicyAssignmentsForUserResponse {
         let input = ListIAMPolicyAssignmentsForUserRequest(
             awsAccountId: awsAccountId, 
@@ -6920,7 +6920,7 @@ public struct QuickSight: AWSService {
     /// Lists all services and authorized targets that the Quick Sight IAM Identity Center application can access. This operation is only supported for Quick Sight accounts that use IAM Identity Center.
     @Sendable
     @inlinable
-    public func listIdentityPropagationConfigs(_ input: ListIdentityPropagationConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentityPropagationConfigsResponse {
+    public func listIdentityPropagationConfigs(_ input: ListIdentityPropagationConfigsRequest, logger: Logger = .current) async throws -> ListIdentityPropagationConfigsResponse {
         try await self.client.execute(
             operation: "ListIdentityPropagationConfigs", 
             path: "/accounts/{AwsAccountId}/identity-propagation-config", 
@@ -6942,7 +6942,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentityPropagationConfigsResponse {
         let input = ListIdentityPropagationConfigsRequest(
             awsAccountId: awsAccountId, 
@@ -6955,7 +6955,7 @@ public struct QuickSight: AWSService {
     /// Lists the history of SPICE ingestions for a dataset. Limited to 5 TPS per user and 25 TPS per account.
     @Sendable
     @inlinable
-    public func listIngestions(_ input: ListIngestionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIngestionsResponse {
+    public func listIngestions(_ input: ListIngestionsRequest, logger: Logger = .current) async throws -> ListIngestionsResponse {
         try await self.client.execute(
             operation: "ListIngestions", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/ingestions", 
@@ -6979,7 +6979,7 @@ public struct QuickSight: AWSService {
         dataSetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIngestionsResponse {
         let input = ListIngestionsRequest(
             awsAccountId: awsAccountId, 
@@ -6993,7 +6993,7 @@ public struct QuickSight: AWSService {
     /// Lists all knowledge bases in an Amazon QuickSight account.
     @Sendable
     @inlinable
-    public func listKnowledgeBases(_ input: ListKnowledgeBasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKnowledgeBasesResponse {
+    public func listKnowledgeBases(_ input: ListKnowledgeBasesRequest, logger: Logger = .current) async throws -> ListKnowledgeBasesResponse {
         try await self.client.execute(
             operation: "ListKnowledgeBases", 
             path: "/v1/accounts/{AwsAccountId}/knowledge-bases", 
@@ -7015,7 +7015,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKnowledgeBasesResponse {
         let input = ListKnowledgeBasesRequest(
             awsAccountId: awsAccountId, 
@@ -7028,7 +7028,7 @@ public struct QuickSight: AWSService {
     /// Lists all limits profiles in an Amazon Quick Sight account. Results are paginated. Use the maxResults parameter to limit the number of results returned in a single call, and use the nextToken parameter to retrieve the next page of results.
     @Sendable
     @inlinable
-    public func listLimitsProfiles(_ input: ListLimitsProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLimitsProfilesResponse {
+    public func listLimitsProfiles(_ input: ListLimitsProfilesRequest, logger: Logger = .current) async throws -> ListLimitsProfilesResponse {
         try await self.client.execute(
             operation: "ListLimitsProfiles", 
             path: "/governance/limits/accounts/{accountId}/profiles", 
@@ -7052,7 +7052,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceType: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLimitsProfilesResponse {
         let input = ListLimitsProfilesRequest(
             accountId: accountId, 
@@ -7066,7 +7066,7 @@ public struct QuickSight: AWSService {
     /// Lists the namespaces for the specified Amazon Web Services account. This operation doesn't list deleted namespaces.
     @Sendable
     @inlinable
-    public func listNamespaces(_ input: ListNamespacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNamespacesResponse {
+    public func listNamespaces(_ input: ListNamespacesRequest, logger: Logger = .current) async throws -> ListNamespacesResponse {
         try await self.client.execute(
             operation: "ListNamespaces", 
             path: "/accounts/{AwsAccountId}/namespaces", 
@@ -7088,7 +7088,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNamespacesResponse {
         let input = ListNamespacesRequest(
             awsAccountId: awsAccountId, 
@@ -7101,7 +7101,7 @@ public struct QuickSight: AWSService {
     /// Lists all OAuthClientApplications in the current Amazon Web Services Region that belong to this Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listOAuthClientApplications(_ input: ListOAuthClientApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOAuthClientApplicationsResponse {
+    public func listOAuthClientApplications(_ input: ListOAuthClientApplicationsRequest, logger: Logger = .current) async throws -> ListOAuthClientApplicationsResponse {
         try await self.client.execute(
             operation: "ListOAuthClientApplications", 
             path: "/accounts/{AwsAccountId}/oauth-client-applications", 
@@ -7123,7 +7123,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOAuthClientApplicationsResponse {
         let input = ListOAuthClientApplicationsRequest(
             awsAccountId: awsAccountId, 
@@ -7136,7 +7136,7 @@ public struct QuickSight: AWSService {
     /// Lists the refresh schedules of a dataset. Each dataset can have up to 5 schedules.
     @Sendable
     @inlinable
-    public func listRefreshSchedules(_ input: ListRefreshSchedulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRefreshSchedulesResponse {
+    public func listRefreshSchedules(_ input: ListRefreshSchedulesRequest, logger: Logger = .current) async throws -> ListRefreshSchedulesResponse {
         try await self.client.execute(
             operation: "ListRefreshSchedules", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/refresh-schedules", 
@@ -7156,7 +7156,7 @@ public struct QuickSight: AWSService {
     public func listRefreshSchedules(
         awsAccountId: String,
         dataSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRefreshSchedulesResponse {
         let input = ListRefreshSchedulesRequest(
             awsAccountId: awsAccountId, 
@@ -7168,7 +7168,7 @@ public struct QuickSight: AWSService {
     /// Lists all groups that are associated with a role.
     @Sendable
     @inlinable
-    public func listRoleMemberships(_ input: ListRoleMembershipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoleMembershipsResponse {
+    public func listRoleMemberships(_ input: ListRoleMembershipsRequest, logger: Logger = .current) async throws -> ListRoleMembershipsResponse {
         try await self.client.execute(
             operation: "ListRoleMemberships", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/roles/{Role}/members", 
@@ -7194,7 +7194,7 @@ public struct QuickSight: AWSService {
         namespace: String,
         nextToken: String? = nil,
         role: Role,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoleMembershipsResponse {
         let input = ListRoleMembershipsRequest(
             awsAccountId: awsAccountId, 
@@ -7209,7 +7209,7 @@ public struct QuickSight: AWSService {
     /// Lists all self-upgrade requests for a Quick account.
     @Sendable
     @inlinable
-    public func listSelfUpgrades(_ input: ListSelfUpgradesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSelfUpgradesResponse {
+    public func listSelfUpgrades(_ input: ListSelfUpgradesRequest, logger: Logger = .current) async throws -> ListSelfUpgradesResponse {
         try await self.client.execute(
             operation: "ListSelfUpgrades", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/self-upgrade-requests", 
@@ -7233,7 +7233,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         namespace: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSelfUpgradesResponse {
         let input = ListSelfUpgradesRequest(
             awsAccountId: awsAccountId, 
@@ -7247,7 +7247,7 @@ public struct QuickSight: AWSService {
     /// Lists the resources in an Amazon QuickSight space.
     @Sendable
     @inlinable
-    public func listSpaceResources(_ input: ListSpaceResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpaceResourcesResponse {
+    public func listSpaceResources(_ input: ListSpaceResourcesRequest, logger: Logger = .current) async throws -> ListSpaceResourcesResponse {
         try await self.client.execute(
             operation: "ListSpaceResources", 
             path: "/v1/accounts/{AwsAccountId}/spaces/{SpaceId}/resources", 
@@ -7267,7 +7267,7 @@ public struct QuickSight: AWSService {
     public func listSpaceResources(
         awsAccountId: String,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpaceResourcesResponse {
         let input = ListSpaceResourcesRequest(
             awsAccountId: awsAccountId, 
@@ -7279,7 +7279,7 @@ public struct QuickSight: AWSService {
     /// Lists all Amazon QuickSight spaces in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listSpaces(_ input: ListSpacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpacesResponse {
+    public func listSpaces(_ input: ListSpacesRequest, logger: Logger = .current) async throws -> ListSpacesResponse {
         try await self.client.execute(
             operation: "ListSpaces", 
             path: "/v1/accounts/{AwsAccountId}/spaces", 
@@ -7301,7 +7301,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpacesResponse {
         let input = ListSpacesRequest(
             awsAccountId: awsAccountId, 
@@ -7314,7 +7314,7 @@ public struct QuickSight: AWSService {
     /// Lists the tags assigned to a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/resources/{ResourceArn}/tags", 
@@ -7332,7 +7332,7 @@ public struct QuickSight: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -7343,7 +7343,7 @@ public struct QuickSight: AWSService {
     /// Lists all the aliases of a template.
     @Sendable
     @inlinable
-    public func listTemplateAliases(_ input: ListTemplateAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplateAliasesResponse {
+    public func listTemplateAliases(_ input: ListTemplateAliasesRequest, logger: Logger = .current) async throws -> ListTemplateAliasesResponse {
         try await self.client.execute(
             operation: "ListTemplateAliases", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}/aliases", 
@@ -7367,7 +7367,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplateAliasesResponse {
         let input = ListTemplateAliasesRequest(
             awsAccountId: awsAccountId, 
@@ -7381,7 +7381,7 @@ public struct QuickSight: AWSService {
     /// Lists all the versions of the templates in the current Amazon Quick Sight account.
     @Sendable
     @inlinable
-    public func listTemplateVersions(_ input: ListTemplateVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplateVersionsResponse {
+    public func listTemplateVersions(_ input: ListTemplateVersionsRequest, logger: Logger = .current) async throws -> ListTemplateVersionsResponse {
         try await self.client.execute(
             operation: "ListTemplateVersions", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}/versions", 
@@ -7405,7 +7405,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplateVersionsResponse {
         let input = ListTemplateVersionsRequest(
             awsAccountId: awsAccountId, 
@@ -7419,7 +7419,7 @@ public struct QuickSight: AWSService {
     /// Lists all the templates in the current Amazon Quick Sight account.
     @Sendable
     @inlinable
-    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplatesResponse {
+    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = .current) async throws -> ListTemplatesResponse {
         try await self.client.execute(
             operation: "ListTemplates", 
             path: "/accounts/{AwsAccountId}/templates", 
@@ -7441,7 +7441,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplatesResponse {
         let input = ListTemplatesRequest(
             awsAccountId: awsAccountId, 
@@ -7454,7 +7454,7 @@ public struct QuickSight: AWSService {
     /// Lists all the aliases of a theme.
     @Sendable
     @inlinable
-    public func listThemeAliases(_ input: ListThemeAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThemeAliasesResponse {
+    public func listThemeAliases(_ input: ListThemeAliasesRequest, logger: Logger = .current) async throws -> ListThemeAliasesResponse {
         try await self.client.execute(
             operation: "ListThemeAliases", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}/aliases", 
@@ -7478,7 +7478,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         themeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThemeAliasesResponse {
         let input = ListThemeAliasesRequest(
             awsAccountId: awsAccountId, 
@@ -7492,7 +7492,7 @@ public struct QuickSight: AWSService {
     /// Lists all the versions of the themes in the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listThemeVersions(_ input: ListThemeVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThemeVersionsResponse {
+    public func listThemeVersions(_ input: ListThemeVersionsRequest, logger: Logger = .current) async throws -> ListThemeVersionsResponse {
         try await self.client.execute(
             operation: "ListThemeVersions", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}/versions", 
@@ -7516,7 +7516,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         themeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThemeVersionsResponse {
         let input = ListThemeVersionsRequest(
             awsAccountId: awsAccountId, 
@@ -7530,7 +7530,7 @@ public struct QuickSight: AWSService {
     /// Lists all the themes in the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listThemes(_ input: ListThemesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThemesResponse {
+    public func listThemes(_ input: ListThemesRequest, logger: Logger = .current) async throws -> ListThemesResponse {
         try await self.client.execute(
             operation: "ListThemes", 
             path: "/accounts/{AwsAccountId}/themes", 
@@ -7554,7 +7554,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: ThemeType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThemesResponse {
         let input = ListThemesRequest(
             awsAccountId: awsAccountId, 
@@ -7568,7 +7568,7 @@ public struct QuickSight: AWSService {
     /// Lists all of the refresh schedules for a topic.
     @Sendable
     @inlinable
-    public func listTopicRefreshSchedules(_ input: ListTopicRefreshSchedulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTopicRefreshSchedulesResponse {
+    public func listTopicRefreshSchedules(_ input: ListTopicRefreshSchedulesRequest, logger: Logger = .current) async throws -> ListTopicRefreshSchedulesResponse {
         try await self.client.execute(
             operation: "ListTopicRefreshSchedules", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/schedules", 
@@ -7588,7 +7588,7 @@ public struct QuickSight: AWSService {
     public func listTopicRefreshSchedules(
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTopicRefreshSchedulesResponse {
         let input = ListTopicRefreshSchedulesRequest(
             awsAccountId: awsAccountId, 
@@ -7600,7 +7600,7 @@ public struct QuickSight: AWSService {
     /// Lists all reviewed answers for a Q Topic.
     @Sendable
     @inlinable
-    public func listTopicReviewedAnswers(_ input: ListTopicReviewedAnswersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTopicReviewedAnswersResponse {
+    public func listTopicReviewedAnswers(_ input: ListTopicReviewedAnswersRequest, logger: Logger = .current) async throws -> ListTopicReviewedAnswersResponse {
         try await self.client.execute(
             operation: "ListTopicReviewedAnswers", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/reviewed-answers", 
@@ -7620,7 +7620,7 @@ public struct QuickSight: AWSService {
     public func listTopicReviewedAnswers(
         awsAccountId: String,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTopicReviewedAnswersResponse {
         let input = ListTopicReviewedAnswersRequest(
             awsAccountId: awsAccountId, 
@@ -7632,7 +7632,7 @@ public struct QuickSight: AWSService {
     /// Lists all of the topics within an account.
     @Sendable
     @inlinable
-    public func listTopics(_ input: ListTopicsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTopicsResponse {
+    public func listTopics(_ input: ListTopicsRequest, logger: Logger = .current) async throws -> ListTopicsResponse {
         try await self.client.execute(
             operation: "ListTopics", 
             path: "/accounts/{AwsAccountId}/topics", 
@@ -7654,7 +7654,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTopicsResponse {
         let input = ListTopicsRequest(
             awsAccountId: awsAccountId, 
@@ -7667,7 +7667,7 @@ public struct QuickSight: AWSService {
     /// Lists all of the Q topics in the specified Amazon Web Services account in an Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listTopicsV2(_ input: ListTopicsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTopicsV2Response {
+    public func listTopicsV2(_ input: ListTopicsV2Request, logger: Logger = .current) async throws -> ListTopicsV2Response {
         try await self.client.execute(
             operation: "ListTopicsV2", 
             path: "/accounts/{AwsAccountId}/topicsV2", 
@@ -7689,7 +7689,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTopicsV2Response {
         let input = ListTopicsV2Request(
             awsAccountId: awsAccountId, 
@@ -7702,7 +7702,7 @@ public struct QuickSight: AWSService {
     /// Lists the Amazon Quick Sight groups that an Amazon Quick Sight user is a member of.
     @Sendable
     @inlinable
-    public func listUserGroups(_ input: ListUserGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserGroupsResponse {
+    public func listUserGroups(_ input: ListUserGroupsRequest, logger: Logger = .current) async throws -> ListUserGroupsResponse {
         try await self.client.execute(
             operation: "ListUserGroups", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/users/{UserName}/groups", 
@@ -7728,7 +7728,7 @@ public struct QuickSight: AWSService {
         namespace: String,
         nextToken: String? = nil,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserGroupsResponse {
         let input = ListUserGroupsRequest(
             awsAccountId: awsAccountId, 
@@ -7743,7 +7743,7 @@ public struct QuickSight: AWSService {
     /// Returns a list of all of the Amazon Quick Sight users belonging to this account.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/users", 
@@ -7767,7 +7767,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         namespace: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             awsAccountId: awsAccountId, 
@@ -7781,7 +7781,7 @@ public struct QuickSight: AWSService {
     /// Lists per-user index capacity consumption for an account.
     @Sendable
     @inlinable
-    public func listUsersIndexCapacity(_ input: ListUsersIndexCapacityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersIndexCapacityResponse {
+    public func listUsersIndexCapacity(_ input: ListUsersIndexCapacityRequest, logger: Logger = .current) async throws -> ListUsersIndexCapacityResponse {
         try await self.client.execute(
             operation: "ListUsersIndexCapacity", 
             path: "/accounts/{awsAccountId}/quick-index/user-capacity", 
@@ -7811,7 +7811,7 @@ public struct QuickSight: AWSService {
         nextToken: String? = nil,
         sortBy: UserIndexCapacitySortBy? = nil,
         sortOrder: UserIndexCapacitySortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersIndexCapacityResponse {
         let input = ListUsersIndexCapacityRequest(
             awsAccountId: awsAccountId, 
@@ -7829,7 +7829,7 @@ public struct QuickSight: AWSService {
     /// 				Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listVPCConnections(_ input: ListVPCConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVPCConnectionsResponse {
+    public func listVPCConnections(_ input: ListVPCConnectionsRequest, logger: Logger = .current) async throws -> ListVPCConnectionsResponse {
         try await self.client.execute(
             operation: "ListVPCConnections", 
             path: "/accounts/{AwsAccountId}/vpc-connections", 
@@ -7852,7 +7852,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVPCConnectionsResponse {
         let input = ListVPCConnectionsRequest(
             awsAccountId: awsAccountId, 
@@ -7865,7 +7865,7 @@ public struct QuickSight: AWSService {
     /// Predicts existing visuals or generates new visuals to answer a given query. This API uses trusted identity propagation to ensure that an end user is authenticated and receives the embed URL that is specific to that user. The IAM Identity Center application that the user has logged into needs to have trusted Identity Propagation enabled for Quick with the scope value set to quicksight:read. Before you use this action, make sure that you have configured the relevant Quick resource and permissions. We recommend enabling the QSearchStatus API to unlock the full potential of PredictQnA. When QSearchStatus is enabled, it first checks the specified dashboard for any existing visuals that match the question. If no matching visuals are found, PredictQnA uses generative Q&A to provide an answer. To update the QSearchStatus, see UpdateQuickSightQSearchConfiguration.
     @Sendable
     @inlinable
-    public func predictQAResults(_ input: PredictQAResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PredictQAResultsResponse {
+    public func predictQAResults(_ input: PredictQAResultsRequest, logger: Logger = .current) async throws -> PredictQAResultsResponse {
         try await self.client.execute(
             operation: "PredictQAResults", 
             path: "/accounts/{AwsAccountId}/qa/predict", 
@@ -7891,7 +7891,7 @@ public struct QuickSight: AWSService {
         includeQuickSightQIndex: IncludeQuickSightQIndex? = nil,
         maxTopicsToConsider: Int? = nil,
         queryText: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PredictQAResultsResponse {
         let input = PredictQAResultsRequest(
             awsAccountId: awsAccountId, 
@@ -7906,7 +7906,7 @@ public struct QuickSight: AWSService {
     /// Creates or updates the dataset refresh properties for the dataset.
     @Sendable
     @inlinable
-    public func putDataSetRefreshProperties(_ input: PutDataSetRefreshPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDataSetRefreshPropertiesResponse {
+    public func putDataSetRefreshProperties(_ input: PutDataSetRefreshPropertiesRequest, logger: Logger = .current) async throws -> PutDataSetRefreshPropertiesResponse {
         try await self.client.execute(
             operation: "PutDataSetRefreshProperties", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/refresh-properties", 
@@ -7928,7 +7928,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dataSetId: String,
         dataSetRefreshProperties: DataSetRefreshProperties,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDataSetRefreshPropertiesResponse {
         let input = PutDataSetRefreshPropertiesRequest(
             awsAccountId: awsAccountId, 
@@ -7941,7 +7941,7 @@ public struct QuickSight: AWSService {
     /// Creates an Amazon Quick Sight user whose identity is associated with the Identity and Access Management (IAM) identity or role specified in the request. When you register a new user from the Quick Sight API, Quick Sight generates a registration URL. The user accesses this registration URL to create their account. Quick Sight doesn't send a registration email to users who are registered from the Quick Sight API. If you want new users to receive a registration email, then add those users in the Quick Sight console. For more information on registering a new user in the Quick Sight console, see  Inviting users to access Quick Sight.
     @Sendable
     @inlinable
-    public func registerUser(_ input: RegisterUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterUserResponse {
+    public func registerUser(_ input: RegisterUserRequest, logger: Logger = .current) async throws -> RegisterUserResponse {
         try await self.client.execute(
             operation: "RegisterUser", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/users", 
@@ -7983,7 +7983,7 @@ public struct QuickSight: AWSService {
         tags: [Tag]? = nil,
         userName: String? = nil,
         userRole: UserRole,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterUserResponse {
         let input = RegisterUserRequest(
             awsAccountId: awsAccountId, 
@@ -8006,7 +8006,7 @@ public struct QuickSight: AWSService {
     /// Restores an analysis.
     @Sendable
     @inlinable
-    public func restoreAnalysis(_ input: RestoreAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreAnalysisResponse {
+    public func restoreAnalysis(_ input: RestoreAnalysisRequest, logger: Logger = .current) async throws -> RestoreAnalysisResponse {
         try await self.client.execute(
             operation: "RestoreAnalysis", 
             path: "/accounts/{AwsAccountId}/restore/analyses/{AnalysisId}", 
@@ -8028,7 +8028,7 @@ public struct QuickSight: AWSService {
         analysisId: String,
         awsAccountId: String,
         restoreToFolders: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreAnalysisResponse {
         let input = RestoreAnalysisRequest(
             analysisId: analysisId, 
@@ -8041,7 +8041,7 @@ public struct QuickSight: AWSService {
     /// Searches for action connectors in the specified Amazon Web Services account using filters. You can search by connector name, type, or user permissions.
     @Sendable
     @inlinable
-    public func searchActionConnectors(_ input: SearchActionConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchActionConnectorsResponse {
+    public func searchActionConnectors(_ input: SearchActionConnectorsRequest, logger: Logger = .current) async throws -> SearchActionConnectorsResponse {
         try await self.client.execute(
             operation: "SearchActionConnectors", 
             path: "/accounts/{AwsAccountId}/search/action-connectors", 
@@ -8065,7 +8065,7 @@ public struct QuickSight: AWSService {
         filters: [ActionConnectorSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchActionConnectorsResponse {
         let input = SearchActionConnectorsRequest(
             awsAccountId: awsAccountId, 
@@ -8079,7 +8079,7 @@ public struct QuickSight: AWSService {
     /// Searches for agents based on specified filters.
     @Sendable
     @inlinable
-    public func searchAgents(_ input: SearchAgentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAgentsResponse {
+    public func searchAgents(_ input: SearchAgentsRequest, logger: Logger = .current) async throws -> SearchAgentsResponse {
         try await self.client.execute(
             operation: "SearchAgents", 
             path: "/accounts/{AwsAccountId}/search/agents", 
@@ -8103,7 +8103,7 @@ public struct QuickSight: AWSService {
         filters: [AgentSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAgentsResponse {
         let input = SearchAgentsRequest(
             awsAccountId: awsAccountId, 
@@ -8117,7 +8117,7 @@ public struct QuickSight: AWSService {
     /// Searches for analyses that belong to the user specified in the filter.  This operation is eventually consistent. The results are best effort and may not reflect very recent updates and changes.
     @Sendable
     @inlinable
-    public func searchAnalyses(_ input: SearchAnalysesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAnalysesResponse {
+    public func searchAnalyses(_ input: SearchAnalysesRequest, logger: Logger = .current) async throws -> SearchAnalysesResponse {
         try await self.client.execute(
             operation: "SearchAnalyses", 
             path: "/accounts/{AwsAccountId}/search/analyses", 
@@ -8141,7 +8141,7 @@ public struct QuickSight: AWSService {
         filters: [AnalysisSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAnalysesResponse {
         let input = SearchAnalysesRequest(
             awsAccountId: awsAccountId, 
@@ -8155,7 +8155,7 @@ public struct QuickSight: AWSService {
     /// Searches for apps in an Amazon Web Services account using the specified filters. This operation is eventually consistent; the results might not reflect very recent updates. Results are paginated; use the NextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func searchApps(_ input: SearchAppsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAppsResponse {
+    public func searchApps(_ input: SearchAppsRequest, logger: Logger = .current) async throws -> SearchAppsResponse {
         try await self.client.execute(
             operation: "SearchApps", 
             path: "/accounts/{AwsAccountId}/search/apps", 
@@ -8179,7 +8179,7 @@ public struct QuickSight: AWSService {
         filters: [SearchAppsFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAppsResponse {
         let input = SearchAppsRequest(
             awsAccountId: awsAccountId, 
@@ -8193,7 +8193,7 @@ public struct QuickSight: AWSService {
     /// Searches for dashboards that belong to a user.   This operation is eventually consistent. The results are best effort and may not reflect very recent updates and changes.
     @Sendable
     @inlinable
-    public func searchDashboards(_ input: SearchDashboardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchDashboardsResponse {
+    public func searchDashboards(_ input: SearchDashboardsRequest, logger: Logger = .current) async throws -> SearchDashboardsResponse {
         try await self.client.execute(
             operation: "SearchDashboards", 
             path: "/accounts/{AwsAccountId}/search/dashboards", 
@@ -8217,7 +8217,7 @@ public struct QuickSight: AWSService {
         filters: [DashboardSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchDashboardsResponse {
         let input = SearchDashboardsRequest(
             awsAccountId: awsAccountId, 
@@ -8232,7 +8232,7 @@ public struct QuickSight: AWSService {
     /// 			account.
     @Sendable
     @inlinable
-    public func searchDataSets(_ input: SearchDataSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchDataSetsResponse {
+    public func searchDataSets(_ input: SearchDataSetsRequest, logger: Logger = .current) async throws -> SearchDataSetsResponse {
         try await self.client.execute(
             operation: "SearchDataSets", 
             path: "/accounts/{AwsAccountId}/search/data-sets", 
@@ -8257,7 +8257,7 @@ public struct QuickSight: AWSService {
         filters: [DataSetSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchDataSetsResponse {
         let input = SearchDataSetsRequest(
             awsAccountId: awsAccountId, 
@@ -8272,7 +8272,7 @@ public struct QuickSight: AWSService {
     /// 			belong to an account.
     @Sendable
     @inlinable
-    public func searchDataSources(_ input: SearchDataSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchDataSourcesResponse {
+    public func searchDataSources(_ input: SearchDataSourcesRequest, logger: Logger = .current) async throws -> SearchDataSourcesResponse {
         try await self.client.execute(
             operation: "SearchDataSources", 
             path: "/accounts/{AwsAccountId}/search/data-sources", 
@@ -8297,7 +8297,7 @@ public struct QuickSight: AWSService {
         filters: [DataSourceSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchDataSourcesResponse {
         let input = SearchDataSourcesRequest(
             awsAccountId: awsAccountId, 
@@ -8311,7 +8311,7 @@ public struct QuickSight: AWSService {
     /// Search for the flows in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func searchFlows(_ input: SearchFlowsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchFlowsOutput {
+    public func searchFlows(_ input: SearchFlowsInput, logger: Logger = .current) async throws -> SearchFlowsOutput {
         try await self.client.execute(
             operation: "SearchFlows", 
             path: "/accounts/{AwsAccountId}/flows/searchFlows", 
@@ -8335,7 +8335,7 @@ public struct QuickSight: AWSService {
         filters: [SearchFlowsFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchFlowsOutput {
         let input = SearchFlowsInput(
             awsAccountId: awsAccountId, 
@@ -8349,7 +8349,7 @@ public struct QuickSight: AWSService {
     /// Searches the subfolders in a folder.
     @Sendable
     @inlinable
-    public func searchFolders(_ input: SearchFoldersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchFoldersResponse {
+    public func searchFolders(_ input: SearchFoldersRequest, logger: Logger = .current) async throws -> SearchFoldersResponse {
         try await self.client.execute(
             operation: "SearchFolders", 
             path: "/accounts/{AwsAccountId}/search/folders", 
@@ -8373,7 +8373,7 @@ public struct QuickSight: AWSService {
         filters: [FolderSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchFoldersResponse {
         let input = SearchFoldersRequest(
             awsAccountId: awsAccountId, 
@@ -8387,7 +8387,7 @@ public struct QuickSight: AWSService {
     /// Use the SearchGroups operation to search groups in a specified Quick Sight namespace using the supplied filters.
     @Sendable
     @inlinable
-    public func searchGroups(_ input: SearchGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchGroupsResponse {
+    public func searchGroups(_ input: SearchGroupsRequest, logger: Logger = .current) async throws -> SearchGroupsResponse {
         try await self.client.execute(
             operation: "SearchGroups", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups-search", 
@@ -8413,7 +8413,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         namespace: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchGroupsResponse {
         let input = SearchGroupsRequest(
             awsAccountId: awsAccountId, 
@@ -8428,7 +8428,7 @@ public struct QuickSight: AWSService {
     /// Searches for a subset of knowledge bases based on specified filters.
     @Sendable
     @inlinable
-    public func searchKnowledgeBases(_ input: SearchKnowledgeBasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchKnowledgeBasesResponse {
+    public func searchKnowledgeBases(_ input: SearchKnowledgeBasesRequest, logger: Logger = .current) async throws -> SearchKnowledgeBasesResponse {
         try await self.client.execute(
             operation: "SearchKnowledgeBases", 
             path: "/v1/accounts/{AwsAccountId}/search/knowledge-bases", 
@@ -8454,7 +8454,7 @@ public struct QuickSight: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: KnowledgeBaseSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchKnowledgeBasesResponse {
         let input = SearchKnowledgeBasesRequest(
             awsAccountId: awsAccountId, 
@@ -8469,7 +8469,7 @@ public struct QuickSight: AWSService {
     /// Searches for Amazon QuickSight spaces that match the specified filters.
     @Sendable
     @inlinable
-    public func searchSpaces(_ input: SearchSpacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchSpacesResponse {
+    public func searchSpaces(_ input: SearchSpacesRequest, logger: Logger = .current) async throws -> SearchSpacesResponse {
         try await self.client.execute(
             operation: "SearchSpaces", 
             path: "/v1/accounts/{AwsAccountId}/search/spaces", 
@@ -8493,7 +8493,7 @@ public struct QuickSight: AWSService {
         filters: [SpaceQuicksightSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchSpacesResponse {
         let input = SearchSpacesRequest(
             awsAccountId: awsAccountId, 
@@ -8507,7 +8507,7 @@ public struct QuickSight: AWSService {
     /// Searches for any Q topic that exists in an Quick account.
     @Sendable
     @inlinable
-    public func searchTopics(_ input: SearchTopicsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchTopicsResponse {
+    public func searchTopics(_ input: SearchTopicsRequest, logger: Logger = .current) async throws -> SearchTopicsResponse {
         try await self.client.execute(
             operation: "SearchTopics", 
             path: "/accounts/{AwsAccountId}/search/topics", 
@@ -8531,7 +8531,7 @@ public struct QuickSight: AWSService {
         filters: [TopicSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchTopicsResponse {
         let input = SearchTopicsRequest(
             awsAccountId: awsAccountId, 
@@ -8545,7 +8545,7 @@ public struct QuickSight: AWSService {
     /// Searches for any Q topic that exists in an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func searchTopicsV2(_ input: SearchTopicsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchTopicsV2Response {
+    public func searchTopicsV2(_ input: SearchTopicsV2Request, logger: Logger = .current) async throws -> SearchTopicsV2Response {
         try await self.client.execute(
             operation: "SearchTopicsV2", 
             path: "/accounts/{AwsAccountId}/search/topicsV2", 
@@ -8569,7 +8569,7 @@ public struct QuickSight: AWSService {
         filters: [TopicSearchFilter],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchTopicsV2Response {
         let input = SearchTopicsV2Request(
             awsAccountId: awsAccountId, 
@@ -8583,7 +8583,7 @@ public struct QuickSight: AWSService {
     /// Starts an Asset Bundle export job. An Asset Bundle export job exports specified Amazon Quick Sight assets. You can also choose to export any asset dependencies in the same job. Export jobs run asynchronously and can be polled with a DescribeAssetBundleExportJob API call. When a job is successfully completed, a download URL that contains the exported assets is returned. The URL is valid for 5 minutes and can be refreshed with a DescribeAssetBundleExportJob API call. Each Amazon Quick Sight account can run up to 5 export jobs concurrently. The API caller must have the necessary permissions in their IAM role to access each resource before the resources can be exported.
     @Sendable
     @inlinable
-    public func startAssetBundleExportJob(_ input: StartAssetBundleExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAssetBundleExportJobResponse {
+    public func startAssetBundleExportJob(_ input: StartAssetBundleExportJobRequest, logger: Logger = .current) async throws -> StartAssetBundleExportJobResponse {
         try await self.client.execute(
             operation: "StartAssetBundleExportJob", 
             path: "/accounts/{AwsAccountId}/asset-bundle-export-jobs/export", 
@@ -8621,7 +8621,7 @@ public struct QuickSight: AWSService {
         includeTags: Bool? = nil,
         resourceArns: [String],
         validationStrategy: AssetBundleExportJobValidationStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAssetBundleExportJobResponse {
         let input = StartAssetBundleExportJobRequest(
             assetBundleExportJobId: assetBundleExportJobId, 
@@ -8642,7 +8642,7 @@ public struct QuickSight: AWSService {
     /// Starts an Asset Bundle import job. An Asset Bundle import job imports specified Amazon Quick Sight assets into an Amazon Quick Sight account. You can also choose to import a naming prefix and specified configuration overrides. The assets that are contained in the bundle file that you provide are used to create or update a new or existing asset in your Amazon Quick Sight account. Each Amazon Quick Sight account can run up to 5 import jobs concurrently. The API caller must have the necessary "create", "describe", and "update" permissions in their IAM role to access each resource type that is contained in the bundle file before the resources can be imported.
     @Sendable
     @inlinable
-    public func startAssetBundleImportJob(_ input: StartAssetBundleImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAssetBundleImportJobResponse {
+    public func startAssetBundleImportJob(_ input: StartAssetBundleImportJobRequest, logger: Logger = .current) async throws -> StartAssetBundleImportJobResponse {
         try await self.client.execute(
             operation: "StartAssetBundleImportJob", 
             path: "/accounts/{AwsAccountId}/asset-bundle-import-jobs/import", 
@@ -8674,7 +8674,7 @@ public struct QuickSight: AWSService {
         overridePermissions: AssetBundleImportJobOverridePermissions? = nil,
         overrideTags: AssetBundleImportJobOverrideTags? = nil,
         overrideValidationStrategy: AssetBundleImportJobOverrideValidationStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAssetBundleImportJobResponse {
         let input = StartAssetBundleImportJobRequest(
             assetBundleImportJobId: assetBundleImportJobId, 
@@ -8692,7 +8692,7 @@ public struct QuickSight: AWSService {
     /// Starts a new job for a specified automation. The job runs the automation with the provided input payload.
     @Sendable
     @inlinable
-    public func startAutomationJob(_ input: StartAutomationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAutomationJobResponse {
+    public func startAutomationJob(_ input: StartAutomationJobRequest, logger: Logger = .current) async throws -> StartAutomationJobResponse {
         try await self.client.execute(
             operation: "StartAutomationJob", 
             path: "/accounts/{AwsAccountId}/automation-groups/{AutomationGroupId}/automations/{AutomationId}/jobs", 
@@ -8716,7 +8716,7 @@ public struct QuickSight: AWSService {
         automationId: String,
         awsAccountId: String,
         inputPayload: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAutomationJobResponse {
         let input = StartAutomationJobRequest(
             automationGroupId: automationGroupId, 
@@ -8730,7 +8730,7 @@ public struct QuickSight: AWSService {
     /// Starts an asynchronous job that generates a snapshot of a dashboard's output. You can request one or several of the following format configurations in each API call.   1 PDF   1 Excel workbook that includes up to 5 table or pivot table visuals   5 CSVs from table or pivot table visuals    Exporting CSV, Excel, or Pixel Perfect PDF reports requires Pixel Perfect Report Add-on.  The status of a submitted job can be polled with the DescribeDashboardSnapshotJob API. When you call the  DescribeDashboardSnapshotJob API, check the JobStatus field in the response. Once the job reaches a COMPLETED or FAILED status, use the DescribeDashboardSnapshotJobResult API to obtain the URLs for the generated files. If the job fails, the DescribeDashboardSnapshotJobResult API returns detailed information about the error that occurred.  StartDashboardSnapshotJob API throttling  Quick Sight utilizes API throttling to create a more consistent user experience within a time span for customers when they call the StartDashboardSnapshotJob. By default, 12 jobs can run simlutaneously in one Amazon Web Services account and users can submit up 10 API requests per second before an account is throttled. If an overwhelming number of API requests are made by the same user in a short period of time, Quick Sight throttles the API calls to maintin an optimal experience and reliability for all Quick Sight users.  Common throttling scenarios  The following list provides information about the most commin throttling scenarios that can occur.    A large number of SnapshotExport API jobs are running simultaneously on an Amazon Web Services account. When a new StartDashboardSnapshotJob is created and there are already 12 jobs with the RUNNING status, the new job request fails and returns a LimitExceededException error. Wait for a current job to comlpete before you resubmit the new job.    A large number of API requests are submitted on an Amazon Web Services account. When a user makes more than 10 API calls to the Quick Sight API in one second, a ThrottlingException is returned.   If your use case requires a higher throttling limit, contact your account admin or Amazon Web ServicesSupport to explore options to tailor a more optimal expereince for your account.  Best practices to handle throttling  If your use case projects high levels of API traffic, try to reduce the degree of frequency and parallelism of API calls as much as you can to avoid throttling. You can also perform a timing test to calculate an estimate for the total processing time of your projected load that stays within the throttling limits of the Quick Sight APIs. For example, if your projected traffic is 100 snapshot jobs before 12:00 PM per day, start 12 jobs in parallel and measure the amount of time it takes to proccess all 12 jobs. Once you obtain the result, multiply the duration by 9, for example (12 minutes * 9 = 108 minutes). Use the new result to determine the latest time at which the jobs need to be started to meet your target deadline. The time that it takes to process a job can be impacted by the following factors:   The dataset type (Direct Query or SPICE).   The size of the dataset.   The complexity of the calculated fields that are used in the dashboard.   The number of visuals that are on a sheet.   The types of visuals that are on the sheet.   The number of formats and snapshots that are requested in the job configuration.   The size of the generated snapshots.    Registered user support  You can generate snapshots for registered Quick Sight users by using the Snapshot Job APIs with identity-enhanced IAM role session credentials. This approach allows you to create snapshots on behalf of specific Quick Sight users while respecting their row-level security (RLS), column-level security (CLS), dynamic default parameters and dashboard parameter/filter settings. To generate snapshots for registered Quick Sight users, you need to:   Obtain identity-enhanced IAM role session credentials from Amazon Web Services Security Token Service (STS).   Use these credentials to call the Snapshot Job APIs.   Identity-enhanced credentials are credentials that contain information about the end user (e.g., registered Quick Sight user). If your Quick Sight users are backed by Amazon Web Services Identity Center, then you need to set up a trusted token issuer. Then, getting identity-enhanced IAM credentials for a Quick Sight user will look like the following:   Authenticate user with your OIDC compliant Identity Provider. You should get auth tokens back.   Use the OIDC API, CreateTokenWithIAM, to exchange auth tokens to IAM tokens. One of the resulted tokens will be identity token.   Call STS AssumeRole API as you normally would, but provide an extra ProvidedContexts parameter in the API request. The list of contexts must have a single trusted context assertion. The ProviderArn should be arn:aws:iam::aws:contextProvider/IdentityCenter while ContextAssertion will be the identity token you received in response from CreateTokenWithIAM   For more details, see IdC documentation on Identity-enhanced IAM role sessions. To obtain Identity-enhanced credentials for Quick Sight native users, IAM federated users, or Active Directory users, follow the steps below:   Call Quick Sight GetIdentityContext API to get identity token.   Call STS AssumeRole API as you normally would, but provide extra ProvidedContexts parameter in the API request. The list of contexts must have a single trusted context assertion. The ProviderArn should be arn:aws:iam::aws:contextProvider/QuickSight while ContextAssertion will be the identity token you received in response from GetIdentityContext   After obtaining the identity-enhanced IAM role session credentials, you can use them to start a job, describe the job and describe job result. You can use the same credentials as long as they haven't expired. All API requests made with these credentials are considered to be made by the impersonated Quick Sight user.  When using identity-enhanced session credentials, set the UserConfiguration request attribute to null. Otherwise, the request will be invalid.   Possible error scenarios  The request fails with an Access Denied error in the following scenarios:   The credentials have expired.   The impersonated Quick Sight user doesn't have access to the specified dashboard.   The impersonated Quick Sight user is restricted from exporting data in the selected formats. For more information about export restrictions, see Customizing access to Amazon Quick Sight capabilities.
     @Sendable
     @inlinable
-    public func startDashboardSnapshotJob(_ input: StartDashboardSnapshotJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDashboardSnapshotJobResponse {
+    public func startDashboardSnapshotJob(_ input: StartDashboardSnapshotJobRequest, logger: Logger = .current) async throws -> StartDashboardSnapshotJobResponse {
         try await self.client.execute(
             operation: "StartDashboardSnapshotJob", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/snapshot-jobs", 
@@ -8756,7 +8756,7 @@ public struct QuickSight: AWSService {
         snapshotConfiguration: SnapshotConfiguration,
         snapshotJobId: String,
         userConfiguration: SnapshotUserConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDashboardSnapshotJobResponse {
         let input = StartDashboardSnapshotJobRequest(
             awsAccountId: awsAccountId, 
@@ -8771,7 +8771,7 @@ public struct QuickSight: AWSService {
     /// Starts an asynchronous job that runs an existing dashboard schedule and sends the dashboard snapshot through email.  Only one job can run simultaneously in a given schedule. Repeated requests are skipped with a 202 HTTP status code. For more information, see Scheduling and sending Amazon Quick Sight reports by email and Configuring email report settings for a Amazon Quick Sight dashboard in the Amazon Quick Sight User Guide.
     @Sendable
     @inlinable
-    public func startDashboardSnapshotJobSchedule(_ input: StartDashboardSnapshotJobScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDashboardSnapshotJobScheduleResponse {
+    public func startDashboardSnapshotJobSchedule(_ input: StartDashboardSnapshotJobScheduleRequest, logger: Logger = .current) async throws -> StartDashboardSnapshotJobScheduleResponse {
         try await self.client.execute(
             operation: "StartDashboardSnapshotJobSchedule", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/schedules/{ScheduleId}", 
@@ -8793,7 +8793,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dashboardId: String,
         scheduleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDashboardSnapshotJobScheduleResponse {
         let input = StartDashboardSnapshotJobScheduleRequest(
             awsAccountId: awsAccountId, 
@@ -8816,7 +8816,7 @@ public struct QuickSight: AWSService {
     /// 					capacoty (SPICE), session usage, alert consumption, or reporting units.   Amazon Quick Sight doesn't currently support the tag editor for Resource Groups.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/resources/{ResourceArn}/tags", 
@@ -8846,7 +8846,7 @@ public struct QuickSight: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -8858,7 +8858,7 @@ public struct QuickSight: AWSService {
     /// Removes a tag or tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/resources/{ResourceArn}/tags", 
@@ -8878,7 +8878,7 @@ public struct QuickSight: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -8890,7 +8890,7 @@ public struct QuickSight: AWSService {
     /// Applies a custom permissions profile to an account.
     @Sendable
     @inlinable
-    public func updateAccountCustomPermission(_ input: UpdateAccountCustomPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountCustomPermissionResponse {
+    public func updateAccountCustomPermission(_ input: UpdateAccountCustomPermissionRequest, logger: Logger = .current) async throws -> UpdateAccountCustomPermissionResponse {
         try await self.client.execute(
             operation: "UpdateAccountCustomPermission", 
             path: "/accounts/{AwsAccountId}/custom-permission", 
@@ -8910,7 +8910,7 @@ public struct QuickSight: AWSService {
     public func updateAccountCustomPermission(
         awsAccountId: String,
         customPermissionsName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountCustomPermissionResponse {
         let input = UpdateAccountCustomPermissionRequest(
             awsAccountId: awsAccountId, 
@@ -8922,7 +8922,7 @@ public struct QuickSight: AWSService {
     /// Updates Amazon Quick Sight customizations. Currently, the only customization that you can use is a theme. You can use customizations for your Amazon Web Services account or, if you specify a namespace, for a Quick Sight namespace instead. Customizations that apply to a namespace override customizations that apply to an Amazon Web Services account. To find out which customizations apply, use the DescribeAccountCustomization API operation.
     @Sendable
     @inlinable
-    public func updateAccountCustomization(_ input: UpdateAccountCustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountCustomizationResponse {
+    public func updateAccountCustomization(_ input: UpdateAccountCustomizationRequest, logger: Logger = .current) async throws -> UpdateAccountCustomizationResponse {
         try await self.client.execute(
             operation: "UpdateAccountCustomization", 
             path: "/accounts/{AwsAccountId}/customizations", 
@@ -8944,7 +8944,7 @@ public struct QuickSight: AWSService {
         accountCustomization: AccountCustomization,
         awsAccountId: String,
         namespace: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountCustomizationResponse {
         let input = UpdateAccountCustomizationRequest(
             accountCustomization: accountCustomization, 
@@ -8957,7 +8957,7 @@ public struct QuickSight: AWSService {
     /// Updates the Amazon Quick Sight settings in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountSettingsResponse {
+    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = .current) async throws -> UpdateAccountSettingsResponse {
         try await self.client.execute(
             operation: "UpdateAccountSettings", 
             path: "/accounts/{AwsAccountId}/settings", 
@@ -8981,7 +8981,7 @@ public struct QuickSight: AWSService {
         defaultNamespace: String,
         notificationEmail: String? = nil,
         terminationProtectionEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountSettingsResponse {
         let input = UpdateAccountSettingsRequest(
             awsAccountId: awsAccountId, 
@@ -8997,7 +8997,7 @@ public struct QuickSight: AWSService {
     /// 	          https://docs.aws.amazon.com/quicksuite/latest/userguide/quick-action-auth.html.
     @Sendable
     @inlinable
-    public func updateActionConnector(_ input: UpdateActionConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateActionConnectorResponse {
+    public func updateActionConnector(_ input: UpdateActionConnectorRequest, logger: Logger = .current) async throws -> UpdateActionConnectorResponse {
         try await self.client.execute(
             operation: "UpdateActionConnector", 
             path: "/accounts/{AwsAccountId}/action-connectors/{ActionConnectorId}", 
@@ -9027,7 +9027,7 @@ public struct QuickSight: AWSService {
         description: String? = nil,
         name: String,
         vpcConnectionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateActionConnectorResponse {
         let input = UpdateActionConnectorRequest(
             actionConnectorId: actionConnectorId, 
@@ -9043,7 +9043,7 @@ public struct QuickSight: AWSService {
     /// Updates the permissions for an action connector by granting or revoking access for specific users and groups. You can control who can view, use, or manage the action connector.
     @Sendable
     @inlinable
-    public func updateActionConnectorPermissions(_ input: UpdateActionConnectorPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateActionConnectorPermissionsResponse {
+    public func updateActionConnectorPermissions(_ input: UpdateActionConnectorPermissionsRequest, logger: Logger = .current) async throws -> UpdateActionConnectorPermissionsResponse {
         try await self.client.execute(
             operation: "UpdateActionConnectorPermissions", 
             path: "/accounts/{AwsAccountId}/action-connectors/{ActionConnectorId}/permissions", 
@@ -9067,7 +9067,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateActionConnectorPermissionsResponse {
         let input = UpdateActionConnectorPermissionsRequest(
             actionConnectorId: actionConnectorId, 
@@ -9081,7 +9081,7 @@ public struct QuickSight: AWSService {
     /// Updates an existing agent.
     @Sendable
     @inlinable
-    public func updateAgent(_ input: UpdateAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentResponse {
+    public func updateAgent(_ input: UpdateAgentRequest, logger: Logger = .current) async throws -> UpdateAgentResponse {
         try await self.client.execute(
             operation: "UpdateAgent", 
             path: "/accounts/{AwsAccountId}/agents/{AgentId}", 
@@ -9121,7 +9121,7 @@ public struct QuickSight: AWSService {
         spacesToRemove: [String]? = nil,
         starterPrompts: [String]? = nil,
         welcomeMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentResponse {
         let input = UpdateAgentRequest(
             actionConnectorsToAdd: actionConnectorsToAdd, 
@@ -9143,7 +9143,7 @@ public struct QuickSight: AWSService {
     /// Updates the resource permissions for an agent.
     @Sendable
     @inlinable
-    public func updateAgentPermissions(_ input: UpdateAgentPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentPermissionsResponse {
+    public func updateAgentPermissions(_ input: UpdateAgentPermissionsRequest, logger: Logger = .current) async throws -> UpdateAgentPermissionsResponse {
         try await self.client.execute(
             operation: "UpdateAgentPermissions", 
             path: "/accounts/{AwsAccountId}/agents/{AgentId}/permissions", 
@@ -9167,7 +9167,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentPermissionsResponse {
         let input = UpdateAgentPermissionsRequest(
             agentId: agentId, 
@@ -9181,7 +9181,7 @@ public struct QuickSight: AWSService {
     /// Updates an analysis in Amazon Quick Sight
     @Sendable
     @inlinable
-    public func updateAnalysis(_ input: UpdateAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnalysisResponse {
+    public func updateAnalysis(_ input: UpdateAnalysisRequest, logger: Logger = .current) async throws -> UpdateAnalysisResponse {
         try await self.client.execute(
             operation: "UpdateAnalysis", 
             path: "/accounts/{AwsAccountId}/analyses/{AnalysisId}", 
@@ -9213,7 +9213,7 @@ public struct QuickSight: AWSService {
         sourceEntity: AnalysisSourceEntity? = nil,
         themeArn: String? = nil,
         validationStrategy: ValidationStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnalysisResponse {
         let input = UpdateAnalysisRequest(
             analysisId: analysisId, 
@@ -9231,7 +9231,7 @@ public struct QuickSight: AWSService {
     /// Updates the read and write permissions for an analysis.
     @Sendable
     @inlinable
-    public func updateAnalysisPermissions(_ input: UpdateAnalysisPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnalysisPermissionsResponse {
+    public func updateAnalysisPermissions(_ input: UpdateAnalysisPermissionsRequest, logger: Logger = .current) async throws -> UpdateAnalysisPermissionsResponse {
         try await self.client.execute(
             operation: "UpdateAnalysisPermissions", 
             path: "/accounts/{AwsAccountId}/analyses/{AnalysisId}/permissions", 
@@ -9255,7 +9255,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnalysisPermissionsResponse {
         let input = UpdateAnalysisPermissionsRequest(
             analysisId: analysisId, 
@@ -9269,7 +9269,7 @@ public struct QuickSight: AWSService {
     /// Updates the resource permissions for an app. You can grant or revoke permissions and, optionally, change the app's visibility.
     @Sendable
     @inlinable
-    public func updateAppPermissions(_ input: UpdateAppPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAppPermissionsResponse {
+    public func updateAppPermissions(_ input: UpdateAppPermissionsRequest, logger: Logger = .current) async throws -> UpdateAppPermissionsResponse {
         try await self.client.execute(
             operation: "UpdateAppPermissions", 
             path: "/accounts/{AwsAccountId}/apps/{AppId}/permissions", 
@@ -9295,7 +9295,7 @@ public struct QuickSight: AWSService {
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
         visibility: AppVisibility? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAppPermissionsResponse {
         let input = UpdateAppPermissionsRequest(
             appId: appId, 
@@ -9310,7 +9310,7 @@ public struct QuickSight: AWSService {
     /// Updates an Quick application with a token exchange grant. This operation only supports Quick applications that are registered with IAM Identity Center.
     @Sendable
     @inlinable
-    public func updateApplicationWithTokenExchangeGrant(_ input: UpdateApplicationWithTokenExchangeGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationWithTokenExchangeGrantResponse {
+    public func updateApplicationWithTokenExchangeGrant(_ input: UpdateApplicationWithTokenExchangeGrantRequest, logger: Logger = .current) async throws -> UpdateApplicationWithTokenExchangeGrantResponse {
         try await self.client.execute(
             operation: "UpdateApplicationWithTokenExchangeGrant", 
             path: "/accounts/{AwsAccountId}/application-with-token-exchange-grant", 
@@ -9330,7 +9330,7 @@ public struct QuickSight: AWSService {
     public func updateApplicationWithTokenExchangeGrant(
         awsAccountId: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationWithTokenExchangeGrantResponse {
         let input = UpdateApplicationWithTokenExchangeGrantRequest(
             awsAccountId: awsAccountId, 
@@ -9342,7 +9342,7 @@ public struct QuickSight: AWSService {
     /// Updates an approval policy in Quick Sight.
     @Sendable
     @inlinable
-    public func updateApprovalPolicy(_ input: UpdateApprovalPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApprovalPolicyResponse {
+    public func updateApprovalPolicy(_ input: UpdateApprovalPolicyRequest, logger: Logger = .current) async throws -> UpdateApprovalPolicyResponse {
         try await self.client.execute(
             operation: "UpdateApprovalPolicy", 
             path: "/governance/approvalworkflows/policies/{PolicyId}", 
@@ -9372,7 +9372,7 @@ public struct QuickSight: AWSService {
         description: String? = nil,
         name: String? = nil,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApprovalPolicyResponse {
         let input = UpdateApprovalPolicyRequest(
             actions: actions, 
@@ -9389,7 +9389,7 @@ public struct QuickSight: AWSService {
     /// Updates a brand.
     @Sendable
     @inlinable
-    public func updateBrand(_ input: UpdateBrandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBrandResponse {
+    public func updateBrand(_ input: UpdateBrandRequest, logger: Logger = .current) async throws -> UpdateBrandResponse {
         try await self.client.execute(
             operation: "UpdateBrand", 
             path: "/accounts/{AwsAccountId}/brands/{BrandId}", 
@@ -9411,7 +9411,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         brandDefinition: BrandDefinition? = nil,
         brandId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBrandResponse {
         let input = UpdateBrandRequest(
             awsAccountId: awsAccountId, 
@@ -9424,7 +9424,7 @@ public struct QuickSight: AWSService {
     /// Updates a brand assignment.
     @Sendable
     @inlinable
-    public func updateBrandAssignment(_ input: UpdateBrandAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBrandAssignmentResponse {
+    public func updateBrandAssignment(_ input: UpdateBrandAssignmentRequest, logger: Logger = .current) async throws -> UpdateBrandAssignmentResponse {
         try await self.client.execute(
             operation: "UpdateBrandAssignment", 
             path: "/accounts/{AwsAccountId}/brandassignments", 
@@ -9444,7 +9444,7 @@ public struct QuickSight: AWSService {
     public func updateBrandAssignment(
         awsAccountId: String,
         brandArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBrandAssignmentResponse {
         let input = UpdateBrandAssignmentRequest(
             awsAccountId: awsAccountId, 
@@ -9456,7 +9456,7 @@ public struct QuickSight: AWSService {
     /// Updates the published version of a brand.
     @Sendable
     @inlinable
-    public func updateBrandPublishedVersion(_ input: UpdateBrandPublishedVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBrandPublishedVersionResponse {
+    public func updateBrandPublishedVersion(_ input: UpdateBrandPublishedVersionRequest, logger: Logger = .current) async throws -> UpdateBrandPublishedVersionResponse {
         try await self.client.execute(
             operation: "UpdateBrandPublishedVersion", 
             path: "/accounts/{AwsAccountId}/brands/{BrandId}/publishedversion", 
@@ -9478,7 +9478,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         brandId: String,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBrandPublishedVersionResponse {
         let input = UpdateBrandPublishedVersionRequest(
             awsAccountId: awsAccountId, 
@@ -9491,7 +9491,7 @@ public struct QuickSight: AWSService {
     /// Updates a custom permissions profile.
     @Sendable
     @inlinable
-    public func updateCustomPermissions(_ input: UpdateCustomPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomPermissionsResponse {
+    public func updateCustomPermissions(_ input: UpdateCustomPermissionsRequest, logger: Logger = .current) async throws -> UpdateCustomPermissionsResponse {
         try await self.client.execute(
             operation: "UpdateCustomPermissions", 
             path: "/accounts/{AwsAccountId}/custom-permissions/{CustomPermissionsName}", 
@@ -9515,7 +9515,7 @@ public struct QuickSight: AWSService {
         capabilities: Capabilities? = nil,
         customPermissionsName: String,
         governance: Governance? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomPermissionsResponse {
         let input = UpdateCustomPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -9529,7 +9529,7 @@ public struct QuickSight: AWSService {
     /// Updates a dashboard in an Amazon Web Services account.  Updating a Dashboard creates a new dashboard version but does not immediately publish the new version. You can update the published version of a dashboard by using the  UpdateDashboardPublishedVersion API operation.
     @Sendable
     @inlinable
-    public func updateDashboard(_ input: UpdateDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDashboardResponse {
+    public func updateDashboard(_ input: UpdateDashboardRequest, logger: Logger = .current) async throws -> UpdateDashboardResponse {
         try await self.client.execute(
             operation: "UpdateDashboard", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}", 
@@ -9565,7 +9565,7 @@ public struct QuickSight: AWSService {
         themeArn: String? = nil,
         validationStrategy: ValidationStrategy? = nil,
         versionDescription: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDashboardResponse {
         let input = UpdateDashboardRequest(
             awsAccountId: awsAccountId, 
@@ -9585,7 +9585,7 @@ public struct QuickSight: AWSService {
     /// Updates the linked analyses on a dashboard.
     @Sendable
     @inlinable
-    public func updateDashboardLinks(_ input: UpdateDashboardLinksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDashboardLinksResponse {
+    public func updateDashboardLinks(_ input: UpdateDashboardLinksRequest, logger: Logger = .current) async throws -> UpdateDashboardLinksResponse {
         try await self.client.execute(
             operation: "UpdateDashboardLinks", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/linked-entities", 
@@ -9607,7 +9607,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dashboardId: String,
         linkEntities: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDashboardLinksResponse {
         let input = UpdateDashboardLinksRequest(
             awsAccountId: awsAccountId, 
@@ -9620,7 +9620,7 @@ public struct QuickSight: AWSService {
     /// Updates read and write permissions on a dashboard.
     @Sendable
     @inlinable
-    public func updateDashboardPermissions(_ input: UpdateDashboardPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDashboardPermissionsResponse {
+    public func updateDashboardPermissions(_ input: UpdateDashboardPermissionsRequest, logger: Logger = .current) async throws -> UpdateDashboardPermissionsResponse {
         try await self.client.execute(
             operation: "UpdateDashboardPermissions", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/permissions", 
@@ -9648,7 +9648,7 @@ public struct QuickSight: AWSService {
         grantPermissions: [ResourcePermission]? = nil,
         revokeLinkPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDashboardPermissionsResponse {
         let input = UpdateDashboardPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -9664,7 +9664,7 @@ public struct QuickSight: AWSService {
     /// Updates the published version of a dashboard.
     @Sendable
     @inlinable
-    public func updateDashboardPublishedVersion(_ input: UpdateDashboardPublishedVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDashboardPublishedVersionResponse {
+    public func updateDashboardPublishedVersion(_ input: UpdateDashboardPublishedVersionRequest, logger: Logger = .current) async throws -> UpdateDashboardPublishedVersionResponse {
         try await self.client.execute(
             operation: "UpdateDashboardPublishedVersion", 
             path: "/accounts/{AwsAccountId}/dashboards/{DashboardId}/versions/{VersionNumber}", 
@@ -9686,7 +9686,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dashboardId: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDashboardPublishedVersionResponse {
         let input = UpdateDashboardPublishedVersionRequest(
             awsAccountId: awsAccountId, 
@@ -9699,7 +9699,7 @@ public struct QuickSight: AWSService {
     /// Updates a Dashboard QA configuration.
     @Sendable
     @inlinable
-    public func updateDashboardsQAConfiguration(_ input: UpdateDashboardsQAConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDashboardsQAConfigurationResponse {
+    public func updateDashboardsQAConfiguration(_ input: UpdateDashboardsQAConfigurationRequest, logger: Logger = .current) async throws -> UpdateDashboardsQAConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateDashboardsQAConfiguration", 
             path: "/accounts/{AwsAccountId}/dashboards-qa-configuration", 
@@ -9719,7 +9719,7 @@ public struct QuickSight: AWSService {
     public func updateDashboardsQAConfiguration(
         awsAccountId: String,
         dashboardsQAStatus: DashboardsQAStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDashboardsQAConfigurationResponse {
         let input = UpdateDashboardsQAConfigurationRequest(
             awsAccountId: awsAccountId, 
@@ -9731,7 +9731,7 @@ public struct QuickSight: AWSService {
     /// Updates a dataset. Partial updates are not supported by this operation.
     @Sendable
     @inlinable
-    public func updateDataSet(_ input: UpdateDataSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSetResponse {
+    public func updateDataSet(_ input: UpdateDataSetRequest, logger: Logger = .current) async throws -> UpdateDataSetResponse {
         try await self.client.execute(
             operation: "UpdateDataSet", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}", 
@@ -9773,7 +9773,7 @@ public struct QuickSight: AWSService {
         performanceConfiguration: PerformanceConfiguration? = nil,
         physicalTableMap: [String: PhysicalTable],
         semanticModelConfiguration: SemanticModelConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSetResponse {
         let input = UpdateDataSetRequest(
             awsAccountId: awsAccountId, 
@@ -9797,7 +9797,7 @@ public struct QuickSight: AWSService {
     /// 				arn:aws:quicksight:region:aws-account-id:dataset/data-set-id.
     @Sendable
     @inlinable
-    public func updateDataSetPermissions(_ input: UpdateDataSetPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSetPermissionsResponse {
+    public func updateDataSetPermissions(_ input: UpdateDataSetPermissionsRequest, logger: Logger = .current) async throws -> UpdateDataSetPermissionsResponse {
         try await self.client.execute(
             operation: "UpdateDataSetPermissions", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/permissions", 
@@ -9822,7 +9822,7 @@ public struct QuickSight: AWSService {
         dataSetId: String,
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSetPermissionsResponse {
         let input = UpdateDataSetPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -9836,7 +9836,7 @@ public struct QuickSight: AWSService {
     /// Updates a data source.
     @Sendable
     @inlinable
-    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSourceResponse {
+    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = .current) async throws -> UpdateDataSourceResponse {
         try await self.client.execute(
             operation: "UpdateDataSource", 
             path: "/accounts/{AwsAccountId}/data-sources/{DataSourceId}", 
@@ -9866,7 +9866,7 @@ public struct QuickSight: AWSService {
         name: String,
         sslProperties: SslProperties? = nil,
         vpcConnectionProperties: VpcConnectionProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSourceResponse {
         let input = UpdateDataSourceRequest(
             awsAccountId: awsAccountId, 
@@ -9883,7 +9883,7 @@ public struct QuickSight: AWSService {
     /// Updates the permissions to a data source.
     @Sendable
     @inlinable
-    public func updateDataSourcePermissions(_ input: UpdateDataSourcePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSourcePermissionsResponse {
+    public func updateDataSourcePermissions(_ input: UpdateDataSourcePermissionsRequest, logger: Logger = .current) async throws -> UpdateDataSourcePermissionsResponse {
         try await self.client.execute(
             operation: "UpdateDataSourcePermissions", 
             path: "/accounts/{AwsAccountId}/data-sources/{DataSourceId}/permissions", 
@@ -9907,7 +9907,7 @@ public struct QuickSight: AWSService {
         dataSourceId: String,
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSourcePermissionsResponse {
         let input = UpdateDataSourcePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -9921,7 +9921,7 @@ public struct QuickSight: AWSService {
     /// Updates a Amazon Q Business application that is linked to a Quick Sight account.
     @Sendable
     @inlinable
-    public func updateDefaultQBusinessApplication(_ input: UpdateDefaultQBusinessApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDefaultQBusinessApplicationResponse {
+    public func updateDefaultQBusinessApplication(_ input: UpdateDefaultQBusinessApplicationRequest, logger: Logger = .current) async throws -> UpdateDefaultQBusinessApplicationResponse {
         try await self.client.execute(
             operation: "UpdateDefaultQBusinessApplication", 
             path: "/accounts/{AwsAccountId}/default-qbusiness-application", 
@@ -9943,7 +9943,7 @@ public struct QuickSight: AWSService {
         applicationId: String,
         awsAccountId: String,
         namespace: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDefaultQBusinessApplicationResponse {
         let input = UpdateDefaultQBusinessApplicationRequest(
             applicationId: applicationId, 
@@ -9956,7 +9956,7 @@ public struct QuickSight: AWSService {
     /// Updates an existing DLP setting configuration in an Amazon Web Services account. Fields that are omitted from the request retain their current values.
     @Sendable
     @inlinable
-    public func updateDlpSetting(_ input: UpdateDlpSettingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDlpSettingResponse {
+    public func updateDlpSetting(_ input: UpdateDlpSettingRequest, logger: Logger = .current) async throws -> UpdateDlpSettingResponse {
         try await self.client.execute(
             operation: "UpdateDlpSetting", 
             path: "/accounts/{AwsAccountId}/data-loss-prevention/settings/{DlpSettingId}", 
@@ -9986,7 +9986,7 @@ public struct QuickSight: AWSService {
         providerConfig: ProviderConfig? = nil,
         providerOutageAction: DlpAction? = nil,
         providerType: DlpProviderType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDlpSettingResponse {
         let input = UpdateDlpSettingRequest(
             awsAccountId: awsAccountId, 
@@ -10003,7 +10003,7 @@ public struct QuickSight: AWSService {
     /// Updates an existing flow. Supply only the fields you want to change. Updates both DRAFT and PUBLISHED versions. When FlowDefinition is provided, all existing steps are replaced with the new definition.
     @Sendable
     @inlinable
-    public func updateFlow(_ input: UpdateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowResponse {
+    public func updateFlow(_ input: UpdateFlowRequest, logger: Logger = .current) async throws -> UpdateFlowResponse {
         try await self.client.execute(
             operation: "UpdateFlow", 
             path: "/accounts/{AwsAccountId}/flows/{FlowId}", 
@@ -10031,7 +10031,7 @@ public struct QuickSight: AWSService {
         flowDefinition: AWSDocument? = nil,
         flowId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowResponse {
         let input = UpdateFlowRequest(
             awsAccountId: awsAccountId, 
@@ -10047,7 +10047,7 @@ public struct QuickSight: AWSService {
     /// Updates permissions against principals on a flow.
     @Sendable
     @inlinable
-    public func updateFlowPermissions(_ input: UpdateFlowPermissionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowPermissionsOutput {
+    public func updateFlowPermissions(_ input: UpdateFlowPermissionsInput, logger: Logger = .current) async throws -> UpdateFlowPermissionsOutput {
         try await self.client.execute(
             operation: "UpdateFlowPermissions", 
             path: "/accounts/{AwsAccountId}/flows/{FlowId}/permissions", 
@@ -10071,7 +10071,7 @@ public struct QuickSight: AWSService {
         flowId: String,
         grantPermissions: [Permission]? = nil,
         revokePermissions: [Permission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowPermissionsOutput {
         let input = UpdateFlowPermissionsInput(
             awsAccountId: awsAccountId, 
@@ -10085,7 +10085,7 @@ public struct QuickSight: AWSService {
     /// Updates the name of a folder.
     @Sendable
     @inlinable
-    public func updateFolder(_ input: UpdateFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFolderResponse {
+    public func updateFolder(_ input: UpdateFolderRequest, logger: Logger = .current) async throws -> UpdateFolderResponse {
         try await self.client.execute(
             operation: "UpdateFolder", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}", 
@@ -10107,7 +10107,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         folderId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFolderResponse {
         let input = UpdateFolderRequest(
             awsAccountId: awsAccountId, 
@@ -10120,7 +10120,7 @@ public struct QuickSight: AWSService {
     /// Updates permissions of a folder.
     @Sendable
     @inlinable
-    public func updateFolderPermissions(_ input: UpdateFolderPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFolderPermissionsResponse {
+    public func updateFolderPermissions(_ input: UpdateFolderPermissionsRequest, logger: Logger = .current) async throws -> UpdateFolderPermissionsResponse {
         try await self.client.execute(
             operation: "UpdateFolderPermissions", 
             path: "/accounts/{AwsAccountId}/folders/{FolderId}/permissions", 
@@ -10144,7 +10144,7 @@ public struct QuickSight: AWSService {
         folderId: String,
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFolderPermissionsResponse {
         let input = UpdateFolderPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -10158,7 +10158,7 @@ public struct QuickSight: AWSService {
     /// Changes a group description.
     @Sendable
     @inlinable
-    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupResponse {
+    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = .current) async throws -> UpdateGroupResponse {
         try await self.client.execute(
             operation: "UpdateGroup", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/groups/{GroupName}", 
@@ -10182,7 +10182,7 @@ public struct QuickSight: AWSService {
         description: String? = nil,
         groupName: String,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGroupResponse {
         let input = UpdateGroupRequest(
             awsAccountId: awsAccountId, 
@@ -10198,7 +10198,7 @@ public struct QuickSight: AWSService {
     /// 			all of the users included in Identities.
     @Sendable
     @inlinable
-    public func updateIAMPolicyAssignment(_ input: UpdateIAMPolicyAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIAMPolicyAssignmentResponse {
+    public func updateIAMPolicyAssignment(_ input: UpdateIAMPolicyAssignmentRequest, logger: Logger = .current) async throws -> UpdateIAMPolicyAssignmentResponse {
         try await self.client.execute(
             operation: "UpdateIAMPolicyAssignment", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/iam-policy-assignments/{AssignmentName}", 
@@ -10228,7 +10228,7 @@ public struct QuickSight: AWSService {
         identities: [String: [String]]? = nil,
         namespace: String,
         policyArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIAMPolicyAssignmentResponse {
         let input = UpdateIAMPolicyAssignmentRequest(
             assignmentName: assignmentName, 
@@ -10244,7 +10244,7 @@ public struct QuickSight: AWSService {
     /// Adds or updates services and authorized targets to configure what the Quick Sight IAM Identity Center application can access. This operation is only supported for Quick Sight accounts using IAM Identity Center
     @Sendable
     @inlinable
-    public func updateIdentityPropagationConfig(_ input: UpdateIdentityPropagationConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIdentityPropagationConfigResponse {
+    public func updateIdentityPropagationConfig(_ input: UpdateIdentityPropagationConfigRequest, logger: Logger = .current) async throws -> UpdateIdentityPropagationConfigResponse {
         try await self.client.execute(
             operation: "UpdateIdentityPropagationConfig", 
             path: "/accounts/{AwsAccountId}/identity-propagation-config/{Service}", 
@@ -10266,7 +10266,7 @@ public struct QuickSight: AWSService {
         authorizedTargets: [String]? = nil,
         awsAccountId: String,
         service: ServiceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIdentityPropagationConfigResponse {
         let input = UpdateIdentityPropagationConfigRequest(
             authorizedTargets: authorizedTargets, 
@@ -10279,7 +10279,7 @@ public struct QuickSight: AWSService {
     /// Updates the content and status of IP rules. Traffic from a source is allowed when the source satisfies either the IpRestrictionRule, VpcIdRestrictionRule, or VpcEndpointIdRestrictionRule. To use this operation, you must provide the entire map of rules. You can use the DescribeIpRestriction operation to get the current rule map.
     @Sendable
     @inlinable
-    public func updateIpRestriction(_ input: UpdateIpRestrictionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIpRestrictionResponse {
+    public func updateIpRestriction(_ input: UpdateIpRestrictionRequest, logger: Logger = .current) async throws -> UpdateIpRestrictionResponse {
         try await self.client.execute(
             operation: "UpdateIpRestriction", 
             path: "/accounts/{AwsAccountId}/ip-restriction", 
@@ -10305,7 +10305,7 @@ public struct QuickSight: AWSService {
         ipRestrictionRuleMap: [String: String]? = nil,
         vpcEndpointIdRestrictionRuleMap: [String: String]? = nil,
         vpcIdRestrictionRuleMap: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIpRestrictionResponse {
         let input = UpdateIpRestrictionRequest(
             awsAccountId: awsAccountId, 
@@ -10320,7 +10320,7 @@ public struct QuickSight: AWSService {
     /// Updates a customer managed key in a Quick Sight account.
     @Sendable
     @inlinable
-    public func updateKeyRegistration(_ input: UpdateKeyRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKeyRegistrationResponse {
+    public func updateKeyRegistration(_ input: UpdateKeyRegistrationRequest, logger: Logger = .current) async throws -> UpdateKeyRegistrationResponse {
         try await self.client.execute(
             operation: "UpdateKeyRegistration", 
             path: "/accounts/{AwsAccountId}/key-registration", 
@@ -10340,7 +10340,7 @@ public struct QuickSight: AWSService {
     public func updateKeyRegistration(
         awsAccountId: String,
         keyRegistration: [RegisteredCustomerManagedKey],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKeyRegistrationResponse {
         let input = UpdateKeyRegistrationRequest(
             awsAccountId: awsAccountId, 
@@ -10352,7 +10352,7 @@ public struct QuickSight: AWSService {
     /// Updates the properties of an existing knowledge base.
     @Sendable
     @inlinable
-    public func updateKnowledgeBase(_ input: UpdateKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKnowledgeBaseResponse {
+    public func updateKnowledgeBase(_ input: UpdateKnowledgeBaseRequest, logger: Logger = .current) async throws -> UpdateKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "UpdateKnowledgeBase", 
             path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}", 
@@ -10384,7 +10384,7 @@ public struct QuickSight: AWSService {
         knowledgeBaseId: String,
         mediaExtractionConfiguration: MediaExtractionConfiguration? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKnowledgeBaseResponse {
         let input = UpdateKnowledgeBaseRequest(
             accessControlConfiguration: accessControlConfiguration, 
@@ -10402,7 +10402,7 @@ public struct QuickSight: AWSService {
     /// Updates the resource permissions for a knowledge base.
     @Sendable
     @inlinable
-    public func updateKnowledgeBasePermissions(_ input: UpdateKnowledgeBasePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKnowledgeBasePermissionsResponse {
+    public func updateKnowledgeBasePermissions(_ input: UpdateKnowledgeBasePermissionsRequest, logger: Logger = .current) async throws -> UpdateKnowledgeBasePermissionsResponse {
         try await self.client.execute(
             operation: "UpdateKnowledgeBasePermissions", 
             path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}/permissions", 
@@ -10426,7 +10426,7 @@ public struct QuickSight: AWSService {
         grantPermissions: [ResourcePermission]? = nil,
         knowledgeBaseId: String,
         revokePermissions: [ResourcePermission]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKnowledgeBasePermissionsResponse {
         let input = UpdateKnowledgeBasePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -10440,7 +10440,7 @@ public struct QuickSight: AWSService {
     /// Updates the properties of an existing limits profile.
     @Sendable
     @inlinable
-    public func updateLimitsProfile(_ input: UpdateLimitsProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLimitsProfileResponse {
+    public func updateLimitsProfile(_ input: UpdateLimitsProfileRequest, logger: Logger = .current) async throws -> UpdateLimitsProfileResponse {
         try await self.client.execute(
             operation: "UpdateLimitsProfile", 
             path: "/governance/limits/accounts/{accountId}/profiles/{profileId}", 
@@ -10466,7 +10466,7 @@ public struct QuickSight: AWSService {
         profileId: String,
         profileName: String? = nil,
         resourceLimits: [ResourceType: ProfileLimitValue]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLimitsProfileResponse {
         let input = UpdateLimitsProfileRequest(
             accountId: accountId, 
@@ -10481,7 +10481,7 @@ public struct QuickSight: AWSService {
     /// Updates an OAuthClientApplication.
     @Sendable
     @inlinable
-    public func updateOAuthClientApplication(_ input: UpdateOAuthClientApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOAuthClientApplicationResponse {
+    public func updateOAuthClientApplication(_ input: UpdateOAuthClientApplicationRequest, logger: Logger = .current) async throws -> UpdateOAuthClientApplicationResponse {
         try await self.client.execute(
             operation: "UpdateOAuthClientApplication", 
             path: "/accounts/{AwsAccountId}/oauth-client-applications/{OAuthClientApplicationId}", 
@@ -10517,7 +10517,7 @@ public struct QuickSight: AWSService {
         oAuthClientApplicationId: String,
         oAuthScopes: String? = nil,
         oAuthTokenEndpointUrl: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOAuthClientApplicationResponse {
         let input = UpdateOAuthClientApplicationRequest(
             awsAccountId: awsAccountId, 
@@ -10537,7 +10537,7 @@ public struct QuickSight: AWSService {
     ///  This API controls public sharing settings for your entire Quick Sight account, affecting data security and access. When you enable public sharing:   Dashboards can be shared publicly   This setting affects your entire Amazon Web Services account and all Quick Sight users    Before proceeding: Ensure you understand the security implications and have proper IAM permissions configured.  Use the UpdatePublicSharingSettings operation to turn on or turn off the public sharing settings of an Amazon Quick Sight dashboard. To use this operation, turn on session capacity pricing for your Amazon Quick Sight account. Before you can turn on public sharing on your account, make sure to give public sharing permissions to an administrative user in the Identity and Access Management (IAM) console. For more information on using IAM with Amazon Quick Sight, see Using Quick with IAM in the Amazon Quick Sight User Guide.
     @Sendable
     @inlinable
-    public func updatePublicSharingSettings(_ input: UpdatePublicSharingSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePublicSharingSettingsResponse {
+    public func updatePublicSharingSettings(_ input: UpdatePublicSharingSettingsRequest, logger: Logger = .current) async throws -> UpdatePublicSharingSettingsResponse {
         try await self.client.execute(
             operation: "UpdatePublicSharingSettings", 
             path: "/accounts/{AwsAccountId}/public-sharing-settings", 
@@ -10557,7 +10557,7 @@ public struct QuickSight: AWSService {
     public func updatePublicSharingSettings(
         awsAccountId: String,
         publicSharingEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePublicSharingSettingsResponse {
         let input = UpdatePublicSharingSettingsRequest(
             awsAccountId: awsAccountId, 
@@ -10569,7 +10569,7 @@ public struct QuickSight: AWSService {
     /// Updates a personalization configuration.
     @Sendable
     @inlinable
-    public func updateQPersonalizationConfiguration(_ input: UpdateQPersonalizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQPersonalizationConfigurationResponse {
+    public func updateQPersonalizationConfiguration(_ input: UpdateQPersonalizationConfigurationRequest, logger: Logger = .current) async throws -> UpdateQPersonalizationConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateQPersonalizationConfiguration", 
             path: "/accounts/{AwsAccountId}/q-personalization-configuration", 
@@ -10589,7 +10589,7 @@ public struct QuickSight: AWSService {
     public func updateQPersonalizationConfiguration(
         awsAccountId: String,
         personalizationMode: PersonalizationMode,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQPersonalizationConfigurationResponse {
         let input = UpdateQPersonalizationConfigurationRequest(
             awsAccountId: awsAccountId, 
@@ -10601,7 +10601,7 @@ public struct QuickSight: AWSService {
     /// Updates the state of a Quick Sight Q Search configuration.
     @Sendable
     @inlinable
-    public func updateQuickSightQSearchConfiguration(_ input: UpdateQuickSightQSearchConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQuickSightQSearchConfigurationResponse {
+    public func updateQuickSightQSearchConfiguration(_ input: UpdateQuickSightQSearchConfigurationRequest, logger: Logger = .current) async throws -> UpdateQuickSightQSearchConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateQuickSightQSearchConfiguration", 
             path: "/accounts/{AwsAccountId}/quicksight-q-search-configuration", 
@@ -10621,7 +10621,7 @@ public struct QuickSight: AWSService {
     public func updateQuickSightQSearchConfiguration(
         awsAccountId: String,
         qSearchStatus: QSearchStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQuickSightQSearchConfigurationResponse {
         let input = UpdateQuickSightQSearchConfigurationRequest(
             awsAccountId: awsAccountId, 
@@ -10633,7 +10633,7 @@ public struct QuickSight: AWSService {
     /// Updates a refresh schedule for a dataset.
     @Sendable
     @inlinable
-    public func updateRefreshSchedule(_ input: UpdateRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRefreshScheduleResponse {
+    public func updateRefreshSchedule(_ input: UpdateRefreshScheduleRequest, logger: Logger = .current) async throws -> UpdateRefreshScheduleResponse {
         try await self.client.execute(
             operation: "UpdateRefreshSchedule", 
             path: "/accounts/{AwsAccountId}/data-sets/{DataSetId}/refresh-schedules", 
@@ -10655,7 +10655,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         dataSetId: String,
         schedule: RefreshSchedule,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRefreshScheduleResponse {
         let input = UpdateRefreshScheduleRequest(
             awsAccountId: awsAccountId, 
@@ -10668,7 +10668,7 @@ public struct QuickSight: AWSService {
     /// Updates the custom permissions that are associated with a role.
     @Sendable
     @inlinable
-    public func updateRoleCustomPermission(_ input: UpdateRoleCustomPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRoleCustomPermissionResponse {
+    public func updateRoleCustomPermission(_ input: UpdateRoleCustomPermissionRequest, logger: Logger = .current) async throws -> UpdateRoleCustomPermissionResponse {
         try await self.client.execute(
             operation: "UpdateRoleCustomPermission", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/roles/{Role}/custom-permission", 
@@ -10692,7 +10692,7 @@ public struct QuickSight: AWSService {
         customPermissionsName: String,
         namespace: String,
         role: Role,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRoleCustomPermissionResponse {
         let input = UpdateRoleCustomPermissionRequest(
             awsAccountId: awsAccountId, 
@@ -10706,7 +10706,7 @@ public struct QuickSight: AWSService {
     /// Updates the SPICE capacity configuration for a Quick Sight account.
     @Sendable
     @inlinable
-    public func updateSPICECapacityConfiguration(_ input: UpdateSPICECapacityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSPICECapacityConfigurationResponse {
+    public func updateSPICECapacityConfiguration(_ input: UpdateSPICECapacityConfigurationRequest, logger: Logger = .current) async throws -> UpdateSPICECapacityConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateSPICECapacityConfiguration", 
             path: "/accounts/{AwsAccountId}/spice-capacity-configuration", 
@@ -10726,7 +10726,7 @@ public struct QuickSight: AWSService {
     public func updateSPICECapacityConfiguration(
         awsAccountId: String,
         purchaseMode: PurchaseMode,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSPICECapacityConfigurationResponse {
         let input = UpdateSPICECapacityConfigurationRequest(
             awsAccountId: awsAccountId, 
@@ -10738,7 +10738,7 @@ public struct QuickSight: AWSService {
     /// Updates a self-upgrade request for a Quick user by approving, denying, or verifying the request.
     @Sendable
     @inlinable
-    public func updateSelfUpgrade(_ input: UpdateSelfUpgradeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSelfUpgradeResponse {
+    public func updateSelfUpgrade(_ input: UpdateSelfUpgradeRequest, logger: Logger = .current) async throws -> UpdateSelfUpgradeResponse {
         try await self.client.execute(
             operation: "UpdateSelfUpgrade", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/update-self-upgrade-request", 
@@ -10762,7 +10762,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String,
         upgradeRequestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSelfUpgradeResponse {
         let input = UpdateSelfUpgradeRequest(
             action: action, 
@@ -10776,7 +10776,7 @@ public struct QuickSight: AWSService {
     /// Updates the self-upgrade configuration for a Quick account.
     @Sendable
     @inlinable
-    public func updateSelfUpgradeConfiguration(_ input: UpdateSelfUpgradeConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSelfUpgradeConfigurationResponse {
+    public func updateSelfUpgradeConfiguration(_ input: UpdateSelfUpgradeConfigurationRequest, logger: Logger = .current) async throws -> UpdateSelfUpgradeConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateSelfUpgradeConfiguration", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/self-upgrade-configuration", 
@@ -10798,7 +10798,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         namespace: String,
         selfUpgradeStatus: SelfUpgradeStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSelfUpgradeConfigurationResponse {
         let input = UpdateSelfUpgradeConfigurationRequest(
             awsAccountId: awsAccountId, 
@@ -10811,7 +10811,7 @@ public struct QuickSight: AWSService {
     /// Updates the metadata of an Amazon QuickSight space.
     @Sendable
     @inlinable
-    public func updateSpace(_ input: UpdateSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSpaceResponse {
+    public func updateSpace(_ input: UpdateSpaceRequest, logger: Logger = .current) async throws -> UpdateSpaceResponse {
         try await self.client.execute(
             operation: "UpdateSpace", 
             path: "/v1/accounts/{AwsAccountId}/spaces/{SpaceId}", 
@@ -10835,7 +10835,7 @@ public struct QuickSight: AWSService {
         description: String? = nil,
         name: String? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSpaceResponse {
         let input = UpdateSpaceRequest(
             awsAccountId: awsAccountId, 
@@ -10849,7 +10849,7 @@ public struct QuickSight: AWSService {
     /// Updates the permissions for an Amazon QuickSight space.
     @Sendable
     @inlinable
-    public func updateSpacePermissions(_ input: UpdateSpacePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSpacePermissionsResponse {
+    public func updateSpacePermissions(_ input: UpdateSpacePermissionsRequest, logger: Logger = .current) async throws -> UpdateSpacePermissionsResponse {
         try await self.client.execute(
             operation: "UpdateSpacePermissions", 
             path: "/v1/accounts/{AwsAccountId}/spaces/{SpaceId}/permissions", 
@@ -10873,7 +10873,7 @@ public struct QuickSight: AWSService {
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSpacePermissionsResponse {
         let input = UpdateSpacePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -10887,7 +10887,7 @@ public struct QuickSight: AWSService {
     /// Adds or removes resources from an Amazon QuickSight space.
     @Sendable
     @inlinable
-    public func updateSpaceResources(_ input: UpdateSpaceResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSpaceResourcesResponse {
+    public func updateSpaceResources(_ input: UpdateSpaceResourcesRequest, logger: Logger = .current) async throws -> UpdateSpaceResourcesResponse {
         try await self.client.execute(
             operation: "UpdateSpaceResources", 
             path: "/v1/accounts/{AwsAccountId}/spaces/{SpaceId}/resources", 
@@ -10911,7 +10911,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         removeResources: [SpaceResourceOperation]? = nil,
         spaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSpaceResourcesResponse {
         let input = UpdateSpaceResourcesRequest(
             addResources: addResources, 
@@ -10925,7 +10925,7 @@ public struct QuickSight: AWSService {
     /// Updates a template from an existing Amazon Quick Sight analysis or another template.
     @Sendable
     @inlinable
-    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTemplateResponse {
+    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = .current) async throws -> UpdateTemplateResponse {
         try await self.client.execute(
             operation: "UpdateTemplate", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}", 
@@ -10955,7 +10955,7 @@ public struct QuickSight: AWSService {
         templateId: String,
         validationStrategy: ValidationStrategy? = nil,
         versionDescription: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTemplateResponse {
         let input = UpdateTemplateRequest(
             awsAccountId: awsAccountId, 
@@ -10972,7 +10972,7 @@ public struct QuickSight: AWSService {
     /// Updates the template alias of a template.
     @Sendable
     @inlinable
-    public func updateTemplateAlias(_ input: UpdateTemplateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTemplateAliasResponse {
+    public func updateTemplateAlias(_ input: UpdateTemplateAliasRequest, logger: Logger = .current) async throws -> UpdateTemplateAliasResponse {
         try await self.client.execute(
             operation: "UpdateTemplateAlias", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}/aliases/{AliasName}", 
@@ -10996,7 +10996,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         templateId: String,
         templateVersionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTemplateAliasResponse {
         let input = UpdateTemplateAliasRequest(
             aliasName: aliasName, 
@@ -11010,7 +11010,7 @@ public struct QuickSight: AWSService {
     /// Updates the resource permissions for a template.
     @Sendable
     @inlinable
-    public func updateTemplatePermissions(_ input: UpdateTemplatePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTemplatePermissionsResponse {
+    public func updateTemplatePermissions(_ input: UpdateTemplatePermissionsRequest, logger: Logger = .current) async throws -> UpdateTemplatePermissionsResponse {
         try await self.client.execute(
             operation: "UpdateTemplatePermissions", 
             path: "/accounts/{AwsAccountId}/templates/{TemplateId}/permissions", 
@@ -11034,7 +11034,7 @@ public struct QuickSight: AWSService {
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTemplatePermissionsResponse {
         let input = UpdateTemplatePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -11048,7 +11048,7 @@ public struct QuickSight: AWSService {
     /// Updates a theme.
     @Sendable
     @inlinable
-    public func updateTheme(_ input: UpdateThemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThemeResponse {
+    public func updateTheme(_ input: UpdateThemeRequest, logger: Logger = .current) async throws -> UpdateThemeResponse {
         try await self.client.execute(
             operation: "UpdateTheme", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}", 
@@ -11076,7 +11076,7 @@ public struct QuickSight: AWSService {
         name: String? = nil,
         themeId: String,
         versionDescription: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThemeResponse {
         let input = UpdateThemeRequest(
             awsAccountId: awsAccountId, 
@@ -11092,7 +11092,7 @@ public struct QuickSight: AWSService {
     /// Updates an alias of a theme.
     @Sendable
     @inlinable
-    public func updateThemeAlias(_ input: UpdateThemeAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThemeAliasResponse {
+    public func updateThemeAlias(_ input: UpdateThemeAliasRequest, logger: Logger = .current) async throws -> UpdateThemeAliasResponse {
         try await self.client.execute(
             operation: "UpdateThemeAlias", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}/aliases/{AliasName}", 
@@ -11116,7 +11116,7 @@ public struct QuickSight: AWSService {
         awsAccountId: String,
         themeId: String,
         themeVersionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThemeAliasResponse {
         let input = UpdateThemeAliasRequest(
             aliasName: aliasName, 
@@ -11132,7 +11132,7 @@ public struct QuickSight: AWSService {
     /// 			levels of permissions, which are user, owner, or no permissions:    User    "quicksight:DescribeTheme"     "quicksight:DescribeThemeAlias"     "quicksight:ListThemeAliases"     "quicksight:ListThemeVersions"      Owner    "quicksight:DescribeTheme"     "quicksight:DescribeThemeAlias"     "quicksight:ListThemeAliases"     "quicksight:ListThemeVersions"     "quicksight:DeleteTheme"     "quicksight:UpdateTheme"     "quicksight:CreateThemeAlias"     "quicksight:DeleteThemeAlias"     "quicksight:UpdateThemeAlias"     "quicksight:UpdateThemePermissions"     "quicksight:DescribeThemePermissions"      To specify no permissions, omit the permissions list.
     @Sendable
     @inlinable
-    public func updateThemePermissions(_ input: UpdateThemePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThemePermissionsResponse {
+    public func updateThemePermissions(_ input: UpdateThemePermissionsRequest, logger: Logger = .current) async throws -> UpdateThemePermissionsResponse {
         try await self.client.execute(
             operation: "UpdateThemePermissions", 
             path: "/accounts/{AwsAccountId}/themes/{ThemeId}/permissions", 
@@ -11158,7 +11158,7 @@ public struct QuickSight: AWSService {
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
         themeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThemePermissionsResponse {
         let input = UpdateThemePermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -11172,7 +11172,7 @@ public struct QuickSight: AWSService {
     /// Updates a topic.
     @Sendable
     @inlinable
-    public func updateTopic(_ input: UpdateTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTopicResponse {
+    public func updateTopic(_ input: UpdateTopicRequest, logger: Logger = .current) async throws -> UpdateTopicResponse {
         try await self.client.execute(
             operation: "UpdateTopic", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}", 
@@ -11196,7 +11196,7 @@ public struct QuickSight: AWSService {
         customInstructions: CustomInstructions? = nil,
         topic: TopicDetails,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTopicResponse {
         let input = UpdateTopicRequest(
             awsAccountId: awsAccountId, 
@@ -11210,7 +11210,7 @@ public struct QuickSight: AWSService {
     /// Updates the permissions of a topic.
     @Sendable
     @inlinable
-    public func updateTopicPermissions(_ input: UpdateTopicPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTopicPermissionsResponse {
+    public func updateTopicPermissions(_ input: UpdateTopicPermissionsRequest, logger: Logger = .current) async throws -> UpdateTopicPermissionsResponse {
         try await self.client.execute(
             operation: "UpdateTopicPermissions", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/permissions", 
@@ -11234,7 +11234,7 @@ public struct QuickSight: AWSService {
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTopicPermissionsResponse {
         let input = UpdateTopicPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -11248,7 +11248,7 @@ public struct QuickSight: AWSService {
     /// Updates the permissions of a topic.
     @Sendable
     @inlinable
-    public func updateTopicPermissionsV2(_ input: UpdateTopicPermissionsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTopicPermissionsV2Response {
+    public func updateTopicPermissionsV2(_ input: UpdateTopicPermissionsV2Request, logger: Logger = .current) async throws -> UpdateTopicPermissionsV2Response {
         try await self.client.execute(
             operation: "UpdateTopicPermissionsV2", 
             path: "/accounts/{AwsAccountId}/topicsV2/{TopicId}/permissions", 
@@ -11272,7 +11272,7 @@ public struct QuickSight: AWSService {
         grantPermissions: [ResourcePermission]? = nil,
         revokePermissions: [ResourcePermission]? = nil,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTopicPermissionsV2Response {
         let input = UpdateTopicPermissionsV2Request(
             awsAccountId: awsAccountId, 
@@ -11286,7 +11286,7 @@ public struct QuickSight: AWSService {
     /// Updates a topic refresh schedule.
     @Sendable
     @inlinable
-    public func updateTopicRefreshSchedule(_ input: UpdateTopicRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTopicRefreshScheduleResponse {
+    public func updateTopicRefreshSchedule(_ input: UpdateTopicRefreshScheduleRequest, logger: Logger = .current) async throws -> UpdateTopicRefreshScheduleResponse {
         try await self.client.execute(
             operation: "UpdateTopicRefreshSchedule", 
             path: "/accounts/{AwsAccountId}/topics/{TopicId}/schedules/{DatasetId}", 
@@ -11310,7 +11310,7 @@ public struct QuickSight: AWSService {
         datasetId: String,
         refreshSchedule: TopicRefreshSchedule,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTopicRefreshScheduleResponse {
         let input = UpdateTopicRefreshScheduleRequest(
             awsAccountId: awsAccountId, 
@@ -11324,7 +11324,7 @@ public struct QuickSight: AWSService {
     /// Updates the definition of a Q topic.
     @Sendable
     @inlinable
-    public func updateTopicV2(_ input: UpdateTopicV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTopicV2Response {
+    public func updateTopicV2(_ input: UpdateTopicV2Request, logger: Logger = .current) async throws -> UpdateTopicV2Response {
         try await self.client.execute(
             operation: "UpdateTopicV2", 
             path: "/accounts/{AwsAccountId}/topicsV2/{TopicId}", 
@@ -11350,7 +11350,7 @@ public struct QuickSight: AWSService {
         publishOption: TopicV2PublishOption? = nil,
         topic: TopicV2Details,
         topicId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTopicV2Response {
         let input = UpdateTopicV2Request(
             awsAccountId: awsAccountId, 
@@ -11365,7 +11365,7 @@ public struct QuickSight: AWSService {
     /// Updates an Amazon Quick Sight user.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/users/{UserName}", 
@@ -11401,7 +11401,7 @@ public struct QuickSight: AWSService {
         role: UserRole,
         unapplyCustomPermissions: Bool? = nil,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             awsAccountId: awsAccountId, 
@@ -11421,7 +11421,7 @@ public struct QuickSight: AWSService {
     /// Updates a custom permissions profile for a user.
     @Sendable
     @inlinable
-    public func updateUserCustomPermission(_ input: UpdateUserCustomPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserCustomPermissionResponse {
+    public func updateUserCustomPermission(_ input: UpdateUserCustomPermissionRequest, logger: Logger = .current) async throws -> UpdateUserCustomPermissionResponse {
         try await self.client.execute(
             operation: "UpdateUserCustomPermission", 
             path: "/accounts/{AwsAccountId}/namespaces/{Namespace}/users/{UserName}/custom-permission", 
@@ -11445,7 +11445,7 @@ public struct QuickSight: AWSService {
         customPermissionsName: String,
         namespace: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserCustomPermissionResponse {
         let input = UpdateUserCustomPermissionRequest(
             awsAccountId: awsAccountId, 
@@ -11459,7 +11459,7 @@ public struct QuickSight: AWSService {
     /// Updates a VPC connection.
     @Sendable
     @inlinable
-    public func updateVPCConnection(_ input: UpdateVPCConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVPCConnectionResponse {
+    public func updateVPCConnection(_ input: UpdateVPCConnectionRequest, logger: Logger = .current) async throws -> UpdateVPCConnectionResponse {
         try await self.client.execute(
             operation: "UpdateVPCConnection", 
             path: "/accounts/{AwsAccountId}/vpc-connections/{VPCConnectionId}", 
@@ -11489,7 +11489,7 @@ public struct QuickSight: AWSService {
         securityGroupIds: [String],
         subnetIds: [String],
         vpcConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVPCConnectionResponse {
         let input = UpdateVPCConnectionRequest(
             awsAccountId: awsAccountId, 
@@ -11525,7 +11525,7 @@ extension QuickSight {
     @inlinable
     public func describeFolderPermissionsPaginator(
         _ input: DescribeFolderPermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFolderPermissionsRequest, DescribeFolderPermissionsResponse> {
         return .init(
             input: input,
@@ -11549,7 +11549,7 @@ extension QuickSight {
         folderId: String,
         maxResults: Int? = nil,
         namespace: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFolderPermissionsRequest, DescribeFolderPermissionsResponse> {
         let input = DescribeFolderPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -11568,7 +11568,7 @@ extension QuickSight {
     @inlinable
     public func describeFolderResolvedPermissionsPaginator(
         _ input: DescribeFolderResolvedPermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFolderResolvedPermissionsRequest, DescribeFolderResolvedPermissionsResponse> {
         return .init(
             input: input,
@@ -11592,7 +11592,7 @@ extension QuickSight {
         folderId: String,
         maxResults: Int? = nil,
         namespace: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFolderResolvedPermissionsRequest, DescribeFolderResolvedPermissionsResponse> {
         let input = DescribeFolderResolvedPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -11611,7 +11611,7 @@ extension QuickSight {
     @inlinable
     public func listActionConnectorsPaginator(
         _ input: ListActionConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActionConnectorsRequest, ListActionConnectorsResponse> {
         return .init(
             input: input,
@@ -11631,7 +11631,7 @@ extension QuickSight {
     public func listActionConnectorsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActionConnectorsRequest, ListActionConnectorsResponse> {
         let input = ListActionConnectorsRequest(
             awsAccountId: awsAccountId, 
@@ -11648,7 +11648,7 @@ extension QuickSight {
     @inlinable
     public func listAnalysesPaginator(
         _ input: ListAnalysesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnalysesRequest, ListAnalysesResponse> {
         return .init(
             input: input,
@@ -11668,7 +11668,7 @@ extension QuickSight {
     public func listAnalysesPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnalysesRequest, ListAnalysesResponse> {
         let input = ListAnalysesRequest(
             awsAccountId: awsAccountId, 
@@ -11685,7 +11685,7 @@ extension QuickSight {
     @inlinable
     public func listApprovalPoliciesPaginator(
         _ input: ListApprovalPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApprovalPoliciesRequest, ListApprovalPoliciesResponse> {
         return .init(
             input: input,
@@ -11703,7 +11703,7 @@ extension QuickSight {
     @inlinable
     public func listApprovalPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApprovalPoliciesRequest, ListApprovalPoliciesResponse> {
         let input = ListApprovalPoliciesRequest(
             maxResults: maxResults
@@ -11719,7 +11719,7 @@ extension QuickSight {
     @inlinable
     public func listAppsPaginator(
         _ input: ListAppsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppsRequest, ListAppsResponse> {
         return .init(
             input: input,
@@ -11739,7 +11739,7 @@ extension QuickSight {
     public func listAppsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppsRequest, ListAppsResponse> {
         let input = ListAppsRequest(
             awsAccountId: awsAccountId, 
@@ -11756,7 +11756,7 @@ extension QuickSight {
     @inlinable
     public func listAssetBundleExportJobsPaginator(
         _ input: ListAssetBundleExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetBundleExportJobsRequest, ListAssetBundleExportJobsResponse> {
         return .init(
             input: input,
@@ -11776,7 +11776,7 @@ extension QuickSight {
     public func listAssetBundleExportJobsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetBundleExportJobsRequest, ListAssetBundleExportJobsResponse> {
         let input = ListAssetBundleExportJobsRequest(
             awsAccountId: awsAccountId, 
@@ -11793,7 +11793,7 @@ extension QuickSight {
     @inlinable
     public func listAssetBundleImportJobsPaginator(
         _ input: ListAssetBundleImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetBundleImportJobsRequest, ListAssetBundleImportJobsResponse> {
         return .init(
             input: input,
@@ -11813,7 +11813,7 @@ extension QuickSight {
     public func listAssetBundleImportJobsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetBundleImportJobsRequest, ListAssetBundleImportJobsResponse> {
         let input = ListAssetBundleImportJobsRequest(
             awsAccountId: awsAccountId, 
@@ -11830,7 +11830,7 @@ extension QuickSight {
     @inlinable
     public func listBrandsPaginator(
         _ input: ListBrandsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBrandsRequest, ListBrandsResponse> {
         return .init(
             input: input,
@@ -11850,7 +11850,7 @@ extension QuickSight {
     public func listBrandsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBrandsRequest, ListBrandsResponse> {
         let input = ListBrandsRequest(
             awsAccountId: awsAccountId, 
@@ -11867,7 +11867,7 @@ extension QuickSight {
     @inlinable
     public func listCustomPermissionsPaginator(
         _ input: ListCustomPermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomPermissionsRequest, ListCustomPermissionsResponse> {
         return .init(
             input: input,
@@ -11887,7 +11887,7 @@ extension QuickSight {
     public func listCustomPermissionsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomPermissionsRequest, ListCustomPermissionsResponse> {
         let input = ListCustomPermissionsRequest(
             awsAccountId: awsAccountId, 
@@ -11904,7 +11904,7 @@ extension QuickSight {
     @inlinable
     public func listDashboardVersionsPaginator(
         _ input: ListDashboardVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDashboardVersionsRequest, ListDashboardVersionsResponse> {
         return .init(
             input: input,
@@ -11926,7 +11926,7 @@ extension QuickSight {
         awsAccountId: String,
         dashboardId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDashboardVersionsRequest, ListDashboardVersionsResponse> {
         let input = ListDashboardVersionsRequest(
             awsAccountId: awsAccountId, 
@@ -11944,7 +11944,7 @@ extension QuickSight {
     @inlinable
     public func listDashboardsPaginator(
         _ input: ListDashboardsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDashboardsRequest, ListDashboardsResponse> {
         return .init(
             input: input,
@@ -11964,7 +11964,7 @@ extension QuickSight {
     public func listDashboardsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDashboardsRequest, ListDashboardsResponse> {
         let input = ListDashboardsRequest(
             awsAccountId: awsAccountId, 
@@ -11981,7 +11981,7 @@ extension QuickSight {
     @inlinable
     public func listDataSetsPaginator(
         _ input: ListDataSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSetsRequest, ListDataSetsResponse> {
         return .init(
             input: input,
@@ -12001,7 +12001,7 @@ extension QuickSight {
     public func listDataSetsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSetsRequest, ListDataSetsResponse> {
         let input = ListDataSetsRequest(
             awsAccountId: awsAccountId, 
@@ -12018,7 +12018,7 @@ extension QuickSight {
     @inlinable
     public func listDataSourcesPaginator(
         _ input: ListDataSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         return .init(
             input: input,
@@ -12038,7 +12038,7 @@ extension QuickSight {
     public func listDataSourcesPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         let input = ListDataSourcesRequest(
             awsAccountId: awsAccountId, 
@@ -12055,7 +12055,7 @@ extension QuickSight {
     @inlinable
     public func listDlpSettingsPaginator(
         _ input: ListDlpSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDlpSettingsRequest, ListDlpSettingsResponse> {
         return .init(
             input: input,
@@ -12075,7 +12075,7 @@ extension QuickSight {
     public func listDlpSettingsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDlpSettingsRequest, ListDlpSettingsResponse> {
         let input = ListDlpSettingsRequest(
             awsAccountId: awsAccountId, 
@@ -12092,7 +12092,7 @@ extension QuickSight {
     @inlinable
     public func listFlowsPaginator(
         _ input: ListFlowsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowsInput, ListFlowsOutput> {
         return .init(
             input: input,
@@ -12112,7 +12112,7 @@ extension QuickSight {
     public func listFlowsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowsInput, ListFlowsOutput> {
         let input = ListFlowsInput(
             awsAccountId: awsAccountId, 
@@ -12129,7 +12129,7 @@ extension QuickSight {
     @inlinable
     public func listFolderMembersPaginator(
         _ input: ListFolderMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFolderMembersRequest, ListFolderMembersResponse> {
         return .init(
             input: input,
@@ -12151,7 +12151,7 @@ extension QuickSight {
         awsAccountId: String,
         folderId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFolderMembersRequest, ListFolderMembersResponse> {
         let input = ListFolderMembersRequest(
             awsAccountId: awsAccountId, 
@@ -12169,7 +12169,7 @@ extension QuickSight {
     @inlinable
     public func listFoldersPaginator(
         _ input: ListFoldersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFoldersRequest, ListFoldersResponse> {
         return .init(
             input: input,
@@ -12189,7 +12189,7 @@ extension QuickSight {
     public func listFoldersPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFoldersRequest, ListFoldersResponse> {
         let input = ListFoldersRequest(
             awsAccountId: awsAccountId, 
@@ -12206,7 +12206,7 @@ extension QuickSight {
     @inlinable
     public func listFoldersForResourcePaginator(
         _ input: ListFoldersForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFoldersForResourceRequest, ListFoldersForResourceResponse> {
         return .init(
             input: input,
@@ -12228,7 +12228,7 @@ extension QuickSight {
         awsAccountId: String,
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFoldersForResourceRequest, ListFoldersForResourceResponse> {
         let input = ListFoldersForResourceRequest(
             awsAccountId: awsAccountId, 
@@ -12246,7 +12246,7 @@ extension QuickSight {
     @inlinable
     public func listGroupMembershipsPaginator(
         _ input: ListGroupMembershipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupMembershipsRequest, ListGroupMembershipsResponse> {
         return .init(
             input: input,
@@ -12270,7 +12270,7 @@ extension QuickSight {
         groupName: String,
         maxResults: Int? = nil,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupMembershipsRequest, ListGroupMembershipsResponse> {
         let input = ListGroupMembershipsRequest(
             awsAccountId: awsAccountId, 
@@ -12289,7 +12289,7 @@ extension QuickSight {
     @inlinable
     public func listGroupsPaginator(
         _ input: ListGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         return .init(
             input: input,
@@ -12311,7 +12311,7 @@ extension QuickSight {
         awsAccountId: String,
         maxResults: Int? = nil,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         let input = ListGroupsRequest(
             awsAccountId: awsAccountId, 
@@ -12329,7 +12329,7 @@ extension QuickSight {
     @inlinable
     public func listIAMPolicyAssignmentsPaginator(
         _ input: ListIAMPolicyAssignmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIAMPolicyAssignmentsRequest, ListIAMPolicyAssignmentsResponse> {
         return .init(
             input: input,
@@ -12353,7 +12353,7 @@ extension QuickSight {
         awsAccountId: String,
         maxResults: Int? = nil,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIAMPolicyAssignmentsRequest, ListIAMPolicyAssignmentsResponse> {
         let input = ListIAMPolicyAssignmentsRequest(
             assignmentStatus: assignmentStatus, 
@@ -12372,7 +12372,7 @@ extension QuickSight {
     @inlinable
     public func listIAMPolicyAssignmentsForUserPaginator(
         _ input: ListIAMPolicyAssignmentsForUserRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIAMPolicyAssignmentsForUserRequest, ListIAMPolicyAssignmentsForUserResponse> {
         return .init(
             input: input,
@@ -12396,7 +12396,7 @@ extension QuickSight {
         maxResults: Int? = nil,
         namespace: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIAMPolicyAssignmentsForUserRequest, ListIAMPolicyAssignmentsForUserResponse> {
         let input = ListIAMPolicyAssignmentsForUserRequest(
             awsAccountId: awsAccountId, 
@@ -12415,7 +12415,7 @@ extension QuickSight {
     @inlinable
     public func listIngestionsPaginator(
         _ input: ListIngestionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIngestionsRequest, ListIngestionsResponse> {
         return .init(
             input: input,
@@ -12437,7 +12437,7 @@ extension QuickSight {
         awsAccountId: String,
         dataSetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIngestionsRequest, ListIngestionsResponse> {
         let input = ListIngestionsRequest(
             awsAccountId: awsAccountId, 
@@ -12455,7 +12455,7 @@ extension QuickSight {
     @inlinable
     public func listKnowledgeBasesPaginator(
         _ input: ListKnowledgeBasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBasesRequest, ListKnowledgeBasesResponse> {
         return .init(
             input: input,
@@ -12475,7 +12475,7 @@ extension QuickSight {
     public func listKnowledgeBasesPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBasesRequest, ListKnowledgeBasesResponse> {
         let input = ListKnowledgeBasesRequest(
             awsAccountId: awsAccountId, 
@@ -12492,7 +12492,7 @@ extension QuickSight {
     @inlinable
     public func listLimitsProfilesPaginator(
         _ input: ListLimitsProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLimitsProfilesRequest, ListLimitsProfilesResponse> {
         return .init(
             input: input,
@@ -12514,7 +12514,7 @@ extension QuickSight {
         accountId: String,
         maxResults: Int? = nil,
         resourceType: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLimitsProfilesRequest, ListLimitsProfilesResponse> {
         let input = ListLimitsProfilesRequest(
             accountId: accountId, 
@@ -12532,7 +12532,7 @@ extension QuickSight {
     @inlinable
     public func listNamespacesPaginator(
         _ input: ListNamespacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNamespacesRequest, ListNamespacesResponse> {
         return .init(
             input: input,
@@ -12552,7 +12552,7 @@ extension QuickSight {
     public func listNamespacesPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNamespacesRequest, ListNamespacesResponse> {
         let input = ListNamespacesRequest(
             awsAccountId: awsAccountId, 
@@ -12569,7 +12569,7 @@ extension QuickSight {
     @inlinable
     public func listOAuthClientApplicationsPaginator(
         _ input: ListOAuthClientApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOAuthClientApplicationsRequest, ListOAuthClientApplicationsResponse> {
         return .init(
             input: input,
@@ -12589,7 +12589,7 @@ extension QuickSight {
     public func listOAuthClientApplicationsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOAuthClientApplicationsRequest, ListOAuthClientApplicationsResponse> {
         let input = ListOAuthClientApplicationsRequest(
             awsAccountId: awsAccountId, 
@@ -12606,7 +12606,7 @@ extension QuickSight {
     @inlinable
     public func listRoleMembershipsPaginator(
         _ input: ListRoleMembershipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoleMembershipsRequest, ListRoleMembershipsResponse> {
         return .init(
             input: input,
@@ -12630,7 +12630,7 @@ extension QuickSight {
         maxResults: Int? = nil,
         namespace: String,
         role: Role,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoleMembershipsRequest, ListRoleMembershipsResponse> {
         let input = ListRoleMembershipsRequest(
             awsAccountId: awsAccountId, 
@@ -12649,7 +12649,7 @@ extension QuickSight {
     @inlinable
     public func listTemplateAliasesPaginator(
         _ input: ListTemplateAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplateAliasesRequest, ListTemplateAliasesResponse> {
         return .init(
             input: input,
@@ -12671,7 +12671,7 @@ extension QuickSight {
         awsAccountId: String,
         maxResults: Int? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplateAliasesRequest, ListTemplateAliasesResponse> {
         let input = ListTemplateAliasesRequest(
             awsAccountId: awsAccountId, 
@@ -12689,7 +12689,7 @@ extension QuickSight {
     @inlinable
     public func listTemplateVersionsPaginator(
         _ input: ListTemplateVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplateVersionsRequest, ListTemplateVersionsResponse> {
         return .init(
             input: input,
@@ -12711,7 +12711,7 @@ extension QuickSight {
         awsAccountId: String,
         maxResults: Int? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplateVersionsRequest, ListTemplateVersionsResponse> {
         let input = ListTemplateVersionsRequest(
             awsAccountId: awsAccountId, 
@@ -12729,7 +12729,7 @@ extension QuickSight {
     @inlinable
     public func listTemplatesPaginator(
         _ input: ListTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplatesRequest, ListTemplatesResponse> {
         return .init(
             input: input,
@@ -12749,7 +12749,7 @@ extension QuickSight {
     public func listTemplatesPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplatesRequest, ListTemplatesResponse> {
         let input = ListTemplatesRequest(
             awsAccountId: awsAccountId, 
@@ -12766,7 +12766,7 @@ extension QuickSight {
     @inlinable
     public func listThemeVersionsPaginator(
         _ input: ListThemeVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThemeVersionsRequest, ListThemeVersionsResponse> {
         return .init(
             input: input,
@@ -12788,7 +12788,7 @@ extension QuickSight {
         awsAccountId: String,
         maxResults: Int? = nil,
         themeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThemeVersionsRequest, ListThemeVersionsResponse> {
         let input = ListThemeVersionsRequest(
             awsAccountId: awsAccountId, 
@@ -12806,7 +12806,7 @@ extension QuickSight {
     @inlinable
     public func listThemesPaginator(
         _ input: ListThemesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThemesRequest, ListThemesResponse> {
         return .init(
             input: input,
@@ -12828,7 +12828,7 @@ extension QuickSight {
         awsAccountId: String,
         maxResults: Int? = nil,
         type: ThemeType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThemesRequest, ListThemesResponse> {
         let input = ListThemesRequest(
             awsAccountId: awsAccountId, 
@@ -12846,7 +12846,7 @@ extension QuickSight {
     @inlinable
     public func listTopicsPaginator(
         _ input: ListTopicsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTopicsRequest, ListTopicsResponse> {
         return .init(
             input: input,
@@ -12866,7 +12866,7 @@ extension QuickSight {
     public func listTopicsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTopicsRequest, ListTopicsResponse> {
         let input = ListTopicsRequest(
             awsAccountId: awsAccountId, 
@@ -12883,7 +12883,7 @@ extension QuickSight {
     @inlinable
     public func listTopicsV2Paginator(
         _ input: ListTopicsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTopicsV2Request, ListTopicsV2Response> {
         return .init(
             input: input,
@@ -12903,7 +12903,7 @@ extension QuickSight {
     public func listTopicsV2Paginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTopicsV2Request, ListTopicsV2Response> {
         let input = ListTopicsV2Request(
             awsAccountId: awsAccountId, 
@@ -12920,7 +12920,7 @@ extension QuickSight {
     @inlinable
     public func listUserGroupsPaginator(
         _ input: ListUserGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserGroupsRequest, ListUserGroupsResponse> {
         return .init(
             input: input,
@@ -12944,7 +12944,7 @@ extension QuickSight {
         maxResults: Int? = nil,
         namespace: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserGroupsRequest, ListUserGroupsResponse> {
         let input = ListUserGroupsRequest(
             awsAccountId: awsAccountId, 
@@ -12963,7 +12963,7 @@ extension QuickSight {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -12985,7 +12985,7 @@ extension QuickSight {
         awsAccountId: String,
         maxResults: Int? = nil,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             awsAccountId: awsAccountId, 
@@ -13003,7 +13003,7 @@ extension QuickSight {
     @inlinable
     public func listVPCConnectionsPaginator(
         _ input: ListVPCConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVPCConnectionsRequest, ListVPCConnectionsResponse> {
         return .init(
             input: input,
@@ -13023,7 +13023,7 @@ extension QuickSight {
     public func listVPCConnectionsPaginator(
         awsAccountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVPCConnectionsRequest, ListVPCConnectionsResponse> {
         let input = ListVPCConnectionsRequest(
             awsAccountId: awsAccountId, 
@@ -13040,7 +13040,7 @@ extension QuickSight {
     @inlinable
     public func searchActionConnectorsPaginator(
         _ input: SearchActionConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchActionConnectorsRequest, SearchActionConnectorsResponse> {
         return .init(
             input: input,
@@ -13062,7 +13062,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [ActionConnectorSearchFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchActionConnectorsRequest, SearchActionConnectorsResponse> {
         let input = SearchActionConnectorsRequest(
             awsAccountId: awsAccountId, 
@@ -13080,7 +13080,7 @@ extension QuickSight {
     @inlinable
     public func searchAnalysesPaginator(
         _ input: SearchAnalysesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchAnalysesRequest, SearchAnalysesResponse> {
         return .init(
             input: input,
@@ -13102,7 +13102,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [AnalysisSearchFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchAnalysesRequest, SearchAnalysesResponse> {
         let input = SearchAnalysesRequest(
             awsAccountId: awsAccountId, 
@@ -13120,7 +13120,7 @@ extension QuickSight {
     @inlinable
     public func searchAppsPaginator(
         _ input: SearchAppsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchAppsRequest, SearchAppsResponse> {
         return .init(
             input: input,
@@ -13142,7 +13142,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [SearchAppsFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchAppsRequest, SearchAppsResponse> {
         let input = SearchAppsRequest(
             awsAccountId: awsAccountId, 
@@ -13160,7 +13160,7 @@ extension QuickSight {
     @inlinable
     public func searchDashboardsPaginator(
         _ input: SearchDashboardsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchDashboardsRequest, SearchDashboardsResponse> {
         return .init(
             input: input,
@@ -13182,7 +13182,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [DashboardSearchFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchDashboardsRequest, SearchDashboardsResponse> {
         let input = SearchDashboardsRequest(
             awsAccountId: awsAccountId, 
@@ -13200,7 +13200,7 @@ extension QuickSight {
     @inlinable
     public func searchDataSetsPaginator(
         _ input: SearchDataSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchDataSetsRequest, SearchDataSetsResponse> {
         return .init(
             input: input,
@@ -13222,7 +13222,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [DataSetSearchFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchDataSetsRequest, SearchDataSetsResponse> {
         let input = SearchDataSetsRequest(
             awsAccountId: awsAccountId, 
@@ -13240,7 +13240,7 @@ extension QuickSight {
     @inlinable
     public func searchDataSourcesPaginator(
         _ input: SearchDataSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchDataSourcesRequest, SearchDataSourcesResponse> {
         return .init(
             input: input,
@@ -13262,7 +13262,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [DataSourceSearchFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchDataSourcesRequest, SearchDataSourcesResponse> {
         let input = SearchDataSourcesRequest(
             awsAccountId: awsAccountId, 
@@ -13280,7 +13280,7 @@ extension QuickSight {
     @inlinable
     public func searchFlowsPaginator(
         _ input: SearchFlowsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchFlowsInput, SearchFlowsOutput> {
         return .init(
             input: input,
@@ -13302,7 +13302,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [SearchFlowsFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchFlowsInput, SearchFlowsOutput> {
         let input = SearchFlowsInput(
             awsAccountId: awsAccountId, 
@@ -13320,7 +13320,7 @@ extension QuickSight {
     @inlinable
     public func searchFoldersPaginator(
         _ input: SearchFoldersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchFoldersRequest, SearchFoldersResponse> {
         return .init(
             input: input,
@@ -13342,7 +13342,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [FolderSearchFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchFoldersRequest, SearchFoldersResponse> {
         let input = SearchFoldersRequest(
             awsAccountId: awsAccountId, 
@@ -13360,7 +13360,7 @@ extension QuickSight {
     @inlinable
     public func searchGroupsPaginator(
         _ input: SearchGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchGroupsRequest, SearchGroupsResponse> {
         return .init(
             input: input,
@@ -13384,7 +13384,7 @@ extension QuickSight {
         filters: [GroupSearchFilter],
         maxResults: Int? = nil,
         namespace: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchGroupsRequest, SearchGroupsResponse> {
         let input = SearchGroupsRequest(
             awsAccountId: awsAccountId, 
@@ -13403,7 +13403,7 @@ extension QuickSight {
     @inlinable
     public func searchKnowledgeBasesPaginator(
         _ input: SearchKnowledgeBasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchKnowledgeBasesRequest, SearchKnowledgeBasesResponse> {
         return .init(
             input: input,
@@ -13427,7 +13427,7 @@ extension QuickSight {
         filters: [KnowledgeBaseSearchFilter]? = nil,
         maxResults: Int? = nil,
         sortBy: KnowledgeBaseSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchKnowledgeBasesRequest, SearchKnowledgeBasesResponse> {
         let input = SearchKnowledgeBasesRequest(
             awsAccountId: awsAccountId, 
@@ -13446,7 +13446,7 @@ extension QuickSight {
     @inlinable
     public func searchTopicsPaginator(
         _ input: SearchTopicsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchTopicsRequest, SearchTopicsResponse> {
         return .init(
             input: input,
@@ -13468,7 +13468,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [TopicSearchFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchTopicsRequest, SearchTopicsResponse> {
         let input = SearchTopicsRequest(
             awsAccountId: awsAccountId, 
@@ -13486,7 +13486,7 @@ extension QuickSight {
     @inlinable
     public func searchTopicsV2Paginator(
         _ input: SearchTopicsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchTopicsV2Request, SearchTopicsV2Response> {
         return .init(
             input: input,
@@ -13508,7 +13508,7 @@ extension QuickSight {
         awsAccountId: String,
         filters: [TopicSearchFilter],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchTopicsV2Request, SearchTopicsV2Response> {
         let input = SearchTopicsV2Request(
             awsAccountId: awsAccountId, 

@@ -120,7 +120,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Creates an environment for your thin client devices.
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentResponse {
+    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = .current) async throws -> CreateEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/environments", 
@@ -159,7 +159,7 @@ public struct WorkSpacesThinClient: AWSService {
         softwareSetUpdateMode: SoftwareSetUpdateMode? = nil,
         softwareSetUpdateSchedule: SoftwareSetUpdateSchedule? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentResponse {
         let input = CreateEnvironmentRequest(
             clientToken: clientToken, 
@@ -180,7 +180,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Deletes a thin client device.
     @Sendable
     @inlinable
-    public func deleteDevice(_ input: DeleteDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDeviceResponse {
+    public func deleteDevice(_ input: DeleteDeviceRequest, logger: Logger = .current) async throws -> DeleteDeviceResponse {
         try await self.client.execute(
             operation: "DeleteDevice", 
             path: "/devices/{id}", 
@@ -201,7 +201,7 @@ public struct WorkSpacesThinClient: AWSService {
     public func deleteDevice(
         clientToken: String? = DeleteDeviceRequest.idempotencyToken(),
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDeviceResponse {
         let input = DeleteDeviceRequest(
             clientToken: clientToken, 
@@ -213,7 +213,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Deletes an environment.
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentResponse {
+    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = .current) async throws -> DeleteEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/environments/{id}", 
@@ -234,7 +234,7 @@ public struct WorkSpacesThinClient: AWSService {
     public func deleteEnvironment(
         clientToken: String? = DeleteEnvironmentRequest.idempotencyToken(),
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentResponse {
         let input = DeleteEnvironmentRequest(
             clientToken: clientToken, 
@@ -246,7 +246,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Deregisters a thin client device.
     @Sendable
     @inlinable
-    public func deregisterDevice(_ input: DeregisterDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterDeviceResponse {
+    public func deregisterDevice(_ input: DeregisterDeviceRequest, logger: Logger = .current) async throws -> DeregisterDeviceResponse {
         try await self.client.execute(
             operation: "DeregisterDevice", 
             path: "/deregister-device/{id}", 
@@ -269,7 +269,7 @@ public struct WorkSpacesThinClient: AWSService {
         clientToken: String? = DeregisterDeviceRequest.idempotencyToken(),
         id: String,
         targetDeviceStatus: TargetDeviceStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterDeviceResponse {
         let input = DeregisterDeviceRequest(
             clientToken: clientToken, 
@@ -282,7 +282,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Returns information for a thin client device.
     @Sendable
     @inlinable
-    public func getDevice(_ input: GetDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeviceResponse {
+    public func getDevice(_ input: GetDeviceRequest, logger: Logger = .current) async throws -> GetDeviceResponse {
         try await self.client.execute(
             operation: "GetDevice", 
             path: "/devices/{id}", 
@@ -301,7 +301,7 @@ public struct WorkSpacesThinClient: AWSService {
     @inlinable
     public func getDevice(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeviceResponse {
         let input = GetDeviceRequest(
             id: id
@@ -312,7 +312,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Returns information for an environment.
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentResponse {
+    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = .current) async throws -> GetEnvironmentResponse {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/environments/{id}", 
@@ -331,7 +331,7 @@ public struct WorkSpacesThinClient: AWSService {
     @inlinable
     public func getEnvironment(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentResponse {
         let input = GetEnvironmentRequest(
             id: id
@@ -342,7 +342,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Returns information for a software set.
     @Sendable
     @inlinable
-    public func getSoftwareSet(_ input: GetSoftwareSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSoftwareSetResponse {
+    public func getSoftwareSet(_ input: GetSoftwareSetRequest, logger: Logger = .current) async throws -> GetSoftwareSetResponse {
         try await self.client.execute(
             operation: "GetSoftwareSet", 
             path: "/softwaresets/{id}", 
@@ -361,7 +361,7 @@ public struct WorkSpacesThinClient: AWSService {
     @inlinable
     public func getSoftwareSet(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSoftwareSetResponse {
         let input = GetSoftwareSetRequest(
             id: id
@@ -372,7 +372,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Returns a list of thin client devices.
     @Sendable
     @inlinable
-    public func listDevices(_ input: ListDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevicesResponse {
+    public func listDevices(_ input: ListDevicesRequest, logger: Logger = .current) async throws -> ListDevicesResponse {
         try await self.client.execute(
             operation: "ListDevices", 
             path: "/devices", 
@@ -393,7 +393,7 @@ public struct WorkSpacesThinClient: AWSService {
     public func listDevices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevicesResponse {
         let input = ListDevicesRequest(
             maxResults: maxResults, 
@@ -405,7 +405,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Returns a list of environments.
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsResponse {
+    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = .current) async throws -> ListEnvironmentsResponse {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/environments", 
@@ -426,7 +426,7 @@ public struct WorkSpacesThinClient: AWSService {
     public func listEnvironments(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsResponse {
         let input = ListEnvironmentsRequest(
             maxResults: maxResults, 
@@ -438,7 +438,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Returns a list of software sets.
     @Sendable
     @inlinable
-    public func listSoftwareSets(_ input: ListSoftwareSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSoftwareSetsResponse {
+    public func listSoftwareSets(_ input: ListSoftwareSetsRequest, logger: Logger = .current) async throws -> ListSoftwareSetsResponse {
         try await self.client.execute(
             operation: "ListSoftwareSets", 
             path: "/softwaresets", 
@@ -459,7 +459,7 @@ public struct WorkSpacesThinClient: AWSService {
     public func listSoftwareSets(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSoftwareSetsResponse {
         let input = ListSoftwareSetsRequest(
             maxResults: maxResults, 
@@ -471,7 +471,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Returns a list of tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -490,7 +490,7 @@ public struct WorkSpacesThinClient: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -501,7 +501,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -522,7 +522,7 @@ public struct WorkSpacesThinClient: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -534,7 +534,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Removes a tag or tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -555,7 +555,7 @@ public struct WorkSpacesThinClient: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -567,7 +567,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Updates a thin client device.
     @Sendable
     @inlinable
-    public func updateDevice(_ input: UpdateDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeviceResponse {
+    public func updateDevice(_ input: UpdateDeviceRequest, logger: Logger = .current) async throws -> UpdateDeviceResponse {
         try await self.client.execute(
             operation: "UpdateDevice", 
             path: "/devices/{id}", 
@@ -592,7 +592,7 @@ public struct WorkSpacesThinClient: AWSService {
         id: String,
         name: String? = nil,
         softwareSetUpdateSchedule: SoftwareSetUpdateSchedule? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDeviceResponse {
         let input = UpdateDeviceRequest(
             desiredSoftwareSetId: desiredSoftwareSetId, 
@@ -606,7 +606,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Updates an environment.
     @Sendable
     @inlinable
-    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentResponse {
+    public func updateEnvironment(_ input: UpdateEnvironmentRequest, logger: Logger = .current) async throws -> UpdateEnvironmentResponse {
         try await self.client.execute(
             operation: "UpdateEnvironment", 
             path: "/environments/{id}", 
@@ -641,7 +641,7 @@ public struct WorkSpacesThinClient: AWSService {
         name: String? = nil,
         softwareSetUpdateMode: SoftwareSetUpdateMode? = nil,
         softwareSetUpdateSchedule: SoftwareSetUpdateSchedule? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentResponse {
         let input = UpdateEnvironmentRequest(
             desiredSoftwareSetId: desiredSoftwareSetId, 
@@ -660,7 +660,7 @@ public struct WorkSpacesThinClient: AWSService {
     /// Updates a software set.
     @Sendable
     @inlinable
-    public func updateSoftwareSet(_ input: UpdateSoftwareSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSoftwareSetResponse {
+    public func updateSoftwareSet(_ input: UpdateSoftwareSetRequest, logger: Logger = .current) async throws -> UpdateSoftwareSetResponse {
         try await self.client.execute(
             operation: "UpdateSoftwareSet", 
             path: "/softwaresets/{id}", 
@@ -681,7 +681,7 @@ public struct WorkSpacesThinClient: AWSService {
     public func updateSoftwareSet(
         id: String,
         validationStatus: SoftwareSetValidationStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSoftwareSetResponse {
         let input = UpdateSoftwareSetRequest(
             id: id, 
@@ -712,7 +712,7 @@ extension WorkSpacesThinClient {
     @inlinable
     public func listDevicesPaginator(
         _ input: ListDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevicesRequest, ListDevicesResponse> {
         return .init(
             input: input,
@@ -730,7 +730,7 @@ extension WorkSpacesThinClient {
     @inlinable
     public func listDevicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevicesRequest, ListDevicesResponse> {
         let input = ListDevicesRequest(
             maxResults: maxResults
@@ -746,7 +746,7 @@ extension WorkSpacesThinClient {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         return .init(
             input: input,
@@ -764,7 +764,7 @@ extension WorkSpacesThinClient {
     @inlinable
     public func listEnvironmentsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         let input = ListEnvironmentsRequest(
             maxResults: maxResults
@@ -780,7 +780,7 @@ extension WorkSpacesThinClient {
     @inlinable
     public func listSoftwareSetsPaginator(
         _ input: ListSoftwareSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSoftwareSetsRequest, ListSoftwareSetsResponse> {
         return .init(
             input: input,
@@ -798,7 +798,7 @@ extension WorkSpacesThinClient {
     @inlinable
     public func listSoftwareSetsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSoftwareSetsRequest, ListSoftwareSetsResponse> {
         let input = ListSoftwareSetsRequest(
             maxResults: maxResults

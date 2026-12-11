@@ -125,7 +125,7 @@ public struct CloudTrailData: AWSService {
     /// Ingests your application events into CloudTrail Lake. A required parameter, auditEvents, accepts the JSON records (also called payload) of events that you want CloudTrail to ingest. You can add up to 100 of these events (or up to 1 MB) per PutAuditEvents request.
     @Sendable
     @inlinable
-    public func putAuditEvents(_ input: PutAuditEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAuditEventsResponse {
+    public func putAuditEvents(_ input: PutAuditEventsRequest, logger: Logger = .current) async throws -> PutAuditEventsResponse {
         try await self.client.execute(
             operation: "PutAuditEvents", 
             path: "/PutAuditEvents", 
@@ -147,7 +147,7 @@ public struct CloudTrailData: AWSService {
         auditEvents: [AuditEvent],
         channelArn: String,
         externalId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAuditEventsResponse {
         let input = PutAuditEventsRequest(
             auditEvents: auditEvents, 

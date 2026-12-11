@@ -135,7 +135,7 @@ public struct GeoMaps: AWSService {
     ///  GetGlyphs returns the map's glyphs. For more information, see Style labels with glyphs in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func getGlyphs(_ input: GetGlyphsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlyphsResponse {
+    public func getGlyphs(_ input: GetGlyphsRequest, logger: Logger = .current) async throws -> GetGlyphsResponse {
         try await self.client.execute(
             operation: "GetGlyphs", 
             path: "/v2/glyphs/{FontStack}/{FontUnicodeRange}", 
@@ -155,7 +155,7 @@ public struct GeoMaps: AWSService {
     public func getGlyphs(
         fontStack: String,
         fontUnicodeRange: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGlyphsResponse {
         let input = GetGlyphsRequest(
             fontStack: fontStack, 
@@ -167,7 +167,7 @@ public struct GeoMaps: AWSService {
     ///  GetSprites returns the map's sprites. For more information, see Style iconography with sprites in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func getSprites(_ input: GetSpritesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSpritesResponse {
+    public func getSprites(_ input: GetSpritesRequest, logger: Logger = .current) async throws -> GetSpritesResponse {
         try await self.client.execute(
             operation: "GetSprites", 
             path: "/v2/styles/{Style}/{ColorScheme}/{Variant}/sprites/{FileName}", 
@@ -191,7 +191,7 @@ public struct GeoMaps: AWSService {
         fileName: String,
         style: MapStyle,
         variant: Variant,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSpritesResponse {
         let input = GetSpritesRequest(
             colorScheme: colorScheme, 
@@ -205,7 +205,7 @@ public struct GeoMaps: AWSService {
     ///  GetStaticMap provides high-quality static map images with customizable options. You can modify the map's appearance and overlay additional information. It's an ideal solution for applications requiring tailored static map snapshots. Not supported in ap-southeast-1 and ap-southeast-5 regions for GrabMaps customers. For more information, see the following topics in the Amazon Location Service Developer Guide:    Static maps     Customize static maps     Overlay on the static map
     @Sendable
     @inlinable
-    public func getStaticMap(_ input: GetStaticMapRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStaticMapResponse {
+    public func getStaticMap(_ input: GetStaticMapRequest, logger: Logger = .current) async throws -> GetStaticMapResponse {
         try await self.client.execute(
             operation: "GetStaticMap", 
             path: "/v2/static/{FileName}", 
@@ -261,7 +261,7 @@ public struct GeoMaps: AWSService {
         style: StaticMapStyle? = nil,
         width: Int,
         zoom: Float? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStaticMapResponse {
         let input = GetStaticMapRequest(
             boundedPositions: boundedPositions, 
@@ -291,7 +291,7 @@ public struct GeoMaps: AWSService {
     ///  GetStyleDescriptor returns information about the style. For more information, see Style dynamic maps in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func getStyleDescriptor(_ input: GetStyleDescriptorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStyleDescriptorResponse {
+    public func getStyleDescriptor(_ input: GetStyleDescriptorRequest, logger: Logger = .current) async throws -> GetStyleDescriptorResponse {
         try await self.client.execute(
             operation: "GetStyleDescriptor", 
             path: "/v2/styles/{Style}/descriptor", 
@@ -329,7 +329,7 @@ public struct GeoMaps: AWSService {
         terrain: Terrain? = nil,
         traffic: Traffic? = nil,
         travelModes: [TravelMode]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStyleDescriptorResponse {
         let input = GetStyleDescriptorRequest(
             buildings: buildings, 
@@ -350,7 +350,7 @@ public struct GeoMaps: AWSService {
     ///  GetTile returns a tile. Map tiles are used by clients to render a map. They're addressed using a grid arrangement with an X coordinate, Y coordinate, and Z (zoom) level. For more information, see Tiles in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func getTile(_ input: GetTileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTileResponse {
+    public func getTile(_ input: GetTileRequest, logger: Logger = .current) async throws -> GetTileResponse {
         try await self.client.execute(
             operation: "GetTile", 
             path: "/v2/tiles/{Tileset}/{Z}/{X}/{Y}", 
@@ -378,7 +378,7 @@ public struct GeoMaps: AWSService {
         x: String,
         y: String,
         z: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTileResponse {
         let input = GetTileRequest(
             additionalFeatures: additionalFeatures, 

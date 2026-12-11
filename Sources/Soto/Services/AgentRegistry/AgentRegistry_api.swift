@@ -120,7 +120,7 @@ public struct AgentRegistry: AWSService {
     ///  Retrieves multiple discoverable registry records by ID from a single registry. Records that cannot be retrieved are reported individually in the errors list rather than failing the entire request.
     @Sendable
     @inlinable
-    public func batchGetDiscoverableRegistryRecord(_ input: BatchGetDiscoverableRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDiscoverableRegistryRecordResponse {
+    public func batchGetDiscoverableRegistryRecord(_ input: BatchGetDiscoverableRegistryRecordRequest, logger: Logger = .current) async throws -> BatchGetDiscoverableRegistryRecordResponse {
         try await self.client.execute(
             operation: "BatchGetDiscoverableRegistryRecord", 
             path: "/discoverable-records-batch", 
@@ -138,7 +138,7 @@ public struct AgentRegistry: AWSService {
     @inlinable
     public func batchGetDiscoverableRegistryRecord(
         entries: [RegistryRecordsEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDiscoverableRegistryRecordResponse {
         let input = BatchGetDiscoverableRegistryRecordRequest(
             entries: entries
@@ -149,7 +149,7 @@ public struct AgentRegistry: AWSService {
     ///  Lists the discoverable registry records in a registry. You can optionally filter and paginate the results.
     @Sendable
     @inlinable
-    public func listDiscoverableRegistryRecords(_ input: ListDiscoverableRegistryRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDiscoverableRegistryRecordsResponse {
+    public func listDiscoverableRegistryRecords(_ input: ListDiscoverableRegistryRecordsRequest, logger: Logger = .current) async throws -> ListDiscoverableRegistryRecordsResponse {
         try await self.client.execute(
             operation: "ListDiscoverableRegistryRecords", 
             path: "/registries/{registryId}/discoverable-records-list", 
@@ -173,7 +173,7 @@ public struct AgentRegistry: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDiscoverableRegistryRecordsResponse {
         let input = ListDiscoverableRegistryRecordsRequest(
             filters: filters, 
@@ -187,7 +187,7 @@ public struct AgentRegistry: AWSService {
     ///  Searches the discoverable registry records in a registry using a natural language query. Returns metadata for the matching records ordered by relevance.
     @Sendable
     @inlinable
-    public func searchDiscoverableRegistryRecords(_ input: SearchDiscoverableRegistryRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchDiscoverableRegistryRecordsResponse {
+    public func searchDiscoverableRegistryRecords(_ input: SearchDiscoverableRegistryRecordsRequest, logger: Logger = .current) async throws -> SearchDiscoverableRegistryRecordsResponse {
         try await self.client.execute(
             operation: "SearchDiscoverableRegistryRecords", 
             path: "/discoverable-records-search", 
@@ -211,7 +211,7 @@ public struct AgentRegistry: AWSService {
         maxResults: Int? = nil,
         registryIds: [String],
         searchQuery: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchDiscoverableRegistryRecordsResponse {
         let input = SearchDiscoverableRegistryRecordsRequest(
             filters: filters, 
@@ -244,7 +244,7 @@ extension AgentRegistry {
     @inlinable
     public func listDiscoverableRegistryRecordsPaginator(
         _ input: ListDiscoverableRegistryRecordsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDiscoverableRegistryRecordsRequest, ListDiscoverableRegistryRecordsResponse> {
         return .init(
             input: input,
@@ -266,7 +266,7 @@ extension AgentRegistry {
         filters: [RegistryRecordFilter]? = nil,
         maxResults: Int? = nil,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDiscoverableRegistryRecordsRequest, ListDiscoverableRegistryRecordsResponse> {
         let input = ListDiscoverableRegistryRecordsRequest(
             filters: filters, 

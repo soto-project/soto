@@ -128,7 +128,7 @@ public struct IdentityStore: AWSService {
     /// Creates a group within the specified identity store.
     @Sendable
     @inlinable
-    public func createGroup(_ input: CreateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupResponse {
+    public func createGroup(_ input: CreateGroupRequest, logger: Logger = .current) async throws -> CreateGroupResponse {
         try await self.client.execute(
             operation: "CreateGroup", 
             path: "/", 
@@ -150,7 +150,7 @@ public struct IdentityStore: AWSService {
         description: String? = nil,
         displayName: String? = nil,
         identityStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupResponse {
         let input = CreateGroupRequest(
             description: description, 
@@ -163,7 +163,7 @@ public struct IdentityStore: AWSService {
     /// Creates a relationship between a member and a group. The following identifiers must be specified: GroupId, IdentityStoreId, and MemberId.
     @Sendable
     @inlinable
-    public func createGroupMembership(_ input: CreateGroupMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupMembershipResponse {
+    public func createGroupMembership(_ input: CreateGroupMembershipRequest, logger: Logger = .current) async throws -> CreateGroupMembershipResponse {
         try await self.client.execute(
             operation: "CreateGroupMembership", 
             path: "/", 
@@ -185,7 +185,7 @@ public struct IdentityStore: AWSService {
         groupId: String,
         identityStoreId: String,
         memberId: MemberId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupMembershipResponse {
         let input = CreateGroupMembershipRequest(
             groupId: groupId, 
@@ -198,7 +198,7 @@ public struct IdentityStore: AWSService {
     /// Creates a user within the specified identity store.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/", 
@@ -252,7 +252,7 @@ public struct IdentityStore: AWSService {
         userName: String? = nil,
         userType: String? = nil,
         website: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             addresses: addresses, 
@@ -281,7 +281,7 @@ public struct IdentityStore: AWSService {
     /// Delete a group within an identity store given GroupId.
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupResponse {
+    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = .current) async throws -> DeleteGroupResponse {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/", 
@@ -301,7 +301,7 @@ public struct IdentityStore: AWSService {
     public func deleteGroup(
         groupId: String,
         identityStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupResponse {
         let input = DeleteGroupRequest(
             groupId: groupId, 
@@ -313,7 +313,7 @@ public struct IdentityStore: AWSService {
     /// Delete a membership within a group given MembershipId.
     @Sendable
     @inlinable
-    public func deleteGroupMembership(_ input: DeleteGroupMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupMembershipResponse {
+    public func deleteGroupMembership(_ input: DeleteGroupMembershipRequest, logger: Logger = .current) async throws -> DeleteGroupMembershipResponse {
         try await self.client.execute(
             operation: "DeleteGroupMembership", 
             path: "/", 
@@ -333,7 +333,7 @@ public struct IdentityStore: AWSService {
     public func deleteGroupMembership(
         identityStoreId: String,
         membershipId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupMembershipResponse {
         let input = DeleteGroupMembershipRequest(
             identityStoreId: identityStoreId, 
@@ -345,7 +345,7 @@ public struct IdentityStore: AWSService {
     /// Deletes a user within an identity store given UserId.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserResponse {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws -> DeleteUserResponse {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/", 
@@ -365,7 +365,7 @@ public struct IdentityStore: AWSService {
     public func deleteUser(
         identityStoreId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserResponse {
         let input = DeleteUserRequest(
             identityStoreId: identityStoreId, 
@@ -377,7 +377,7 @@ public struct IdentityStore: AWSService {
     /// Retrieves the group metadata and attributes from GroupId in an identity store.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func describeGroup(_ input: DescribeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGroupResponse {
+    public func describeGroup(_ input: DescribeGroupRequest, logger: Logger = .current) async throws -> DescribeGroupResponse {
         try await self.client.execute(
             operation: "DescribeGroup", 
             path: "/", 
@@ -397,7 +397,7 @@ public struct IdentityStore: AWSService {
     public func describeGroup(
         groupId: String,
         identityStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGroupResponse {
         let input = DescribeGroupRequest(
             groupId: groupId, 
@@ -409,7 +409,7 @@ public struct IdentityStore: AWSService {
     /// Retrieves membership metadata and attributes from MembershipId in an identity store.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func describeGroupMembership(_ input: DescribeGroupMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGroupMembershipResponse {
+    public func describeGroupMembership(_ input: DescribeGroupMembershipRequest, logger: Logger = .current) async throws -> DescribeGroupMembershipResponse {
         try await self.client.execute(
             operation: "DescribeGroupMembership", 
             path: "/", 
@@ -429,7 +429,7 @@ public struct IdentityStore: AWSService {
     public func describeGroupMembership(
         identityStoreId: String,
         membershipId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGroupMembershipResponse {
         let input = DescribeGroupMembershipRequest(
             identityStoreId: identityStoreId, 
@@ -441,7 +441,7 @@ public struct IdentityStore: AWSService {
     /// Retrieves the user metadata and attributes from the UserId in an identity store.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func describeUser(_ input: DescribeUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserResponse {
+    public func describeUser(_ input: DescribeUserRequest, logger: Logger = .current) async throws -> DescribeUserResponse {
         try await self.client.execute(
             operation: "DescribeUser", 
             path: "/", 
@@ -463,7 +463,7 @@ public struct IdentityStore: AWSService {
         extensions: [String]? = nil,
         identityStoreId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserResponse {
         let input = DescribeUserRequest(
             extensions: extensions, 
@@ -476,7 +476,7 @@ public struct IdentityStore: AWSService {
     /// Retrieves GroupId in an identity store.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func getGroupId(_ input: GetGroupIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupIdResponse {
+    public func getGroupId(_ input: GetGroupIdRequest, logger: Logger = .current) async throws -> GetGroupIdResponse {
         try await self.client.execute(
             operation: "GetGroupId", 
             path: "/", 
@@ -496,7 +496,7 @@ public struct IdentityStore: AWSService {
     public func getGroupId(
         alternateIdentifier: AlternateIdentifier,
         identityStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupIdResponse {
         let input = GetGroupIdRequest(
             alternateIdentifier: alternateIdentifier, 
@@ -508,7 +508,7 @@ public struct IdentityStore: AWSService {
     /// Retrieves the MembershipId in an identity store.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func getGroupMembershipId(_ input: GetGroupMembershipIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupMembershipIdResponse {
+    public func getGroupMembershipId(_ input: GetGroupMembershipIdRequest, logger: Logger = .current) async throws -> GetGroupMembershipIdResponse {
         try await self.client.execute(
             operation: "GetGroupMembershipId", 
             path: "/", 
@@ -530,7 +530,7 @@ public struct IdentityStore: AWSService {
         groupId: String,
         identityStoreId: String,
         memberId: MemberId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupMembershipIdResponse {
         let input = GetGroupMembershipIdRequest(
             groupId: groupId, 
@@ -543,7 +543,7 @@ public struct IdentityStore: AWSService {
     /// Retrieves the UserId in an identity store.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func getUserId(_ input: GetUserIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserIdResponse {
+    public func getUserId(_ input: GetUserIdRequest, logger: Logger = .current) async throws -> GetUserIdResponse {
         try await self.client.execute(
             operation: "GetUserId", 
             path: "/", 
@@ -563,7 +563,7 @@ public struct IdentityStore: AWSService {
     public func getUserId(
         alternateIdentifier: AlternateIdentifier,
         identityStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserIdResponse {
         let input = GetUserIdRequest(
             alternateIdentifier: alternateIdentifier, 
@@ -575,7 +575,7 @@ public struct IdentityStore: AWSService {
     /// Checks the user's membership in all requested groups and returns if the member exists in all queried groups.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func isMemberInGroups(_ input: IsMemberInGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IsMemberInGroupsResponse {
+    public func isMemberInGroups(_ input: IsMemberInGroupsRequest, logger: Logger = .current) async throws -> IsMemberInGroupsResponse {
         try await self.client.execute(
             operation: "IsMemberInGroups", 
             path: "/", 
@@ -597,7 +597,7 @@ public struct IdentityStore: AWSService {
         groupIds: [String],
         identityStoreId: String,
         memberId: MemberId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IsMemberInGroupsResponse {
         let input = IsMemberInGroupsRequest(
             groupIds: groupIds, 
@@ -610,7 +610,7 @@ public struct IdentityStore: AWSService {
     /// For the specified group in the specified identity store, returns the list of all  GroupMembership objects and returns results in paginated form.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func listGroupMemberships(_ input: ListGroupMembershipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupMembershipsResponse {
+    public func listGroupMemberships(_ input: ListGroupMembershipsRequest, logger: Logger = .current) async throws -> ListGroupMembershipsResponse {
         try await self.client.execute(
             operation: "ListGroupMemberships", 
             path: "/", 
@@ -634,7 +634,7 @@ public struct IdentityStore: AWSService {
         identityStoreId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupMembershipsResponse {
         let input = ListGroupMembershipsRequest(
             groupId: groupId, 
@@ -648,7 +648,7 @@ public struct IdentityStore: AWSService {
     /// For the specified member in the specified identity store, returns the list of all  GroupMembership objects and returns results in paginated form.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func listGroupMembershipsForMember(_ input: ListGroupMembershipsForMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupMembershipsForMemberResponse {
+    public func listGroupMembershipsForMember(_ input: ListGroupMembershipsForMemberRequest, logger: Logger = .current) async throws -> ListGroupMembershipsForMemberResponse {
         try await self.client.execute(
             operation: "ListGroupMembershipsForMember", 
             path: "/", 
@@ -672,7 +672,7 @@ public struct IdentityStore: AWSService {
         maxResults: Int? = nil,
         memberId: MemberId,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupMembershipsForMemberResponse {
         let input = ListGroupMembershipsForMemberRequest(
             identityStoreId: identityStoreId, 
@@ -686,7 +686,7 @@ public struct IdentityStore: AWSService {
     /// Lists all groups in the identity store. Returns a paginated list of complete Group objects. Filtering for a Group by the DisplayName attribute is deprecated. Instead, use the GetGroupId API action.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func listGroups(_ input: ListGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsResponse {
+    public func listGroups(_ input: ListGroupsRequest, logger: Logger = .current) async throws -> ListGroupsResponse {
         try await self.client.execute(
             operation: "ListGroups", 
             path: "/", 
@@ -708,7 +708,7 @@ public struct IdentityStore: AWSService {
         identityStoreId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsResponse {
         let input = ListGroupsRequest(
             identityStoreId: identityStoreId, 
@@ -721,7 +721,7 @@ public struct IdentityStore: AWSService {
     /// Lists all users in the identity store. Returns a paginated list of complete User objects. Filtering for a User by the UserName attribute is deprecated. Instead, use the GetUserId API action.  If you have access to a member account, you can use this API operation from the member account. For more information, see Limiting access to the identity store from member accounts in the  IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/", 
@@ -745,7 +745,7 @@ public struct IdentityStore: AWSService {
         identityStoreId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             extensions: extensions, 
@@ -759,7 +759,7 @@ public struct IdentityStore: AWSService {
     /// Updates the specified group metadata and attributes in the specified identity store.
     @Sendable
     @inlinable
-    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupResponse {
+    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = .current) async throws -> UpdateGroupResponse {
         try await self.client.execute(
             operation: "UpdateGroup", 
             path: "/", 
@@ -781,7 +781,7 @@ public struct IdentityStore: AWSService {
         groupId: String,
         identityStoreId: String,
         operations: [AttributeOperation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGroupResponse {
         let input = UpdateGroupRequest(
             groupId: groupId, 
@@ -794,7 +794,7 @@ public struct IdentityStore: AWSService {
     /// Updates the specified user metadata and attributes in the specified identity store.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/", 
@@ -816,7 +816,7 @@ public struct IdentityStore: AWSService {
         identityStoreId: String,
         operations: [AttributeOperation],
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             identityStoreId: identityStoreId, 
@@ -848,7 +848,7 @@ extension IdentityStore {
     @inlinable
     public func listGroupMembershipsPaginator(
         _ input: ListGroupMembershipsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupMembershipsRequest, ListGroupMembershipsResponse> {
         return .init(
             input: input,
@@ -870,7 +870,7 @@ extension IdentityStore {
         groupId: String,
         identityStoreId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupMembershipsRequest, ListGroupMembershipsResponse> {
         let input = ListGroupMembershipsRequest(
             groupId: groupId, 
@@ -888,7 +888,7 @@ extension IdentityStore {
     @inlinable
     public func listGroupMembershipsForMemberPaginator(
         _ input: ListGroupMembershipsForMemberRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupMembershipsForMemberRequest, ListGroupMembershipsForMemberResponse> {
         return .init(
             input: input,
@@ -910,7 +910,7 @@ extension IdentityStore {
         identityStoreId: String,
         maxResults: Int? = nil,
         memberId: MemberId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupMembershipsForMemberRequest, ListGroupMembershipsForMemberResponse> {
         let input = ListGroupMembershipsForMemberRequest(
             identityStoreId: identityStoreId, 
@@ -928,7 +928,7 @@ extension IdentityStore {
     @inlinable
     public func listGroupsPaginator(
         _ input: ListGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         return .init(
             input: input,
@@ -948,7 +948,7 @@ extension IdentityStore {
     public func listGroupsPaginator(
         identityStoreId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         let input = ListGroupsRequest(
             identityStoreId: identityStoreId, 
@@ -965,7 +965,7 @@ extension IdentityStore {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -987,7 +987,7 @@ extension IdentityStore {
         extensions: [String]? = nil,
         identityStoreId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             extensions: extensions, 

@@ -131,7 +131,7 @@ public struct ComprehendMedical: AWSService {
     /// Gets the properties associated with a medical entities detection job. Use this operation to get the status of a detection job.
     @Sendable
     @inlinable
-    public func describeEntitiesDetectionV2Job(_ input: DescribeEntitiesDetectionV2JobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntitiesDetectionV2JobResponse {
+    public func describeEntitiesDetectionV2Job(_ input: DescribeEntitiesDetectionV2JobRequest, logger: Logger = .current) async throws -> DescribeEntitiesDetectionV2JobResponse {
         try await self.client.execute(
             operation: "DescribeEntitiesDetectionV2Job", 
             path: "/", 
@@ -149,7 +149,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func describeEntitiesDetectionV2Job(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEntitiesDetectionV2JobResponse {
         let input = DescribeEntitiesDetectionV2JobRequest(
             jobId: jobId
@@ -160,7 +160,7 @@ public struct ComprehendMedical: AWSService {
     /// Gets the properties associated with an InferICD10CM job. Use this operation to get the status of an inference job.
     @Sendable
     @inlinable
-    public func describeICD10CMInferenceJob(_ input: DescribeICD10CMInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeICD10CMInferenceJobResponse {
+    public func describeICD10CMInferenceJob(_ input: DescribeICD10CMInferenceJobRequest, logger: Logger = .current) async throws -> DescribeICD10CMInferenceJobResponse {
         try await self.client.execute(
             operation: "DescribeICD10CMInferenceJob", 
             path: "/", 
@@ -178,7 +178,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func describeICD10CMInferenceJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeICD10CMInferenceJobResponse {
         let input = DescribeICD10CMInferenceJobRequest(
             jobId: jobId
@@ -189,7 +189,7 @@ public struct ComprehendMedical: AWSService {
     /// Gets the properties associated with a protected health information (PHI) detection job. Use this operation to get the status of a detection job.
     @Sendable
     @inlinable
-    public func describePHIDetectionJob(_ input: DescribePHIDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePHIDetectionJobResponse {
+    public func describePHIDetectionJob(_ input: DescribePHIDetectionJobRequest, logger: Logger = .current) async throws -> DescribePHIDetectionJobResponse {
         try await self.client.execute(
             operation: "DescribePHIDetectionJob", 
             path: "/", 
@@ -207,7 +207,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func describePHIDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePHIDetectionJobResponse {
         let input = DescribePHIDetectionJobRequest(
             jobId: jobId
@@ -218,7 +218,7 @@ public struct ComprehendMedical: AWSService {
     /// Gets the properties associated with an InferRxNorm job. Use this operation to get the status of an inference job.
     @Sendable
     @inlinable
-    public func describeRxNormInferenceJob(_ input: DescribeRxNormInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRxNormInferenceJobResponse {
+    public func describeRxNormInferenceJob(_ input: DescribeRxNormInferenceJobRequest, logger: Logger = .current) async throws -> DescribeRxNormInferenceJobResponse {
         try await self.client.execute(
             operation: "DescribeRxNormInferenceJob", 
             path: "/", 
@@ -236,7 +236,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func describeRxNormInferenceJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRxNormInferenceJobResponse {
         let input = DescribeRxNormInferenceJobRequest(
             jobId: jobId
@@ -247,7 +247,7 @@ public struct ComprehendMedical: AWSService {
     ///  Gets the properties associated with an InferSNOMEDCT job. Use this operation to get the status of an inference job.
     @Sendable
     @inlinable
-    public func describeSNOMEDCTInferenceJob(_ input: DescribeSNOMEDCTInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSNOMEDCTInferenceJobResponse {
+    public func describeSNOMEDCTInferenceJob(_ input: DescribeSNOMEDCTInferenceJobRequest, logger: Logger = .current) async throws -> DescribeSNOMEDCTInferenceJobResponse {
         try await self.client.execute(
             operation: "DescribeSNOMEDCTInferenceJob", 
             path: "/", 
@@ -265,7 +265,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func describeSNOMEDCTInferenceJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSNOMEDCTInferenceJobResponse {
         let input = DescribeSNOMEDCTInferenceJobRequest(
             jobId: jobId
@@ -277,7 +277,7 @@ public struct ComprehendMedical: AWSService {
     @available(*, deprecated, message: "This operation is deprecated, use DetectEntitiesV2 instead.")
     @Sendable
     @inlinable
-    public func detectEntities(_ input: DetectEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectEntitiesResponse {
+    public func detectEntities(_ input: DetectEntitiesRequest, logger: Logger = .current) async throws -> DetectEntitiesResponse {
         try await self.client.execute(
             operation: "DetectEntities", 
             path: "/", 
@@ -296,7 +296,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func detectEntities(
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectEntitiesResponse {
         let input = DetectEntitiesRequest(
             text: text
@@ -307,7 +307,7 @@ public struct ComprehendMedical: AWSService {
     /// Inspects the clinical text for a variety of medical entities and returns specific information about them such as entity category, location, and confidence score on that information. Amazon Comprehend Medical only detects medical entities in English language texts. The DetectEntitiesV2 operation replaces the DetectEntities operation. This new action uses a different model for determining the entities in your medical text and changes the way that some entities are returned in the output. You should use the DetectEntitiesV2 operation in all new applications.  The DetectEntitiesV2 operation returns the Acuity and Direction entities as attributes instead of types.
     @Sendable
     @inlinable
-    public func detectEntitiesV2(_ input: DetectEntitiesV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectEntitiesV2Response {
+    public func detectEntitiesV2(_ input: DetectEntitiesV2Request, logger: Logger = .current) async throws -> DetectEntitiesV2Response {
         try await self.client.execute(
             operation: "DetectEntitiesV2", 
             path: "/", 
@@ -325,7 +325,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func detectEntitiesV2(
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectEntitiesV2Response {
         let input = DetectEntitiesV2Request(
             text: text
@@ -336,7 +336,7 @@ public struct ComprehendMedical: AWSService {
     /// Inspects the clinical text for protected health information (PHI) entities and returns the entity category, location, and confidence score for each entity. Amazon Comprehend Medical only detects entities in English language texts.
     @Sendable
     @inlinable
-    public func detectPHI(_ input: DetectPHIRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectPHIResponse {
+    public func detectPHI(_ input: DetectPHIRequest, logger: Logger = .current) async throws -> DetectPHIResponse {
         try await self.client.execute(
             operation: "DetectPHI", 
             path: "/", 
@@ -354,7 +354,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func detectPHI(
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectPHIResponse {
         let input = DetectPHIRequest(
             text: text
@@ -365,7 +365,7 @@ public struct ComprehendMedical: AWSService {
     /// InferICD10CM detects medical conditions as entities listed in a patient record and links those entities to normalized concept identifiers in the ICD-10-CM knowledge base from the Centers for Disease Control. Amazon Comprehend Medical only detects medical entities in English language texts.
     @Sendable
     @inlinable
-    public func inferICD10CM(_ input: InferICD10CMRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InferICD10CMResponse {
+    public func inferICD10CM(_ input: InferICD10CMRequest, logger: Logger = .current) async throws -> InferICD10CMResponse {
         try await self.client.execute(
             operation: "InferICD10CM", 
             path: "/", 
@@ -383,7 +383,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func inferICD10CM(
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InferICD10CMResponse {
         let input = InferICD10CMRequest(
             text: text
@@ -394,7 +394,7 @@ public struct ComprehendMedical: AWSService {
     /// InferRxNorm detects medications as entities listed in a patient record and links to the normalized concept identifiers in the RxNorm database from the National Library of Medicine. Amazon Comprehend Medical only detects medical entities in English language texts.
     @Sendable
     @inlinable
-    public func inferRxNorm(_ input: InferRxNormRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InferRxNormResponse {
+    public func inferRxNorm(_ input: InferRxNormRequest, logger: Logger = .current) async throws -> InferRxNormResponse {
         try await self.client.execute(
             operation: "InferRxNorm", 
             path: "/", 
@@ -412,7 +412,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func inferRxNorm(
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InferRxNormResponse {
         let input = InferRxNormRequest(
             text: text
@@ -423,7 +423,7 @@ public struct ComprehendMedical: AWSService {
     ///  InferSNOMEDCT detects possible medical concepts as entities and links them to codes from the Systematized Nomenclature of Medicine, Clinical Terms (SNOMED-CT) ontology
     @Sendable
     @inlinable
-    public func inferSNOMEDCT(_ input: InferSNOMEDCTRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InferSNOMEDCTResponse {
+    public func inferSNOMEDCT(_ input: InferSNOMEDCTRequest, logger: Logger = .current) async throws -> InferSNOMEDCTResponse {
         try await self.client.execute(
             operation: "InferSNOMEDCT", 
             path: "/", 
@@ -441,7 +441,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func inferSNOMEDCT(
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InferSNOMEDCTResponse {
         let input = InferSNOMEDCTRequest(
             text: text
@@ -452,7 +452,7 @@ public struct ComprehendMedical: AWSService {
     /// Gets a list of medical entity detection jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listEntitiesDetectionV2Jobs(_ input: ListEntitiesDetectionV2JobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntitiesDetectionV2JobsResponse {
+    public func listEntitiesDetectionV2Jobs(_ input: ListEntitiesDetectionV2JobsRequest, logger: Logger = .current) async throws -> ListEntitiesDetectionV2JobsResponse {
         try await self.client.execute(
             operation: "ListEntitiesDetectionV2Jobs", 
             path: "/", 
@@ -474,7 +474,7 @@ public struct ComprehendMedical: AWSService {
         filter: ComprehendMedicalAsyncJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntitiesDetectionV2JobsResponse {
         let input = ListEntitiesDetectionV2JobsRequest(
             filter: filter, 
@@ -487,7 +487,7 @@ public struct ComprehendMedical: AWSService {
     /// Gets a list of InferICD10CM jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listICD10CMInferenceJobs(_ input: ListICD10CMInferenceJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListICD10CMInferenceJobsResponse {
+    public func listICD10CMInferenceJobs(_ input: ListICD10CMInferenceJobsRequest, logger: Logger = .current) async throws -> ListICD10CMInferenceJobsResponse {
         try await self.client.execute(
             operation: "ListICD10CMInferenceJobs", 
             path: "/", 
@@ -509,7 +509,7 @@ public struct ComprehendMedical: AWSService {
         filter: ComprehendMedicalAsyncJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListICD10CMInferenceJobsResponse {
         let input = ListICD10CMInferenceJobsRequest(
             filter: filter, 
@@ -522,7 +522,7 @@ public struct ComprehendMedical: AWSService {
     /// Gets a list of protected health information (PHI) detection jobs you have submitted.
     @Sendable
     @inlinable
-    public func listPHIDetectionJobs(_ input: ListPHIDetectionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPHIDetectionJobsResponse {
+    public func listPHIDetectionJobs(_ input: ListPHIDetectionJobsRequest, logger: Logger = .current) async throws -> ListPHIDetectionJobsResponse {
         try await self.client.execute(
             operation: "ListPHIDetectionJobs", 
             path: "/", 
@@ -544,7 +544,7 @@ public struct ComprehendMedical: AWSService {
         filter: ComprehendMedicalAsyncJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPHIDetectionJobsResponse {
         let input = ListPHIDetectionJobsRequest(
             filter: filter, 
@@ -557,7 +557,7 @@ public struct ComprehendMedical: AWSService {
     /// Gets a list of InferRxNorm jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listRxNormInferenceJobs(_ input: ListRxNormInferenceJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRxNormInferenceJobsResponse {
+    public func listRxNormInferenceJobs(_ input: ListRxNormInferenceJobsRequest, logger: Logger = .current) async throws -> ListRxNormInferenceJobsResponse {
         try await self.client.execute(
             operation: "ListRxNormInferenceJobs", 
             path: "/", 
@@ -579,7 +579,7 @@ public struct ComprehendMedical: AWSService {
         filter: ComprehendMedicalAsyncJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRxNormInferenceJobsResponse {
         let input = ListRxNormInferenceJobsRequest(
             filter: filter, 
@@ -592,7 +592,7 @@ public struct ComprehendMedical: AWSService {
     ///  Gets a list of InferSNOMEDCT jobs a user has submitted.
     @Sendable
     @inlinable
-    public func listSNOMEDCTInferenceJobs(_ input: ListSNOMEDCTInferenceJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSNOMEDCTInferenceJobsResponse {
+    public func listSNOMEDCTInferenceJobs(_ input: ListSNOMEDCTInferenceJobsRequest, logger: Logger = .current) async throws -> ListSNOMEDCTInferenceJobsResponse {
         try await self.client.execute(
             operation: "ListSNOMEDCTInferenceJobs", 
             path: "/", 
@@ -614,7 +614,7 @@ public struct ComprehendMedical: AWSService {
         filter: ComprehendMedicalAsyncJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSNOMEDCTInferenceJobsResponse {
         let input = ListSNOMEDCTInferenceJobsRequest(
             filter: filter, 
@@ -627,7 +627,7 @@ public struct ComprehendMedical: AWSService {
     /// Starts an asynchronous medical entity detection job for a collection of documents. Use the DescribeEntitiesDetectionV2Job operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startEntitiesDetectionV2Job(_ input: StartEntitiesDetectionV2JobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartEntitiesDetectionV2JobResponse {
+    public func startEntitiesDetectionV2Job(_ input: StartEntitiesDetectionV2JobRequest, logger: Logger = .current) async throws -> StartEntitiesDetectionV2JobResponse {
         try await self.client.execute(
             operation: "StartEntitiesDetectionV2Job", 
             path: "/", 
@@ -657,7 +657,7 @@ public struct ComprehendMedical: AWSService {
         kmsKey: String? = nil,
         languageCode: LanguageCode,
         outputDataConfig: OutputDataConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartEntitiesDetectionV2JobResponse {
         let input = StartEntitiesDetectionV2JobRequest(
             clientRequestToken: clientRequestToken, 
@@ -674,7 +674,7 @@ public struct ComprehendMedical: AWSService {
     /// Starts an asynchronous job to detect medical conditions and link them to the ICD-10-CM ontology. Use the DescribeICD10CMInferenceJob operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startICD10CMInferenceJob(_ input: StartICD10CMInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartICD10CMInferenceJobResponse {
+    public func startICD10CMInferenceJob(_ input: StartICD10CMInferenceJobRequest, logger: Logger = .current) async throws -> StartICD10CMInferenceJobResponse {
         try await self.client.execute(
             operation: "StartICD10CMInferenceJob", 
             path: "/", 
@@ -704,7 +704,7 @@ public struct ComprehendMedical: AWSService {
         kmsKey: String? = nil,
         languageCode: LanguageCode,
         outputDataConfig: OutputDataConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartICD10CMInferenceJobResponse {
         let input = StartICD10CMInferenceJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -721,7 +721,7 @@ public struct ComprehendMedical: AWSService {
     /// Starts an asynchronous job to detect protected health information (PHI). Use the DescribePHIDetectionJob operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startPHIDetectionJob(_ input: StartPHIDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPHIDetectionJobResponse {
+    public func startPHIDetectionJob(_ input: StartPHIDetectionJobRequest, logger: Logger = .current) async throws -> StartPHIDetectionJobResponse {
         try await self.client.execute(
             operation: "StartPHIDetectionJob", 
             path: "/", 
@@ -751,7 +751,7 @@ public struct ComprehendMedical: AWSService {
         kmsKey: String? = nil,
         languageCode: LanguageCode,
         outputDataConfig: OutputDataConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPHIDetectionJobResponse {
         let input = StartPHIDetectionJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -768,7 +768,7 @@ public struct ComprehendMedical: AWSService {
     /// Starts an asynchronous job to detect medication entities and link them to the RxNorm ontology. Use the DescribeRxNormInferenceJob operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startRxNormInferenceJob(_ input: StartRxNormInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRxNormInferenceJobResponse {
+    public func startRxNormInferenceJob(_ input: StartRxNormInferenceJobRequest, logger: Logger = .current) async throws -> StartRxNormInferenceJobResponse {
         try await self.client.execute(
             operation: "StartRxNormInferenceJob", 
             path: "/", 
@@ -798,7 +798,7 @@ public struct ComprehendMedical: AWSService {
         kmsKey: String? = nil,
         languageCode: LanguageCode,
         outputDataConfig: OutputDataConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRxNormInferenceJobResponse {
         let input = StartRxNormInferenceJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -815,7 +815,7 @@ public struct ComprehendMedical: AWSService {
     ///  Starts an asynchronous job to detect medical concepts and link them to the SNOMED-CT ontology. Use the DescribeSNOMEDCTInferenceJob operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startSNOMEDCTInferenceJob(_ input: StartSNOMEDCTInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSNOMEDCTInferenceJobResponse {
+    public func startSNOMEDCTInferenceJob(_ input: StartSNOMEDCTInferenceJobRequest, logger: Logger = .current) async throws -> StartSNOMEDCTInferenceJobResponse {
         try await self.client.execute(
             operation: "StartSNOMEDCTInferenceJob", 
             path: "/", 
@@ -845,7 +845,7 @@ public struct ComprehendMedical: AWSService {
         kmsKey: String? = nil,
         languageCode: LanguageCode,
         outputDataConfig: OutputDataConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSNOMEDCTInferenceJobResponse {
         let input = StartSNOMEDCTInferenceJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -862,7 +862,7 @@ public struct ComprehendMedical: AWSService {
     /// Stops a medical entities detection job in progress.
     @Sendable
     @inlinable
-    public func stopEntitiesDetectionV2Job(_ input: StopEntitiesDetectionV2JobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopEntitiesDetectionV2JobResponse {
+    public func stopEntitiesDetectionV2Job(_ input: StopEntitiesDetectionV2JobRequest, logger: Logger = .current) async throws -> StopEntitiesDetectionV2JobResponse {
         try await self.client.execute(
             operation: "StopEntitiesDetectionV2Job", 
             path: "/", 
@@ -880,7 +880,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func stopEntitiesDetectionV2Job(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopEntitiesDetectionV2JobResponse {
         let input = StopEntitiesDetectionV2JobRequest(
             jobId: jobId
@@ -891,7 +891,7 @@ public struct ComprehendMedical: AWSService {
     /// Stops an InferICD10CM inference job in progress.
     @Sendable
     @inlinable
-    public func stopICD10CMInferenceJob(_ input: StopICD10CMInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopICD10CMInferenceJobResponse {
+    public func stopICD10CMInferenceJob(_ input: StopICD10CMInferenceJobRequest, logger: Logger = .current) async throws -> StopICD10CMInferenceJobResponse {
         try await self.client.execute(
             operation: "StopICD10CMInferenceJob", 
             path: "/", 
@@ -909,7 +909,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func stopICD10CMInferenceJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopICD10CMInferenceJobResponse {
         let input = StopICD10CMInferenceJobRequest(
             jobId: jobId
@@ -920,7 +920,7 @@ public struct ComprehendMedical: AWSService {
     /// Stops a protected health information (PHI) detection job in progress.
     @Sendable
     @inlinable
-    public func stopPHIDetectionJob(_ input: StopPHIDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopPHIDetectionJobResponse {
+    public func stopPHIDetectionJob(_ input: StopPHIDetectionJobRequest, logger: Logger = .current) async throws -> StopPHIDetectionJobResponse {
         try await self.client.execute(
             operation: "StopPHIDetectionJob", 
             path: "/", 
@@ -938,7 +938,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func stopPHIDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopPHIDetectionJobResponse {
         let input = StopPHIDetectionJobRequest(
             jobId: jobId
@@ -949,7 +949,7 @@ public struct ComprehendMedical: AWSService {
     /// Stops an InferRxNorm inference job in progress.
     @Sendable
     @inlinable
-    public func stopRxNormInferenceJob(_ input: StopRxNormInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopRxNormInferenceJobResponse {
+    public func stopRxNormInferenceJob(_ input: StopRxNormInferenceJobRequest, logger: Logger = .current) async throws -> StopRxNormInferenceJobResponse {
         try await self.client.execute(
             operation: "StopRxNormInferenceJob", 
             path: "/", 
@@ -967,7 +967,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func stopRxNormInferenceJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopRxNormInferenceJobResponse {
         let input = StopRxNormInferenceJobRequest(
             jobId: jobId
@@ -978,7 +978,7 @@ public struct ComprehendMedical: AWSService {
     ///  Stops an InferSNOMEDCT inference job in progress.
     @Sendable
     @inlinable
-    public func stopSNOMEDCTInferenceJob(_ input: StopSNOMEDCTInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopSNOMEDCTInferenceJobResponse {
+    public func stopSNOMEDCTInferenceJob(_ input: StopSNOMEDCTInferenceJobRequest, logger: Logger = .current) async throws -> StopSNOMEDCTInferenceJobResponse {
         try await self.client.execute(
             operation: "StopSNOMEDCTInferenceJob", 
             path: "/", 
@@ -996,7 +996,7 @@ public struct ComprehendMedical: AWSService {
     @inlinable
     public func stopSNOMEDCTInferenceJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopSNOMEDCTInferenceJobResponse {
         let input = StopSNOMEDCTInferenceJobRequest(
             jobId: jobId

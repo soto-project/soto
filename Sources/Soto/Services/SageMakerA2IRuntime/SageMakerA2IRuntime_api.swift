@@ -121,7 +121,7 @@ public struct SageMakerA2IRuntime: AWSService {
     /// Deletes the specified human loop for a flow definition. If the human loop was deleted, this operation will return a ResourceNotFoundException.
     @Sendable
     @inlinable
-    public func deleteHumanLoop(_ input: DeleteHumanLoopRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHumanLoopResponse {
+    public func deleteHumanLoop(_ input: DeleteHumanLoopRequest, logger: Logger = .current) async throws -> DeleteHumanLoopResponse {
         try await self.client.execute(
             operation: "DeleteHumanLoop", 
             path: "/human-loops/{HumanLoopName}", 
@@ -139,7 +139,7 @@ public struct SageMakerA2IRuntime: AWSService {
     @inlinable
     public func deleteHumanLoop(
         humanLoopName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHumanLoopResponse {
         let input = DeleteHumanLoopRequest(
             humanLoopName: humanLoopName
@@ -150,7 +150,7 @@ public struct SageMakerA2IRuntime: AWSService {
     /// Returns information about the specified human loop. If the human loop was deleted, this operation will return a ResourceNotFoundException error.
     @Sendable
     @inlinable
-    public func describeHumanLoop(_ input: DescribeHumanLoopRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHumanLoopResponse {
+    public func describeHumanLoop(_ input: DescribeHumanLoopRequest, logger: Logger = .current) async throws -> DescribeHumanLoopResponse {
         try await self.client.execute(
             operation: "DescribeHumanLoop", 
             path: "/human-loops/{HumanLoopName}", 
@@ -168,7 +168,7 @@ public struct SageMakerA2IRuntime: AWSService {
     @inlinable
     public func describeHumanLoop(
         humanLoopName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHumanLoopResponse {
         let input = DescribeHumanLoopRequest(
             humanLoopName: humanLoopName
@@ -179,7 +179,7 @@ public struct SageMakerA2IRuntime: AWSService {
     /// Returns information about human loops, given the specified parameters. If a human loop was deleted, it will not be included.
     @Sendable
     @inlinable
-    public func listHumanLoops(_ input: ListHumanLoopsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHumanLoopsResponse {
+    public func listHumanLoops(_ input: ListHumanLoopsRequest, logger: Logger = .current) async throws -> ListHumanLoopsResponse {
         try await self.client.execute(
             operation: "ListHumanLoops", 
             path: "/human-loops", 
@@ -207,7 +207,7 @@ public struct SageMakerA2IRuntime: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHumanLoopsResponse {
         let input = ListHumanLoopsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -223,7 +223,7 @@ public struct SageMakerA2IRuntime: AWSService {
     /// Starts a human loop, provided that at least one activation condition is met.
     @Sendable
     @inlinable
-    public func startHumanLoop(_ input: StartHumanLoopRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartHumanLoopResponse {
+    public func startHumanLoop(_ input: StartHumanLoopRequest, logger: Logger = .current) async throws -> StartHumanLoopResponse {
         try await self.client.execute(
             operation: "StartHumanLoop", 
             path: "/human-loops", 
@@ -247,7 +247,7 @@ public struct SageMakerA2IRuntime: AWSService {
         flowDefinitionArn: String? = nil,
         humanLoopInput: HumanLoopInput? = nil,
         humanLoopName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartHumanLoopResponse {
         let input = StartHumanLoopRequest(
             dataAttributes: dataAttributes, 
@@ -261,7 +261,7 @@ public struct SageMakerA2IRuntime: AWSService {
     /// Stops the specified human loop.
     @Sendable
     @inlinable
-    public func stopHumanLoop(_ input: StopHumanLoopRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopHumanLoopResponse {
+    public func stopHumanLoop(_ input: StopHumanLoopRequest, logger: Logger = .current) async throws -> StopHumanLoopResponse {
         try await self.client.execute(
             operation: "StopHumanLoop", 
             path: "/human-loops/stop", 
@@ -279,7 +279,7 @@ public struct SageMakerA2IRuntime: AWSService {
     @inlinable
     public func stopHumanLoop(
         humanLoopName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopHumanLoopResponse {
         let input = StopHumanLoopRequest(
             humanLoopName: humanLoopName
@@ -309,7 +309,7 @@ extension SageMakerA2IRuntime {
     @inlinable
     public func listHumanLoopsPaginator(
         _ input: ListHumanLoopsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHumanLoopsRequest, ListHumanLoopsResponse> {
         return .init(
             input: input,
@@ -335,7 +335,7 @@ extension SageMakerA2IRuntime {
         flowDefinitionArn: String? = nil,
         maxResults: Int? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHumanLoopsRequest, ListHumanLoopsResponse> {
         let input = ListHumanLoopsRequest(
             creationTimeAfter: creationTimeAfter, 

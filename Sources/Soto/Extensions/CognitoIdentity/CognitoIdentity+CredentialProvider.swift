@@ -36,7 +36,7 @@ extension CognitoIdentity {
             region: Region,
             retryPolicy: any RetryPolicy,
             httpClient: any AWSHTTPClient,
-            logger: Logger = AWSClient.loggingDisabled
+            logger: Logger = .current
         ) {
             self.client = AWSClient(credentialProvider: .empty, retryPolicy: retryPolicy, httpClient: httpClient, logger: logger)
             self.cognitoIdentity = CognitoIdentity(client: self.client, region: region)
@@ -85,7 +85,7 @@ extension CredentialProviderFactory {
         logins: [String: String]?,
         region: Region,
         retryPolicy: any RetryPolicy = .default,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> CredentialProviderFactory {
         .custom { context in
             let provider = CognitoIdentity.IdentityCredentialProvider(
@@ -132,7 +132,7 @@ extension CredentialProviderFactory {
         identityProvider: IdentityProviderFactory,
         region: Region,
         retryPolicy: any RetryPolicy = .default,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> CredentialProviderFactory {
         .custom { context in
             let provider = CognitoIdentity.IdentityCredentialProvider(

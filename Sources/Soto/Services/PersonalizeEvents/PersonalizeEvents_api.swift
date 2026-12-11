@@ -121,7 +121,7 @@ public struct PersonalizeEvents: AWSService {
     /// Records action interaction event data. An action interaction event is an interaction between a user and an action.  For example, a user taking an action, such a enrolling in a membership program or downloading your app.  For more information about recording action interactions, see Recording action interaction events. For more information about actions in an Actions dataset, see Actions dataset.
     @Sendable
     @inlinable
-    public func putActionInteractions(_ input: PutActionInteractionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putActionInteractions(_ input: PutActionInteractionsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutActionInteractions", 
             path: "/action-interactions", 
@@ -141,7 +141,7 @@ public struct PersonalizeEvents: AWSService {
     public func putActionInteractions(
         actionInteractions: [ActionInteraction],
         trackingId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutActionInteractionsRequest(
             actionInteractions: actionInteractions, 
@@ -153,7 +153,7 @@ public struct PersonalizeEvents: AWSService {
     /// Adds one or more actions to an Actions dataset. For more information see  Importing actions individually.
     @Sendable
     @inlinable
-    public func putActions(_ input: PutActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putActions(_ input: PutActionsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutActions", 
             path: "/actions", 
@@ -173,7 +173,7 @@ public struct PersonalizeEvents: AWSService {
     public func putActions(
         actions: [Action],
         datasetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutActionsRequest(
             actions: actions, 
@@ -185,7 +185,7 @@ public struct PersonalizeEvents: AWSService {
     /// Records item interaction event data. For more information see  Recording item interaction events.
     @Sendable
     @inlinable
-    public func putEvents(_ input: PutEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putEvents(_ input: PutEventsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutEvents", 
             path: "/events", 
@@ -209,7 +209,7 @@ public struct PersonalizeEvents: AWSService {
         sessionId: String,
         trackingId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutEventsRequest(
             eventList: eventList, 
@@ -223,7 +223,7 @@ public struct PersonalizeEvents: AWSService {
     /// Adds one or more items to an Items dataset. For more information see  Importing items individually.
     @Sendable
     @inlinable
-    public func putItems(_ input: PutItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putItems(_ input: PutItemsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutItems", 
             path: "/items", 
@@ -243,7 +243,7 @@ public struct PersonalizeEvents: AWSService {
     public func putItems(
         datasetArn: String,
         items: [Item],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutItemsRequest(
             datasetArn: datasetArn, 
@@ -255,7 +255,7 @@ public struct PersonalizeEvents: AWSService {
     /// Adds one or more users to a Users dataset. For more information see  Importing users individually.
     @Sendable
     @inlinable
-    public func putUsers(_ input: PutUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putUsers(_ input: PutUsersRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutUsers", 
             path: "/users", 
@@ -275,7 +275,7 @@ public struct PersonalizeEvents: AWSService {
     public func putUsers(
         datasetArn: String,
         users: [User],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutUsersRequest(
             datasetArn: datasetArn, 

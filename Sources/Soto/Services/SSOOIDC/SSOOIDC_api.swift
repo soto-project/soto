@@ -158,7 +158,7 @@ public struct SSOOIDC: AWSService {
     /// Creates and returns access and refresh tokens for clients that are authenticated using client secrets. The access token can be used to fetch short-lived credentials for the assigned AWS accounts or to access application APIs using bearer authentication.
     @Sendable
     @inlinable
-    public func createToken(_ input: CreateTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTokenResponse {
+    public func createToken(_ input: CreateTokenRequest, logger: Logger = .current) async throws -> CreateTokenResponse {
         try await self.client.execute(
             operation: "CreateToken", 
             path: "/token", 
@@ -192,7 +192,7 @@ public struct SSOOIDC: AWSService {
         redirectUri: String? = nil,
         refreshToken: String? = nil,
         scope: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTokenResponse {
         let input = CreateTokenRequest(
             clientId: clientId, 
@@ -211,7 +211,7 @@ public struct SSOOIDC: AWSService {
     /// Creates and returns access and refresh tokens for authorized client applications that are authenticated using any IAM entity, such as a service role or user. These tokens might contain defined scopes that specify permissions such as read:profile or write:data. Through downscoping, you can use the scopes parameter to request tokens with reduced permissions compared to the original client application's permissions or, if applicable, the refresh token's scopes. The access token can be used to fetch short-lived credentials for the assigned Amazon Web Services accounts or to access application APIs using bearer authentication.  This API is used with Signature Version 4. For more information, see Amazon Web Services Signature Version 4 for API Requests.
     @Sendable
     @inlinable
-    public func createTokenWithIAM(_ input: CreateTokenWithIAMRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTokenWithIAMResponse {
+    public func createTokenWithIAM(_ input: CreateTokenWithIAMRequest, logger: Logger = .current) async throws -> CreateTokenWithIAMResponse {
         try await self.client.execute(
             operation: "CreateTokenWithIAM", 
             path: "/token?aws_iam=t", 
@@ -249,7 +249,7 @@ public struct SSOOIDC: AWSService {
         scope: [String]? = nil,
         subjectToken: String? = nil,
         subjectTokenType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTokenWithIAMResponse {
         let input = CreateTokenWithIAMRequest(
             assertion: assertion, 
@@ -270,7 +270,7 @@ public struct SSOOIDC: AWSService {
     /// Registers a public client with IAM Identity Center. This allows clients to perform authorization using the authorization code grant with Proof Key for Code Exchange (PKCE) or the device code grant.
     @Sendable
     @inlinable
-    public func registerClient(_ input: RegisterClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterClientResponse {
+    public func registerClient(_ input: RegisterClientRequest, logger: Logger = .current) async throws -> RegisterClientResponse {
         try await self.client.execute(
             operation: "RegisterClient", 
             path: "/client/register", 
@@ -300,7 +300,7 @@ public struct SSOOIDC: AWSService {
         issuerUrl: String? = nil,
         redirectUris: [String]? = nil,
         scopes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterClientResponse {
         let input = RegisterClientRequest(
             clientName: clientName, 
@@ -317,7 +317,7 @@ public struct SSOOIDC: AWSService {
     /// Initiates device authorization by requesting a pair of verification codes from the authorization service.
     @Sendable
     @inlinable
-    public func startDeviceAuthorization(_ input: StartDeviceAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDeviceAuthorizationResponse {
+    public func startDeviceAuthorization(_ input: StartDeviceAuthorizationRequest, logger: Logger = .current) async throws -> StartDeviceAuthorizationResponse {
         try await self.client.execute(
             operation: "StartDeviceAuthorization", 
             path: "/device_authorization", 
@@ -339,7 +339,7 @@ public struct SSOOIDC: AWSService {
         clientId: String,
         clientSecret: String,
         startUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDeviceAuthorizationResponse {
         let input = StartDeviceAuthorizationRequest(
             clientId: clientId, 

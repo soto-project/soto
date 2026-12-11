@@ -121,7 +121,7 @@ public struct QApps: AWSService {
     /// Associates a rating or review for a library item with the user submitting the request. This increments the rating count for the specified library item.
     @Sendable
     @inlinable
-    public func associateLibraryItemReview(_ input: AssociateLibraryItemReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateLibraryItemReview(_ input: AssociateLibraryItemReviewInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateLibraryItemReview", 
             path: "/catalog.associateItemRating", 
@@ -141,7 +141,7 @@ public struct QApps: AWSService {
     public func associateLibraryItemReview(
         instanceId: String,
         libraryItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateLibraryItemReviewInput(
             instanceId: instanceId, 
@@ -153,7 +153,7 @@ public struct QApps: AWSService {
     /// This operation creates a link between the user's identity calling the operation and a specific Q App. This is useful to mark the Q App as a favorite for the user if the user doesn't own the Amazon Q App so they can still run it and see it in their inventory of Q Apps.
     @Sendable
     @inlinable
-    public func associateQAppWithUser(_ input: AssociateQAppWithUserInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateQAppWithUser(_ input: AssociateQAppWithUserInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateQAppWithUser", 
             path: "/apps.install", 
@@ -173,7 +173,7 @@ public struct QApps: AWSService {
     public func associateQAppWithUser(
         appId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateQAppWithUserInput(
             appId: appId, 
@@ -185,7 +185,7 @@ public struct QApps: AWSService {
     /// Creates Categories for the Amazon Q Business application environment instance. Web experience users use Categories to tag and filter library items. For more information, see Custom labels for Amazon Q Apps.
     @Sendable
     @inlinable
-    public func batchCreateCategory(_ input: BatchCreateCategoryInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func batchCreateCategory(_ input: BatchCreateCategoryInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "BatchCreateCategory", 
             path: "/catalog.createCategories", 
@@ -205,7 +205,7 @@ public struct QApps: AWSService {
     public func batchCreateCategory(
         categories: [BatchCreateCategoryInputCategory],
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = BatchCreateCategoryInput(
             categories: categories, 
@@ -217,7 +217,7 @@ public struct QApps: AWSService {
     /// Deletes Categories for the Amazon Q Business application environment instance. Web experience users use Categories to tag and filter library items. For more information, see Custom labels for Amazon Q Apps.
     @Sendable
     @inlinable
-    public func batchDeleteCategory(_ input: BatchDeleteCategoryInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func batchDeleteCategory(_ input: BatchDeleteCategoryInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "BatchDeleteCategory", 
             path: "/catalog.deleteCategories", 
@@ -237,7 +237,7 @@ public struct QApps: AWSService {
     public func batchDeleteCategory(
         categories: [String],
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = BatchDeleteCategoryInput(
             categories: categories, 
@@ -249,7 +249,7 @@ public struct QApps: AWSService {
     /// Updates Categories for the Amazon Q Business application environment instance. Web experience users use Categories to tag and filter library items. For more information, see Custom labels for Amazon Q Apps.
     @Sendable
     @inlinable
-    public func batchUpdateCategory(_ input: BatchUpdateCategoryInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func batchUpdateCategory(_ input: BatchUpdateCategoryInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "BatchUpdateCategory", 
             path: "/catalog.updateCategories", 
@@ -269,7 +269,7 @@ public struct QApps: AWSService {
     public func batchUpdateCategory(
         categories: [CategoryInput],
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = BatchUpdateCategoryInput(
             categories: categories, 
@@ -281,7 +281,7 @@ public struct QApps: AWSService {
     /// Creates a new library item for an Amazon Q App, allowing it to be discovered and used by other allowed users.
     @Sendable
     @inlinable
-    public func createLibraryItem(_ input: CreateLibraryItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLibraryItemOutput {
+    public func createLibraryItem(_ input: CreateLibraryItemInput, logger: Logger = .current) async throws -> CreateLibraryItemOutput {
         try await self.client.execute(
             operation: "CreateLibraryItem", 
             path: "/catalog.createItem", 
@@ -305,7 +305,7 @@ public struct QApps: AWSService {
         appVersion: Int,
         categories: [String],
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLibraryItemOutput {
         let input = CreateLibraryItemInput(
             appId: appId, 
@@ -319,7 +319,7 @@ public struct QApps: AWSService {
     /// Creates a presigned URL for an S3 POST operation to upload a file. You can use this URL to set a default file for a FileUploadCard in a Q App definition or to provide a file for a single Q App run. The scope parameter determines how the file will be used, either at the app definition level or the app session level.  The IAM permissions are derived from the qapps:ImportDocument action. For more information on the IAM policy for Amazon Q Apps, see IAM permissions for using Amazon Q Apps.
     @Sendable
     @inlinable
-    public func createPresignedUrl(_ input: CreatePresignedUrlInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePresignedUrlOutput {
+    public func createPresignedUrl(_ input: CreatePresignedUrlInput, logger: Logger = .current) async throws -> CreatePresignedUrlOutput {
         try await self.client.execute(
             operation: "CreatePresignedUrl", 
             path: "/apps.createPresignedUrl", 
@@ -349,7 +349,7 @@ public struct QApps: AWSService {
         instanceId: String,
         scope: DocumentScope,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePresignedUrlOutput {
         let input = CreatePresignedUrlInput(
             appId: appId, 
@@ -366,7 +366,7 @@ public struct QApps: AWSService {
     /// Creates a new Amazon Q App based on the provided definition. The Q App definition specifies the cards and flow of the Q App. This operation also calculates the dependencies between the cards by inspecting the references in the prompts.
     @Sendable
     @inlinable
-    public func createQApp(_ input: CreateQAppInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQAppOutput {
+    public func createQApp(_ input: CreateQAppInput, logger: Logger = .current) async throws -> CreateQAppOutput {
         try await self.client.execute(
             operation: "CreateQApp", 
             path: "/apps.create", 
@@ -392,7 +392,7 @@ public struct QApps: AWSService {
         instanceId: String,
         tags: [String: String]? = nil,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQAppOutput {
         let input = CreateQAppInput(
             appDefinition: appDefinition, 
@@ -407,7 +407,7 @@ public struct QApps: AWSService {
     /// Deletes a library item for an Amazon Q App, removing it from the library so it can no longer be discovered or used by other users.
     @Sendable
     @inlinable
-    public func deleteLibraryItem(_ input: DeleteLibraryItemInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLibraryItem(_ input: DeleteLibraryItemInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLibraryItem", 
             path: "/catalog.deleteItem", 
@@ -427,7 +427,7 @@ public struct QApps: AWSService {
     public func deleteLibraryItem(
         instanceId: String,
         libraryItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLibraryItemInput(
             instanceId: instanceId, 
@@ -439,7 +439,7 @@ public struct QApps: AWSService {
     /// Deletes an Amazon Q App owned by the user. If the Q App was previously published to the library, it is also removed from the library.
     @Sendable
     @inlinable
-    public func deleteQApp(_ input: DeleteQAppInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteQApp(_ input: DeleteQAppInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteQApp", 
             path: "/apps.delete", 
@@ -459,7 +459,7 @@ public struct QApps: AWSService {
     public func deleteQApp(
         appId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteQAppInput(
             appId: appId, 
@@ -471,7 +471,7 @@ public struct QApps: AWSService {
     ///  Describes read permissions for a Amazon Q App in Amazon Q Business application environment instance.
     @Sendable
     @inlinable
-    public func describeQAppPermissions(_ input: DescribeQAppPermissionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQAppPermissionsOutput {
+    public func describeQAppPermissions(_ input: DescribeQAppPermissionsInput, logger: Logger = .current) async throws -> DescribeQAppPermissionsOutput {
         try await self.client.execute(
             operation: "DescribeQAppPermissions", 
             path: "/apps.describeQAppPermissions", 
@@ -491,7 +491,7 @@ public struct QApps: AWSService {
     public func describeQAppPermissions(
         appId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQAppPermissionsOutput {
         let input = DescribeQAppPermissionsInput(
             appId: appId, 
@@ -503,7 +503,7 @@ public struct QApps: AWSService {
     /// Removes a rating or review previously submitted by the user for a library item.
     @Sendable
     @inlinable
-    public func disassociateLibraryItemReview(_ input: DisassociateLibraryItemReviewInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateLibraryItemReview(_ input: DisassociateLibraryItemReviewInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateLibraryItemReview", 
             path: "/catalog.disassociateItemRating", 
@@ -523,7 +523,7 @@ public struct QApps: AWSService {
     public func disassociateLibraryItemReview(
         instanceId: String,
         libraryItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateLibraryItemReviewInput(
             instanceId: instanceId, 
@@ -535,7 +535,7 @@ public struct QApps: AWSService {
     /// Disassociates a Q App from a user removing the user's access to run the Q App.
     @Sendable
     @inlinable
-    public func disassociateQAppFromUser(_ input: DisassociateQAppFromUserInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateQAppFromUser(_ input: DisassociateQAppFromUserInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateQAppFromUser", 
             path: "/apps.uninstall", 
@@ -555,7 +555,7 @@ public struct QApps: AWSService {
     public func disassociateQAppFromUser(
         appId: String,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateQAppFromUserInput(
             appId: appId, 
@@ -567,7 +567,7 @@ public struct QApps: AWSService {
     /// Exports the collected data of a Q App data collection session.
     @Sendable
     @inlinable
-    public func exportQAppSessionData(_ input: ExportQAppSessionDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportQAppSessionDataOutput {
+    public func exportQAppSessionData(_ input: ExportQAppSessionDataInput, logger: Logger = .current) async throws -> ExportQAppSessionDataOutput {
         try await self.client.execute(
             operation: "ExportQAppSessionData", 
             path: "/runtime.exportQAppSessionData", 
@@ -587,7 +587,7 @@ public struct QApps: AWSService {
     public func exportQAppSessionData(
         instanceId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportQAppSessionDataOutput {
         let input = ExportQAppSessionDataInput(
             instanceId: instanceId, 
@@ -599,7 +599,7 @@ public struct QApps: AWSService {
     /// Retrieves details about a library item for an Amazon Q App, including its metadata, categories, ratings, and usage statistics.
     @Sendable
     @inlinable
-    public func getLibraryItem(_ input: GetLibraryItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLibraryItemOutput {
+    public func getLibraryItem(_ input: GetLibraryItemInput, logger: Logger = .current) async throws -> GetLibraryItemOutput {
         try await self.client.execute(
             operation: "GetLibraryItem", 
             path: "/catalog.getItem", 
@@ -621,7 +621,7 @@ public struct QApps: AWSService {
         appId: String? = nil,
         instanceId: String,
         libraryItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLibraryItemOutput {
         let input = GetLibraryItemInput(
             appId: appId, 
@@ -634,7 +634,7 @@ public struct QApps: AWSService {
     /// Retrieves the full details of an Q App, including its definition specifying the cards and flow.
     @Sendable
     @inlinable
-    public func getQApp(_ input: GetQAppInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQAppOutput {
+    public func getQApp(_ input: GetQAppInput, logger: Logger = .current) async throws -> GetQAppOutput {
         try await self.client.execute(
             operation: "GetQApp", 
             path: "/apps.get", 
@@ -656,7 +656,7 @@ public struct QApps: AWSService {
         appId: String,
         appVersion: Int? = nil,
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQAppOutput {
         let input = GetQAppInput(
             appId: appId, 
@@ -669,7 +669,7 @@ public struct QApps: AWSService {
     /// Retrieves the current state and results for an active session of an Amazon Q App.
     @Sendable
     @inlinable
-    public func getQAppSession(_ input: GetQAppSessionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQAppSessionOutput {
+    public func getQAppSession(_ input: GetQAppSessionInput, logger: Logger = .current) async throws -> GetQAppSessionOutput {
         try await self.client.execute(
             operation: "GetQAppSession", 
             path: "/runtime.getQAppSession", 
@@ -689,7 +689,7 @@ public struct QApps: AWSService {
     public func getQAppSession(
         instanceId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQAppSessionOutput {
         let input = GetQAppSessionInput(
             instanceId: instanceId, 
@@ -701,7 +701,7 @@ public struct QApps: AWSService {
     /// Retrieves the current configuration of a Q App session.
     @Sendable
     @inlinable
-    public func getQAppSessionMetadata(_ input: GetQAppSessionMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQAppSessionMetadataOutput {
+    public func getQAppSessionMetadata(_ input: GetQAppSessionMetadataInput, logger: Logger = .current) async throws -> GetQAppSessionMetadataOutput {
         try await self.client.execute(
             operation: "GetQAppSessionMetadata", 
             path: "/runtime.getQAppSessionMetadata", 
@@ -721,7 +721,7 @@ public struct QApps: AWSService {
     public func getQAppSessionMetadata(
         instanceId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQAppSessionMetadataOutput {
         let input = GetQAppSessionMetadataInput(
             instanceId: instanceId, 
@@ -733,7 +733,7 @@ public struct QApps: AWSService {
     /// Uploads a file that can then be used either as a default in a FileUploadCard from Q App definition or as a file that is used inside a single Q App run. The purpose of the document is determined by a scope parameter that indicates whether it is at the app definition level or at the app session level.
     @Sendable
     @inlinable
-    public func importDocument(_ input: ImportDocumentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportDocumentOutput {
+    public func importDocument(_ input: ImportDocumentInput, logger: Logger = .current) async throws -> ImportDocumentOutput {
         try await self.client.execute(
             operation: "ImportDocument", 
             path: "/apps.importDocument", 
@@ -763,7 +763,7 @@ public struct QApps: AWSService {
         instanceId: String,
         scope: DocumentScope,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportDocumentOutput {
         let input = ImportDocumentInput(
             appId: appId, 
@@ -780,7 +780,7 @@ public struct QApps: AWSService {
     /// Lists the categories of a Amazon Q Business application environment instance. For more information, see Custom labels for Amazon Q Apps.
     @Sendable
     @inlinable
-    public func listCategories(_ input: ListCategoriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCategoriesOutput {
+    public func listCategories(_ input: ListCategoriesInput, logger: Logger = .current) async throws -> ListCategoriesOutput {
         try await self.client.execute(
             operation: "ListCategories", 
             path: "/catalog.listCategories", 
@@ -798,7 +798,7 @@ public struct QApps: AWSService {
     @inlinable
     public func listCategories(
         instanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCategoriesOutput {
         let input = ListCategoriesInput(
             instanceId: instanceId
@@ -809,7 +809,7 @@ public struct QApps: AWSService {
     /// Lists the library items for Amazon Q Apps that are published and available for users in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listLibraryItems(_ input: ListLibraryItemsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLibraryItemsOutput {
+    public func listLibraryItems(_ input: ListLibraryItemsInput, logger: Logger = .current) async throws -> ListLibraryItemsOutput {
         try await self.client.execute(
             operation: "ListLibraryItems", 
             path: "/catalog.list", 
@@ -833,7 +833,7 @@ public struct QApps: AWSService {
         instanceId: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLibraryItemsOutput {
         let input = ListLibraryItemsInput(
             categoryId: categoryId, 
@@ -847,7 +847,7 @@ public struct QApps: AWSService {
     /// Lists the collected data of a Q App data collection session.
     @Sendable
     @inlinable
-    public func listQAppSessionData(_ input: ListQAppSessionDataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQAppSessionDataOutput {
+    public func listQAppSessionData(_ input: ListQAppSessionDataInput, logger: Logger = .current) async throws -> ListQAppSessionDataOutput {
         try await self.client.execute(
             operation: "ListQAppSessionData", 
             path: "/runtime.listQAppSessionData", 
@@ -867,7 +867,7 @@ public struct QApps: AWSService {
     public func listQAppSessionData(
         instanceId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQAppSessionDataOutput {
         let input = ListQAppSessionDataInput(
             instanceId: instanceId, 
@@ -879,7 +879,7 @@ public struct QApps: AWSService {
     /// Lists the Amazon Q Apps owned by or associated with the user either because they created it or because they used it from the library in the past. The user identity is extracted from the credentials used to invoke this operation..
     @Sendable
     @inlinable
-    public func listQApps(_ input: ListQAppsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQAppsOutput {
+    public func listQApps(_ input: ListQAppsInput, logger: Logger = .current) async throws -> ListQAppsOutput {
         try await self.client.execute(
             operation: "ListQApps", 
             path: "/apps.list", 
@@ -901,7 +901,7 @@ public struct QApps: AWSService {
         instanceId: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQAppsOutput {
         let input = ListQAppsInput(
             instanceId: instanceId, 
@@ -914,7 +914,7 @@ public struct QApps: AWSService {
     /// Lists the tags associated with an Amazon Q Apps resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceARN}", 
@@ -932,7 +932,7 @@ public struct QApps: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -943,7 +943,7 @@ public struct QApps: AWSService {
     /// Generates an Amazon Q App definition based on either a conversation or a problem statement provided as input.The resulting app definition can be used to call CreateQApp. This API doesn't create Amazon Q Apps directly.
     @Sendable
     @inlinable
-    public func predictQApp(_ input: PredictQAppInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PredictQAppOutput {
+    public func predictQApp(_ input: PredictQAppInput, logger: Logger = .current) async throws -> PredictQAppOutput {
         try await self.client.execute(
             operation: "PredictQApp", 
             path: "/apps.predictQApp", 
@@ -963,7 +963,7 @@ public struct QApps: AWSService {
     public func predictQApp(
         instanceId: String,
         options: PredictQAppInputOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PredictQAppOutput {
         let input = PredictQAppInput(
             instanceId: instanceId, 
@@ -975,7 +975,7 @@ public struct QApps: AWSService {
     /// Starts a new session for an Amazon Q App, allowing inputs to be provided and the app to be run.  Each Q App session will be condensed into a single conversation in the web experience.
     @Sendable
     @inlinable
-    public func startQAppSession(_ input: StartQAppSessionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQAppSessionOutput {
+    public func startQAppSession(_ input: StartQAppSessionInput, logger: Logger = .current) async throws -> StartQAppSessionOutput {
         try await self.client.execute(
             operation: "StartQAppSession", 
             path: "/runtime.startQAppSession", 
@@ -1003,7 +1003,7 @@ public struct QApps: AWSService {
         instanceId: String,
         sessionId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQAppSessionOutput {
         let input = StartQAppSessionInput(
             appId: appId, 
@@ -1019,7 +1019,7 @@ public struct QApps: AWSService {
     /// Stops an active session for an Amazon Q App.This deletes all data related to the session and makes it invalid for future uses. The results of the session will be persisted as part of the conversation.
     @Sendable
     @inlinable
-    public func stopQAppSession(_ input: StopQAppSessionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopQAppSession(_ input: StopQAppSessionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopQAppSession", 
             path: "/runtime.deleteMiniAppRun", 
@@ -1039,7 +1039,7 @@ public struct QApps: AWSService {
     public func stopQAppSession(
         instanceId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopQAppSessionInput(
             instanceId: instanceId, 
@@ -1051,7 +1051,7 @@ public struct QApps: AWSService {
     /// Associates tags with an Amazon Q Apps resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceARN}", 
@@ -1071,7 +1071,7 @@ public struct QApps: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1083,7 +1083,7 @@ public struct QApps: AWSService {
     /// Disassociates tags from an Amazon Q Apps resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceARN}", 
@@ -1103,7 +1103,7 @@ public struct QApps: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1115,7 +1115,7 @@ public struct QApps: AWSService {
     /// Updates the library item for an Amazon Q App.
     @Sendable
     @inlinable
-    public func updateLibraryItem(_ input: UpdateLibraryItemInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLibraryItemOutput {
+    public func updateLibraryItem(_ input: UpdateLibraryItemInput, logger: Logger = .current) async throws -> UpdateLibraryItemOutput {
         try await self.client.execute(
             operation: "UpdateLibraryItem", 
             path: "/catalog.updateItem", 
@@ -1139,7 +1139,7 @@ public struct QApps: AWSService {
         instanceId: String,
         libraryItemId: String,
         status: LibraryItemStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLibraryItemOutput {
         let input = UpdateLibraryItemInput(
             categories: categories, 
@@ -1153,7 +1153,7 @@ public struct QApps: AWSService {
     /// Updates the verification status of a library item for an Amazon Q App.
     @Sendable
     @inlinable
-    public func updateLibraryItemMetadata(_ input: UpdateLibraryItemMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateLibraryItemMetadata(_ input: UpdateLibraryItemMetadataInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateLibraryItemMetadata", 
             path: "/catalog.updateItemMetadata", 
@@ -1175,7 +1175,7 @@ public struct QApps: AWSService {
         instanceId: String,
         isVerified: Bool? = nil,
         libraryItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateLibraryItemMetadataInput(
             instanceId: instanceId, 
@@ -1188,7 +1188,7 @@ public struct QApps: AWSService {
     /// Updates an existing Amazon Q App, allowing modifications to its title, description, and definition.
     @Sendable
     @inlinable
-    public func updateQApp(_ input: UpdateQAppInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQAppOutput {
+    public func updateQApp(_ input: UpdateQAppInput, logger: Logger = .current) async throws -> UpdateQAppOutput {
         try await self.client.execute(
             operation: "UpdateQApp", 
             path: "/apps.update", 
@@ -1214,7 +1214,7 @@ public struct QApps: AWSService {
         description: String? = nil,
         instanceId: String,
         title: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQAppOutput {
         let input = UpdateQAppInput(
             appDefinition: appDefinition, 
@@ -1229,7 +1229,7 @@ public struct QApps: AWSService {
     /// Updates read permissions for a Amazon Q App in Amazon Q Business application environment instance.
     @Sendable
     @inlinable
-    public func updateQAppPermissions(_ input: UpdateQAppPermissionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQAppPermissionsOutput {
+    public func updateQAppPermissions(_ input: UpdateQAppPermissionsInput, logger: Logger = .current) async throws -> UpdateQAppPermissionsOutput {
         try await self.client.execute(
             operation: "UpdateQAppPermissions", 
             path: "/apps.updateQAppPermissions", 
@@ -1253,7 +1253,7 @@ public struct QApps: AWSService {
         grantPermissions: [PermissionInput]? = nil,
         instanceId: String,
         revokePermissions: [PermissionInput]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQAppPermissionsOutput {
         let input = UpdateQAppPermissionsInput(
             appId: appId, 
@@ -1267,7 +1267,7 @@ public struct QApps: AWSService {
     /// Updates the session for a given Q App sessionId. This is only valid when at least one card of the session is in the WAITING state. Data for each WAITING card can be provided as input. If inputs are not provided, the call will be accepted but session will not move forward. Inputs for cards that are not in the WAITING status will be ignored.
     @Sendable
     @inlinable
-    public func updateQAppSession(_ input: UpdateQAppSessionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQAppSessionOutput {
+    public func updateQAppSession(_ input: UpdateQAppSessionInput, logger: Logger = .current) async throws -> UpdateQAppSessionOutput {
         try await self.client.execute(
             operation: "UpdateQAppSession", 
             path: "/runtime.updateQAppSession", 
@@ -1289,7 +1289,7 @@ public struct QApps: AWSService {
         instanceId: String,
         sessionId: String,
         values: [CardValue]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQAppSessionOutput {
         let input = UpdateQAppSessionInput(
             instanceId: instanceId, 
@@ -1302,7 +1302,7 @@ public struct QApps: AWSService {
     /// Updates the configuration metadata of a session for a given Q App sessionId.
     @Sendable
     @inlinable
-    public func updateQAppSessionMetadata(_ input: UpdateQAppSessionMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQAppSessionMetadataOutput {
+    public func updateQAppSessionMetadata(_ input: UpdateQAppSessionMetadataInput, logger: Logger = .current) async throws -> UpdateQAppSessionMetadataOutput {
         try await self.client.execute(
             operation: "UpdateQAppSessionMetadata", 
             path: "/runtime.updateQAppSessionMetadata", 
@@ -1326,7 +1326,7 @@ public struct QApps: AWSService {
         sessionId: String,
         sessionName: String? = nil,
         sharingConfiguration: SessionSharingConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQAppSessionMetadataOutput {
         let input = UpdateQAppSessionMetadataInput(
             instanceId: instanceId, 
@@ -1359,7 +1359,7 @@ extension QApps {
     @inlinable
     public func listLibraryItemsPaginator(
         _ input: ListLibraryItemsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLibraryItemsInput, ListLibraryItemsOutput> {
         return .init(
             input: input,
@@ -1381,7 +1381,7 @@ extension QApps {
         categoryId: String? = nil,
         instanceId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLibraryItemsInput, ListLibraryItemsOutput> {
         let input = ListLibraryItemsInput(
             categoryId: categoryId, 
@@ -1399,7 +1399,7 @@ extension QApps {
     @inlinable
     public func listQAppsPaginator(
         _ input: ListQAppsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQAppsInput, ListQAppsOutput> {
         return .init(
             input: input,
@@ -1419,7 +1419,7 @@ extension QApps {
     public func listQAppsPaginator(
         instanceId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQAppsInput, ListQAppsOutput> {
         let input = ListQAppsInput(
             instanceId: instanceId, 

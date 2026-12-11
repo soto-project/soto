@@ -121,7 +121,7 @@ public struct WorkspacesInstances: AWSService {
     /// Attaches a volume to a WorkSpace Instance.
     @Sendable
     @inlinable
-    public func associateVolume(_ input: AssociateVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateVolumeResponse {
+    public func associateVolume(_ input: AssociateVolumeRequest, logger: Logger = .current) async throws -> AssociateVolumeResponse {
         try await self.client.execute(
             operation: "AssociateVolume", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct WorkspacesInstances: AWSService {
         device: String,
         volumeId: String,
         workspaceInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateVolumeResponse {
         let input = AssociateVolumeRequest(
             device: device, 
@@ -156,7 +156,7 @@ public struct WorkspacesInstances: AWSService {
     /// Creates a new volume for WorkSpace Instances.
     @Sendable
     @inlinable
-    public func createVolume(_ input: CreateVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVolumeResponse {
+    public func createVolume(_ input: CreateVolumeRequest, logger: Logger = .current) async throws -> CreateVolumeResponse {
         try await self.client.execute(
             operation: "CreateVolume", 
             path: "/", 
@@ -192,7 +192,7 @@ public struct WorkspacesInstances: AWSService {
         tagSpecifications: [TagSpecification]? = nil,
         throughput: Int? = nil,
         volumeType: VolumeTypeEnum? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVolumeResponse {
         let input = CreateVolumeRequest(
             availabilityZone: availabilityZone, 
@@ -212,7 +212,7 @@ public struct WorkspacesInstances: AWSService {
     /// Launches a new WorkSpace Instance with specified configuration parameters, enabling programmatic workspace deployment.
     @Sendable
     @inlinable
-    public func createWorkspaceInstance(_ input: CreateWorkspaceInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceInstanceResponse {
+    public func createWorkspaceInstance(_ input: CreateWorkspaceInstanceRequest, logger: Logger = .current) async throws -> CreateWorkspaceInstanceResponse {
         try await self.client.execute(
             operation: "CreateWorkspaceInstance", 
             path: "/", 
@@ -236,7 +236,7 @@ public struct WorkspacesInstances: AWSService {
         clientToken: String? = CreateWorkspaceInstanceRequest.idempotencyToken(),
         managedInstance: ManagedInstanceRequest,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceInstanceResponse {
         let input = CreateWorkspaceInstanceRequest(
             billingConfiguration: billingConfiguration, 
@@ -250,7 +250,7 @@ public struct WorkspacesInstances: AWSService {
     /// Deletes a specified volume.
     @Sendable
     @inlinable
-    public func deleteVolume(_ input: DeleteVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVolumeResponse {
+    public func deleteVolume(_ input: DeleteVolumeRequest, logger: Logger = .current) async throws -> DeleteVolumeResponse {
         try await self.client.execute(
             operation: "DeleteVolume", 
             path: "/", 
@@ -268,7 +268,7 @@ public struct WorkspacesInstances: AWSService {
     @inlinable
     public func deleteVolume(
         volumeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVolumeResponse {
         let input = DeleteVolumeRequest(
             volumeId: volumeId
@@ -279,7 +279,7 @@ public struct WorkspacesInstances: AWSService {
     /// Deletes the specified WorkSpace  Usage of this API will result in deletion of the resource in question.
     @Sendable
     @inlinable
-    public func deleteWorkspaceInstance(_ input: DeleteWorkspaceInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceInstanceResponse {
+    public func deleteWorkspaceInstance(_ input: DeleteWorkspaceInstanceRequest, logger: Logger = .current) async throws -> DeleteWorkspaceInstanceResponse {
         try await self.client.execute(
             operation: "DeleteWorkspaceInstance", 
             path: "/", 
@@ -297,7 +297,7 @@ public struct WorkspacesInstances: AWSService {
     @inlinable
     public func deleteWorkspaceInstance(
         workspaceInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceInstanceResponse {
         let input = DeleteWorkspaceInstanceRequest(
             workspaceInstanceId: workspaceInstanceId
@@ -308,7 +308,7 @@ public struct WorkspacesInstances: AWSService {
     /// Detaches a volume from a WorkSpace Instance.
     @Sendable
     @inlinable
-    public func disassociateVolume(_ input: DisassociateVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateVolumeResponse {
+    public func disassociateVolume(_ input: DisassociateVolumeRequest, logger: Logger = .current) async throws -> DisassociateVolumeResponse {
         try await self.client.execute(
             operation: "DisassociateVolume", 
             path: "/", 
@@ -332,7 +332,7 @@ public struct WorkspacesInstances: AWSService {
         disassociateMode: DisassociateModeEnum? = nil,
         volumeId: String,
         workspaceInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateVolumeResponse {
         let input = DisassociateVolumeRequest(
             device: device, 
@@ -346,7 +346,7 @@ public struct WorkspacesInstances: AWSService {
     /// Retrieves detailed information about a specific WorkSpace Instance.
     @Sendable
     @inlinable
-    public func getWorkspaceInstance(_ input: GetWorkspaceInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkspaceInstanceResponse {
+    public func getWorkspaceInstance(_ input: GetWorkspaceInstanceRequest, logger: Logger = .current) async throws -> GetWorkspaceInstanceResponse {
         try await self.client.execute(
             operation: "GetWorkspaceInstance", 
             path: "/", 
@@ -364,7 +364,7 @@ public struct WorkspacesInstances: AWSService {
     @inlinable
     public func getWorkspaceInstance(
         workspaceInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkspaceInstanceResponse {
         let input = GetWorkspaceInstanceRequest(
             workspaceInstanceId: workspaceInstanceId
@@ -375,7 +375,7 @@ public struct WorkspacesInstances: AWSService {
     /// Retrieves a list of instance types supported by Amazon WorkSpaces Instances, enabling precise workspace infrastructure configuration.
     @Sendable
     @inlinable
-    public func listInstanceTypes(_ input: ListInstanceTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstanceTypesResponse {
+    public func listInstanceTypes(_ input: ListInstanceTypesRequest, logger: Logger = .current) async throws -> ListInstanceTypesResponse {
         try await self.client.execute(
             operation: "ListInstanceTypes", 
             path: "/", 
@@ -397,7 +397,7 @@ public struct WorkspacesInstances: AWSService {
         instanceConfigurationFilter: InstanceConfigurationFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstanceTypesResponse {
         let input = ListInstanceTypesRequest(
             instanceConfigurationFilter: instanceConfigurationFilter, 
@@ -410,7 +410,7 @@ public struct WorkspacesInstances: AWSService {
     /// Retrieves a list of AWS regions supported by Amazon WorkSpaces Instances, enabling region discovery for workspace deployments.
     @Sendable
     @inlinable
-    public func listRegions(_ input: ListRegionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegionsResponse {
+    public func listRegions(_ input: ListRegionsRequest, logger: Logger = .current) async throws -> ListRegionsResponse {
         try await self.client.execute(
             operation: "ListRegions", 
             path: "/", 
@@ -430,7 +430,7 @@ public struct WorkspacesInstances: AWSService {
     public func listRegions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegionsResponse {
         let input = ListRegionsRequest(
             maxResults: maxResults, 
@@ -442,7 +442,7 @@ public struct WorkspacesInstances: AWSService {
     /// Retrieves tags for a WorkSpace Instance.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -460,7 +460,7 @@ public struct WorkspacesInstances: AWSService {
     @inlinable
     public func listTagsForResource(
         workspaceInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             workspaceInstanceId: workspaceInstanceId
@@ -471,7 +471,7 @@ public struct WorkspacesInstances: AWSService {
     /// Retrieves a collection of WorkSpaces Instances based on specified filters.
     @Sendable
     @inlinable
-    public func listWorkspaceInstances(_ input: ListWorkspaceInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspaceInstancesResponse {
+    public func listWorkspaceInstances(_ input: ListWorkspaceInstancesRequest, logger: Logger = .current) async throws -> ListWorkspaceInstancesResponse {
         try await self.client.execute(
             operation: "ListWorkspaceInstances", 
             path: "/", 
@@ -493,7 +493,7 @@ public struct WorkspacesInstances: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         provisionStates: [ProvisionStateEnum]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspaceInstancesResponse {
         let input = ListWorkspaceInstancesRequest(
             maxResults: maxResults, 
@@ -506,7 +506,7 @@ public struct WorkspacesInstances: AWSService {
     /// Adds tags to a WorkSpace Instance.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -526,7 +526,7 @@ public struct WorkspacesInstances: AWSService {
     public func tagResource(
         tags: [Tag],
         workspaceInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             tags: tags, 
@@ -538,7 +538,7 @@ public struct WorkspacesInstances: AWSService {
     /// Removes tags from a WorkSpace Instance.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -558,7 +558,7 @@ public struct WorkspacesInstances: AWSService {
     public func untagResource(
         tagKeys: [String],
         workspaceInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             tagKeys: tagKeys, 
@@ -589,7 +589,7 @@ extension WorkspacesInstances {
     @inlinable
     public func listInstanceTypesPaginator(
         _ input: ListInstanceTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstanceTypesRequest, ListInstanceTypesResponse> {
         return .init(
             input: input,
@@ -609,7 +609,7 @@ extension WorkspacesInstances {
     public func listInstanceTypesPaginator(
         instanceConfigurationFilter: InstanceConfigurationFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstanceTypesRequest, ListInstanceTypesResponse> {
         let input = ListInstanceTypesRequest(
             instanceConfigurationFilter: instanceConfigurationFilter, 
@@ -626,7 +626,7 @@ extension WorkspacesInstances {
     @inlinable
     public func listRegionsPaginator(
         _ input: ListRegionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegionsRequest, ListRegionsResponse> {
         return .init(
             input: input,
@@ -644,7 +644,7 @@ extension WorkspacesInstances {
     @inlinable
     public func listRegionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegionsRequest, ListRegionsResponse> {
         let input = ListRegionsRequest(
             maxResults: maxResults
@@ -660,7 +660,7 @@ extension WorkspacesInstances {
     @inlinable
     public func listWorkspaceInstancesPaginator(
         _ input: ListWorkspaceInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkspaceInstancesRequest, ListWorkspaceInstancesResponse> {
         return .init(
             input: input,
@@ -680,7 +680,7 @@ extension WorkspacesInstances {
     public func listWorkspaceInstancesPaginator(
         maxResults: Int? = nil,
         provisionStates: [ProvisionStateEnum]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkspaceInstancesRequest, ListWorkspaceInstancesResponse> {
         let input = ListWorkspaceInstancesRequest(
             maxResults: maxResults, 

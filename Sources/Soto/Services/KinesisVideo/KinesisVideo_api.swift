@@ -130,7 +130,7 @@ public struct KinesisVideo: AWSService {
     /// Creates a signaling channel.   CreateSignalingChannel is an asynchronous operation.
     @Sendable
     @inlinable
-    public func createSignalingChannel(_ input: CreateSignalingChannelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSignalingChannelOutput {
+    public func createSignalingChannel(_ input: CreateSignalingChannelInput, logger: Logger = .current) async throws -> CreateSignalingChannelOutput {
         try await self.client.execute(
             operation: "CreateSignalingChannel", 
             path: "/createSignalingChannel", 
@@ -154,7 +154,7 @@ public struct KinesisVideo: AWSService {
         channelType: ChannelType? = nil,
         singleMasterConfiguration: SingleMasterConfiguration? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSignalingChannelOutput {
         let input = CreateSignalingChannelInput(
             channelName: channelName, 
@@ -168,7 +168,7 @@ public struct KinesisVideo: AWSService {
     /// Creates a new Kinesis video stream.  When you create a new stream, Kinesis Video Streams assigns it a version number. When you change the stream's metadata, Kinesis Video Streams updates the version.   CreateStream is an asynchronous operation. For information about how the service works, see How it Works.  You must have permissions for the KinesisVideo:CreateStream action.
     @Sendable
     @inlinable
-    public func createStream(_ input: CreateStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStreamOutput {
+    public func createStream(_ input: CreateStreamInput, logger: Logger = .current) async throws -> CreateStreamOutput {
         try await self.client.execute(
             operation: "CreateStream", 
             path: "/createStream", 
@@ -198,7 +198,7 @@ public struct KinesisVideo: AWSService {
         streamName: String,
         streamStorageConfiguration: StreamStorageConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStreamOutput {
         let input = CreateStreamInput(
             dataRetentionInHours: dataRetentionInHours, 
@@ -215,7 +215,7 @@ public struct KinesisVideo: AWSService {
     /// An asynchronous API that deletes a stream’s existing edge configuration, as well as the corresponding media from the Edge Agent. When you invoke this API, the sync status is set to DELETING. A deletion process starts, in which active edge jobs are stopped and all media is deleted from the edge device. The time to delete varies, depending on the total amount of stored media. If the deletion process fails, the sync status changes to DELETE_FAILED. You will need to re-try the deletion. When the deletion process has completed successfully, the edge configuration is no longer accessible.
     @Sendable
     @inlinable
-    public func deleteEdgeConfiguration(_ input: DeleteEdgeConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEdgeConfigurationOutput {
+    public func deleteEdgeConfiguration(_ input: DeleteEdgeConfigurationInput, logger: Logger = .current) async throws -> DeleteEdgeConfigurationOutput {
         try await self.client.execute(
             operation: "DeleteEdgeConfiguration", 
             path: "/deleteEdgeConfiguration", 
@@ -235,7 +235,7 @@ public struct KinesisVideo: AWSService {
     public func deleteEdgeConfiguration(
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEdgeConfigurationOutput {
         let input = DeleteEdgeConfigurationInput(
             streamARN: streamARN, 
@@ -247,7 +247,7 @@ public struct KinesisVideo: AWSService {
     /// Deletes a specified signaling channel. DeleteSignalingChannel is an asynchronous operation. If you don't specify the channel's current version, the most recent version is deleted.
     @Sendable
     @inlinable
-    public func deleteSignalingChannel(_ input: DeleteSignalingChannelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSignalingChannelOutput {
+    public func deleteSignalingChannel(_ input: DeleteSignalingChannelInput, logger: Logger = .current) async throws -> DeleteSignalingChannelOutput {
         try await self.client.execute(
             operation: "DeleteSignalingChannel", 
             path: "/deleteSignalingChannel", 
@@ -267,7 +267,7 @@ public struct KinesisVideo: AWSService {
     public func deleteSignalingChannel(
         channelARN: String,
         currentVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSignalingChannelOutput {
         let input = DeleteSignalingChannelInput(
             channelARN: channelARN, 
@@ -279,7 +279,7 @@ public struct KinesisVideo: AWSService {
     /// Deletes a Kinesis video stream and the data contained in the stream.  This method marks the stream for deletion, and makes the data in the stream inaccessible immediately.  To ensure that you have the latest version of the stream before deleting it, you can specify the stream version. Kinesis Video Streams assigns a version to each stream. When you update a stream, Kinesis Video Streams assigns a new version number. To get the latest stream version, use the DescribeStream API.  This operation requires permission for the KinesisVideo:DeleteStream action.
     @Sendable
     @inlinable
-    public func deleteStream(_ input: DeleteStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStreamOutput {
+    public func deleteStream(_ input: DeleteStreamInput, logger: Logger = .current) async throws -> DeleteStreamOutput {
         try await self.client.execute(
             operation: "DeleteStream", 
             path: "/deleteStream", 
@@ -299,7 +299,7 @@ public struct KinesisVideo: AWSService {
     public func deleteStream(
         currentVersion: String? = nil,
         streamARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStreamOutput {
         let input = DeleteStreamInput(
             currentVersion: currentVersion, 
@@ -311,7 +311,7 @@ public struct KinesisVideo: AWSService {
     /// Describes a stream’s edge configuration that was set using the StartEdgeConfigurationUpdate API and the latest status of the edge agent's recorder and uploader jobs. Use this API to get the status of the configuration to determine if the configuration is in sync with the Edge Agent. Use this API to evaluate the health of the Edge Agent.
     @Sendable
     @inlinable
-    public func describeEdgeConfiguration(_ input: DescribeEdgeConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEdgeConfigurationOutput {
+    public func describeEdgeConfiguration(_ input: DescribeEdgeConfigurationInput, logger: Logger = .current) async throws -> DescribeEdgeConfigurationOutput {
         try await self.client.execute(
             operation: "DescribeEdgeConfiguration", 
             path: "/describeEdgeConfiguration", 
@@ -331,7 +331,7 @@ public struct KinesisVideo: AWSService {
     public func describeEdgeConfiguration(
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEdgeConfigurationOutput {
         let input = DescribeEdgeConfigurationInput(
             streamARN: streamARN, 
@@ -343,7 +343,7 @@ public struct KinesisVideo: AWSService {
     /// Gets the ImageGenerationConfiguration for a given Kinesis video stream.
     @Sendable
     @inlinable
-    public func describeImageGenerationConfiguration(_ input: DescribeImageGenerationConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImageGenerationConfigurationOutput {
+    public func describeImageGenerationConfiguration(_ input: DescribeImageGenerationConfigurationInput, logger: Logger = .current) async throws -> DescribeImageGenerationConfigurationOutput {
         try await self.client.execute(
             operation: "DescribeImageGenerationConfiguration", 
             path: "/describeImageGenerationConfiguration", 
@@ -363,7 +363,7 @@ public struct KinesisVideo: AWSService {
     public func describeImageGenerationConfiguration(
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImageGenerationConfigurationOutput {
         let input = DescribeImageGenerationConfigurationInput(
             streamARN: streamARN, 
@@ -375,7 +375,7 @@ public struct KinesisVideo: AWSService {
     /// Returns the most current information about the stream. The streamName or streamARN should be provided in the input.
     @Sendable
     @inlinable
-    public func describeMappedResourceConfiguration(_ input: DescribeMappedResourceConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMappedResourceConfigurationOutput {
+    public func describeMappedResourceConfiguration(_ input: DescribeMappedResourceConfigurationInput, logger: Logger = .current) async throws -> DescribeMappedResourceConfigurationOutput {
         try await self.client.execute(
             operation: "DescribeMappedResourceConfiguration", 
             path: "/describeMappedResourceConfiguration", 
@@ -399,7 +399,7 @@ public struct KinesisVideo: AWSService {
         nextToken: String? = nil,
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMappedResourceConfigurationOutput {
         let input = DescribeMappedResourceConfigurationInput(
             maxResults: maxResults, 
@@ -413,7 +413,7 @@ public struct KinesisVideo: AWSService {
     /// Returns the most current information about the channel. Specify the ChannelName or ChannelARN in the input.
     @Sendable
     @inlinable
-    public func describeMediaStorageConfiguration(_ input: DescribeMediaStorageConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMediaStorageConfigurationOutput {
+    public func describeMediaStorageConfiguration(_ input: DescribeMediaStorageConfigurationInput, logger: Logger = .current) async throws -> DescribeMediaStorageConfigurationOutput {
         try await self.client.execute(
             operation: "DescribeMediaStorageConfiguration", 
             path: "/describeMediaStorageConfiguration", 
@@ -433,7 +433,7 @@ public struct KinesisVideo: AWSService {
     public func describeMediaStorageConfiguration(
         channelARN: String? = nil,
         channelName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMediaStorageConfigurationOutput {
         let input = DescribeMediaStorageConfigurationInput(
             channelARN: channelARN, 
@@ -445,7 +445,7 @@ public struct KinesisVideo: AWSService {
     /// Gets the NotificationConfiguration for a given Kinesis video stream.
     @Sendable
     @inlinable
-    public func describeNotificationConfiguration(_ input: DescribeNotificationConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotificationConfigurationOutput {
+    public func describeNotificationConfiguration(_ input: DescribeNotificationConfigurationInput, logger: Logger = .current) async throws -> DescribeNotificationConfigurationOutput {
         try await self.client.execute(
             operation: "DescribeNotificationConfiguration", 
             path: "/describeNotificationConfiguration", 
@@ -465,7 +465,7 @@ public struct KinesisVideo: AWSService {
     public func describeNotificationConfiguration(
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotificationConfigurationOutput {
         let input = DescribeNotificationConfigurationInput(
             streamARN: streamARN, 
@@ -477,7 +477,7 @@ public struct KinesisVideo: AWSService {
     /// Returns the most current information about the signaling channel. You must specify either the name or the Amazon Resource Name (ARN) of the channel that you want to describe.
     @Sendable
     @inlinable
-    public func describeSignalingChannel(_ input: DescribeSignalingChannelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSignalingChannelOutput {
+    public func describeSignalingChannel(_ input: DescribeSignalingChannelInput, logger: Logger = .current) async throws -> DescribeSignalingChannelOutput {
         try await self.client.execute(
             operation: "DescribeSignalingChannel", 
             path: "/describeSignalingChannel", 
@@ -497,7 +497,7 @@ public struct KinesisVideo: AWSService {
     public func describeSignalingChannel(
         channelARN: String? = nil,
         channelName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSignalingChannelOutput {
         let input = DescribeSignalingChannelInput(
             channelARN: channelARN, 
@@ -509,7 +509,7 @@ public struct KinesisVideo: AWSService {
     /// Returns the most current information about the specified stream. You must specify either the StreamName or the StreamARN.
     @Sendable
     @inlinable
-    public func describeStream(_ input: DescribeStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStreamOutput {
+    public func describeStream(_ input: DescribeStreamInput, logger: Logger = .current) async throws -> DescribeStreamOutput {
         try await self.client.execute(
             operation: "DescribeStream", 
             path: "/describeStream", 
@@ -529,7 +529,7 @@ public struct KinesisVideo: AWSService {
     public func describeStream(
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStreamOutput {
         let input = DescribeStreamInput(
             streamARN: streamARN, 
@@ -541,7 +541,7 @@ public struct KinesisVideo: AWSService {
     /// Retrieves the current storage configuration for the specified Kinesis video stream. In the request, you must specify either the StreamName or the StreamARN. You must have permissions for the KinesisVideo:DescribeStreamStorageConfiguration action.
     @Sendable
     @inlinable
-    public func describeStreamStorageConfiguration(_ input: DescribeStreamStorageConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStreamStorageConfigurationOutput {
+    public func describeStreamStorageConfiguration(_ input: DescribeStreamStorageConfigurationInput, logger: Logger = .current) async throws -> DescribeStreamStorageConfigurationOutput {
         try await self.client.execute(
             operation: "DescribeStreamStorageConfiguration", 
             path: "/describeStreamStorageConfiguration", 
@@ -561,7 +561,7 @@ public struct KinesisVideo: AWSService {
     public func describeStreamStorageConfiguration(
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStreamStorageConfigurationOutput {
         let input = DescribeStreamStorageConfigurationInput(
             streamARN: streamARN, 
@@ -573,7 +573,7 @@ public struct KinesisVideo: AWSService {
     /// Gets an endpoint for a specified stream for either reading or writing. Use this endpoint in your application to read from the specified stream (using the GetMedia or GetMediaForFragmentList operations) or write to it (using the PutMedia operation).   The returned endpoint does not have the API name appended. The client needs to add the API name to the returned endpoint.  In the request, specify the stream either by StreamName or StreamARN.
     @Sendable
     @inlinable
-    public func getDataEndpoint(_ input: GetDataEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataEndpointOutput {
+    public func getDataEndpoint(_ input: GetDataEndpointInput, logger: Logger = .current) async throws -> GetDataEndpointOutput {
         try await self.client.execute(
             operation: "GetDataEndpoint", 
             path: "/getDataEndpoint", 
@@ -595,7 +595,7 @@ public struct KinesisVideo: AWSService {
         apiName: APIName,
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataEndpointOutput {
         let input = GetDataEndpointInput(
             apiName: apiName, 
@@ -608,7 +608,7 @@ public struct KinesisVideo: AWSService {
     /// Provides an endpoint for the specified signaling channel to send and receive messages. This API uses the SingleMasterChannelEndpointConfiguration input parameter, which consists of the Protocols and Role properties.  Protocols is used to determine the communication mechanism. For example, if you specify WSS as the protocol, this API produces a secure websocket endpoint. If you specify HTTPS as the protocol, this API generates an HTTPS endpoint. If you specify WEBRTC as the protocol, but the signaling channel isn't configured for ingestion, you will receive the error InvalidArgumentException.  Role determines the messaging permissions. A MASTER role results in this API generating an endpoint that a client can use to communicate with any of the viewers on the channel. A VIEWER role results in this API generating an endpoint that a client can use to communicate only with a MASTER.
     @Sendable
     @inlinable
-    public func getSignalingChannelEndpoint(_ input: GetSignalingChannelEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSignalingChannelEndpointOutput {
+    public func getSignalingChannelEndpoint(_ input: GetSignalingChannelEndpointInput, logger: Logger = .current) async throws -> GetSignalingChannelEndpointOutput {
         try await self.client.execute(
             operation: "GetSignalingChannelEndpoint", 
             path: "/getSignalingChannelEndpoint", 
@@ -628,7 +628,7 @@ public struct KinesisVideo: AWSService {
     public func getSignalingChannelEndpoint(
         channelARN: String,
         singleMasterChannelEndpointConfiguration: SingleMasterChannelEndpointConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSignalingChannelEndpointOutput {
         let input = GetSignalingChannelEndpointInput(
             channelARN: channelARN, 
@@ -640,7 +640,7 @@ public struct KinesisVideo: AWSService {
     /// Returns an array of edge configurations associated with the specified Edge Agent. In the request, you must specify the Edge Agent HubDeviceArn.
     @Sendable
     @inlinable
-    public func listEdgeAgentConfigurations(_ input: ListEdgeAgentConfigurationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEdgeAgentConfigurationsOutput {
+    public func listEdgeAgentConfigurations(_ input: ListEdgeAgentConfigurationsInput, logger: Logger = .current) async throws -> ListEdgeAgentConfigurationsOutput {
         try await self.client.execute(
             operation: "ListEdgeAgentConfigurations", 
             path: "/listEdgeAgentConfigurations", 
@@ -662,7 +662,7 @@ public struct KinesisVideo: AWSService {
         hubDeviceArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEdgeAgentConfigurationsOutput {
         let input = ListEdgeAgentConfigurationsInput(
             hubDeviceArn: hubDeviceArn, 
@@ -675,7 +675,7 @@ public struct KinesisVideo: AWSService {
     /// Returns an array of ChannelInfo objects. Each object describes a signaling channel. To retrieve only those channels that satisfy a specific condition, you can specify a ChannelNameCondition.
     @Sendable
     @inlinable
-    public func listSignalingChannels(_ input: ListSignalingChannelsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSignalingChannelsOutput {
+    public func listSignalingChannels(_ input: ListSignalingChannelsInput, logger: Logger = .current) async throws -> ListSignalingChannelsOutput {
         try await self.client.execute(
             operation: "ListSignalingChannels", 
             path: "/listSignalingChannels", 
@@ -697,7 +697,7 @@ public struct KinesisVideo: AWSService {
         channelNameCondition: ChannelNameCondition? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSignalingChannelsOutput {
         let input = ListSignalingChannelsInput(
             channelNameCondition: channelNameCondition, 
@@ -710,7 +710,7 @@ public struct KinesisVideo: AWSService {
     /// Returns an array of StreamInfo objects. Each object describes a stream. To retrieve only streams that satisfy a specific condition, you can specify a StreamNameCondition.
     @Sendable
     @inlinable
-    public func listStreams(_ input: ListStreamsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamsOutput {
+    public func listStreams(_ input: ListStreamsInput, logger: Logger = .current) async throws -> ListStreamsOutput {
         try await self.client.execute(
             operation: "ListStreams", 
             path: "/listStreams", 
@@ -732,7 +732,7 @@ public struct KinesisVideo: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         streamNameCondition: StreamNameCondition? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamsOutput {
         let input = ListStreamsInput(
             maxResults: maxResults, 
@@ -745,7 +745,7 @@ public struct KinesisVideo: AWSService {
     /// Returns a list of tags associated with the specified signaling channel.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/ListTagsForResource", 
@@ -765,7 +765,7 @@ public struct KinesisVideo: AWSService {
     public func listTagsForResource(
         nextToken: String? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             nextToken: nextToken, 
@@ -777,7 +777,7 @@ public struct KinesisVideo: AWSService {
     /// Returns a list of tags associated with the specified stream. In the request, you must specify either the StreamName or the StreamARN.
     @Sendable
     @inlinable
-    public func listTagsForStream(_ input: ListTagsForStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForStreamOutput {
+    public func listTagsForStream(_ input: ListTagsForStreamInput, logger: Logger = .current) async throws -> ListTagsForStreamOutput {
         try await self.client.execute(
             operation: "ListTagsForStream", 
             path: "/listTagsForStream", 
@@ -799,7 +799,7 @@ public struct KinesisVideo: AWSService {
         nextToken: String? = nil,
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForStreamOutput {
         let input = ListTagsForStreamInput(
             nextToken: nextToken, 
@@ -812,7 +812,7 @@ public struct KinesisVideo: AWSService {
     /// An asynchronous API that updates a stream’s existing edge configuration.  The Kinesis Video Stream will sync the stream’s edge configuration with the Edge Agent IoT Greengrass  component that runs on an IoT Hub Device, setup at your premise. The time to sync can vary and depends on the connectivity of the Hub Device.  The SyncStatus will be updated as the edge configuration is acknowledged,  and synced with the Edge Agent.  If this API is invoked for the first time, a new edge configuration will be created for the stream, and the sync status will be set to SYNCING. You will have to wait for the sync status to reach a terminal state such as: IN_SYNC, or SYNC_FAILED, before using this API again.  If you invoke this API during the syncing process, a ResourceInUseException will be thrown.  The connectivity of the stream’s edge configuration and the Edge Agent will be retried for 15 minutes. After 15 minutes, the status will transition into the SYNC_FAILED state. To move an edge configuration from one device to another, use DeleteEdgeConfiguration to delete the current edge configuration. You can then invoke StartEdgeConfigurationUpdate with an updated Hub Device ARN.
     @Sendable
     @inlinable
-    public func startEdgeConfigurationUpdate(_ input: StartEdgeConfigurationUpdateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartEdgeConfigurationUpdateOutput {
+    public func startEdgeConfigurationUpdate(_ input: StartEdgeConfigurationUpdateInput, logger: Logger = .current) async throws -> StartEdgeConfigurationUpdateOutput {
         try await self.client.execute(
             operation: "StartEdgeConfigurationUpdate", 
             path: "/startEdgeConfigurationUpdate", 
@@ -834,7 +834,7 @@ public struct KinesisVideo: AWSService {
         edgeConfig: EdgeConfig,
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartEdgeConfigurationUpdateOutput {
         let input = StartEdgeConfigurationUpdateInput(
             edgeConfig: edgeConfig, 
@@ -847,7 +847,7 @@ public struct KinesisVideo: AWSService {
     /// Adds one or more tags to a signaling channel. A tag is a key-value pair (the value is optional) that you can define and assign to Amazon Web Services resources. If you specify a tag that already exists, the tag value is replaced with the value that you specify in the request. For more information, see Using Cost Allocation Tags in the Billing and Cost Management and Cost Management User Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/TagResource", 
@@ -867,7 +867,7 @@ public struct KinesisVideo: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceARN: resourceARN, 
@@ -879,7 +879,7 @@ public struct KinesisVideo: AWSService {
     /// Adds one or more tags to a stream. A tag is a key-value pair (the value is optional) that you can define and assign to Amazon Web Services resources. If you specify a tag that already exists, the tag value is replaced with the value that you specify in the request. For more information, see Using Cost Allocation Tags in the Billing and Cost Management and Cost Management User Guide.  You must provide either the StreamName or the StreamARN. This operation requires permission for the KinesisVideo:TagStream action. A Kinesis video stream can support up to 50 tags.
     @Sendable
     @inlinable
-    public func tagStream(_ input: TagStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagStreamOutput {
+    public func tagStream(_ input: TagStreamInput, logger: Logger = .current) async throws -> TagStreamOutput {
         try await self.client.execute(
             operation: "TagStream", 
             path: "/tagStream", 
@@ -901,7 +901,7 @@ public struct KinesisVideo: AWSService {
         streamARN: String? = nil,
         streamName: String? = nil,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagStreamOutput {
         let input = TagStreamInput(
             streamARN: streamARN, 
@@ -914,7 +914,7 @@ public struct KinesisVideo: AWSService {
     /// Removes one or more tags from a signaling channel. In the request, specify only a tag key or keys; don't specify the value. If you specify a tag key that does not exist, it's ignored.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/UntagResource", 
@@ -934,7 +934,7 @@ public struct KinesisVideo: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeyList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceARN: resourceARN, 
@@ -946,7 +946,7 @@ public struct KinesisVideo: AWSService {
     /// Removes one or more tags from a stream. In the request, specify only a tag key or keys; don't specify the value. If you specify a tag key that does not exist, it's ignored. In the request, you must provide the StreamName or StreamARN.
     @Sendable
     @inlinable
-    public func untagStream(_ input: UntagStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagStreamOutput {
+    public func untagStream(_ input: UntagStreamInput, logger: Logger = .current) async throws -> UntagStreamOutput {
         try await self.client.execute(
             operation: "UntagStream", 
             path: "/untagStream", 
@@ -968,7 +968,7 @@ public struct KinesisVideo: AWSService {
         streamARN: String? = nil,
         streamName: String? = nil,
         tagKeyList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagStreamOutput {
         let input = UntagStreamInput(
             streamARN: streamARN, 
@@ -981,7 +981,7 @@ public struct KinesisVideo: AWSService {
     /// Increases or decreases the stream's data retention period by the value that you specify. To indicate whether you want to increase or decrease the data retention period, specify the Operation parameter in the request body. In the request, you must specify either the StreamName or the StreamARN.  This operation requires permission for the KinesisVideo:UpdateDataRetention action. Changing the data retention period affects the data in the stream as follows:   If the data retention period is increased, existing data is retained for the new retention period. For example, if the data retention period is increased from one hour to seven hours, all existing data is retained for seven hours.   If the data retention period is decreased, existing data is retained for the new retention period. For example, if the data retention period is decreased from seven hours to one hour, all existing data is retained for one hour, and any data older than one hour is deleted immediately.
     @Sendable
     @inlinable
-    public func updateDataRetention(_ input: UpdateDataRetentionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataRetentionOutput {
+    public func updateDataRetention(_ input: UpdateDataRetentionInput, logger: Logger = .current) async throws -> UpdateDataRetentionOutput {
         try await self.client.execute(
             operation: "UpdateDataRetention", 
             path: "/updateDataRetention", 
@@ -1007,7 +1007,7 @@ public struct KinesisVideo: AWSService {
         operation: UpdateDataRetentionOperation,
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataRetentionOutput {
         let input = UpdateDataRetentionInput(
             currentVersion: currentVersion, 
@@ -1022,7 +1022,7 @@ public struct KinesisVideo: AWSService {
     /// Updates the StreamInfo and ImageProcessingConfiguration fields.
     @Sendable
     @inlinable
-    public func updateImageGenerationConfiguration(_ input: UpdateImageGenerationConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateImageGenerationConfigurationOutput {
+    public func updateImageGenerationConfiguration(_ input: UpdateImageGenerationConfigurationInput, logger: Logger = .current) async throws -> UpdateImageGenerationConfigurationOutput {
         try await self.client.execute(
             operation: "UpdateImageGenerationConfiguration", 
             path: "/updateImageGenerationConfiguration", 
@@ -1044,7 +1044,7 @@ public struct KinesisVideo: AWSService {
         imageGenerationConfiguration: ImageGenerationConfiguration? = nil,
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateImageGenerationConfigurationOutput {
         let input = UpdateImageGenerationConfigurationInput(
             imageGenerationConfiguration: imageGenerationConfiguration, 
@@ -1057,7 +1057,7 @@ public struct KinesisVideo: AWSService {
     /// Associates a SignalingChannel to a stream to store the media. There are two signaling modes that you can specify :   If StorageStatus is enabled, the data will be stored in the StreamARN provided. In order for WebRTC Ingestion to work, the stream must have data retention enabled.   If StorageStatus is disabled, no data will be stored, and the StreamARN parameter will not be needed.     If StorageStatus is enabled, direct peer-to-peer (master-viewer) connections no longer occur. Peers connect directly to the storage session. You must call the JoinStorageSession API to trigger an SDP offer send and establish a connection between a peer and the storage session.
     @Sendable
     @inlinable
-    public func updateMediaStorageConfiguration(_ input: UpdateMediaStorageConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMediaStorageConfigurationOutput {
+    public func updateMediaStorageConfiguration(_ input: UpdateMediaStorageConfigurationInput, logger: Logger = .current) async throws -> UpdateMediaStorageConfigurationOutput {
         try await self.client.execute(
             operation: "UpdateMediaStorageConfiguration", 
             path: "/updateMediaStorageConfiguration", 
@@ -1077,7 +1077,7 @@ public struct KinesisVideo: AWSService {
     public func updateMediaStorageConfiguration(
         channelARN: String,
         mediaStorageConfiguration: MediaStorageConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMediaStorageConfigurationOutput {
         let input = UpdateMediaStorageConfigurationInput(
             channelARN: channelARN, 
@@ -1089,7 +1089,7 @@ public struct KinesisVideo: AWSService {
     /// Updates the notification information for a stream.
     @Sendable
     @inlinable
-    public func updateNotificationConfiguration(_ input: UpdateNotificationConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotificationConfigurationOutput {
+    public func updateNotificationConfiguration(_ input: UpdateNotificationConfigurationInput, logger: Logger = .current) async throws -> UpdateNotificationConfigurationOutput {
         try await self.client.execute(
             operation: "UpdateNotificationConfiguration", 
             path: "/updateNotificationConfiguration", 
@@ -1111,7 +1111,7 @@ public struct KinesisVideo: AWSService {
         notificationConfiguration: NotificationConfiguration? = nil,
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotificationConfigurationOutput {
         let input = UpdateNotificationConfigurationInput(
             notificationConfiguration: notificationConfiguration, 
@@ -1124,7 +1124,7 @@ public struct KinesisVideo: AWSService {
     /// Updates the existing signaling channel. This is an asynchronous operation and takes time to complete.  If the MessageTtlSeconds value is updated (either increased or reduced), it only applies to new messages sent via this channel after it's been updated. Existing messages are still expired as per the previous MessageTtlSeconds value.
     @Sendable
     @inlinable
-    public func updateSignalingChannel(_ input: UpdateSignalingChannelInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSignalingChannelOutput {
+    public func updateSignalingChannel(_ input: UpdateSignalingChannelInput, logger: Logger = .current) async throws -> UpdateSignalingChannelOutput {
         try await self.client.execute(
             operation: "UpdateSignalingChannel", 
             path: "/updateSignalingChannel", 
@@ -1146,7 +1146,7 @@ public struct KinesisVideo: AWSService {
         channelARN: String,
         currentVersion: String,
         singleMasterConfiguration: SingleMasterConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSignalingChannelOutput {
         let input = UpdateSignalingChannelInput(
             channelARN: channelARN, 
@@ -1159,7 +1159,7 @@ public struct KinesisVideo: AWSService {
     /// Updates stream metadata, such as the device name and media type. You must provide the stream name or the Amazon Resource Name (ARN) of the stream. To make sure that you have the latest version of the stream before updating it, you can specify the stream version. Kinesis Video Streams assigns a version to each stream. When you update a stream, Kinesis Video Streams assigns a new version number. To get the latest stream version, use the DescribeStream API.   UpdateStream is an asynchronous operation, and takes time to complete.
     @Sendable
     @inlinable
-    public func updateStream(_ input: UpdateStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStreamOutput {
+    public func updateStream(_ input: UpdateStreamInput, logger: Logger = .current) async throws -> UpdateStreamOutput {
         try await self.client.execute(
             operation: "UpdateStream", 
             path: "/updateStream", 
@@ -1185,7 +1185,7 @@ public struct KinesisVideo: AWSService {
         mediaType: String? = nil,
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStreamOutput {
         let input = UpdateStreamInput(
             currentVersion: currentVersion, 
@@ -1200,7 +1200,7 @@ public struct KinesisVideo: AWSService {
     /// Updates the storage configuration for an existing Kinesis video stream. This operation allows you to modify the storage tier settings for a stream, enabling you to optimize storage costs and performance based on your access patterns.  UpdateStreamStorageConfiguration is an asynchronous operation. You must have permissions for the KinesisVideo:UpdateStreamStorageConfiguration action.
     @Sendable
     @inlinable
-    public func updateStreamStorageConfiguration(_ input: UpdateStreamStorageConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStreamStorageConfigurationOutput {
+    public func updateStreamStorageConfiguration(_ input: UpdateStreamStorageConfigurationInput, logger: Logger = .current) async throws -> UpdateStreamStorageConfigurationOutput {
         try await self.client.execute(
             operation: "UpdateStreamStorageConfiguration", 
             path: "/updateStreamStorageConfiguration", 
@@ -1224,7 +1224,7 @@ public struct KinesisVideo: AWSService {
         streamARN: String? = nil,
         streamName: String? = nil,
         streamStorageConfiguration: StreamStorageConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStreamStorageConfigurationOutput {
         let input = UpdateStreamStorageConfigurationInput(
             currentVersion: currentVersion, 
@@ -1257,7 +1257,7 @@ extension KinesisVideo {
     @inlinable
     public func describeMappedResourceConfigurationPaginator(
         _ input: DescribeMappedResourceConfigurationInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMappedResourceConfigurationInput, DescribeMappedResourceConfigurationOutput> {
         return .init(
             input: input,
@@ -1279,7 +1279,7 @@ extension KinesisVideo {
         maxResults: Int? = nil,
         streamARN: String? = nil,
         streamName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMappedResourceConfigurationInput, DescribeMappedResourceConfigurationOutput> {
         let input = DescribeMappedResourceConfigurationInput(
             maxResults: maxResults, 
@@ -1297,7 +1297,7 @@ extension KinesisVideo {
     @inlinable
     public func listEdgeAgentConfigurationsPaginator(
         _ input: ListEdgeAgentConfigurationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEdgeAgentConfigurationsInput, ListEdgeAgentConfigurationsOutput> {
         return .init(
             input: input,
@@ -1317,7 +1317,7 @@ extension KinesisVideo {
     public func listEdgeAgentConfigurationsPaginator(
         hubDeviceArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEdgeAgentConfigurationsInput, ListEdgeAgentConfigurationsOutput> {
         let input = ListEdgeAgentConfigurationsInput(
             hubDeviceArn: hubDeviceArn, 
@@ -1334,7 +1334,7 @@ extension KinesisVideo {
     @inlinable
     public func listSignalingChannelsPaginator(
         _ input: ListSignalingChannelsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSignalingChannelsInput, ListSignalingChannelsOutput> {
         return .init(
             input: input,
@@ -1354,7 +1354,7 @@ extension KinesisVideo {
     public func listSignalingChannelsPaginator(
         channelNameCondition: ChannelNameCondition? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSignalingChannelsInput, ListSignalingChannelsOutput> {
         let input = ListSignalingChannelsInput(
             channelNameCondition: channelNameCondition, 
@@ -1371,7 +1371,7 @@ extension KinesisVideo {
     @inlinable
     public func listStreamsPaginator(
         _ input: ListStreamsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamsInput, ListStreamsOutput> {
         return .init(
             input: input,
@@ -1391,7 +1391,7 @@ extension KinesisVideo {
     public func listStreamsPaginator(
         maxResults: Int? = nil,
         streamNameCondition: StreamNameCondition? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamsInput, ListStreamsOutput> {
         let input = ListStreamsInput(
             maxResults: maxResults, 

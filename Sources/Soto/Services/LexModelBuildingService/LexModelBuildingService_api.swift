@@ -136,7 +136,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func createBotVersion(_ input: CreateBotVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBotVersionResponse {
+    public func createBotVersion(_ input: CreateBotVersionRequest, logger: Logger = .current) async throws -> CreateBotVersionResponse {
         try await self.client.execute(
             operation: "CreateBotVersion", 
             path: "/bots/{name}/versions", 
@@ -157,7 +157,7 @@ public struct LexModelBuildingService: AWSService {
     public func createBotVersion(
         checksum: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBotVersionResponse {
         let input = CreateBotVersionRequest(
             checksum: checksum, 
@@ -170,7 +170,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func createIntentVersion(_ input: CreateIntentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntentVersionResponse {
+    public func createIntentVersion(_ input: CreateIntentVersionRequest, logger: Logger = .current) async throws -> CreateIntentVersionResponse {
         try await self.client.execute(
             operation: "CreateIntentVersion", 
             path: "/intents/{name}/versions", 
@@ -191,7 +191,7 @@ public struct LexModelBuildingService: AWSService {
     public func createIntentVersion(
         checksum: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntentVersionResponse {
         let input = CreateIntentVersionRequest(
             checksum: checksum, 
@@ -204,7 +204,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func createSlotTypeVersion(_ input: CreateSlotTypeVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSlotTypeVersionResponse {
+    public func createSlotTypeVersion(_ input: CreateSlotTypeVersionRequest, logger: Logger = .current) async throws -> CreateSlotTypeVersionResponse {
         try await self.client.execute(
             operation: "CreateSlotTypeVersion", 
             path: "/slottypes/{name}/versions", 
@@ -225,7 +225,7 @@ public struct LexModelBuildingService: AWSService {
     public func createSlotTypeVersion(
         checksum: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSlotTypeVersionResponse {
         let input = CreateSlotTypeVersionRequest(
             checksum: checksum, 
@@ -238,7 +238,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func deleteBot(_ input: DeleteBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBot(_ input: DeleteBotRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteBot", 
             path: "/bots/{name}", 
@@ -257,7 +257,7 @@ public struct LexModelBuildingService: AWSService {
     @inlinable
     public func deleteBot(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBotRequest(
             name: name
@@ -269,7 +269,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func deleteBotAlias(_ input: DeleteBotAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBotAlias(_ input: DeleteBotAliasRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteBotAlias", 
             path: "/bots/{botName}/aliases/{name}", 
@@ -290,7 +290,7 @@ public struct LexModelBuildingService: AWSService {
     public func deleteBotAlias(
         botName: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBotAliasRequest(
             botName: botName, 
@@ -303,7 +303,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func deleteBotChannelAssociation(_ input: DeleteBotChannelAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBotChannelAssociation(_ input: DeleteBotChannelAssociationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteBotChannelAssociation", 
             path: "/bots/{botName}/aliases/{botAlias}/channels/{name}", 
@@ -326,7 +326,7 @@ public struct LexModelBuildingService: AWSService {
         botAlias: String,
         botName: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBotChannelAssociationRequest(
             botAlias: botAlias, 
@@ -340,7 +340,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func deleteBotVersion(_ input: DeleteBotVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBotVersion(_ input: DeleteBotVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteBotVersion", 
             path: "/bots/{name}/versions/{version}", 
@@ -361,7 +361,7 @@ public struct LexModelBuildingService: AWSService {
     public func deleteBotVersion(
         name: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBotVersionRequest(
             name: name, 
@@ -374,7 +374,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func deleteIntent(_ input: DeleteIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteIntent(_ input: DeleteIntentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteIntent", 
             path: "/intents/{name}", 
@@ -393,7 +393,7 @@ public struct LexModelBuildingService: AWSService {
     @inlinable
     public func deleteIntent(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteIntentRequest(
             name: name
@@ -405,7 +405,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func deleteIntentVersion(_ input: DeleteIntentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteIntentVersion(_ input: DeleteIntentVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteIntentVersion", 
             path: "/intents/{name}/versions/{version}", 
@@ -426,7 +426,7 @@ public struct LexModelBuildingService: AWSService {
     public func deleteIntentVersion(
         name: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteIntentVersionRequest(
             name: name, 
@@ -439,7 +439,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func deleteSlotType(_ input: DeleteSlotTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSlotType(_ input: DeleteSlotTypeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSlotType", 
             path: "/slottypes/{name}", 
@@ -458,7 +458,7 @@ public struct LexModelBuildingService: AWSService {
     @inlinable
     public func deleteSlotType(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSlotTypeRequest(
             name: name
@@ -470,7 +470,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func deleteSlotTypeVersion(_ input: DeleteSlotTypeVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSlotTypeVersion(_ input: DeleteSlotTypeVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSlotTypeVersion", 
             path: "/slottypes/{name}/version/{version}", 
@@ -491,7 +491,7 @@ public struct LexModelBuildingService: AWSService {
     public func deleteSlotTypeVersion(
         name: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSlotTypeVersionRequest(
             name: name, 
@@ -504,7 +504,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func deleteUtterances(_ input: DeleteUtterancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUtterances(_ input: DeleteUtterancesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUtterances", 
             path: "/bots/{botName}/utterances/{userId}", 
@@ -525,7 +525,7 @@ public struct LexModelBuildingService: AWSService {
     public func deleteUtterances(
         botName: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUtterancesRequest(
             botName: botName, 
@@ -538,7 +538,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBot(_ input: GetBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotResponse {
+    public func getBot(_ input: GetBotRequest, logger: Logger = .current) async throws -> GetBotResponse {
         try await self.client.execute(
             operation: "GetBot", 
             path: "/bots/{name}/versions/{versionOrAlias}", 
@@ -559,7 +559,7 @@ public struct LexModelBuildingService: AWSService {
     public func getBot(
         name: String,
         versionOrAlias: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotResponse {
         let input = GetBotRequest(
             name: name, 
@@ -572,7 +572,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBotAlias(_ input: GetBotAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotAliasResponse {
+    public func getBotAlias(_ input: GetBotAliasRequest, logger: Logger = .current) async throws -> GetBotAliasResponse {
         try await self.client.execute(
             operation: "GetBotAlias", 
             path: "/bots/{botName}/aliases/{name}", 
@@ -593,7 +593,7 @@ public struct LexModelBuildingService: AWSService {
     public func getBotAlias(
         botName: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotAliasResponse {
         let input = GetBotAliasRequest(
             botName: botName, 
@@ -606,7 +606,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBotAliases(_ input: GetBotAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotAliasesResponse {
+    public func getBotAliases(_ input: GetBotAliasesRequest, logger: Logger = .current) async throws -> GetBotAliasesResponse {
         try await self.client.execute(
             operation: "GetBotAliases", 
             path: "/bots/{botName}/aliases", 
@@ -631,7 +631,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotAliasesResponse {
         let input = GetBotAliasesRequest(
             botName: botName, 
@@ -646,7 +646,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBotChannelAssociation(_ input: GetBotChannelAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotChannelAssociationResponse {
+    public func getBotChannelAssociation(_ input: GetBotChannelAssociationRequest, logger: Logger = .current) async throws -> GetBotChannelAssociationResponse {
         try await self.client.execute(
             operation: "GetBotChannelAssociation", 
             path: "/bots/{botName}/aliases/{botAlias}/channels/{name}", 
@@ -669,7 +669,7 @@ public struct LexModelBuildingService: AWSService {
         botAlias: String,
         botName: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotChannelAssociationResponse {
         let input = GetBotChannelAssociationRequest(
             botAlias: botAlias, 
@@ -683,7 +683,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBotChannelAssociations(_ input: GetBotChannelAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotChannelAssociationsResponse {
+    public func getBotChannelAssociations(_ input: GetBotChannelAssociationsRequest, logger: Logger = .current) async throws -> GetBotChannelAssociationsResponse {
         try await self.client.execute(
             operation: "GetBotChannelAssociations", 
             path: "/bots/{botName}/aliases/{botAlias}/channels", 
@@ -710,7 +710,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotChannelAssociationsResponse {
         let input = GetBotChannelAssociationsRequest(
             botAlias: botAlias, 
@@ -726,7 +726,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBotVersions(_ input: GetBotVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotVersionsResponse {
+    public func getBotVersions(_ input: GetBotVersionsRequest, logger: Logger = .current) async throws -> GetBotVersionsResponse {
         try await self.client.execute(
             operation: "GetBotVersions", 
             path: "/bots/{name}/versions", 
@@ -749,7 +749,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotVersionsResponse {
         let input = GetBotVersionsRequest(
             maxResults: maxResults, 
@@ -763,7 +763,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBots(_ input: GetBotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotsResponse {
+    public func getBots(_ input: GetBotsRequest, logger: Logger = .current) async throws -> GetBotsResponse {
         try await self.client.execute(
             operation: "GetBots", 
             path: "/bots", 
@@ -786,7 +786,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotsResponse {
         let input = GetBotsRequest(
             maxResults: maxResults, 
@@ -800,7 +800,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBuiltinIntent(_ input: GetBuiltinIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBuiltinIntentResponse {
+    public func getBuiltinIntent(_ input: GetBuiltinIntentRequest, logger: Logger = .current) async throws -> GetBuiltinIntentResponse {
         try await self.client.execute(
             operation: "GetBuiltinIntent", 
             path: "/builtins/intents/{signature}", 
@@ -819,7 +819,7 @@ public struct LexModelBuildingService: AWSService {
     @inlinable
     public func getBuiltinIntent(
         signature: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBuiltinIntentResponse {
         let input = GetBuiltinIntentRequest(
             signature: signature
@@ -831,7 +831,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBuiltinIntents(_ input: GetBuiltinIntentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBuiltinIntentsResponse {
+    public func getBuiltinIntents(_ input: GetBuiltinIntentsRequest, logger: Logger = .current) async throws -> GetBuiltinIntentsResponse {
         try await self.client.execute(
             operation: "GetBuiltinIntents", 
             path: "/builtins/intents", 
@@ -856,7 +856,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         signatureContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBuiltinIntentsResponse {
         let input = GetBuiltinIntentsRequest(
             locale: locale, 
@@ -871,7 +871,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getBuiltinSlotTypes(_ input: GetBuiltinSlotTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBuiltinSlotTypesResponse {
+    public func getBuiltinSlotTypes(_ input: GetBuiltinSlotTypesRequest, logger: Logger = .current) async throws -> GetBuiltinSlotTypesResponse {
         try await self.client.execute(
             operation: "GetBuiltinSlotTypes", 
             path: "/builtins/slottypes", 
@@ -896,7 +896,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         signatureContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBuiltinSlotTypesResponse {
         let input = GetBuiltinSlotTypesRequest(
             locale: locale, 
@@ -911,7 +911,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getExport(_ input: GetExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportResponse {
+    public func getExport(_ input: GetExportRequest, logger: Logger = .current) async throws -> GetExportResponse {
         try await self.client.execute(
             operation: "GetExport", 
             path: "/exports", 
@@ -936,7 +936,7 @@ public struct LexModelBuildingService: AWSService {
         name: String,
         resourceType: ResourceType,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExportResponse {
         let input = GetExportRequest(
             exportType: exportType, 
@@ -951,7 +951,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getImport(_ input: GetImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportResponse {
+    public func getImport(_ input: GetImportRequest, logger: Logger = .current) async throws -> GetImportResponse {
         try await self.client.execute(
             operation: "GetImport", 
             path: "/imports/{importId}", 
@@ -970,7 +970,7 @@ public struct LexModelBuildingService: AWSService {
     @inlinable
     public func getImport(
         importId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportResponse {
         let input = GetImportRequest(
             importId: importId
@@ -982,7 +982,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getIntent(_ input: GetIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntentResponse {
+    public func getIntent(_ input: GetIntentRequest, logger: Logger = .current) async throws -> GetIntentResponse {
         try await self.client.execute(
             operation: "GetIntent", 
             path: "/intents/{name}/versions/{version}", 
@@ -1003,7 +1003,7 @@ public struct LexModelBuildingService: AWSService {
     public func getIntent(
         name: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntentResponse {
         let input = GetIntentRequest(
             name: name, 
@@ -1016,7 +1016,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getIntentVersions(_ input: GetIntentVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntentVersionsResponse {
+    public func getIntentVersions(_ input: GetIntentVersionsRequest, logger: Logger = .current) async throws -> GetIntentVersionsResponse {
         try await self.client.execute(
             operation: "GetIntentVersions", 
             path: "/intents/{name}/versions", 
@@ -1039,7 +1039,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntentVersionsResponse {
         let input = GetIntentVersionsRequest(
             maxResults: maxResults, 
@@ -1053,7 +1053,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getIntents(_ input: GetIntentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntentsResponse {
+    public func getIntents(_ input: GetIntentsRequest, logger: Logger = .current) async throws -> GetIntentsResponse {
         try await self.client.execute(
             operation: "GetIntents", 
             path: "/intents", 
@@ -1076,7 +1076,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntentsResponse {
         let input = GetIntentsRequest(
             maxResults: maxResults, 
@@ -1090,7 +1090,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getMigration(_ input: GetMigrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMigrationResponse {
+    public func getMigration(_ input: GetMigrationRequest, logger: Logger = .current) async throws -> GetMigrationResponse {
         try await self.client.execute(
             operation: "GetMigration", 
             path: "/migrations/{migrationId}", 
@@ -1109,7 +1109,7 @@ public struct LexModelBuildingService: AWSService {
     @inlinable
     public func getMigration(
         migrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMigrationResponse {
         let input = GetMigrationRequest(
             migrationId: migrationId
@@ -1121,7 +1121,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getMigrations(_ input: GetMigrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMigrationsResponse {
+    public func getMigrations(_ input: GetMigrationsRequest, logger: Logger = .current) async throws -> GetMigrationsResponse {
         try await self.client.execute(
             operation: "GetMigrations", 
             path: "/migrations", 
@@ -1150,7 +1150,7 @@ public struct LexModelBuildingService: AWSService {
         sortByAttribute: MigrationSortAttribute? = nil,
         sortByOrder: SortOrder? = nil,
         v1BotNameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMigrationsResponse {
         let input = GetMigrationsRequest(
             maxResults: maxResults, 
@@ -1167,7 +1167,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getSlotType(_ input: GetSlotTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSlotTypeResponse {
+    public func getSlotType(_ input: GetSlotTypeRequest, logger: Logger = .current) async throws -> GetSlotTypeResponse {
         try await self.client.execute(
             operation: "GetSlotType", 
             path: "/slottypes/{name}/versions/{version}", 
@@ -1188,7 +1188,7 @@ public struct LexModelBuildingService: AWSService {
     public func getSlotType(
         name: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSlotTypeResponse {
         let input = GetSlotTypeRequest(
             name: name, 
@@ -1201,7 +1201,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getSlotTypeVersions(_ input: GetSlotTypeVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSlotTypeVersionsResponse {
+    public func getSlotTypeVersions(_ input: GetSlotTypeVersionsRequest, logger: Logger = .current) async throws -> GetSlotTypeVersionsResponse {
         try await self.client.execute(
             operation: "GetSlotTypeVersions", 
             path: "/slottypes/{name}/versions", 
@@ -1224,7 +1224,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSlotTypeVersionsResponse {
         let input = GetSlotTypeVersionsRequest(
             maxResults: maxResults, 
@@ -1238,7 +1238,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getSlotTypes(_ input: GetSlotTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSlotTypesResponse {
+    public func getSlotTypes(_ input: GetSlotTypesRequest, logger: Logger = .current) async throws -> GetSlotTypesResponse {
         try await self.client.execute(
             operation: "GetSlotTypes", 
             path: "/slottypes", 
@@ -1261,7 +1261,7 @@ public struct LexModelBuildingService: AWSService {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSlotTypesResponse {
         let input = GetSlotTypesRequest(
             maxResults: maxResults, 
@@ -1275,7 +1275,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func getUtterancesView(_ input: GetUtterancesViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUtterancesViewResponse {
+    public func getUtterancesView(_ input: GetUtterancesViewRequest, logger: Logger = .current) async throws -> GetUtterancesViewResponse {
         try await self.client.execute(
             operation: "GetUtterancesView", 
             path: "/bots/{botName}/utterances?view=aggregation", 
@@ -1298,7 +1298,7 @@ public struct LexModelBuildingService: AWSService {
         botName: String,
         botVersions: [String],
         statusType: StatusType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUtterancesViewResponse {
         let input = GetUtterancesViewRequest(
             botName: botName, 
@@ -1312,7 +1312,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1331,7 +1331,7 @@ public struct LexModelBuildingService: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1343,7 +1343,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func putBot(_ input: PutBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutBotResponse {
+    public func putBot(_ input: PutBotRequest, logger: Logger = .current) async throws -> PutBotResponse {
         try await self.client.execute(
             operation: "PutBot", 
             path: "/bots/{name}/versions/$LATEST", 
@@ -1392,7 +1392,7 @@ public struct LexModelBuildingService: AWSService {
         processBehavior: ProcessBehavior? = nil,
         tags: [Tag]? = nil,
         voiceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutBotResponse {
         let input = PutBotRequest(
             abortStatement: abortStatement, 
@@ -1419,7 +1419,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func putBotAlias(_ input: PutBotAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutBotAliasResponse {
+    public func putBotAlias(_ input: PutBotAliasRequest, logger: Logger = .current) async throws -> PutBotAliasResponse {
         try await self.client.execute(
             operation: "PutBotAlias", 
             path: "/bots/{botName}/aliases/{name}", 
@@ -1450,7 +1450,7 @@ public struct LexModelBuildingService: AWSService {
         description: String? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutBotAliasResponse {
         let input = PutBotAliasRequest(
             botName: botName, 
@@ -1468,7 +1468,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func putIntent(_ input: PutIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutIntentResponse {
+    public func putIntent(_ input: PutIntentRequest, logger: Logger = .current) async throws -> PutIntentResponse {
         try await self.client.execute(
             operation: "PutIntent", 
             path: "/intents/{name}/versions/$LATEST", 
@@ -1517,7 +1517,7 @@ public struct LexModelBuildingService: AWSService {
         rejectionStatement: Statement? = nil,
         sampleUtterances: [String]? = nil,
         slots: [Slot]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutIntentResponse {
         let input = PutIntentRequest(
             checksum: checksum, 
@@ -1544,7 +1544,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func putSlotType(_ input: PutSlotTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSlotTypeResponse {
+    public func putSlotType(_ input: PutSlotTypeRequest, logger: Logger = .current) async throws -> PutSlotTypeResponse {
         try await self.client.execute(
             operation: "PutSlotType", 
             path: "/slottypes/{name}/versions/$LATEST", 
@@ -1577,7 +1577,7 @@ public struct LexModelBuildingService: AWSService {
         parentSlotTypeSignature: String? = nil,
         slotTypeConfigurations: [SlotTypeConfiguration]? = nil,
         valueSelectionStrategy: SlotValueSelectionStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSlotTypeResponse {
         let input = PutSlotTypeRequest(
             checksum: checksum, 
@@ -1596,7 +1596,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func startImport(_ input: StartImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportResponse {
+    public func startImport(_ input: StartImportRequest, logger: Logger = .current) async throws -> StartImportResponse {
         try await self.client.execute(
             operation: "StartImport", 
             path: "/imports", 
@@ -1621,7 +1621,7 @@ public struct LexModelBuildingService: AWSService {
         payload: AWSBase64Data,
         resourceType: ResourceType,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportResponse {
         let input = StartImportRequest(
             mergeStrategy: mergeStrategy, 
@@ -1636,7 +1636,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func startMigration(_ input: StartMigrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMigrationResponse {
+    public func startMigration(_ input: StartMigrationRequest, logger: Logger = .current) async throws -> StartMigrationResponse {
         try await self.client.execute(
             operation: "StartMigration", 
             path: "/migrations", 
@@ -1663,7 +1663,7 @@ public struct LexModelBuildingService: AWSService {
         v1BotVersion: String,
         v2BotName: String,
         v2BotRole: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMigrationResponse {
         let input = StartMigrationRequest(
             migrationStrategy: migrationStrategy, 
@@ -1679,7 +1679,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1700,7 +1700,7 @@ public struct LexModelBuildingService: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1713,7 +1713,7 @@ public struct LexModelBuildingService: AWSService {
     @available(*, deprecated, message: "Amazon Lex V1 is deprecated. Use Amazon Lex V2 instead.")
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1734,7 +1734,7 @@ public struct LexModelBuildingService: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1766,7 +1766,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getBotAliasesPaginator(
         _ input: GetBotAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBotAliasesRequest, GetBotAliasesResponse> {
         return .init(
             input: input,
@@ -1789,7 +1789,7 @@ extension LexModelBuildingService {
         botName: String,
         maxResults: Int? = nil,
         nameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBotAliasesRequest, GetBotAliasesResponse> {
         let input = GetBotAliasesRequest(
             botName: botName, 
@@ -1808,7 +1808,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getBotChannelAssociationsPaginator(
         _ input: GetBotChannelAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBotChannelAssociationsRequest, GetBotChannelAssociationsResponse> {
         return .init(
             input: input,
@@ -1833,7 +1833,7 @@ extension LexModelBuildingService {
         botName: String,
         maxResults: Int? = nil,
         nameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBotChannelAssociationsRequest, GetBotChannelAssociationsResponse> {
         let input = GetBotChannelAssociationsRequest(
             botAlias: botAlias, 
@@ -1853,7 +1853,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getBotVersionsPaginator(
         _ input: GetBotVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBotVersionsRequest, GetBotVersionsResponse> {
         return .init(
             input: input,
@@ -1874,7 +1874,7 @@ extension LexModelBuildingService {
     public func getBotVersionsPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBotVersionsRequest, GetBotVersionsResponse> {
         let input = GetBotVersionsRequest(
             maxResults: maxResults, 
@@ -1892,7 +1892,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getBotsPaginator(
         _ input: GetBotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBotsRequest, GetBotsResponse> {
         return .init(
             input: input,
@@ -1913,7 +1913,7 @@ extension LexModelBuildingService {
     public func getBotsPaginator(
         maxResults: Int? = nil,
         nameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBotsRequest, GetBotsResponse> {
         let input = GetBotsRequest(
             maxResults: maxResults, 
@@ -1931,7 +1931,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getBuiltinIntentsPaginator(
         _ input: GetBuiltinIntentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBuiltinIntentsRequest, GetBuiltinIntentsResponse> {
         return .init(
             input: input,
@@ -1954,7 +1954,7 @@ extension LexModelBuildingService {
         locale: Locale? = nil,
         maxResults: Int? = nil,
         signatureContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBuiltinIntentsRequest, GetBuiltinIntentsResponse> {
         let input = GetBuiltinIntentsRequest(
             locale: locale, 
@@ -1973,7 +1973,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getBuiltinSlotTypesPaginator(
         _ input: GetBuiltinSlotTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBuiltinSlotTypesRequest, GetBuiltinSlotTypesResponse> {
         return .init(
             input: input,
@@ -1996,7 +1996,7 @@ extension LexModelBuildingService {
         locale: Locale? = nil,
         maxResults: Int? = nil,
         signatureContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBuiltinSlotTypesRequest, GetBuiltinSlotTypesResponse> {
         let input = GetBuiltinSlotTypesRequest(
             locale: locale, 
@@ -2015,7 +2015,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getIntentVersionsPaginator(
         _ input: GetIntentVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetIntentVersionsRequest, GetIntentVersionsResponse> {
         return .init(
             input: input,
@@ -2036,7 +2036,7 @@ extension LexModelBuildingService {
     public func getIntentVersionsPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetIntentVersionsRequest, GetIntentVersionsResponse> {
         let input = GetIntentVersionsRequest(
             maxResults: maxResults, 
@@ -2054,7 +2054,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getIntentsPaginator(
         _ input: GetIntentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetIntentsRequest, GetIntentsResponse> {
         return .init(
             input: input,
@@ -2075,7 +2075,7 @@ extension LexModelBuildingService {
     public func getIntentsPaginator(
         maxResults: Int? = nil,
         nameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetIntentsRequest, GetIntentsResponse> {
         let input = GetIntentsRequest(
             maxResults: maxResults, 
@@ -2093,7 +2093,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getMigrationsPaginator(
         _ input: GetMigrationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetMigrationsRequest, GetMigrationsResponse> {
         return .init(
             input: input,
@@ -2120,7 +2120,7 @@ extension LexModelBuildingService {
         sortByAttribute: MigrationSortAttribute? = nil,
         sortByOrder: SortOrder? = nil,
         v1BotNameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetMigrationsRequest, GetMigrationsResponse> {
         let input = GetMigrationsRequest(
             maxResults: maxResults, 
@@ -2141,7 +2141,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getSlotTypeVersionsPaginator(
         _ input: GetSlotTypeVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSlotTypeVersionsRequest, GetSlotTypeVersionsResponse> {
         return .init(
             input: input,
@@ -2162,7 +2162,7 @@ extension LexModelBuildingService {
     public func getSlotTypeVersionsPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSlotTypeVersionsRequest, GetSlotTypeVersionsResponse> {
         let input = GetSlotTypeVersionsRequest(
             maxResults: maxResults, 
@@ -2180,7 +2180,7 @@ extension LexModelBuildingService {
     @inlinable
     public func getSlotTypesPaginator(
         _ input: GetSlotTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSlotTypesRequest, GetSlotTypesResponse> {
         return .init(
             input: input,
@@ -2201,7 +2201,7 @@ extension LexModelBuildingService {
     public func getSlotTypesPaginator(
         maxResults: Int? = nil,
         nameContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSlotTypesRequest, GetSlotTypesResponse> {
         let input = GetSlotTypesRequest(
             maxResults: maxResults, 

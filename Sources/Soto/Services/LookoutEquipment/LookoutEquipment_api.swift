@@ -121,7 +121,7 @@ public struct LookoutEquipment: AWSService {
     /// Creates a container for a collection of data being ingested for analysis. The dataset contains the metadata describing where the data is and what the data actually looks like. For example, it contains the location of the data source, the data schema, and other information. A dataset also contains any tags associated with the ingested data.
     @Sendable
     @inlinable
-    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetResponse {
+    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = .current) async throws -> CreateDatasetResponse {
         try await self.client.execute(
             operation: "CreateDataset", 
             path: "/", 
@@ -147,7 +147,7 @@ public struct LookoutEquipment: AWSService {
         datasetSchema: DatasetSchema? = nil,
         serverSideKmsKeyId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetResponse {
         let input = CreateDatasetRequest(
             clientToken: clientToken, 
@@ -162,7 +162,7 @@ public struct LookoutEquipment: AWSService {
     ///  Creates a scheduled inference. Scheduling an inference is setting up a continuous real-time inference plan to analyze new measurement data. When setting up the schedule, you provide an S3 bucket location for the input data, assign it a delimiter between separate entries in the data, set an offset delay if desired, and set the frequency of inferencing. You must also provide an S3 bucket location for the output data.
     @Sendable
     @inlinable
-    public func createInferenceScheduler(_ input: CreateInferenceSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInferenceSchedulerResponse {
+    public func createInferenceScheduler(_ input: CreateInferenceSchedulerRequest, logger: Logger = .current) async throws -> CreateInferenceSchedulerResponse {
         try await self.client.execute(
             operation: "CreateInferenceScheduler", 
             path: "/", 
@@ -198,7 +198,7 @@ public struct LookoutEquipment: AWSService {
         roleArn: String,
         serverSideKmsKeyId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInferenceSchedulerResponse {
         let input = CreateInferenceSchedulerRequest(
             clientToken: clientToken, 
@@ -218,7 +218,7 @@ public struct LookoutEquipment: AWSService {
     ///  Creates a label for an event.
     @Sendable
     @inlinable
-    public func createLabel(_ input: CreateLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLabelResponse {
+    public func createLabel(_ input: CreateLabelRequest, logger: Logger = .current) async throws -> CreateLabelResponse {
         try await self.client.execute(
             operation: "CreateLabel", 
             path: "/", 
@@ -250,7 +250,7 @@ public struct LookoutEquipment: AWSService {
         notes: String? = nil,
         rating: LabelRating,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLabelResponse {
         let input = CreateLabelRequest(
             clientToken: clientToken, 
@@ -268,7 +268,7 @@ public struct LookoutEquipment: AWSService {
     ///  Creates a group of labels.
     @Sendable
     @inlinable
-    public func createLabelGroup(_ input: CreateLabelGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLabelGroupResponse {
+    public func createLabelGroup(_ input: CreateLabelGroupRequest, logger: Logger = .current) async throws -> CreateLabelGroupResponse {
         try await self.client.execute(
             operation: "CreateLabelGroup", 
             path: "/", 
@@ -292,7 +292,7 @@ public struct LookoutEquipment: AWSService {
         faultCodes: [String]? = nil,
         labelGroupName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLabelGroupResponse {
         let input = CreateLabelGroupRequest(
             clientToken: clientToken, 
@@ -306,7 +306,7 @@ public struct LookoutEquipment: AWSService {
     /// Creates a machine learning model for data inference.  A machine-learning (ML) model is a mathematical model that finds patterns in your data. In Amazon Lookout for Equipment, the model learns the patterns of normal behavior and detects abnormal behavior that could be potential equipment failure (or maintenance events). The models are made by analyzing normal data and abnormalities in machine behavior that have already occurred. Your model is trained using a portion of the data from your dataset and uses that data to learn patterns of normal behavior and abnormal patterns that lead to equipment failure. Another portion of the data is used to evaluate the model's accuracy.
     @Sendable
     @inlinable
-    public func createModel(_ input: CreateModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelResponse {
+    public func createModel(_ input: CreateModelRequest, logger: Logger = .current) async throws -> CreateModelResponse {
         try await self.client.execute(
             operation: "CreateModel", 
             path: "/", 
@@ -352,7 +352,7 @@ public struct LookoutEquipment: AWSService {
         tags: [Tag]? = nil,
         trainingDataEndTime: Date? = nil,
         trainingDataStartTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelResponse {
         let input = CreateModelRequest(
             clientToken: clientToken, 
@@ -377,7 +377,7 @@ public struct LookoutEquipment: AWSService {
     /// Creates a retraining scheduler on the specified model.
     @Sendable
     @inlinable
-    public func createRetrainingScheduler(_ input: CreateRetrainingSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRetrainingSchedulerResponse {
+    public func createRetrainingScheduler(_ input: CreateRetrainingSchedulerRequest, logger: Logger = .current) async throws -> CreateRetrainingSchedulerResponse {
         try await self.client.execute(
             operation: "CreateRetrainingScheduler", 
             path: "/", 
@@ -405,7 +405,7 @@ public struct LookoutEquipment: AWSService {
         promoteMode: ModelPromoteMode? = nil,
         retrainingFrequency: String,
         retrainingStartDate: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRetrainingSchedulerResponse {
         let input = CreateRetrainingSchedulerRequest(
             clientToken: clientToken, 
@@ -421,7 +421,7 @@ public struct LookoutEquipment: AWSService {
     ///  Deletes a dataset and associated artifacts. The operation will check to see if any inference scheduler or data ingestion job is currently using the dataset, and if there isn't, the dataset, its metadata, and any associated data stored in S3 will be deleted. This does not affect any models that used this dataset for training and evaluation, but does prevent it from being used in the future.
     @Sendable
     @inlinable
-    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDataset", 
             path: "/", 
@@ -439,7 +439,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func deleteDataset(
         datasetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDatasetRequest(
             datasetName: datasetName
@@ -450,7 +450,7 @@ public struct LookoutEquipment: AWSService {
     /// Deletes an inference scheduler that has been set up. Prior inference results will not be deleted.
     @Sendable
     @inlinable
-    public func deleteInferenceScheduler(_ input: DeleteInferenceSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteInferenceScheduler(_ input: DeleteInferenceSchedulerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteInferenceScheduler", 
             path: "/", 
@@ -468,7 +468,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func deleteInferenceScheduler(
         inferenceSchedulerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteInferenceSchedulerRequest(
             inferenceSchedulerName: inferenceSchedulerName
@@ -479,7 +479,7 @@ public struct LookoutEquipment: AWSService {
     ///  Deletes a label.
     @Sendable
     @inlinable
-    public func deleteLabel(_ input: DeleteLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLabel(_ input: DeleteLabelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLabel", 
             path: "/", 
@@ -499,7 +499,7 @@ public struct LookoutEquipment: AWSService {
     public func deleteLabel(
         labelGroupName: String,
         labelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLabelRequest(
             labelGroupName: labelGroupName, 
@@ -511,7 +511,7 @@ public struct LookoutEquipment: AWSService {
     ///  Deletes a group of labels.
     @Sendable
     @inlinable
-    public func deleteLabelGroup(_ input: DeleteLabelGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLabelGroup(_ input: DeleteLabelGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLabelGroup", 
             path: "/", 
@@ -529,7 +529,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func deleteLabelGroup(
         labelGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLabelGroupRequest(
             labelGroupName: labelGroupName
@@ -540,7 +540,7 @@ public struct LookoutEquipment: AWSService {
     /// Deletes a machine learning model currently available for Amazon Lookout for Equipment. This will prevent it from being used with an inference scheduler, even one that is already set up.
     @Sendable
     @inlinable
-    public func deleteModel(_ input: DeleteModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteModel(_ input: DeleteModelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteModel", 
             path: "/", 
@@ -558,7 +558,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func deleteModel(
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteModelRequest(
             modelName: modelName
@@ -569,7 +569,7 @@ public struct LookoutEquipment: AWSService {
     /// Deletes the resource policy attached to the resource.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -587,7 +587,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -598,7 +598,7 @@ public struct LookoutEquipment: AWSService {
     /// Deletes a retraining scheduler from a model. The retraining scheduler must be in the STOPPED status.
     @Sendable
     @inlinable
-    public func deleteRetrainingScheduler(_ input: DeleteRetrainingSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRetrainingScheduler(_ input: DeleteRetrainingSchedulerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRetrainingScheduler", 
             path: "/", 
@@ -616,7 +616,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func deleteRetrainingScheduler(
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRetrainingSchedulerRequest(
             modelName: modelName
@@ -627,7 +627,7 @@ public struct LookoutEquipment: AWSService {
     /// Provides information on a specific data ingestion job such as creation time, dataset ARN, and status.
     @Sendable
     @inlinable
-    public func describeDataIngestionJob(_ input: DescribeDataIngestionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataIngestionJobResponse {
+    public func describeDataIngestionJob(_ input: DescribeDataIngestionJobRequest, logger: Logger = .current) async throws -> DescribeDataIngestionJobResponse {
         try await self.client.execute(
             operation: "DescribeDataIngestionJob", 
             path: "/", 
@@ -645,7 +645,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func describeDataIngestionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataIngestionJobResponse {
         let input = DescribeDataIngestionJobRequest(
             jobId: jobId
@@ -656,7 +656,7 @@ public struct LookoutEquipment: AWSService {
     /// Provides a JSON description of the data in each time series dataset, including names, column names, and data types.
     @Sendable
     @inlinable
-    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetResponse {
+    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = .current) async throws -> DescribeDatasetResponse {
         try await self.client.execute(
             operation: "DescribeDataset", 
             path: "/", 
@@ -674,7 +674,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func describeDataset(
         datasetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetResponse {
         let input = DescribeDatasetRequest(
             datasetName: datasetName
@@ -685,7 +685,7 @@ public struct LookoutEquipment: AWSService {
     ///  Specifies information about the inference scheduler being used, including name, model, status, and associated metadata
     @Sendable
     @inlinable
-    public func describeInferenceScheduler(_ input: DescribeInferenceSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInferenceSchedulerResponse {
+    public func describeInferenceScheduler(_ input: DescribeInferenceSchedulerRequest, logger: Logger = .current) async throws -> DescribeInferenceSchedulerResponse {
         try await self.client.execute(
             operation: "DescribeInferenceScheduler", 
             path: "/", 
@@ -703,7 +703,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func describeInferenceScheduler(
         inferenceSchedulerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInferenceSchedulerResponse {
         let input = DescribeInferenceSchedulerRequest(
             inferenceSchedulerName: inferenceSchedulerName
@@ -714,7 +714,7 @@ public struct LookoutEquipment: AWSService {
     ///  Returns the name of the label.
     @Sendable
     @inlinable
-    public func describeLabel(_ input: DescribeLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLabelResponse {
+    public func describeLabel(_ input: DescribeLabelRequest, logger: Logger = .current) async throws -> DescribeLabelResponse {
         try await self.client.execute(
             operation: "DescribeLabel", 
             path: "/", 
@@ -734,7 +734,7 @@ public struct LookoutEquipment: AWSService {
     public func describeLabel(
         labelGroupName: String,
         labelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLabelResponse {
         let input = DescribeLabelRequest(
             labelGroupName: labelGroupName, 
@@ -746,7 +746,7 @@ public struct LookoutEquipment: AWSService {
     ///  Returns information about the label group.
     @Sendable
     @inlinable
-    public func describeLabelGroup(_ input: DescribeLabelGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLabelGroupResponse {
+    public func describeLabelGroup(_ input: DescribeLabelGroupRequest, logger: Logger = .current) async throws -> DescribeLabelGroupResponse {
         try await self.client.execute(
             operation: "DescribeLabelGroup", 
             path: "/", 
@@ -764,7 +764,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func describeLabelGroup(
         labelGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLabelGroupResponse {
         let input = DescribeLabelGroupRequest(
             labelGroupName: labelGroupName
@@ -775,7 +775,7 @@ public struct LookoutEquipment: AWSService {
     /// Provides a JSON containing the overall information about a specific machine learning model, including model name and ARN, dataset, training and evaluation information, status, and so on.
     @Sendable
     @inlinable
-    public func describeModel(_ input: DescribeModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelResponse {
+    public func describeModel(_ input: DescribeModelRequest, logger: Logger = .current) async throws -> DescribeModelResponse {
         try await self.client.execute(
             operation: "DescribeModel", 
             path: "/", 
@@ -793,7 +793,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func describeModel(
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelResponse {
         let input = DescribeModelRequest(
             modelName: modelName
@@ -804,7 +804,7 @@ public struct LookoutEquipment: AWSService {
     /// Retrieves information about a specific machine learning model version.
     @Sendable
     @inlinable
-    public func describeModelVersion(_ input: DescribeModelVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelVersionResponse {
+    public func describeModelVersion(_ input: DescribeModelVersionRequest, logger: Logger = .current) async throws -> DescribeModelVersionResponse {
         try await self.client.execute(
             operation: "DescribeModelVersion", 
             path: "/", 
@@ -824,7 +824,7 @@ public struct LookoutEquipment: AWSService {
     public func describeModelVersion(
         modelName: String,
         modelVersion: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelVersionResponse {
         let input = DescribeModelVersionRequest(
             modelName: modelName, 
@@ -836,7 +836,7 @@ public struct LookoutEquipment: AWSService {
     /// Provides the details of a resource policy attached to a resource.
     @Sendable
     @inlinable
-    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourcePolicyResponse {
+    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = .current) async throws -> DescribeResourcePolicyResponse {
         try await self.client.execute(
             operation: "DescribeResourcePolicy", 
             path: "/", 
@@ -854,7 +854,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func describeResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourcePolicyResponse {
         let input = DescribeResourcePolicyRequest(
             resourceArn: resourceArn
@@ -865,7 +865,7 @@ public struct LookoutEquipment: AWSService {
     /// Provides a description of the retraining scheduler, including information such as the model name and retraining parameters.
     @Sendable
     @inlinable
-    public func describeRetrainingScheduler(_ input: DescribeRetrainingSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRetrainingSchedulerResponse {
+    public func describeRetrainingScheduler(_ input: DescribeRetrainingSchedulerRequest, logger: Logger = .current) async throws -> DescribeRetrainingSchedulerResponse {
         try await self.client.execute(
             operation: "DescribeRetrainingScheduler", 
             path: "/", 
@@ -883,7 +883,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func describeRetrainingScheduler(
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRetrainingSchedulerResponse {
         let input = DescribeRetrainingSchedulerRequest(
             modelName: modelName
@@ -894,7 +894,7 @@ public struct LookoutEquipment: AWSService {
     /// Imports a dataset.
     @Sendable
     @inlinable
-    public func importDataset(_ input: ImportDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportDatasetResponse {
+    public func importDataset(_ input: ImportDatasetRequest, logger: Logger = .current) async throws -> ImportDatasetResponse {
         try await self.client.execute(
             operation: "ImportDataset", 
             path: "/", 
@@ -920,7 +920,7 @@ public struct LookoutEquipment: AWSService {
         serverSideKmsKeyId: String? = nil,
         sourceDatasetArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportDatasetResponse {
         let input = ImportDatasetRequest(
             clientToken: clientToken, 
@@ -935,7 +935,7 @@ public struct LookoutEquipment: AWSService {
     /// Imports a model that has been trained successfully.
     @Sendable
     @inlinable
-    public func importModelVersion(_ input: ImportModelVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportModelVersionResponse {
+    public func importModelVersion(_ input: ImportModelVersionRequest, logger: Logger = .current) async throws -> ImportModelVersionResponse {
         try await self.client.execute(
             operation: "ImportModelVersion", 
             path: "/", 
@@ -969,7 +969,7 @@ public struct LookoutEquipment: AWSService {
         serverSideKmsKeyId: String? = nil,
         sourceModelVersionArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportModelVersionResponse {
         let input = ImportModelVersionRequest(
             clientToken: clientToken, 
@@ -988,7 +988,7 @@ public struct LookoutEquipment: AWSService {
     /// Provides a list of all data ingestion jobs, including dataset name and ARN, S3 location of the input data, status, and so on.
     @Sendable
     @inlinable
-    public func listDataIngestionJobs(_ input: ListDataIngestionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataIngestionJobsResponse {
+    public func listDataIngestionJobs(_ input: ListDataIngestionJobsRequest, logger: Logger = .current) async throws -> ListDataIngestionJobsResponse {
         try await self.client.execute(
             operation: "ListDataIngestionJobs", 
             path: "/", 
@@ -1012,7 +1012,7 @@ public struct LookoutEquipment: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: IngestionJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataIngestionJobsResponse {
         let input = ListDataIngestionJobsRequest(
             datasetName: datasetName, 
@@ -1026,7 +1026,7 @@ public struct LookoutEquipment: AWSService {
     /// Lists all datasets currently available in your account, filtering on the dataset name.
     @Sendable
     @inlinable
-    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetsResponse {
+    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = .current) async throws -> ListDatasetsResponse {
         try await self.client.execute(
             operation: "ListDatasets", 
             path: "/", 
@@ -1048,7 +1048,7 @@ public struct LookoutEquipment: AWSService {
         datasetNameBeginsWith: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetsResponse {
         let input = ListDatasetsRequest(
             datasetNameBeginsWith: datasetNameBeginsWith, 
@@ -1061,7 +1061,7 @@ public struct LookoutEquipment: AWSService {
     ///  Lists all inference events that have been found for the specified inference scheduler.
     @Sendable
     @inlinable
-    public func listInferenceEvents(_ input: ListInferenceEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInferenceEventsResponse {
+    public func listInferenceEvents(_ input: ListInferenceEventsRequest, logger: Logger = .current) async throws -> ListInferenceEventsResponse {
         try await self.client.execute(
             operation: "ListInferenceEvents", 
             path: "/", 
@@ -1087,7 +1087,7 @@ public struct LookoutEquipment: AWSService {
         intervalStartTime: Date,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInferenceEventsResponse {
         let input = ListInferenceEventsRequest(
             inferenceSchedulerName: inferenceSchedulerName, 
@@ -1102,7 +1102,7 @@ public struct LookoutEquipment: AWSService {
     ///  Lists all inference executions that have been performed by the specified inference scheduler.
     @Sendable
     @inlinable
-    public func listInferenceExecutions(_ input: ListInferenceExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInferenceExecutionsResponse {
+    public func listInferenceExecutions(_ input: ListInferenceExecutionsRequest, logger: Logger = .current) async throws -> ListInferenceExecutionsResponse {
         try await self.client.execute(
             operation: "ListInferenceExecutions", 
             path: "/", 
@@ -1130,7 +1130,7 @@ public struct LookoutEquipment: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: InferenceExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInferenceExecutionsResponse {
         let input = ListInferenceExecutionsRequest(
             dataEndTimeBefore: dataEndTimeBefore, 
@@ -1146,7 +1146,7 @@ public struct LookoutEquipment: AWSService {
     /// Retrieves a list of all inference schedulers currently available for your account.
     @Sendable
     @inlinable
-    public func listInferenceSchedulers(_ input: ListInferenceSchedulersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInferenceSchedulersResponse {
+    public func listInferenceSchedulers(_ input: ListInferenceSchedulersRequest, logger: Logger = .current) async throws -> ListInferenceSchedulersResponse {
         try await self.client.execute(
             operation: "ListInferenceSchedulers", 
             path: "/", 
@@ -1172,7 +1172,7 @@ public struct LookoutEquipment: AWSService {
         modelName: String? = nil,
         nextToken: String? = nil,
         status: InferenceSchedulerStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInferenceSchedulersResponse {
         let input = ListInferenceSchedulersRequest(
             inferenceSchedulerNameBeginsWith: inferenceSchedulerNameBeginsWith, 
@@ -1187,7 +1187,7 @@ public struct LookoutEquipment: AWSService {
     ///  Returns a list of the label groups.
     @Sendable
     @inlinable
-    public func listLabelGroups(_ input: ListLabelGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLabelGroupsResponse {
+    public func listLabelGroups(_ input: ListLabelGroupsRequest, logger: Logger = .current) async throws -> ListLabelGroupsResponse {
         try await self.client.execute(
             operation: "ListLabelGroups", 
             path: "/", 
@@ -1209,7 +1209,7 @@ public struct LookoutEquipment: AWSService {
         labelGroupNameBeginsWith: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLabelGroupsResponse {
         let input = ListLabelGroupsRequest(
             labelGroupNameBeginsWith: labelGroupNameBeginsWith, 
@@ -1222,7 +1222,7 @@ public struct LookoutEquipment: AWSService {
     ///  Provides a list of labels.
     @Sendable
     @inlinable
-    public func listLabels(_ input: ListLabelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLabelsResponse {
+    public func listLabels(_ input: ListLabelsRequest, logger: Logger = .current) async throws -> ListLabelsResponse {
         try await self.client.execute(
             operation: "ListLabels", 
             path: "/", 
@@ -1252,7 +1252,7 @@ public struct LookoutEquipment: AWSService {
         labelGroupName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLabelsResponse {
         let input = ListLabelsRequest(
             equipment: equipment, 
@@ -1269,7 +1269,7 @@ public struct LookoutEquipment: AWSService {
     /// Generates a list of all model versions for a given model, including the model version, model version ARN, and status. To list a subset of versions, use the MaxModelVersion and MinModelVersion fields.
     @Sendable
     @inlinable
-    public func listModelVersions(_ input: ListModelVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelVersionsResponse {
+    public func listModelVersions(_ input: ListModelVersionsRequest, logger: Logger = .current) async throws -> ListModelVersionsResponse {
         try await self.client.execute(
             operation: "ListModelVersions", 
             path: "/", 
@@ -1303,7 +1303,7 @@ public struct LookoutEquipment: AWSService {
         nextToken: String? = nil,
         sourceType: ModelVersionSourceType? = nil,
         status: ModelVersionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelVersionsResponse {
         let input = ListModelVersionsRequest(
             createdAtEndTime: createdAtEndTime, 
@@ -1322,7 +1322,7 @@ public struct LookoutEquipment: AWSService {
     /// Generates a list of all models in the account, including model name and ARN, dataset, and status.
     @Sendable
     @inlinable
-    public func listModels(_ input: ListModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelsResponse {
+    public func listModels(_ input: ListModelsRequest, logger: Logger = .current) async throws -> ListModelsResponse {
         try await self.client.execute(
             operation: "ListModels", 
             path: "/", 
@@ -1348,7 +1348,7 @@ public struct LookoutEquipment: AWSService {
         modelNameBeginsWith: String? = nil,
         nextToken: String? = nil,
         status: ModelStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelsResponse {
         let input = ListModelsRequest(
             datasetNameBeginsWith: datasetNameBeginsWith, 
@@ -1363,7 +1363,7 @@ public struct LookoutEquipment: AWSService {
     /// Lists all retraining schedulers in your account, filtering by model name prefix and status.
     @Sendable
     @inlinable
-    public func listRetrainingSchedulers(_ input: ListRetrainingSchedulersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRetrainingSchedulersResponse {
+    public func listRetrainingSchedulers(_ input: ListRetrainingSchedulersRequest, logger: Logger = .current) async throws -> ListRetrainingSchedulersResponse {
         try await self.client.execute(
             operation: "ListRetrainingSchedulers", 
             path: "/", 
@@ -1387,7 +1387,7 @@ public struct LookoutEquipment: AWSService {
         modelNameBeginsWith: String? = nil,
         nextToken: String? = nil,
         status: RetrainingSchedulerStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRetrainingSchedulersResponse {
         let input = ListRetrainingSchedulersRequest(
             maxResults: maxResults, 
@@ -1401,7 +1401,7 @@ public struct LookoutEquipment: AWSService {
     ///  Lists statistics about the data collected for each of the sensors that have been successfully ingested in the particular dataset. Can also be used to retreive Sensor Statistics for a previous ingestion job.
     @Sendable
     @inlinable
-    public func listSensorStatistics(_ input: ListSensorStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSensorStatisticsResponse {
+    public func listSensorStatistics(_ input: ListSensorStatisticsRequest, logger: Logger = .current) async throws -> ListSensorStatisticsResponse {
         try await self.client.execute(
             operation: "ListSensorStatistics", 
             path: "/", 
@@ -1425,7 +1425,7 @@ public struct LookoutEquipment: AWSService {
         ingestionJobId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSensorStatisticsResponse {
         let input = ListSensorStatisticsRequest(
             datasetName: datasetName, 
@@ -1439,7 +1439,7 @@ public struct LookoutEquipment: AWSService {
     /// Lists all the tags for a specified resource, including key and value.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1457,7 +1457,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1468,7 +1468,7 @@ public struct LookoutEquipment: AWSService {
     /// Creates a resource control policy for a given resource.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -1492,7 +1492,7 @@ public struct LookoutEquipment: AWSService {
         policyRevisionId: String? = nil,
         resourceArn: String,
         resourcePolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             clientToken: clientToken, 
@@ -1506,7 +1506,7 @@ public struct LookoutEquipment: AWSService {
     /// Starts a data ingestion job. Amazon Lookout for Equipment returns the job status.
     @Sendable
     @inlinable
-    public func startDataIngestionJob(_ input: StartDataIngestionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataIngestionJobResponse {
+    public func startDataIngestionJob(_ input: StartDataIngestionJobRequest, logger: Logger = .current) async throws -> StartDataIngestionJobResponse {
         try await self.client.execute(
             operation: "StartDataIngestionJob", 
             path: "/", 
@@ -1530,7 +1530,7 @@ public struct LookoutEquipment: AWSService {
         datasetName: String,
         ingestionInputConfiguration: IngestionInputConfiguration,
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataIngestionJobResponse {
         let input = StartDataIngestionJobRequest(
             clientToken: clientToken, 
@@ -1544,7 +1544,7 @@ public struct LookoutEquipment: AWSService {
     /// Starts an inference scheduler.
     @Sendable
     @inlinable
-    public func startInferenceScheduler(_ input: StartInferenceSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartInferenceSchedulerResponse {
+    public func startInferenceScheduler(_ input: StartInferenceSchedulerRequest, logger: Logger = .current) async throws -> StartInferenceSchedulerResponse {
         try await self.client.execute(
             operation: "StartInferenceScheduler", 
             path: "/", 
@@ -1562,7 +1562,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func startInferenceScheduler(
         inferenceSchedulerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartInferenceSchedulerResponse {
         let input = StartInferenceSchedulerRequest(
             inferenceSchedulerName: inferenceSchedulerName
@@ -1573,7 +1573,7 @@ public struct LookoutEquipment: AWSService {
     /// Starts a retraining scheduler.
     @Sendable
     @inlinable
-    public func startRetrainingScheduler(_ input: StartRetrainingSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRetrainingSchedulerResponse {
+    public func startRetrainingScheduler(_ input: StartRetrainingSchedulerRequest, logger: Logger = .current) async throws -> StartRetrainingSchedulerResponse {
         try await self.client.execute(
             operation: "StartRetrainingScheduler", 
             path: "/", 
@@ -1591,7 +1591,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func startRetrainingScheduler(
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRetrainingSchedulerResponse {
         let input = StartRetrainingSchedulerRequest(
             modelName: modelName
@@ -1602,7 +1602,7 @@ public struct LookoutEquipment: AWSService {
     /// Stops an inference scheduler.
     @Sendable
     @inlinable
-    public func stopInferenceScheduler(_ input: StopInferenceSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopInferenceSchedulerResponse {
+    public func stopInferenceScheduler(_ input: StopInferenceSchedulerRequest, logger: Logger = .current) async throws -> StopInferenceSchedulerResponse {
         try await self.client.execute(
             operation: "StopInferenceScheduler", 
             path: "/", 
@@ -1620,7 +1620,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func stopInferenceScheduler(
         inferenceSchedulerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopInferenceSchedulerResponse {
         let input = StopInferenceSchedulerRequest(
             inferenceSchedulerName: inferenceSchedulerName
@@ -1631,7 +1631,7 @@ public struct LookoutEquipment: AWSService {
     /// Stops a retraining scheduler.
     @Sendable
     @inlinable
-    public func stopRetrainingScheduler(_ input: StopRetrainingSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopRetrainingSchedulerResponse {
+    public func stopRetrainingScheduler(_ input: StopRetrainingSchedulerRequest, logger: Logger = .current) async throws -> StopRetrainingSchedulerResponse {
         try await self.client.execute(
             operation: "StopRetrainingScheduler", 
             path: "/", 
@@ -1649,7 +1649,7 @@ public struct LookoutEquipment: AWSService {
     @inlinable
     public func stopRetrainingScheduler(
         modelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopRetrainingSchedulerResponse {
         let input = StopRetrainingSchedulerRequest(
             modelName: modelName
@@ -1660,7 +1660,7 @@ public struct LookoutEquipment: AWSService {
     /// Associates a given tag to a resource in your account. A tag is a key-value pair which can be added to an Amazon Lookout for Equipment resource as metadata. Tags can be used for organizing your resources as well as helping you to search and filter by tag. Multiple tags can be added to a resource, either when you create it, or later. Up to 50 tags can be associated with each resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1680,7 +1680,7 @@ public struct LookoutEquipment: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1692,7 +1692,7 @@ public struct LookoutEquipment: AWSService {
     /// Removes a specific tag from a given resource. The tag is specified by its key.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1712,7 +1712,7 @@ public struct LookoutEquipment: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1724,7 +1724,7 @@ public struct LookoutEquipment: AWSService {
     /// Sets the active model version for a given machine learning model.
     @Sendable
     @inlinable
-    public func updateActiveModelVersion(_ input: UpdateActiveModelVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateActiveModelVersionResponse {
+    public func updateActiveModelVersion(_ input: UpdateActiveModelVersionRequest, logger: Logger = .current) async throws -> UpdateActiveModelVersionResponse {
         try await self.client.execute(
             operation: "UpdateActiveModelVersion", 
             path: "/", 
@@ -1744,7 +1744,7 @@ public struct LookoutEquipment: AWSService {
     public func updateActiveModelVersion(
         modelName: String,
         modelVersion: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateActiveModelVersionResponse {
         let input = UpdateActiveModelVersionRequest(
             modelName: modelName, 
@@ -1756,7 +1756,7 @@ public struct LookoutEquipment: AWSService {
     /// Updates an inference scheduler.
     @Sendable
     @inlinable
-    public func updateInferenceScheduler(_ input: UpdateInferenceSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateInferenceScheduler(_ input: UpdateInferenceSchedulerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateInferenceScheduler", 
             path: "/", 
@@ -1784,7 +1784,7 @@ public struct LookoutEquipment: AWSService {
         dataUploadFrequency: DataUploadFrequency? = nil,
         inferenceSchedulerName: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateInferenceSchedulerRequest(
             dataDelayOffsetInMinutes: dataDelayOffsetInMinutes, 
@@ -1800,7 +1800,7 @@ public struct LookoutEquipment: AWSService {
     ///  Updates the label group.
     @Sendable
     @inlinable
-    public func updateLabelGroup(_ input: UpdateLabelGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateLabelGroup(_ input: UpdateLabelGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateLabelGroup", 
             path: "/", 
@@ -1820,7 +1820,7 @@ public struct LookoutEquipment: AWSService {
     public func updateLabelGroup(
         faultCodes: [String]? = nil,
         labelGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateLabelGroupRequest(
             faultCodes: faultCodes, 
@@ -1832,7 +1832,7 @@ public struct LookoutEquipment: AWSService {
     /// Updates a model in the account.
     @Sendable
     @inlinable
-    public func updateModel(_ input: UpdateModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateModel(_ input: UpdateModelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateModel", 
             path: "/", 
@@ -1856,7 +1856,7 @@ public struct LookoutEquipment: AWSService {
         modelDiagnosticsOutputConfiguration: ModelDiagnosticsOutputConfiguration? = nil,
         modelName: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateModelRequest(
             labelsInputConfiguration: labelsInputConfiguration, 
@@ -1870,7 +1870,7 @@ public struct LookoutEquipment: AWSService {
     /// Updates a retraining scheduler.
     @Sendable
     @inlinable
-    public func updateRetrainingScheduler(_ input: UpdateRetrainingSchedulerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRetrainingScheduler(_ input: UpdateRetrainingSchedulerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRetrainingScheduler", 
             path: "/", 
@@ -1896,7 +1896,7 @@ public struct LookoutEquipment: AWSService {
         promoteMode: ModelPromoteMode? = nil,
         retrainingFrequency: String? = nil,
         retrainingStartDate: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRetrainingSchedulerRequest(
             lookbackWindow: lookbackWindow, 
@@ -1930,7 +1930,7 @@ extension LookoutEquipment {
     @inlinable
     public func listDataIngestionJobsPaginator(
         _ input: ListDataIngestionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataIngestionJobsRequest, ListDataIngestionJobsResponse> {
         return .init(
             input: input,
@@ -1952,7 +1952,7 @@ extension LookoutEquipment {
         datasetName: String? = nil,
         maxResults: Int? = nil,
         status: IngestionJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataIngestionJobsRequest, ListDataIngestionJobsResponse> {
         let input = ListDataIngestionJobsRequest(
             datasetName: datasetName, 
@@ -1970,7 +1970,7 @@ extension LookoutEquipment {
     @inlinable
     public func listDatasetsPaginator(
         _ input: ListDatasetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         return .init(
             input: input,
@@ -1990,7 +1990,7 @@ extension LookoutEquipment {
     public func listDatasetsPaginator(
         datasetNameBeginsWith: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         let input = ListDatasetsRequest(
             datasetNameBeginsWith: datasetNameBeginsWith, 
@@ -2007,7 +2007,7 @@ extension LookoutEquipment {
     @inlinable
     public func listInferenceEventsPaginator(
         _ input: ListInferenceEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInferenceEventsRequest, ListInferenceEventsResponse> {
         return .init(
             input: input,
@@ -2031,7 +2031,7 @@ extension LookoutEquipment {
         intervalEndTime: Date,
         intervalStartTime: Date,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInferenceEventsRequest, ListInferenceEventsResponse> {
         let input = ListInferenceEventsRequest(
             inferenceSchedulerName: inferenceSchedulerName, 
@@ -2050,7 +2050,7 @@ extension LookoutEquipment {
     @inlinable
     public func listInferenceExecutionsPaginator(
         _ input: ListInferenceExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInferenceExecutionsRequest, ListInferenceExecutionsResponse> {
         return .init(
             input: input,
@@ -2076,7 +2076,7 @@ extension LookoutEquipment {
         inferenceSchedulerName: String,
         maxResults: Int? = nil,
         status: InferenceExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInferenceExecutionsRequest, ListInferenceExecutionsResponse> {
         let input = ListInferenceExecutionsRequest(
             dataEndTimeBefore: dataEndTimeBefore, 
@@ -2096,7 +2096,7 @@ extension LookoutEquipment {
     @inlinable
     public func listInferenceSchedulersPaginator(
         _ input: ListInferenceSchedulersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInferenceSchedulersRequest, ListInferenceSchedulersResponse> {
         return .init(
             input: input,
@@ -2120,7 +2120,7 @@ extension LookoutEquipment {
         maxResults: Int? = nil,
         modelName: String? = nil,
         status: InferenceSchedulerStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInferenceSchedulersRequest, ListInferenceSchedulersResponse> {
         let input = ListInferenceSchedulersRequest(
             inferenceSchedulerNameBeginsWith: inferenceSchedulerNameBeginsWith, 
@@ -2139,7 +2139,7 @@ extension LookoutEquipment {
     @inlinable
     public func listLabelGroupsPaginator(
         _ input: ListLabelGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLabelGroupsRequest, ListLabelGroupsResponse> {
         return .init(
             input: input,
@@ -2159,7 +2159,7 @@ extension LookoutEquipment {
     public func listLabelGroupsPaginator(
         labelGroupNameBeginsWith: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLabelGroupsRequest, ListLabelGroupsResponse> {
         let input = ListLabelGroupsRequest(
             labelGroupNameBeginsWith: labelGroupNameBeginsWith, 
@@ -2176,7 +2176,7 @@ extension LookoutEquipment {
     @inlinable
     public func listLabelsPaginator(
         _ input: ListLabelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLabelsRequest, ListLabelsResponse> {
         return .init(
             input: input,
@@ -2204,7 +2204,7 @@ extension LookoutEquipment {
         intervalStartTime: Date? = nil,
         labelGroupName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLabelsRequest, ListLabelsResponse> {
         let input = ListLabelsRequest(
             equipment: equipment, 
@@ -2225,7 +2225,7 @@ extension LookoutEquipment {
     @inlinable
     public func listModelVersionsPaginator(
         _ input: ListModelVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelVersionsRequest, ListModelVersionsResponse> {
         return .init(
             input: input,
@@ -2257,7 +2257,7 @@ extension LookoutEquipment {
         modelName: String,
         sourceType: ModelVersionSourceType? = nil,
         status: ModelVersionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelVersionsRequest, ListModelVersionsResponse> {
         let input = ListModelVersionsRequest(
             createdAtEndTime: createdAtEndTime, 
@@ -2280,7 +2280,7 @@ extension LookoutEquipment {
     @inlinable
     public func listModelsPaginator(
         _ input: ListModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelsRequest, ListModelsResponse> {
         return .init(
             input: input,
@@ -2304,7 +2304,7 @@ extension LookoutEquipment {
         maxResults: Int? = nil,
         modelNameBeginsWith: String? = nil,
         status: ModelStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelsRequest, ListModelsResponse> {
         let input = ListModelsRequest(
             datasetNameBeginsWith: datasetNameBeginsWith, 
@@ -2323,7 +2323,7 @@ extension LookoutEquipment {
     @inlinable
     public func listRetrainingSchedulersPaginator(
         _ input: ListRetrainingSchedulersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRetrainingSchedulersRequest, ListRetrainingSchedulersResponse> {
         return .init(
             input: input,
@@ -2345,7 +2345,7 @@ extension LookoutEquipment {
         maxResults: Int? = nil,
         modelNameBeginsWith: String? = nil,
         status: RetrainingSchedulerStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRetrainingSchedulersRequest, ListRetrainingSchedulersResponse> {
         let input = ListRetrainingSchedulersRequest(
             maxResults: maxResults, 
@@ -2363,7 +2363,7 @@ extension LookoutEquipment {
     @inlinable
     public func listSensorStatisticsPaginator(
         _ input: ListSensorStatisticsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSensorStatisticsRequest, ListSensorStatisticsResponse> {
         return .init(
             input: input,
@@ -2385,7 +2385,7 @@ extension LookoutEquipment {
         datasetName: String,
         ingestionJobId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSensorStatisticsRequest, ListSensorStatisticsResponse> {
         let input = ListSensorStatisticsRequest(
             datasetName: datasetName, 

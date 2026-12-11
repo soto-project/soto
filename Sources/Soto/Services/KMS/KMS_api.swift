@@ -168,7 +168,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:CancelKeyDeletion (key policy)  Related operations: ScheduleKeyDeletion   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func cancelKeyDeletion(_ input: CancelKeyDeletionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelKeyDeletionResponse {
+    public func cancelKeyDeletion(_ input: CancelKeyDeletionRequest, logger: Logger = .current) async throws -> CancelKeyDeletionResponse {
         try await self.client.execute(
             operation: "CancelKeyDeletion", 
             path: "/", 
@@ -187,7 +187,7 @@ public struct KMS: AWSService {
     @inlinable
     public func cancelKeyDeletion(
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelKeyDeletionResponse {
         let input = CancelKeyDeletionRequest(
             keyId: keyId
@@ -200,7 +200,7 @@ public struct KMS: AWSService {
     /// key store that you own and manage. The ConnectCustomKeyStore operation might fail for various reasons. To find the reason, use the DescribeCustomKeyStores operation and see the ConnectionErrorCode in the response. For help interpreting the ConnectionErrorCode, see CustomKeyStoresListEntry. To fix the failure, use the DisconnectCustomKeyStore operation to disconnect the custom key store, correct the error, use the UpdateCustomKeyStore operation if necessary, and then use ConnectCustomKeyStore again.  CloudHSM key store  During the connection process for an CloudHSM key store, KMS finds the CloudHSM cluster that is associated with the custom key store, creates the connection infrastructure, connects to the cluster, logs into the CloudHSM client as the kmsuser CU, and rotates its password. To connect an CloudHSM key store, its associated CloudHSM cluster must have at least one active HSM. To get the number of active HSMs in a cluster, use the DescribeClusters operation. To add HSMs to the cluster, use the CreateHsm operation. Also, the  kmsuser crypto user (CU) must not be logged into the cluster. This prevents KMS from using this account to log in. If you are having trouble connecting or disconnecting a CloudHSM key store, see Troubleshooting an CloudHSM key store in the Key Management Service Developer Guide.  External key store  When you connect an external key store that uses public endpoint connectivity, KMS tests its ability to communicate with your external key manager by sending a request via the external key store proxy. When you connect to an external key store that uses VPC endpoint service connectivity, KMS establishes the networking elements that it needs to communicate with your external key manager via the external key store proxy. This includes creating an interface endpoint to the VPC endpoint service and a private hosted zone for traffic between KMS and the VPC endpoint service. To connect an external key store, KMS must be able to connect to the external key store proxy, the external key store proxy must be able to communicate with your external key manager, and the external key manager must be available for cryptographic operations. If you are having trouble connecting or disconnecting an external key store, see Troubleshooting an external key store in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a custom key store in a different Amazon Web Services account.  Required permissions: kms:ConnectCustomKeyStore (IAM policy)  Related operations     CreateCustomKeyStore     DeleteCustomKeyStore     DescribeCustomKeyStores     DisconnectCustomKeyStore     UpdateCustomKeyStore     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func connectCustomKeyStore(_ input: ConnectCustomKeyStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConnectCustomKeyStoreResponse {
+    public func connectCustomKeyStore(_ input: ConnectCustomKeyStoreRequest, logger: Logger = .current) async throws -> ConnectCustomKeyStoreResponse {
         try await self.client.execute(
             operation: "ConnectCustomKeyStore", 
             path: "/", 
@@ -220,7 +220,7 @@ public struct KMS: AWSService {
     @inlinable
     public func connectCustomKeyStore(
         customKeyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConnectCustomKeyStoreResponse {
         let input = ConnectCustomKeyStoreRequest(
             customKeyStoreId: customKeyStoreId
@@ -232,7 +232,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on an alias in a different Amazon Web Services account.  Required permissions     kms:CreateAlias on the alias (IAM policy).    kms:CreateAlias on the KMS key (key policy).   For details, see Controlling access to aliases in the Key Management Service Developer Guide.  Related operations:     DeleteAlias     ListAliases     UpdateAlias     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func createAlias(_ input: CreateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createAlias(_ input: CreateAliasRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateAlias", 
             path: "/", 
@@ -253,7 +253,7 @@ public struct KMS: AWSService {
     public func createAlias(
         aliasName: String,
         targetKeyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateAliasRequest(
             aliasName: aliasName, 
@@ -267,7 +267,7 @@ public struct KMS: AWSService {
     /// key store that you own and manage. Before you create the custom key store, the required elements must be in place and operational. We recommend that you use the test tools that KMS provides to verify the configuration your external key store proxy. For details about the required elements and verification tests, see Assemble the prerequisites (for CloudHSM key stores) or Assemble the prerequisites (for external key stores) in the Key Management Service Developer Guide. To create a custom key store, use the following parameters.   To create an CloudHSM key store, specify the CustomKeyStoreName, CloudHsmClusterId, KeyStorePassword, and TrustAnchorCertificate. The CustomKeyStoreType parameter is optional for CloudHSM key stores. If you include it, set it to the default value, AWS_CLOUDHSM. For help with failures, see Troubleshooting an CloudHSM key store in the Key Management Service Developer Guide.   To create an external key store, specify the CustomKeyStoreName and a CustomKeyStoreType of EXTERNAL_KEY_STORE. Also, specify values for XksProxyConnectivity, XksProxyAuthenticationCredential, XksProxyUriEndpoint, and XksProxyUriPath. If your XksProxyConnectivity value is VPC_ENDPOINT_SERVICE, specify the XksProxyVpcEndpointServiceName parameter. For help with failures, see Troubleshooting an external key store in the Key Management Service Developer Guide.    For external key stores: Some external key managers provide a simpler method for creating an external key store. For details, see your external key manager documentation. When creating an external key store in the KMS console, you can upload a JSON-based proxy configuration file with the desired values. You cannot use a proxy configuration with the CreateCustomKeyStore operation. However, you can use the values in the file to help you determine the correct values for the CreateCustomKeyStore parameters.  When the operation completes successfully, it returns the ID of the new custom key store. Before you can use your new custom key store, you need to use the ConnectCustomKeyStore operation to connect a new CloudHSM key store to its CloudHSM cluster, or to connect a new external key store to the external key store proxy for your external key manager. Even if you are not going to use your custom key store immediately, you might want to connect it to verify that all settings are correct and then disconnect it until you are ready to use it.  Cross-account use: No. You cannot perform this operation on a custom key store in a different Amazon Web Services account.  Required permissions: kms:CreateCustomKeyStore (IAM policy).  Related operations:     ConnectCustomKeyStore     DeleteCustomKeyStore     DescribeCustomKeyStores     DisconnectCustomKeyStore     UpdateCustomKeyStore     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func createCustomKeyStore(_ input: CreateCustomKeyStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomKeyStoreResponse {
+    public func createCustomKeyStore(_ input: CreateCustomKeyStoreRequest, logger: Logger = .current) async throws -> CreateCustomKeyStoreResponse {
         try await self.client.execute(
             operation: "CreateCustomKeyStore", 
             path: "/", 
@@ -307,7 +307,7 @@ public struct KMS: AWSService {
         xksProxyUriPath: String? = nil,
         xksProxyVpcEndpointServiceName: String? = nil,
         xksProxyVpcEndpointServiceOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomKeyStoreResponse {
         let input = CreateCustomKeyStoreRequest(
             cloudHsmClusterId: cloudHsmClusterId, 
@@ -329,7 +329,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation on a KMS key in a different Amazon Web Services account, specify the key ARN in the value of the KeyId parameter.   Required permissions: kms:CreateGrant (key policy)  Related operations:     ListGrants     ListRetirableGrants     RetireGrant     RevokeGrant     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func createGrant(_ input: CreateGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGrantResponse {
+    public func createGrant(_ input: CreateGrantRequest, logger: Logger = .current) async throws -> CreateGrantResponse {
         try await self.client.execute(
             operation: "CreateGrant", 
             path: "/", 
@@ -366,7 +366,7 @@ public struct KMS: AWSService {
         operations: [GrantOperation],
         retiringPrincipal: String? = nil,
         retiringServicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGrantResponse {
         let input = CreateGrantRequest(
             constraints: constraints, 
@@ -386,7 +386,7 @@ public struct KMS: AWSService {
     /// Creates a unique customer managed KMS key in your Amazon Web Services account and Region. You can use a KMS key in cryptographic operations, such as encryption and signing. Some Amazon Web Services services let you use KMS keys that you create and manage to protect your service resources. A KMS key is a logical representation of a cryptographic key. In addition to the key material used in cryptographic operations, a KMS key includes metadata, such as the key ID, key policy, creation date, description, and key state.  Use the parameters of CreateKey to specify the type of KMS key, the source of its key material, its key policy, description, tags, and other properties.  KMS has replaced the term customer master key (CMK) with Key Management Service key  and KMS key. The concept has not changed. To prevent breaking changes, KMS is keeping some variations of this term.  To create different types of KMS keys, use the following guidance:  Symmetric encryption KMS key  By default, CreateKey creates a symmetric encryption KMS key with key material that KMS generates. This is the basic and most widely used type of KMS key, and provides the best performance. To create a symmetric encryption KMS key, you don't need to specify any parameters. The default value for KeySpec, SYMMETRIC_DEFAULT, the default value for KeyUsage, ENCRYPT_DECRYPT, and the default value for Origin, AWS_KMS, create a symmetric encryption KMS key with KMS key material. If you need a key for basic encryption and decryption or you are creating a KMS key to protect your resources in an Amazon Web Services service, create a symmetric encryption KMS key. The key material in a symmetric encryption key never leaves KMS unencrypted. You can use a symmetric encryption KMS key to encrypt and decrypt data up to 4,096 bytes, but they are typically used to generate data keys and data keys pairs. For details, see GenerateDataKey and GenerateDataKeyPair.   Asymmetric KMS keys  To create an asymmetric KMS key, use the KeySpec parameter to specify the type of key material in the KMS key. Then, use the KeyUsage parameter to determine whether the KMS key will be used to encrypt and decrypt or sign and verify. You can't change these properties after the KMS key is created. Asymmetric KMS keys contain an RSA key pair, Elliptic Curve (ECC) key pair, ML-DSA key pair or an SM2 key pair (China Regions only). The private key in an asymmetric KMS key never leaves KMS unencrypted. However, you can use the GetPublicKey operation to download the public key so it can be used outside of KMS. Each KMS key can have only one key usage. KMS keys with RSA key pairs can be used to encrypt and decrypt data or sign and verify messages (but not both). KMS keys with NIST-standard ECC key pairs can be used to sign and verify messages or derive shared secrets (but not both). KMS keys with ECC_SECG_P256K1 can be used only to sign and verify messages. KMS keys with ML-DSA key pairs can be used to sign and verify messages. KMS keys with SM2 key pairs (China Regions only) can be used to either encrypt and decrypt data, sign and verify messages, or derive shared secrets (you must choose one key usage type). For information about asymmetric KMS keys, see Asymmetric KMS keys in the Key Management Service Developer Guide.   HMAC KMS key  To create an HMAC KMS key, set the KeySpec parameter to a key spec value for HMAC KMS keys. Then set the KeyUsage parameter to GENERATE_VERIFY_MAC. You must set the key usage even though GENERATE_VERIFY_MAC is the only valid key usage value for HMAC KMS keys. You can't change these properties after the KMS key is created. HMAC KMS keys are symmetric keys that never leave KMS unencrypted. You can use HMAC keys to generate (GenerateMac) and verify (VerifyMac) HMAC codes for messages up to 4096 bytes.   Multi-Region primary keys  To create a multi-Region primary key in the local Amazon Web Services Region, use the MultiRegion parameter with a value of True. To create a multi-Region replica key, that is, a KMS key with the same key ID and key material as a primary key, but in a different Amazon Web Services Region, use the ReplicateKey operation. To change a replica key to a primary key, and its primary key to a replica key, use the UpdatePrimaryRegion operation. You can create multi-Region KMS keys for all supported KMS key types: symmetric encryption KMS keys, HMAC KMS keys, asymmetric encryption KMS keys, and asymmetric signing KMS keys. You can also create multi-Region keys with imported key material. However, you can't create multi-Region keys in a custom key store. This operation supports multi-Region keys, an KMS feature that lets you create multiple interoperable KMS keys in different Amazon Web Services Regions. Because these KMS keys have the same key ID, key material, and other metadata, you can use them interchangeably to encrypt data in one Amazon Web Services Region and decrypt it in a different Amazon Web Services Region without re-encrypting the data or making a cross-Region call. For more information about multi-Region keys, see Multi-Region keys in KMS in the Key Management Service Developer Guide.   Imported key material  To import your own key material into a KMS key, begin by creating a KMS key with no key material. To do this, use the Origin parameter of CreateKey with a value of EXTERNAL. Next, use GetParametersForImport operation to get a public key and import token. Use the wrapping public key to encrypt your key material. Then, use ImportKeyMaterial with your import token to import the key material. For step-by-step instructions, see Importing Key Material in the  Key Management Service Developer Guide . You can import key material into KMS keys of all supported KMS key types: symmetric encryption KMS keys, HMAC KMS keys, asymmetric encryption KMS keys, and asymmetric signing KMS keys. You can also create multi-Region keys with imported key material. However, you can't import key material into a KMS key in a custom key store. To create a multi-Region primary key with imported key material, use the Origin parameter of CreateKey with a value of EXTERNAL and the MultiRegion parameter with a value of True. To create replicas of the multi-Region primary key, use the ReplicateKey operation. For instructions, see Importing key material step 1. For more information about multi-Region keys, see Multi-Region keys in KMS in the Key Management Service Developer Guide.   Custom key store  A custom key store lets you protect your Amazon Web Services resources using keys in a backing key store that you own and manage. When you request a cryptographic operation with a KMS key in a custom key store, the operation is performed in the backing key store using its cryptographic keys. KMS supports CloudHSM key stores backed by an CloudHSM cluster and external key stores backed by an external key manager outside of Amazon Web Services. When you create a KMS key in an CloudHSM key store, KMS generates an encryption key in the CloudHSM cluster and associates it with the KMS key. When you create a KMS key in an external key store, you specify an existing encryption key in the external key manager.  Some external key managers provide a simpler method for creating a KMS key in an external key store. For details, see your external key manager documentation.  Before you create a KMS key in a custom key store, the ConnectionState of the key store must be CONNECTED. To connect the custom key store, use the ConnectCustomKeyStore operation. To find the ConnectionState, use the DescribeCustomKeyStores operation. To create a KMS key in a custom key store, use the CustomKeyStoreId. Use the default KeySpec value, SYMMETRIC_DEFAULT, and the default KeyUsage value, ENCRYPT_DECRYPT to create a symmetric encryption key. No other key type is supported in a custom key store. To create a KMS key in an CloudHSM key store, use the Origin parameter with a value of AWS_CLOUDHSM. The CloudHSM cluster that is associated with the custom key store must have at least two active HSMs in different Availability Zones in the Amazon Web Services Region. To create a KMS key in an external key store, use the Origin parameter with a value of EXTERNAL_KEY_STORE and an XksKeyId parameter that identifies an existing external key.  Some external key managers provide a simpler method for creating a KMS key in an external key store. For details, see your external key manager documentation.     Cross-account use: No. You cannot use this operation to create a KMS key in a different Amazon Web Services account.  Required permissions: kms:CreateKey (IAM policy). To use the Tags parameter, kms:TagResource (IAM policy). For examples and information about related permissions, see Allow a user to create KMS keys in the Key Management Service Developer Guide.  Related operations:     DescribeKey     ListKeys     ScheduleKeyDeletion     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func createKey(_ input: CreateKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKeyResponse {
+    public func createKey(_ input: CreateKeyRequest, logger: Logger = .current) async throws -> CreateKeyResponse {
         try await self.client.execute(
             operation: "CreateKey", 
             path: "/", 
@@ -422,7 +422,7 @@ public struct KMS: AWSService {
         policy: String? = nil,
         tags: [Tag]? = nil,
         xksKeyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKeyResponse {
         let input = CreateKeyRequest(
             bypassPolicyLockoutSafetyCheck: bypassPolicyLockoutSafetyCheck, 
@@ -443,7 +443,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To specify a KMS key in a different Amazon Web Services account, use the key ARN or alias ARN. A short key ID is also acceptable when decrypting symmetric ciphertexts, though using a full key ARN is recommended to be more explicit about the intended KMS key.  Required permissions: kms:Decrypt (key policy)  Related operations:     Encrypt     GenerateDataKey     GenerateDataKeyPair     ReEncrypt     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func decrypt(_ input: DecryptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DecryptResponse {
+    public func decrypt(_ input: DecryptRequest, logger: Logger = .current) async throws -> DecryptResponse {
         try await self.client.execute(
             operation: "Decrypt", 
             path: "/", 
@@ -476,7 +476,7 @@ public struct KMS: AWSService {
         grantTokens: [String]? = nil,
         keyId: String? = nil,
         recipient: RecipientInfo? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DecryptResponse {
         let input = DecryptRequest(
             ciphertextBlob: ciphertextBlob, 
@@ -494,7 +494,7 @@ public struct KMS: AWSService {
     /// Deletes the specified alias.   Adding, deleting, or updating an alias can allow or deny permission to the KMS key. For details, see ABAC for KMS in the Key Management Service Developer Guide.  Because an alias is not a property of a KMS key, you can delete and change the aliases of a KMS key without affecting the KMS key. Also, aliases do not appear in the response from the DescribeKey operation. To get the aliases of all KMS keys, use the ListAliases operation.  Each KMS key can have multiple aliases. To change the alias of a KMS key, use DeleteAlias to delete the current alias and CreateAlias to create a new alias. To associate an existing alias with a different KMS key, call UpdateAlias.  Cross-account use: No. You cannot perform this operation on an alias in a different Amazon Web Services account.  Required permissions     kms:DeleteAlias on the alias (IAM policy).    kms:DeleteAlias on the KMS key (key policy).   For details, see Controlling access to aliases in the Key Management Service Developer Guide.  Related operations:     CreateAlias     ListAliases     UpdateAlias     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func deleteAlias(_ input: DeleteAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAlias(_ input: DeleteAliasRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAlias", 
             path: "/", 
@@ -512,7 +512,7 @@ public struct KMS: AWSService {
     @inlinable
     public func deleteAlias(
         aliasName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAliasRequest(
             aliasName: aliasName
@@ -526,7 +526,7 @@ public struct KMS: AWSService {
     /// properties.  Cross-account use: No. You cannot perform this operation on a custom key store in a different Amazon Web Services account.  Required permissions: kms:DeleteCustomKeyStore (IAM policy)  Related operations:     ConnectCustomKeyStore     CreateCustomKeyStore     DescribeCustomKeyStores     DisconnectCustomKeyStore     UpdateCustomKeyStore     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func deleteCustomKeyStore(_ input: DeleteCustomKeyStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomKeyStoreResponse {
+    public func deleteCustomKeyStore(_ input: DeleteCustomKeyStoreRequest, logger: Logger = .current) async throws -> DeleteCustomKeyStoreResponse {
         try await self.client.execute(
             operation: "DeleteCustomKeyStore", 
             path: "/", 
@@ -547,7 +547,7 @@ public struct KMS: AWSService {
     @inlinable
     public func deleteCustomKeyStore(
         customKeyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomKeyStoreResponse {
         let input = DeleteCustomKeyStoreRequest(
             customKeyStoreId: customKeyStoreId
@@ -559,7 +559,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:DeleteImportedKeyMaterial (key policy)  Related operations:     GetParametersForImport     ListKeyRotations     ImportKeyMaterial     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func deleteImportedKeyMaterial(_ input: DeleteImportedKeyMaterialRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImportedKeyMaterialResponse {
+    public func deleteImportedKeyMaterial(_ input: DeleteImportedKeyMaterialRequest, logger: Logger = .current) async throws -> DeleteImportedKeyMaterialResponse {
         try await self.client.execute(
             operation: "DeleteImportedKeyMaterial", 
             path: "/", 
@@ -580,7 +580,7 @@ public struct KMS: AWSService {
     public func deleteImportedKeyMaterial(
         keyId: String,
         keyMaterialId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImportedKeyMaterialResponse {
         let input = DeleteImportedKeyMaterialRequest(
             keyId: keyId, 
@@ -593,7 +593,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.  Required permissions: kms:DeriveSharedSecret (key policy)  Related operations:     CreateKey     GetPublicKey     DescribeKey     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func deriveSharedSecret(_ input: DeriveSharedSecretRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeriveSharedSecretResponse {
+    public func deriveSharedSecret(_ input: DeriveSharedSecretRequest, logger: Logger = .current) async throws -> DeriveSharedSecretResponse {
         try await self.client.execute(
             operation: "DeriveSharedSecret", 
             path: "/", 
@@ -622,7 +622,7 @@ public struct KMS: AWSService {
         keyId: String,
         publicKey: AWSBase64Data,
         recipient: RecipientInfo? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeriveSharedSecretResponse {
         let input = DeriveSharedSecretRequest(
             dryRun: dryRun, 
@@ -640,7 +640,7 @@ public struct KMS: AWSService {
     /// key store that you own and manage. By default, this operation returns information about all custom key stores in the account and Region. To get only information about a particular custom key store, use either the CustomKeyStoreName or CustomKeyStoreId parameter (but not both). To determine whether the custom key store is connected to its CloudHSM cluster or external key store proxy, use the ConnectionState element in the response. If an attempt to connect the custom key store failed, the ConnectionState value is FAILED and the ConnectionErrorCode element in the response indicates the cause of the failure. For help interpreting the ConnectionErrorCode, see CustomKeyStoresListEntry. Custom key stores have a DISCONNECTED connection state if the key store has never been connected or you used the DisconnectCustomKeyStore operation to disconnect it. Otherwise, the connection state is CONNECTED. If your custom key store connection state is CONNECTED but you are having trouble using it, verify that the backing store is active and available. For an CloudHSM key store, verify that the associated CloudHSM cluster is active and contains the minimum number of HSMs required for the operation, if any. For an external key store, verify that the external key store proxy and its associated external key manager are reachable and enabled. For help repairing your CloudHSM key store, see the Troubleshooting CloudHSM key stores. For help repairing your external key store, see the Troubleshooting external key stores. Both topics are in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a custom key store in a different Amazon Web Services account.  Required permissions: kms:DescribeCustomKeyStores (IAM policy)  Related operations:     ConnectCustomKeyStore     CreateCustomKeyStore     DeleteCustomKeyStore     DisconnectCustomKeyStore     UpdateCustomKeyStore     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func describeCustomKeyStores(_ input: DescribeCustomKeyStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomKeyStoresResponse {
+    public func describeCustomKeyStores(_ input: DescribeCustomKeyStoresRequest, logger: Logger = .current) async throws -> DescribeCustomKeyStoresResponse {
         try await self.client.execute(
             operation: "DescribeCustomKeyStores", 
             path: "/", 
@@ -666,7 +666,7 @@ public struct KMS: AWSService {
         customKeyStoreName: String? = nil,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomKeyStoresResponse {
         let input = DescribeCustomKeyStoresRequest(
             customKeyStoreId: customKeyStoreId, 
@@ -680,7 +680,7 @@ public struct KMS: AWSService {
     /// Provides detailed information about a KMS key. You can run DescribeKey on a customer managed key or an Amazon Web Services managed key. This detailed information includes the key ARN, creation date (and deletion date, if applicable), the key state, and the origin and expiration date (if any) of the key material. It includes fields, like KeySpec, that help you distinguish different types of KMS keys. It also displays the key usage (encryption, signing, or generating and verifying MACs) and the algorithms that the KMS key supports.  For multi-Region keys, DescribeKey displays the primary key and all related replica keys. For KMS keys in CloudHSM key stores, it includes information about the key store, such as the key store ID and the CloudHSM cluster ID. For KMS keys in external key stores, it includes the custom key store ID and the ID of the external key.  DescribeKey does not return the following information:   Aliases associated with the KMS key. To get this information, use ListAliases.   Whether automatic key rotation is enabled on the KMS key. To get this information, use GetKeyRotationStatus. Also, some key states prevent a KMS key from being automatically rotated. For details, see How key rotation works in the Key Management Service Developer Guide.   Tags on the KMS key. To get this information, use ListResourceTags.   Key policies and grants on the KMS key. To get this information, use GetKeyPolicy and ListGrants.   In general, DescribeKey is a non-mutating operation. It returns data about KMS keys, but doesn't change them. However, Amazon Web Services services use DescribeKey to create Amazon Web Services managed keys from a predefined Amazon Web Services alias with no key ID.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.  Required permissions: kms:DescribeKey (key policy)  Related operations:     GetKeyPolicy     GetKeyRotationStatus     ListAliases     ListGrants     ListKeys     ListResourceTags     ListRetirableGrants     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func describeKey(_ input: DescribeKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKeyResponse {
+    public func describeKey(_ input: DescribeKeyRequest, logger: Logger = .current) async throws -> DescribeKeyResponse {
         try await self.client.execute(
             operation: "DescribeKey", 
             path: "/", 
@@ -700,7 +700,7 @@ public struct KMS: AWSService {
     public func describeKey(
         grantTokens: [String]? = nil,
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeKeyResponse {
         let input = DescribeKeyRequest(
             grantTokens: grantTokens, 
@@ -712,7 +712,7 @@ public struct KMS: AWSService {
     /// Sets the state of a KMS key to disabled. This change temporarily prevents use of the KMS key for cryptographic operations.  The KMS key that you use for this operation must be in a compatible key state. For more information about how key state affects the use of a KMS key, see Key states of KMS keys in the  Key Management Service Developer Guide .  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:DisableKey (key policy)  Related operations: EnableKey   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func disableKey(_ input: DisableKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disableKey(_ input: DisableKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisableKey", 
             path: "/", 
@@ -730,7 +730,7 @@ public struct KMS: AWSService {
     @inlinable
     public func disableKey(
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisableKeyRequest(
             keyId: keyId
@@ -742,7 +742,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:DisableKeyRotation (key policy)  Related operations:     EnableKeyRotation     GetKeyRotationStatus     ListKeyRotations     RotateKeyOnDemand     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func disableKeyRotation(_ input: DisableKeyRotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disableKeyRotation(_ input: DisableKeyRotationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisableKeyRotation", 
             path: "/", 
@@ -761,7 +761,7 @@ public struct KMS: AWSService {
     @inlinable
     public func disableKeyRotation(
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisableKeyRotationRequest(
             keyId: keyId
@@ -775,7 +775,7 @@ public struct KMS: AWSService {
     /// properties.  Cross-account use: No. You cannot perform this operation on a custom key store in a different Amazon Web Services account.  Required permissions: kms:DisconnectCustomKeyStore (IAM policy)  Related operations:     ConnectCustomKeyStore     CreateCustomKeyStore     DeleteCustomKeyStore     DescribeCustomKeyStores     UpdateCustomKeyStore     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func disconnectCustomKeyStore(_ input: DisconnectCustomKeyStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisconnectCustomKeyStoreResponse {
+    public func disconnectCustomKeyStore(_ input: DisconnectCustomKeyStoreRequest, logger: Logger = .current) async throws -> DisconnectCustomKeyStoreResponse {
         try await self.client.execute(
             operation: "DisconnectCustomKeyStore", 
             path: "/", 
@@ -796,7 +796,7 @@ public struct KMS: AWSService {
     @inlinable
     public func disconnectCustomKeyStore(
         customKeyStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisconnectCustomKeyStoreResponse {
         let input = DisconnectCustomKeyStoreRequest(
             customKeyStoreId: customKeyStoreId
@@ -808,7 +808,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:EnableKey (key policy)  Related operations: DisableKey   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func enableKey(_ input: EnableKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func enableKey(_ input: EnableKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "EnableKey", 
             path: "/", 
@@ -827,7 +827,7 @@ public struct KMS: AWSService {
     @inlinable
     public func enableKey(
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = EnableKeyRequest(
             keyId: keyId
@@ -839,7 +839,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:EnableKeyRotation (key policy)  Related operations:     DisableKeyRotation     GetKeyRotationStatus     ListKeyRotations     RotateKeyOnDemand   You can perform on-demand (RotateKeyOnDemand) rotation of the key material in customer managed KMS keys, regardless of whether or not automatic key rotation is enabled.     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func enableKeyRotation(_ input: EnableKeyRotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func enableKeyRotation(_ input: EnableKeyRotationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "EnableKeyRotation", 
             path: "/", 
@@ -860,7 +860,7 @@ public struct KMS: AWSService {
     public func enableKeyRotation(
         keyId: String,
         rotationPeriodInDays: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = EnableKeyRotationRequest(
             keyId: keyId, 
@@ -873,7 +873,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.  Required permissions: kms:Encrypt (key policy)  Related operations:     Decrypt     GenerateDataKey     GenerateDataKeyPair     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func encrypt(_ input: EncryptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EncryptResponse {
+    public func encrypt(_ input: EncryptRequest, logger: Logger = .current) async throws -> EncryptResponse {
         try await self.client.execute(
             operation: "Encrypt", 
             path: "/", 
@@ -902,7 +902,7 @@ public struct KMS: AWSService {
         grantTokens: [String]? = nil,
         keyId: String,
         plaintext: AWSBase64Data,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EncryptResponse {
         let input = EncryptRequest(
             dryRun: dryRun, 
@@ -919,7 +919,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  How to use your data key  We recommend that you use the following pattern to encrypt data locally in your application. You can write your own code or use a client-side encryption library, such as the Amazon Web Services Encryption SDK, the Amazon DynamoDB Encryption Client, or Amazon S3 client-side encryption to do these tasks for you. To encrypt data outside of KMS:   Use the GenerateDataKey operation to get a data key.   Use the plaintext data key (in the Plaintext field of the response) to encrypt your data outside of KMS. Then erase the plaintext data key from memory.   Store the encrypted data key (in the CiphertextBlob field of the response) with the encrypted data.   To decrypt data outside of KMS:   Use the Decrypt operation to decrypt the encrypted data key. The operation returns a plaintext copy of the data key.   Use the plaintext data key to decrypt data outside of KMS, then erase the plaintext data key from memory.    Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.  Required permissions: kms:GenerateDataKey (key policy)  Related operations:     Decrypt     Encrypt     GenerateDataKeyPair     GenerateDataKeyPairWithoutPlaintext     GenerateDataKeyWithoutPlaintext     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func generateDataKey(_ input: GenerateDataKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateDataKeyResponse {
+    public func generateDataKey(_ input: GenerateDataKeyRequest, logger: Logger = .current) async throws -> GenerateDataKeyResponse {
         try await self.client.execute(
             operation: "GenerateDataKey", 
             path: "/", 
@@ -950,7 +950,7 @@ public struct KMS: AWSService {
         keySpec: DataKeySpec? = nil,
         numberOfBytes: Int? = nil,
         recipient: RecipientInfo? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateDataKeyResponse {
         let input = GenerateDataKeyRequest(
             dryRun: dryRun, 
@@ -968,7 +968,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.  Required permissions: kms:GenerateDataKeyPair (key policy)  Related operations:     Decrypt     Encrypt     GenerateDataKey     GenerateDataKeyPairWithoutPlaintext     GenerateDataKeyWithoutPlaintext     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func generateDataKeyPair(_ input: GenerateDataKeyPairRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateDataKeyPairResponse {
+    public func generateDataKeyPair(_ input: GenerateDataKeyPairRequest, logger: Logger = .current) async throws -> GenerateDataKeyPairResponse {
         try await self.client.execute(
             operation: "GenerateDataKeyPair", 
             path: "/", 
@@ -997,7 +997,7 @@ public struct KMS: AWSService {
         keyId: String,
         keyPairSpec: DataKeyPairSpec,
         recipient: RecipientInfo? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateDataKeyPairResponse {
         let input = GenerateDataKeyPairRequest(
             dryRun: dryRun, 
@@ -1014,7 +1014,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.  Required permissions: kms:GenerateDataKeyPairWithoutPlaintext (key policy)  Related operations:     Decrypt     Encrypt     GenerateDataKey     GenerateDataKeyPair     GenerateDataKeyWithoutPlaintext     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func generateDataKeyPairWithoutPlaintext(_ input: GenerateDataKeyPairWithoutPlaintextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateDataKeyPairWithoutPlaintextResponse {
+    public func generateDataKeyPairWithoutPlaintext(_ input: GenerateDataKeyPairWithoutPlaintextRequest, logger: Logger = .current) async throws -> GenerateDataKeyPairWithoutPlaintextResponse {
         try await self.client.execute(
             operation: "GenerateDataKeyPairWithoutPlaintext", 
             path: "/", 
@@ -1041,7 +1041,7 @@ public struct KMS: AWSService {
         grantTokens: [String]? = nil,
         keyId: String,
         keyPairSpec: DataKeyPairSpec,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateDataKeyPairWithoutPlaintextResponse {
         let input = GenerateDataKeyPairWithoutPlaintextRequest(
             dryRun: dryRun, 
@@ -1057,7 +1057,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.  Required permissions: kms:GenerateDataKeyWithoutPlaintext (key policy)  Related operations:     Decrypt     Encrypt     GenerateDataKey     GenerateDataKeyPair     GenerateDataKeyPairWithoutPlaintext     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func generateDataKeyWithoutPlaintext(_ input: GenerateDataKeyWithoutPlaintextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateDataKeyWithoutPlaintextResponse {
+    public func generateDataKeyWithoutPlaintext(_ input: GenerateDataKeyWithoutPlaintextRequest, logger: Logger = .current) async throws -> GenerateDataKeyWithoutPlaintextResponse {
         try await self.client.execute(
             operation: "GenerateDataKeyWithoutPlaintext", 
             path: "/", 
@@ -1086,7 +1086,7 @@ public struct KMS: AWSService {
         keyId: String,
         keySpec: DataKeySpec? = nil,
         numberOfBytes: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateDataKeyWithoutPlaintextResponse {
         let input = GenerateDataKeyWithoutPlaintextRequest(
             dryRun: dryRun, 
@@ -1103,7 +1103,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.   Required permissions: kms:GenerateMac (key policy)  Related operations: VerifyMac   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func generateMac(_ input: GenerateMacRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateMacResponse {
+    public func generateMac(_ input: GenerateMacRequest, logger: Logger = .current) async throws -> GenerateMacResponse {
         try await self.client.execute(
             operation: "GenerateMac", 
             path: "/", 
@@ -1130,7 +1130,7 @@ public struct KMS: AWSService {
         keyId: String,
         macAlgorithm: MacAlgorithmSpec,
         message: AWSBase64Data,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateMacResponse {
         let input = GenerateMacRequest(
             dryRun: dryRun, 
@@ -1145,7 +1145,7 @@ public struct KMS: AWSService {
     /// Returns a random byte string that is cryptographically secure. You must use the NumberOfBytes parameter to specify the length of the random byte string. There is no default value for string length. By default, the random byte string is generated in KMS. To generate the byte string in the CloudHSM cluster associated with an CloudHSM key store, use the CustomKeyStoreId parameter.  GenerateRandom also supports Amazon Web Services Nitro Enclaves, which provide an isolated compute environment in Amazon EC2. To call GenerateRandom for a Nitro enclave or NitroTPM, use the Amazon Web Services Nitro Enclaves SDK or any Amazon Web Services SDK. Use the Recipient parameter to provide the attestation document for the attested environment. Instead of plaintext bytes, the response includes the plaintext bytes encrypted under the public key from the attestation document (CiphertextForRecipient). For information about the interaction between KMS and Amazon Web Services Nitro Enclaves or Amazon Web Services NitroTPM, see Cryptographic attestation support in KMS in the Key Management Service Developer Guide. For more information about entropy and random number generation, see Entropy and random number generation in the Key Management Service Developer Guide.  Cross-account use: Not applicable. GenerateRandom does not use any account-specific resources, such as KMS keys.  Required permissions: kms:GenerateRandom (IAM policy)  Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func generateRandom(_ input: GenerateRandomRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateRandomResponse {
+    public func generateRandom(_ input: GenerateRandomRequest, logger: Logger = .current) async throws -> GenerateRandomResponse {
         try await self.client.execute(
             operation: "GenerateRandom", 
             path: "/", 
@@ -1167,7 +1167,7 @@ public struct KMS: AWSService {
         customKeyStoreId: String? = nil,
         numberOfBytes: Int? = nil,
         recipient: RecipientInfo? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateRandomResponse {
         let input = GenerateRandomRequest(
             customKeyStoreId: customKeyStoreId, 
@@ -1180,7 +1180,7 @@ public struct KMS: AWSService {
     /// Returns usage information about the last successful cryptographic operation performed with a specified KMS key, including the operation type, timestamp, and associated CloudTrail event ID. The TrackingStartDate in the GetKeyLastUsage response indicates the date from which KMS began recording cryptographic activity for a given key. Use this value together with KeyCreationDate to understand the key's usage history:   If the KeyLastUsage response element is present, the key has been used for a successful cryptographic operation since the TrackingStartDate. The response includes the operation type, timestamp, and associated CloudTrail event ID.   If the KeyLastUsage response element is empty and KeyCreationDate is on or after TrackingStartDate, the key has not been used for a successful cryptographic operation since it was created.   If the KeyLastUsage response element is empty and KeyCreationDate is before TrackingStartDate, there is no record of the key being used for a successful cryptographic operation since the TrackingStartDate. However, the key may have been used before tracking began. To determine whether the key was used before the TrackingStartDate, examine your past CloudTrail logs.   For multi-Region KMS keys, primary and replica keys track last usage independently. Each key in a multi-Region key set maintains its own usage information. The ReEncrypt operation uses two keys: a source key for decryption and a destination key for encryption. Usage information is recorded for both keys independently, each with the CloudTrail event ID from the respective key owner's account.  Do not use GetKeyLastUsage as the sole indicator when scheduling a key for deletion. Instead, first disable the key and monitor CloudTrail for DisabledException entries, as there could be infrequent workflows that are dependent on the key. By looking for this exception, you can identify potential dependencies and workload failures before they occur.   Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:GetKeyLastUsage (key policy)  Related operations:     DescribeKey     DisableKey     ScheduleKeyDeletion     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func getKeyLastUsage(_ input: GetKeyLastUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKeyLastUsageResponse {
+    public func getKeyLastUsage(_ input: GetKeyLastUsageRequest, logger: Logger = .current) async throws -> GetKeyLastUsageResponse {
         try await self.client.execute(
             operation: "GetKeyLastUsage", 
             path: "/", 
@@ -1198,7 +1198,7 @@ public struct KMS: AWSService {
     @inlinable
     public func getKeyLastUsage(
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKeyLastUsageResponse {
         let input = GetKeyLastUsageRequest(
             keyId: keyId
@@ -1209,7 +1209,7 @@ public struct KMS: AWSService {
     /// Gets a key policy attached to the specified KMS key.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:GetKeyPolicy (key policy)  Related operations: PutKeyPolicy   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func getKeyPolicy(_ input: GetKeyPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKeyPolicyResponse {
+    public func getKeyPolicy(_ input: GetKeyPolicyRequest, logger: Logger = .current) async throws -> GetKeyPolicyResponse {
         try await self.client.execute(
             operation: "GetKeyPolicy", 
             path: "/", 
@@ -1229,7 +1229,7 @@ public struct KMS: AWSService {
     public func getKeyPolicy(
         keyId: String,
         policyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKeyPolicyResponse {
         let input = GetKeyPolicyRequest(
             keyId: keyId, 
@@ -1242,7 +1242,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.   Disabled: The key rotation status does not change when you disable a KMS key. However, while the KMS key is disabled, KMS does not rotate the key material. When you re-enable the KMS key, rotation resumes. If the key material in the re-enabled KMS key hasn't been rotated in one year, KMS rotates it immediately, and every year thereafter. If it's been less than a year since the key material in the re-enabled KMS key was rotated, the KMS key resumes its prior rotation schedule.   Pending deletion: While a KMS key is pending deletion, its key rotation status is false and KMS does not rotate the key material. If you cancel the deletion, the original key rotation status returns to true.    Cross-account use: Yes. To perform this operation on a KMS key in a different Amazon Web Services account, specify the key ARN in the value of the KeyId parameter.  Required permissions: kms:GetKeyRotationStatus (key policy)  Related operations:     DisableKeyRotation     EnableKeyRotation     ListKeyRotations     RotateKeyOnDemand     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func getKeyRotationStatus(_ input: GetKeyRotationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKeyRotationStatusResponse {
+    public func getKeyRotationStatus(_ input: GetKeyRotationStatusRequest, logger: Logger = .current) async throws -> GetKeyRotationStatusResponse {
         try await self.client.execute(
             operation: "GetKeyRotationStatus", 
             path: "/", 
@@ -1261,7 +1261,7 @@ public struct KMS: AWSService {
     @inlinable
     public func getKeyRotationStatus(
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKeyRotationStatusResponse {
         let input = GetKeyRotationStatusRequest(
             keyId: keyId
@@ -1273,7 +1273,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:GetParametersForImport (key policy)  Related operations:     ImportKeyMaterial     DeleteImportedKeyMaterial     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func getParametersForImport(_ input: GetParametersForImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetParametersForImportResponse {
+    public func getParametersForImport(_ input: GetParametersForImportRequest, logger: Logger = .current) async throws -> GetParametersForImportResponse {
         try await self.client.execute(
             operation: "GetParametersForImport", 
             path: "/", 
@@ -1296,7 +1296,7 @@ public struct KMS: AWSService {
         keyId: String,
         wrappingAlgorithm: AlgorithmSpec,
         wrappingKeySpec: WrappingKeySpec,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetParametersForImportResponse {
         let input = GetParametersForImportRequest(
             keyId: keyId, 
@@ -1310,7 +1310,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.  Required permissions: kms:GetPublicKey (key policy)  Related operations: CreateKey   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func getPublicKey(_ input: GetPublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPublicKeyResponse {
+    public func getPublicKey(_ input: GetPublicKeyRequest, logger: Logger = .current) async throws -> GetPublicKeyResponse {
         try await self.client.execute(
             operation: "GetPublicKey", 
             path: "/", 
@@ -1331,7 +1331,7 @@ public struct KMS: AWSService {
     public func getPublicKey(
         grantTokens: [String]? = nil,
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPublicKeyResponse {
         let input = GetPublicKeyRequest(
             grantTokens: grantTokens, 
@@ -1344,7 +1344,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:ImportKeyMaterial (key policy)  Related operations:     DeleteImportedKeyMaterial     GetParametersForImport     ListKeyRotations     RotateKeyOnDemand     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func importKeyMaterial(_ input: ImportKeyMaterialRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportKeyMaterialResponse {
+    public func importKeyMaterial(_ input: ImportKeyMaterialRequest, logger: Logger = .current) async throws -> ImportKeyMaterialResponse {
         try await self.client.execute(
             operation: "ImportKeyMaterial", 
             path: "/", 
@@ -1377,7 +1377,7 @@ public struct KMS: AWSService {
         keyMaterialDescription: String? = nil,
         keyMaterialId: String? = nil,
         validTo: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportKeyMaterialResponse {
         let input = ImportKeyMaterialRequest(
             encryptedKeyMaterial: encryptedKeyMaterial, 
@@ -1395,7 +1395,7 @@ public struct KMS: AWSService {
     /// Gets a list of aliases in the caller's Amazon Web Services account and region. For more information about aliases, see CreateAlias. By default, the ListAliases operation returns all aliases in the account and region. To get only the aliases associated with a particular KMS key, use the KeyId parameter. The ListAliases response can include aliases that you created and associated with your customer managed keys, and aliases that Amazon Web Services created and associated with Amazon Web Services managed keys in your account. You can recognize Amazon Web Services aliases because their names have the format aws/, such as aws/dynamodb. The response might also include aliases that have no TargetKeyId field. These are predefined aliases that Amazon Web Services has created but has not yet associated with a KMS key. Aliases that Amazon Web Services creates in your account, including predefined aliases, do not count against your KMS aliases quota.  Cross-account use: No. ListAliases does not return aliases in other Amazon Web Services accounts.  Required permissions: kms:ListAliases (IAM policy) For details, see Controlling access to aliases in the Key Management Service Developer Guide.  Related operations:     CreateAlias     DeleteAlias     UpdateAlias     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func listAliases(_ input: ListAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAliasesResponse {
+    public func listAliases(_ input: ListAliasesRequest, logger: Logger = .current) async throws -> ListAliasesResponse {
         try await self.client.execute(
             operation: "ListAliases", 
             path: "/", 
@@ -1417,7 +1417,7 @@ public struct KMS: AWSService {
         keyId: String? = nil,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAliasesResponse {
         let input = ListAliasesRequest(
             keyId: keyId, 
@@ -1431,7 +1431,7 @@ public struct KMS: AWSService {
     /// 	      response always includes a GranteeServicePrincipal that indicates the grantee is actually an Amazon Web Services service principal.   Cross-account use: Yes. To perform this operation on a KMS key in a different Amazon Web Services account, specify the key ARN in the value of the KeyId parameter.  Required permissions: kms:ListGrants (key policy)  Related operations:     CreateGrant     ListRetirableGrants     RetireGrant     RevokeGrant     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func listGrants(_ input: ListGrantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGrantsResponse {
+    public func listGrants(_ input: ListGrantsRequest, logger: Logger = .current) async throws -> ListGrantsResponse {
         try await self.client.execute(
             operation: "ListGrants", 
             path: "/", 
@@ -1460,7 +1460,7 @@ public struct KMS: AWSService {
         keyId: String,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGrantsResponse {
         let input = ListGrantsRequest(
             granteePrincipal: granteePrincipal, 
@@ -1476,7 +1476,7 @@ public struct KMS: AWSService {
     /// Gets the names of the key policies that are attached to a KMS key. This operation is designed to get policy names that you can use in a GetKeyPolicy operation. However, the only valid policy name is default.   Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:ListKeyPolicies (key policy)  Related operations:     GetKeyPolicy     PutKeyPolicy     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func listKeyPolicies(_ input: ListKeyPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKeyPoliciesResponse {
+    public func listKeyPolicies(_ input: ListKeyPoliciesRequest, logger: Logger = .current) async throws -> ListKeyPoliciesResponse {
         try await self.client.execute(
             operation: "ListKeyPolicies", 
             path: "/", 
@@ -1498,7 +1498,7 @@ public struct KMS: AWSService {
         keyId: String,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKeyPoliciesResponse {
         let input = ListKeyPoliciesRequest(
             keyId: keyId, 
@@ -1511,7 +1511,7 @@ public struct KMS: AWSService {
     /// Returns information about the key materials associated with the specified KMS key. You can use the optional IncludeKeyMaterial parameter to control which key materials are included in the response. You must specify the KMS key in all requests. You can refine the key rotations list by limiting the number of rotations returned. For detailed information about automatic and on-demand key rotations, see Rotate KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:ListKeyRotations (key policy)  Related operations:     EnableKeyRotation     DeleteImportedKeyMaterial     DisableKeyRotation     GetKeyRotationStatus     ImportKeyMaterial     RotateKeyOnDemand     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func listKeyRotations(_ input: ListKeyRotationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKeyRotationsResponse {
+    public func listKeyRotations(_ input: ListKeyRotationsRequest, logger: Logger = .current) async throws -> ListKeyRotationsResponse {
         try await self.client.execute(
             operation: "ListKeyRotations", 
             path: "/", 
@@ -1535,7 +1535,7 @@ public struct KMS: AWSService {
         keyId: String,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKeyRotationsResponse {
         let input = ListKeyRotationsRequest(
             includeKeyMaterial: includeKeyMaterial, 
@@ -1549,7 +1549,7 @@ public struct KMS: AWSService {
     /// Gets a list of all KMS keys in the caller's Amazon Web Services account and Region.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:ListKeys (IAM policy)  Related operations:     CreateKey     DescribeKey     ListAliases     ListResourceTags     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func listKeys(_ input: ListKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKeysResponse {
+    public func listKeys(_ input: ListKeysRequest, logger: Logger = .current) async throws -> ListKeysResponse {
         try await self.client.execute(
             operation: "ListKeys", 
             path: "/", 
@@ -1569,7 +1569,7 @@ public struct KMS: AWSService {
     public func listKeys(
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKeysResponse {
         let input = ListKeysRequest(
             limit: limit, 
@@ -1581,7 +1581,7 @@ public struct KMS: AWSService {
     /// Returns all tags on the specified KMS key. For general information about tags, including the format and syntax, see Tagging Amazon Web Services resources in the Amazon Web Services General Reference. For information about using tags in KMS, see Tags in KMS.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:ListResourceTags (key policy)  Related operations:     CreateKey     ReplicateKey     TagResource     UntagResource     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func listResourceTags(_ input: ListResourceTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceTagsResponse {
+    public func listResourceTags(_ input: ListResourceTagsRequest, logger: Logger = .current) async throws -> ListResourceTagsResponse {
         try await self.client.execute(
             operation: "ListResourceTags", 
             path: "/", 
@@ -1603,7 +1603,7 @@ public struct KMS: AWSService {
         keyId: String,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceTagsResponse {
         let input = ListResourceTagsRequest(
             keyId: keyId, 
@@ -1616,7 +1616,7 @@ public struct KMS: AWSService {
     /// Returns information about all grants in the Amazon Web Services account and Region that have the specified retiring principal or retiring service principal.  You can specify any principal in your Amazon Web Services account. The grants that are returned include grants for KMS keys in your Amazon Web Services account and other Amazon Web Services accounts. You might use this operation to determine which grants you may retire. To retire a grant, use the RetireGrant operation. For detailed information about grants, including grant terminology, see Grants in KMS in the  Key Management Service Developer Guide . For examples of creating grants in several programming languages, see Use CreateGrant with an Amazon Web Services SDK or CLI.   Cross-account use: You must specify a principal in your Amazon Web Services account. This operation returns a list of grants where the retiring principal specified in the ListRetirableGrants request is the same retiring principal on the grant. This can include grants on KMS keys owned by other Amazon Web Services accounts, but you do not need kms:ListRetirableGrants permission (or any other additional permission) in any Amazon Web Services account other than your own.  Required permissions: kms:ListRetirableGrants (IAM policy) in your Amazon Web Services account.  When listing retirable grants by RetiringPrincipal, KMS authorizes ListRetirableGrants requests by evaluating the caller account's kms:ListRetirableGrants permissions. The authorized resource in ListRetirableGrants calls is the retiring principal specified in the request. KMS does not evaluate the caller's permissions to verify their access to any KMS keys or grants that might be returned by the ListRetirableGrants call. The RetiringServicePrincipal filter is only usable by callers in a service principal.   Related operations:     CreateGrant     ListGrants     RetireGrant     RevokeGrant     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func listRetirableGrants(_ input: ListRetirableGrantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGrantsResponse {
+    public func listRetirableGrants(_ input: ListRetirableGrantsRequest, logger: Logger = .current) async throws -> ListGrantsResponse {
         try await self.client.execute(
             operation: "ListRetirableGrants", 
             path: "/", 
@@ -1640,7 +1640,7 @@ public struct KMS: AWSService {
         marker: String? = nil,
         retiringPrincipal: String? = nil,
         retiringServicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGrantsResponse {
         let input = ListRetirableGrantsRequest(
             limit: limit, 
@@ -1654,7 +1654,7 @@ public struct KMS: AWSService {
     /// Attaches a key policy to the specified KMS key.  For more information about key policies, see Key Policies in the Key Management Service Developer Guide. For help writing and formatting a JSON policy document, see the IAM JSON Policy Reference in the  Identity and Access Management User Guide . For examples of adding a key policy in multiple programming languages, see Use PutKeyPolicy with an Amazon Web Services SDK or CLI in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:PutKeyPolicy (key policy)  Related operations: GetKeyPolicy   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func putKeyPolicy(_ input: PutKeyPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putKeyPolicy(_ input: PutKeyPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutKeyPolicy", 
             path: "/", 
@@ -1678,7 +1678,7 @@ public struct KMS: AWSService {
         keyId: String,
         policy: String,
         policyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutKeyPolicyRequest(
             bypassPolicyLockoutSafetyCheck: bypassPolicyLockoutSafetyCheck, 
@@ -1693,7 +1693,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  When using grants with SourceArn constraints for ReEncrypt operations, the grants on both the source KMS key (for ReEncryptFrom) and the destination KMS key (for ReEncryptTo) must specify the same SourceArn value.    Cross-account use: Yes. The source KMS key and destination KMS key can be in different Amazon Web Services accounts. Either or both KMS keys can be in a different account than the caller. To specify a KMS key in a different account, use the key ARN or alias ARN. A short key ID is also acceptable for the source key when decrypting symmetric ciphertexts, though using a full key ARN is recommended to be more explicit about the intended KMS key.  Required permissions:    kms:ReEncryptFrom permission on the source KMS key (key policy)    kms:ReEncryptTo permission on the destination KMS key (key policy)   To permit reencryption from or to a KMS key, include the "kms:ReEncrypt*" permission in your key policy. This permission is automatically included in the key policy when you use the console to create a KMS key. But you must include it manually when you create a KMS key programmatically or when you use the PutKeyPolicy operation to set a key policy.  Related operations:     Decrypt     Encrypt     GenerateDataKey     GenerateDataKeyPair     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func reEncrypt(_ input: ReEncryptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReEncryptResponse {
+    public func reEncrypt(_ input: ReEncryptRequest, logger: Logger = .current) async throws -> ReEncryptResponse {
         try await self.client.execute(
             operation: "ReEncrypt", 
             path: "/", 
@@ -1730,7 +1730,7 @@ public struct KMS: AWSService {
         sourceEncryptionAlgorithm: EncryptionAlgorithmSpec? = nil,
         sourceEncryptionContext: [String: String]? = nil,
         sourceKeyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReEncryptResponse {
         let input = ReEncryptRequest(
             ciphertextBlob: ciphertextBlob, 
@@ -1750,7 +1750,7 @@ public struct KMS: AWSService {
     /// Replicates a multi-Region key into the specified Region. This operation creates a multi-Region replica key based on a multi-Region primary key in a different Region of the same Amazon Web Services partition. You can create multiple replicas of a primary key, but each must be in a different Region. To create a multi-Region primary key, use the CreateKey operation. This operation supports multi-Region keys, an KMS feature that lets you create multiple interoperable KMS keys in different Amazon Web Services Regions. Because these KMS keys have the same key ID, key material, and other metadata, you can use them interchangeably to encrypt data in one Amazon Web Services Region and decrypt it in a different Amazon Web Services Region without re-encrypting the data or making a cross-Region call. For more information about multi-Region keys, see Multi-Region keys in KMS in the Key Management Service Developer Guide. A replica key is a fully-functional KMS key that can be used independently of its primary and peer replica keys. A primary key and its replica keys share properties that make them interoperable. They have the same key ID and key material. They also have the same key spec, key usage, key material origin, and automatic key rotation status. KMS automatically synchronizes these shared properties among related multi-Region keys. All other properties of a replica key can differ, including its key policy, tags, aliases, and key state. KMS pricing and quotas for KMS keys apply to each primary key and replica key. When this operation completes, the new replica key has a transient key state of Creating. This key state changes to Enabled (or PendingImport) after a few seconds when the process of creating the new replica key is complete. While the key state is Creating, you can manage key, but you cannot yet use it in cryptographic operations. If you are creating and using the replica key programmatically, retry on KMSInvalidStateException or call DescribeKey to check its KeyState value before using it. For details about the Creating key state, see Key states of KMS keys in the Key Management Service Developer Guide. You cannot create more than one replica of a primary key in any Region. If the Region already includes a replica of the key you're trying to replicate, ReplicateKey returns an AlreadyExistsException error. If the key state of the existing replica is PendingDeletion, you can cancel the scheduled key deletion (CancelKeyDeletion) or wait for the key to be deleted. The new replica key you create will have the same shared properties as the original replica key. The CloudTrail log of a ReplicateKey operation records a ReplicateKey operation in the primary key's Region and a CreateKey operation in the replica key's Region. If you replicate a multi-Region primary key with imported key material, the replica key is created with no key material. You must import the same key material that you imported into the primary key. To convert a replica key to a primary key, use the UpdatePrimaryRegion operation.   ReplicateKey uses different default values for the KeyPolicy and Tags parameters than those used in the KMS console. For details, see the parameter descriptions.   Cross-account use: No. You cannot use this operation to create a replica key in a different Amazon Web Services account.   Required permissions:     kms:ReplicateKey on the primary key (in the primary key's Region). Include this permission in the primary key's key policy.    kms:CreateKey in an IAM policy in the replica Region.   To use the Tags parameter, kms:TagResource in an IAM policy in the replica Region.    Related operations     CreateKey     UpdatePrimaryRegion     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func replicateKey(_ input: ReplicateKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicateKeyResponse {
+    public func replicateKey(_ input: ReplicateKeyRequest, logger: Logger = .current) async throws -> ReplicateKeyResponse {
         try await self.client.execute(
             operation: "ReplicateKey", 
             path: "/", 
@@ -1778,7 +1778,7 @@ public struct KMS: AWSService {
         policy: String? = nil,
         replicaRegion: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicateKeyResponse {
         let input = ReplicateKeyRequest(
             bypassPolicyLockoutSafetyCheck: bypassPolicyLockoutSafetyCheck, 
@@ -1794,7 +1794,7 @@ public struct KMS: AWSService {
     /// Deletes a grant. Typically, you retire a grant when you no longer need its permissions. To identify the grant to retire, use a grant token, or both the grant ID and a key identifier (key ID or key ARN) of the KMS key. The CreateGrant operation returns both values. This operation can be called by the retiring principal for a grant, by the grantee principal if the grant allows the RetireGrant operation, and by the Amazon Web Services account in which the grant is created. It can also be called by principals to whom permission for retiring a grant is delegated. For detailed information about grants, including grant terminology, see Grants in KMS in the  Key Management Service Developer Guide . For examples of creating grants in several programming languages, see Use CreateGrant with an Amazon Web Services SDK or CLI.   Cross-account use: Yes. You can retire a grant on a KMS key in a different Amazon Web Services account.  Required permissions: Permission to retire a grant is determined primarily by the grant. For details, see Retiring and revoking grants in the Key Management Service Developer Guide.  Related operations:     CreateGrant     ListGrants     ListRetirableGrants     RevokeGrant     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func retireGrant(_ input: RetireGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func retireGrant(_ input: RetireGrantRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RetireGrant", 
             path: "/", 
@@ -1818,7 +1818,7 @@ public struct KMS: AWSService {
         grantId: String? = nil,
         grantToken: String? = nil,
         keyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RetireGrantRequest(
             dryRun: dryRun, 
@@ -1832,7 +1832,7 @@ public struct KMS: AWSService {
     /// Deletes the specified grant. You revoke a grant to terminate the permissions that the grant allows. For more information, see Retiring and revoking grants in the  Key Management Service Developer Guide . When you create, retire, or revoke a grant, there might be a brief delay, usually less than five minutes, until the grant is available throughout KMS. This state is known as eventual consistency. For details, see Eventual consistency in the  Key Management Service Developer Guide .  For detailed information about grants, including grant terminology, see Grants in KMS in the  Key Management Service Developer Guide . For examples of creating grants in several programming languages, see Use CreateGrant with an Amazon Web Services SDK or CLI.   Cross-account use: Yes. To perform this operation on a KMS key in a different Amazon Web Services account, specify the key ARN in the value of the KeyId parameter.  Required permissions: kms:RevokeGrant (key policy).  Related operations:     CreateGrant     ListGrants     ListRetirableGrants     RetireGrant     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func revokeGrant(_ input: RevokeGrantRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func revokeGrant(_ input: RevokeGrantRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RevokeGrant", 
             path: "/", 
@@ -1854,7 +1854,7 @@ public struct KMS: AWSService {
         dryRun: Bool? = nil,
         grantId: String,
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RevokeGrantRequest(
             dryRun: dryRun, 
@@ -1868,7 +1868,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:RotateKeyOnDemand (key policy)  Related operations:     EnableKeyRotation     DisableKeyRotation     GetKeyRotationStatus     ImportKeyMaterial     ListKeyRotations     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func rotateKeyOnDemand(_ input: RotateKeyOnDemandRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RotateKeyOnDemandResponse {
+    public func rotateKeyOnDemand(_ input: RotateKeyOnDemandRequest, logger: Logger = .current) async throws -> RotateKeyOnDemandResponse {
         try await self.client.execute(
             operation: "RotateKeyOnDemand", 
             path: "/", 
@@ -1887,7 +1887,7 @@ public struct KMS: AWSService {
     @inlinable
     public func rotateKeyOnDemand(
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RotateKeyOnDemandResponse {
         let input = RotateKeyOnDemandRequest(
             keyId: keyId
@@ -1899,7 +1899,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:ScheduleKeyDeletion (key policy)  Related operations     CancelKeyDeletion     DisableKey     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func scheduleKeyDeletion(_ input: ScheduleKeyDeletionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ScheduleKeyDeletionResponse {
+    public func scheduleKeyDeletion(_ input: ScheduleKeyDeletionRequest, logger: Logger = .current) async throws -> ScheduleKeyDeletionResponse {
         try await self.client.execute(
             operation: "ScheduleKeyDeletion", 
             path: "/", 
@@ -1920,7 +1920,7 @@ public struct KMS: AWSService {
     public func scheduleKeyDeletion(
         keyId: String,
         pendingWindowInDays: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ScheduleKeyDeletionResponse {
         let input = ScheduleKeyDeletionRequest(
             keyId: keyId, 
@@ -1933,7 +1933,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.  Required permissions: kms:Sign (key policy)  Related operations: Verify   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func sign(_ input: SignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SignResponse {
+    public func sign(_ input: SignRequest, logger: Logger = .current) async throws -> SignResponse {
         try await self.client.execute(
             operation: "Sign", 
             path: "/", 
@@ -1962,7 +1962,7 @@ public struct KMS: AWSService {
         message: AWSBase64Data,
         messageType: MessageType? = nil,
         signingAlgorithm: SigningAlgorithmSpec,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SignResponse {
         let input = SignRequest(
             dryRun: dryRun, 
@@ -1979,7 +1979,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.   Required permissions: kms:TagResource (key policy)  Related operations     CreateKey     ListResourceTags     ReplicateKey     UntagResource     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2000,7 +2000,7 @@ public struct KMS: AWSService {
     public func tagResource(
         keyId: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             keyId: keyId, 
@@ -2013,7 +2013,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.  Required permissions: kms:UntagResource (key policy)  Related operations     CreateKey     ListResourceTags     ReplicateKey     TagResource     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2034,7 +2034,7 @@ public struct KMS: AWSService {
     public func untagResource(
         keyId: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             keyId: keyId, 
@@ -2047,7 +2047,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.   Required permissions     kms:UpdateAlias on the alias (IAM policy).    kms:UpdateAlias on the current KMS key (key policy).    kms:UpdateAlias on the new KMS key (key policy).   For details, see Controlling access to aliases in the Key Management Service Developer Guide.  Related operations:     CreateAlias     DeleteAlias     ListAliases     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func updateAlias(_ input: UpdateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateAlias(_ input: UpdateAliasRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateAlias", 
             path: "/", 
@@ -2068,7 +2068,7 @@ public struct KMS: AWSService {
     public func updateAlias(
         aliasName: String,
         targetKeyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateAliasRequest(
             aliasName: aliasName, 
@@ -2083,7 +2083,7 @@ public struct KMS: AWSService {
     /// properties.  Cross-account use: No. You cannot perform this operation on a custom key store in a different Amazon Web Services account.  Required permissions: kms:UpdateCustomKeyStore (IAM policy)  Related operations:     ConnectCustomKeyStore     CreateCustomKeyStore     DeleteCustomKeyStore     DescribeCustomKeyStores     DisconnectCustomKeyStore     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func updateCustomKeyStore(_ input: UpdateCustomKeyStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomKeyStoreResponse {
+    public func updateCustomKeyStore(_ input: UpdateCustomKeyStoreRequest, logger: Logger = .current) async throws -> UpdateCustomKeyStoreResponse {
         try await self.client.execute(
             operation: "UpdateCustomKeyStore", 
             path: "/", 
@@ -2122,7 +2122,7 @@ public struct KMS: AWSService {
         xksProxyUriPath: String? = nil,
         xksProxyVpcEndpointServiceName: String? = nil,
         xksProxyVpcEndpointServiceOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomKeyStoreResponse {
         let input = UpdateCustomKeyStoreRequest(
             cloudHsmClusterId: cloudHsmClusterId, 
@@ -2143,7 +2143,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.   Required permissions: kms:UpdateKeyDescription (key policy)  Related operations     CreateKey     DescribeKey     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func updateKeyDescription(_ input: UpdateKeyDescriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateKeyDescription(_ input: UpdateKeyDescriptionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateKeyDescription", 
             path: "/", 
@@ -2164,7 +2164,7 @@ public struct KMS: AWSService {
     public func updateKeyDescription(
         description: String,
         keyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateKeyDescriptionRequest(
             description: description, 
@@ -2176,7 +2176,7 @@ public struct KMS: AWSService {
     /// Changes the primary key of a multi-Region key.  This operation changes the replica key in the specified Region to a primary key and changes the former primary key to a replica key. For example, suppose you have a primary key in us-east-1 and a replica key in eu-west-2. If you run UpdatePrimaryRegion with a PrimaryRegion value of eu-west-2, the primary key is now the key in eu-west-2, and the key in us-east-1 becomes a replica key. For details, see Change the primary key in a set of multi-Region keys in the Key Management Service Developer Guide. This operation supports multi-Region keys, an KMS feature that lets you create multiple interoperable KMS keys in different Amazon Web Services Regions. Because these KMS keys have the same key ID, key material, and other metadata, you can use them interchangeably to encrypt data in one Amazon Web Services Region and decrypt it in a different Amazon Web Services Region without re-encrypting the data or making a cross-Region call. For more information about multi-Region keys, see Multi-Region keys in KMS in the Key Management Service Developer Guide. The primary key of a multi-Region key is the source for properties that are always shared by primary and replica keys, including the key material, key ID, key spec, key usage, key material origin, and automatic key rotation. It's the only key that can be replicated. You cannot delete the primary key until all replica keys are deleted. The key ID and primary Region that you specify uniquely identify the replica key that will become the primary key. The primary Region must already have a replica key. This operation does not create a KMS key in the specified Region. To find the replica keys, use the DescribeKey operation on the primary key or any replica key. To create a replica key, use the ReplicateKey operation. You can run this operation while using the affected multi-Region keys in cryptographic operations. This operation should not delay, interrupt, or cause failures in cryptographic operations.  Even after this operation completes, the process of updating the primary Region might still be in progress for a few more seconds. Operations such as DescribeKey might display both the old and new primary keys as replicas. The old and new primary keys have a transient key state of Updating. The original key state is restored when the update is complete. While the key state is Updating, you can use the keys in cryptographic operations, but you cannot replicate the new primary key or perform certain management operations, such as enabling or disabling these keys. For details about the Updating key state, see Key states of KMS keys in the Key Management Service Developer Guide. This operation does not return any output. To verify that primary key is changed, use the DescribeKey operation.  Cross-account use: No. You cannot use this operation in a different Amazon Web Services account.   Required permissions:     kms:UpdatePrimaryRegion on the current primary key (in the primary key's Region). Include this permission primary key's key policy.    kms:UpdatePrimaryRegion on the current replica key (in the replica key's Region). Include this permission in the replica key's key policy.    Related operations     CreateKey     ReplicateKey     Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func updatePrimaryRegion(_ input: UpdatePrimaryRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updatePrimaryRegion(_ input: UpdatePrimaryRegionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdatePrimaryRegion", 
             path: "/", 
@@ -2196,7 +2196,7 @@ public struct KMS: AWSService {
     public func updatePrimaryRegion(
         keyId: String,
         primaryRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdatePrimaryRegionRequest(
             keyId: keyId, 
@@ -2209,7 +2209,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.   Required permissions: kms:Verify (key policy)  Related operations: Sign   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func verify(_ input: VerifyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyResponse {
+    public func verify(_ input: VerifyRequest, logger: Logger = .current) async throws -> VerifyResponse {
         try await self.client.execute(
             operation: "Verify", 
             path: "/", 
@@ -2240,7 +2240,7 @@ public struct KMS: AWSService {
         messageType: MessageType? = nil,
         signature: AWSBase64Data,
         signingAlgorithm: SigningAlgorithmSpec,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyResponse {
         let input = VerifyRequest(
             dryRun: dryRun, 
@@ -2258,7 +2258,7 @@ public struct KMS: AWSService {
     /// details, see Key states of KMS keys in the Key Management Service Developer Guide.  Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the KeyId parameter.   Required permissions: kms:VerifyMac (key policy)  Related operations: GenerateMac   Eventual consistency: The KMS API follows an eventual consistency model.  For more information, see KMS eventual consistency.
     @Sendable
     @inlinable
-    public func verifyMac(_ input: VerifyMacRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyMacResponse {
+    public func verifyMac(_ input: VerifyMacRequest, logger: Logger = .current) async throws -> VerifyMacResponse {
         try await self.client.execute(
             operation: "VerifyMac", 
             path: "/", 
@@ -2287,7 +2287,7 @@ public struct KMS: AWSService {
         mac: AWSBase64Data,
         macAlgorithm: MacAlgorithmSpec,
         message: AWSBase64Data,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyMacResponse {
         let input = VerifyMacRequest(
             dryRun: dryRun, 
@@ -2322,7 +2322,7 @@ extension KMS {
     @inlinable
     public func describeCustomKeyStoresPaginator(
         _ input: DescribeCustomKeyStoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCustomKeyStoresRequest, DescribeCustomKeyStoresResponse> {
         return .init(
             input: input,
@@ -2344,7 +2344,7 @@ extension KMS {
         customKeyStoreId: String? = nil,
         customKeyStoreName: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCustomKeyStoresRequest, DescribeCustomKeyStoresResponse> {
         let input = DescribeCustomKeyStoresRequest(
             customKeyStoreId: customKeyStoreId, 
@@ -2362,7 +2362,7 @@ extension KMS {
     @inlinable
     public func listAliasesPaginator(
         _ input: ListAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAliasesRequest, ListAliasesResponse> {
         return .init(
             input: input,
@@ -2382,7 +2382,7 @@ extension KMS {
     public func listAliasesPaginator(
         keyId: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAliasesRequest, ListAliasesResponse> {
         let input = ListAliasesRequest(
             keyId: keyId, 
@@ -2399,7 +2399,7 @@ extension KMS {
     @inlinable
     public func listGrantsPaginator(
         _ input: ListGrantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGrantsRequest, ListGrantsResponse> {
         return .init(
             input: input,
@@ -2425,7 +2425,7 @@ extension KMS {
         grantId: String? = nil,
         keyId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGrantsRequest, ListGrantsResponse> {
         let input = ListGrantsRequest(
             granteePrincipal: granteePrincipal, 
@@ -2445,7 +2445,7 @@ extension KMS {
     @inlinable
     public func listKeyPoliciesPaginator(
         _ input: ListKeyPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKeyPoliciesRequest, ListKeyPoliciesResponse> {
         return .init(
             input: input,
@@ -2465,7 +2465,7 @@ extension KMS {
     public func listKeyPoliciesPaginator(
         keyId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKeyPoliciesRequest, ListKeyPoliciesResponse> {
         let input = ListKeyPoliciesRequest(
             keyId: keyId, 
@@ -2482,7 +2482,7 @@ extension KMS {
     @inlinable
     public func listKeyRotationsPaginator(
         _ input: ListKeyRotationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKeyRotationsRequest, ListKeyRotationsResponse> {
         return .init(
             input: input,
@@ -2504,7 +2504,7 @@ extension KMS {
         includeKeyMaterial: IncludeKeyMaterial? = nil,
         keyId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKeyRotationsRequest, ListKeyRotationsResponse> {
         let input = ListKeyRotationsRequest(
             includeKeyMaterial: includeKeyMaterial, 
@@ -2522,7 +2522,7 @@ extension KMS {
     @inlinable
     public func listKeysPaginator(
         _ input: ListKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKeysRequest, ListKeysResponse> {
         return .init(
             input: input,
@@ -2540,7 +2540,7 @@ extension KMS {
     @inlinable
     public func listKeysPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKeysRequest, ListKeysResponse> {
         let input = ListKeysRequest(
             limit: limit
@@ -2556,7 +2556,7 @@ extension KMS {
     @inlinable
     public func listResourceTagsPaginator(
         _ input: ListResourceTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceTagsRequest, ListResourceTagsResponse> {
         return .init(
             input: input,
@@ -2576,7 +2576,7 @@ extension KMS {
     public func listResourceTagsPaginator(
         keyId: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceTagsRequest, ListResourceTagsResponse> {
         let input = ListResourceTagsRequest(
             keyId: keyId, 
@@ -2593,7 +2593,7 @@ extension KMS {
     @inlinable
     public func listRetirableGrantsPaginator(
         _ input: ListRetirableGrantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRetirableGrantsRequest, ListGrantsResponse> {
         return .init(
             input: input,
@@ -2615,7 +2615,7 @@ extension KMS {
         limit: Int? = nil,
         retiringPrincipal: String? = nil,
         retiringServicePrincipal: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRetirableGrantsRequest, ListGrantsResponse> {
         let input = ListRetirableGrantsRequest(
             limit: limit, 

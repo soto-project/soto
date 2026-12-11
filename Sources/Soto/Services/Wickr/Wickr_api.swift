@@ -121,7 +121,7 @@ public struct Wickr: AWSService {
     /// Creates multiple users in a specified Wickr network. This operation allows you to provision multiple user accounts simultaneously, optionally specifying security groups, and validation requirements for each user.   codeValidation, inviteCode, and inviteCodeTtl are restricted to networks under preview only.
     @Sendable
     @inlinable
-    public func batchCreateUser(_ input: BatchCreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateUserResponse {
+    public func batchCreateUser(_ input: BatchCreateUserRequest, logger: Logger = .current) async throws -> BatchCreateUserResponse {
         try await self.client.execute(
             operation: "BatchCreateUser", 
             path: "/networks/{networkId}/users", 
@@ -143,7 +143,7 @@ public struct Wickr: AWSService {
         clientToken: String? = BatchCreateUserRequest.idempotencyToken(),
         networkId: String,
         users: [BatchCreateUserRequestItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateUserResponse {
         let input = BatchCreateUserRequest(
             clientToken: clientToken, 
@@ -156,7 +156,7 @@ public struct Wickr: AWSService {
     /// Deletes multiple users from a specified Wickr network. This operation permanently removes user accounts and their associated data from the network.
     @Sendable
     @inlinable
-    public func batchDeleteUser(_ input: BatchDeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteUserResponse {
+    public func batchDeleteUser(_ input: BatchDeleteUserRequest, logger: Logger = .current) async throws -> BatchDeleteUserResponse {
         try await self.client.execute(
             operation: "BatchDeleteUser", 
             path: "/networks/{networkId}/users/batch-delete", 
@@ -178,7 +178,7 @@ public struct Wickr: AWSService {
         clientToken: String? = BatchDeleteUserRequest.idempotencyToken(),
         networkId: String,
         userIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteUserResponse {
         let input = BatchDeleteUserRequest(
             clientToken: clientToken, 
@@ -191,7 +191,7 @@ public struct Wickr: AWSService {
     /// Looks up multiple user usernames from their unique username hashes (unames). This operation allows you to retrieve the email addresses associated with a list of username hashes.
     @Sendable
     @inlinable
-    public func batchLookupUserUname(_ input: BatchLookupUserUnameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchLookupUserUnameResponse {
+    public func batchLookupUserUname(_ input: BatchLookupUserUnameRequest, logger: Logger = .current) async throws -> BatchLookupUserUnameResponse {
         try await self.client.execute(
             operation: "BatchLookupUserUname", 
             path: "/networks/{networkId}/users/uname-lookup", 
@@ -213,7 +213,7 @@ public struct Wickr: AWSService {
         clientToken: String? = BatchLookupUserUnameRequest.idempotencyToken(),
         networkId: String,
         unames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchLookupUserUnameResponse {
         let input = BatchLookupUserUnameRequest(
             clientToken: clientToken, 
@@ -226,7 +226,7 @@ public struct Wickr: AWSService {
     /// Resends invitation codes to multiple users who have pending invitations in a Wickr network. This operation is useful when users haven't accepted their initial invitations or when invitations have expired.
     @Sendable
     @inlinable
-    public func batchReinviteUser(_ input: BatchReinviteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchReinviteUserResponse {
+    public func batchReinviteUser(_ input: BatchReinviteUserRequest, logger: Logger = .current) async throws -> BatchReinviteUserResponse {
         try await self.client.execute(
             operation: "BatchReinviteUser", 
             path: "/networks/{networkId}/users/re-invite", 
@@ -248,7 +248,7 @@ public struct Wickr: AWSService {
         clientToken: String? = BatchReinviteUserRequest.idempotencyToken(),
         networkId: String,
         userIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchReinviteUserResponse {
         let input = BatchReinviteUserRequest(
             clientToken: clientToken, 
@@ -261,7 +261,7 @@ public struct Wickr: AWSService {
     /// Resets multiple devices for a specific user in a Wickr network. This operation forces the selected devices to log out and requires users to re-authenticate, which is useful for security purposes or when devices need to be revoked.
     @Sendable
     @inlinable
-    public func batchResetDevicesForUser(_ input: BatchResetDevicesForUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchResetDevicesForUserResponse {
+    public func batchResetDevicesForUser(_ input: BatchResetDevicesForUserRequest, logger: Logger = .current) async throws -> BatchResetDevicesForUserResponse {
         try await self.client.execute(
             operation: "BatchResetDevicesForUser", 
             path: "/networks/{networkId}/users/{userId}/devices", 
@@ -285,7 +285,7 @@ public struct Wickr: AWSService {
         clientToken: String? = BatchResetDevicesForUserRequest.idempotencyToken(),
         networkId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchResetDevicesForUserResponse {
         let input = BatchResetDevicesForUserRequest(
             appIds: appIds, 
@@ -299,7 +299,7 @@ public struct Wickr: AWSService {
     /// Suspends or unsuspends multiple users in a Wickr network. Suspended users cannot access the network until they are unsuspended. This operation is useful for temporarily restricting access without deleting user accounts.
     @Sendable
     @inlinable
-    public func batchToggleUserSuspendStatus(_ input: BatchToggleUserSuspendStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchToggleUserSuspendStatusResponse {
+    public func batchToggleUserSuspendStatus(_ input: BatchToggleUserSuspendStatusRequest, logger: Logger = .current) async throws -> BatchToggleUserSuspendStatusResponse {
         try await self.client.execute(
             operation: "BatchToggleUserSuspendStatus", 
             path: "/networks/{networkId}/users/toggleSuspend", 
@@ -323,7 +323,7 @@ public struct Wickr: AWSService {
         networkId: String,
         suspend: Bool,
         userIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchToggleUserSuspendStatusResponse {
         let input = BatchToggleUserSuspendStatusRequest(
             clientToken: clientToken, 
@@ -337,7 +337,7 @@ public struct Wickr: AWSService {
     /// Creates a new bot in a specified Wickr network. Bots are automated accounts that can send and receive messages, enabling integration with external systems and automation of tasks.
     @Sendable
     @inlinable
-    public func createBot(_ input: CreateBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBotResponse {
+    public func createBot(_ input: CreateBotRequest, logger: Logger = .current) async throws -> CreateBotResponse {
         try await self.client.execute(
             operation: "CreateBot", 
             path: "/networks/{networkId}/bots", 
@@ -363,7 +363,7 @@ public struct Wickr: AWSService {
         groupId: String,
         networkId: String,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBotResponse {
         let input = CreateBotRequest(
             challenge: challenge, 
@@ -378,7 +378,7 @@ public struct Wickr: AWSService {
     /// Creates a data retention bot in a Wickr network. Data retention bots are specialized bots that handle message archiving and compliance by capturing and storing messages for regulatory or organizational requirements.
     @Sendable
     @inlinable
-    public func createDataRetentionBot(_ input: CreateDataRetentionBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataRetentionBotResponse {
+    public func createDataRetentionBot(_ input: CreateDataRetentionBotRequest, logger: Logger = .current) async throws -> CreateDataRetentionBotResponse {
         try await self.client.execute(
             operation: "CreateDataRetentionBot", 
             path: "/networks/{networkId}/data-retention-bots", 
@@ -396,7 +396,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func createDataRetentionBot(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataRetentionBotResponse {
         let input = CreateDataRetentionBotRequest(
             networkId: networkId
@@ -407,7 +407,7 @@ public struct Wickr: AWSService {
     /// Creates a new challenge password for the data retention bot. This password is used for authentication when the bot connects to the network.
     @Sendable
     @inlinable
-    public func createDataRetentionBotChallenge(_ input: CreateDataRetentionBotChallengeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataRetentionBotChallengeResponse {
+    public func createDataRetentionBotChallenge(_ input: CreateDataRetentionBotChallengeRequest, logger: Logger = .current) async throws -> CreateDataRetentionBotChallengeResponse {
         try await self.client.execute(
             operation: "CreateDataRetentionBotChallenge", 
             path: "/networks/{networkId}/data-retention-bots/challenge", 
@@ -425,7 +425,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func createDataRetentionBotChallenge(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataRetentionBotChallengeResponse {
         let input = CreateDataRetentionBotChallengeRequest(
             networkId: networkId
@@ -436,7 +436,7 @@ public struct Wickr: AWSService {
     /// Creates a new Wickr network with specified access level and configuration. This operation provisions a new communication network for your organization.
     @Sendable
     @inlinable
-    public func createNetwork(_ input: CreateNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNetworkResponse {
+    public func createNetwork(_ input: CreateNetworkRequest, logger: Logger = .current) async throws -> CreateNetworkResponse {
         try await self.client.execute(
             operation: "CreateNetwork", 
             path: "/networks", 
@@ -460,7 +460,7 @@ public struct Wickr: AWSService {
         enablePremiumFreeTrial: Bool? = nil,
         encryptionKeyArn: String? = nil,
         networkName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNetworkResponse {
         let input = CreateNetworkRequest(
             accessLevel: accessLevel, 
@@ -474,7 +474,7 @@ public struct Wickr: AWSService {
     /// Creates a new security group in a Wickr network. Security groups allow you to organize users and control their permissions, features, and security settings.
     @Sendable
     @inlinable
-    public func createSecurityGroup(_ input: CreateSecurityGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecurityGroupResponse {
+    public func createSecurityGroup(_ input: CreateSecurityGroupRequest, logger: Logger = .current) async throws -> CreateSecurityGroupResponse {
         try await self.client.execute(
             operation: "CreateSecurityGroup", 
             path: "/networks/{networkId}/security-groups", 
@@ -498,7 +498,7 @@ public struct Wickr: AWSService {
         name: String,
         networkId: String,
         securityGroupSettings: SecurityGroupSettingsRequest,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSecurityGroupResponse {
         let input = CreateSecurityGroupRequest(
             clientToken: clientToken, 
@@ -512,7 +512,7 @@ public struct Wickr: AWSService {
     /// Deletes a bot from a specified Wickr network. This operation permanently removes the bot account and its associated data from the network.
     @Sendable
     @inlinable
-    public func deleteBot(_ input: DeleteBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBotResponse {
+    public func deleteBot(_ input: DeleteBotRequest, logger: Logger = .current) async throws -> DeleteBotResponse {
         try await self.client.execute(
             operation: "DeleteBot", 
             path: "/networks/{networkId}/bots/{botId}", 
@@ -532,7 +532,7 @@ public struct Wickr: AWSService {
     public func deleteBot(
         botId: String,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBotResponse {
         let input = DeleteBotRequest(
             botId: botId, 
@@ -544,7 +544,7 @@ public struct Wickr: AWSService {
     /// Deletes the data retention bot from a Wickr network. This operation permanently removes the bot and all its associated data from the database.
     @Sendable
     @inlinable
-    public func deleteDataRetentionBot(_ input: DeleteDataRetentionBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataRetentionBotResponse {
+    public func deleteDataRetentionBot(_ input: DeleteDataRetentionBotRequest, logger: Logger = .current) async throws -> DeleteDataRetentionBotResponse {
         try await self.client.execute(
             operation: "DeleteDataRetentionBot", 
             path: "/networks/{networkId}/data-retention-bots", 
@@ -562,7 +562,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func deleteDataRetentionBot(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataRetentionBotResponse {
         let input = DeleteDataRetentionBotRequest(
             networkId: networkId
@@ -573,7 +573,7 @@ public struct Wickr: AWSService {
     /// Deletes a Wickr network and all its associated resources, including users, bots, security groups, and settings. This operation is permanent and cannot be undone.
     @Sendable
     @inlinable
-    public func deleteNetwork(_ input: DeleteNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkResponse {
+    public func deleteNetwork(_ input: DeleteNetworkRequest, logger: Logger = .current) async throws -> DeleteNetworkResponse {
         try await self.client.execute(
             operation: "DeleteNetwork", 
             path: "/networks/{networkId}", 
@@ -593,7 +593,7 @@ public struct Wickr: AWSService {
     public func deleteNetwork(
         clientToken: String? = DeleteNetworkRequest.idempotencyToken(),
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNetworkResponse {
         let input = DeleteNetworkRequest(
             clientToken: clientToken, 
@@ -605,7 +605,7 @@ public struct Wickr: AWSService {
     /// Deletes a security group from a Wickr network. This operation cannot be performed on the default security group.
     @Sendable
     @inlinable
-    public func deleteSecurityGroup(_ input: DeleteSecurityGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecurityGroupResponse {
+    public func deleteSecurityGroup(_ input: DeleteSecurityGroupRequest, logger: Logger = .current) async throws -> DeleteSecurityGroupResponse {
         try await self.client.execute(
             operation: "DeleteSecurityGroup", 
             path: "/networks/{networkId}/security-groups/{groupId}", 
@@ -625,7 +625,7 @@ public struct Wickr: AWSService {
     public func deleteSecurityGroup(
         groupId: String,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSecurityGroupResponse {
         let input = DeleteSecurityGroupRequest(
             groupId: groupId, 
@@ -637,7 +637,7 @@ public struct Wickr: AWSService {
     /// Retrieves detailed information about a specific bot in a Wickr network, including its status, group membership, and authentication details.
     @Sendable
     @inlinable
-    public func getBot(_ input: GetBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotResponse {
+    public func getBot(_ input: GetBotRequest, logger: Logger = .current) async throws -> GetBotResponse {
         try await self.client.execute(
             operation: "GetBot", 
             path: "/networks/{networkId}/bots/{botId}", 
@@ -657,7 +657,7 @@ public struct Wickr: AWSService {
     public func getBot(
         botId: String,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotResponse {
         let input = GetBotRequest(
             botId: botId, 
@@ -669,7 +669,7 @@ public struct Wickr: AWSService {
     /// Retrieves the count of bots in a Wickr network, categorized by their status (pending, active, and total).
     @Sendable
     @inlinable
-    public func getBotsCount(_ input: GetBotsCountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBotsCountResponse {
+    public func getBotsCount(_ input: GetBotsCountRequest, logger: Logger = .current) async throws -> GetBotsCountResponse {
         try await self.client.execute(
             operation: "GetBotsCount", 
             path: "/networks/{networkId}/bots/count", 
@@ -687,7 +687,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func getBotsCount(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBotsCountResponse {
         let input = GetBotsCountRequest(
             networkId: networkId
@@ -698,7 +698,7 @@ public struct Wickr: AWSService {
     /// Retrieves information about the data retention bot in a Wickr network, including its status and whether the data retention service is enabled.
     @Sendable
     @inlinable
-    public func getDataRetentionBot(_ input: GetDataRetentionBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataRetentionBotResponse {
+    public func getDataRetentionBot(_ input: GetDataRetentionBotRequest, logger: Logger = .current) async throws -> GetDataRetentionBotResponse {
         try await self.client.execute(
             operation: "GetDataRetentionBot", 
             path: "/networks/{networkId}/data-retention-bots", 
@@ -716,7 +716,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func getDataRetentionBot(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataRetentionBotResponse {
         let input = GetDataRetentionBotRequest(
             networkId: networkId
@@ -727,7 +727,7 @@ public struct Wickr: AWSService {
     /// Retrieves historical guest user count data for a Wickr network, showing the number of guest users per billing period over the past 90 days.
     @Sendable
     @inlinable
-    public func getGuestUserHistoryCount(_ input: GetGuestUserHistoryCountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGuestUserHistoryCountResponse {
+    public func getGuestUserHistoryCount(_ input: GetGuestUserHistoryCountRequest, logger: Logger = .current) async throws -> GetGuestUserHistoryCountResponse {
         try await self.client.execute(
             operation: "GetGuestUserHistoryCount", 
             path: "/networks/{networkId}/guest-users/count", 
@@ -745,7 +745,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func getGuestUserHistoryCount(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGuestUserHistoryCountResponse {
         let input = GetGuestUserHistoryCountRequest(
             networkId: networkId
@@ -756,7 +756,7 @@ public struct Wickr: AWSService {
     /// Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.
     @Sendable
     @inlinable
-    public func getNetwork(_ input: GetNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkResponse {
+    public func getNetwork(_ input: GetNetworkRequest, logger: Logger = .current) async throws -> GetNetworkResponse {
         try await self.client.execute(
             operation: "GetNetwork", 
             path: "/networks/{networkId}", 
@@ -774,7 +774,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func getNetwork(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkResponse {
         let input = GetNetworkRequest(
             networkId: networkId
@@ -785,7 +785,7 @@ public struct Wickr: AWSService {
     /// Retrieves all network-level settings for a Wickr network, including client metrics, data retention, and other configuration options.
     @Sendable
     @inlinable
-    public func getNetworkSettings(_ input: GetNetworkSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkSettingsResponse {
+    public func getNetworkSettings(_ input: GetNetworkSettingsRequest, logger: Logger = .current) async throws -> GetNetworkSettingsResponse {
         try await self.client.execute(
             operation: "GetNetworkSettings", 
             path: "/networks/{networkId}/settings", 
@@ -803,7 +803,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func getNetworkSettings(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkSettingsResponse {
         let input = GetNetworkSettingsRequest(
             networkId: networkId
@@ -814,7 +814,7 @@ public struct Wickr: AWSService {
     /// Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.
     @Sendable
     @inlinable
-    public func getOidcInfo(_ input: GetOidcInfoRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOidcInfoResponse {
+    public func getOidcInfo(_ input: GetOidcInfoRequest, logger: Logger = .current) async throws -> GetOidcInfoResponse {
         try await self.client.execute(
             operation: "GetOidcInfo", 
             path: "/networks/{networkId}/oidc", 
@@ -848,7 +848,7 @@ public struct Wickr: AWSService {
         networkId: String,
         redirectUri: String? = nil,
         url: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOidcInfoResponse {
         let input = GetOidcInfoRequest(
             certificate: certificate, 
@@ -867,7 +867,7 @@ public struct Wickr: AWSService {
     /// Retrieves the OpenTDF integration configuration for a Wickr network.
     @Sendable
     @inlinable
-    public func getOpentdfConfig(_ input: GetOpentdfConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOpentdfConfigResponse {
+    public func getOpentdfConfig(_ input: GetOpentdfConfigRequest, logger: Logger = .current) async throws -> GetOpentdfConfigResponse {
         try await self.client.execute(
             operation: "GetOpentdfConfig", 
             path: "/networks/{networkId}/tdf", 
@@ -885,7 +885,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func getOpentdfConfig(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOpentdfConfigResponse {
         let input = GetOpentdfConfigRequest(
             networkId: networkId
@@ -896,7 +896,7 @@ public struct Wickr: AWSService {
     /// Retrieves detailed information about a specific security group in a Wickr network, including its settings, member counts, and configuration.
     @Sendable
     @inlinable
-    public func getSecurityGroup(_ input: GetSecurityGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSecurityGroupResponse {
+    public func getSecurityGroup(_ input: GetSecurityGroupRequest, logger: Logger = .current) async throws -> GetSecurityGroupResponse {
         try await self.client.execute(
             operation: "GetSecurityGroup", 
             path: "/networks/{networkId}/security-groups/{groupId}", 
@@ -916,7 +916,7 @@ public struct Wickr: AWSService {
     public func getSecurityGroup(
         groupId: String,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSecurityGroupResponse {
         let input = GetSecurityGroupRequest(
             groupId: groupId, 
@@ -928,7 +928,7 @@ public struct Wickr: AWSService {
     /// Retrieves detailed information about a specific user in a Wickr network, including their profile, status, and activity history.
     @Sendable
     @inlinable
-    public func getUser(_ input: GetUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserResponse {
+    public func getUser(_ input: GetUserRequest, logger: Logger = .current) async throws -> GetUserResponse {
         try await self.client.execute(
             operation: "GetUser", 
             path: "/networks/{networkId}/users/{userId}", 
@@ -952,7 +952,7 @@ public struct Wickr: AWSService {
         networkId: String,
         startTime: Date? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserResponse {
         let input = GetUserRequest(
             endTime: endTime, 
@@ -966,7 +966,7 @@ public struct Wickr: AWSService {
     /// Retrieves the count of users in a Wickr network, categorized by their status (pending, active, rejected) and showing how many users can still be added.
     @Sendable
     @inlinable
-    public func getUsersCount(_ input: GetUsersCountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUsersCountResponse {
+    public func getUsersCount(_ input: GetUsersCountRequest, logger: Logger = .current) async throws -> GetUsersCountResponse {
         try await self.client.execute(
             operation: "GetUsersCount", 
             path: "/networks/{networkId}/users/count", 
@@ -984,7 +984,7 @@ public struct Wickr: AWSService {
     @inlinable
     public func getUsersCount(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUsersCountResponse {
         let input = GetUsersCountRequest(
             networkId: networkId
@@ -995,7 +995,7 @@ public struct Wickr: AWSService {
     /// Retrieves a paginated list of guest users who have been blocked from a Wickr network. You can filter and sort the results.
     @Sendable
     @inlinable
-    public func listBlockedGuestUsers(_ input: ListBlockedGuestUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBlockedGuestUsersResponse {
+    public func listBlockedGuestUsers(_ input: ListBlockedGuestUsersRequest, logger: Logger = .current) async throws -> ListBlockedGuestUsersResponse {
         try await self.client.execute(
             operation: "ListBlockedGuestUsers", 
             path: "/networks/{networkId}/guest-users/blocklist", 
@@ -1025,7 +1025,7 @@ public struct Wickr: AWSService {
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBlockedGuestUsersResponse {
         let input = ListBlockedGuestUsersRequest(
             admin: admin, 
@@ -1042,7 +1042,7 @@ public struct Wickr: AWSService {
     /// Retrieves a paginated list of bots in a specified Wickr network. You can filter and sort the results based on various criteria.
     @Sendable
     @inlinable
-    public func listBots(_ input: ListBotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBotsResponse {
+    public func listBots(_ input: ListBotsRequest, logger: Logger = .current) async throws -> ListBotsResponse {
         try await self.client.execute(
             operation: "ListBots", 
             path: "/networks/{networkId}/bots", 
@@ -1076,7 +1076,7 @@ public struct Wickr: AWSService {
         sortFields: String? = nil,
         status: BotStatus? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBotsResponse {
         let input = ListBotsRequest(
             displayName: displayName, 
@@ -1095,7 +1095,7 @@ public struct Wickr: AWSService {
     /// Retrieves a paginated list of devices associated with a specific user in a Wickr network. This operation returns information about all devices where the user has logged into Wickr.
     @Sendable
     @inlinable
-    public func listDevicesForUser(_ input: ListDevicesForUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevicesForUserResponse {
+    public func listDevicesForUser(_ input: ListDevicesForUserRequest, logger: Logger = .current) async throws -> ListDevicesForUserResponse {
         try await self.client.execute(
             operation: "ListDevicesForUser", 
             path: "/networks/{networkId}/users/{userId}/devices", 
@@ -1123,7 +1123,7 @@ public struct Wickr: AWSService {
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevicesForUserResponse {
         let input = ListDevicesForUserRequest(
             maxResults: maxResults, 
@@ -1139,7 +1139,7 @@ public struct Wickr: AWSService {
     /// Retrieves a paginated list of guest users who have communicated with your Wickr network. Guest users are external users from federated networks who can communicate with network members.
     @Sendable
     @inlinable
-    public func listGuestUsers(_ input: ListGuestUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGuestUsersResponse {
+    public func listGuestUsers(_ input: ListGuestUsersRequest, logger: Logger = .current) async throws -> ListGuestUsersResponse {
         try await self.client.execute(
             operation: "ListGuestUsers", 
             path: "/networks/{networkId}/guest-users", 
@@ -1169,7 +1169,7 @@ public struct Wickr: AWSService {
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGuestUsersResponse {
         let input = ListGuestUsersRequest(
             billingPeriod: billingPeriod, 
@@ -1186,7 +1186,7 @@ public struct Wickr: AWSService {
     /// Retrieves a paginated list of all Wickr networks associated with your Amazon Web Services account. You can sort the results by network ID or name.
     @Sendable
     @inlinable
-    public func listNetworks(_ input: ListNetworksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworksResponse {
+    public func listNetworks(_ input: ListNetworksRequest, logger: Logger = .current) async throws -> ListNetworksResponse {
         try await self.client.execute(
             operation: "ListNetworks", 
             path: "/networks", 
@@ -1210,7 +1210,7 @@ public struct Wickr: AWSService {
         nextToken: String? = nil,
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworksResponse {
         let input = ListNetworksRequest(
             maxResults: maxResults, 
@@ -1224,7 +1224,7 @@ public struct Wickr: AWSService {
     /// Retrieves a paginated list of users who belong to a specific security group in a Wickr network.
     @Sendable
     @inlinable
-    public func listSecurityGroupUsers(_ input: ListSecurityGroupUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityGroupUsersResponse {
+    public func listSecurityGroupUsers(_ input: ListSecurityGroupUsersRequest, logger: Logger = .current) async throws -> ListSecurityGroupUsersResponse {
         try await self.client.execute(
             operation: "ListSecurityGroupUsers", 
             path: "/networks/{networkId}/security-groups/{groupId}/users", 
@@ -1252,7 +1252,7 @@ public struct Wickr: AWSService {
         nextToken: String? = nil,
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityGroupUsersResponse {
         let input = ListSecurityGroupUsersRequest(
             groupId: groupId, 
@@ -1268,7 +1268,7 @@ public struct Wickr: AWSService {
     /// Retrieves a paginated list of security groups in a specified Wickr network. You can sort the results by various criteria.
     @Sendable
     @inlinable
-    public func listSecurityGroups(_ input: ListSecurityGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityGroupsResponse {
+    public func listSecurityGroups(_ input: ListSecurityGroupsRequest, logger: Logger = .current) async throws -> ListSecurityGroupsResponse {
         try await self.client.execute(
             operation: "ListSecurityGroups", 
             path: "/networks/{networkId}/security-groups", 
@@ -1294,7 +1294,7 @@ public struct Wickr: AWSService {
         nextToken: String? = nil,
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityGroupsResponse {
         let input = ListSecurityGroupsRequest(
             maxResults: maxResults, 
@@ -1309,7 +1309,7 @@ public struct Wickr: AWSService {
     /// Retrieves a paginated list of users in a specified Wickr network. You can filter and sort the results based on various criteria such as name, status, or security group membership.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/networks/{networkId}/users", 
@@ -1345,7 +1345,7 @@ public struct Wickr: AWSService {
         sortFields: String? = nil,
         status: UserStatus? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             firstName: firstName, 
@@ -1365,7 +1365,7 @@ public struct Wickr: AWSService {
     /// Registers and saves an OpenID Connect (OIDC) configuration for a Wickr network, enabling Single Sign-On (SSO) authentication through an identity provider.
     @Sendable
     @inlinable
-    public func registerOidcConfig(_ input: RegisterOidcConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterOidcConfigResponse {
+    public func registerOidcConfig(_ input: RegisterOidcConfigRequest, logger: Logger = .current) async throws -> RegisterOidcConfigResponse {
         try await self.client.execute(
             operation: "RegisterOidcConfig", 
             path: "/networks/{networkId}/oidc/save", 
@@ -1399,7 +1399,7 @@ public struct Wickr: AWSService {
         secret: String? = nil,
         ssoTokenBufferMinutes: Int? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterOidcConfigResponse {
         let input = RegisterOidcConfigRequest(
             companyId: companyId, 
@@ -1418,7 +1418,7 @@ public struct Wickr: AWSService {
     /// Tests an OpenID Connect (OIDC) configuration for a Wickr network by validating the connection to the identity provider and retrieving its supported capabilities.
     @Sendable
     @inlinable
-    public func registerOidcConfigTest(_ input: RegisterOidcConfigTestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterOidcConfigTestResponse {
+    public func registerOidcConfigTest(_ input: RegisterOidcConfigTestRequest, logger: Logger = .current) async throws -> RegisterOidcConfigTestResponse {
         try await self.client.execute(
             operation: "RegisterOidcConfigTest", 
             path: "/networks/{networkId}/oidc/test", 
@@ -1444,7 +1444,7 @@ public struct Wickr: AWSService {
         issuer: String,
         networkId: String,
         scopes: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterOidcConfigTestResponse {
         let input = RegisterOidcConfigTestRequest(
             certificate: certificate, 
@@ -1459,7 +1459,7 @@ public struct Wickr: AWSService {
     /// Registers and saves OpenTDF configuration for a Wickr network, enabling attribute-based access control for Wickr through an OpenTDF provider.
     @Sendable
     @inlinable
-    public func registerOpentdfConfig(_ input: RegisterOpentdfConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterOpentdfConfigResponse {
+    public func registerOpentdfConfig(_ input: RegisterOpentdfConfigRequest, logger: Logger = .current) async throws -> RegisterOpentdfConfigResponse {
         try await self.client.execute(
             operation: "RegisterOpentdfConfig", 
             path: "/networks/{networkId}/tdf", 
@@ -1487,7 +1487,7 @@ public struct Wickr: AWSService {
         dryRun: Bool? = nil,
         networkId: String,
         provider: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterOpentdfConfigResponse {
         let input = RegisterOpentdfConfigRequest(
             clientId: clientId, 
@@ -1503,7 +1503,7 @@ public struct Wickr: AWSService {
     /// Updates the properties of an existing bot in a Wickr network. This operation allows you to modify the bot's display name, security group, password, or suspension status.
     @Sendable
     @inlinable
-    public func updateBot(_ input: UpdateBotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBotResponse {
+    public func updateBot(_ input: UpdateBotRequest, logger: Logger = .current) async throws -> UpdateBotResponse {
         try await self.client.execute(
             operation: "UpdateBot", 
             path: "/networks/{networkId}/bots/{botId}", 
@@ -1531,7 +1531,7 @@ public struct Wickr: AWSService {
         groupId: String? = nil,
         networkId: String,
         suspend: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBotResponse {
         let input = UpdateBotRequest(
             botId: botId, 
@@ -1547,7 +1547,7 @@ public struct Wickr: AWSService {
     /// Updates the data retention bot settings, allowing you to enable or disable the data retention service, or acknowledge the public key message.
     @Sendable
     @inlinable
-    public func updateDataRetention(_ input: UpdateDataRetentionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataRetentionResponse {
+    public func updateDataRetention(_ input: UpdateDataRetentionRequest, logger: Logger = .current) async throws -> UpdateDataRetentionResponse {
         try await self.client.execute(
             operation: "UpdateDataRetention", 
             path: "/networks/{networkId}/data-retention-bots", 
@@ -1567,7 +1567,7 @@ public struct Wickr: AWSService {
     public func updateDataRetention(
         actionType: DataRetentionActionType,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataRetentionResponse {
         let input = UpdateDataRetentionRequest(
             actionType: actionType, 
@@ -1579,7 +1579,7 @@ public struct Wickr: AWSService {
     /// Updates the block status of a guest user in a Wickr network. This operation allows you to block or unblock a guest user from accessing the network.
     @Sendable
     @inlinable
-    public func updateGuestUser(_ input: UpdateGuestUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGuestUserResponse {
+    public func updateGuestUser(_ input: UpdateGuestUserRequest, logger: Logger = .current) async throws -> UpdateGuestUserResponse {
         try await self.client.execute(
             operation: "UpdateGuestUser", 
             path: "/networks/{networkId}/guest-users/{usernameHash}", 
@@ -1601,7 +1601,7 @@ public struct Wickr: AWSService {
         block: Bool,
         networkId: String,
         usernameHash: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGuestUserResponse {
         let input = UpdateGuestUserRequest(
             block: block, 
@@ -1614,7 +1614,7 @@ public struct Wickr: AWSService {
     /// Updates the properties of an existing Wickr network, such as its name or encryption key configuration.
     @Sendable
     @inlinable
-    public func updateNetwork(_ input: UpdateNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNetworkResponse {
+    public func updateNetwork(_ input: UpdateNetworkRequest, logger: Logger = .current) async throws -> UpdateNetworkResponse {
         try await self.client.execute(
             operation: "UpdateNetwork", 
             path: "/networks/{networkId}", 
@@ -1638,7 +1638,7 @@ public struct Wickr: AWSService {
         encryptionKeyArn: String? = nil,
         networkId: String,
         networkName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNetworkResponse {
         let input = UpdateNetworkRequest(
             clientToken: clientToken, 
@@ -1652,7 +1652,7 @@ public struct Wickr: AWSService {
     /// Updates network-level settings for a Wickr network. You can modify settings such as client metrics, data retention, and other network-wide options.
     @Sendable
     @inlinable
-    public func updateNetworkSettings(_ input: UpdateNetworkSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNetworkSettingsResponse {
+    public func updateNetworkSettings(_ input: UpdateNetworkSettingsRequest, logger: Logger = .current) async throws -> UpdateNetworkSettingsResponse {
         try await self.client.execute(
             operation: "UpdateNetworkSettings", 
             path: "/networks/{networkId}/settings", 
@@ -1672,7 +1672,7 @@ public struct Wickr: AWSService {
     public func updateNetworkSettings(
         networkId: String,
         settings: NetworkSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNetworkSettingsResponse {
         let input = UpdateNetworkSettingsRequest(
             networkId: networkId, 
@@ -1684,7 +1684,7 @@ public struct Wickr: AWSService {
     /// Updates the properties of an existing security group in a Wickr network, such as its name or settings.
     @Sendable
     @inlinable
-    public func updateSecurityGroup(_ input: UpdateSecurityGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSecurityGroupResponse {
+    public func updateSecurityGroup(_ input: UpdateSecurityGroupRequest, logger: Logger = .current) async throws -> UpdateSecurityGroupResponse {
         try await self.client.execute(
             operation: "UpdateSecurityGroup", 
             path: "/networks/{networkId}/security-groups/{groupId}", 
@@ -1708,7 +1708,7 @@ public struct Wickr: AWSService {
         name: String? = nil,
         networkId: String,
         securityGroupSettings: SecurityGroupSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSecurityGroupResponse {
         let input = UpdateSecurityGroupRequest(
             groupId: groupId, 
@@ -1722,7 +1722,7 @@ public struct Wickr: AWSService {
     /// Updates the properties of an existing user in a Wickr network. This operation allows you to modify the user's name, password, security group membership, and invite code settings.   codeValidation, inviteCode, and inviteCodeTtl are restricted to networks under preview only.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/networks/{networkId}/users", 
@@ -1744,7 +1744,7 @@ public struct Wickr: AWSService {
         networkId: String,
         userDetails: UpdateUserDetails? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             networkId: networkId, 
@@ -1776,7 +1776,7 @@ extension Wickr {
     @inlinable
     public func listBlockedGuestUsersPaginator(
         _ input: ListBlockedGuestUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBlockedGuestUsersRequest, ListBlockedGuestUsersResponse> {
         return .init(
             input: input,
@@ -1804,7 +1804,7 @@ extension Wickr {
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBlockedGuestUsersRequest, ListBlockedGuestUsersResponse> {
         let input = ListBlockedGuestUsersRequest(
             admin: admin, 
@@ -1825,7 +1825,7 @@ extension Wickr {
     @inlinable
     public func listBotsPaginator(
         _ input: ListBotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBotsRequest, ListBotsResponse> {
         return .init(
             input: input,
@@ -1857,7 +1857,7 @@ extension Wickr {
         sortFields: String? = nil,
         status: BotStatus? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBotsRequest, ListBotsResponse> {
         let input = ListBotsRequest(
             displayName: displayName, 
@@ -1880,7 +1880,7 @@ extension Wickr {
     @inlinable
     public func listDevicesForUserPaginator(
         _ input: ListDevicesForUserRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevicesForUserRequest, ListDevicesForUserResponse> {
         return .init(
             input: input,
@@ -1906,7 +1906,7 @@ extension Wickr {
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevicesForUserRequest, ListDevicesForUserResponse> {
         let input = ListDevicesForUserRequest(
             maxResults: maxResults, 
@@ -1926,7 +1926,7 @@ extension Wickr {
     @inlinable
     public func listGuestUsersPaginator(
         _ input: ListGuestUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGuestUsersRequest, ListGuestUsersResponse> {
         return .init(
             input: input,
@@ -1954,7 +1954,7 @@ extension Wickr {
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGuestUsersRequest, ListGuestUsersResponse> {
         let input = ListGuestUsersRequest(
             billingPeriod: billingPeriod, 
@@ -1975,7 +1975,7 @@ extension Wickr {
     @inlinable
     public func listNetworksPaginator(
         _ input: ListNetworksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworksRequest, ListNetworksResponse> {
         return .init(
             input: input,
@@ -1997,7 +1997,7 @@ extension Wickr {
         maxResults: Int? = nil,
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworksRequest, ListNetworksResponse> {
         let input = ListNetworksRequest(
             maxResults: maxResults, 
@@ -2015,7 +2015,7 @@ extension Wickr {
     @inlinable
     public func listSecurityGroupUsersPaginator(
         _ input: ListSecurityGroupUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityGroupUsersRequest, ListSecurityGroupUsersResponse> {
         return .init(
             input: input,
@@ -2041,7 +2041,7 @@ extension Wickr {
         networkId: String,
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityGroupUsersRequest, ListSecurityGroupUsersResponse> {
         let input = ListSecurityGroupUsersRequest(
             groupId: groupId, 
@@ -2061,7 +2061,7 @@ extension Wickr {
     @inlinable
     public func listSecurityGroupsPaginator(
         _ input: ListSecurityGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityGroupsRequest, ListSecurityGroupsResponse> {
         return .init(
             input: input,
@@ -2085,7 +2085,7 @@ extension Wickr {
         networkId: String,
         sortDirection: SortDirection? = nil,
         sortFields: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityGroupsRequest, ListSecurityGroupsResponse> {
         let input = ListSecurityGroupsRequest(
             maxResults: maxResults, 
@@ -2104,7 +2104,7 @@ extension Wickr {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -2138,7 +2138,7 @@ extension Wickr {
         sortFields: String? = nil,
         status: UserStatus? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             firstName: firstName, 

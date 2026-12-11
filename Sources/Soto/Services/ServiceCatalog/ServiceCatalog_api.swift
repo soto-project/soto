@@ -132,7 +132,7 @@ public struct ServiceCatalog: AWSService {
     /// Accepts an offer to share the specified portfolio.
     @Sendable
     @inlinable
-    public func acceptPortfolioShare(_ input: AcceptPortfolioShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptPortfolioShareOutput {
+    public func acceptPortfolioShare(_ input: AcceptPortfolioShareInput, logger: Logger = .current) async throws -> AcceptPortfolioShareOutput {
         try await self.client.execute(
             operation: "AcceptPortfolioShare", 
             path: "/", 
@@ -154,7 +154,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         portfolioId: String,
         portfolioShareType: PortfolioShareType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptPortfolioShareOutput {
         let input = AcceptPortfolioShareInput(
             acceptLanguage: acceptLanguage, 
@@ -167,7 +167,7 @@ public struct ServiceCatalog: AWSService {
     /// Associates the specified budget with the specified resource.
     @Sendable
     @inlinable
-    public func associateBudgetWithResource(_ input: AssociateBudgetWithResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateBudgetWithResourceOutput {
+    public func associateBudgetWithResource(_ input: AssociateBudgetWithResourceInput, logger: Logger = .current) async throws -> AssociateBudgetWithResourceOutput {
         try await self.client.execute(
             operation: "AssociateBudgetWithResource", 
             path: "/", 
@@ -187,7 +187,7 @@ public struct ServiceCatalog: AWSService {
     public func associateBudgetWithResource(
         budgetName: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateBudgetWithResourceOutput {
         let input = AssociateBudgetWithResourceInput(
             budgetName: budgetName, 
@@ -199,7 +199,7 @@ public struct ServiceCatalog: AWSService {
     /// Associates the specified principal ARN with the specified portfolio. If you share the portfolio with principal name sharing enabled, the PrincipalARN association is  included in the share.  The PortfolioID, PrincipalARN, and PrincipalType parameters are required.  You can associate a maximum of 10 Principals with a portfolio using PrincipalType as IAM_PATTERN.   When you associate a principal with portfolio, a potential privilege escalation path may occur when that portfolio is  then shared with other accounts. For a user in a recipient account who is not an Service Catalog Admin,  but still has the ability to create Principals (Users/Groups/Roles), that user could create a role that matches a principal  name association for the portfolio. Although this user may not know which principal names are associated through  Service Catalog, they may be able to guess the user. If this potential escalation path is a concern, then  Service Catalog recommends using PrincipalType as IAM. With this configuration,  the PrincipalARN must already exist in the recipient account before it can be associated.
     @Sendable
     @inlinable
-    public func associatePrincipalWithPortfolio(_ input: AssociatePrincipalWithPortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePrincipalWithPortfolioOutput {
+    public func associatePrincipalWithPortfolio(_ input: AssociatePrincipalWithPortfolioInput, logger: Logger = .current) async throws -> AssociatePrincipalWithPortfolioOutput {
         try await self.client.execute(
             operation: "AssociatePrincipalWithPortfolio", 
             path: "/", 
@@ -223,7 +223,7 @@ public struct ServiceCatalog: AWSService {
         portfolioId: String,
         principalARN: String,
         principalType: PrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePrincipalWithPortfolioOutput {
         let input = AssociatePrincipalWithPortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -237,7 +237,7 @@ public struct ServiceCatalog: AWSService {
     /// Associates the specified product with the specified portfolio. A delegated admin is authorized to invoke this command.
     @Sendable
     @inlinable
-    public func associateProductWithPortfolio(_ input: AssociateProductWithPortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateProductWithPortfolioOutput {
+    public func associateProductWithPortfolio(_ input: AssociateProductWithPortfolioInput, logger: Logger = .current) async throws -> AssociateProductWithPortfolioOutput {
         try await self.client.execute(
             operation: "AssociateProductWithPortfolio", 
             path: "/", 
@@ -261,7 +261,7 @@ public struct ServiceCatalog: AWSService {
         portfolioId: String,
         productId: String,
         sourcePortfolioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateProductWithPortfolioOutput {
         let input = AssociateProductWithPortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -275,7 +275,7 @@ public struct ServiceCatalog: AWSService {
     /// Associates a self-service action with a provisioning artifact.
     @Sendable
     @inlinable
-    public func associateServiceActionWithProvisioningArtifact(_ input: AssociateServiceActionWithProvisioningArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateServiceActionWithProvisioningArtifactOutput {
+    public func associateServiceActionWithProvisioningArtifact(_ input: AssociateServiceActionWithProvisioningArtifactInput, logger: Logger = .current) async throws -> AssociateServiceActionWithProvisioningArtifactOutput {
         try await self.client.execute(
             operation: "AssociateServiceActionWithProvisioningArtifact", 
             path: "/", 
@@ -301,7 +301,7 @@ public struct ServiceCatalog: AWSService {
         productId: String,
         provisioningArtifactId: String,
         serviceActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateServiceActionWithProvisioningArtifactOutput {
         let input = AssociateServiceActionWithProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -316,7 +316,7 @@ public struct ServiceCatalog: AWSService {
     /// Associate the specified TagOption with the specified portfolio or product.
     @Sendable
     @inlinable
-    public func associateTagOptionWithResource(_ input: AssociateTagOptionWithResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateTagOptionWithResourceOutput {
+    public func associateTagOptionWithResource(_ input: AssociateTagOptionWithResourceInput, logger: Logger = .current) async throws -> AssociateTagOptionWithResourceOutput {
         try await self.client.execute(
             operation: "AssociateTagOptionWithResource", 
             path: "/", 
@@ -336,7 +336,7 @@ public struct ServiceCatalog: AWSService {
     public func associateTagOptionWithResource(
         resourceId: String,
         tagOptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateTagOptionWithResourceOutput {
         let input = AssociateTagOptionWithResourceInput(
             resourceId: resourceId, 
@@ -348,7 +348,7 @@ public struct ServiceCatalog: AWSService {
     /// Associates multiple self-service actions with provisioning artifacts.
     @Sendable
     @inlinable
-    public func batchAssociateServiceActionWithProvisioningArtifact(_ input: BatchAssociateServiceActionWithProvisioningArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateServiceActionWithProvisioningArtifactOutput {
+    public func batchAssociateServiceActionWithProvisioningArtifact(_ input: BatchAssociateServiceActionWithProvisioningArtifactInput, logger: Logger = .current) async throws -> BatchAssociateServiceActionWithProvisioningArtifactOutput {
         try await self.client.execute(
             operation: "BatchAssociateServiceActionWithProvisioningArtifact", 
             path: "/", 
@@ -368,7 +368,7 @@ public struct ServiceCatalog: AWSService {
     public func batchAssociateServiceActionWithProvisioningArtifact(
         acceptLanguage: String? = nil,
         serviceActionAssociations: [ServiceActionAssociation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateServiceActionWithProvisioningArtifactOutput {
         let input = BatchAssociateServiceActionWithProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -380,7 +380,7 @@ public struct ServiceCatalog: AWSService {
     /// Disassociates a batch of self-service actions from the specified provisioning artifact.
     @Sendable
     @inlinable
-    public func batchDisassociateServiceActionFromProvisioningArtifact(_ input: BatchDisassociateServiceActionFromProvisioningArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateServiceActionFromProvisioningArtifactOutput {
+    public func batchDisassociateServiceActionFromProvisioningArtifact(_ input: BatchDisassociateServiceActionFromProvisioningArtifactInput, logger: Logger = .current) async throws -> BatchDisassociateServiceActionFromProvisioningArtifactOutput {
         try await self.client.execute(
             operation: "BatchDisassociateServiceActionFromProvisioningArtifact", 
             path: "/", 
@@ -400,7 +400,7 @@ public struct ServiceCatalog: AWSService {
     public func batchDisassociateServiceActionFromProvisioningArtifact(
         acceptLanguage: String? = nil,
         serviceActionAssociations: [ServiceActionAssociation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateServiceActionFromProvisioningArtifactOutput {
         let input = BatchDisassociateServiceActionFromProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -412,7 +412,7 @@ public struct ServiceCatalog: AWSService {
     /// Copies the specified source product to the specified target product or a new product. You can copy a product to the same account or another account. You can copy a product to the same Region or another Region. If you copy a product to another account, you must first share the product in a portfolio using CreatePortfolioShare. This operation is performed asynchronously. To track the progress of the operation, use DescribeCopyProductStatus.
     @Sendable
     @inlinable
-    public func copyProduct(_ input: CopyProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyProductOutput {
+    public func copyProduct(_ input: CopyProductInput, logger: Logger = .current) async throws -> CopyProductOutput {
         try await self.client.execute(
             operation: "CopyProduct", 
             path: "/", 
@@ -442,7 +442,7 @@ public struct ServiceCatalog: AWSService {
         sourceProvisioningArtifactIdentifiers: [[ProvisioningArtifactPropertyName: String]]? = nil,
         targetProductId: String? = nil,
         targetProductName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyProductOutput {
         let input = CopyProductInput(
             acceptLanguage: acceptLanguage, 
@@ -459,7 +459,7 @@ public struct ServiceCatalog: AWSService {
     /// Creates a constraint. A delegated admin is authorized to invoke this command.
     @Sendable
     @inlinable
-    public func createConstraint(_ input: CreateConstraintInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConstraintOutput {
+    public func createConstraint(_ input: CreateConstraintInput, logger: Logger = .current) async throws -> CreateConstraintOutput {
         try await self.client.execute(
             operation: "CreateConstraint", 
             path: "/", 
@@ -489,7 +489,7 @@ public struct ServiceCatalog: AWSService {
         portfolioId: String,
         productId: String,
         type: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConstraintOutput {
         let input = CreateConstraintInput(
             acceptLanguage: acceptLanguage, 
@@ -506,7 +506,7 @@ public struct ServiceCatalog: AWSService {
     /// Creates a portfolio. A delegated admin is authorized to invoke this command.
     @Sendable
     @inlinable
-    public func createPortfolio(_ input: CreatePortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePortfolioOutput {
+    public func createPortfolio(_ input: CreatePortfolioInput, logger: Logger = .current) async throws -> CreatePortfolioOutput {
         try await self.client.execute(
             operation: "CreatePortfolio", 
             path: "/", 
@@ -534,7 +534,7 @@ public struct ServiceCatalog: AWSService {
         idempotencyToken: String = CreatePortfolioInput.idempotencyToken(),
         providerName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePortfolioOutput {
         let input = CreatePortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -550,7 +550,7 @@ public struct ServiceCatalog: AWSService {
     /// Shares the specified portfolio with the specified account or organization node. Shares to an organization node can only be created by the management account of an organization or by a delegated administrator. You can share portfolios to an organization, an organizational unit, or a specific account. Note that if a delegated admin is de-registered, they can no longer create portfolio shares.  AWSOrganizationsAccess must be enabled in order to create a portfolio share to an organization node. You can't share a shared resource, including portfolios that contain a shared product. If the portfolio share with the specified account or organization node already exists, this action will have no effect  and will not return an error. To update an existing share, you must use the  UpdatePortfolioShare API instead.   When you associate a principal with portfolio, a potential privilege escalation path may occur when that portfolio is  then shared with other accounts. For a user in a recipient account who is not an Service Catalog Admin,  but still has the ability to create Principals (Users/Groups/Roles), that user could create a role that matches a principal  name association for the portfolio. Although this user may not know which principal names are associated through  Service Catalog, they may be able to guess the user. If this potential escalation path is a concern, then  Service Catalog recommends using PrincipalType as IAM. With this configuration,  the PrincipalARN must already exist in the recipient account before it can be associated.
     @Sendable
     @inlinable
-    public func createPortfolioShare(_ input: CreatePortfolioShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePortfolioShareOutput {
+    public func createPortfolioShare(_ input: CreatePortfolioShareInput, logger: Logger = .current) async throws -> CreatePortfolioShareOutput {
         try await self.client.execute(
             operation: "CreatePortfolioShare", 
             path: "/", 
@@ -578,7 +578,7 @@ public struct ServiceCatalog: AWSService {
         portfolioId: String,
         sharePrincipals: Bool? = nil,
         shareTagOptions: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePortfolioShareOutput {
         let input = CreatePortfolioShareInput(
             acceptLanguage: acceptLanguage, 
@@ -594,7 +594,7 @@ public struct ServiceCatalog: AWSService {
     /// Creates a product. A delegated admin is authorized to invoke this command. The user or role that performs this operation must have the cloudformation:GetTemplate IAM policy permission. This policy permission is required when using the ImportFromPhysicalId template source in the information data section.
     @Sendable
     @inlinable
-    public func createProduct(_ input: CreateProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProductOutput {
+    public func createProduct(_ input: CreateProductInput, logger: Logger = .current) async throws -> CreateProductOutput {
         try await self.client.execute(
             operation: "CreateProduct", 
             path: "/", 
@@ -636,7 +636,7 @@ public struct ServiceCatalog: AWSService {
         supportEmail: String? = nil,
         supportUrl: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProductOutput {
         let input = CreateProductInput(
             acceptLanguage: acceptLanguage, 
@@ -659,7 +659,7 @@ public struct ServiceCatalog: AWSService {
     /// Creates a plan. A plan includes the list of resources to be   created (when provisioning a new product) or modified (when updating a provisioned product) when the plan is executed. You can create one plan for each provisioned product. To create a plan for an existing  provisioned product, the product status must be AVAILABLE or TAINTED. To view the resource changes in the change set, use DescribeProvisionedProductPlan. To create or modify the provisioned product, use ExecuteProvisionedProductPlan.
     @Sendable
     @inlinable
-    public func createProvisionedProductPlan(_ input: CreateProvisionedProductPlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProvisionedProductPlanOutput {
+    public func createProvisionedProductPlan(_ input: CreateProvisionedProductPlanInput, logger: Logger = .current) async throws -> CreateProvisionedProductPlanOutput {
         try await self.client.execute(
             operation: "CreateProvisionedProductPlan", 
             path: "/", 
@@ -697,7 +697,7 @@ public struct ServiceCatalog: AWSService {
         provisioningArtifactId: String,
         provisioningParameters: [UpdateProvisioningParameter]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProvisionedProductPlanOutput {
         let input = CreateProvisionedProductPlanInput(
             acceptLanguage: acceptLanguage, 
@@ -718,7 +718,7 @@ public struct ServiceCatalog: AWSService {
     /// Creates a provisioning artifact (also known as a version) for the specified product. You cannot create a provisioning artifact for a product that was shared with you. The user or role that performs this operation must have the cloudformation:GetTemplate IAM policy permission. This policy permission is required when using the ImportFromPhysicalId template source in the information data section.
     @Sendable
     @inlinable
-    public func createProvisioningArtifact(_ input: CreateProvisioningArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProvisioningArtifactOutput {
+    public func createProvisioningArtifact(_ input: CreateProvisioningArtifactInput, logger: Logger = .current) async throws -> CreateProvisioningArtifactOutput {
         try await self.client.execute(
             operation: "CreateProvisioningArtifact", 
             path: "/", 
@@ -742,7 +742,7 @@ public struct ServiceCatalog: AWSService {
         idempotencyToken: String = CreateProvisioningArtifactInput.idempotencyToken(),
         parameters: ProvisioningArtifactProperties,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProvisioningArtifactOutput {
         let input = CreateProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -756,7 +756,7 @@ public struct ServiceCatalog: AWSService {
     /// Creates a self-service action.
     @Sendable
     @inlinable
-    public func createServiceAction(_ input: CreateServiceActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceActionOutput {
+    public func createServiceAction(_ input: CreateServiceActionInput, logger: Logger = .current) async throws -> CreateServiceActionOutput {
         try await self.client.execute(
             operation: "CreateServiceAction", 
             path: "/", 
@@ -784,7 +784,7 @@ public struct ServiceCatalog: AWSService {
         description: String? = nil,
         idempotencyToken: String = CreateServiceActionInput.idempotencyToken(),
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceActionOutput {
         let input = CreateServiceActionInput(
             acceptLanguage: acceptLanguage, 
@@ -800,7 +800,7 @@ public struct ServiceCatalog: AWSService {
     /// Creates a TagOption.
     @Sendable
     @inlinable
-    public func createTagOption(_ input: CreateTagOptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTagOptionOutput {
+    public func createTagOption(_ input: CreateTagOptionInput, logger: Logger = .current) async throws -> CreateTagOptionOutput {
         try await self.client.execute(
             operation: "CreateTagOption", 
             path: "/", 
@@ -820,7 +820,7 @@ public struct ServiceCatalog: AWSService {
     public func createTagOption(
         key: String,
         value: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTagOptionOutput {
         let input = CreateTagOptionInput(
             key: key, 
@@ -832,7 +832,7 @@ public struct ServiceCatalog: AWSService {
     /// Deletes the specified constraint. A delegated admin is authorized to invoke this command.
     @Sendable
     @inlinable
-    public func deleteConstraint(_ input: DeleteConstraintInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConstraintOutput {
+    public func deleteConstraint(_ input: DeleteConstraintInput, logger: Logger = .current) async throws -> DeleteConstraintOutput {
         try await self.client.execute(
             operation: "DeleteConstraint", 
             path: "/", 
@@ -852,7 +852,7 @@ public struct ServiceCatalog: AWSService {
     public func deleteConstraint(
         acceptLanguage: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConstraintOutput {
         let input = DeleteConstraintInput(
             acceptLanguage: acceptLanguage, 
@@ -864,7 +864,7 @@ public struct ServiceCatalog: AWSService {
     /// Deletes the specified portfolio. You cannot delete a portfolio if it was shared with you or if it has associated  products, users, constraints, or shared accounts. A delegated admin is authorized to invoke this command.
     @Sendable
     @inlinable
-    public func deletePortfolio(_ input: DeletePortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePortfolioOutput {
+    public func deletePortfolio(_ input: DeletePortfolioInput, logger: Logger = .current) async throws -> DeletePortfolioOutput {
         try await self.client.execute(
             operation: "DeletePortfolio", 
             path: "/", 
@@ -884,7 +884,7 @@ public struct ServiceCatalog: AWSService {
     public func deletePortfolio(
         acceptLanguage: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePortfolioOutput {
         let input = DeletePortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -896,7 +896,7 @@ public struct ServiceCatalog: AWSService {
     /// Stops sharing the specified portfolio with the specified account or organization node. Shares to an organization node can only be deleted by the management account of an organization or by a delegated administrator. Note that if a delegated admin is de-registered, portfolio shares created from that account are removed.
     @Sendable
     @inlinable
-    public func deletePortfolioShare(_ input: DeletePortfolioShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePortfolioShareOutput {
+    public func deletePortfolioShare(_ input: DeletePortfolioShareInput, logger: Logger = .current) async throws -> DeletePortfolioShareOutput {
         try await self.client.execute(
             operation: "DeletePortfolioShare", 
             path: "/", 
@@ -920,7 +920,7 @@ public struct ServiceCatalog: AWSService {
         accountId: String? = nil,
         organizationNode: OrganizationNode? = nil,
         portfolioId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePortfolioShareOutput {
         let input = DeletePortfolioShareInput(
             acceptLanguage: acceptLanguage, 
@@ -934,7 +934,7 @@ public struct ServiceCatalog: AWSService {
     /// Deletes the specified product. You cannot delete a product if it was shared with you or is associated with a portfolio. A delegated admin is authorized to invoke this command.
     @Sendable
     @inlinable
-    public func deleteProduct(_ input: DeleteProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProductOutput {
+    public func deleteProduct(_ input: DeleteProductInput, logger: Logger = .current) async throws -> DeleteProductOutput {
         try await self.client.execute(
             operation: "DeleteProduct", 
             path: "/", 
@@ -954,7 +954,7 @@ public struct ServiceCatalog: AWSService {
     public func deleteProduct(
         acceptLanguage: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProductOutput {
         let input = DeleteProductInput(
             acceptLanguage: acceptLanguage, 
@@ -966,7 +966,7 @@ public struct ServiceCatalog: AWSService {
     /// Deletes the specified plan.
     @Sendable
     @inlinable
-    public func deleteProvisionedProductPlan(_ input: DeleteProvisionedProductPlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProvisionedProductPlanOutput {
+    public func deleteProvisionedProductPlan(_ input: DeleteProvisionedProductPlanInput, logger: Logger = .current) async throws -> DeleteProvisionedProductPlanOutput {
         try await self.client.execute(
             operation: "DeleteProvisionedProductPlan", 
             path: "/", 
@@ -988,7 +988,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         ignoreErrors: Bool? = nil,
         planId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProvisionedProductPlanOutput {
         let input = DeleteProvisionedProductPlanInput(
             acceptLanguage: acceptLanguage, 
@@ -1001,7 +1001,7 @@ public struct ServiceCatalog: AWSService {
     /// Deletes the specified provisioning artifact (also known as a version) for the specified product. You cannot delete a provisioning artifact associated with a product that was shared with you.  You cannot delete the last provisioning artifact for a product, because a product must have at  least one provisioning artifact.
     @Sendable
     @inlinable
-    public func deleteProvisioningArtifact(_ input: DeleteProvisioningArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProvisioningArtifactOutput {
+    public func deleteProvisioningArtifact(_ input: DeleteProvisioningArtifactInput, logger: Logger = .current) async throws -> DeleteProvisioningArtifactOutput {
         try await self.client.execute(
             operation: "DeleteProvisioningArtifact", 
             path: "/", 
@@ -1023,7 +1023,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         productId: String,
         provisioningArtifactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProvisioningArtifactOutput {
         let input = DeleteProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -1036,7 +1036,7 @@ public struct ServiceCatalog: AWSService {
     /// Deletes a self-service action.
     @Sendable
     @inlinable
-    public func deleteServiceAction(_ input: DeleteServiceActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceActionOutput {
+    public func deleteServiceAction(_ input: DeleteServiceActionInput, logger: Logger = .current) async throws -> DeleteServiceActionOutput {
         try await self.client.execute(
             operation: "DeleteServiceAction", 
             path: "/", 
@@ -1058,7 +1058,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         id: String,
         idempotencyToken: String? = DeleteServiceActionInput.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceActionOutput {
         let input = DeleteServiceActionInput(
             acceptLanguage: acceptLanguage, 
@@ -1071,7 +1071,7 @@ public struct ServiceCatalog: AWSService {
     /// Deletes the specified TagOption. You cannot delete a TagOption if it is associated with a product or portfolio.
     @Sendable
     @inlinable
-    public func deleteTagOption(_ input: DeleteTagOptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTagOptionOutput {
+    public func deleteTagOption(_ input: DeleteTagOptionInput, logger: Logger = .current) async throws -> DeleteTagOptionOutput {
         try await self.client.execute(
             operation: "DeleteTagOption", 
             path: "/", 
@@ -1089,7 +1089,7 @@ public struct ServiceCatalog: AWSService {
     @inlinable
     public func deleteTagOption(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTagOptionOutput {
         let input = DeleteTagOptionInput(
             id: id
@@ -1100,7 +1100,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the specified constraint.
     @Sendable
     @inlinable
-    public func describeConstraint(_ input: DescribeConstraintInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConstraintOutput {
+    public func describeConstraint(_ input: DescribeConstraintInput, logger: Logger = .current) async throws -> DescribeConstraintOutput {
         try await self.client.execute(
             operation: "DescribeConstraint", 
             path: "/", 
@@ -1120,7 +1120,7 @@ public struct ServiceCatalog: AWSService {
     public func describeConstraint(
         acceptLanguage: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConstraintOutput {
         let input = DescribeConstraintInput(
             acceptLanguage: acceptLanguage, 
@@ -1132,7 +1132,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets the status of the specified copy product operation.
     @Sendable
     @inlinable
-    public func describeCopyProductStatus(_ input: DescribeCopyProductStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCopyProductStatusOutput {
+    public func describeCopyProductStatus(_ input: DescribeCopyProductStatusInput, logger: Logger = .current) async throws -> DescribeCopyProductStatusOutput {
         try await self.client.execute(
             operation: "DescribeCopyProductStatus", 
             path: "/", 
@@ -1152,7 +1152,7 @@ public struct ServiceCatalog: AWSService {
     public func describeCopyProductStatus(
         acceptLanguage: String? = nil,
         copyProductToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCopyProductStatusOutput {
         let input = DescribeCopyProductStatusInput(
             acceptLanguage: acceptLanguage, 
@@ -1164,7 +1164,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the specified portfolio. A delegated admin is authorized to invoke this command.
     @Sendable
     @inlinable
-    public func describePortfolio(_ input: DescribePortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePortfolioOutput {
+    public func describePortfolio(_ input: DescribePortfolioInput, logger: Logger = .current) async throws -> DescribePortfolioOutput {
         try await self.client.execute(
             operation: "DescribePortfolio", 
             path: "/", 
@@ -1184,7 +1184,7 @@ public struct ServiceCatalog: AWSService {
     public func describePortfolio(
         acceptLanguage: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePortfolioOutput {
         let input = DescribePortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -1196,7 +1196,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets the status of the specified portfolio share operation. This API can only be called by the management account in the organization or by a delegated admin.
     @Sendable
     @inlinable
-    public func describePortfolioShareStatus(_ input: DescribePortfolioShareStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePortfolioShareStatusOutput {
+    public func describePortfolioShareStatus(_ input: DescribePortfolioShareStatusInput, logger: Logger = .current) async throws -> DescribePortfolioShareStatusOutput {
         try await self.client.execute(
             operation: "DescribePortfolioShareStatus", 
             path: "/", 
@@ -1214,7 +1214,7 @@ public struct ServiceCatalog: AWSService {
     @inlinable
     public func describePortfolioShareStatus(
         portfolioShareToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePortfolioShareStatusOutput {
         let input = DescribePortfolioShareStatusInput(
             portfolioShareToken: portfolioShareToken
@@ -1225,7 +1225,7 @@ public struct ServiceCatalog: AWSService {
     /// Returns a summary of each of the portfolio shares that were created for the specified portfolio. You can use this API to determine which accounts or organizational nodes this portfolio have been shared, whether the recipient entity has imported the share, and whether TagOptions are included with the share. The PortfolioId and Type parameters are both required.
     @Sendable
     @inlinable
-    public func describePortfolioShares(_ input: DescribePortfolioSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePortfolioSharesOutput {
+    public func describePortfolioShares(_ input: DescribePortfolioSharesInput, logger: Logger = .current) async throws -> DescribePortfolioSharesOutput {
         try await self.client.execute(
             operation: "DescribePortfolioShares", 
             path: "/", 
@@ -1249,7 +1249,7 @@ public struct ServiceCatalog: AWSService {
         pageToken: String? = nil,
         portfolioId: String,
         type: DescribePortfolioShareType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePortfolioSharesOutput {
         let input = DescribePortfolioSharesInput(
             pageSize: pageSize, 
@@ -1263,7 +1263,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the specified product.   Running this operation  with administrator access  results  in a failure.  DescribeProductAsAdmin should be used instead.
     @Sendable
     @inlinable
-    public func describeProduct(_ input: DescribeProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProductOutput {
+    public func describeProduct(_ input: DescribeProductInput, logger: Logger = .current) async throws -> DescribeProductOutput {
         try await self.client.execute(
             operation: "DescribeProduct", 
             path: "/", 
@@ -1285,7 +1285,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         id: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProductOutput {
         let input = DescribeProductInput(
             acceptLanguage: acceptLanguage, 
@@ -1298,7 +1298,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the specified product. This operation is run with administrator access.
     @Sendable
     @inlinable
-    public func describeProductAsAdmin(_ input: DescribeProductAsAdminInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProductAsAdminOutput {
+    public func describeProductAsAdmin(_ input: DescribeProductAsAdminInput, logger: Logger = .current) async throws -> DescribeProductAsAdminOutput {
         try await self.client.execute(
             operation: "DescribeProductAsAdmin", 
             path: "/", 
@@ -1322,7 +1322,7 @@ public struct ServiceCatalog: AWSService {
         id: String? = nil,
         name: String? = nil,
         sourcePortfolioId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProductAsAdminOutput {
         let input = DescribeProductAsAdminInput(
             acceptLanguage: acceptLanguage, 
@@ -1336,7 +1336,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the specified product.
     @Sendable
     @inlinable
-    public func describeProductView(_ input: DescribeProductViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProductViewOutput {
+    public func describeProductView(_ input: DescribeProductViewInput, logger: Logger = .current) async throws -> DescribeProductViewOutput {
         try await self.client.execute(
             operation: "DescribeProductView", 
             path: "/", 
@@ -1356,7 +1356,7 @@ public struct ServiceCatalog: AWSService {
     public func describeProductView(
         acceptLanguage: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProductViewOutput {
         let input = DescribeProductViewInput(
             acceptLanguage: acceptLanguage, 
@@ -1368,7 +1368,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the specified provisioned product.
     @Sendable
     @inlinable
-    public func describeProvisionedProduct(_ input: DescribeProvisionedProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProvisionedProductOutput {
+    public func describeProvisionedProduct(_ input: DescribeProvisionedProductInput, logger: Logger = .current) async throws -> DescribeProvisionedProductOutput {
         try await self.client.execute(
             operation: "DescribeProvisionedProduct", 
             path: "/", 
@@ -1390,7 +1390,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         id: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProvisionedProductOutput {
         let input = DescribeProvisionedProductInput(
             acceptLanguage: acceptLanguage, 
@@ -1403,7 +1403,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the resource changes for the specified plan.
     @Sendable
     @inlinable
-    public func describeProvisionedProductPlan(_ input: DescribeProvisionedProductPlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProvisionedProductPlanOutput {
+    public func describeProvisionedProductPlan(_ input: DescribeProvisionedProductPlanInput, logger: Logger = .current) async throws -> DescribeProvisionedProductPlanOutput {
         try await self.client.execute(
             operation: "DescribeProvisionedProductPlan", 
             path: "/", 
@@ -1427,7 +1427,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         planId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProvisionedProductPlanOutput {
         let input = DescribeProvisionedProductPlanInput(
             acceptLanguage: acceptLanguage, 
@@ -1441,7 +1441,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the specified provisioning artifact (also known as a version) for the specified product.
     @Sendable
     @inlinable
-    public func describeProvisioningArtifact(_ input: DescribeProvisioningArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProvisioningArtifactOutput {
+    public func describeProvisioningArtifact(_ input: DescribeProvisioningArtifactInput, logger: Logger = .current) async throws -> DescribeProvisioningArtifactOutput {
         try await self.client.execute(
             operation: "DescribeProvisioningArtifact", 
             path: "/", 
@@ -1471,7 +1471,7 @@ public struct ServiceCatalog: AWSService {
         provisioningArtifactId: String? = nil,
         provisioningArtifactName: String? = nil,
         verbose: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProvisioningArtifactOutput {
         let input = DescribeProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -1488,7 +1488,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the configuration required to provision the specified product using the specified provisioning artifact. If the output contains a TagOption key with an empty list of values, there is a TagOption conflict for that key. The end user cannot take action to fix the conflict, and launch is not blocked. In subsequent calls to ProvisionProduct, do not include conflicted TagOption keys as tags, or this causes the error  "Parameter validation failed: Missing required parameter in Tags[N]:Value".  Tag the provisioned product with the value sc-tagoption-conflict-portfolioId-productId.
     @Sendable
     @inlinable
-    public func describeProvisioningParameters(_ input: DescribeProvisioningParametersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProvisioningParametersOutput {
+    public func describeProvisioningParameters(_ input: DescribeProvisioningParametersInput, logger: Logger = .current) async throws -> DescribeProvisioningParametersOutput {
         try await self.client.execute(
             operation: "DescribeProvisioningParameters", 
             path: "/", 
@@ -1518,7 +1518,7 @@ public struct ServiceCatalog: AWSService {
         productName: String? = nil,
         provisioningArtifactId: String? = nil,
         provisioningArtifactName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProvisioningParametersOutput {
         let input = DescribeProvisioningParametersInput(
             acceptLanguage: acceptLanguage, 
@@ -1535,7 +1535,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the specified request operation. Use this operation after calling a request operation (for example, ProvisionProduct,  TerminateProvisionedProduct, or UpdateProvisionedProduct).   If a provisioned product was transferred to a new owner using UpdateProvisionedProductProperties, the new owner  will be able to describe all past records for that product. The previous owner will no longer be able to describe the records, but will be able to  use ListRecordHistory to see the product's history from when he was the owner.
     @Sendable
     @inlinable
-    public func describeRecord(_ input: DescribeRecordInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRecordOutput {
+    public func describeRecord(_ input: DescribeRecordInput, logger: Logger = .current) async throws -> DescribeRecordOutput {
         try await self.client.execute(
             operation: "DescribeRecord", 
             path: "/", 
@@ -1559,7 +1559,7 @@ public struct ServiceCatalog: AWSService {
         id: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRecordOutput {
         let input = DescribeRecordInput(
             acceptLanguage: acceptLanguage, 
@@ -1573,7 +1573,7 @@ public struct ServiceCatalog: AWSService {
     /// Describes a self-service action.
     @Sendable
     @inlinable
-    public func describeServiceAction(_ input: DescribeServiceActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServiceActionOutput {
+    public func describeServiceAction(_ input: DescribeServiceActionInput, logger: Logger = .current) async throws -> DescribeServiceActionOutput {
         try await self.client.execute(
             operation: "DescribeServiceAction", 
             path: "/", 
@@ -1593,7 +1593,7 @@ public struct ServiceCatalog: AWSService {
     public func describeServiceAction(
         acceptLanguage: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServiceActionOutput {
         let input = DescribeServiceActionInput(
             acceptLanguage: acceptLanguage, 
@@ -1605,7 +1605,7 @@ public struct ServiceCatalog: AWSService {
     /// Finds the default parameters for a specific self-service action on a specific provisioned product and returns a map of the results to the user.
     @Sendable
     @inlinable
-    public func describeServiceActionExecutionParameters(_ input: DescribeServiceActionExecutionParametersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServiceActionExecutionParametersOutput {
+    public func describeServiceActionExecutionParameters(_ input: DescribeServiceActionExecutionParametersInput, logger: Logger = .current) async throws -> DescribeServiceActionExecutionParametersOutput {
         try await self.client.execute(
             operation: "DescribeServiceActionExecutionParameters", 
             path: "/", 
@@ -1627,7 +1627,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         provisionedProductId: String,
         serviceActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServiceActionExecutionParametersOutput {
         let input = DescribeServiceActionExecutionParametersInput(
             acceptLanguage: acceptLanguage, 
@@ -1640,7 +1640,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the specified TagOption.
     @Sendable
     @inlinable
-    public func describeTagOption(_ input: DescribeTagOptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagOptionOutput {
+    public func describeTagOption(_ input: DescribeTagOptionInput, logger: Logger = .current) async throws -> DescribeTagOptionOutput {
         try await self.client.execute(
             operation: "DescribeTagOption", 
             path: "/", 
@@ -1658,7 +1658,7 @@ public struct ServiceCatalog: AWSService {
     @inlinable
     public func describeTagOption(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTagOptionOutput {
         let input = DescribeTagOptionInput(
             id: id
@@ -1669,7 +1669,7 @@ public struct ServiceCatalog: AWSService {
     /// Disable portfolio sharing through the Organizations service. This command will not delete your current shares, but prevents you from creating new shares throughout your organization. Current shares are not kept in sync with your organization structure if the structure changes after calling this API. Only the management account in the organization can call this API. You cannot call this API if there are active delegated administrators in the organization. Note that a delegated administrator is not authorized to invoke DisableAWSOrganizationsAccess.  If you share an Service Catalog portfolio in an organization within  Organizations, and then disable Organizations access for Service Catalog,  the portfolio access permissions will not sync with the latest changes to the organization  structure. Specifically, accounts that you removed from the organization after  disabling Service Catalog access will retain access to the previously shared portfolio.
     @Sendable
     @inlinable
-    public func disableAWSOrganizationsAccess(logger: Logger = AWSClient.loggingDisabled) async throws -> DisableAWSOrganizationsAccessOutput {
+    public func disableAWSOrganizationsAccess(logger: Logger = .current) async throws -> DisableAWSOrganizationsAccessOutput {
         try await self.client.execute(
             operation: "DisableAWSOrganizationsAccess", 
             path: "/", 
@@ -1682,7 +1682,7 @@ public struct ServiceCatalog: AWSService {
     /// Disassociates the specified budget from the specified resource.
     @Sendable
     @inlinable
-    public func disassociateBudgetFromResource(_ input: DisassociateBudgetFromResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateBudgetFromResourceOutput {
+    public func disassociateBudgetFromResource(_ input: DisassociateBudgetFromResourceInput, logger: Logger = .current) async throws -> DisassociateBudgetFromResourceOutput {
         try await self.client.execute(
             operation: "DisassociateBudgetFromResource", 
             path: "/", 
@@ -1702,7 +1702,7 @@ public struct ServiceCatalog: AWSService {
     public func disassociateBudgetFromResource(
         budgetName: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateBudgetFromResourceOutput {
         let input = DisassociateBudgetFromResourceInput(
             budgetName: budgetName, 
@@ -1714,7 +1714,7 @@ public struct ServiceCatalog: AWSService {
     /// Disassociates a previously associated principal ARN from a specified portfolio. The PrincipalType and PrincipalARN must match the  AssociatePrincipalWithPortfolio call request details. For example, to disassociate an association created with a PrincipalARN of PrincipalType IAM you must use the PrincipalType IAM when calling DisassociatePrincipalFromPortfolio.  For portfolios that have been shared with principal name sharing enabled: after disassociating a principal, share recipient accounts will no longer be able to provision products in this portfolio using a role matching the name  of the associated principal.  For more information, review associate-principal-with-portfolio  in the Amazon Web Services CLI Command Reference.   If you disassociate a principal from a portfolio, with PrincipalType as IAM, the same principal will  still have access to the portfolio if it matches one of the associated principals of type IAM_PATTERN.  To fully remove access for a principal, verify all the associated Principals of type IAM_PATTERN,  and then ensure you disassociate any IAM_PATTERN principals that match the principal  whose access you are removing.
     @Sendable
     @inlinable
-    public func disassociatePrincipalFromPortfolio(_ input: DisassociatePrincipalFromPortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociatePrincipalFromPortfolioOutput {
+    public func disassociatePrincipalFromPortfolio(_ input: DisassociatePrincipalFromPortfolioInput, logger: Logger = .current) async throws -> DisassociatePrincipalFromPortfolioOutput {
         try await self.client.execute(
             operation: "DisassociatePrincipalFromPortfolio", 
             path: "/", 
@@ -1738,7 +1738,7 @@ public struct ServiceCatalog: AWSService {
         portfolioId: String,
         principalARN: String,
         principalType: PrincipalType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociatePrincipalFromPortfolioOutput {
         let input = DisassociatePrincipalFromPortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -1752,7 +1752,7 @@ public struct ServiceCatalog: AWSService {
     /// Disassociates the specified product from the specified portfolio.  A delegated admin is authorized to invoke this command.
     @Sendable
     @inlinable
-    public func disassociateProductFromPortfolio(_ input: DisassociateProductFromPortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateProductFromPortfolioOutput {
+    public func disassociateProductFromPortfolio(_ input: DisassociateProductFromPortfolioInput, logger: Logger = .current) async throws -> DisassociateProductFromPortfolioOutput {
         try await self.client.execute(
             operation: "DisassociateProductFromPortfolio", 
             path: "/", 
@@ -1774,7 +1774,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         portfolioId: String,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateProductFromPortfolioOutput {
         let input = DisassociateProductFromPortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -1787,7 +1787,7 @@ public struct ServiceCatalog: AWSService {
     /// Disassociates the specified self-service action association from the specified provisioning artifact.
     @Sendable
     @inlinable
-    public func disassociateServiceActionFromProvisioningArtifact(_ input: DisassociateServiceActionFromProvisioningArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateServiceActionFromProvisioningArtifactOutput {
+    public func disassociateServiceActionFromProvisioningArtifact(_ input: DisassociateServiceActionFromProvisioningArtifactInput, logger: Logger = .current) async throws -> DisassociateServiceActionFromProvisioningArtifactOutput {
         try await self.client.execute(
             operation: "DisassociateServiceActionFromProvisioningArtifact", 
             path: "/", 
@@ -1813,7 +1813,7 @@ public struct ServiceCatalog: AWSService {
         productId: String,
         provisioningArtifactId: String,
         serviceActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateServiceActionFromProvisioningArtifactOutput {
         let input = DisassociateServiceActionFromProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -1828,7 +1828,7 @@ public struct ServiceCatalog: AWSService {
     /// Disassociates the specified TagOption from the specified resource.
     @Sendable
     @inlinable
-    public func disassociateTagOptionFromResource(_ input: DisassociateTagOptionFromResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateTagOptionFromResourceOutput {
+    public func disassociateTagOptionFromResource(_ input: DisassociateTagOptionFromResourceInput, logger: Logger = .current) async throws -> DisassociateTagOptionFromResourceOutput {
         try await self.client.execute(
             operation: "DisassociateTagOptionFromResource", 
             path: "/", 
@@ -1848,7 +1848,7 @@ public struct ServiceCatalog: AWSService {
     public func disassociateTagOptionFromResource(
         resourceId: String,
         tagOptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateTagOptionFromResourceOutput {
         let input = DisassociateTagOptionFromResourceInput(
             resourceId: resourceId, 
@@ -1860,7 +1860,7 @@ public struct ServiceCatalog: AWSService {
     /// Enable portfolio sharing feature through Organizations. This API will allow Service Catalog to receive updates on your organization in order to sync your shares with the current structure. This API can only be called by the management account in the organization. When you call this API, Service Catalog calls organizations:EnableAWSServiceAccess on your behalf so that your shares stay in sync with any changes in your Organizations structure. Note that a delegated administrator is not authorized to invoke EnableAWSOrganizationsAccess.  If you have previously disabled Organizations access for Service Catalog, and then  enable access again, the portfolio access permissions might not sync with the latest changes to  the organization structure. Specifically, accounts that you removed from the organization after  disabling Service Catalog access, and before you enabled access again, can retain access to the  previously shared portfolio. As a result, an account that has been removed from the organization  might still be able to create or manage Amazon Web Services resources when it is no longer  authorized to do so. Amazon Web Services is working to resolve this issue.
     @Sendable
     @inlinable
-    public func enableAWSOrganizationsAccess(logger: Logger = AWSClient.loggingDisabled) async throws -> EnableAWSOrganizationsAccessOutput {
+    public func enableAWSOrganizationsAccess(logger: Logger = .current) async throws -> EnableAWSOrganizationsAccessOutput {
         try await self.client.execute(
             operation: "EnableAWSOrganizationsAccess", 
             path: "/", 
@@ -1873,7 +1873,7 @@ public struct ServiceCatalog: AWSService {
     /// Provisions or modifies a product based on the resource changes for the specified plan.
     @Sendable
     @inlinable
-    public func executeProvisionedProductPlan(_ input: ExecuteProvisionedProductPlanInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteProvisionedProductPlanOutput {
+    public func executeProvisionedProductPlan(_ input: ExecuteProvisionedProductPlanInput, logger: Logger = .current) async throws -> ExecuteProvisionedProductPlanOutput {
         try await self.client.execute(
             operation: "ExecuteProvisionedProductPlan", 
             path: "/", 
@@ -1895,7 +1895,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         idempotencyToken: String = ExecuteProvisionedProductPlanInput.idempotencyToken(),
         planId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteProvisionedProductPlanOutput {
         let input = ExecuteProvisionedProductPlanInput(
             acceptLanguage: acceptLanguage, 
@@ -1908,7 +1908,7 @@ public struct ServiceCatalog: AWSService {
     /// Executes a self-service action against a provisioned product.
     @Sendable
     @inlinable
-    public func executeProvisionedProductServiceAction(_ input: ExecuteProvisionedProductServiceActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteProvisionedProductServiceActionOutput {
+    public func executeProvisionedProductServiceAction(_ input: ExecuteProvisionedProductServiceActionInput, logger: Logger = .current) async throws -> ExecuteProvisionedProductServiceActionOutput {
         try await self.client.execute(
             operation: "ExecuteProvisionedProductServiceAction", 
             path: "/", 
@@ -1934,7 +1934,7 @@ public struct ServiceCatalog: AWSService {
         parameters: [String: [String]]? = nil,
         provisionedProductId: String,
         serviceActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteProvisionedProductServiceActionOutput {
         let input = ExecuteProvisionedProductServiceActionInput(
             acceptLanguage: acceptLanguage, 
@@ -1949,7 +1949,7 @@ public struct ServiceCatalog: AWSService {
     /// Get the Access Status for Organizations portfolio share feature. This API can only be called by the management account in the organization or by a delegated admin.
     @Sendable
     @inlinable
-    public func getAWSOrganizationsAccessStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAWSOrganizationsAccessStatusOutput {
+    public func getAWSOrganizationsAccessStatus(logger: Logger = .current) async throws -> GetAWSOrganizationsAccessStatusOutput {
         try await self.client.execute(
             operation: "GetAWSOrganizationsAccessStatus", 
             path: "/", 
@@ -1962,7 +1962,7 @@ public struct ServiceCatalog: AWSService {
     /// This API takes either a ProvisonedProductId or a ProvisionedProductName, along with a list of one or more output keys, and responds with the key/value pairs of those outputs.
     @Sendable
     @inlinable
-    public func getProvisionedProductOutputs(_ input: GetProvisionedProductOutputsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProvisionedProductOutputsOutput {
+    public func getProvisionedProductOutputs(_ input: GetProvisionedProductOutputsInput, logger: Logger = .current) async throws -> GetProvisionedProductOutputsOutput {
         try await self.client.execute(
             operation: "GetProvisionedProductOutputs", 
             path: "/", 
@@ -1990,7 +1990,7 @@ public struct ServiceCatalog: AWSService {
         pageToken: String? = nil,
         provisionedProductId: String? = nil,
         provisionedProductName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProvisionedProductOutputsOutput {
         let input = GetProvisionedProductOutputsInput(
             acceptLanguage: acceptLanguage, 
@@ -2006,7 +2006,7 @@ public struct ServiceCatalog: AWSService {
     ///  Requests the import of a resource as an Service Catalog provisioned product  that is associated to an Service Catalog product and provisioning artifact.  Once imported, all supported governance actions are supported on the provisioned product.   Resource import only supports CloudFormation stack ARNs. CloudFormation StackSets, and non-root nested stacks, are not supported.   The CloudFormation stack must have one  of the following statuses  to be imported: CREATE_COMPLETE, UPDATE_COMPLETE,  UPDATE_ROLLBACK_COMPLETE, IMPORT_COMPLETE, and  IMPORT_ROLLBACK_COMPLETE.   Import of the resource requires that the CloudFormation stack template matches  the associated Service Catalog product provisioning artifact.    When you import an existing CloudFormation stack  into a portfolio, Service Catalog does not apply the product's associated constraints  during the import process. Service Catalog applies the constraints  after you call UpdateProvisionedProduct for the provisioned product.    The user or role that performs this operation must have the cloudformation:GetTemplate  and cloudformation:DescribeStacks IAM policy permissions.  You can only import one provisioned product at a time. The product's CloudFormation stack must have the  IMPORT_COMPLETE status before you import another.
     @Sendable
     @inlinable
-    public func importAsProvisionedProduct(_ input: ImportAsProvisionedProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportAsProvisionedProductOutput {
+    public func importAsProvisionedProduct(_ input: ImportAsProvisionedProductInput, logger: Logger = .current) async throws -> ImportAsProvisionedProductOutput {
         try await self.client.execute(
             operation: "ImportAsProvisionedProduct", 
             path: "/", 
@@ -2034,7 +2034,7 @@ public struct ServiceCatalog: AWSService {
         productId: String,
         provisionedProductName: String,
         provisioningArtifactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportAsProvisionedProductOutput {
         let input = ImportAsProvisionedProductInput(
             acceptLanguage: acceptLanguage, 
@@ -2050,7 +2050,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists all imported portfolios for which account-to-account shares were accepted by this account. By specifying the PortfolioShareType, you can list portfolios for which organizational shares were accepted by this account.
     @Sendable
     @inlinable
-    public func listAcceptedPortfolioShares(_ input: ListAcceptedPortfolioSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAcceptedPortfolioSharesOutput {
+    public func listAcceptedPortfolioShares(_ input: ListAcceptedPortfolioSharesInput, logger: Logger = .current) async throws -> ListAcceptedPortfolioSharesOutput {
         try await self.client.execute(
             operation: "ListAcceptedPortfolioShares", 
             path: "/", 
@@ -2074,7 +2074,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         portfolioShareType: PortfolioShareType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAcceptedPortfolioSharesOutput {
         let input = ListAcceptedPortfolioSharesInput(
             acceptLanguage: acceptLanguage, 
@@ -2088,7 +2088,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists all the budgets associated to the specified resource.
     @Sendable
     @inlinable
-    public func listBudgetsForResource(_ input: ListBudgetsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBudgetsForResourceOutput {
+    public func listBudgetsForResource(_ input: ListBudgetsForResourceInput, logger: Logger = .current) async throws -> ListBudgetsForResourceOutput {
         try await self.client.execute(
             operation: "ListBudgetsForResource", 
             path: "/", 
@@ -2112,7 +2112,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBudgetsForResourceOutput {
         let input = ListBudgetsForResourceInput(
             acceptLanguage: acceptLanguage, 
@@ -2126,7 +2126,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists the constraints for the specified portfolio and product.
     @Sendable
     @inlinable
-    public func listConstraintsForPortfolio(_ input: ListConstraintsForPortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConstraintsForPortfolioOutput {
+    public func listConstraintsForPortfolio(_ input: ListConstraintsForPortfolioInput, logger: Logger = .current) async throws -> ListConstraintsForPortfolioOutput {
         try await self.client.execute(
             operation: "ListConstraintsForPortfolio", 
             path: "/", 
@@ -2152,7 +2152,7 @@ public struct ServiceCatalog: AWSService {
         pageToken: String? = nil,
         portfolioId: String,
         productId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConstraintsForPortfolioOutput {
         let input = ListConstraintsForPortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -2167,7 +2167,7 @@ public struct ServiceCatalog: AWSService {
     ///  Lists the paths  to the specified product.  A path describes how the user gets access  to a specified product and is necessary  when provisioning a product.  A path also determines the constraints  that are put on a product.  A path is dependent  on a specific product, porfolio, and principal.    When provisioning a product  that's been added  to a portfolio,  you must grant your user, group, or role access  to the portfolio.  For more information,  see Granting users access  in the Service Catalog User Guide.
     @Sendable
     @inlinable
-    public func listLaunchPaths(_ input: ListLaunchPathsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLaunchPathsOutput {
+    public func listLaunchPaths(_ input: ListLaunchPathsInput, logger: Logger = .current) async throws -> ListLaunchPathsOutput {
         try await self.client.execute(
             operation: "ListLaunchPaths", 
             path: "/", 
@@ -2191,7 +2191,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLaunchPathsOutput {
         let input = ListLaunchPathsInput(
             acceptLanguage: acceptLanguage, 
@@ -2205,7 +2205,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists the organization nodes that have access to the specified portfolio. This API can only be called by the management account in the organization or by a delegated admin. If a delegated admin is de-registered, they can no longer perform this operation.
     @Sendable
     @inlinable
-    public func listOrganizationPortfolioAccess(_ input: ListOrganizationPortfolioAccessInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationPortfolioAccessOutput {
+    public func listOrganizationPortfolioAccess(_ input: ListOrganizationPortfolioAccessInput, logger: Logger = .current) async throws -> ListOrganizationPortfolioAccessOutput {
         try await self.client.execute(
             operation: "ListOrganizationPortfolioAccess", 
             path: "/", 
@@ -2231,7 +2231,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         portfolioId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationPortfolioAccessOutput {
         let input = ListOrganizationPortfolioAccessInput(
             acceptLanguage: acceptLanguage, 
@@ -2246,7 +2246,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists the account IDs that have access to the specified portfolio. A delegated admin can list the accounts that have access to the shared portfolio. Note that if a delegated admin is de-registered, they can no longer perform this operation.
     @Sendable
     @inlinable
-    public func listPortfolioAccess(_ input: ListPortfolioAccessInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPortfolioAccessOutput {
+    public func listPortfolioAccess(_ input: ListPortfolioAccessInput, logger: Logger = .current) async throws -> ListPortfolioAccessOutput {
         try await self.client.execute(
             operation: "ListPortfolioAccess", 
             path: "/", 
@@ -2272,7 +2272,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         portfolioId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPortfolioAccessOutput {
         let input = ListPortfolioAccessInput(
             acceptLanguage: acceptLanguage, 
@@ -2287,7 +2287,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists all portfolios in the catalog.
     @Sendable
     @inlinable
-    public func listPortfolios(_ input: ListPortfoliosInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPortfoliosOutput {
+    public func listPortfolios(_ input: ListPortfoliosInput, logger: Logger = .current) async throws -> ListPortfoliosOutput {
         try await self.client.execute(
             operation: "ListPortfolios", 
             path: "/", 
@@ -2309,7 +2309,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPortfoliosOutput {
         let input = ListPortfoliosInput(
             acceptLanguage: acceptLanguage, 
@@ -2322,7 +2322,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists all portfolios that the specified product is associated with.
     @Sendable
     @inlinable
-    public func listPortfoliosForProduct(_ input: ListPortfoliosForProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPortfoliosForProductOutput {
+    public func listPortfoliosForProduct(_ input: ListPortfoliosForProductInput, logger: Logger = .current) async throws -> ListPortfoliosForProductOutput {
         try await self.client.execute(
             operation: "ListPortfoliosForProduct", 
             path: "/", 
@@ -2346,7 +2346,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPortfoliosForProductOutput {
         let input = ListPortfoliosForProductInput(
             acceptLanguage: acceptLanguage, 
@@ -2360,7 +2360,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists all PrincipalARNs and corresponding PrincipalTypes associated with the specified portfolio.
     @Sendable
     @inlinable
-    public func listPrincipalsForPortfolio(_ input: ListPrincipalsForPortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrincipalsForPortfolioOutput {
+    public func listPrincipalsForPortfolio(_ input: ListPrincipalsForPortfolioInput, logger: Logger = .current) async throws -> ListPrincipalsForPortfolioOutput {
         try await self.client.execute(
             operation: "ListPrincipalsForPortfolio", 
             path: "/", 
@@ -2384,7 +2384,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         portfolioId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPrincipalsForPortfolioOutput {
         let input = ListPrincipalsForPortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -2398,7 +2398,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists the plans for the specified provisioned product or all plans to which the user has access.
     @Sendable
     @inlinable
-    public func listProvisionedProductPlans(_ input: ListProvisionedProductPlansInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProvisionedProductPlansOutput {
+    public func listProvisionedProductPlans(_ input: ListProvisionedProductPlansInput, logger: Logger = .current) async throws -> ListProvisionedProductPlansOutput {
         try await self.client.execute(
             operation: "ListProvisionedProductPlans", 
             path: "/", 
@@ -2424,7 +2424,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         provisionProductId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProvisionedProductPlansOutput {
         let input = ListProvisionedProductPlansInput(
             acceptLanguage: acceptLanguage, 
@@ -2439,7 +2439,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists all provisioning artifacts (also known as versions) for the specified product.
     @Sendable
     @inlinable
-    public func listProvisioningArtifacts(_ input: ListProvisioningArtifactsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProvisioningArtifactsOutput {
+    public func listProvisioningArtifacts(_ input: ListProvisioningArtifactsInput, logger: Logger = .current) async throws -> ListProvisioningArtifactsOutput {
         try await self.client.execute(
             operation: "ListProvisioningArtifacts", 
             path: "/", 
@@ -2459,7 +2459,7 @@ public struct ServiceCatalog: AWSService {
     public func listProvisioningArtifacts(
         acceptLanguage: String? = nil,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProvisioningArtifactsOutput {
         let input = ListProvisioningArtifactsInput(
             acceptLanguage: acceptLanguage, 
@@ -2471,7 +2471,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists all provisioning artifacts (also known as versions) for the specified self-service action.
     @Sendable
     @inlinable
-    public func listProvisioningArtifactsForServiceAction(_ input: ListProvisioningArtifactsForServiceActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProvisioningArtifactsForServiceActionOutput {
+    public func listProvisioningArtifactsForServiceAction(_ input: ListProvisioningArtifactsForServiceActionInput, logger: Logger = .current) async throws -> ListProvisioningArtifactsForServiceActionOutput {
         try await self.client.execute(
             operation: "ListProvisioningArtifactsForServiceAction", 
             path: "/", 
@@ -2495,7 +2495,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         serviceActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProvisioningArtifactsForServiceActionOutput {
         let input = ListProvisioningArtifactsForServiceActionInput(
             acceptLanguage: acceptLanguage, 
@@ -2509,7 +2509,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists the specified requests or all performed requests.
     @Sendable
     @inlinable
-    public func listRecordHistory(_ input: ListRecordHistoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecordHistoryOutput {
+    public func listRecordHistory(_ input: ListRecordHistoryInput, logger: Logger = .current) async throws -> ListRecordHistoryOutput {
         try await self.client.execute(
             operation: "ListRecordHistory", 
             path: "/", 
@@ -2535,7 +2535,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         searchFilter: ListRecordHistorySearchFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecordHistoryOutput {
         let input = ListRecordHistoryInput(
             acceptLanguage: acceptLanguage, 
@@ -2550,7 +2550,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists the resources associated with the specified TagOption.
     @Sendable
     @inlinable
-    public func listResourcesForTagOption(_ input: ListResourcesForTagOptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesForTagOptionOutput {
+    public func listResourcesForTagOption(_ input: ListResourcesForTagOptionInput, logger: Logger = .current) async throws -> ListResourcesForTagOptionOutput {
         try await self.client.execute(
             operation: "ListResourcesForTagOption", 
             path: "/", 
@@ -2574,7 +2574,7 @@ public struct ServiceCatalog: AWSService {
         pageToken: String? = nil,
         resourceType: String? = nil,
         tagOptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcesForTagOptionOutput {
         let input = ListResourcesForTagOptionInput(
             pageSize: pageSize, 
@@ -2588,7 +2588,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists all self-service actions.
     @Sendable
     @inlinable
-    public func listServiceActions(_ input: ListServiceActionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceActionsOutput {
+    public func listServiceActions(_ input: ListServiceActionsInput, logger: Logger = .current) async throws -> ListServiceActionsOutput {
         try await self.client.execute(
             operation: "ListServiceActions", 
             path: "/", 
@@ -2610,7 +2610,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceActionsOutput {
         let input = ListServiceActionsInput(
             acceptLanguage: acceptLanguage, 
@@ -2623,7 +2623,7 @@ public struct ServiceCatalog: AWSService {
     /// Returns a paginated list of self-service actions associated with the specified Product ID and Provisioning Artifact ID.
     @Sendable
     @inlinable
-    public func listServiceActionsForProvisioningArtifact(_ input: ListServiceActionsForProvisioningArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceActionsForProvisioningArtifactOutput {
+    public func listServiceActionsForProvisioningArtifact(_ input: ListServiceActionsForProvisioningArtifactInput, logger: Logger = .current) async throws -> ListServiceActionsForProvisioningArtifactOutput {
         try await self.client.execute(
             operation: "ListServiceActionsForProvisioningArtifact", 
             path: "/", 
@@ -2649,7 +2649,7 @@ public struct ServiceCatalog: AWSService {
         pageToken: String? = nil,
         productId: String,
         provisioningArtifactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceActionsForProvisioningArtifactOutput {
         let input = ListServiceActionsForProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -2664,7 +2664,7 @@ public struct ServiceCatalog: AWSService {
     /// Returns summary information about stack instances that are associated with the specified CFN_STACKSET type provisioned product. You can filter for stack instances that are associated with a specific Amazon Web Services account name or Region.
     @Sendable
     @inlinable
-    public func listStackInstancesForProvisionedProduct(_ input: ListStackInstancesForProvisionedProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackInstancesForProvisionedProductOutput {
+    public func listStackInstancesForProvisionedProduct(_ input: ListStackInstancesForProvisionedProductInput, logger: Logger = .current) async throws -> ListStackInstancesForProvisionedProductOutput {
         try await self.client.execute(
             operation: "ListStackInstancesForProvisionedProduct", 
             path: "/", 
@@ -2688,7 +2688,7 @@ public struct ServiceCatalog: AWSService {
         pageSize: Int? = nil,
         pageToken: String? = nil,
         provisionedProductId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStackInstancesForProvisionedProductOutput {
         let input = ListStackInstancesForProvisionedProductInput(
             acceptLanguage: acceptLanguage, 
@@ -2702,7 +2702,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists the specified TagOptions or all TagOptions.
     @Sendable
     @inlinable
-    public func listTagOptions(_ input: ListTagOptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagOptionsOutput {
+    public func listTagOptions(_ input: ListTagOptionsInput, logger: Logger = .current) async throws -> ListTagOptionsOutput {
         try await self.client.execute(
             operation: "ListTagOptions", 
             path: "/", 
@@ -2724,7 +2724,7 @@ public struct ServiceCatalog: AWSService {
         filters: ListTagOptionsFilters? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagOptionsOutput {
         let input = ListTagOptionsInput(
             filters: filters, 
@@ -2737,7 +2737,7 @@ public struct ServiceCatalog: AWSService {
     ///  Notifies the result  of the provisioning engine execution.
     @Sendable
     @inlinable
-    public func notifyProvisionProductEngineWorkflowResult(_ input: NotifyProvisionProductEngineWorkflowResultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> NotifyProvisionProductEngineWorkflowResultOutput {
+    public func notifyProvisionProductEngineWorkflowResult(_ input: NotifyProvisionProductEngineWorkflowResultInput, logger: Logger = .current) async throws -> NotifyProvisionProductEngineWorkflowResultOutput {
         try await self.client.execute(
             operation: "NotifyProvisionProductEngineWorkflowResult", 
             path: "/", 
@@ -2767,7 +2767,7 @@ public struct ServiceCatalog: AWSService {
         resourceIdentifier: EngineWorkflowResourceIdentifier? = nil,
         status: EngineWorkflowStatus,
         workflowToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotifyProvisionProductEngineWorkflowResultOutput {
         let input = NotifyProvisionProductEngineWorkflowResultInput(
             failureReason: failureReason, 
@@ -2784,7 +2784,7 @@ public struct ServiceCatalog: AWSService {
     ///  Notifies the result  of the terminate engine execution.
     @Sendable
     @inlinable
-    public func notifyTerminateProvisionedProductEngineWorkflowResult(_ input: NotifyTerminateProvisionedProductEngineWorkflowResultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> NotifyTerminateProvisionedProductEngineWorkflowResultOutput {
+    public func notifyTerminateProvisionedProductEngineWorkflowResult(_ input: NotifyTerminateProvisionedProductEngineWorkflowResultInput, logger: Logger = .current) async throws -> NotifyTerminateProvisionedProductEngineWorkflowResultOutput {
         try await self.client.execute(
             operation: "NotifyTerminateProvisionedProductEngineWorkflowResult", 
             path: "/", 
@@ -2810,7 +2810,7 @@ public struct ServiceCatalog: AWSService {
         recordId: String,
         status: EngineWorkflowStatus,
         workflowToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotifyTerminateProvisionedProductEngineWorkflowResultOutput {
         let input = NotifyTerminateProvisionedProductEngineWorkflowResultInput(
             failureReason: failureReason, 
@@ -2825,7 +2825,7 @@ public struct ServiceCatalog: AWSService {
     ///  Notifies the result  of the update engine execution.
     @Sendable
     @inlinable
-    public func notifyUpdateProvisionedProductEngineWorkflowResult(_ input: NotifyUpdateProvisionedProductEngineWorkflowResultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> NotifyUpdateProvisionedProductEngineWorkflowResultOutput {
+    public func notifyUpdateProvisionedProductEngineWorkflowResult(_ input: NotifyUpdateProvisionedProductEngineWorkflowResultInput, logger: Logger = .current) async throws -> NotifyUpdateProvisionedProductEngineWorkflowResultOutput {
         try await self.client.execute(
             operation: "NotifyUpdateProvisionedProductEngineWorkflowResult", 
             path: "/", 
@@ -2853,7 +2853,7 @@ public struct ServiceCatalog: AWSService {
         recordId: String,
         status: EngineWorkflowStatus,
         workflowToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotifyUpdateProvisionedProductEngineWorkflowResultOutput {
         let input = NotifyUpdateProvisionedProductEngineWorkflowResultInput(
             failureReason: failureReason, 
@@ -2869,7 +2869,7 @@ public struct ServiceCatalog: AWSService {
     ///  Provisions the specified product.   A provisioned product is a resourced instance  of a product.  For example,  provisioning a product  that's based  on an CloudFormation template  launches an CloudFormation stack and its underlying resources. You can check the status  of this request  using DescribeRecord.   If the request contains a tag key  with an empty list  of values,  there's a tag conflict  for that key.  Don't include conflicted keys  as tags,  or this will cause the error "Parameter validation failed: Missing required parameter in Tags[N]:Value".    When provisioning a product  that's been added  to a portfolio,  you must grant your user, group, or role access  to the portfolio.  For more information,  see Granting users access  in the Service Catalog User Guide.
     @Sendable
     @inlinable
-    public func provisionProduct(_ input: ProvisionProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ProvisionProductOutput {
+    public func provisionProduct(_ input: ProvisionProductInput, logger: Logger = .current) async throws -> ProvisionProductOutput {
         try await self.client.execute(
             operation: "ProvisionProduct", 
             path: "/", 
@@ -2911,7 +2911,7 @@ public struct ServiceCatalog: AWSService {
         provisioningPreferences: ProvisioningPreferences? = nil,
         provisionToken: String = ProvisionProductInput.idempotencyToken(),
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProvisionProductOutput {
         let input = ProvisionProductInput(
             acceptLanguage: acceptLanguage, 
@@ -2934,7 +2934,7 @@ public struct ServiceCatalog: AWSService {
     /// Rejects an offer to share the specified portfolio.
     @Sendable
     @inlinable
-    public func rejectPortfolioShare(_ input: RejectPortfolioShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectPortfolioShareOutput {
+    public func rejectPortfolioShare(_ input: RejectPortfolioShareInput, logger: Logger = .current) async throws -> RejectPortfolioShareOutput {
         try await self.client.execute(
             operation: "RejectPortfolioShare", 
             path: "/", 
@@ -2956,7 +2956,7 @@ public struct ServiceCatalog: AWSService {
         acceptLanguage: String? = nil,
         portfolioId: String,
         portfolioShareType: PortfolioShareType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectPortfolioShareOutput {
         let input = RejectPortfolioShareInput(
             acceptLanguage: acceptLanguage, 
@@ -2969,7 +2969,7 @@ public struct ServiceCatalog: AWSService {
     /// Lists the provisioned products that are available (not terminated). To use additional filtering, see SearchProvisionedProducts.
     @Sendable
     @inlinable
-    public func scanProvisionedProducts(_ input: ScanProvisionedProductsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ScanProvisionedProductsOutput {
+    public func scanProvisionedProducts(_ input: ScanProvisionedProductsInput, logger: Logger = .current) async throws -> ScanProvisionedProductsOutput {
         try await self.client.execute(
             operation: "ScanProvisionedProducts", 
             path: "/", 
@@ -2993,7 +2993,7 @@ public struct ServiceCatalog: AWSService {
         accessLevelFilter: AccessLevelFilter? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ScanProvisionedProductsOutput {
         let input = ScanProvisionedProductsInput(
             acceptLanguage: acceptLanguage, 
@@ -3007,7 +3007,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the products to which the caller has access.
     @Sendable
     @inlinable
-    public func searchProducts(_ input: SearchProductsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchProductsOutput {
+    public func searchProducts(_ input: SearchProductsInput, logger: Logger = .current) async throws -> SearchProductsOutput {
         try await self.client.execute(
             operation: "SearchProducts", 
             path: "/", 
@@ -3035,7 +3035,7 @@ public struct ServiceCatalog: AWSService {
         pageToken: String? = nil,
         sortBy: ProductViewSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchProductsOutput {
         let input = SearchProductsInput(
             acceptLanguage: acceptLanguage, 
@@ -3051,7 +3051,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the products for the specified portfolio or all products.
     @Sendable
     @inlinable
-    public func searchProductsAsAdmin(_ input: SearchProductsAsAdminInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchProductsAsAdminOutput {
+    public func searchProductsAsAdmin(_ input: SearchProductsAsAdminInput, logger: Logger = .current) async throws -> SearchProductsAsAdminOutput {
         try await self.client.execute(
             operation: "SearchProductsAsAdmin", 
             path: "/", 
@@ -3083,7 +3083,7 @@ public struct ServiceCatalog: AWSService {
         productSource: ProductSource? = nil,
         sortBy: ProductViewSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchProductsAsAdminOutput {
         let input = SearchProductsAsAdminInput(
             acceptLanguage: acceptLanguage, 
@@ -3101,7 +3101,7 @@ public struct ServiceCatalog: AWSService {
     /// Gets information about the provisioned products that meet the specified criteria.
     @Sendable
     @inlinable
-    public func searchProvisionedProducts(_ input: SearchProvisionedProductsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchProvisionedProductsOutput {
+    public func searchProvisionedProducts(_ input: SearchProvisionedProductsInput, logger: Logger = .current) async throws -> SearchProvisionedProductsOutput {
         try await self.client.execute(
             operation: "SearchProvisionedProducts", 
             path: "/", 
@@ -3131,7 +3131,7 @@ public struct ServiceCatalog: AWSService {
         pageToken: String? = nil,
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchProvisionedProductsOutput {
         let input = SearchProvisionedProductsInput(
             acceptLanguage: acceptLanguage, 
@@ -3148,7 +3148,7 @@ public struct ServiceCatalog: AWSService {
     /// Terminates the specified provisioned product. This operation does not delete any records associated with the provisioned product. You can check the status of this request using DescribeRecord.
     @Sendable
     @inlinable
-    public func terminateProvisionedProduct(_ input: TerminateProvisionedProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateProvisionedProductOutput {
+    public func terminateProvisionedProduct(_ input: TerminateProvisionedProductInput, logger: Logger = .current) async throws -> TerminateProvisionedProductOutput {
         try await self.client.execute(
             operation: "TerminateProvisionedProduct", 
             path: "/", 
@@ -3176,7 +3176,7 @@ public struct ServiceCatalog: AWSService {
         provisionedProductName: String? = nil,
         retainPhysicalResources: Bool? = nil,
         terminateToken: String = TerminateProvisionedProductInput.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateProvisionedProductOutput {
         let input = TerminateProvisionedProductInput(
             acceptLanguage: acceptLanguage, 
@@ -3192,7 +3192,7 @@ public struct ServiceCatalog: AWSService {
     /// Updates the specified constraint.
     @Sendable
     @inlinable
-    public func updateConstraint(_ input: UpdateConstraintInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConstraintOutput {
+    public func updateConstraint(_ input: UpdateConstraintInput, logger: Logger = .current) async throws -> UpdateConstraintOutput {
         try await self.client.execute(
             operation: "UpdateConstraint", 
             path: "/", 
@@ -3216,7 +3216,7 @@ public struct ServiceCatalog: AWSService {
         description: String? = nil,
         id: String,
         parameters: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConstraintOutput {
         let input = UpdateConstraintInput(
             acceptLanguage: acceptLanguage, 
@@ -3230,7 +3230,7 @@ public struct ServiceCatalog: AWSService {
     /// Updates the specified portfolio. You cannot update a product that was shared with you.
     @Sendable
     @inlinable
-    public func updatePortfolio(_ input: UpdatePortfolioInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePortfolioOutput {
+    public func updatePortfolio(_ input: UpdatePortfolioInput, logger: Logger = .current) async throws -> UpdatePortfolioOutput {
         try await self.client.execute(
             operation: "UpdatePortfolio", 
             path: "/", 
@@ -3260,7 +3260,7 @@ public struct ServiceCatalog: AWSService {
         id: String,
         providerName: String? = nil,
         removeTags: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePortfolioOutput {
         let input = UpdatePortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -3277,7 +3277,7 @@ public struct ServiceCatalog: AWSService {
     /// Updates the specified portfolio share. You can use this API to enable or disable TagOptions sharing  or Principal sharing for an existing portfolio share.  The portfolio share cannot be updated if the CreatePortfolioShare operation is IN_PROGRESS, as the share is not available to recipient entities.  In this case, you must wait for the portfolio share to be completed. You must provide the accountId or organization node in the input, but not both. If the portfolio is shared to both an external account and an organization node, and both shares need to be updated, you must invoke UpdatePortfolioShare separately for each share type.  This API cannot be used for removing the portfolio share. You must use DeletePortfolioShare API for that action.   When you associate a principal with portfolio, a potential privilege escalation path may occur when that portfolio is  then shared with other accounts. For a user in a recipient account who is not an Service Catalog Admin,  but still has the ability to create Principals (Users/Groups/Roles), that user could create a role that matches a principal  name association for the portfolio. Although this user may not know which principal names are associated through  Service Catalog, they may be able to guess the user. If this potential escalation path is a concern, then  Service Catalog recommends using PrincipalType as IAM. With this configuration,  the PrincipalARN must already exist in the recipient account before it can be associated.
     @Sendable
     @inlinable
-    public func updatePortfolioShare(_ input: UpdatePortfolioShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePortfolioShareOutput {
+    public func updatePortfolioShare(_ input: UpdatePortfolioShareInput, logger: Logger = .current) async throws -> UpdatePortfolioShareOutput {
         try await self.client.execute(
             operation: "UpdatePortfolioShare", 
             path: "/", 
@@ -3305,7 +3305,7 @@ public struct ServiceCatalog: AWSService {
         portfolioId: String,
         sharePrincipals: Bool? = nil,
         shareTagOptions: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePortfolioShareOutput {
         let input = UpdatePortfolioShareInput(
             acceptLanguage: acceptLanguage, 
@@ -3321,7 +3321,7 @@ public struct ServiceCatalog: AWSService {
     /// Updates the specified product.
     @Sendable
     @inlinable
-    public func updateProduct(_ input: UpdateProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProductOutput {
+    public func updateProduct(_ input: UpdateProductInput, logger: Logger = .current) async throws -> UpdateProductOutput {
         try await self.client.execute(
             operation: "UpdateProduct", 
             path: "/", 
@@ -3361,7 +3361,7 @@ public struct ServiceCatalog: AWSService {
         supportDescription: String? = nil,
         supportEmail: String? = nil,
         supportUrl: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProductOutput {
         let input = UpdateProductInput(
             acceptLanguage: acceptLanguage, 
@@ -3383,7 +3383,7 @@ public struct ServiceCatalog: AWSService {
     /// Requests updates to the configuration of the specified provisioned product. If there are tags associated with the object, they cannot be updated or added. Depending on the specific updates requested, this operation can update with no interruption, with some interruption, or replace the provisioned product entirely. You can check the status of this request using DescribeRecord.
     @Sendable
     @inlinable
-    public func updateProvisionedProduct(_ input: UpdateProvisionedProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProvisionedProductOutput {
+    public func updateProvisionedProduct(_ input: UpdateProvisionedProductInput, logger: Logger = .current) async throws -> UpdateProvisionedProductOutput {
         try await self.client.execute(
             operation: "UpdateProvisionedProduct", 
             path: "/", 
@@ -3425,7 +3425,7 @@ public struct ServiceCatalog: AWSService {
         provisioningPreferences: UpdateProvisioningPreferences? = nil,
         tags: [Tag]? = nil,
         updateToken: String = UpdateProvisionedProductInput.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProvisionedProductOutput {
         let input = UpdateProvisionedProductInput(
             acceptLanguage: acceptLanguage, 
@@ -3448,7 +3448,7 @@ public struct ServiceCatalog: AWSService {
     /// Requests updates to the properties of the specified provisioned product.
     @Sendable
     @inlinable
-    public func updateProvisionedProductProperties(_ input: UpdateProvisionedProductPropertiesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProvisionedProductPropertiesOutput {
+    public func updateProvisionedProductProperties(_ input: UpdateProvisionedProductPropertiesInput, logger: Logger = .current) async throws -> UpdateProvisionedProductPropertiesOutput {
         try await self.client.execute(
             operation: "UpdateProvisionedProductProperties", 
             path: "/", 
@@ -3472,7 +3472,7 @@ public struct ServiceCatalog: AWSService {
         idempotencyToken: String = UpdateProvisionedProductPropertiesInput.idempotencyToken(),
         provisionedProductId: String,
         provisionedProductProperties: [PropertyKey: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProvisionedProductPropertiesOutput {
         let input = UpdateProvisionedProductPropertiesInput(
             acceptLanguage: acceptLanguage, 
@@ -3486,7 +3486,7 @@ public struct ServiceCatalog: AWSService {
     /// Updates the specified provisioning artifact (also known as a version) for the specified product. You cannot update a provisioning artifact for a product that was shared with you.
     @Sendable
     @inlinable
-    public func updateProvisioningArtifact(_ input: UpdateProvisioningArtifactInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProvisioningArtifactOutput {
+    public func updateProvisioningArtifact(_ input: UpdateProvisioningArtifactInput, logger: Logger = .current) async throws -> UpdateProvisioningArtifactOutput {
         try await self.client.execute(
             operation: "UpdateProvisioningArtifact", 
             path: "/", 
@@ -3516,7 +3516,7 @@ public struct ServiceCatalog: AWSService {
         name: String? = nil,
         productId: String,
         provisioningArtifactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProvisioningArtifactOutput {
         let input = UpdateProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -3533,7 +3533,7 @@ public struct ServiceCatalog: AWSService {
     /// Updates a self-service action.
     @Sendable
     @inlinable
-    public func updateServiceAction(_ input: UpdateServiceActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceActionOutput {
+    public func updateServiceAction(_ input: UpdateServiceActionInput, logger: Logger = .current) async throws -> UpdateServiceActionOutput {
         try await self.client.execute(
             operation: "UpdateServiceAction", 
             path: "/", 
@@ -3559,7 +3559,7 @@ public struct ServiceCatalog: AWSService {
         description: String? = nil,
         id: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceActionOutput {
         let input = UpdateServiceActionInput(
             acceptLanguage: acceptLanguage, 
@@ -3574,7 +3574,7 @@ public struct ServiceCatalog: AWSService {
     /// Updates the specified TagOption.
     @Sendable
     @inlinable
-    public func updateTagOption(_ input: UpdateTagOptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTagOptionOutput {
+    public func updateTagOption(_ input: UpdateTagOptionInput, logger: Logger = .current) async throws -> UpdateTagOptionOutput {
         try await self.client.execute(
             operation: "UpdateTagOption", 
             path: "/", 
@@ -3596,7 +3596,7 @@ public struct ServiceCatalog: AWSService {
         active: Bool? = nil,
         id: String,
         value: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTagOptionOutput {
         let input = UpdateTagOptionInput(
             active: active, 
@@ -3628,7 +3628,7 @@ extension ServiceCatalog {
     @inlinable
     public func describePortfolioSharesPaginator(
         _ input: DescribePortfolioSharesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribePortfolioSharesInput, DescribePortfolioSharesOutput> {
         return .init(
             input: input,
@@ -3650,7 +3650,7 @@ extension ServiceCatalog {
         pageSize: Int? = nil,
         portfolioId: String,
         type: DescribePortfolioShareType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribePortfolioSharesInput, DescribePortfolioSharesOutput> {
         let input = DescribePortfolioSharesInput(
             pageSize: pageSize, 
@@ -3668,7 +3668,7 @@ extension ServiceCatalog {
     @inlinable
     public func getProvisionedProductOutputsPaginator(
         _ input: GetProvisionedProductOutputsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetProvisionedProductOutputsInput, GetProvisionedProductOutputsOutput> {
         return .init(
             input: input,
@@ -3694,7 +3694,7 @@ extension ServiceCatalog {
         pageSize: Int? = nil,
         provisionedProductId: String? = nil,
         provisionedProductName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetProvisionedProductOutputsInput, GetProvisionedProductOutputsOutput> {
         let input = GetProvisionedProductOutputsInput(
             acceptLanguage: acceptLanguage, 
@@ -3714,7 +3714,7 @@ extension ServiceCatalog {
     @inlinable
     public func listAcceptedPortfolioSharesPaginator(
         _ input: ListAcceptedPortfolioSharesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAcceptedPortfolioSharesInput, ListAcceptedPortfolioSharesOutput> {
         return .init(
             input: input,
@@ -3736,7 +3736,7 @@ extension ServiceCatalog {
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
         portfolioShareType: PortfolioShareType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAcceptedPortfolioSharesInput, ListAcceptedPortfolioSharesOutput> {
         let input = ListAcceptedPortfolioSharesInput(
             acceptLanguage: acceptLanguage, 
@@ -3754,7 +3754,7 @@ extension ServiceCatalog {
     @inlinable
     public func listBudgetsForResourcePaginator(
         _ input: ListBudgetsForResourceInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBudgetsForResourceInput, ListBudgetsForResourceOutput> {
         return .init(
             input: input,
@@ -3776,7 +3776,7 @@ extension ServiceCatalog {
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBudgetsForResourceInput, ListBudgetsForResourceOutput> {
         let input = ListBudgetsForResourceInput(
             acceptLanguage: acceptLanguage, 
@@ -3794,7 +3794,7 @@ extension ServiceCatalog {
     @inlinable
     public func listConstraintsForPortfolioPaginator(
         _ input: ListConstraintsForPortfolioInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConstraintsForPortfolioInput, ListConstraintsForPortfolioOutput> {
         return .init(
             input: input,
@@ -3818,7 +3818,7 @@ extension ServiceCatalog {
         pageSize: Int? = nil,
         portfolioId: String,
         productId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConstraintsForPortfolioInput, ListConstraintsForPortfolioOutput> {
         let input = ListConstraintsForPortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -3837,7 +3837,7 @@ extension ServiceCatalog {
     @inlinable
     public func listLaunchPathsPaginator(
         _ input: ListLaunchPathsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLaunchPathsInput, ListLaunchPathsOutput> {
         return .init(
             input: input,
@@ -3859,7 +3859,7 @@ extension ServiceCatalog {
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLaunchPathsInput, ListLaunchPathsOutput> {
         let input = ListLaunchPathsInput(
             acceptLanguage: acceptLanguage, 
@@ -3877,7 +3877,7 @@ extension ServiceCatalog {
     @inlinable
     public func listOrganizationPortfolioAccessPaginator(
         _ input: ListOrganizationPortfolioAccessInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationPortfolioAccessInput, ListOrganizationPortfolioAccessOutput> {
         return .init(
             input: input,
@@ -3901,7 +3901,7 @@ extension ServiceCatalog {
         organizationNodeType: OrganizationNodeType,
         pageSize: Int? = nil,
         portfolioId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationPortfolioAccessInput, ListOrganizationPortfolioAccessOutput> {
         let input = ListOrganizationPortfolioAccessInput(
             acceptLanguage: acceptLanguage, 
@@ -3920,7 +3920,7 @@ extension ServiceCatalog {
     @inlinable
     public func listPortfolioAccessPaginator(
         _ input: ListPortfolioAccessInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPortfolioAccessInput, ListPortfolioAccessOutput> {
         return .init(
             input: input,
@@ -3944,7 +3944,7 @@ extension ServiceCatalog {
         organizationParentId: String? = nil,
         pageSize: Int? = nil,
         portfolioId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPortfolioAccessInput, ListPortfolioAccessOutput> {
         let input = ListPortfolioAccessInput(
             acceptLanguage: acceptLanguage, 
@@ -3963,7 +3963,7 @@ extension ServiceCatalog {
     @inlinable
     public func listPortfoliosPaginator(
         _ input: ListPortfoliosInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPortfoliosInput, ListPortfoliosOutput> {
         return .init(
             input: input,
@@ -3983,7 +3983,7 @@ extension ServiceCatalog {
     public func listPortfoliosPaginator(
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPortfoliosInput, ListPortfoliosOutput> {
         let input = ListPortfoliosInput(
             acceptLanguage: acceptLanguage, 
@@ -4000,7 +4000,7 @@ extension ServiceCatalog {
     @inlinable
     public func listPortfoliosForProductPaginator(
         _ input: ListPortfoliosForProductInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPortfoliosForProductInput, ListPortfoliosForProductOutput> {
         return .init(
             input: input,
@@ -4022,7 +4022,7 @@ extension ServiceCatalog {
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPortfoliosForProductInput, ListPortfoliosForProductOutput> {
         let input = ListPortfoliosForProductInput(
             acceptLanguage: acceptLanguage, 
@@ -4040,7 +4040,7 @@ extension ServiceCatalog {
     @inlinable
     public func listPrincipalsForPortfolioPaginator(
         _ input: ListPrincipalsForPortfolioInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPrincipalsForPortfolioInput, ListPrincipalsForPortfolioOutput> {
         return .init(
             input: input,
@@ -4062,7 +4062,7 @@ extension ServiceCatalog {
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
         portfolioId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPrincipalsForPortfolioInput, ListPrincipalsForPortfolioOutput> {
         let input = ListPrincipalsForPortfolioInput(
             acceptLanguage: acceptLanguage, 
@@ -4080,7 +4080,7 @@ extension ServiceCatalog {
     @inlinable
     public func listProvisioningArtifactsForServiceActionPaginator(
         _ input: ListProvisioningArtifactsForServiceActionInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProvisioningArtifactsForServiceActionInput, ListProvisioningArtifactsForServiceActionOutput> {
         return .init(
             input: input,
@@ -4102,7 +4102,7 @@ extension ServiceCatalog {
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
         serviceActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProvisioningArtifactsForServiceActionInput, ListProvisioningArtifactsForServiceActionOutput> {
         let input = ListProvisioningArtifactsForServiceActionInput(
             acceptLanguage: acceptLanguage, 
@@ -4120,7 +4120,7 @@ extension ServiceCatalog {
     @inlinable
     public func listResourcesForTagOptionPaginator(
         _ input: ListResourcesForTagOptionInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcesForTagOptionInput, ListResourcesForTagOptionOutput> {
         return .init(
             input: input,
@@ -4142,7 +4142,7 @@ extension ServiceCatalog {
         pageSize: Int? = nil,
         resourceType: String? = nil,
         tagOptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcesForTagOptionInput, ListResourcesForTagOptionOutput> {
         let input = ListResourcesForTagOptionInput(
             pageSize: pageSize, 
@@ -4160,7 +4160,7 @@ extension ServiceCatalog {
     @inlinable
     public func listServiceActionsPaginator(
         _ input: ListServiceActionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceActionsInput, ListServiceActionsOutput> {
         return .init(
             input: input,
@@ -4180,7 +4180,7 @@ extension ServiceCatalog {
     public func listServiceActionsPaginator(
         acceptLanguage: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceActionsInput, ListServiceActionsOutput> {
         let input = ListServiceActionsInput(
             acceptLanguage: acceptLanguage, 
@@ -4197,7 +4197,7 @@ extension ServiceCatalog {
     @inlinable
     public func listServiceActionsForProvisioningArtifactPaginator(
         _ input: ListServiceActionsForProvisioningArtifactInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceActionsForProvisioningArtifactInput, ListServiceActionsForProvisioningArtifactOutput> {
         return .init(
             input: input,
@@ -4221,7 +4221,7 @@ extension ServiceCatalog {
         pageSize: Int? = nil,
         productId: String,
         provisioningArtifactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceActionsForProvisioningArtifactInput, ListServiceActionsForProvisioningArtifactOutput> {
         let input = ListServiceActionsForProvisioningArtifactInput(
             acceptLanguage: acceptLanguage, 
@@ -4240,7 +4240,7 @@ extension ServiceCatalog {
     @inlinable
     public func listTagOptionsPaginator(
         _ input: ListTagOptionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagOptionsInput, ListTagOptionsOutput> {
         return .init(
             input: input,
@@ -4260,7 +4260,7 @@ extension ServiceCatalog {
     public func listTagOptionsPaginator(
         filters: ListTagOptionsFilters? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagOptionsInput, ListTagOptionsOutput> {
         let input = ListTagOptionsInput(
             filters: filters, 
@@ -4277,7 +4277,7 @@ extension ServiceCatalog {
     @inlinable
     public func searchProductsPaginator(
         _ input: SearchProductsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchProductsInput, SearchProductsOutput> {
         return .init(
             input: input,
@@ -4303,7 +4303,7 @@ extension ServiceCatalog {
         pageSize: Int? = nil,
         sortBy: ProductViewSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchProductsInput, SearchProductsOutput> {
         let input = SearchProductsInput(
             acceptLanguage: acceptLanguage, 
@@ -4323,7 +4323,7 @@ extension ServiceCatalog {
     @inlinable
     public func searchProductsAsAdminPaginator(
         _ input: SearchProductsAsAdminInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchProductsAsAdminInput, SearchProductsAsAdminOutput> {
         return .init(
             input: input,
@@ -4353,7 +4353,7 @@ extension ServiceCatalog {
         productSource: ProductSource? = nil,
         sortBy: ProductViewSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchProductsAsAdminInput, SearchProductsAsAdminOutput> {
         let input = SearchProductsAsAdminInput(
             acceptLanguage: acceptLanguage, 
@@ -4375,7 +4375,7 @@ extension ServiceCatalog {
     @inlinable
     public func searchProvisionedProductsPaginator(
         _ input: SearchProvisionedProductsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchProvisionedProductsInput, SearchProvisionedProductsOutput> {
         return .init(
             input: input,
@@ -4403,7 +4403,7 @@ extension ServiceCatalog {
         pageSize: Int? = nil,
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchProvisionedProductsInput, SearchProvisionedProductsOutput> {
         let input = SearchProvisionedProductsInput(
             acceptLanguage: acceptLanguage, 

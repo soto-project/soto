@@ -128,7 +128,7 @@ public struct ServiceQuotas: AWSService {
     /// Associates your quota request template with your organization. When a new Amazon Web Services account is created in your organization, the quota increase requests in the template are automatically applied to the account. You can add a quota increase request for any adjustable quota to your template.
     @Sendable
     @inlinable
-    public func associateServiceQuotaTemplate(logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateServiceQuotaTemplateResponse {
+    public func associateServiceQuotaTemplate(logger: Logger = .current) async throws -> AssociateServiceQuotaTemplateResponse {
         try await self.client.execute(
             operation: "AssociateServiceQuotaTemplate", 
             path: "/", 
@@ -141,7 +141,7 @@ public struct ServiceQuotas: AWSService {
     /// Creates a Support case for an existing quota increase request. This call only creates  a Support case if the request has a Pending status.
     @Sendable
     @inlinable
-    public func createSupportCase(_ input: CreateSupportCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSupportCaseResponse {
+    public func createSupportCase(_ input: CreateSupportCaseRequest, logger: Logger = .current) async throws -> CreateSupportCaseResponse {
         try await self.client.execute(
             operation: "CreateSupportCase", 
             path: "/", 
@@ -159,7 +159,7 @@ public struct ServiceQuotas: AWSService {
     @inlinable
     public func createSupportCase(
         requestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSupportCaseResponse {
         let input = CreateSupportCaseRequest(
             requestId: requestId
@@ -170,7 +170,7 @@ public struct ServiceQuotas: AWSService {
     /// Deletes the quota increase request for the specified quota from your quota request template.
     @Sendable
     @inlinable
-    public func deleteServiceQuotaIncreaseRequestFromTemplate(_ input: DeleteServiceQuotaIncreaseRequestFromTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceQuotaIncreaseRequestFromTemplateResponse {
+    public func deleteServiceQuotaIncreaseRequestFromTemplate(_ input: DeleteServiceQuotaIncreaseRequestFromTemplateRequest, logger: Logger = .current) async throws -> DeleteServiceQuotaIncreaseRequestFromTemplateResponse {
         try await self.client.execute(
             operation: "DeleteServiceQuotaIncreaseRequestFromTemplate", 
             path: "/", 
@@ -192,7 +192,7 @@ public struct ServiceQuotas: AWSService {
         awsRegion: String,
         quotaCode: String,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceQuotaIncreaseRequestFromTemplateResponse {
         let input = DeleteServiceQuotaIncreaseRequestFromTemplateRequest(
             awsRegion: awsRegion, 
@@ -205,7 +205,7 @@ public struct ServiceQuotas: AWSService {
     /// Disables your quota request template. After a template is disabled, the quota increase requests in the template are not applied to new Amazon Web Services accounts in your organization. Disabling a quota request template does not apply its quota increase requests.
     @Sendable
     @inlinable
-    public func disassociateServiceQuotaTemplate(logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateServiceQuotaTemplateResponse {
+    public func disassociateServiceQuotaTemplate(logger: Logger = .current) async throws -> DisassociateServiceQuotaTemplateResponse {
         try await self.client.execute(
             operation: "DisassociateServiceQuotaTemplate", 
             path: "/", 
@@ -218,7 +218,7 @@ public struct ServiceQuotas: AWSService {
     /// Retrieves the default value for the specified quota. The default value does not reflect any quota increases.
     @Sendable
     @inlinable
-    public func getAWSDefaultServiceQuota(_ input: GetAWSDefaultServiceQuotaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAWSDefaultServiceQuotaResponse {
+    public func getAWSDefaultServiceQuota(_ input: GetAWSDefaultServiceQuotaRequest, logger: Logger = .current) async throws -> GetAWSDefaultServiceQuotaResponse {
         try await self.client.execute(
             operation: "GetAWSDefaultServiceQuota", 
             path: "/", 
@@ -238,7 +238,7 @@ public struct ServiceQuotas: AWSService {
     public func getAWSDefaultServiceQuota(
         quotaCode: String,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAWSDefaultServiceQuotaResponse {
         let input = GetAWSDefaultServiceQuotaRequest(
             quotaCode: quotaCode, 
@@ -250,7 +250,7 @@ public struct ServiceQuotas: AWSService {
     /// Retrieves the status of the association for the quota request template.
     @Sendable
     @inlinable
-    public func getAssociationForServiceQuotaTemplate(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssociationForServiceQuotaTemplateResponse {
+    public func getAssociationForServiceQuotaTemplate(logger: Logger = .current) async throws -> GetAssociationForServiceQuotaTemplateResponse {
         try await self.client.execute(
             operation: "GetAssociationForServiceQuotaTemplate", 
             path: "/", 
@@ -263,7 +263,7 @@ public struct ServiceQuotas: AWSService {
     /// Retrieves information about your Service Quotas Automatic Management configuration. Automatic Management monitors your Service Quotas utilization and notifies you before you run out of your allocated quotas.
     @Sendable
     @inlinable
-    public func getAutoManagementConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutoManagementConfigurationResponse {
+    public func getAutoManagementConfiguration(logger: Logger = .current) async throws -> GetAutoManagementConfigurationResponse {
         try await self.client.execute(
             operation: "GetAutoManagementConfiguration", 
             path: "/", 
@@ -276,7 +276,7 @@ public struct ServiceQuotas: AWSService {
     /// Retrieves the quota utilization report for your Amazon Web Services account. This operation returns  paginated results showing your quota usage across all Amazon Web Services services, sorted by utilization  percentage in descending order (highest utilization first). You must first initiate a report using the StartQuotaUtilizationReport  operation. The report generation process is asynchronous and may take several seconds to  complete. Poll this operation periodically to check the status and retrieve results when  the report is ready. Each report contains up to 1,000 quota records per page. Use the NextToken  parameter to retrieve additional pages of results. Reports are automatically deleted after  15 minutes.
     @Sendable
     @inlinable
-    public func getQuotaUtilizationReport(_ input: GetQuotaUtilizationReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQuotaUtilizationReportResponse {
+    public func getQuotaUtilizationReport(_ input: GetQuotaUtilizationReportRequest, logger: Logger = .current) async throws -> GetQuotaUtilizationReportResponse {
         try await self.client.execute(
             operation: "GetQuotaUtilizationReport", 
             path: "/", 
@@ -298,7 +298,7 @@ public struct ServiceQuotas: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQuotaUtilizationReportResponse {
         let input = GetQuotaUtilizationReportRequest(
             maxResults: maxResults, 
@@ -311,7 +311,7 @@ public struct ServiceQuotas: AWSService {
     /// Retrieves information about the specified quota increase request.
     @Sendable
     @inlinable
-    public func getRequestedServiceQuotaChange(_ input: GetRequestedServiceQuotaChangeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRequestedServiceQuotaChangeResponse {
+    public func getRequestedServiceQuotaChange(_ input: GetRequestedServiceQuotaChangeRequest, logger: Logger = .current) async throws -> GetRequestedServiceQuotaChangeResponse {
         try await self.client.execute(
             operation: "GetRequestedServiceQuotaChange", 
             path: "/", 
@@ -329,7 +329,7 @@ public struct ServiceQuotas: AWSService {
     @inlinable
     public func getRequestedServiceQuotaChange(
         requestId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRequestedServiceQuotaChangeResponse {
         let input = GetRequestedServiceQuotaChangeRequest(
             requestId: requestId
@@ -340,7 +340,7 @@ public struct ServiceQuotas: AWSService {
     /// Retrieves the applied quota value for the specified account-level or resource-level quota. For some quotas, only the default values are available. If the applied quota value is not available for a quota, the quota is not retrieved.
     @Sendable
     @inlinable
-    public func getServiceQuota(_ input: GetServiceQuotaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceQuotaResponse {
+    public func getServiceQuota(_ input: GetServiceQuotaRequest, logger: Logger = .current) async throws -> GetServiceQuotaResponse {
         try await self.client.execute(
             operation: "GetServiceQuota", 
             path: "/", 
@@ -362,7 +362,7 @@ public struct ServiceQuotas: AWSService {
         contextId: String? = nil,
         quotaCode: String,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceQuotaResponse {
         let input = GetServiceQuotaRequest(
             contextId: contextId, 
@@ -375,7 +375,7 @@ public struct ServiceQuotas: AWSService {
     /// Retrieves information about the specified quota increase request in your quota request template.
     @Sendable
     @inlinable
-    public func getServiceQuotaIncreaseRequestFromTemplate(_ input: GetServiceQuotaIncreaseRequestFromTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceQuotaIncreaseRequestFromTemplateResponse {
+    public func getServiceQuotaIncreaseRequestFromTemplate(_ input: GetServiceQuotaIncreaseRequestFromTemplateRequest, logger: Logger = .current) async throws -> GetServiceQuotaIncreaseRequestFromTemplateResponse {
         try await self.client.execute(
             operation: "GetServiceQuotaIncreaseRequestFromTemplate", 
             path: "/", 
@@ -397,7 +397,7 @@ public struct ServiceQuotas: AWSService {
         awsRegion: String,
         quotaCode: String,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceQuotaIncreaseRequestFromTemplateResponse {
         let input = GetServiceQuotaIncreaseRequestFromTemplateRequest(
             awsRegion: awsRegion, 
@@ -410,7 +410,7 @@ public struct ServiceQuotas: AWSService {
     /// Lists the default values for the quotas for the specified Amazon Web Services service. A default value does not reflect any quota increases.
     @Sendable
     @inlinable
-    public func listAWSDefaultServiceQuotas(_ input: ListAWSDefaultServiceQuotasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAWSDefaultServiceQuotasResponse {
+    public func listAWSDefaultServiceQuotas(_ input: ListAWSDefaultServiceQuotasRequest, logger: Logger = .current) async throws -> ListAWSDefaultServiceQuotasResponse {
         try await self.client.execute(
             operation: "ListAWSDefaultServiceQuotas", 
             path: "/", 
@@ -432,7 +432,7 @@ public struct ServiceQuotas: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAWSDefaultServiceQuotasResponse {
         let input = ListAWSDefaultServiceQuotasRequest(
             maxResults: maxResults, 
@@ -445,7 +445,7 @@ public struct ServiceQuotas: AWSService {
     /// Retrieves the quota increase requests for the specified Amazon Web Services service. Filter responses to return quota requests at either the account level, resource level, or all levels. Responses include any open or closed requests within 90 days.
     @Sendable
     @inlinable
-    public func listRequestedServiceQuotaChangeHistory(_ input: ListRequestedServiceQuotaChangeHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRequestedServiceQuotaChangeHistoryResponse {
+    public func listRequestedServiceQuotaChangeHistory(_ input: ListRequestedServiceQuotaChangeHistoryRequest, logger: Logger = .current) async throws -> ListRequestedServiceQuotaChangeHistoryResponse {
         try await self.client.execute(
             operation: "ListRequestedServiceQuotaChangeHistory", 
             path: "/", 
@@ -471,7 +471,7 @@ public struct ServiceQuotas: AWSService {
         quotaRequestedAtLevel: AppliedLevelEnum? = nil,
         serviceCode: String? = nil,
         status: RequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRequestedServiceQuotaChangeHistoryResponse {
         let input = ListRequestedServiceQuotaChangeHistoryRequest(
             maxResults: maxResults, 
@@ -486,7 +486,7 @@ public struct ServiceQuotas: AWSService {
     /// Retrieves the quota increase requests for the specified quota. Filter responses to return quota requests at either the account level, resource level, or all levels.
     @Sendable
     @inlinable
-    public func listRequestedServiceQuotaChangeHistoryByQuota(_ input: ListRequestedServiceQuotaChangeHistoryByQuotaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRequestedServiceQuotaChangeHistoryByQuotaResponse {
+    public func listRequestedServiceQuotaChangeHistoryByQuota(_ input: ListRequestedServiceQuotaChangeHistoryByQuotaRequest, logger: Logger = .current) async throws -> ListRequestedServiceQuotaChangeHistoryByQuotaResponse {
         try await self.client.execute(
             operation: "ListRequestedServiceQuotaChangeHistoryByQuota", 
             path: "/", 
@@ -514,7 +514,7 @@ public struct ServiceQuotas: AWSService {
         quotaRequestedAtLevel: AppliedLevelEnum? = nil,
         serviceCode: String,
         status: RequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRequestedServiceQuotaChangeHistoryByQuotaResponse {
         let input = ListRequestedServiceQuotaChangeHistoryByQuotaRequest(
             maxResults: maxResults, 
@@ -530,7 +530,7 @@ public struct ServiceQuotas: AWSService {
     /// Lists the quota increase requests in the specified quota request template.
     @Sendable
     @inlinable
-    public func listServiceQuotaIncreaseRequestsInTemplate(_ input: ListServiceQuotaIncreaseRequestsInTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceQuotaIncreaseRequestsInTemplateResponse {
+    public func listServiceQuotaIncreaseRequestsInTemplate(_ input: ListServiceQuotaIncreaseRequestsInTemplateRequest, logger: Logger = .current) async throws -> ListServiceQuotaIncreaseRequestsInTemplateResponse {
         try await self.client.execute(
             operation: "ListServiceQuotaIncreaseRequestsInTemplate", 
             path: "/", 
@@ -554,7 +554,7 @@ public struct ServiceQuotas: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceQuotaIncreaseRequestsInTemplateResponse {
         let input = ListServiceQuotaIncreaseRequestsInTemplateRequest(
             awsRegion: awsRegion, 
@@ -568,7 +568,7 @@ public struct ServiceQuotas: AWSService {
     /// Lists the applied quota values for the specified Amazon Web Services service. For some quotas, only the default values are available. If the applied quota value is not available for a quota, the quota is not retrieved. Filter responses to return applied quota values at either the account level, resource level, or all levels.
     @Sendable
     @inlinable
-    public func listServiceQuotas(_ input: ListServiceQuotasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceQuotasResponse {
+    public func listServiceQuotas(_ input: ListServiceQuotasRequest, logger: Logger = .current) async throws -> ListServiceQuotasResponse {
         try await self.client.execute(
             operation: "ListServiceQuotas", 
             path: "/", 
@@ -594,7 +594,7 @@ public struct ServiceQuotas: AWSService {
         quotaAppliedAtLevel: AppliedLevelEnum? = nil,
         quotaCode: String? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceQuotasResponse {
         let input = ListServiceQuotasRequest(
             maxResults: maxResults, 
@@ -609,7 +609,7 @@ public struct ServiceQuotas: AWSService {
     /// Lists the names and codes for the Amazon Web Services services integrated with Service Quotas.
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesResponse {
+    public func listServices(_ input: ListServicesRequest, logger: Logger = .current) async throws -> ListServicesResponse {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/", 
@@ -629,7 +629,7 @@ public struct ServiceQuotas: AWSService {
     public func listServices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesResponse {
         let input = ListServicesRequest(
             maxResults: maxResults, 
@@ -641,7 +641,7 @@ public struct ServiceQuotas: AWSService {
     /// Returns a list of the tags assigned to the specified applied quota.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -659,7 +659,7 @@ public struct ServiceQuotas: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -670,7 +670,7 @@ public struct ServiceQuotas: AWSService {
     /// Adds a quota increase request to your quota request template.
     @Sendable
     @inlinable
-    public func putServiceQuotaIncreaseRequestIntoTemplate(_ input: PutServiceQuotaIncreaseRequestIntoTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutServiceQuotaIncreaseRequestIntoTemplateResponse {
+    public func putServiceQuotaIncreaseRequestIntoTemplate(_ input: PutServiceQuotaIncreaseRequestIntoTemplateRequest, logger: Logger = .current) async throws -> PutServiceQuotaIncreaseRequestIntoTemplateResponse {
         try await self.client.execute(
             operation: "PutServiceQuotaIncreaseRequestIntoTemplate", 
             path: "/", 
@@ -694,7 +694,7 @@ public struct ServiceQuotas: AWSService {
         desiredValue: Double,
         quotaCode: String,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutServiceQuotaIncreaseRequestIntoTemplateResponse {
         let input = PutServiceQuotaIncreaseRequestIntoTemplateRequest(
             awsRegion: awsRegion, 
@@ -708,7 +708,7 @@ public struct ServiceQuotas: AWSService {
     /// Submits a quota increase request for the specified quota at the account or resource level.
     @Sendable
     @inlinable
-    public func requestServiceQuotaIncrease(_ input: RequestServiceQuotaIncreaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RequestServiceQuotaIncreaseResponse {
+    public func requestServiceQuotaIncrease(_ input: RequestServiceQuotaIncreaseRequest, logger: Logger = .current) async throws -> RequestServiceQuotaIncreaseResponse {
         try await self.client.execute(
             operation: "RequestServiceQuotaIncrease", 
             path: "/", 
@@ -734,7 +734,7 @@ public struct ServiceQuotas: AWSService {
         quotaCode: String,
         serviceCode: String,
         supportCaseAllowed: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RequestServiceQuotaIncreaseResponse {
         let input = RequestServiceQuotaIncreaseRequest(
             contextId: contextId, 
@@ -749,7 +749,7 @@ public struct ServiceQuotas: AWSService {
     /// Starts Service Quotas Automatic Management for an Amazon Web Services account, including notification preferences and excluded quotas configurations. Automatic Management monitors your Service Quotas utilization and notifies you before you run out of your allocated quotas.
     @Sendable
     @inlinable
-    public func startAutoManagement(_ input: StartAutoManagementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAutoManagementResponse {
+    public func startAutoManagement(_ input: StartAutoManagementRequest, logger: Logger = .current) async throws -> StartAutoManagementResponse {
         try await self.client.execute(
             operation: "StartAutoManagement", 
             path: "/", 
@@ -773,7 +773,7 @@ public struct ServiceQuotas: AWSService {
         notificationArn: String? = nil,
         optInLevel: OptInLevel,
         optInType: OptInType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAutoManagementResponse {
         let input = StartAutoManagementRequest(
             exclusionList: exclusionList, 
@@ -787,7 +787,7 @@ public struct ServiceQuotas: AWSService {
     /// Initiates the generation of a quota utilization report for your Amazon Web Services account. This  asynchronous operation analyzes your quota usage across all Amazon Web Services services and returns  a unique report identifier that you can use to retrieve the results. The report generation process may take several seconds to complete, depending on the  number of quotas in your account. Use the GetQuotaUtilizationReport operation  to check the status and retrieve the results when the report is ready.
     @Sendable
     @inlinable
-    public func startQuotaUtilizationReport(logger: Logger = AWSClient.loggingDisabled) async throws -> StartQuotaUtilizationReportResponse {
+    public func startQuotaUtilizationReport(logger: Logger = .current) async throws -> StartQuotaUtilizationReportResponse {
         try await self.client.execute(
             operation: "StartQuotaUtilizationReport", 
             path: "/", 
@@ -800,7 +800,7 @@ public struct ServiceQuotas: AWSService {
     /// Stops Service Quotas Automatic Management for an Amazon Web Services account and removes all associated configurations. Automatic Management monitors your Service Quotas utilization and notifies you before you run out of your allocated quotas.
     @Sendable
     @inlinable
-    public func stopAutoManagement(logger: Logger = AWSClient.loggingDisabled) async throws -> StopAutoManagementResponse {
+    public func stopAutoManagement(logger: Logger = .current) async throws -> StopAutoManagementResponse {
         try await self.client.execute(
             operation: "StopAutoManagement", 
             path: "/", 
@@ -813,7 +813,7 @@ public struct ServiceQuotas: AWSService {
     /// Adds tags to the specified applied quota. You can include one or more tags to add to the quota.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -833,7 +833,7 @@ public struct ServiceQuotas: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -845,7 +845,7 @@ public struct ServiceQuotas: AWSService {
     /// Removes tags from the specified applied quota. You can specify one or more tags to remove.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -865,7 +865,7 @@ public struct ServiceQuotas: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -877,7 +877,7 @@ public struct ServiceQuotas: AWSService {
     /// Updates your Service Quotas Automatic Management configuration, including notification preferences and excluded quotas. Automatic Management monitors your Service Quotas utilization and notifies you before you run out of your allocated quotas.
     @Sendable
     @inlinable
-    public func updateAutoManagement(_ input: UpdateAutoManagementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutoManagementResponse {
+    public func updateAutoManagement(_ input: UpdateAutoManagementRequest, logger: Logger = .current) async throws -> UpdateAutoManagementResponse {
         try await self.client.execute(
             operation: "UpdateAutoManagement", 
             path: "/", 
@@ -899,7 +899,7 @@ public struct ServiceQuotas: AWSService {
         exclusionList: [String: [String]]? = nil,
         notificationArn: String? = nil,
         optInType: OptInType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutoManagementResponse {
         let input = UpdateAutoManagementRequest(
             exclusionList: exclusionList, 
@@ -931,7 +931,7 @@ extension ServiceQuotas {
     @inlinable
     public func listAWSDefaultServiceQuotasPaginator(
         _ input: ListAWSDefaultServiceQuotasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAWSDefaultServiceQuotasRequest, ListAWSDefaultServiceQuotasResponse> {
         return .init(
             input: input,
@@ -951,7 +951,7 @@ extension ServiceQuotas {
     public func listAWSDefaultServiceQuotasPaginator(
         maxResults: Int? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAWSDefaultServiceQuotasRequest, ListAWSDefaultServiceQuotasResponse> {
         let input = ListAWSDefaultServiceQuotasRequest(
             maxResults: maxResults, 
@@ -968,7 +968,7 @@ extension ServiceQuotas {
     @inlinable
     public func listRequestedServiceQuotaChangeHistoryPaginator(
         _ input: ListRequestedServiceQuotaChangeHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRequestedServiceQuotaChangeHistoryRequest, ListRequestedServiceQuotaChangeHistoryResponse> {
         return .init(
             input: input,
@@ -992,7 +992,7 @@ extension ServiceQuotas {
         quotaRequestedAtLevel: AppliedLevelEnum? = nil,
         serviceCode: String? = nil,
         status: RequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRequestedServiceQuotaChangeHistoryRequest, ListRequestedServiceQuotaChangeHistoryResponse> {
         let input = ListRequestedServiceQuotaChangeHistoryRequest(
             maxResults: maxResults, 
@@ -1011,7 +1011,7 @@ extension ServiceQuotas {
     @inlinable
     public func listRequestedServiceQuotaChangeHistoryByQuotaPaginator(
         _ input: ListRequestedServiceQuotaChangeHistoryByQuotaRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRequestedServiceQuotaChangeHistoryByQuotaRequest, ListRequestedServiceQuotaChangeHistoryByQuotaResponse> {
         return .init(
             input: input,
@@ -1037,7 +1037,7 @@ extension ServiceQuotas {
         quotaRequestedAtLevel: AppliedLevelEnum? = nil,
         serviceCode: String,
         status: RequestStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRequestedServiceQuotaChangeHistoryByQuotaRequest, ListRequestedServiceQuotaChangeHistoryByQuotaResponse> {
         let input = ListRequestedServiceQuotaChangeHistoryByQuotaRequest(
             maxResults: maxResults, 
@@ -1057,7 +1057,7 @@ extension ServiceQuotas {
     @inlinable
     public func listServiceQuotaIncreaseRequestsInTemplatePaginator(
         _ input: ListServiceQuotaIncreaseRequestsInTemplateRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceQuotaIncreaseRequestsInTemplateRequest, ListServiceQuotaIncreaseRequestsInTemplateResponse> {
         return .init(
             input: input,
@@ -1079,7 +1079,7 @@ extension ServiceQuotas {
         awsRegion: String? = nil,
         maxResults: Int? = nil,
         serviceCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceQuotaIncreaseRequestsInTemplateRequest, ListServiceQuotaIncreaseRequestsInTemplateResponse> {
         let input = ListServiceQuotaIncreaseRequestsInTemplateRequest(
             awsRegion: awsRegion, 
@@ -1097,7 +1097,7 @@ extension ServiceQuotas {
     @inlinable
     public func listServiceQuotasPaginator(
         _ input: ListServiceQuotasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceQuotasRequest, ListServiceQuotasResponse> {
         return .init(
             input: input,
@@ -1121,7 +1121,7 @@ extension ServiceQuotas {
         quotaAppliedAtLevel: AppliedLevelEnum? = nil,
         quotaCode: String? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceQuotasRequest, ListServiceQuotasResponse> {
         let input = ListServiceQuotasRequest(
             maxResults: maxResults, 
@@ -1140,7 +1140,7 @@ extension ServiceQuotas {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         return .init(
             input: input,
@@ -1158,7 +1158,7 @@ extension ServiceQuotas {
     @inlinable
     public func listServicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         let input = ListServicesRequest(
             maxResults: maxResults

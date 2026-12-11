@@ -120,7 +120,7 @@ public struct ARCZonalShift: AWSService {
     /// Cancel an in-progress practice run zonal shift in Amazon Application Recovery Controller.
     @Sendable
     @inlinable
-    public func cancelPracticeRun(_ input: CancelPracticeRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelPracticeRunResponse {
+    public func cancelPracticeRun(_ input: CancelPracticeRunRequest, logger: Logger = .current) async throws -> CancelPracticeRunResponse {
         try await self.client.execute(
             operation: "CancelPracticeRun", 
             path: "/practiceruns/{zonalShiftId}", 
@@ -138,7 +138,7 @@ public struct ARCZonalShift: AWSService {
     @inlinable
     public func cancelPracticeRun(
         zonalShiftId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelPracticeRunResponse {
         let input = CancelPracticeRunRequest(
             zonalShiftId: zonalShiftId
@@ -149,7 +149,7 @@ public struct ARCZonalShift: AWSService {
     /// Cancel a zonal shift in Amazon Application Recovery Controller. To cancel the zonal shift, specify the zonal shift ID. A zonal shift can be one that you've started for a resource in your Amazon Web Services account in an Amazon Web Services Region, or it can be a zonal shift started by a practice run with zonal autoshift.
     @Sendable
     @inlinable
-    public func cancelZonalShift(_ input: CancelZonalShiftRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ZonalShift {
+    public func cancelZonalShift(_ input: CancelZonalShiftRequest, logger: Logger = .current) async throws -> ZonalShift {
         try await self.client.execute(
             operation: "CancelZonalShift", 
             path: "/zonalshifts/{zonalShiftId}", 
@@ -167,7 +167,7 @@ public struct ARCZonalShift: AWSService {
     @inlinable
     public func cancelZonalShift(
         zonalShiftId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ZonalShift {
         let input = CancelZonalShiftRequest(
             zonalShiftId: zonalShiftId
@@ -178,7 +178,7 @@ public struct ARCZonalShift: AWSService {
     /// A practice run configuration for zonal autoshift is required when you enable zonal autoshift. A practice run configuration includes specifications for blocked dates and blocked time windows, and for Amazon CloudWatch alarms that you create to use with practice runs. The alarms that you specify are an outcome alarm, to monitor application health during practice runs and, optionally, a blocking alarm, to block practice runs from starting. When a resource has a practice run configuration, ARC starts zonal shifts for the resource weekly, to shift traffic for practice runs. Practice runs help you to ensure that shifting away traffic from an Availability Zone during an autoshift is safe for your application. For more information, see  Considerations when you configure zonal autoshift in the Amazon Application Recovery Controller Developer Guide.
     @Sendable
     @inlinable
-    public func createPracticeRunConfiguration(_ input: CreatePracticeRunConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePracticeRunConfigurationResponse {
+    public func createPracticeRunConfiguration(_ input: CreatePracticeRunConfigurationRequest, logger: Logger = .current) async throws -> CreatePracticeRunConfigurationResponse {
         try await self.client.execute(
             operation: "CreatePracticeRunConfiguration", 
             path: "/configuration", 
@@ -206,7 +206,7 @@ public struct ARCZonalShift: AWSService {
         blockingAlarms: [ControlCondition]? = nil,
         outcomeAlarms: [ControlCondition],
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePracticeRunConfigurationResponse {
         let input = CreatePracticeRunConfigurationRequest(
             allowedWindows: allowedWindows, 
@@ -222,7 +222,7 @@ public struct ARCZonalShift: AWSService {
     /// Deletes the practice run configuration for a resource. Before you can delete a practice run configuration for a resource., you must disable zonal autoshift for the resource. Practice runs must be configured for zonal autoshift to be enabled.
     @Sendable
     @inlinable
-    public func deletePracticeRunConfiguration(_ input: DeletePracticeRunConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePracticeRunConfigurationResponse {
+    public func deletePracticeRunConfiguration(_ input: DeletePracticeRunConfigurationRequest, logger: Logger = .current) async throws -> DeletePracticeRunConfigurationResponse {
         try await self.client.execute(
             operation: "DeletePracticeRunConfiguration", 
             path: "/configuration/{resourceIdentifier}", 
@@ -240,7 +240,7 @@ public struct ARCZonalShift: AWSService {
     @inlinable
     public func deletePracticeRunConfiguration(
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePracticeRunConfigurationResponse {
         let input = DeletePracticeRunConfigurationRequest(
             resourceIdentifier: resourceIdentifier
@@ -251,7 +251,7 @@ public struct ARCZonalShift: AWSService {
     /// Returns the status of the autoshift observer notification. Autoshift observer notifications notify you through Amazon EventBridge when there is an autoshift event for zonal autoshift. The status can be ENABLED or DISABLED. When ENABLED, a notification is sent when an autoshift is triggered. When DISABLED, notifications are not sent.
     @Sendable
     @inlinable
-    public func getAutoshiftObserverNotificationStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutoshiftObserverNotificationStatusResponse {
+    public func getAutoshiftObserverNotificationStatus(logger: Logger = .current) async throws -> GetAutoshiftObserverNotificationStatusResponse {
         try await self.client.execute(
             operation: "GetAutoshiftObserverNotificationStatus", 
             path: "/autoshift-observer-notification", 
@@ -264,7 +264,7 @@ public struct ARCZonalShift: AWSService {
     /// Get information about a resource that's been registered for zonal shifts with Amazon Application Recovery Controller in this Amazon Web Services Region. Resources that are registered for zonal shifts are managed resources in ARC. You can start zonal shifts and configure zonal autoshift for managed resources.
     @Sendable
     @inlinable
-    public func getManagedResource(_ input: GetManagedResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedResourceResponse {
+    public func getManagedResource(_ input: GetManagedResourceRequest, logger: Logger = .current) async throws -> GetManagedResourceResponse {
         try await self.client.execute(
             operation: "GetManagedResource", 
             path: "/managedresources/{resourceIdentifier}", 
@@ -282,7 +282,7 @@ public struct ARCZonalShift: AWSService {
     @inlinable
     public func getManagedResource(
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedResourceResponse {
         let input = GetManagedResourceRequest(
             resourceIdentifier: resourceIdentifier
@@ -293,7 +293,7 @@ public struct ARCZonalShift: AWSService {
     /// Returns the autoshifts for an Amazon Web Services Region. By default, the call returns only ACTIVE autoshifts. Optionally, you can specify the status parameter to return COMPLETED autoshifts.
     @Sendable
     @inlinable
-    public func listAutoshifts(_ input: ListAutoshiftsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutoshiftsResponse {
+    public func listAutoshifts(_ input: ListAutoshiftsRequest, logger: Logger = .current) async throws -> ListAutoshiftsResponse {
         try await self.client.execute(
             operation: "ListAutoshifts", 
             path: "/autoshifts", 
@@ -315,7 +315,7 @@ public struct ARCZonalShift: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: AutoshiftExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutoshiftsResponse {
         let input = ListAutoshiftsRequest(
             maxResults: maxResults, 
@@ -328,7 +328,7 @@ public struct ARCZonalShift: AWSService {
     /// Lists all the resources in your Amazon Web Services account in this Amazon Web Services Region that are managed for zonal shifts in Amazon Application Recovery Controller, and information about them. The information includes the zonal autoshift status for the resource, as well as the Amazon Resource Name (ARN), the Availability Zones that each resource is deployed in, and the resource name.
     @Sendable
     @inlinable
-    public func listManagedResources(_ input: ListManagedResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedResourcesResponse {
+    public func listManagedResources(_ input: ListManagedResourcesRequest, logger: Logger = .current) async throws -> ListManagedResourcesResponse {
         try await self.client.execute(
             operation: "ListManagedResources", 
             path: "/managedresources", 
@@ -348,7 +348,7 @@ public struct ARCZonalShift: AWSService {
     public func listManagedResources(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedResourcesResponse {
         let input = ListManagedResourcesRequest(
             maxResults: maxResults, 
@@ -360,7 +360,7 @@ public struct ARCZonalShift: AWSService {
     /// Lists all active and completed zonal shifts in Amazon Application Recovery Controller in your Amazon Web Services account in this Amazon Web Services Region. ListZonalShifts returns customer-initiated zonal shifts, as well as practice run zonal shifts that ARC started on your behalf for zonal autoshift. For more information about listing autoshifts, see "&gt;ListAutoshifts.
     @Sendable
     @inlinable
-    public func listZonalShifts(_ input: ListZonalShiftsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListZonalShiftsResponse {
+    public func listZonalShifts(_ input: ListZonalShiftsRequest, logger: Logger = .current) async throws -> ListZonalShiftsResponse {
         try await self.client.execute(
             operation: "ListZonalShifts", 
             path: "/zonalshifts", 
@@ -384,7 +384,7 @@ public struct ARCZonalShift: AWSService {
         nextToken: String? = nil,
         resourceIdentifier: String? = nil,
         status: ZonalShiftStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListZonalShiftsResponse {
         let input = ListZonalShiftsRequest(
             maxResults: maxResults, 
@@ -398,7 +398,7 @@ public struct ARCZonalShift: AWSService {
     /// Start an on-demand practice run zonal shift in Amazon Application Recovery Controller. With zonal autoshift enabled, you can start an on-demand practice run to verify preparedness at any time. Amazon Web Services also runs automated practice runs about weekly when you have enabled zonal autoshift. For more information, see  Considerations when you configure zonal autoshift in the Amazon Application Recovery Controller Developer Guide.
     @Sendable
     @inlinable
-    public func startPracticeRun(_ input: StartPracticeRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPracticeRunResponse {
+    public func startPracticeRun(_ input: StartPracticeRunRequest, logger: Logger = .current) async throws -> StartPracticeRunResponse {
         try await self.client.execute(
             operation: "StartPracticeRun", 
             path: "/practiceruns", 
@@ -420,7 +420,7 @@ public struct ARCZonalShift: AWSService {
         awayFrom: String,
         comment: String,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPracticeRunResponse {
         let input = StartPracticeRunRequest(
             awayFrom: awayFrom, 
@@ -433,7 +433,7 @@ public struct ARCZonalShift: AWSService {
     /// You start a zonal shift to temporarily move load balancer traffic away from an Availability Zone in an Amazon Web Services Region, to help your application recover immediately, for example, from a developer's bad code deployment or from an Amazon Web Services infrastructure failure in a single Availability Zone. You can start a zonal shift in ARC only for managed resources in your Amazon Web Services account in an Amazon Web Services Region. Resources are automatically registered with ARC by Amazon Web Services services. Amazon Application Recovery Controller currently supports enabling the following resources for zonal shift and zonal autoshift:    Amazon EC2 Auto Scaling groups     Amazon Elastic Kubernetes Service     Application Load Balancer     Network Load Balancer    When you start a zonal shift, traffic for the resource is no longer routed to the Availability Zone. The zonal shift is created immediately in ARC. However, it can take a short time, typically up to a few minutes, for existing, in-progress connections in the Availability Zone to complete. For more information, see Zonal shift in the Amazon Application Recovery Controller Developer Guide.
     @Sendable
     @inlinable
-    public func startZonalShift(_ input: StartZonalShiftRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ZonalShift {
+    public func startZonalShift(_ input: StartZonalShiftRequest, logger: Logger = .current) async throws -> ZonalShift {
         try await self.client.execute(
             operation: "StartZonalShift", 
             path: "/zonalshifts", 
@@ -457,7 +457,7 @@ public struct ARCZonalShift: AWSService {
         comment: String,
         expiresIn: String,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ZonalShift {
         let input = StartZonalShiftRequest(
             awayFrom: awayFrom, 
@@ -471,7 +471,7 @@ public struct ARCZonalShift: AWSService {
     /// Update the status of autoshift observer notification. Autoshift observer notification enables you to be notified, through Amazon EventBridge, when there is an autoshift event for zonal autoshift. If the status is ENABLED, ARC includes all autoshift events when you use the EventBridge pattern Autoshift In Progress. When the status is DISABLED, ARC includes only autoshift events for autoshifts when one or more of your resources is included in the autoshift. For more information, see  Notifications for practice runs and autoshifts in the Amazon Application Recovery Controller Developer Guide.
     @Sendable
     @inlinable
-    public func updateAutoshiftObserverNotificationStatus(_ input: UpdateAutoshiftObserverNotificationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutoshiftObserverNotificationStatusResponse {
+    public func updateAutoshiftObserverNotificationStatus(_ input: UpdateAutoshiftObserverNotificationStatusRequest, logger: Logger = .current) async throws -> UpdateAutoshiftObserverNotificationStatusResponse {
         try await self.client.execute(
             operation: "UpdateAutoshiftObserverNotificationStatus", 
             path: "/autoshift-observer-notification", 
@@ -489,7 +489,7 @@ public struct ARCZonalShift: AWSService {
     @inlinable
     public func updateAutoshiftObserverNotificationStatus(
         status: AutoshiftObserverNotificationStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutoshiftObserverNotificationStatusResponse {
         let input = UpdateAutoshiftObserverNotificationStatusRequest(
             status: status
@@ -500,7 +500,7 @@ public struct ARCZonalShift: AWSService {
     /// Update a practice run configuration to change one or more of the following: add, change, or remove the blocking alarm; change the outcome alarm; or add, change, or remove blocking dates or time windows.
     @Sendable
     @inlinable
-    public func updatePracticeRunConfiguration(_ input: UpdatePracticeRunConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePracticeRunConfigurationResponse {
+    public func updatePracticeRunConfiguration(_ input: UpdatePracticeRunConfigurationRequest, logger: Logger = .current) async throws -> UpdatePracticeRunConfigurationResponse {
         try await self.client.execute(
             operation: "UpdatePracticeRunConfiguration", 
             path: "/configuration/{resourceIdentifier}", 
@@ -528,7 +528,7 @@ public struct ARCZonalShift: AWSService {
         blockingAlarms: [ControlCondition]? = nil,
         outcomeAlarms: [ControlCondition]? = nil,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePracticeRunConfigurationResponse {
         let input = UpdatePracticeRunConfigurationRequest(
             allowedWindows: allowedWindows, 
@@ -544,7 +544,7 @@ public struct ARCZonalShift: AWSService {
     /// The zonal autoshift configuration for a resource includes the practice run configuration and the status for running autoshifts, zonal autoshift status. When a resource has a practice run configuration, ARC starts weekly zonal shifts for the resource, to shift traffic away from an Availability Zone. Weekly practice runs help you to make sure that your application can continue to operate normally with the loss of one Availability Zone. You can update the zonal autoshift status to enable or disable zonal autoshift. When zonal autoshift is ENABLED, you authorize Amazon Web Services to shift away resource traffic for an application from an Availability Zone during events, on your behalf, to help reduce time to recovery. Traffic is also shifted away for the required weekly practice runs.
     @Sendable
     @inlinable
-    public func updateZonalAutoshiftConfiguration(_ input: UpdateZonalAutoshiftConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateZonalAutoshiftConfigurationResponse {
+    public func updateZonalAutoshiftConfiguration(_ input: UpdateZonalAutoshiftConfigurationRequest, logger: Logger = .current) async throws -> UpdateZonalAutoshiftConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateZonalAutoshiftConfiguration", 
             path: "/managedresources/{resourceIdentifier}", 
@@ -564,7 +564,7 @@ public struct ARCZonalShift: AWSService {
     public func updateZonalAutoshiftConfiguration(
         resourceIdentifier: String,
         zonalAutoshiftStatus: ZonalAutoshiftStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateZonalAutoshiftConfigurationResponse {
         let input = UpdateZonalAutoshiftConfigurationRequest(
             resourceIdentifier: resourceIdentifier, 
@@ -576,7 +576,7 @@ public struct ARCZonalShift: AWSService {
     /// Update an active zonal shift in Amazon Application Recovery Controller in your Amazon Web Services account. You can update a zonal shift to set a new expiration, or edit or replace the comment for the zonal shift.
     @Sendable
     @inlinable
-    public func updateZonalShift(_ input: UpdateZonalShiftRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ZonalShift {
+    public func updateZonalShift(_ input: UpdateZonalShiftRequest, logger: Logger = .current) async throws -> ZonalShift {
         try await self.client.execute(
             operation: "UpdateZonalShift", 
             path: "/zonalshifts/{zonalShiftId}", 
@@ -598,7 +598,7 @@ public struct ARCZonalShift: AWSService {
         comment: String? = nil,
         expiresIn: String? = nil,
         zonalShiftId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ZonalShift {
         let input = UpdateZonalShiftRequest(
             comment: comment, 
@@ -630,7 +630,7 @@ extension ARCZonalShift {
     @inlinable
     public func listAutoshiftsPaginator(
         _ input: ListAutoshiftsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutoshiftsRequest, ListAutoshiftsResponse> {
         return .init(
             input: input,
@@ -650,7 +650,7 @@ extension ARCZonalShift {
     public func listAutoshiftsPaginator(
         maxResults: Int? = nil,
         status: AutoshiftExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutoshiftsRequest, ListAutoshiftsResponse> {
         let input = ListAutoshiftsRequest(
             maxResults: maxResults, 
@@ -667,7 +667,7 @@ extension ARCZonalShift {
     @inlinable
     public func listManagedResourcesPaginator(
         _ input: ListManagedResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedResourcesRequest, ListManagedResourcesResponse> {
         return .init(
             input: input,
@@ -685,7 +685,7 @@ extension ARCZonalShift {
     @inlinable
     public func listManagedResourcesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedResourcesRequest, ListManagedResourcesResponse> {
         let input = ListManagedResourcesRequest(
             maxResults: maxResults
@@ -701,7 +701,7 @@ extension ARCZonalShift {
     @inlinable
     public func listZonalShiftsPaginator(
         _ input: ListZonalShiftsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListZonalShiftsRequest, ListZonalShiftsResponse> {
         return .init(
             input: input,
@@ -723,7 +723,7 @@ extension ARCZonalShift {
         maxResults: Int? = nil,
         resourceIdentifier: String? = nil,
         status: ZonalShiftStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListZonalShiftsRequest, ListZonalShiftsResponse> {
         let input = ListZonalShiftsRequest(
             maxResults: maxResults, 

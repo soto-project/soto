@@ -120,7 +120,7 @@ public struct NotificationsContacts: AWSService {
     /// Activates an email contact using an activation code. This code is in the activation email sent to the email address associated with this email contact.
     @Sendable
     @inlinable
-    public func activateEmailContact(_ input: ActivateEmailContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateEmailContactResponse {
+    public func activateEmailContact(_ input: ActivateEmailContactRequest, logger: Logger = .current) async throws -> ActivateEmailContactResponse {
         try await self.client.execute(
             operation: "ActivateEmailContact", 
             path: "/emailcontacts/{arn}/activate/{code}", 
@@ -140,7 +140,7 @@ public struct NotificationsContacts: AWSService {
     public func activateEmailContact(
         arn: String,
         code: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateEmailContactResponse {
         let input = ActivateEmailContactRequest(
             arn: arn, 
@@ -152,7 +152,7 @@ public struct NotificationsContacts: AWSService {
     /// Creates an email contact for the provided email address.
     @Sendable
     @inlinable
-    public func createEmailContact(_ input: CreateEmailContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEmailContactResponse {
+    public func createEmailContact(_ input: CreateEmailContactRequest, logger: Logger = .current) async throws -> CreateEmailContactResponse {
         try await self.client.execute(
             operation: "CreateEmailContact", 
             path: "/2022-09-19/emailcontacts", 
@@ -174,7 +174,7 @@ public struct NotificationsContacts: AWSService {
         emailAddress: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEmailContactResponse {
         let input = CreateEmailContactRequest(
             emailAddress: emailAddress, 
@@ -187,7 +187,7 @@ public struct NotificationsContacts: AWSService {
     /// Deletes an email contact.  Deleting an email contact removes it from all associated notification configurations.
     @Sendable
     @inlinable
-    public func deleteEmailContact(_ input: DeleteEmailContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEmailContactResponse {
+    public func deleteEmailContact(_ input: DeleteEmailContactRequest, logger: Logger = .current) async throws -> DeleteEmailContactResponse {
         try await self.client.execute(
             operation: "DeleteEmailContact", 
             path: "/emailcontacts/{arn}", 
@@ -205,7 +205,7 @@ public struct NotificationsContacts: AWSService {
     @inlinable
     public func deleteEmailContact(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEmailContactResponse {
         let input = DeleteEmailContactRequest(
             arn: arn
@@ -216,7 +216,7 @@ public struct NotificationsContacts: AWSService {
     /// Returns an email contact.
     @Sendable
     @inlinable
-    public func getEmailContact(_ input: GetEmailContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEmailContactResponse {
+    public func getEmailContact(_ input: GetEmailContactRequest, logger: Logger = .current) async throws -> GetEmailContactResponse {
         try await self.client.execute(
             operation: "GetEmailContact", 
             path: "/emailcontacts/{arn}", 
@@ -234,7 +234,7 @@ public struct NotificationsContacts: AWSService {
     @inlinable
     public func getEmailContact(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEmailContactResponse {
         let input = GetEmailContactRequest(
             arn: arn
@@ -245,7 +245,7 @@ public struct NotificationsContacts: AWSService {
     /// Lists all email contacts created under the Account.
     @Sendable
     @inlinable
-    public func listEmailContacts(_ input: ListEmailContactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEmailContactsResponse {
+    public func listEmailContacts(_ input: ListEmailContactsRequest, logger: Logger = .current) async throws -> ListEmailContactsResponse {
         try await self.client.execute(
             operation: "ListEmailContacts", 
             path: "/emailcontacts", 
@@ -265,7 +265,7 @@ public struct NotificationsContacts: AWSService {
     public func listEmailContacts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEmailContactsResponse {
         let input = ListEmailContactsRequest(
             maxResults: maxResults, 
@@ -277,7 +277,7 @@ public struct NotificationsContacts: AWSService {
     /// Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a user, server, or role.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{arn}", 
@@ -295,7 +295,7 @@ public struct NotificationsContacts: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -306,7 +306,7 @@ public struct NotificationsContacts: AWSService {
     /// Sends an activation email to the email address associated with the specified email contact.  It might take a few minutes for the activation email to arrive. If it doesn't arrive, check in your spam folder or try sending another activation email.
     @Sendable
     @inlinable
-    public func sendActivationCode(_ input: SendActivationCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendActivationCodeResponse {
+    public func sendActivationCode(_ input: SendActivationCodeRequest, logger: Logger = .current) async throws -> SendActivationCodeResponse {
         try await self.client.execute(
             operation: "SendActivationCode", 
             path: "/2022-10-31/emailcontacts/{arn}/activate/send", 
@@ -324,7 +324,7 @@ public struct NotificationsContacts: AWSService {
     @inlinable
     public func sendActivationCode(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendActivationCodeResponse {
         let input = SendActivationCodeRequest(
             arn: arn
@@ -335,7 +335,7 @@ public struct NotificationsContacts: AWSService {
     /// Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Taggable resources in AWS User Notifications Contacts include email contacts.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{arn}", 
@@ -355,7 +355,7 @@ public struct NotificationsContacts: AWSService {
     public func tagResource(
         arn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             arn: arn, 
@@ -367,7 +367,7 @@ public struct NotificationsContacts: AWSService {
     /// Detaches a key-value pair from a resource, as identified by its Amazon Resource Name (ARN). Taggable resources in AWS User Notifications Contacts include email contacts..
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{arn}", 
@@ -387,7 +387,7 @@ public struct NotificationsContacts: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -418,7 +418,7 @@ extension NotificationsContacts {
     @inlinable
     public func listEmailContactsPaginator(
         _ input: ListEmailContactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEmailContactsRequest, ListEmailContactsResponse> {
         return .init(
             input: input,
@@ -436,7 +436,7 @@ extension NotificationsContacts {
     @inlinable
     public func listEmailContactsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEmailContactsRequest, ListEmailContactsResponse> {
         let input = ListEmailContactsRequest(
             maxResults: maxResults

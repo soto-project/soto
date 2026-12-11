@@ -132,7 +132,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Adds the specified SSL server certificate to the certificate list for the specified HTTPS or TLS listener. If the certificate in already in the certificate list, the call is successful but the certificate is not added again. For more information, see SSL certificates in the Application Load Balancers Guide or Server  certificates in the Network Load Balancers Guide.
     @Sendable
     @inlinable
-    public func addListenerCertificates(_ input: AddListenerCertificatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddListenerCertificatesOutput {
+    public func addListenerCertificates(_ input: AddListenerCertificatesInput, logger: Logger = .current) async throws -> AddListenerCertificatesOutput {
         try await self.client.execute(
             operation: "AddListenerCertificates", 
             path: "/", 
@@ -152,7 +152,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func addListenerCertificates(
         certificates: [Certificate]? = nil,
         listenerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddListenerCertificatesOutput {
         let input = AddListenerCertificatesInput(
             certificates: certificates, 
@@ -164,7 +164,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Adds the specified tags to the specified Elastic Load Balancing resource. You can tag your Application Load Balancers, Network Load Balancers, Gateway Load Balancers, target groups, trust stores, listeners, and rules. Each tag consists of a key and an optional value. If a resource already has a tag with the same key, AddTags updates its value.
     @Sendable
     @inlinable
-    public func addTags(_ input: AddTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsOutput {
+    public func addTags(_ input: AddTagsInput, logger: Logger = .current) async throws -> AddTagsOutput {
         try await self.client.execute(
             operation: "AddTags", 
             path: "/", 
@@ -184,7 +184,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func addTags(
         resourceArns: [String]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsOutput {
         let input = AddTagsInput(
             resourceArns: resourceArns, 
@@ -196,7 +196,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Adds the specified revocation file to the specified trust store.
     @Sendable
     @inlinable
-    public func addTrustStoreRevocations(_ input: AddTrustStoreRevocationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTrustStoreRevocationsOutput {
+    public func addTrustStoreRevocations(_ input: AddTrustStoreRevocationsInput, logger: Logger = .current) async throws -> AddTrustStoreRevocationsOutput {
         try await self.client.execute(
             operation: "AddTrustStoreRevocations", 
             path: "/", 
@@ -216,7 +216,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func addTrustStoreRevocations(
         revocationContents: [RevocationContent]? = nil,
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTrustStoreRevocationsOutput {
         let input = AddTrustStoreRevocationsInput(
             revocationContents: revocationContents, 
@@ -228,7 +228,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Creates a listener for the specified Application Load Balancer, Network Load Balancer, or Gateway Load Balancer. For more information, see the following:    Listeners for your Application Load Balancers     Listeners for your Network Load Balancers     Listeners for your Gateway Load Balancers    This operation is idempotent, which means that it completes at most one time. If you attempt to create multiple listeners with the same settings, each call succeeds.
     @Sendable
     @inlinable
-    public func createListener(_ input: CreateListenerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateListenerOutput {
+    public func createListener(_ input: CreateListenerInput, logger: Logger = .current) async throws -> CreateListenerOutput {
         try await self.client.execute(
             operation: "CreateListener", 
             path: "/", 
@@ -262,7 +262,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         protocol: ProtocolEnum? = nil,
         sslPolicy: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateListenerOutput {
         let input = CreateListenerInput(
             alpnPolicy: alpnPolicy, 
@@ -281,7 +281,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Creates an Application Load Balancer, Network Load Balancer, or Gateway Load Balancer. For more information, see the following:    Application Load Balancers     Network Load Balancers     Gateway Load Balancers    This operation is idempotent, which means that it completes at most one time. If you attempt to create multiple load balancers with the same settings, each call succeeds.
     @Sendable
     @inlinable
-    public func createLoadBalancer(_ input: CreateLoadBalancerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLoadBalancerOutput {
+    public func createLoadBalancer(_ input: CreateLoadBalancerInput, logger: Logger = .current) async throws -> CreateLoadBalancerOutput {
         try await self.client.execute(
             operation: "CreateLoadBalancer", 
             path: "/", 
@@ -319,7 +319,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         subnets: [String]? = nil,
         tags: [Tag]? = nil,
         type: LoadBalancerTypeEnum? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLoadBalancerOutput {
         let input = CreateLoadBalancerInput(
             customerOwnedIpv4Pool: customerOwnedIpv4Pool, 
@@ -340,7 +340,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Creates a rule for the specified listener. The listener must be associated with an Application Load Balancer or a dual-stack Network Load Balancer. Each rule consists of a priority, one or more actions, and one or more conditions. Rules are evaluated in priority order, from the lowest value to the highest value. When the conditions for a rule are met, its actions are performed. If the conditions for no rules are met, the actions for the default rule are performed. For more information, see Listener rules in the Application Load Balancers Guide or Listener rules in the Network Load Balancers Guide.
     @Sendable
     @inlinable
-    public func createRule(_ input: CreateRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleOutput {
+    public func createRule(_ input: CreateRuleInput, logger: Logger = .current) async throws -> CreateRuleOutput {
         try await self.client.execute(
             operation: "CreateRule", 
             path: "/", 
@@ -368,7 +368,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         priority: Int? = nil,
         tags: [Tag]? = nil,
         transforms: [RuleTransform]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleOutput {
         let input = CreateRuleInput(
             actions: actions, 
@@ -384,7 +384,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Creates a target group. For more information, see the following:    Target groups for your Application Load Balancers     Target groups for your Network Load Balancers     Target groups for your Gateway Load Balancers    This operation is idempotent, which means that it completes at most one time. If you attempt to create multiple target groups with the same settings, each call succeeds.
     @Sendable
     @inlinable
-    public func createTargetGroup(_ input: CreateTargetGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTargetGroupOutput {
+    public func createTargetGroup(_ input: CreateTargetGroupInput, logger: Logger = .current) async throws -> CreateTargetGroupOutput {
         try await self.client.execute(
             operation: "CreateTargetGroup", 
             path: "/", 
@@ -436,7 +436,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         targetType: TargetTypeEnum? = nil,
         unhealthyThresholdCount: Int? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTargetGroupOutput {
         let input = CreateTargetGroupInput(
             healthCheckEnabled: healthCheckEnabled, 
@@ -464,7 +464,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Creates a trust store. For more information, see Mutual TLS for Application Load Balancers.
     @Sendable
     @inlinable
-    public func createTrustStore(_ input: CreateTrustStoreInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrustStoreOutput {
+    public func createTrustStore(_ input: CreateTrustStoreInput, logger: Logger = .current) async throws -> CreateTrustStoreOutput {
         try await self.client.execute(
             operation: "CreateTrustStore", 
             path: "/", 
@@ -490,7 +490,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         caCertificatesBundleS3ObjectVersion: String? = nil,
         name: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrustStoreOutput {
         let input = CreateTrustStoreInput(
             caCertificatesBundleS3Bucket: caCertificatesBundleS3Bucket, 
@@ -505,7 +505,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Deletes the specified listener. Alternatively, your listener is deleted when you delete the load balancer to which it is attached.
     @Sendable
     @inlinable
-    public func deleteListener(_ input: DeleteListenerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteListenerOutput {
+    public func deleteListener(_ input: DeleteListenerInput, logger: Logger = .current) async throws -> DeleteListenerOutput {
         try await self.client.execute(
             operation: "DeleteListener", 
             path: "/", 
@@ -523,7 +523,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func deleteListener(
         listenerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteListenerOutput {
         let input = DeleteListenerInput(
             listenerArn: listenerArn
@@ -534,7 +534,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Deletes the specified Application Load Balancer, Network Load Balancer, or Gateway Load Balancer. Deleting a load balancer also deletes its listeners. You can't delete a load balancer if deletion protection is enabled. If the load balancer does not exist or has already been deleted, the call succeeds. Deleting a load balancer does not affect its registered targets. For example, your EC2 instances continue to run and are still registered to their target groups. If you no longer need these EC2 instances, you can stop or terminate them.
     @Sendable
     @inlinable
-    public func deleteLoadBalancer(_ input: DeleteLoadBalancerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLoadBalancerOutput {
+    public func deleteLoadBalancer(_ input: DeleteLoadBalancerInput, logger: Logger = .current) async throws -> DeleteLoadBalancerOutput {
         try await self.client.execute(
             operation: "DeleteLoadBalancer", 
             path: "/", 
@@ -552,7 +552,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func deleteLoadBalancer(
         loadBalancerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLoadBalancerOutput {
         let input = DeleteLoadBalancerInput(
             loadBalancerArn: loadBalancerArn
@@ -563,7 +563,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Deletes the specified rule. You can't delete the default rule.
     @Sendable
     @inlinable
-    public func deleteRule(_ input: DeleteRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleOutput {
+    public func deleteRule(_ input: DeleteRuleInput, logger: Logger = .current) async throws -> DeleteRuleOutput {
         try await self.client.execute(
             operation: "DeleteRule", 
             path: "/", 
@@ -581,7 +581,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func deleteRule(
         ruleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleOutput {
         let input = DeleteRuleInput(
             ruleArn: ruleArn
@@ -592,7 +592,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Deletes a shared trust store association.
     @Sendable
     @inlinable
-    public func deleteSharedTrustStoreAssociation(_ input: DeleteSharedTrustStoreAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSharedTrustStoreAssociationOutput {
+    public func deleteSharedTrustStoreAssociation(_ input: DeleteSharedTrustStoreAssociationInput, logger: Logger = .current) async throws -> DeleteSharedTrustStoreAssociationOutput {
         try await self.client.execute(
             operation: "DeleteSharedTrustStoreAssociation", 
             path: "/", 
@@ -612,7 +612,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func deleteSharedTrustStoreAssociation(
         resourceArn: String? = nil,
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSharedTrustStoreAssociationOutput {
         let input = DeleteSharedTrustStoreAssociationInput(
             resourceArn: resourceArn, 
@@ -624,7 +624,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Deletes the specified target group. You can delete a target group if it is not referenced by any actions. Deleting a target group also deletes any associated health checks. Deleting a target group does not affect its registered targets. For example, any EC2 instances continue to run until you stop or terminate them.
     @Sendable
     @inlinable
-    public func deleteTargetGroup(_ input: DeleteTargetGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTargetGroupOutput {
+    public func deleteTargetGroup(_ input: DeleteTargetGroupInput, logger: Logger = .current) async throws -> DeleteTargetGroupOutput {
         try await self.client.execute(
             operation: "DeleteTargetGroup", 
             path: "/", 
@@ -642,7 +642,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func deleteTargetGroup(
         targetGroupArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTargetGroupOutput {
         let input = DeleteTargetGroupInput(
             targetGroupArn: targetGroupArn
@@ -653,7 +653,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Deletes a trust store.
     @Sendable
     @inlinable
-    public func deleteTrustStore(_ input: DeleteTrustStoreInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrustStoreOutput {
+    public func deleteTrustStore(_ input: DeleteTrustStoreInput, logger: Logger = .current) async throws -> DeleteTrustStoreOutput {
         try await self.client.execute(
             operation: "DeleteTrustStore", 
             path: "/", 
@@ -671,7 +671,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func deleteTrustStore(
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrustStoreOutput {
         let input = DeleteTrustStoreInput(
             trustStoreArn: trustStoreArn
@@ -682,7 +682,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Deregisters the specified targets from the specified target group. After the targets are deregistered, they no longer receive traffic from the load balancer. The load balancer stops sending requests to targets that are deregistering, but uses  connection draining to ensure that in-flight traffic completes on the existing connections.  This deregistration delay is configured by default but can be updated for each target group. For more information, see the following:     Deregistration delay in the Application Load Balancers User Guide      Deregistration delay in the Network Load Balancers User Guide      Deregistration delay in the Gateway Load Balancers User Guide    Note: If the specified target does not exist, the action returns successfully.
     @Sendable
     @inlinable
-    public func deregisterTargets(_ input: DeregisterTargetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterTargetsOutput {
+    public func deregisterTargets(_ input: DeregisterTargetsInput, logger: Logger = .current) async throws -> DeregisterTargetsOutput {
         try await self.client.execute(
             operation: "DeregisterTargets", 
             path: "/", 
@@ -702,7 +702,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func deregisterTargets(
         targetGroupArn: String? = nil,
         targets: [TargetDescription]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterTargetsOutput {
         let input = DeregisterTargetsInput(
             targetGroupArn: targetGroupArn, 
@@ -714,7 +714,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the current Elastic Load Balancing resource limits for your Amazon Web Services account. For more information, see the following:    Quotas for your Application Load Balancers     Quotas for your Network Load Balancers     Quotas for your Gateway Load Balancers
     @Sendable
     @inlinable
-    public func describeAccountLimits(_ input: DescribeAccountLimitsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountLimitsOutput {
+    public func describeAccountLimits(_ input: DescribeAccountLimitsInput, logger: Logger = .current) async throws -> DescribeAccountLimitsOutput {
         try await self.client.execute(
             operation: "DescribeAccountLimits", 
             path: "/", 
@@ -734,7 +734,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func describeAccountLimits(
         marker: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountLimitsOutput {
         let input = DescribeAccountLimitsInput(
             marker: marker, 
@@ -746,7 +746,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the capacity reservation status for the specified load balancer.
     @Sendable
     @inlinable
-    public func describeCapacityReservation(_ input: DescribeCapacityReservationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCapacityReservationOutput {
+    public func describeCapacityReservation(_ input: DescribeCapacityReservationInput, logger: Logger = .current) async throws -> DescribeCapacityReservationOutput {
         try await self.client.execute(
             operation: "DescribeCapacityReservation", 
             path: "/", 
@@ -764,7 +764,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func describeCapacityReservation(
         loadBalancerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCapacityReservationOutput {
         let input = DescribeCapacityReservationInput(
             loadBalancerArn: loadBalancerArn
@@ -775,7 +775,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the attributes for the specified listener.
     @Sendable
     @inlinable
-    public func describeListenerAttributes(_ input: DescribeListenerAttributesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeListenerAttributesOutput {
+    public func describeListenerAttributes(_ input: DescribeListenerAttributesInput, logger: Logger = .current) async throws -> DescribeListenerAttributesOutput {
         try await self.client.execute(
             operation: "DescribeListenerAttributes", 
             path: "/", 
@@ -793,7 +793,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func describeListenerAttributes(
         listenerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeListenerAttributesOutput {
         let input = DescribeListenerAttributesInput(
             listenerArn: listenerArn
@@ -804,7 +804,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the default certificate and the certificate list for the specified HTTPS or TLS listener. If the default certificate is also in the certificate list, it appears twice in the results (once with IsDefault set to true and once with IsDefault set to false). For more information, see SSL certificates in the Application Load Balancers Guide or Server certificates in the Network Load Balancers Guide.
     @Sendable
     @inlinable
-    public func describeListenerCertificates(_ input: DescribeListenerCertificatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeListenerCertificatesOutput {
+    public func describeListenerCertificates(_ input: DescribeListenerCertificatesInput, logger: Logger = .current) async throws -> DescribeListenerCertificatesOutput {
         try await self.client.execute(
             operation: "DescribeListenerCertificates", 
             path: "/", 
@@ -826,7 +826,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         listenerArn: String? = nil,
         marker: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeListenerCertificatesOutput {
         let input = DescribeListenerCertificatesInput(
             listenerArn: listenerArn, 
@@ -839,7 +839,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the specified listeners or the listeners for the specified Application Load Balancer, Network Load Balancer, or Gateway Load Balancer. You must specify either a load balancer or one or more listeners.
     @Sendable
     @inlinable
-    public func describeListeners(_ input: DescribeListenersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeListenersOutput {
+    public func describeListeners(_ input: DescribeListenersInput, logger: Logger = .current) async throws -> DescribeListenersOutput {
         try await self.client.execute(
             operation: "DescribeListeners", 
             path: "/", 
@@ -863,7 +863,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         loadBalancerArn: String? = nil,
         marker: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeListenersOutput {
         let input = DescribeListenersInput(
             listenerArns: listenerArns, 
@@ -877,7 +877,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the attributes for the specified Application Load Balancer, Network Load Balancer, or Gateway Load Balancer. For more information, see the following:    Load balancer attributes in the Application Load Balancers Guide     Load balancer attributes in the Network Load Balancers Guide     Load balancer attributes in the Gateway Load Balancers Guide
     @Sendable
     @inlinable
-    public func describeLoadBalancerAttributes(_ input: DescribeLoadBalancerAttributesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLoadBalancerAttributesOutput {
+    public func describeLoadBalancerAttributes(_ input: DescribeLoadBalancerAttributesInput, logger: Logger = .current) async throws -> DescribeLoadBalancerAttributesOutput {
         try await self.client.execute(
             operation: "DescribeLoadBalancerAttributes", 
             path: "/", 
@@ -895,7 +895,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func describeLoadBalancerAttributes(
         loadBalancerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLoadBalancerAttributesOutput {
         let input = DescribeLoadBalancerAttributesInput(
             loadBalancerArn: loadBalancerArn
@@ -906,7 +906,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the specified load balancers or all of your load balancers.
     @Sendable
     @inlinable
-    public func describeLoadBalancers(_ input: DescribeLoadBalancersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLoadBalancersOutput {
+    public func describeLoadBalancers(_ input: DescribeLoadBalancersInput, logger: Logger = .current) async throws -> DescribeLoadBalancersOutput {
         try await self.client.execute(
             operation: "DescribeLoadBalancers", 
             path: "/", 
@@ -930,7 +930,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         marker: String? = nil,
         names: [String]? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLoadBalancersOutput {
         let input = DescribeLoadBalancersInput(
             loadBalancerArns: loadBalancerArns, 
@@ -944,7 +944,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the specified rules or the rules for the specified listener. You must specify either a listener or rules.
     @Sendable
     @inlinable
-    public func describeRules(_ input: DescribeRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRulesOutput {
+    public func describeRules(_ input: DescribeRulesInput, logger: Logger = .current) async throws -> DescribeRulesOutput {
         try await self.client.execute(
             operation: "DescribeRules", 
             path: "/", 
@@ -968,7 +968,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         marker: String? = nil,
         pageSize: Int? = nil,
         ruleArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRulesOutput {
         let input = DescribeRulesInput(
             listenerArn: listenerArn, 
@@ -982,7 +982,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the specified policies or all policies used for SSL negotiation. For more information, see Security policies in the Application Load Balancers Guide and Security policies in the Network Load Balancers Guide.
     @Sendable
     @inlinable
-    public func describeSSLPolicies(_ input: DescribeSSLPoliciesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSSLPoliciesOutput {
+    public func describeSSLPolicies(_ input: DescribeSSLPoliciesInput, logger: Logger = .current) async throws -> DescribeSSLPoliciesOutput {
         try await self.client.execute(
             operation: "DescribeSSLPolicies", 
             path: "/", 
@@ -1006,7 +1006,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         marker: String? = nil,
         names: [String]? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSSLPoliciesOutput {
         let input = DescribeSSLPoliciesInput(
             loadBalancerType: loadBalancerType, 
@@ -1020,7 +1020,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the tags for the specified Elastic Load Balancing resources. You can describe the tags for one or more Application Load Balancers, Network Load Balancers, Gateway Load Balancers, target groups, listeners, or rules.
     @Sendable
     @inlinable
-    public func describeTags(_ input: DescribeTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagsOutput {
+    public func describeTags(_ input: DescribeTagsInput, logger: Logger = .current) async throws -> DescribeTagsOutput {
         try await self.client.execute(
             operation: "DescribeTags", 
             path: "/", 
@@ -1038,7 +1038,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func describeTags(
         resourceArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTagsOutput {
         let input = DescribeTagsInput(
             resourceArns: resourceArns
@@ -1049,7 +1049,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the attributes for the specified target group. For more information, see the following:    Target group attributes in the Application Load Balancers Guide     Target group attributes in the Network Load Balancers Guide     Target group attributes in the Gateway Load Balancers Guide
     @Sendable
     @inlinable
-    public func describeTargetGroupAttributes(_ input: DescribeTargetGroupAttributesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTargetGroupAttributesOutput {
+    public func describeTargetGroupAttributes(_ input: DescribeTargetGroupAttributesInput, logger: Logger = .current) async throws -> DescribeTargetGroupAttributesOutput {
         try await self.client.execute(
             operation: "DescribeTargetGroupAttributes", 
             path: "/", 
@@ -1067,7 +1067,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func describeTargetGroupAttributes(
         targetGroupArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTargetGroupAttributesOutput {
         let input = DescribeTargetGroupAttributesInput(
             targetGroupArn: targetGroupArn
@@ -1078,7 +1078,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the specified target groups or all of your target groups. By default, all target groups are described. Alternatively, you can specify one of the following to filter the results: the ARN of the load balancer, the names of one or more target groups, or the ARNs of one or more target groups.
     @Sendable
     @inlinable
-    public func describeTargetGroups(_ input: DescribeTargetGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTargetGroupsOutput {
+    public func describeTargetGroups(_ input: DescribeTargetGroupsInput, logger: Logger = .current) async throws -> DescribeTargetGroupsOutput {
         try await self.client.execute(
             operation: "DescribeTargetGroups", 
             path: "/", 
@@ -1104,7 +1104,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         names: [String]? = nil,
         pageSize: Int? = nil,
         targetGroupArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTargetGroupsOutput {
         let input = DescribeTargetGroupsInput(
             loadBalancerArn: loadBalancerArn, 
@@ -1119,7 +1119,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the health of the specified targets or all of your targets.
     @Sendable
     @inlinable
-    public func describeTargetHealth(_ input: DescribeTargetHealthInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTargetHealthOutput {
+    public func describeTargetHealth(_ input: DescribeTargetHealthInput, logger: Logger = .current) async throws -> DescribeTargetHealthOutput {
         try await self.client.execute(
             operation: "DescribeTargetHealth", 
             path: "/", 
@@ -1141,7 +1141,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         include: [DescribeTargetHealthInputIncludeEnum]? = nil,
         targetGroupArn: String? = nil,
         targets: [TargetDescription]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTargetHealthOutput {
         let input = DescribeTargetHealthInput(
             include: include, 
@@ -1154,7 +1154,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes all resources associated with the specified trust store.
     @Sendable
     @inlinable
-    public func describeTrustStoreAssociations(_ input: DescribeTrustStoreAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrustStoreAssociationsOutput {
+    public func describeTrustStoreAssociations(_ input: DescribeTrustStoreAssociationsInput, logger: Logger = .current) async throws -> DescribeTrustStoreAssociationsOutput {
         try await self.client.execute(
             operation: "DescribeTrustStoreAssociations", 
             path: "/", 
@@ -1176,7 +1176,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         marker: String? = nil,
         pageSize: Int? = nil,
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrustStoreAssociationsOutput {
         let input = DescribeTrustStoreAssociationsInput(
             marker: marker, 
@@ -1189,7 +1189,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes the revocation files in use by the specified trust store or revocation files.
     @Sendable
     @inlinable
-    public func describeTrustStoreRevocations(_ input: DescribeTrustStoreRevocationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrustStoreRevocationsOutput {
+    public func describeTrustStoreRevocations(_ input: DescribeTrustStoreRevocationsInput, logger: Logger = .current) async throws -> DescribeTrustStoreRevocationsOutput {
         try await self.client.execute(
             operation: "DescribeTrustStoreRevocations", 
             path: "/", 
@@ -1213,7 +1213,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         pageSize: Int? = nil,
         revocationIds: [Int64]? = nil,
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrustStoreRevocationsOutput {
         let input = DescribeTrustStoreRevocationsInput(
             marker: marker, 
@@ -1227,7 +1227,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Describes all trust stores for the specified account.
     @Sendable
     @inlinable
-    public func describeTrustStores(_ input: DescribeTrustStoresInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrustStoresOutput {
+    public func describeTrustStores(_ input: DescribeTrustStoresInput, logger: Logger = .current) async throws -> DescribeTrustStoresOutput {
         try await self.client.execute(
             operation: "DescribeTrustStores", 
             path: "/", 
@@ -1251,7 +1251,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         names: [String]? = nil,
         pageSize: Int? = nil,
         trustStoreArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrustStoresOutput {
         let input = DescribeTrustStoresInput(
             marker: marker, 
@@ -1265,7 +1265,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Retrieves the resource policy for a specified resource.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyOutput {
+    public func getResourcePolicy(_ input: GetResourcePolicyInput, logger: Logger = .current) async throws -> GetResourcePolicyOutput {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -1283,7 +1283,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyOutput {
         let input = GetResourcePolicyInput(
             resourceArn: resourceArn
@@ -1294,7 +1294,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Retrieves the ca certificate bundle. This action returns a pre-signed S3 URI which is  active for ten minutes.
     @Sendable
     @inlinable
-    public func getTrustStoreCaCertificatesBundle(_ input: GetTrustStoreCaCertificatesBundleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustStoreCaCertificatesBundleOutput {
+    public func getTrustStoreCaCertificatesBundle(_ input: GetTrustStoreCaCertificatesBundleInput, logger: Logger = .current) async throws -> GetTrustStoreCaCertificatesBundleOutput {
         try await self.client.execute(
             operation: "GetTrustStoreCaCertificatesBundle", 
             path: "/", 
@@ -1312,7 +1312,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func getTrustStoreCaCertificatesBundle(
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrustStoreCaCertificatesBundleOutput {
         let input = GetTrustStoreCaCertificatesBundleInput(
             trustStoreArn: trustStoreArn
@@ -1323,7 +1323,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Retrieves the specified revocation file. This action returns a pre-signed S3 URI which is  active for ten minutes.
     @Sendable
     @inlinable
-    public func getTrustStoreRevocationContent(_ input: GetTrustStoreRevocationContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustStoreRevocationContentOutput {
+    public func getTrustStoreRevocationContent(_ input: GetTrustStoreRevocationContentInput, logger: Logger = .current) async throws -> GetTrustStoreRevocationContentOutput {
         try await self.client.execute(
             operation: "GetTrustStoreRevocationContent", 
             path: "/", 
@@ -1343,7 +1343,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func getTrustStoreRevocationContent(
         revocationId: Int64? = nil,
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrustStoreRevocationContentOutput {
         let input = GetTrustStoreRevocationContentInput(
             revocationId: revocationId, 
@@ -1355,7 +1355,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Modifies the capacity reservation of the specified load balancer. When modifying capacity reservation, you must include at least one MinimumLoadBalancerCapacity  or ResetCapacityReservation.
     @Sendable
     @inlinable
-    public func modifyCapacityReservation(_ input: ModifyCapacityReservationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyCapacityReservationOutput {
+    public func modifyCapacityReservation(_ input: ModifyCapacityReservationInput, logger: Logger = .current) async throws -> ModifyCapacityReservationOutput {
         try await self.client.execute(
             operation: "ModifyCapacityReservation", 
             path: "/", 
@@ -1377,7 +1377,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         loadBalancerArn: String? = nil,
         minimumLoadBalancerCapacity: MinimumLoadBalancerCapacity? = nil,
         resetCapacityReservation: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyCapacityReservationOutput {
         let input = ModifyCapacityReservationInput(
             loadBalancerArn: loadBalancerArn, 
@@ -1390,7 +1390,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// [Application Load Balancers] Modify the IP pool associated to a load balancer.
     @Sendable
     @inlinable
-    public func modifyIpPools(_ input: ModifyIpPoolsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyIpPoolsOutput {
+    public func modifyIpPools(_ input: ModifyIpPoolsInput, logger: Logger = .current) async throws -> ModifyIpPoolsOutput {
         try await self.client.execute(
             operation: "ModifyIpPools", 
             path: "/", 
@@ -1412,7 +1412,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         ipamPools: IpamPools? = nil,
         loadBalancerArn: String? = nil,
         removeIpamPools: [RemoveIpamPoolEnum]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyIpPoolsOutput {
         let input = ModifyIpPoolsInput(
             ipamPools: ipamPools, 
@@ -1425,7 +1425,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Replaces the specified properties of the specified listener. Any properties that you do not specify remain unchanged. Changing the protocol from HTTPS to HTTP, or from TLS to TCP, removes the security policy and default certificate properties. If you change the protocol from HTTP to HTTPS, or from TCP to TLS, you must add the security policy and default certificate properties. To add an item to a list, remove an item from a list, or update an item in a list, you must provide the entire list. For example, to add an action, specify a list with the current actions plus the new action.
     @Sendable
     @inlinable
-    public func modifyListener(_ input: ModifyListenerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyListenerOutput {
+    public func modifyListener(_ input: ModifyListenerInput, logger: Logger = .current) async throws -> ModifyListenerOutput {
         try await self.client.execute(
             operation: "ModifyListener", 
             path: "/", 
@@ -1457,7 +1457,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         port: Int? = nil,
         protocol: ProtocolEnum? = nil,
         sslPolicy: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyListenerOutput {
         let input = ModifyListenerInput(
             alpnPolicy: alpnPolicy, 
@@ -1475,7 +1475,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Modifies the specified attributes of the specified listener.
     @Sendable
     @inlinable
-    public func modifyListenerAttributes(_ input: ModifyListenerAttributesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyListenerAttributesOutput {
+    public func modifyListenerAttributes(_ input: ModifyListenerAttributesInput, logger: Logger = .current) async throws -> ModifyListenerAttributesOutput {
         try await self.client.execute(
             operation: "ModifyListenerAttributes", 
             path: "/", 
@@ -1495,7 +1495,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func modifyListenerAttributes(
         attributes: [ListenerAttribute]? = nil,
         listenerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyListenerAttributesOutput {
         let input = ModifyListenerAttributesInput(
             attributes: attributes, 
@@ -1507,7 +1507,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Modifies the specified attributes of the specified Application Load Balancer, Network Load Balancer, or Gateway Load Balancer. If any of the specified attributes can't be modified as requested, the call fails. Any existing attributes that you do not modify retain their current values.
     @Sendable
     @inlinable
-    public func modifyLoadBalancerAttributes(_ input: ModifyLoadBalancerAttributesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyLoadBalancerAttributesOutput {
+    public func modifyLoadBalancerAttributes(_ input: ModifyLoadBalancerAttributesInput, logger: Logger = .current) async throws -> ModifyLoadBalancerAttributesOutput {
         try await self.client.execute(
             operation: "ModifyLoadBalancerAttributes", 
             path: "/", 
@@ -1527,7 +1527,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func modifyLoadBalancerAttributes(
         attributes: [LoadBalancerAttribute]? = nil,
         loadBalancerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyLoadBalancerAttributesOutput {
         let input = ModifyLoadBalancerAttributesInput(
             attributes: attributes, 
@@ -1539,7 +1539,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Replaces the specified properties of the specified rule. Any properties that you do not specify are unchanged. To add an item to a list, remove an item from a list, or update an item in a list, you must provide the entire list. For example, to add an action, specify a list with the current actions plus the new action.
     @Sendable
     @inlinable
-    public func modifyRule(_ input: ModifyRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyRuleOutput {
+    public func modifyRule(_ input: ModifyRuleInput, logger: Logger = .current) async throws -> ModifyRuleOutput {
         try await self.client.execute(
             operation: "ModifyRule", 
             path: "/", 
@@ -1565,7 +1565,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         resetTransforms: Bool? = nil,
         ruleArn: String? = nil,
         transforms: [RuleTransform]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyRuleOutput {
         let input = ModifyRuleInput(
             actions: actions, 
@@ -1580,7 +1580,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Modifies the health checks used when evaluating the health state of the targets in the specified target group.
     @Sendable
     @inlinable
-    public func modifyTargetGroup(_ input: ModifyTargetGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyTargetGroupOutput {
+    public func modifyTargetGroup(_ input: ModifyTargetGroupInput, logger: Logger = .current) async throws -> ModifyTargetGroupOutput {
         try await self.client.execute(
             operation: "ModifyTargetGroup", 
             path: "/", 
@@ -1616,7 +1616,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         matcher: Matcher? = nil,
         targetGroupArn: String? = nil,
         unhealthyThresholdCount: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyTargetGroupOutput {
         let input = ModifyTargetGroupInput(
             healthCheckEnabled: healthCheckEnabled, 
@@ -1636,7 +1636,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Modifies the specified attributes of the specified target group.
     @Sendable
     @inlinable
-    public func modifyTargetGroupAttributes(_ input: ModifyTargetGroupAttributesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyTargetGroupAttributesOutput {
+    public func modifyTargetGroupAttributes(_ input: ModifyTargetGroupAttributesInput, logger: Logger = .current) async throws -> ModifyTargetGroupAttributesOutput {
         try await self.client.execute(
             operation: "ModifyTargetGroupAttributes", 
             path: "/", 
@@ -1656,7 +1656,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func modifyTargetGroupAttributes(
         attributes: [TargetGroupAttribute]? = nil,
         targetGroupArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyTargetGroupAttributesOutput {
         let input = ModifyTargetGroupAttributesInput(
             attributes: attributes, 
@@ -1668,7 +1668,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Update the ca certificate bundle for the specified trust store.
     @Sendable
     @inlinable
-    public func modifyTrustStore(_ input: ModifyTrustStoreInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyTrustStoreOutput {
+    public func modifyTrustStore(_ input: ModifyTrustStoreInput, logger: Logger = .current) async throws -> ModifyTrustStoreOutput {
         try await self.client.execute(
             operation: "ModifyTrustStore", 
             path: "/", 
@@ -1692,7 +1692,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         caCertificatesBundleS3Key: String? = nil,
         caCertificatesBundleS3ObjectVersion: String? = nil,
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyTrustStoreOutput {
         let input = ModifyTrustStoreInput(
             caCertificatesBundleS3Bucket: caCertificatesBundleS3Bucket, 
@@ -1706,7 +1706,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Registers the specified targets with the specified target group. If the target is an EC2 instance, it must be in the running state when you register it. By default, the load balancer routes requests to registered targets using the protocol and port for the target group. Alternatively, you can override the port for a target when you register it. You can register each EC2 instance or IP address with the same target group multiple times using different ports. For more information, see the following:    Register  targets for your Application Load Balancer     Register targets for your Network Load Balancer     Register targets for your Gateway Load Balancer
     @Sendable
     @inlinable
-    public func registerTargets(_ input: RegisterTargetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterTargetsOutput {
+    public func registerTargets(_ input: RegisterTargetsInput, logger: Logger = .current) async throws -> RegisterTargetsOutput {
         try await self.client.execute(
             operation: "RegisterTargets", 
             path: "/", 
@@ -1726,7 +1726,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func registerTargets(
         targetGroupArn: String? = nil,
         targets: [TargetDescription]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterTargetsOutput {
         let input = RegisterTargetsInput(
             targetGroupArn: targetGroupArn, 
@@ -1738,7 +1738,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Removes the specified certificate from the certificate list for the specified HTTPS or TLS listener.
     @Sendable
     @inlinable
-    public func removeListenerCertificates(_ input: RemoveListenerCertificatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveListenerCertificatesOutput {
+    public func removeListenerCertificates(_ input: RemoveListenerCertificatesInput, logger: Logger = .current) async throws -> RemoveListenerCertificatesOutput {
         try await self.client.execute(
             operation: "RemoveListenerCertificates", 
             path: "/", 
@@ -1758,7 +1758,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func removeListenerCertificates(
         certificates: [Certificate]? = nil,
         listenerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveListenerCertificatesOutput {
         let input = RemoveListenerCertificatesInput(
             certificates: certificates, 
@@ -1770,7 +1770,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Removes the specified tags from the specified Elastic Load Balancing resources. You can remove the tags for one or more Application Load Balancers, Network Load Balancers, Gateway Load Balancers, target groups, listeners, or rules.
     @Sendable
     @inlinable
-    public func removeTags(_ input: RemoveTagsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTagsOutput {
+    public func removeTags(_ input: RemoveTagsInput, logger: Logger = .current) async throws -> RemoveTagsOutput {
         try await self.client.execute(
             operation: "RemoveTags", 
             path: "/", 
@@ -1790,7 +1790,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func removeTags(
         resourceArns: [String]? = nil,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTagsOutput {
         let input = RemoveTagsInput(
             resourceArns: resourceArns, 
@@ -1802,7 +1802,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Removes the specified revocation file from the specified trust store.
     @Sendable
     @inlinable
-    public func removeTrustStoreRevocations(_ input: RemoveTrustStoreRevocationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTrustStoreRevocationsOutput {
+    public func removeTrustStoreRevocations(_ input: RemoveTrustStoreRevocationsInput, logger: Logger = .current) async throws -> RemoveTrustStoreRevocationsOutput {
         try await self.client.execute(
             operation: "RemoveTrustStoreRevocations", 
             path: "/", 
@@ -1822,7 +1822,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func removeTrustStoreRevocations(
         revocationIds: [Int64]? = nil,
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTrustStoreRevocationsOutput {
         let input = RemoveTrustStoreRevocationsInput(
             revocationIds: revocationIds, 
@@ -1834,7 +1834,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Sets the type of IP addresses used by the subnets of the specified load balancer.
     @Sendable
     @inlinable
-    public func setIpAddressType(_ input: SetIpAddressTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SetIpAddressTypeOutput {
+    public func setIpAddressType(_ input: SetIpAddressTypeInput, logger: Logger = .current) async throws -> SetIpAddressTypeOutput {
         try await self.client.execute(
             operation: "SetIpAddressType", 
             path: "/", 
@@ -1854,7 +1854,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     public func setIpAddressType(
         ipAddressType: IpAddressType? = nil,
         loadBalancerArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetIpAddressTypeOutput {
         let input = SetIpAddressTypeInput(
             ipAddressType: ipAddressType, 
@@ -1866,7 +1866,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Sets the priorities of the specified rules. You can reorder the rules as long as there are no priority conflicts in the new order. Any existing rules that you do not specify retain their current priority.
     @Sendable
     @inlinable
-    public func setRulePriorities(_ input: SetRulePrioritiesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SetRulePrioritiesOutput {
+    public func setRulePriorities(_ input: SetRulePrioritiesInput, logger: Logger = .current) async throws -> SetRulePrioritiesOutput {
         try await self.client.execute(
             operation: "SetRulePriorities", 
             path: "/", 
@@ -1884,7 +1884,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     @inlinable
     public func setRulePriorities(
         rulePriorities: [RulePriorityPair]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetRulePrioritiesOutput {
         let input = SetRulePrioritiesInput(
             rulePriorities: rulePriorities
@@ -1895,7 +1895,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Associates the specified security groups with the specified Application Load Balancer or Network Load Balancer. The specified security groups override the previously associated security groups. You can't perform this operation on a Network Load Balancer unless you specified a security group for the load balancer when you created it. You can't associate a security group with a Gateway Load Balancer.
     @Sendable
     @inlinable
-    public func setSecurityGroups(_ input: SetSecurityGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SetSecurityGroupsOutput {
+    public func setSecurityGroups(_ input: SetSecurityGroupsInput, logger: Logger = .current) async throws -> SetSecurityGroupsOutput {
         try await self.client.execute(
             operation: "SetSecurityGroups", 
             path: "/", 
@@ -1917,7 +1917,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         enforceSecurityGroupInboundRulesOnPrivateLinkTraffic: EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum? = nil,
         loadBalancerArn: String? = nil,
         securityGroups: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetSecurityGroupsOutput {
         let input = SetSecurityGroupsInput(
             enforceSecurityGroupInboundRulesOnPrivateLinkTraffic: enforceSecurityGroupInboundRulesOnPrivateLinkTraffic, 
@@ -1930,7 +1930,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     /// Enables the Availability Zones for the specified public subnets for the specified Application Load Balancer, Network Load Balancer or Gateway Load Balancer. The specified subnets  replace the previously enabled subnets.
     @Sendable
     @inlinable
-    public func setSubnets(_ input: SetSubnetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SetSubnetsOutput {
+    public func setSubnets(_ input: SetSubnetsInput, logger: Logger = .current) async throws -> SetSubnetsOutput {
         try await self.client.execute(
             operation: "SetSubnets", 
             path: "/", 
@@ -1956,7 +1956,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         loadBalancerArn: String? = nil,
         subnetMappings: [SubnetMapping]? = nil,
         subnets: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetSubnetsOutput {
         let input = SetSubnetsInput(
             enablePrefixForIpv6SourceNat: enablePrefixForIpv6SourceNat, 
@@ -1990,7 +1990,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeAccountLimitsPaginator(
         _ input: DescribeAccountLimitsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAccountLimitsInput, DescribeAccountLimitsOutput> {
         return .init(
             input: input,
@@ -2008,7 +2008,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeAccountLimitsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAccountLimitsInput, DescribeAccountLimitsOutput> {
         let input = DescribeAccountLimitsInput(
             pageSize: pageSize
@@ -2024,7 +2024,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeListenerCertificatesPaginator(
         _ input: DescribeListenerCertificatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeListenerCertificatesInput, DescribeListenerCertificatesOutput> {
         return .init(
             input: input,
@@ -2044,7 +2044,7 @@ extension ElasticLoadBalancingV2 {
     public func describeListenerCertificatesPaginator(
         listenerArn: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeListenerCertificatesInput, DescribeListenerCertificatesOutput> {
         let input = DescribeListenerCertificatesInput(
             listenerArn: listenerArn, 
@@ -2061,7 +2061,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeListenersPaginator(
         _ input: DescribeListenersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeListenersInput, DescribeListenersOutput> {
         return .init(
             input: input,
@@ -2083,7 +2083,7 @@ extension ElasticLoadBalancingV2 {
         listenerArns: [String]? = nil,
         loadBalancerArn: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeListenersInput, DescribeListenersOutput> {
         let input = DescribeListenersInput(
             listenerArns: listenerArns, 
@@ -2101,7 +2101,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeLoadBalancersPaginator(
         _ input: DescribeLoadBalancersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeLoadBalancersInput, DescribeLoadBalancersOutput> {
         return .init(
             input: input,
@@ -2123,7 +2123,7 @@ extension ElasticLoadBalancingV2 {
         loadBalancerArns: [String]? = nil,
         names: [String]? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeLoadBalancersInput, DescribeLoadBalancersOutput> {
         let input = DescribeLoadBalancersInput(
             loadBalancerArns: loadBalancerArns, 
@@ -2141,7 +2141,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeRulesPaginator(
         _ input: DescribeRulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRulesInput, DescribeRulesOutput> {
         return .init(
             input: input,
@@ -2163,7 +2163,7 @@ extension ElasticLoadBalancingV2 {
         listenerArn: String? = nil,
         pageSize: Int? = nil,
         ruleArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRulesInput, DescribeRulesOutput> {
         let input = DescribeRulesInput(
             listenerArn: listenerArn, 
@@ -2181,7 +2181,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeTargetGroupsPaginator(
         _ input: DescribeTargetGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTargetGroupsInput, DescribeTargetGroupsOutput> {
         return .init(
             input: input,
@@ -2205,7 +2205,7 @@ extension ElasticLoadBalancingV2 {
         names: [String]? = nil,
         pageSize: Int? = nil,
         targetGroupArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTargetGroupsInput, DescribeTargetGroupsOutput> {
         let input = DescribeTargetGroupsInput(
             loadBalancerArn: loadBalancerArn, 
@@ -2224,7 +2224,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeTrustStoreAssociationsPaginator(
         _ input: DescribeTrustStoreAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTrustStoreAssociationsInput, DescribeTrustStoreAssociationsOutput> {
         return .init(
             input: input,
@@ -2244,7 +2244,7 @@ extension ElasticLoadBalancingV2 {
     public func describeTrustStoreAssociationsPaginator(
         pageSize: Int? = nil,
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTrustStoreAssociationsInput, DescribeTrustStoreAssociationsOutput> {
         let input = DescribeTrustStoreAssociationsInput(
             pageSize: pageSize, 
@@ -2261,7 +2261,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeTrustStoreRevocationsPaginator(
         _ input: DescribeTrustStoreRevocationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTrustStoreRevocationsInput, DescribeTrustStoreRevocationsOutput> {
         return .init(
             input: input,
@@ -2283,7 +2283,7 @@ extension ElasticLoadBalancingV2 {
         pageSize: Int? = nil,
         revocationIds: [Int64]? = nil,
         trustStoreArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTrustStoreRevocationsInput, DescribeTrustStoreRevocationsOutput> {
         let input = DescribeTrustStoreRevocationsInput(
             pageSize: pageSize, 
@@ -2301,7 +2301,7 @@ extension ElasticLoadBalancingV2 {
     @inlinable
     public func describeTrustStoresPaginator(
         _ input: DescribeTrustStoresInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTrustStoresInput, DescribeTrustStoresOutput> {
         return .init(
             input: input,
@@ -2323,7 +2323,7 @@ extension ElasticLoadBalancingV2 {
         names: [String]? = nil,
         pageSize: Int? = nil,
         trustStoreArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTrustStoresInput, DescribeTrustStoresOutput> {
         let input = DescribeTrustStoresInput(
             names: names, 
@@ -2452,7 +2452,7 @@ extension ElasticLoadBalancingV2 {
     public func waitUntilLoadBalancerAvailable(
         _ input: DescribeLoadBalancersInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeLoadBalancersInput, _>(
             acceptors: [
@@ -2479,7 +2479,7 @@ extension ElasticLoadBalancingV2 {
         marker: String? = nil,
         names: [String]? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeLoadBalancersInput(
             loadBalancerArns: loadBalancerArns, 
@@ -2499,7 +2499,7 @@ extension ElasticLoadBalancingV2 {
     public func waitUntilLoadBalancerExists(
         _ input: DescribeLoadBalancersInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeLoadBalancersInput, _>(
             acceptors: [
@@ -2525,7 +2525,7 @@ extension ElasticLoadBalancingV2 {
         marker: String? = nil,
         names: [String]? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeLoadBalancersInput(
             loadBalancerArns: loadBalancerArns, 
@@ -2545,7 +2545,7 @@ extension ElasticLoadBalancingV2 {
     public func waitUntilLoadBalancersDeleted(
         _ input: DescribeLoadBalancersInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeLoadBalancersInput, _>(
             acceptors: [
@@ -2571,7 +2571,7 @@ extension ElasticLoadBalancingV2 {
         marker: String? = nil,
         names: [String]? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeLoadBalancersInput(
             loadBalancerArns: loadBalancerArns, 
@@ -2591,7 +2591,7 @@ extension ElasticLoadBalancingV2 {
     public func waitUntilTargetDeregistered(
         _ input: DescribeTargetHealthInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeTargetHealthInput, _>(
             acceptors: [
@@ -2615,7 +2615,7 @@ extension ElasticLoadBalancingV2 {
         include: [DescribeTargetHealthInputIncludeEnum]? = nil,
         targetGroupArn: String? = nil,
         targets: [TargetDescription]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeTargetHealthInput(
             include: include, 
@@ -2634,7 +2634,7 @@ extension ElasticLoadBalancingV2 {
     public func waitUntilTargetInService(
         _ input: DescribeTargetHealthInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeTargetHealthInput, _>(
             acceptors: [
@@ -2658,7 +2658,7 @@ extension ElasticLoadBalancingV2 {
         include: [DescribeTargetHealthInputIncludeEnum]? = nil,
         targetGroupArn: String? = nil,
         targets: [TargetDescription]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeTargetHealthInput(
             include: include, 

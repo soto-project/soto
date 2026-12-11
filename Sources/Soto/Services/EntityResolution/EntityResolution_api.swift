@@ -120,7 +120,7 @@ public struct EntityResolution: AWSService {
     /// Adds a policy statement object. To retrieve a list of existing policy statements, use the GetPolicy API.
     @Sendable
     @inlinable
-    public func addPolicyStatement(_ input: AddPolicyStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AddPolicyStatementOutput {
+    public func addPolicyStatement(_ input: AddPolicyStatementInput, logger: Logger = .current) async throws -> AddPolicyStatementOutput {
         try await self.client.execute(
             operation: "AddPolicyStatement", 
             path: "/policies/{arn}/{statementId}", 
@@ -148,7 +148,7 @@ public struct EntityResolution: AWSService {
         effect: StatementEffect,
         principal: [String],
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddPolicyStatementOutput {
         let input = AddPolicyStatementInput(
             action: action, 
@@ -164,7 +164,7 @@ public struct EntityResolution: AWSService {
     /// Deletes multiple unique IDs in a matching workflow.
     @Sendable
     @inlinable
-    public func batchDeleteUniqueId(_ input: BatchDeleteUniqueIdInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteUniqueIdOutput {
+    public func batchDeleteUniqueId(_ input: BatchDeleteUniqueIdInput, logger: Logger = .current) async throws -> BatchDeleteUniqueIdOutput {
         try await self.client.execute(
             operation: "BatchDeleteUniqueId", 
             path: "/matchingworkflows/{workflowName}/uniqueids", 
@@ -186,7 +186,7 @@ public struct EntityResolution: AWSService {
         inputSource: String? = nil,
         uniqueIds: [String],
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteUniqueIdOutput {
         let input = BatchDeleteUniqueIdInput(
             inputSource: inputSource, 
@@ -199,7 +199,7 @@ public struct EntityResolution: AWSService {
     /// Creates an IdMappingWorkflow object which stores the configuration of the data processing job to be run. Each IdMappingWorkflow must have a unique workflow name. To modify an existing workflow, use the UpdateIdMappingWorkflow API.  Incremental processing is not supported for ID mapping workflows.
     @Sendable
     @inlinable
-    public func createIdMappingWorkflow(_ input: CreateIdMappingWorkflowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIdMappingWorkflowOutput {
+    public func createIdMappingWorkflow(_ input: CreateIdMappingWorkflowInput, logger: Logger = .current) async throws -> CreateIdMappingWorkflowOutput {
         try await self.client.execute(
             operation: "CreateIdMappingWorkflow", 
             path: "/idmappingworkflows", 
@@ -231,7 +231,7 @@ public struct EntityResolution: AWSService {
         roleArn: String? = nil,
         tags: [String: String]? = nil,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIdMappingWorkflowOutput {
         let input = CreateIdMappingWorkflowInput(
             description: description, 
@@ -249,7 +249,7 @@ public struct EntityResolution: AWSService {
     /// Creates an ID namespace object which will help customers provide metadata explaining their dataset and how to use it. Each ID namespace must have a unique name. To modify an existing ID namespace, use the UpdateIdNamespace API.
     @Sendable
     @inlinable
-    public func createIdNamespace(_ input: CreateIdNamespaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIdNamespaceOutput {
+    public func createIdNamespace(_ input: CreateIdNamespaceInput, logger: Logger = .current) async throws -> CreateIdNamespaceOutput {
         try await self.client.execute(
             operation: "CreateIdNamespace", 
             path: "/idnamespaces", 
@@ -279,7 +279,7 @@ public struct EntityResolution: AWSService {
         roleArn: String? = nil,
         tags: [String: String]? = nil,
         type: IdNamespaceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIdNamespaceOutput {
         let input = CreateIdNamespaceInput(
             description: description, 
@@ -296,7 +296,7 @@ public struct EntityResolution: AWSService {
     /// Creates a matching workflow that defines the configuration for a data processing job. The workflow name must be unique. To modify an existing workflow, use UpdateMatchingWorkflow.   For workflows where resolutionType is PROVIDER, incremental processing is not supported.
     @Sendable
     @inlinable
-    public func createMatchingWorkflow(_ input: CreateMatchingWorkflowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMatchingWorkflowOutput {
+    public func createMatchingWorkflow(_ input: CreateMatchingWorkflowInput, logger: Logger = .current) async throws -> CreateMatchingWorkflowOutput {
         try await self.client.execute(
             operation: "CreateMatchingWorkflow", 
             path: "/matchingworkflows", 
@@ -328,7 +328,7 @@ public struct EntityResolution: AWSService {
         roleArn: String,
         tags: [String: String]? = nil,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMatchingWorkflowOutput {
         let input = CreateMatchingWorkflowInput(
             description: description, 
@@ -346,7 +346,7 @@ public struct EntityResolution: AWSService {
     /// Creates a schema mapping, which defines the schema of the input customer records table. The SchemaMapping also provides Entity Resolution with some metadata about the table, such as the attribute types of the columns and which columns to match on.
     @Sendable
     @inlinable
-    public func createSchemaMapping(_ input: CreateSchemaMappingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSchemaMappingOutput {
+    public func createSchemaMapping(_ input: CreateSchemaMappingInput, logger: Logger = .current) async throws -> CreateSchemaMappingOutput {
         try await self.client.execute(
             operation: "CreateSchemaMapping", 
             path: "/schemas", 
@@ -370,7 +370,7 @@ public struct EntityResolution: AWSService {
         mappedInputFields: [SchemaInputAttribute],
         schemaName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSchemaMappingOutput {
         let input = CreateSchemaMappingInput(
             description: description, 
@@ -384,7 +384,7 @@ public struct EntityResolution: AWSService {
     /// Deletes the IdMappingWorkflow with a given name. This operation returns a ResourceNotFoundException if a workflow with the given name does not exist.
     @Sendable
     @inlinable
-    public func deleteIdMappingWorkflow(_ input: DeleteIdMappingWorkflowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdMappingWorkflowOutput {
+    public func deleteIdMappingWorkflow(_ input: DeleteIdMappingWorkflowInput, logger: Logger = .current) async throws -> DeleteIdMappingWorkflowOutput {
         try await self.client.execute(
             operation: "DeleteIdMappingWorkflow", 
             path: "/idmappingworkflows/{workflowName}", 
@@ -402,7 +402,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func deleteIdMappingWorkflow(
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdMappingWorkflowOutput {
         let input = DeleteIdMappingWorkflowInput(
             workflowName: workflowName
@@ -413,7 +413,7 @@ public struct EntityResolution: AWSService {
     /// Deletes the IdNamespace with a given name. This operation returns a ResourceNotFoundException if an ID namespace with the given name does not exist.
     @Sendable
     @inlinable
-    public func deleteIdNamespace(_ input: DeleteIdNamespaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdNamespaceOutput {
+    public func deleteIdNamespace(_ input: DeleteIdNamespaceInput, logger: Logger = .current) async throws -> DeleteIdNamespaceOutput {
         try await self.client.execute(
             operation: "DeleteIdNamespace", 
             path: "/idnamespaces/{idNamespaceName}", 
@@ -431,7 +431,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func deleteIdNamespace(
         idNamespaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdNamespaceOutput {
         let input = DeleteIdNamespaceInput(
             idNamespaceName: idNamespaceName
@@ -442,7 +442,7 @@ public struct EntityResolution: AWSService {
     /// Deletes the MatchingWorkflow with a given name. This operation returns a ResourceNotFoundException if a workflow with the given name does not exist.
     @Sendable
     @inlinable
-    public func deleteMatchingWorkflow(_ input: DeleteMatchingWorkflowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMatchingWorkflowOutput {
+    public func deleteMatchingWorkflow(_ input: DeleteMatchingWorkflowInput, logger: Logger = .current) async throws -> DeleteMatchingWorkflowOutput {
         try await self.client.execute(
             operation: "DeleteMatchingWorkflow", 
             path: "/matchingworkflows/{workflowName}", 
@@ -460,7 +460,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func deleteMatchingWorkflow(
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMatchingWorkflowOutput {
         let input = DeleteMatchingWorkflowInput(
             workflowName: workflowName
@@ -471,7 +471,7 @@ public struct EntityResolution: AWSService {
     /// Deletes the policy statement.
     @Sendable
     @inlinable
-    public func deletePolicyStatement(_ input: DeletePolicyStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyStatementOutput {
+    public func deletePolicyStatement(_ input: DeletePolicyStatementInput, logger: Logger = .current) async throws -> DeletePolicyStatementOutput {
         try await self.client.execute(
             operation: "DeletePolicyStatement", 
             path: "/policies/{arn}/{statementId}", 
@@ -491,7 +491,7 @@ public struct EntityResolution: AWSService {
     public func deletePolicyStatement(
         arn: String,
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePolicyStatementOutput {
         let input = DeletePolicyStatementInput(
             arn: arn, 
@@ -503,7 +503,7 @@ public struct EntityResolution: AWSService {
     /// Deletes the SchemaMapping with a given name. This operation returns a ResourceNotFoundException if a schema with the given name does not exist. This operation will fail if there is a MatchingWorkflow object that references the SchemaMapping in the workflow's InputSourceConfig.
     @Sendable
     @inlinable
-    public func deleteSchemaMapping(_ input: DeleteSchemaMappingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSchemaMappingOutput {
+    public func deleteSchemaMapping(_ input: DeleteSchemaMappingInput, logger: Logger = .current) async throws -> DeleteSchemaMappingOutput {
         try await self.client.execute(
             operation: "DeleteSchemaMapping", 
             path: "/schemas/{schemaName}", 
@@ -521,7 +521,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func deleteSchemaMapping(
         schemaName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSchemaMappingOutput {
         let input = DeleteSchemaMappingInput(
             schemaName: schemaName
@@ -532,7 +532,7 @@ public struct EntityResolution: AWSService {
     /// Generates or retrieves Match IDs for records using a rule-based matching workflow. When you call this operation, it processes your records against the workflow's matching rules to identify potential matches. For existing records, it retrieves their Match IDs and associated rules. For records without matches, it generates new Match IDs. The operation saves results to Amazon S3.  The processing type (processingType) you choose affects both the accuracy and response time of the operation. Additional charges apply for each API call, whether made through the Entity Resolution console or directly via the API. The rule-based matching workflow must exist and be active before calling this operation.
     @Sendable
     @inlinable
-    public func generateMatchId(_ input: GenerateMatchIdInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateMatchIdOutput {
+    public func generateMatchId(_ input: GenerateMatchIdInput, logger: Logger = .current) async throws -> GenerateMatchIdOutput {
         try await self.client.execute(
             operation: "GenerateMatchId", 
             path: "/matchingworkflows/{workflowName}/generateMatches", 
@@ -554,7 +554,7 @@ public struct EntityResolution: AWSService {
         processingType: ProcessingType? = nil,
         records: [Record],
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateMatchIdOutput {
         let input = GenerateMatchIdInput(
             processingType: processingType, 
@@ -567,7 +567,7 @@ public struct EntityResolution: AWSService {
     /// Returns the status, metrics, and errors (if there are any) that are associated with a job.
     @Sendable
     @inlinable
-    public func getIdMappingJob(_ input: GetIdMappingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdMappingJobOutput {
+    public func getIdMappingJob(_ input: GetIdMappingJobInput, logger: Logger = .current) async throws -> GetIdMappingJobOutput {
         try await self.client.execute(
             operation: "GetIdMappingJob", 
             path: "/idmappingworkflows/{workflowName}/jobs/{jobId}", 
@@ -587,7 +587,7 @@ public struct EntityResolution: AWSService {
     public func getIdMappingJob(
         jobId: String,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdMappingJobOutput {
         let input = GetIdMappingJobInput(
             jobId: jobId, 
@@ -599,7 +599,7 @@ public struct EntityResolution: AWSService {
     /// Returns the IdMappingWorkflow with a given name, if it exists.
     @Sendable
     @inlinable
-    public func getIdMappingWorkflow(_ input: GetIdMappingWorkflowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdMappingWorkflowOutput {
+    public func getIdMappingWorkflow(_ input: GetIdMappingWorkflowInput, logger: Logger = .current) async throws -> GetIdMappingWorkflowOutput {
         try await self.client.execute(
             operation: "GetIdMappingWorkflow", 
             path: "/idmappingworkflows/{workflowName}", 
@@ -617,7 +617,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func getIdMappingWorkflow(
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdMappingWorkflowOutput {
         let input = GetIdMappingWorkflowInput(
             workflowName: workflowName
@@ -628,7 +628,7 @@ public struct EntityResolution: AWSService {
     /// Returns the IdNamespace with a given name, if it exists.
     @Sendable
     @inlinable
-    public func getIdNamespace(_ input: GetIdNamespaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdNamespaceOutput {
+    public func getIdNamespace(_ input: GetIdNamespaceInput, logger: Logger = .current) async throws -> GetIdNamespaceOutput {
         try await self.client.execute(
             operation: "GetIdNamespace", 
             path: "/idnamespaces/{idNamespaceName}", 
@@ -646,7 +646,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func getIdNamespace(
         idNamespaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdNamespaceOutput {
         let input = GetIdNamespaceInput(
             idNamespaceName: idNamespaceName
@@ -657,7 +657,7 @@ public struct EntityResolution: AWSService {
     /// Returns the corresponding Match ID of a customer record if the record has been processed in a rule-based matching workflow. You can call this API as a dry run of an incremental load on the rule-based matching workflow.
     @Sendable
     @inlinable
-    public func getMatchId(_ input: GetMatchIdInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMatchIdOutput {
+    public func getMatchId(_ input: GetMatchIdInput, logger: Logger = .current) async throws -> GetMatchIdOutput {
         try await self.client.execute(
             operation: "GetMatchId", 
             path: "/matchingworkflows/{workflowName}/matches", 
@@ -679,7 +679,7 @@ public struct EntityResolution: AWSService {
         applyNormalization: Bool? = nil,
         record: [String: String],
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMatchIdOutput {
         let input = GetMatchIdInput(
             applyNormalization: applyNormalization, 
@@ -692,7 +692,7 @@ public struct EntityResolution: AWSService {
     /// Returns the status, metrics, and errors (if there are any) that are associated with a job.
     @Sendable
     @inlinable
-    public func getMatchingJob(_ input: GetMatchingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMatchingJobOutput {
+    public func getMatchingJob(_ input: GetMatchingJobInput, logger: Logger = .current) async throws -> GetMatchingJobOutput {
         try await self.client.execute(
             operation: "GetMatchingJob", 
             path: "/matchingworkflows/{workflowName}/jobs/{jobId}", 
@@ -712,7 +712,7 @@ public struct EntityResolution: AWSService {
     public func getMatchingJob(
         jobId: String,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMatchingJobOutput {
         let input = GetMatchingJobInput(
             jobId: jobId, 
@@ -724,7 +724,7 @@ public struct EntityResolution: AWSService {
     /// Returns the MatchingWorkflow with a given name, if it exists.
     @Sendable
     @inlinable
-    public func getMatchingWorkflow(_ input: GetMatchingWorkflowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMatchingWorkflowOutput {
+    public func getMatchingWorkflow(_ input: GetMatchingWorkflowInput, logger: Logger = .current) async throws -> GetMatchingWorkflowOutput {
         try await self.client.execute(
             operation: "GetMatchingWorkflow", 
             path: "/matchingworkflows/{workflowName}", 
@@ -742,7 +742,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func getMatchingWorkflow(
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMatchingWorkflowOutput {
         let input = GetMatchingWorkflowInput(
             workflowName: workflowName
@@ -753,7 +753,7 @@ public struct EntityResolution: AWSService {
     /// Returns the resource-based policy.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyOutput {
+    public func getPolicy(_ input: GetPolicyInput, logger: Logger = .current) async throws -> GetPolicyOutput {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/policies/{arn}", 
@@ -771,7 +771,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func getPolicy(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyOutput {
         let input = GetPolicyInput(
             arn: arn
@@ -782,7 +782,7 @@ public struct EntityResolution: AWSService {
     /// Returns the ProviderService of a given name.
     @Sendable
     @inlinable
-    public func getProviderService(_ input: GetProviderServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProviderServiceOutput {
+    public func getProviderService(_ input: GetProviderServiceInput, logger: Logger = .current) async throws -> GetProviderServiceOutput {
         try await self.client.execute(
             operation: "GetProviderService", 
             path: "/providerservices/{providerName}/{providerServiceName}", 
@@ -802,7 +802,7 @@ public struct EntityResolution: AWSService {
     public func getProviderService(
         providerName: String,
         providerServiceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProviderServiceOutput {
         let input = GetProviderServiceInput(
             providerName: providerName, 
@@ -814,7 +814,7 @@ public struct EntityResolution: AWSService {
     /// Returns the SchemaMapping of a given name.
     @Sendable
     @inlinable
-    public func getSchemaMapping(_ input: GetSchemaMappingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaMappingOutput {
+    public func getSchemaMapping(_ input: GetSchemaMappingInput, logger: Logger = .current) async throws -> GetSchemaMappingOutput {
         try await self.client.execute(
             operation: "GetSchemaMapping", 
             path: "/schemas/{schemaName}", 
@@ -832,7 +832,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func getSchemaMapping(
         schemaName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaMappingOutput {
         let input = GetSchemaMappingInput(
             schemaName: schemaName
@@ -843,7 +843,7 @@ public struct EntityResolution: AWSService {
     /// Lists all ID mapping jobs for a given workflow.
     @Sendable
     @inlinable
-    public func listIdMappingJobs(_ input: ListIdMappingJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdMappingJobsOutput {
+    public func listIdMappingJobs(_ input: ListIdMappingJobsInput, logger: Logger = .current) async throws -> ListIdMappingJobsOutput {
         try await self.client.execute(
             operation: "ListIdMappingJobs", 
             path: "/idmappingworkflows/{workflowName}/jobs", 
@@ -865,7 +865,7 @@ public struct EntityResolution: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdMappingJobsOutput {
         let input = ListIdMappingJobsInput(
             maxResults: maxResults, 
@@ -878,7 +878,7 @@ public struct EntityResolution: AWSService {
     /// Returns a list of all the IdMappingWorkflows that have been created for an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listIdMappingWorkflows(_ input: ListIdMappingWorkflowsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdMappingWorkflowsOutput {
+    public func listIdMappingWorkflows(_ input: ListIdMappingWorkflowsInput, logger: Logger = .current) async throws -> ListIdMappingWorkflowsOutput {
         try await self.client.execute(
             operation: "ListIdMappingWorkflows", 
             path: "/idmappingworkflows", 
@@ -898,7 +898,7 @@ public struct EntityResolution: AWSService {
     public func listIdMappingWorkflows(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdMappingWorkflowsOutput {
         let input = ListIdMappingWorkflowsInput(
             maxResults: maxResults, 
@@ -910,7 +910,7 @@ public struct EntityResolution: AWSService {
     /// Returns a list of all ID namespaces.
     @Sendable
     @inlinable
-    public func listIdNamespaces(_ input: ListIdNamespacesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdNamespacesOutput {
+    public func listIdNamespaces(_ input: ListIdNamespacesInput, logger: Logger = .current) async throws -> ListIdNamespacesOutput {
         try await self.client.execute(
             operation: "ListIdNamespaces", 
             path: "/idnamespaces", 
@@ -930,7 +930,7 @@ public struct EntityResolution: AWSService {
     public func listIdNamespaces(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdNamespacesOutput {
         let input = ListIdNamespacesInput(
             maxResults: maxResults, 
@@ -942,7 +942,7 @@ public struct EntityResolution: AWSService {
     /// Lists all jobs for a given workflow.
     @Sendable
     @inlinable
-    public func listMatchingJobs(_ input: ListMatchingJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMatchingJobsOutput {
+    public func listMatchingJobs(_ input: ListMatchingJobsInput, logger: Logger = .current) async throws -> ListMatchingJobsOutput {
         try await self.client.execute(
             operation: "ListMatchingJobs", 
             path: "/matchingworkflows/{workflowName}/jobs", 
@@ -964,7 +964,7 @@ public struct EntityResolution: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMatchingJobsOutput {
         let input = ListMatchingJobsInput(
             maxResults: maxResults, 
@@ -977,7 +977,7 @@ public struct EntityResolution: AWSService {
     /// Returns a list of all the MatchingWorkflows that have been created for an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listMatchingWorkflows(_ input: ListMatchingWorkflowsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMatchingWorkflowsOutput {
+    public func listMatchingWorkflows(_ input: ListMatchingWorkflowsInput, logger: Logger = .current) async throws -> ListMatchingWorkflowsOutput {
         try await self.client.execute(
             operation: "ListMatchingWorkflows", 
             path: "/matchingworkflows", 
@@ -997,7 +997,7 @@ public struct EntityResolution: AWSService {
     public func listMatchingWorkflows(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMatchingWorkflowsOutput {
         let input = ListMatchingWorkflowsInput(
             maxResults: maxResults, 
@@ -1009,7 +1009,7 @@ public struct EntityResolution: AWSService {
     /// Returns a list of all the ProviderServices that are available in this Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listProviderServices(_ input: ListProviderServicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProviderServicesOutput {
+    public func listProviderServices(_ input: ListProviderServicesInput, logger: Logger = .current) async throws -> ListProviderServicesOutput {
         try await self.client.execute(
             operation: "ListProviderServices", 
             path: "/providerservices", 
@@ -1031,7 +1031,7 @@ public struct EntityResolution: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         providerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProviderServicesOutput {
         let input = ListProviderServicesInput(
             maxResults: maxResults, 
@@ -1044,7 +1044,7 @@ public struct EntityResolution: AWSService {
     /// Returns a list of all the SchemaMappings that have been created for an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listSchemaMappings(_ input: ListSchemaMappingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchemaMappingsOutput {
+    public func listSchemaMappings(_ input: ListSchemaMappingsInput, logger: Logger = .current) async throws -> ListSchemaMappingsOutput {
         try await self.client.execute(
             operation: "ListSchemaMappings", 
             path: "/schemas", 
@@ -1064,7 +1064,7 @@ public struct EntityResolution: AWSService {
     public func listSchemaMappings(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchemaMappingsOutput {
         let input = ListSchemaMappingsInput(
             maxResults: maxResults, 
@@ -1076,7 +1076,7 @@ public struct EntityResolution: AWSService {
     /// Displays the tags associated with an Entity Resolution resource. In Entity Resolution, SchemaMapping, and MatchingWorkflow can be tagged.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1094,7 +1094,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -1105,7 +1105,7 @@ public struct EntityResolution: AWSService {
     /// Updates the resource-based policy.
     @Sendable
     @inlinable
-    public func putPolicy(_ input: PutPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPolicyOutput {
+    public func putPolicy(_ input: PutPolicyInput, logger: Logger = .current) async throws -> PutPolicyOutput {
         try await self.client.execute(
             operation: "PutPolicy", 
             path: "/policies/{arn}", 
@@ -1127,7 +1127,7 @@ public struct EntityResolution: AWSService {
         arn: String,
         policy: String,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPolicyOutput {
         let input = PutPolicyInput(
             arn: arn, 
@@ -1140,7 +1140,7 @@ public struct EntityResolution: AWSService {
     /// Starts the IdMappingJob of a workflow. The workflow must have previously been created using the CreateIdMappingWorkflow endpoint.
     @Sendable
     @inlinable
-    public func startIdMappingJob(_ input: StartIdMappingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartIdMappingJobOutput {
+    public func startIdMappingJob(_ input: StartIdMappingJobInput, logger: Logger = .current) async throws -> StartIdMappingJobOutput {
         try await self.client.execute(
             operation: "StartIdMappingJob", 
             path: "/idmappingworkflows/{workflowName}/jobs", 
@@ -1162,7 +1162,7 @@ public struct EntityResolution: AWSService {
         jobType: JobType? = nil,
         outputSourceConfig: [IdMappingJobOutputSource]? = nil,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartIdMappingJobOutput {
         let input = StartIdMappingJobInput(
             jobType: jobType, 
@@ -1175,7 +1175,7 @@ public struct EntityResolution: AWSService {
     /// Starts the MatchingJob of a workflow. The workflow must have previously been created using the CreateMatchingWorkflow endpoint.
     @Sendable
     @inlinable
-    public func startMatchingJob(_ input: StartMatchingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMatchingJobOutput {
+    public func startMatchingJob(_ input: StartMatchingJobInput, logger: Logger = .current) async throws -> StartMatchingJobOutput {
         try await self.client.execute(
             operation: "StartMatchingJob", 
             path: "/matchingworkflows/{workflowName}/jobs", 
@@ -1193,7 +1193,7 @@ public struct EntityResolution: AWSService {
     @inlinable
     public func startMatchingJob(
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMatchingJobOutput {
         let input = StartMatchingJobInput(
             workflowName: workflowName
@@ -1204,7 +1204,7 @@ public struct EntityResolution: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified Entity Resolution resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In Entity Resolution, SchemaMapping and MatchingWorkflow can be tagged. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the TagResource action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1224,7 +1224,7 @@ public struct EntityResolution: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -1236,7 +1236,7 @@ public struct EntityResolution: AWSService {
     /// Removes one or more tags from the specified Entity Resolution resource. In Entity Resolution, SchemaMapping, and MatchingWorkflow can be tagged.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1256,7 +1256,7 @@ public struct EntityResolution: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1268,7 +1268,7 @@ public struct EntityResolution: AWSService {
     /// Updates an existing IdMappingWorkflow. This method is identical to CreateIdMappingWorkflow, except it uses an HTTP PUT request instead of a POST request, and the IdMappingWorkflow must already exist for the method to succeed.  Incremental processing is not supported for ID mapping workflows.
     @Sendable
     @inlinable
-    public func updateIdMappingWorkflow(_ input: UpdateIdMappingWorkflowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIdMappingWorkflowOutput {
+    public func updateIdMappingWorkflow(_ input: UpdateIdMappingWorkflowInput, logger: Logger = .current) async throws -> UpdateIdMappingWorkflowOutput {
         try await self.client.execute(
             operation: "UpdateIdMappingWorkflow", 
             path: "/idmappingworkflows/{workflowName}", 
@@ -1298,7 +1298,7 @@ public struct EntityResolution: AWSService {
         outputSourceConfig: [IdMappingWorkflowOutputSource]? = nil,
         roleArn: String? = nil,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIdMappingWorkflowOutput {
         let input = UpdateIdMappingWorkflowInput(
             description: description, 
@@ -1315,7 +1315,7 @@ public struct EntityResolution: AWSService {
     /// Updates an existing ID namespace.
     @Sendable
     @inlinable
-    public func updateIdNamespace(_ input: UpdateIdNamespaceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIdNamespaceOutput {
+    public func updateIdNamespace(_ input: UpdateIdNamespaceInput, logger: Logger = .current) async throws -> UpdateIdNamespaceOutput {
         try await self.client.execute(
             operation: "UpdateIdNamespace", 
             path: "/idnamespaces/{idNamespaceName}", 
@@ -1341,7 +1341,7 @@ public struct EntityResolution: AWSService {
         idNamespaceName: String,
         inputSourceConfig: [IdNamespaceInputSource]? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIdNamespaceOutput {
         let input = UpdateIdNamespaceInput(
             description: description, 
@@ -1356,7 +1356,7 @@ public struct EntityResolution: AWSService {
     /// Updates an existing matching workflow. The workflow must already exist for this operation to succeed.  For workflows where resolutionType is PROVIDER, incremental processing is not supported.
     @Sendable
     @inlinable
-    public func updateMatchingWorkflow(_ input: UpdateMatchingWorkflowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMatchingWorkflowOutput {
+    public func updateMatchingWorkflow(_ input: UpdateMatchingWorkflowInput, logger: Logger = .current) async throws -> UpdateMatchingWorkflowOutput {
         try await self.client.execute(
             operation: "UpdateMatchingWorkflow", 
             path: "/matchingworkflows/{workflowName}", 
@@ -1386,7 +1386,7 @@ public struct EntityResolution: AWSService {
         resolutionTechniques: ResolutionTechniques,
         roleArn: String,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMatchingWorkflowOutput {
         let input = UpdateMatchingWorkflowInput(
             description: description, 
@@ -1403,7 +1403,7 @@ public struct EntityResolution: AWSService {
     /// Updates a schema mapping.  A schema is immutable if it is being used by a workflow. Therefore, you can't update a schema mapping if it's associated with a workflow.
     @Sendable
     @inlinable
-    public func updateSchemaMapping(_ input: UpdateSchemaMappingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSchemaMappingOutput {
+    public func updateSchemaMapping(_ input: UpdateSchemaMappingInput, logger: Logger = .current) async throws -> UpdateSchemaMappingOutput {
         try await self.client.execute(
             operation: "UpdateSchemaMapping", 
             path: "/schemas/{schemaName}", 
@@ -1425,7 +1425,7 @@ public struct EntityResolution: AWSService {
         description: String? = nil,
         mappedInputFields: [SchemaInputAttribute],
         schemaName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSchemaMappingOutput {
         let input = UpdateSchemaMappingInput(
             description: description, 
@@ -1457,7 +1457,7 @@ extension EntityResolution {
     @inlinable
     public func listIdMappingJobsPaginator(
         _ input: ListIdMappingJobsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdMappingJobsInput, ListIdMappingJobsOutput> {
         return .init(
             input: input,
@@ -1477,7 +1477,7 @@ extension EntityResolution {
     public func listIdMappingJobsPaginator(
         maxResults: Int? = nil,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdMappingJobsInput, ListIdMappingJobsOutput> {
         let input = ListIdMappingJobsInput(
             maxResults: maxResults, 
@@ -1494,7 +1494,7 @@ extension EntityResolution {
     @inlinable
     public func listIdMappingWorkflowsPaginator(
         _ input: ListIdMappingWorkflowsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdMappingWorkflowsInput, ListIdMappingWorkflowsOutput> {
         return .init(
             input: input,
@@ -1512,7 +1512,7 @@ extension EntityResolution {
     @inlinable
     public func listIdMappingWorkflowsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdMappingWorkflowsInput, ListIdMappingWorkflowsOutput> {
         let input = ListIdMappingWorkflowsInput(
             maxResults: maxResults
@@ -1528,7 +1528,7 @@ extension EntityResolution {
     @inlinable
     public func listIdNamespacesPaginator(
         _ input: ListIdNamespacesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdNamespacesInput, ListIdNamespacesOutput> {
         return .init(
             input: input,
@@ -1546,7 +1546,7 @@ extension EntityResolution {
     @inlinable
     public func listIdNamespacesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdNamespacesInput, ListIdNamespacesOutput> {
         let input = ListIdNamespacesInput(
             maxResults: maxResults
@@ -1562,7 +1562,7 @@ extension EntityResolution {
     @inlinable
     public func listMatchingJobsPaginator(
         _ input: ListMatchingJobsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMatchingJobsInput, ListMatchingJobsOutput> {
         return .init(
             input: input,
@@ -1582,7 +1582,7 @@ extension EntityResolution {
     public func listMatchingJobsPaginator(
         maxResults: Int? = nil,
         workflowName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMatchingJobsInput, ListMatchingJobsOutput> {
         let input = ListMatchingJobsInput(
             maxResults: maxResults, 
@@ -1599,7 +1599,7 @@ extension EntityResolution {
     @inlinable
     public func listMatchingWorkflowsPaginator(
         _ input: ListMatchingWorkflowsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMatchingWorkflowsInput, ListMatchingWorkflowsOutput> {
         return .init(
             input: input,
@@ -1617,7 +1617,7 @@ extension EntityResolution {
     @inlinable
     public func listMatchingWorkflowsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMatchingWorkflowsInput, ListMatchingWorkflowsOutput> {
         let input = ListMatchingWorkflowsInput(
             maxResults: maxResults
@@ -1633,7 +1633,7 @@ extension EntityResolution {
     @inlinable
     public func listProviderServicesPaginator(
         _ input: ListProviderServicesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProviderServicesInput, ListProviderServicesOutput> {
         return .init(
             input: input,
@@ -1653,7 +1653,7 @@ extension EntityResolution {
     public func listProviderServicesPaginator(
         maxResults: Int? = nil,
         providerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProviderServicesInput, ListProviderServicesOutput> {
         let input = ListProviderServicesInput(
             maxResults: maxResults, 
@@ -1670,7 +1670,7 @@ extension EntityResolution {
     @inlinable
     public func listSchemaMappingsPaginator(
         _ input: ListSchemaMappingsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchemaMappingsInput, ListSchemaMappingsOutput> {
         return .init(
             input: input,
@@ -1688,7 +1688,7 @@ extension EntityResolution {
     @inlinable
     public func listSchemaMappingsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchemaMappingsInput, ListSchemaMappingsOutput> {
         let input = ListSchemaMappingsInput(
             maxResults: maxResults

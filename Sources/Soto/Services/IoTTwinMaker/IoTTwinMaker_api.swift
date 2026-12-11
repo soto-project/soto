@@ -158,7 +158,7 @@ public struct IoTTwinMaker: AWSService {
     /// Sets values for multiple time series properties.
     @Sendable
     @inlinable
-    public func batchPutPropertyValues(_ input: BatchPutPropertyValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutPropertyValuesResponse {
+    public func batchPutPropertyValues(_ input: BatchPutPropertyValuesRequest, logger: Logger = .current) async throws -> BatchPutPropertyValuesResponse {
         try await self.client.execute(
             operation: "BatchPutPropertyValues", 
             path: "/workspaces/{workspaceId}/entity-properties", 
@@ -179,7 +179,7 @@ public struct IoTTwinMaker: AWSService {
     public func batchPutPropertyValues(
         entries: [PropertyValueEntry],
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutPropertyValuesResponse {
         let input = BatchPutPropertyValuesRequest(
             entries: entries, 
@@ -191,7 +191,7 @@ public struct IoTTwinMaker: AWSService {
     /// Cancels the metadata transfer job.
     @Sendable
     @inlinable
-    public func cancelMetadataTransferJob(_ input: CancelMetadataTransferJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMetadataTransferJobResponse {
+    public func cancelMetadataTransferJob(_ input: CancelMetadataTransferJobRequest, logger: Logger = .current) async throws -> CancelMetadataTransferJobResponse {
         try await self.client.execute(
             operation: "CancelMetadataTransferJob", 
             path: "/metadata-transfer-jobs/{metadataTransferJobId}/cancel", 
@@ -210,7 +210,7 @@ public struct IoTTwinMaker: AWSService {
     @inlinable
     public func cancelMetadataTransferJob(
         metadataTransferJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMetadataTransferJobResponse {
         let input = CancelMetadataTransferJobRequest(
             metadataTransferJobId: metadataTransferJobId
@@ -221,7 +221,7 @@ public struct IoTTwinMaker: AWSService {
     /// Creates a component type.
     @Sendable
     @inlinable
-    public func createComponentType(_ input: CreateComponentTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComponentTypeResponse {
+    public func createComponentType(_ input: CreateComponentTypeRequest, logger: Logger = .current) async throws -> CreateComponentTypeResponse {
         try await self.client.execute(
             operation: "CreateComponentType", 
             path: "/workspaces/{workspaceId}/component-types/{componentTypeId}", 
@@ -260,7 +260,7 @@ public struct IoTTwinMaker: AWSService {
         propertyGroups: [String: PropertyGroupRequest]? = nil,
         tags: [String: String]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComponentTypeResponse {
         let input = CreateComponentTypeRequest(
             componentTypeId: componentTypeId, 
@@ -281,7 +281,7 @@ public struct IoTTwinMaker: AWSService {
     /// Creates an entity.
     @Sendable
     @inlinable
-    public func createEntity(_ input: CreateEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEntityResponse {
+    public func createEntity(_ input: CreateEntityRequest, logger: Logger = .current) async throws -> CreateEntityResponse {
         try await self.client.execute(
             operation: "CreateEntity", 
             path: "/workspaces/{workspaceId}/entities", 
@@ -314,7 +314,7 @@ public struct IoTTwinMaker: AWSService {
         parentEntityId: String? = nil,
         tags: [String: String]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEntityResponse {
         let input = CreateEntityRequest(
             components: components, 
@@ -332,7 +332,7 @@ public struct IoTTwinMaker: AWSService {
     /// Creates a new metadata transfer job.
     @Sendable
     @inlinable
-    public func createMetadataTransferJob(_ input: CreateMetadataTransferJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMetadataTransferJobResponse {
+    public func createMetadataTransferJob(_ input: CreateMetadataTransferJobRequest, logger: Logger = .current) async throws -> CreateMetadataTransferJobResponse {
         try await self.client.execute(
             operation: "CreateMetadataTransferJob", 
             path: "/metadata-transfer-jobs", 
@@ -357,7 +357,7 @@ public struct IoTTwinMaker: AWSService {
         destination: DestinationConfiguration,
         metadataTransferJobId: String? = nil,
         sources: [SourceConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMetadataTransferJobResponse {
         let input = CreateMetadataTransferJobRequest(
             description: description, 
@@ -371,7 +371,7 @@ public struct IoTTwinMaker: AWSService {
     /// Creates a scene.
     @Sendable
     @inlinable
-    public func createScene(_ input: CreateSceneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSceneResponse {
+    public func createScene(_ input: CreateSceneRequest, logger: Logger = .current) async throws -> CreateSceneResponse {
         try await self.client.execute(
             operation: "CreateScene", 
             path: "/workspaces/{workspaceId}/scenes", 
@@ -402,7 +402,7 @@ public struct IoTTwinMaker: AWSService {
         sceneMetadata: [String: String]? = nil,
         tags: [String: String]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSceneResponse {
         let input = CreateSceneRequest(
             capabilities: capabilities, 
@@ -419,7 +419,7 @@ public struct IoTTwinMaker: AWSService {
     /// This action creates a SyncJob.
     @Sendable
     @inlinable
-    public func createSyncJob(_ input: CreateSyncJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSyncJobResponse {
+    public func createSyncJob(_ input: CreateSyncJobRequest, logger: Logger = .current) async throws -> CreateSyncJobResponse {
         try await self.client.execute(
             operation: "CreateSyncJob", 
             path: "/workspaces/{workspaceId}/sync-jobs/{syncSource}", 
@@ -444,7 +444,7 @@ public struct IoTTwinMaker: AWSService {
         syncSource: String,
         tags: [String: String]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSyncJobResponse {
         let input = CreateSyncJobRequest(
             syncRole: syncRole, 
@@ -458,7 +458,7 @@ public struct IoTTwinMaker: AWSService {
     /// Creates a workplace.
     @Sendable
     @inlinable
-    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceResponse {
+    public func createWorkspace(_ input: CreateWorkspaceRequest, logger: Logger = .current) async throws -> CreateWorkspaceResponse {
         try await self.client.execute(
             operation: "CreateWorkspace", 
             path: "/workspaces/{workspaceId}", 
@@ -485,7 +485,7 @@ public struct IoTTwinMaker: AWSService {
         s3Location: String? = nil,
         tags: [String: String]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceResponse {
         let input = CreateWorkspaceRequest(
             description: description, 
@@ -500,7 +500,7 @@ public struct IoTTwinMaker: AWSService {
     /// Deletes a component type.
     @Sendable
     @inlinable
-    public func deleteComponentType(_ input: DeleteComponentTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteComponentTypeResponse {
+    public func deleteComponentType(_ input: DeleteComponentTypeRequest, logger: Logger = .current) async throws -> DeleteComponentTypeResponse {
         try await self.client.execute(
             operation: "DeleteComponentType", 
             path: "/workspaces/{workspaceId}/component-types/{componentTypeId}", 
@@ -521,7 +521,7 @@ public struct IoTTwinMaker: AWSService {
     public func deleteComponentType(
         componentTypeId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteComponentTypeResponse {
         let input = DeleteComponentTypeRequest(
             componentTypeId: componentTypeId, 
@@ -533,7 +533,7 @@ public struct IoTTwinMaker: AWSService {
     /// Deletes an entity.
     @Sendable
     @inlinable
-    public func deleteEntity(_ input: DeleteEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEntityResponse {
+    public func deleteEntity(_ input: DeleteEntityRequest, logger: Logger = .current) async throws -> DeleteEntityResponse {
         try await self.client.execute(
             operation: "DeleteEntity", 
             path: "/workspaces/{workspaceId}/entities/{entityId}", 
@@ -556,7 +556,7 @@ public struct IoTTwinMaker: AWSService {
         entityId: String,
         isRecursive: Bool? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEntityResponse {
         let input = DeleteEntityRequest(
             entityId: entityId, 
@@ -569,7 +569,7 @@ public struct IoTTwinMaker: AWSService {
     /// Deletes a scene.
     @Sendable
     @inlinable
-    public func deleteScene(_ input: DeleteSceneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSceneResponse {
+    public func deleteScene(_ input: DeleteSceneRequest, logger: Logger = .current) async throws -> DeleteSceneResponse {
         try await self.client.execute(
             operation: "DeleteScene", 
             path: "/workspaces/{workspaceId}/scenes/{sceneId}", 
@@ -590,7 +590,7 @@ public struct IoTTwinMaker: AWSService {
     public func deleteScene(
         sceneId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSceneResponse {
         let input = DeleteSceneRequest(
             sceneId: sceneId, 
@@ -602,7 +602,7 @@ public struct IoTTwinMaker: AWSService {
     /// Delete the SyncJob.
     @Sendable
     @inlinable
-    public func deleteSyncJob(_ input: DeleteSyncJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSyncJobResponse {
+    public func deleteSyncJob(_ input: DeleteSyncJobRequest, logger: Logger = .current) async throws -> DeleteSyncJobResponse {
         try await self.client.execute(
             operation: "DeleteSyncJob", 
             path: "/workspaces/{workspaceId}/sync-jobs/{syncSource}", 
@@ -623,7 +623,7 @@ public struct IoTTwinMaker: AWSService {
     public func deleteSyncJob(
         syncSource: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSyncJobResponse {
         let input = DeleteSyncJobRequest(
             syncSource: syncSource, 
@@ -635,7 +635,7 @@ public struct IoTTwinMaker: AWSService {
     /// Deletes a workspace.
     @Sendable
     @inlinable
-    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceResponse {
+    public func deleteWorkspace(_ input: DeleteWorkspaceRequest, logger: Logger = .current) async throws -> DeleteWorkspaceResponse {
         try await self.client.execute(
             operation: "DeleteWorkspace", 
             path: "/workspaces/{workspaceId}", 
@@ -654,7 +654,7 @@ public struct IoTTwinMaker: AWSService {
     @inlinable
     public func deleteWorkspace(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceResponse {
         let input = DeleteWorkspaceRequest(
             workspaceId: workspaceId
@@ -665,7 +665,7 @@ public struct IoTTwinMaker: AWSService {
     /// Run queries to access information from your knowledge graph of entities within individual workspaces.  The ExecuteQuery action only works with Amazon Web Services Java SDK2. ExecuteQuery will not work with any Amazon Web Services Java SDK version &lt; 2.x.
     @Sendable
     @inlinable
-    public func executeQuery(_ input: ExecuteQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteQueryResponse {
+    public func executeQuery(_ input: ExecuteQueryRequest, logger: Logger = .current) async throws -> ExecuteQueryResponse {
         try await self.client.execute(
             operation: "ExecuteQuery", 
             path: "/queries/execution", 
@@ -690,7 +690,7 @@ public struct IoTTwinMaker: AWSService {
         nextToken: String? = nil,
         queryStatement: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteQueryResponse {
         let input = ExecuteQueryRequest(
             maxResults: maxResults, 
@@ -704,7 +704,7 @@ public struct IoTTwinMaker: AWSService {
     /// Retrieves information about a component type.
     @Sendable
     @inlinable
-    public func getComponentType(_ input: GetComponentTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComponentTypeResponse {
+    public func getComponentType(_ input: GetComponentTypeRequest, logger: Logger = .current) async throws -> GetComponentTypeResponse {
         try await self.client.execute(
             operation: "GetComponentType", 
             path: "/workspaces/{workspaceId}/component-types/{componentTypeId}", 
@@ -725,7 +725,7 @@ public struct IoTTwinMaker: AWSService {
     public func getComponentType(
         componentTypeId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComponentTypeResponse {
         let input = GetComponentTypeRequest(
             componentTypeId: componentTypeId, 
@@ -737,7 +737,7 @@ public struct IoTTwinMaker: AWSService {
     /// Retrieves information about an entity.
     @Sendable
     @inlinable
-    public func getEntity(_ input: GetEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEntityResponse {
+    public func getEntity(_ input: GetEntityRequest, logger: Logger = .current) async throws -> GetEntityResponse {
         try await self.client.execute(
             operation: "GetEntity", 
             path: "/workspaces/{workspaceId}/entities/{entityId}", 
@@ -758,7 +758,7 @@ public struct IoTTwinMaker: AWSService {
     public func getEntity(
         entityId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEntityResponse {
         let input = GetEntityRequest(
             entityId: entityId, 
@@ -770,7 +770,7 @@ public struct IoTTwinMaker: AWSService {
     /// Gets a nmetadata transfer job.
     @Sendable
     @inlinable
-    public func getMetadataTransferJob(_ input: GetMetadataTransferJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetadataTransferJobResponse {
+    public func getMetadataTransferJob(_ input: GetMetadataTransferJobRequest, logger: Logger = .current) async throws -> GetMetadataTransferJobResponse {
         try await self.client.execute(
             operation: "GetMetadataTransferJob", 
             path: "/metadata-transfer-jobs/{metadataTransferJobId}", 
@@ -789,7 +789,7 @@ public struct IoTTwinMaker: AWSService {
     @inlinable
     public func getMetadataTransferJob(
         metadataTransferJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetadataTransferJobResponse {
         let input = GetMetadataTransferJobRequest(
             metadataTransferJobId: metadataTransferJobId
@@ -800,7 +800,7 @@ public struct IoTTwinMaker: AWSService {
     /// Gets the pricing plan.
     @Sendable
     @inlinable
-    public func getPricingPlan(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPricingPlanResponse {
+    public func getPricingPlan(logger: Logger = .current) async throws -> GetPricingPlanResponse {
         try await self.client.execute(
             operation: "GetPricingPlan", 
             path: "/pricingplan", 
@@ -814,7 +814,7 @@ public struct IoTTwinMaker: AWSService {
     /// Gets the property values for a component, component type, entity, or workspace. You must specify a value for either componentName, componentTypeId, entityId, or workspaceId.
     @Sendable
     @inlinable
-    public func getPropertyValue(_ input: GetPropertyValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPropertyValueResponse {
+    public func getPropertyValue(_ input: GetPropertyValueRequest, logger: Logger = .current) async throws -> GetPropertyValueResponse {
         try await self.client.execute(
             operation: "GetPropertyValue", 
             path: "/workspaces/{workspaceId}/entity-properties/value", 
@@ -851,7 +851,7 @@ public struct IoTTwinMaker: AWSService {
         selectedProperties: [String],
         tabularConditions: TabularConditions? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPropertyValueResponse {
         let input = GetPropertyValueRequest(
             componentName: componentName, 
@@ -871,7 +871,7 @@ public struct IoTTwinMaker: AWSService {
     /// Retrieves information about the history of a time series property value for a component, component type, entity, or workspace. You must specify a value for workspaceId. For entity-specific queries, specify values for componentName and entityId. For cross-entity quries, specify a value for componentTypeId.
     @Sendable
     @inlinable
-    public func getPropertyValueHistory(_ input: GetPropertyValueHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPropertyValueHistoryResponse {
+    public func getPropertyValueHistory(_ input: GetPropertyValueHistoryRequest, logger: Logger = .current) async throws -> GetPropertyValueHistoryResponse {
         try await self.client.execute(
             operation: "GetPropertyValueHistory", 
             path: "/workspaces/{workspaceId}/entity-properties/history", 
@@ -914,7 +914,7 @@ public struct IoTTwinMaker: AWSService {
         selectedProperties: [String],
         startTime: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPropertyValueHistoryResponse {
         let input = GetPropertyValueHistoryRequest(
             componentName: componentName, 
@@ -937,7 +937,7 @@ public struct IoTTwinMaker: AWSService {
     /// Retrieves information about a scene.
     @Sendable
     @inlinable
-    public func getScene(_ input: GetSceneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSceneResponse {
+    public func getScene(_ input: GetSceneRequest, logger: Logger = .current) async throws -> GetSceneResponse {
         try await self.client.execute(
             operation: "GetScene", 
             path: "/workspaces/{workspaceId}/scenes/{sceneId}", 
@@ -958,7 +958,7 @@ public struct IoTTwinMaker: AWSService {
     public func getScene(
         sceneId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSceneResponse {
         let input = GetSceneRequest(
             sceneId: sceneId, 
@@ -970,7 +970,7 @@ public struct IoTTwinMaker: AWSService {
     /// Gets the SyncJob.
     @Sendable
     @inlinable
-    public func getSyncJob(_ input: GetSyncJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSyncJobResponse {
+    public func getSyncJob(_ input: GetSyncJobRequest, logger: Logger = .current) async throws -> GetSyncJobResponse {
         try await self.client.execute(
             operation: "GetSyncJob", 
             path: "/sync-jobs/{syncSource}", 
@@ -991,7 +991,7 @@ public struct IoTTwinMaker: AWSService {
     public func getSyncJob(
         syncSource: String,
         workspaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSyncJobResponse {
         let input = GetSyncJobRequest(
             syncSource: syncSource, 
@@ -1003,7 +1003,7 @@ public struct IoTTwinMaker: AWSService {
     /// Retrieves information about a workspace.
     @Sendable
     @inlinable
-    public func getWorkspace(_ input: GetWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkspaceResponse {
+    public func getWorkspace(_ input: GetWorkspaceRequest, logger: Logger = .current) async throws -> GetWorkspaceResponse {
         try await self.client.execute(
             operation: "GetWorkspace", 
             path: "/workspaces/{workspaceId}", 
@@ -1022,7 +1022,7 @@ public struct IoTTwinMaker: AWSService {
     @inlinable
     public func getWorkspace(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkspaceResponse {
         let input = GetWorkspaceRequest(
             workspaceId: workspaceId
@@ -1033,7 +1033,7 @@ public struct IoTTwinMaker: AWSService {
     /// Lists all component types in a workspace.
     @Sendable
     @inlinable
-    public func listComponentTypes(_ input: ListComponentTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentTypesResponse {
+    public func listComponentTypes(_ input: ListComponentTypesRequest, logger: Logger = .current) async throws -> ListComponentTypesResponse {
         try await self.client.execute(
             operation: "ListComponentTypes", 
             path: "/workspaces/{workspaceId}/component-types-list", 
@@ -1058,7 +1058,7 @@ public struct IoTTwinMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentTypesResponse {
         let input = ListComponentTypesRequest(
             filters: filters, 
@@ -1072,7 +1072,7 @@ public struct IoTTwinMaker: AWSService {
     /// This API lists the components of an entity.
     @Sendable
     @inlinable
-    public func listComponents(_ input: ListComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentsResponse {
+    public func listComponents(_ input: ListComponentsRequest, logger: Logger = .current) async throws -> ListComponentsResponse {
         try await self.client.execute(
             operation: "ListComponents", 
             path: "/workspaces/{workspaceId}/entities/{entityId}/components-list", 
@@ -1099,7 +1099,7 @@ public struct IoTTwinMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentsResponse {
         let input = ListComponentsRequest(
             componentPath: componentPath, 
@@ -1114,7 +1114,7 @@ public struct IoTTwinMaker: AWSService {
     /// Lists all entities in a workspace.
     @Sendable
     @inlinable
-    public func listEntities(_ input: ListEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntitiesResponse {
+    public func listEntities(_ input: ListEntitiesRequest, logger: Logger = .current) async throws -> ListEntitiesResponse {
         try await self.client.execute(
             operation: "ListEntities", 
             path: "/workspaces/{workspaceId}/entities-list", 
@@ -1139,7 +1139,7 @@ public struct IoTTwinMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntitiesResponse {
         let input = ListEntitiesRequest(
             filters: filters, 
@@ -1153,7 +1153,7 @@ public struct IoTTwinMaker: AWSService {
     /// Lists the metadata transfer jobs.
     @Sendable
     @inlinable
-    public func listMetadataTransferJobs(_ input: ListMetadataTransferJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMetadataTransferJobsResponse {
+    public func listMetadataTransferJobs(_ input: ListMetadataTransferJobsRequest, logger: Logger = .current) async throws -> ListMetadataTransferJobsResponse {
         try await self.client.execute(
             operation: "ListMetadataTransferJobs", 
             path: "/metadata-transfer-jobs-list", 
@@ -1180,7 +1180,7 @@ public struct IoTTwinMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sourceType: SourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMetadataTransferJobsResponse {
         let input = ListMetadataTransferJobsRequest(
             destinationType: destinationType, 
@@ -1195,7 +1195,7 @@ public struct IoTTwinMaker: AWSService {
     /// This API lists the properties of a component.
     @Sendable
     @inlinable
-    public func listProperties(_ input: ListPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPropertiesResponse {
+    public func listProperties(_ input: ListPropertiesRequest, logger: Logger = .current) async throws -> ListPropertiesResponse {
         try await self.client.execute(
             operation: "ListProperties", 
             path: "/workspaces/{workspaceId}/properties-list", 
@@ -1224,7 +1224,7 @@ public struct IoTTwinMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPropertiesResponse {
         let input = ListPropertiesRequest(
             componentName: componentName, 
@@ -1240,7 +1240,7 @@ public struct IoTTwinMaker: AWSService {
     /// Lists all scenes in a workspace.
     @Sendable
     @inlinable
-    public func listScenes(_ input: ListScenesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScenesResponse {
+    public func listScenes(_ input: ListScenesRequest, logger: Logger = .current) async throws -> ListScenesResponse {
         try await self.client.execute(
             operation: "ListScenes", 
             path: "/workspaces/{workspaceId}/scenes-list", 
@@ -1263,7 +1263,7 @@ public struct IoTTwinMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScenesResponse {
         let input = ListScenesRequest(
             maxResults: maxResults, 
@@ -1276,7 +1276,7 @@ public struct IoTTwinMaker: AWSService {
     /// List all SyncJobs.
     @Sendable
     @inlinable
-    public func listSyncJobs(_ input: ListSyncJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSyncJobsResponse {
+    public func listSyncJobs(_ input: ListSyncJobsRequest, logger: Logger = .current) async throws -> ListSyncJobsResponse {
         try await self.client.execute(
             operation: "ListSyncJobs", 
             path: "/workspaces/{workspaceId}/sync-jobs-list", 
@@ -1299,7 +1299,7 @@ public struct IoTTwinMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSyncJobsResponse {
         let input = ListSyncJobsRequest(
             maxResults: maxResults, 
@@ -1312,7 +1312,7 @@ public struct IoTTwinMaker: AWSService {
     /// Lists the sync resources.
     @Sendable
     @inlinable
-    public func listSyncResources(_ input: ListSyncResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSyncResourcesResponse {
+    public func listSyncResources(_ input: ListSyncResourcesRequest, logger: Logger = .current) async throws -> ListSyncResourcesResponse {
         try await self.client.execute(
             operation: "ListSyncResources", 
             path: "/workspaces/{workspaceId}/sync-jobs/{syncSource}/resources-list", 
@@ -1339,7 +1339,7 @@ public struct IoTTwinMaker: AWSService {
         nextToken: String? = nil,
         syncSource: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSyncResourcesResponse {
         let input = ListSyncResourcesRequest(
             filters: filters, 
@@ -1354,7 +1354,7 @@ public struct IoTTwinMaker: AWSService {
     /// Lists all tags associated with a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags-list", 
@@ -1377,7 +1377,7 @@ public struct IoTTwinMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -1390,7 +1390,7 @@ public struct IoTTwinMaker: AWSService {
     /// Retrieves information about workspaces in the current account.
     @Sendable
     @inlinable
-    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspacesResponse {
+    public func listWorkspaces(_ input: ListWorkspacesRequest, logger: Logger = .current) async throws -> ListWorkspacesResponse {
         try await self.client.execute(
             operation: "ListWorkspaces", 
             path: "/workspaces-list", 
@@ -1411,7 +1411,7 @@ public struct IoTTwinMaker: AWSService {
     public func listWorkspaces(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkspacesResponse {
         let input = ListWorkspacesRequest(
             maxResults: maxResults, 
@@ -1423,7 +1423,7 @@ public struct IoTTwinMaker: AWSService {
     /// Adds tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags", 
@@ -1444,7 +1444,7 @@ public struct IoTTwinMaker: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1456,7 +1456,7 @@ public struct IoTTwinMaker: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags", 
@@ -1477,7 +1477,7 @@ public struct IoTTwinMaker: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1489,7 +1489,7 @@ public struct IoTTwinMaker: AWSService {
     /// Updates information in a component type.
     @Sendable
     @inlinable
-    public func updateComponentType(_ input: UpdateComponentTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateComponentTypeResponse {
+    public func updateComponentType(_ input: UpdateComponentTypeRequest, logger: Logger = .current) async throws -> UpdateComponentTypeResponse {
         try await self.client.execute(
             operation: "UpdateComponentType", 
             path: "/workspaces/{workspaceId}/component-types/{componentTypeId}", 
@@ -1526,7 +1526,7 @@ public struct IoTTwinMaker: AWSService {
         propertyDefinitions: [String: PropertyDefinitionRequest]? = nil,
         propertyGroups: [String: PropertyGroupRequest]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateComponentTypeResponse {
         let input = UpdateComponentTypeRequest(
             componentTypeId: componentTypeId, 
@@ -1546,7 +1546,7 @@ public struct IoTTwinMaker: AWSService {
     /// Updates an entity.
     @Sendable
     @inlinable
-    public func updateEntity(_ input: UpdateEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEntityResponse {
+    public func updateEntity(_ input: UpdateEntityRequest, logger: Logger = .current) async throws -> UpdateEntityResponse {
         try await self.client.execute(
             operation: "UpdateEntity", 
             path: "/workspaces/{workspaceId}/entities/{entityId}", 
@@ -1577,7 +1577,7 @@ public struct IoTTwinMaker: AWSService {
         entityName: String? = nil,
         parentEntityUpdate: ParentEntityUpdateRequest? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEntityResponse {
         let input = UpdateEntityRequest(
             componentUpdates: componentUpdates, 
@@ -1594,7 +1594,7 @@ public struct IoTTwinMaker: AWSService {
     /// Update the pricing plan.
     @Sendable
     @inlinable
-    public func updatePricingPlan(_ input: UpdatePricingPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePricingPlanResponse {
+    public func updatePricingPlan(_ input: UpdatePricingPlanRequest, logger: Logger = .current) async throws -> UpdatePricingPlanResponse {
         try await self.client.execute(
             operation: "UpdatePricingPlan", 
             path: "/pricingplan", 
@@ -1615,7 +1615,7 @@ public struct IoTTwinMaker: AWSService {
     public func updatePricingPlan(
         bundleNames: [String]? = nil,
         pricingMode: PricingMode,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePricingPlanResponse {
         let input = UpdatePricingPlanRequest(
             bundleNames: bundleNames, 
@@ -1627,7 +1627,7 @@ public struct IoTTwinMaker: AWSService {
     /// Updates a scene.
     @Sendable
     @inlinable
-    public func updateScene(_ input: UpdateSceneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSceneResponse {
+    public func updateScene(_ input: UpdateSceneRequest, logger: Logger = .current) async throws -> UpdateSceneResponse {
         try await self.client.execute(
             operation: "UpdateScene", 
             path: "/workspaces/{workspaceId}/scenes/{sceneId}", 
@@ -1656,7 +1656,7 @@ public struct IoTTwinMaker: AWSService {
         sceneId: String,
         sceneMetadata: [String: String]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSceneResponse {
         let input = UpdateSceneRequest(
             capabilities: capabilities, 
@@ -1672,7 +1672,7 @@ public struct IoTTwinMaker: AWSService {
     /// Updates a workspace.
     @Sendable
     @inlinable
-    public func updateWorkspace(_ input: UpdateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceResponse {
+    public func updateWorkspace(_ input: UpdateWorkspaceRequest, logger: Logger = .current) async throws -> UpdateWorkspaceResponse {
         try await self.client.execute(
             operation: "UpdateWorkspace", 
             path: "/workspaces/{workspaceId}", 
@@ -1697,7 +1697,7 @@ public struct IoTTwinMaker: AWSService {
         role: String? = nil,
         s3Location: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceResponse {
         let input = UpdateWorkspaceRequest(
             description: description, 
@@ -1730,7 +1730,7 @@ extension IoTTwinMaker {
     @inlinable
     public func executeQueryPaginator(
         _ input: ExecuteQueryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ExecuteQueryRequest, ExecuteQueryResponse> {
         return .init(
             input: input,
@@ -1752,7 +1752,7 @@ extension IoTTwinMaker {
         maxResults: Int? = nil,
         queryStatement: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ExecuteQueryRequest, ExecuteQueryResponse> {
         let input = ExecuteQueryRequest(
             maxResults: maxResults, 
@@ -1770,7 +1770,7 @@ extension IoTTwinMaker {
     @inlinable
     public func getPropertyValuePaginator(
         _ input: GetPropertyValueRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetPropertyValueRequest, GetPropertyValueResponse> {
         return .init(
             input: input,
@@ -1804,7 +1804,7 @@ extension IoTTwinMaker {
         selectedProperties: [String],
         tabularConditions: TabularConditions? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetPropertyValueRequest, GetPropertyValueResponse> {
         let input = GetPropertyValueRequest(
             componentName: componentName, 
@@ -1828,7 +1828,7 @@ extension IoTTwinMaker {
     @inlinable
     public func getPropertyValueHistoryPaginator(
         _ input: GetPropertyValueHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetPropertyValueHistoryRequest, GetPropertyValueHistoryResponse> {
         return .init(
             input: input,
@@ -1868,7 +1868,7 @@ extension IoTTwinMaker {
         selectedProperties: [String],
         startTime: String? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetPropertyValueHistoryRequest, GetPropertyValueHistoryResponse> {
         let input = GetPropertyValueHistoryRequest(
             componentName: componentName, 
@@ -1895,7 +1895,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listComponentTypesPaginator(
         _ input: ListComponentTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentTypesRequest, ListComponentTypesResponse> {
         return .init(
             input: input,
@@ -1917,7 +1917,7 @@ extension IoTTwinMaker {
         filters: [ListComponentTypesFilter]? = nil,
         maxResults: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentTypesRequest, ListComponentTypesResponse> {
         let input = ListComponentTypesRequest(
             filters: filters, 
@@ -1935,7 +1935,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listComponentsPaginator(
         _ input: ListComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         return .init(
             input: input,
@@ -1959,7 +1959,7 @@ extension IoTTwinMaker {
         entityId: String,
         maxResults: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         let input = ListComponentsRequest(
             componentPath: componentPath, 
@@ -1978,7 +1978,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listEntitiesPaginator(
         _ input: ListEntitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntitiesRequest, ListEntitiesResponse> {
         return .init(
             input: input,
@@ -2000,7 +2000,7 @@ extension IoTTwinMaker {
         filters: [ListEntitiesFilter]? = nil,
         maxResults: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntitiesRequest, ListEntitiesResponse> {
         let input = ListEntitiesRequest(
             filters: filters, 
@@ -2018,7 +2018,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listMetadataTransferJobsPaginator(
         _ input: ListMetadataTransferJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMetadataTransferJobsRequest, ListMetadataTransferJobsResponse> {
         return .init(
             input: input,
@@ -2042,7 +2042,7 @@ extension IoTTwinMaker {
         filters: [ListMetadataTransferJobsFilter]? = nil,
         maxResults: Int? = nil,
         sourceType: SourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMetadataTransferJobsRequest, ListMetadataTransferJobsResponse> {
         let input = ListMetadataTransferJobsRequest(
             destinationType: destinationType, 
@@ -2061,7 +2061,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listPropertiesPaginator(
         _ input: ListPropertiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPropertiesRequest, ListPropertiesResponse> {
         return .init(
             input: input,
@@ -2087,7 +2087,7 @@ extension IoTTwinMaker {
         entityId: String,
         maxResults: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPropertiesRequest, ListPropertiesResponse> {
         let input = ListPropertiesRequest(
             componentName: componentName, 
@@ -2107,7 +2107,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listScenesPaginator(
         _ input: ListScenesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScenesRequest, ListScenesResponse> {
         return .init(
             input: input,
@@ -2127,7 +2127,7 @@ extension IoTTwinMaker {
     public func listScenesPaginator(
         maxResults: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScenesRequest, ListScenesResponse> {
         let input = ListScenesRequest(
             maxResults: maxResults, 
@@ -2144,7 +2144,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listSyncJobsPaginator(
         _ input: ListSyncJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSyncJobsRequest, ListSyncJobsResponse> {
         return .init(
             input: input,
@@ -2164,7 +2164,7 @@ extension IoTTwinMaker {
     public func listSyncJobsPaginator(
         maxResults: Int? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSyncJobsRequest, ListSyncJobsResponse> {
         let input = ListSyncJobsRequest(
             maxResults: maxResults, 
@@ -2181,7 +2181,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listSyncResourcesPaginator(
         _ input: ListSyncResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSyncResourcesRequest, ListSyncResourcesResponse> {
         return .init(
             input: input,
@@ -2205,7 +2205,7 @@ extension IoTTwinMaker {
         maxResults: Int? = nil,
         syncSource: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSyncResourcesRequest, ListSyncResourcesResponse> {
         let input = ListSyncResourcesRequest(
             filters: filters, 
@@ -2224,7 +2224,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listWorkspacesPaginator(
         _ input: ListWorkspacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         return .init(
             input: input,
@@ -2242,7 +2242,7 @@ extension IoTTwinMaker {
     @inlinable
     public func listWorkspacesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkspacesRequest, ListWorkspacesResponse> {
         let input = ListWorkspacesRequest(
             maxResults: maxResults

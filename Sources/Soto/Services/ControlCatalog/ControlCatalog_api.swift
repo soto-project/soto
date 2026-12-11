@@ -120,7 +120,7 @@ public struct ControlCatalog: AWSService {
     /// Returns details about a specific control, most notably a list of Amazon Web Services Regions where this control is supported. Input a value for the ControlArn parameter, in ARN form. GetControl accepts controltower or controlcatalog control ARNs as input. Returns a controlcatalog ARN format. In the API response, controls that have the value GLOBAL in the Scope field do not show the DeployableRegions field, because it does not apply. Controls that have the value REGIONAL in the Scope field return a value for the DeployableRegions field, as shown in the example.
     @Sendable
     @inlinable
-    public func getControl(_ input: GetControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetControlResponse {
+    public func getControl(_ input: GetControlRequest, logger: Logger = .current) async throws -> GetControlResponse {
         try await self.client.execute(
             operation: "GetControl", 
             path: "/get-control", 
@@ -138,7 +138,7 @@ public struct ControlCatalog: AWSService {
     @inlinable
     public func getControl(
         controlArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetControlResponse {
         let input = GetControlRequest(
             controlArn: controlArn
@@ -149,7 +149,7 @@ public struct ControlCatalog: AWSService {
     /// Returns a paginated list of common controls from the Amazon Web Services Control Catalog. You can apply an optional filter to see common controls that have a specific objective. If you don’t provide a filter, the operation returns all common controls.
     @Sendable
     @inlinable
-    public func listCommonControls(_ input: ListCommonControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCommonControlsResponse {
+    public func listCommonControls(_ input: ListCommonControlsRequest, logger: Logger = .current) async throws -> ListCommonControlsResponse {
         try await self.client.execute(
             operation: "ListCommonControls", 
             path: "/common-controls", 
@@ -171,7 +171,7 @@ public struct ControlCatalog: AWSService {
         commonControlFilter: CommonControlFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCommonControlsResponse {
         let input = ListCommonControlsRequest(
             commonControlFilter: commonControlFilter, 
@@ -184,7 +184,7 @@ public struct ControlCatalog: AWSService {
     /// Returns a paginated list of control mappings from the Control Catalog. Control mappings show relationships between controls and other entities, such as common controls or compliance frameworks.
     @Sendable
     @inlinable
-    public func listControlMappings(_ input: ListControlMappingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListControlMappingsResponse {
+    public func listControlMappings(_ input: ListControlMappingsRequest, logger: Logger = .current) async throws -> ListControlMappingsResponse {
         try await self.client.execute(
             operation: "ListControlMappings", 
             path: "/list-control-mappings", 
@@ -206,7 +206,7 @@ public struct ControlCatalog: AWSService {
         filter: ControlMappingFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListControlMappingsResponse {
         let input = ListControlMappingsRequest(
             filter: filter, 
@@ -219,7 +219,7 @@ public struct ControlCatalog: AWSService {
     /// Returns a paginated list of all available controls in the Control Catalog library. Allows you to discover available controls. The list of controls is given as structures of type controlSummary. The ARN is returned in the global controlcatalog format, as shown in the examples.
     @Sendable
     @inlinable
-    public func listControls(_ input: ListControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListControlsResponse {
+    public func listControls(_ input: ListControlsRequest, logger: Logger = .current) async throws -> ListControlsResponse {
         try await self.client.execute(
             operation: "ListControls", 
             path: "/list-controls", 
@@ -241,7 +241,7 @@ public struct ControlCatalog: AWSService {
         filter: ControlFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListControlsResponse {
         let input = ListControlsRequest(
             filter: filter, 
@@ -254,7 +254,7 @@ public struct ControlCatalog: AWSService {
     /// Returns a paginated list of domains from the Control Catalog.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsResponse {
+    public func listDomains(_ input: ListDomainsRequest, logger: Logger = .current) async throws -> ListDomainsResponse {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/domains", 
@@ -274,7 +274,7 @@ public struct ControlCatalog: AWSService {
     public func listDomains(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsResponse {
         let input = ListDomainsRequest(
             maxResults: maxResults, 
@@ -286,7 +286,7 @@ public struct ControlCatalog: AWSService {
     /// Returns a paginated list of objectives from the Control Catalog. You can apply an optional filter to see the objectives that belong to a specific domain. If you don’t provide a filter, the operation returns all objectives.
     @Sendable
     @inlinable
-    public func listObjectives(_ input: ListObjectivesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectivesResponse {
+    public func listObjectives(_ input: ListObjectivesRequest, logger: Logger = .current) async throws -> ListObjectivesResponse {
         try await self.client.execute(
             operation: "ListObjectives", 
             path: "/objectives", 
@@ -308,7 +308,7 @@ public struct ControlCatalog: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectiveFilter: ObjectiveFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectivesResponse {
         let input = ListObjectivesRequest(
             maxResults: maxResults, 
@@ -340,7 +340,7 @@ extension ControlCatalog {
     @inlinable
     public func listCommonControlsPaginator(
         _ input: ListCommonControlsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCommonControlsRequest, ListCommonControlsResponse> {
         return .init(
             input: input,
@@ -360,7 +360,7 @@ extension ControlCatalog {
     public func listCommonControlsPaginator(
         commonControlFilter: CommonControlFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCommonControlsRequest, ListCommonControlsResponse> {
         let input = ListCommonControlsRequest(
             commonControlFilter: commonControlFilter, 
@@ -377,7 +377,7 @@ extension ControlCatalog {
     @inlinable
     public func listControlMappingsPaginator(
         _ input: ListControlMappingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListControlMappingsRequest, ListControlMappingsResponse> {
         return .init(
             input: input,
@@ -397,7 +397,7 @@ extension ControlCatalog {
     public func listControlMappingsPaginator(
         filter: ControlMappingFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListControlMappingsRequest, ListControlMappingsResponse> {
         let input = ListControlMappingsRequest(
             filter: filter, 
@@ -414,7 +414,7 @@ extension ControlCatalog {
     @inlinable
     public func listControlsPaginator(
         _ input: ListControlsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListControlsRequest, ListControlsResponse> {
         return .init(
             input: input,
@@ -434,7 +434,7 @@ extension ControlCatalog {
     public func listControlsPaginator(
         filter: ControlFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListControlsRequest, ListControlsResponse> {
         let input = ListControlsRequest(
             filter: filter, 
@@ -451,7 +451,7 @@ extension ControlCatalog {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         return .init(
             input: input,
@@ -469,7 +469,7 @@ extension ControlCatalog {
     @inlinable
     public func listDomainsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         let input = ListDomainsRequest(
             maxResults: maxResults
@@ -485,7 +485,7 @@ extension ControlCatalog {
     @inlinable
     public func listObjectivesPaginator(
         _ input: ListObjectivesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObjectivesRequest, ListObjectivesResponse> {
         return .init(
             input: input,
@@ -505,7 +505,7 @@ extension ControlCatalog {
     public func listObjectivesPaginator(
         maxResults: Int? = nil,
         objectiveFilter: ObjectiveFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObjectivesRequest, ListObjectivesResponse> {
         let input = ListObjectivesRequest(
             maxResults: maxResults, 

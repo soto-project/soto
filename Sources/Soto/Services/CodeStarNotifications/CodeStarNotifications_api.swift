@@ -120,7 +120,7 @@ public struct CodeStarNotifications: AWSService {
     /// Creates a notification rule for a resource. The rule specifies the events you want notifications about and the targets (such as Amazon Q Developer in chat applications topics or Amazon Q Developer in chat applications clients configured for Slack) where you want to receive them.
     @Sendable
     @inlinable
-    public func createNotificationRule(_ input: CreateNotificationRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotificationRuleResult {
+    public func createNotificationRule(_ input: CreateNotificationRuleRequest, logger: Logger = .current) async throws -> CreateNotificationRuleResult {
         try await self.client.execute(
             operation: "CreateNotificationRule", 
             path: "/createNotificationRule", 
@@ -152,7 +152,7 @@ public struct CodeStarNotifications: AWSService {
         status: NotificationRuleStatus? = nil,
         tags: [String: String]? = nil,
         targets: [Target],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotificationRuleResult {
         let input = CreateNotificationRuleRequest(
             clientRequestToken: clientRequestToken, 
@@ -170,7 +170,7 @@ public struct CodeStarNotifications: AWSService {
     /// Deletes a notification rule for a resource.
     @Sendable
     @inlinable
-    public func deleteNotificationRule(_ input: DeleteNotificationRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNotificationRuleResult {
+    public func deleteNotificationRule(_ input: DeleteNotificationRuleRequest, logger: Logger = .current) async throws -> DeleteNotificationRuleResult {
         try await self.client.execute(
             operation: "DeleteNotificationRule", 
             path: "/deleteNotificationRule", 
@@ -188,7 +188,7 @@ public struct CodeStarNotifications: AWSService {
     @inlinable
     public func deleteNotificationRule(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNotificationRuleResult {
         let input = DeleteNotificationRuleRequest(
             arn: arn
@@ -199,7 +199,7 @@ public struct CodeStarNotifications: AWSService {
     /// Deletes a specified target for notifications.
     @Sendable
     @inlinable
-    public func deleteTarget(_ input: DeleteTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTargetResult {
+    public func deleteTarget(_ input: DeleteTargetRequest, logger: Logger = .current) async throws -> DeleteTargetResult {
         try await self.client.execute(
             operation: "DeleteTarget", 
             path: "/deleteTarget", 
@@ -219,7 +219,7 @@ public struct CodeStarNotifications: AWSService {
     public func deleteTarget(
         forceUnsubscribeAll: Bool? = nil,
         targetAddress: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTargetResult {
         let input = DeleteTargetRequest(
             forceUnsubscribeAll: forceUnsubscribeAll, 
@@ -231,7 +231,7 @@ public struct CodeStarNotifications: AWSService {
     /// Returns information about a specified notification rule.
     @Sendable
     @inlinable
-    public func describeNotificationRule(_ input: DescribeNotificationRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotificationRuleResult {
+    public func describeNotificationRule(_ input: DescribeNotificationRuleRequest, logger: Logger = .current) async throws -> DescribeNotificationRuleResult {
         try await self.client.execute(
             operation: "DescribeNotificationRule", 
             path: "/describeNotificationRule", 
@@ -249,7 +249,7 @@ public struct CodeStarNotifications: AWSService {
     @inlinable
     public func describeNotificationRule(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotificationRuleResult {
         let input = DescribeNotificationRuleRequest(
             arn: arn
@@ -260,7 +260,7 @@ public struct CodeStarNotifications: AWSService {
     /// Returns information about the event types available for configuring notifications.
     @Sendable
     @inlinable
-    public func listEventTypes(_ input: ListEventTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventTypesResult {
+    public func listEventTypes(_ input: ListEventTypesRequest, logger: Logger = .current) async throws -> ListEventTypesResult {
         try await self.client.execute(
             operation: "ListEventTypes", 
             path: "/listEventTypes", 
@@ -282,7 +282,7 @@ public struct CodeStarNotifications: AWSService {
         filters: [ListEventTypesFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventTypesResult {
         let input = ListEventTypesRequest(
             filters: filters, 
@@ -295,7 +295,7 @@ public struct CodeStarNotifications: AWSService {
     /// Returns a list of the notification rules for an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listNotificationRules(_ input: ListNotificationRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationRulesResult {
+    public func listNotificationRules(_ input: ListNotificationRulesRequest, logger: Logger = .current) async throws -> ListNotificationRulesResult {
         try await self.client.execute(
             operation: "ListNotificationRules", 
             path: "/listNotificationRules", 
@@ -317,7 +317,7 @@ public struct CodeStarNotifications: AWSService {
         filters: [ListNotificationRulesFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationRulesResult {
         let input = ListNotificationRulesRequest(
             filters: filters, 
@@ -330,7 +330,7 @@ public struct CodeStarNotifications: AWSService {
     /// Returns a list of the tags associated with a notification rule.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResult {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResult {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/listTagsForResource", 
@@ -348,7 +348,7 @@ public struct CodeStarNotifications: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResult {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -359,7 +359,7 @@ public struct CodeStarNotifications: AWSService {
     /// Returns a list of the notification rule targets for an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listTargets(_ input: ListTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetsResult {
+    public func listTargets(_ input: ListTargetsRequest, logger: Logger = .current) async throws -> ListTargetsResult {
         try await self.client.execute(
             operation: "ListTargets", 
             path: "/listTargets", 
@@ -381,7 +381,7 @@ public struct CodeStarNotifications: AWSService {
         filters: [ListTargetsFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetsResult {
         let input = ListTargetsRequest(
             filters: filters, 
@@ -394,7 +394,7 @@ public struct CodeStarNotifications: AWSService {
     /// Creates an association between a notification rule and an Amazon Q Developer in chat applications topic or Amazon Q Developer in chat applications client so that the associated target can receive notifications when the events described in the rule are triggered.
     @Sendable
     @inlinable
-    public func subscribe(_ input: SubscribeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubscribeResult {
+    public func subscribe(_ input: SubscribeRequest, logger: Logger = .current) async throws -> SubscribeResult {
         try await self.client.execute(
             operation: "Subscribe", 
             path: "/subscribe", 
@@ -416,7 +416,7 @@ public struct CodeStarNotifications: AWSService {
         arn: String,
         clientRequestToken: String? = nil,
         target: Target,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubscribeResult {
         let input = SubscribeRequest(
             arn: arn, 
@@ -429,7 +429,7 @@ public struct CodeStarNotifications: AWSService {
     /// Associates a set of provided tags with a notification rule.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResult {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResult {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tagResource", 
@@ -449,7 +449,7 @@ public struct CodeStarNotifications: AWSService {
     public func tagResource(
         arn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResult {
         let input = TagResourceRequest(
             arn: arn, 
@@ -461,7 +461,7 @@ public struct CodeStarNotifications: AWSService {
     /// Removes an association between a notification rule and an Amazon Q Developer in chat applications topic so that subscribers to that topic stop receiving notifications when the events described in the rule are triggered.
     @Sendable
     @inlinable
-    public func unsubscribe(_ input: UnsubscribeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UnsubscribeResult {
+    public func unsubscribe(_ input: UnsubscribeRequest, logger: Logger = .current) async throws -> UnsubscribeResult {
         try await self.client.execute(
             operation: "Unsubscribe", 
             path: "/unsubscribe", 
@@ -481,7 +481,7 @@ public struct CodeStarNotifications: AWSService {
     public func unsubscribe(
         arn: String,
         targetAddress: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UnsubscribeResult {
         let input = UnsubscribeRequest(
             arn: arn, 
@@ -493,7 +493,7 @@ public struct CodeStarNotifications: AWSService {
     /// Removes the association between one or more provided tags and a notification rule.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResult {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResult {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/untagResource/{Arn}", 
@@ -513,7 +513,7 @@ public struct CodeStarNotifications: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResult {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -525,7 +525,7 @@ public struct CodeStarNotifications: AWSService {
     /// Updates a notification rule for a resource. You can change the events that trigger the notification rule, the status of the rule, and the targets that receive the notifications.  To add or remove tags for a notification rule, you must use TagResource and UntagResource.
     @Sendable
     @inlinable
-    public func updateNotificationRule(_ input: UpdateNotificationRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotificationRuleResult {
+    public func updateNotificationRule(_ input: UpdateNotificationRuleRequest, logger: Logger = .current) async throws -> UpdateNotificationRuleResult {
         try await self.client.execute(
             operation: "UpdateNotificationRule", 
             path: "/updateNotificationRule", 
@@ -553,7 +553,7 @@ public struct CodeStarNotifications: AWSService {
         name: String? = nil,
         status: NotificationRuleStatus? = nil,
         targets: [Target]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotificationRuleResult {
         let input = UpdateNotificationRuleRequest(
             arn: arn, 
@@ -588,7 +588,7 @@ extension CodeStarNotifications {
     @inlinable
     public func listEventTypesPaginator(
         _ input: ListEventTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventTypesRequest, ListEventTypesResult> {
         return .init(
             input: input,
@@ -608,7 +608,7 @@ extension CodeStarNotifications {
     public func listEventTypesPaginator(
         filters: [ListEventTypesFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventTypesRequest, ListEventTypesResult> {
         let input = ListEventTypesRequest(
             filters: filters, 
@@ -625,7 +625,7 @@ extension CodeStarNotifications {
     @inlinable
     public func listNotificationRulesPaginator(
         _ input: ListNotificationRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotificationRulesRequest, ListNotificationRulesResult> {
         return .init(
             input: input,
@@ -645,7 +645,7 @@ extension CodeStarNotifications {
     public func listNotificationRulesPaginator(
         filters: [ListNotificationRulesFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotificationRulesRequest, ListNotificationRulesResult> {
         let input = ListNotificationRulesRequest(
             filters: filters, 
@@ -662,7 +662,7 @@ extension CodeStarNotifications {
     @inlinable
     public func listTargetsPaginator(
         _ input: ListTargetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetsRequest, ListTargetsResult> {
         return .init(
             input: input,
@@ -682,7 +682,7 @@ extension CodeStarNotifications {
     public func listTargetsPaginator(
         filters: [ListTargetsFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetsRequest, ListTargetsResult> {
         let input = ListTargetsRequest(
             filters: filters, 

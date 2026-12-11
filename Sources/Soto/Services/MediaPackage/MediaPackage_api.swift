@@ -120,7 +120,7 @@ public struct MediaPackage: AWSService {
     /// Changes the Channel's properities to configure log subscription
     @Sendable
     @inlinable
-    public func configureLogs(_ input: ConfigureLogsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigureLogsResponse {
+    public func configureLogs(_ input: ConfigureLogsRequest, logger: Logger = .current) async throws -> ConfigureLogsResponse {
         try await self.client.execute(
             operation: "ConfigureLogs", 
             path: "/channels/{Id}/configure_logs", 
@@ -142,7 +142,7 @@ public struct MediaPackage: AWSService {
         egressAccessLogs: EgressAccessLogs? = nil,
         id: String,
         ingressAccessLogs: IngressAccessLogs? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigureLogsResponse {
         let input = ConfigureLogsRequest(
             egressAccessLogs: egressAccessLogs, 
@@ -155,7 +155,7 @@ public struct MediaPackage: AWSService {
     /// Creates a new Channel.
     @Sendable
     @inlinable
-    public func createChannel(_ input: CreateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelResponse {
+    public func createChannel(_ input: CreateChannelRequest, logger: Logger = .current) async throws -> CreateChannelResponse {
         try await self.client.execute(
             operation: "CreateChannel", 
             path: "/channels", 
@@ -177,7 +177,7 @@ public struct MediaPackage: AWSService {
         description: String? = nil,
         id: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelResponse {
         let input = CreateChannelRequest(
             description: description, 
@@ -190,7 +190,7 @@ public struct MediaPackage: AWSService {
     /// Creates a new HarvestJob record.
     @Sendable
     @inlinable
-    public func createHarvestJob(_ input: CreateHarvestJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHarvestJobResponse {
+    public func createHarvestJob(_ input: CreateHarvestJobRequest, logger: Logger = .current) async throws -> CreateHarvestJobResponse {
         try await self.client.execute(
             operation: "CreateHarvestJob", 
             path: "/harvest_jobs", 
@@ -216,7 +216,7 @@ public struct MediaPackage: AWSService {
         originEndpointId: String? = nil,
         s3Destination: S3Destination? = nil,
         startTime: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHarvestJobResponse {
         let input = CreateHarvestJobRequest(
             endTime: endTime, 
@@ -231,7 +231,7 @@ public struct MediaPackage: AWSService {
     /// Creates a new OriginEndpoint record.
     @Sendable
     @inlinable
-    public func createOriginEndpoint(_ input: CreateOriginEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOriginEndpointResponse {
+    public func createOriginEndpoint(_ input: CreateOriginEndpointRequest, logger: Logger = .current) async throws -> CreateOriginEndpointResponse {
         try await self.client.execute(
             operation: "CreateOriginEndpoint", 
             path: "/origin_endpoints", 
@@ -275,7 +275,7 @@ public struct MediaPackage: AWSService {
         tags: [String: String]? = nil,
         timeDelaySeconds: Int? = nil,
         whitelist: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOriginEndpointResponse {
         let input = CreateOriginEndpointRequest(
             authorization: authorization, 
@@ -299,7 +299,7 @@ public struct MediaPackage: AWSService {
     /// Deletes an existing Channel.
     @Sendable
     @inlinable
-    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelResponse {
+    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = .current) async throws -> DeleteChannelResponse {
         try await self.client.execute(
             operation: "DeleteChannel", 
             path: "/channels/{Id}", 
@@ -317,7 +317,7 @@ public struct MediaPackage: AWSService {
     @inlinable
     public func deleteChannel(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelResponse {
         let input = DeleteChannelRequest(
             id: id
@@ -328,7 +328,7 @@ public struct MediaPackage: AWSService {
     /// Deletes an existing OriginEndpoint.
     @Sendable
     @inlinable
-    public func deleteOriginEndpoint(_ input: DeleteOriginEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOriginEndpointResponse {
+    public func deleteOriginEndpoint(_ input: DeleteOriginEndpointRequest, logger: Logger = .current) async throws -> DeleteOriginEndpointResponse {
         try await self.client.execute(
             operation: "DeleteOriginEndpoint", 
             path: "/origin_endpoints/{Id}", 
@@ -346,7 +346,7 @@ public struct MediaPackage: AWSService {
     @inlinable
     public func deleteOriginEndpoint(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOriginEndpointResponse {
         let input = DeleteOriginEndpointRequest(
             id: id
@@ -357,7 +357,7 @@ public struct MediaPackage: AWSService {
     /// Gets details about a Channel.
     @Sendable
     @inlinable
-    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelResponse {
+    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = .current) async throws -> DescribeChannelResponse {
         try await self.client.execute(
             operation: "DescribeChannel", 
             path: "/channels/{Id}", 
@@ -375,7 +375,7 @@ public struct MediaPackage: AWSService {
     @inlinable
     public func describeChannel(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelResponse {
         let input = DescribeChannelRequest(
             id: id
@@ -386,7 +386,7 @@ public struct MediaPackage: AWSService {
     /// Gets details about an existing HarvestJob.
     @Sendable
     @inlinable
-    public func describeHarvestJob(_ input: DescribeHarvestJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHarvestJobResponse {
+    public func describeHarvestJob(_ input: DescribeHarvestJobRequest, logger: Logger = .current) async throws -> DescribeHarvestJobResponse {
         try await self.client.execute(
             operation: "DescribeHarvestJob", 
             path: "/harvest_jobs/{Id}", 
@@ -404,7 +404,7 @@ public struct MediaPackage: AWSService {
     @inlinable
     public func describeHarvestJob(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHarvestJobResponse {
         let input = DescribeHarvestJobRequest(
             id: id
@@ -415,7 +415,7 @@ public struct MediaPackage: AWSService {
     /// Gets details about an existing OriginEndpoint.
     @Sendable
     @inlinable
-    public func describeOriginEndpoint(_ input: DescribeOriginEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOriginEndpointResponse {
+    public func describeOriginEndpoint(_ input: DescribeOriginEndpointRequest, logger: Logger = .current) async throws -> DescribeOriginEndpointResponse {
         try await self.client.execute(
             operation: "DescribeOriginEndpoint", 
             path: "/origin_endpoints/{Id}", 
@@ -433,7 +433,7 @@ public struct MediaPackage: AWSService {
     @inlinable
     public func describeOriginEndpoint(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOriginEndpointResponse {
         let input = DescribeOriginEndpointRequest(
             id: id
@@ -444,7 +444,7 @@ public struct MediaPackage: AWSService {
     /// Returns a collection of Channels.
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsResponse {
+    public func listChannels(_ input: ListChannelsRequest, logger: Logger = .current) async throws -> ListChannelsResponse {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/channels", 
@@ -464,7 +464,7 @@ public struct MediaPackage: AWSService {
     public func listChannels(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsResponse {
         let input = ListChannelsRequest(
             maxResults: maxResults, 
@@ -476,7 +476,7 @@ public struct MediaPackage: AWSService {
     /// Returns a collection of HarvestJob records.
     @Sendable
     @inlinable
-    public func listHarvestJobs(_ input: ListHarvestJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHarvestJobsResponse {
+    public func listHarvestJobs(_ input: ListHarvestJobsRequest, logger: Logger = .current) async throws -> ListHarvestJobsResponse {
         try await self.client.execute(
             operation: "ListHarvestJobs", 
             path: "/harvest_jobs", 
@@ -500,7 +500,7 @@ public struct MediaPackage: AWSService {
         includeStatus: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHarvestJobsResponse {
         let input = ListHarvestJobsRequest(
             includeChannelId: includeChannelId, 
@@ -514,7 +514,7 @@ public struct MediaPackage: AWSService {
     /// Returns a collection of OriginEndpoint records.
     @Sendable
     @inlinable
-    public func listOriginEndpoints(_ input: ListOriginEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOriginEndpointsResponse {
+    public func listOriginEndpoints(_ input: ListOriginEndpointsRequest, logger: Logger = .current) async throws -> ListOriginEndpointsResponse {
         try await self.client.execute(
             operation: "ListOriginEndpoints", 
             path: "/origin_endpoints", 
@@ -536,7 +536,7 @@ public struct MediaPackage: AWSService {
         channelId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOriginEndpointsResponse {
         let input = ListOriginEndpointsRequest(
             channelId: channelId, 
@@ -548,7 +548,7 @@ public struct MediaPackage: AWSService {
 
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -565,7 +565,7 @@ public struct MediaPackage: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -577,7 +577,7 @@ public struct MediaPackage: AWSService {
     @available(*, deprecated, message: "This API is deprecated. Please use RotateIngestEndpointCredentials instead")
     @Sendable
     @inlinable
-    public func rotateChannelCredentials(_ input: RotateChannelCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RotateChannelCredentialsResponse {
+    public func rotateChannelCredentials(_ input: RotateChannelCredentialsRequest, logger: Logger = .current) async throws -> RotateChannelCredentialsResponse {
         try await self.client.execute(
             operation: "RotateChannelCredentials", 
             path: "/channels/{Id}/credentials", 
@@ -596,7 +596,7 @@ public struct MediaPackage: AWSService {
     @inlinable
     public func rotateChannelCredentials(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RotateChannelCredentialsResponse {
         let input = RotateChannelCredentialsRequest(
             id: id
@@ -607,7 +607,7 @@ public struct MediaPackage: AWSService {
     /// Rotate the IngestEndpoint's username and password, as specified by the IngestEndpoint's id.
     @Sendable
     @inlinable
-    public func rotateIngestEndpointCredentials(_ input: RotateIngestEndpointCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RotateIngestEndpointCredentialsResponse {
+    public func rotateIngestEndpointCredentials(_ input: RotateIngestEndpointCredentialsRequest, logger: Logger = .current) async throws -> RotateIngestEndpointCredentialsResponse {
         try await self.client.execute(
             operation: "RotateIngestEndpointCredentials", 
             path: "/channels/{Id}/ingest_endpoints/{IngestEndpointId}/credentials", 
@@ -627,7 +627,7 @@ public struct MediaPackage: AWSService {
     public func rotateIngestEndpointCredentials(
         id: String,
         ingestEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RotateIngestEndpointCredentialsResponse {
         let input = RotateIngestEndpointCredentialsRequest(
             id: id, 
@@ -638,7 +638,7 @@ public struct MediaPackage: AWSService {
 
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -657,7 +657,7 @@ public struct MediaPackage: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -668,7 +668,7 @@ public struct MediaPackage: AWSService {
 
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -687,7 +687,7 @@ public struct MediaPackage: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -699,7 +699,7 @@ public struct MediaPackage: AWSService {
     /// Updates an existing Channel.
     @Sendable
     @inlinable
-    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelResponse {
+    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = .current) async throws -> UpdateChannelResponse {
         try await self.client.execute(
             operation: "UpdateChannel", 
             path: "/channels/{Id}", 
@@ -719,7 +719,7 @@ public struct MediaPackage: AWSService {
     public func updateChannel(
         description: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelResponse {
         let input = UpdateChannelRequest(
             description: description, 
@@ -731,7 +731,7 @@ public struct MediaPackage: AWSService {
     /// Updates an existing OriginEndpoint.
     @Sendable
     @inlinable
-    public func updateOriginEndpoint(_ input: UpdateOriginEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOriginEndpointResponse {
+    public func updateOriginEndpoint(_ input: UpdateOriginEndpointRequest, logger: Logger = .current) async throws -> UpdateOriginEndpointResponse {
         try await self.client.execute(
             operation: "UpdateOriginEndpoint", 
             path: "/origin_endpoints/{Id}", 
@@ -771,7 +771,7 @@ public struct MediaPackage: AWSService {
         startoverWindowSeconds: Int? = nil,
         timeDelaySeconds: Int? = nil,
         whitelist: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOriginEndpointResponse {
         let input = UpdateOriginEndpointRequest(
             authorization: authorization, 
@@ -812,7 +812,7 @@ extension MediaPackage {
     @inlinable
     public func listChannelsPaginator(
         _ input: ListChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         return .init(
             input: input,
@@ -830,7 +830,7 @@ extension MediaPackage {
     @inlinable
     public func listChannelsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         let input = ListChannelsRequest(
             maxResults: maxResults
@@ -846,7 +846,7 @@ extension MediaPackage {
     @inlinable
     public func listHarvestJobsPaginator(
         _ input: ListHarvestJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHarvestJobsRequest, ListHarvestJobsResponse> {
         return .init(
             input: input,
@@ -868,7 +868,7 @@ extension MediaPackage {
         includeChannelId: String? = nil,
         includeStatus: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHarvestJobsRequest, ListHarvestJobsResponse> {
         let input = ListHarvestJobsRequest(
             includeChannelId: includeChannelId, 
@@ -886,7 +886,7 @@ extension MediaPackage {
     @inlinable
     public func listOriginEndpointsPaginator(
         _ input: ListOriginEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOriginEndpointsRequest, ListOriginEndpointsResponse> {
         return .init(
             input: input,
@@ -906,7 +906,7 @@ extension MediaPackage {
     public func listOriginEndpointsPaginator(
         channelId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOriginEndpointsRequest, ListOriginEndpointsResponse> {
         let input = ListOriginEndpointsRequest(
             channelId: channelId, 

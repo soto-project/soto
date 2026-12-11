@@ -155,7 +155,7 @@ public struct CloudHSMV2: AWSService {
     /// Copy an CloudHSM cluster backup to a different region.  Cross-account use: No. You cannot perform this operation on an CloudHSM backup in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func copyBackupToRegion(_ input: CopyBackupToRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyBackupToRegionResponse {
+    public func copyBackupToRegion(_ input: CopyBackupToRegionRequest, logger: Logger = .current) async throws -> CopyBackupToRegionResponse {
         try await self.client.execute(
             operation: "CopyBackupToRegion", 
             path: "/", 
@@ -177,7 +177,7 @@ public struct CloudHSMV2: AWSService {
         backupId: String,
         destinationRegion: String,
         tagList: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyBackupToRegionResponse {
         let input = CopyBackupToRegionRequest(
             backupId: backupId, 
@@ -190,7 +190,7 @@ public struct CloudHSMV2: AWSService {
     /// Creates a new CloudHSM cluster.  Cross-account use: Yes. To perform this operation with an CloudHSM backup in a different AWS account, specify the full backup  ARN in the value of the SourceBackupId parameter.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResponse {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResponse {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/", 
@@ -220,7 +220,7 @@ public struct CloudHSMV2: AWSService {
         sourceBackupId: String? = nil,
         subnetIds: [String],
         tagList: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResponse {
         let input = CreateClusterRequest(
             backupRetentionPolicy: backupRetentionPolicy, 
@@ -237,7 +237,7 @@ public struct CloudHSMV2: AWSService {
     /// Creates a new hardware security module (HSM) in the specified CloudHSM cluster.  Cross-account use: No. You cannot perform this operation on an CloudHSM cluster in a different Amazon Web Service account.
     @Sendable
     @inlinable
-    public func createHsm(_ input: CreateHsmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHsmResponse {
+    public func createHsm(_ input: CreateHsmRequest, logger: Logger = .current) async throws -> CreateHsmResponse {
         try await self.client.execute(
             operation: "CreateHsm", 
             path: "/", 
@@ -259,7 +259,7 @@ public struct CloudHSMV2: AWSService {
         availabilityZone: String,
         clusterId: String,
         ipAddress: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHsmResponse {
         let input = CreateHsmRequest(
             availabilityZone: availabilityZone, 
@@ -272,7 +272,7 @@ public struct CloudHSMV2: AWSService {
     /// Deletes a specified CloudHSM backup. A backup can be restored up to 7 days after the DeleteBackup request is made. For more information on restoring a backup, see RestoreBackup.  Cross-account use: No. You cannot perform this operation on an CloudHSM backup in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteBackup(_ input: DeleteBackupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBackupResponse {
+    public func deleteBackup(_ input: DeleteBackupRequest, logger: Logger = .current) async throws -> DeleteBackupResponse {
         try await self.client.execute(
             operation: "DeleteBackup", 
             path: "/", 
@@ -290,7 +290,7 @@ public struct CloudHSMV2: AWSService {
     @inlinable
     public func deleteBackup(
         backupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBackupResponse {
         let input = DeleteBackupRequest(
             backupId: backupId
@@ -301,7 +301,7 @@ public struct CloudHSMV2: AWSService {
     /// Deletes the specified CloudHSM cluster. Before you can delete a cluster, you must delete all HSMs in the cluster. To see if the cluster contains any HSMs, use DescribeClusters. To delete an HSM, use DeleteHsm.  Cross-account use: No. You cannot perform this operation on an CloudHSM cluster in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResponse {
+    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = .current) async throws -> DeleteClusterResponse {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/", 
@@ -319,7 +319,7 @@ public struct CloudHSMV2: AWSService {
     @inlinable
     public func deleteCluster(
         clusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResponse {
         let input = DeleteClusterRequest(
             clusterId: clusterId
@@ -330,7 +330,7 @@ public struct CloudHSMV2: AWSService {
     /// Deletes the specified HSM. To specify an HSM, you can use its identifier (ID), the IP address of the HSM's elastic network interface (ENI), or the ID of the HSM's ENI. You need to specify only one of these values. To find these values, use DescribeClusters.  Cross-account use: No. You cannot perform this operation on an CloudHSM hsm in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteHsm(_ input: DeleteHsmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHsmResponse {
+    public func deleteHsm(_ input: DeleteHsmRequest, logger: Logger = .current) async throws -> DeleteHsmResponse {
         try await self.client.execute(
             operation: "DeleteHsm", 
             path: "/", 
@@ -354,7 +354,7 @@ public struct CloudHSMV2: AWSService {
         eniId: String? = nil,
         eniIp: String? = nil,
         hsmId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHsmResponse {
         let input = DeleteHsmRequest(
             clusterId: clusterId, 
@@ -368,7 +368,7 @@ public struct CloudHSMV2: AWSService {
     ///  Deletes an CloudHSM resource policy. Deleting a resource policy will result in the resource being unshared and removed from any RAM resource shares. Deleting the resource policy attached to a backup will not impact any clusters created from that  backup.  Cross-account use: No. You cannot perform this operation on an CloudHSM resource in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -386,7 +386,7 @@ public struct CloudHSMV2: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -397,7 +397,7 @@ public struct CloudHSMV2: AWSService {
     /// Gets information about backups of CloudHSM clusters. Lists either the backups you own or the backups shared with you when the Shared parameter is true. This is a paginated operation, which means that each response might contain only a subset of all the backups. When the response contains only a subset of backups, it includes a NextToken value. Use this value in a subsequent DescribeBackups request to get more backups. When you receive a response with no NextToken (or an empty or null value), that means there are no more backups to get.  Cross-account use: Yes. Customers can describe backups in other Amazon Web Services accounts that are shared with them.
     @Sendable
     @inlinable
-    public func describeBackups(_ input: DescribeBackupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBackupsResponse {
+    public func describeBackups(_ input: DescribeBackupsRequest, logger: Logger = .current) async throws -> DescribeBackupsResponse {
         try await self.client.execute(
             operation: "DescribeBackups", 
             path: "/", 
@@ -423,7 +423,7 @@ public struct CloudHSMV2: AWSService {
         nextToken: String? = nil,
         shared: Bool? = nil,
         sortAscending: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBackupsResponse {
         let input = DescribeBackupsRequest(
             filters: filters, 
@@ -438,7 +438,7 @@ public struct CloudHSMV2: AWSService {
     /// Gets information about CloudHSM clusters. This is a paginated operation, which means that each response might contain only a subset of all the clusters. When the response contains only a subset of clusters, it includes a NextToken value. Use this value in a subsequent DescribeClusters request to get more clusters. When you receive a response with no NextToken (or an empty or null value), that means there are no more clusters to get.  Cross-account use: No. You cannot perform this operation on CloudHSM clusters in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describeClusters(_ input: DescribeClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClustersResponse {
+    public func describeClusters(_ input: DescribeClustersRequest, logger: Logger = .current) async throws -> DescribeClustersResponse {
         try await self.client.execute(
             operation: "DescribeClusters", 
             path: "/", 
@@ -460,7 +460,7 @@ public struct CloudHSMV2: AWSService {
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClustersResponse {
         let input = DescribeClustersRequest(
             filters: filters, 
@@ -473,7 +473,7 @@ public struct CloudHSMV2: AWSService {
     ///  Retrieves the resource policy document attached to a given resource.   Cross-account use: No. You cannot perform this operation on an CloudHSM resource in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -491,7 +491,7 @@ public struct CloudHSMV2: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -502,7 +502,7 @@ public struct CloudHSMV2: AWSService {
     /// Claims an CloudHSM cluster by submitting the cluster certificate issued by your issuing certificate authority (CA) and the CA's root certificate. Before you can claim a cluster, you must sign the cluster's certificate signing request (CSR) with your issuing CA. To get the cluster's CSR, use DescribeClusters.  Cross-account use: No. You cannot perform this operation on an CloudHSM cluster in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func initializeCluster(_ input: InitializeClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InitializeClusterResponse {
+    public func initializeCluster(_ input: InitializeClusterRequest, logger: Logger = .current) async throws -> InitializeClusterResponse {
         try await self.client.execute(
             operation: "InitializeCluster", 
             path: "/", 
@@ -524,7 +524,7 @@ public struct CloudHSMV2: AWSService {
         clusterId: String,
         signedCert: String,
         trustAnchor: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InitializeClusterResponse {
         let input = InitializeClusterRequest(
             clusterId: clusterId, 
@@ -537,7 +537,7 @@ public struct CloudHSMV2: AWSService {
     /// Gets a list of tags for the specified CloudHSM cluster. This is a paginated operation, which means that each response might contain only a subset of all the tags. When the response contains only a subset of tags, it includes a NextToken value. Use this value in a subsequent ListTags request to get more tags. When you receive a response with no NextToken (or an empty or null value), that means there are no more tags to get.  Cross-account use: No. You cannot perform this operation on an CloudHSM resource in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/", 
@@ -559,7 +559,7 @@ public struct CloudHSMV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             maxResults: maxResults, 
@@ -572,7 +572,7 @@ public struct CloudHSMV2: AWSService {
     /// Modifies attributes for CloudHSM backup.  Cross-account use: No. You cannot perform this operation on an CloudHSM backup in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func modifyBackupAttributes(_ input: ModifyBackupAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyBackupAttributesResponse {
+    public func modifyBackupAttributes(_ input: ModifyBackupAttributesRequest, logger: Logger = .current) async throws -> ModifyBackupAttributesResponse {
         try await self.client.execute(
             operation: "ModifyBackupAttributes", 
             path: "/", 
@@ -592,7 +592,7 @@ public struct CloudHSMV2: AWSService {
     public func modifyBackupAttributes(
         backupId: String,
         neverExpires: Bool,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyBackupAttributesResponse {
         let input = ModifyBackupAttributesRequest(
             backupId: backupId, 
@@ -604,7 +604,7 @@ public struct CloudHSMV2: AWSService {
     /// Modifies CloudHSM cluster.  Cross-account use: No. You cannot perform this operation on an CloudHSM cluster in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func modifyCluster(_ input: ModifyClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyClusterResponse {
+    public func modifyCluster(_ input: ModifyClusterRequest, logger: Logger = .current) async throws -> ModifyClusterResponse {
         try await self.client.execute(
             operation: "ModifyCluster", 
             path: "/", 
@@ -626,7 +626,7 @@ public struct CloudHSMV2: AWSService {
         backupRetentionPolicy: BackupRetentionPolicy? = nil,
         clusterId: String,
         hsmType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyClusterResponse {
         let input = ModifyClusterRequest(
             backupRetentionPolicy: backupRetentionPolicy, 
@@ -640,7 +640,7 @@ public struct CloudHSMV2: AWSService {
     ///  For more information, see  Working with shared backups in the CloudHSM User Guide   Cross-account use: No. You cannot perform this operation on an CloudHSM resource in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -661,7 +661,7 @@ public struct CloudHSMV2: AWSService {
     public func putResourcePolicy(
         policy: String? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -673,7 +673,7 @@ public struct CloudHSMV2: AWSService {
     /// Restores a specified CloudHSM backup that is in the PENDING_DELETION state. For more information on deleting a backup, see DeleteBackup.  Cross-account use: No. You cannot perform this operation on an CloudHSM backup in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func restoreBackup(_ input: RestoreBackupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreBackupResponse {
+    public func restoreBackup(_ input: RestoreBackupRequest, logger: Logger = .current) async throws -> RestoreBackupResponse {
         try await self.client.execute(
             operation: "RestoreBackup", 
             path: "/", 
@@ -691,7 +691,7 @@ public struct CloudHSMV2: AWSService {
     @inlinable
     public func restoreBackup(
         backupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreBackupResponse {
         let input = RestoreBackupRequest(
             backupId: backupId
@@ -702,7 +702,7 @@ public struct CloudHSMV2: AWSService {
     /// Adds or overwrites one or more tags for the specified CloudHSM cluster.  Cross-account use: No. You cannot perform this operation on an CloudHSM resource in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -722,7 +722,7 @@ public struct CloudHSMV2: AWSService {
     public func tagResource(
         resourceId: String,
         tagList: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceId: resourceId, 
@@ -734,7 +734,7 @@ public struct CloudHSMV2: AWSService {
     /// Removes the specified tag or tags from the specified CloudHSM cluster.  Cross-account use: No. You cannot perform this operation on an CloudHSM resource in a different Amazon Web Services account.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -754,7 +754,7 @@ public struct CloudHSMV2: AWSService {
     public func untagResource(
         resourceId: String,
         tagKeyList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceId: resourceId, 
@@ -785,7 +785,7 @@ extension CloudHSMV2 {
     @inlinable
     public func describeBackupsPaginator(
         _ input: DescribeBackupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBackupsRequest, DescribeBackupsResponse> {
         return .init(
             input: input,
@@ -809,7 +809,7 @@ extension CloudHSMV2 {
         maxResults: Int? = nil,
         shared: Bool? = nil,
         sortAscending: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBackupsRequest, DescribeBackupsResponse> {
         let input = DescribeBackupsRequest(
             filters: filters, 
@@ -828,7 +828,7 @@ extension CloudHSMV2 {
     @inlinable
     public func describeClustersPaginator(
         _ input: DescribeClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClustersRequest, DescribeClustersResponse> {
         return .init(
             input: input,
@@ -848,7 +848,7 @@ extension CloudHSMV2 {
     public func describeClustersPaginator(
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClustersRequest, DescribeClustersResponse> {
         let input = DescribeClustersRequest(
             filters: filters, 
@@ -865,7 +865,7 @@ extension CloudHSMV2 {
     @inlinable
     public func listTagsPaginator(
         _ input: ListTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsRequest, ListTagsResponse> {
         return .init(
             input: input,
@@ -885,7 +885,7 @@ extension CloudHSMV2 {
     public func listTagsPaginator(
         maxResults: Int? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsRequest, ListTagsResponse> {
         let input = ListTagsRequest(
             maxResults: maxResults, 

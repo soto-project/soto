@@ -129,7 +129,7 @@ public struct VoiceID: AWSService {
     /// Associates the fraudsters with the watchlist specified in the same domain.
     @Sendable
     @inlinable
-    public func associateFraudster(_ input: AssociateFraudsterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateFraudsterResponse {
+    public func associateFraudster(_ input: AssociateFraudsterRequest, logger: Logger = .current) async throws -> AssociateFraudsterResponse {
         try await self.client.execute(
             operation: "AssociateFraudster", 
             path: "/", 
@@ -151,7 +151,7 @@ public struct VoiceID: AWSService {
         domainId: String,
         fraudsterId: String,
         watchlistId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateFraudsterResponse {
         let input = AssociateFraudsterRequest(
             domainId: domainId, 
@@ -164,7 +164,7 @@ public struct VoiceID: AWSService {
     /// Creates a domain that contains all Amazon Connect Voice ID data, such as speakers, fraudsters, customer audio, and voiceprints.  Every domain is created with a default watchlist that fraudsters can be a part of.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainResponse {
+    public func createDomain(_ input: CreateDomainRequest, logger: Logger = .current) async throws -> CreateDomainResponse {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/", 
@@ -190,7 +190,7 @@ public struct VoiceID: AWSService {
         name: String,
         serverSideEncryptionConfiguration: ServerSideEncryptionConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainResponse {
         let input = CreateDomainRequest(
             clientToken: clientToken, 
@@ -205,7 +205,7 @@ public struct VoiceID: AWSService {
     /// Creates a watchlist that fraudsters can be a part of.
     @Sendable
     @inlinable
-    public func createWatchlist(_ input: CreateWatchlistRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWatchlistResponse {
+    public func createWatchlist(_ input: CreateWatchlistRequest, logger: Logger = .current) async throws -> CreateWatchlistResponse {
         try await self.client.execute(
             operation: "CreateWatchlist", 
             path: "/", 
@@ -229,7 +229,7 @@ public struct VoiceID: AWSService {
         description: String? = nil,
         domainId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWatchlistResponse {
         let input = CreateWatchlistRequest(
             clientToken: clientToken, 
@@ -243,7 +243,7 @@ public struct VoiceID: AWSService {
     /// Deletes the specified domain from Voice ID.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/", 
@@ -261,7 +261,7 @@ public struct VoiceID: AWSService {
     @inlinable
     public func deleteDomain(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDomainRequest(
             domainId: domainId
@@ -272,7 +272,7 @@ public struct VoiceID: AWSService {
     /// Deletes the specified fraudster from Voice ID. This action disassociates the fraudster from any watchlists it is a part of.
     @Sendable
     @inlinable
-    public func deleteFraudster(_ input: DeleteFraudsterRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFraudster(_ input: DeleteFraudsterRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFraudster", 
             path: "/", 
@@ -292,7 +292,7 @@ public struct VoiceID: AWSService {
     public func deleteFraudster(
         domainId: String,
         fraudsterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFraudsterRequest(
             domainId: domainId, 
@@ -304,7 +304,7 @@ public struct VoiceID: AWSService {
     /// Deletes the specified speaker from Voice ID.
     @Sendable
     @inlinable
-    public func deleteSpeaker(_ input: DeleteSpeakerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSpeaker(_ input: DeleteSpeakerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSpeaker", 
             path: "/", 
@@ -324,7 +324,7 @@ public struct VoiceID: AWSService {
     public func deleteSpeaker(
         domainId: String,
         speakerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSpeakerRequest(
             domainId: domainId, 
@@ -336,7 +336,7 @@ public struct VoiceID: AWSService {
     /// Deletes the specified watchlist from Voice ID. This API throws an exception when there are fraudsters in the watchlist that you are trying to delete. You must delete the fraudsters, and then delete the watchlist. Every domain has a default watchlist which cannot be deleted.
     @Sendable
     @inlinable
-    public func deleteWatchlist(_ input: DeleteWatchlistRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWatchlist(_ input: DeleteWatchlistRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWatchlist", 
             path: "/", 
@@ -356,7 +356,7 @@ public struct VoiceID: AWSService {
     public func deleteWatchlist(
         domainId: String,
         watchlistId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWatchlistRequest(
             domainId: domainId, 
@@ -368,7 +368,7 @@ public struct VoiceID: AWSService {
     /// Describes the specified domain.
     @Sendable
     @inlinable
-    public func describeDomain(_ input: DescribeDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainResponse {
+    public func describeDomain(_ input: DescribeDomainRequest, logger: Logger = .current) async throws -> DescribeDomainResponse {
         try await self.client.execute(
             operation: "DescribeDomain", 
             path: "/", 
@@ -386,7 +386,7 @@ public struct VoiceID: AWSService {
     @inlinable
     public func describeDomain(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainResponse {
         let input = DescribeDomainRequest(
             domainId: domainId
@@ -397,7 +397,7 @@ public struct VoiceID: AWSService {
     /// Describes the specified fraudster.
     @Sendable
     @inlinable
-    public func describeFraudster(_ input: DescribeFraudsterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFraudsterResponse {
+    public func describeFraudster(_ input: DescribeFraudsterRequest, logger: Logger = .current) async throws -> DescribeFraudsterResponse {
         try await self.client.execute(
             operation: "DescribeFraudster", 
             path: "/", 
@@ -417,7 +417,7 @@ public struct VoiceID: AWSService {
     public func describeFraudster(
         domainId: String,
         fraudsterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFraudsterResponse {
         let input = DescribeFraudsterRequest(
             domainId: domainId, 
@@ -429,7 +429,7 @@ public struct VoiceID: AWSService {
     /// Describes the specified fraudster registration job.
     @Sendable
     @inlinable
-    public func describeFraudsterRegistrationJob(_ input: DescribeFraudsterRegistrationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFraudsterRegistrationJobResponse {
+    public func describeFraudsterRegistrationJob(_ input: DescribeFraudsterRegistrationJobRequest, logger: Logger = .current) async throws -> DescribeFraudsterRegistrationJobResponse {
         try await self.client.execute(
             operation: "DescribeFraudsterRegistrationJob", 
             path: "/", 
@@ -449,7 +449,7 @@ public struct VoiceID: AWSService {
     public func describeFraudsterRegistrationJob(
         domainId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFraudsterRegistrationJobResponse {
         let input = DescribeFraudsterRegistrationJobRequest(
             domainId: domainId, 
@@ -461,7 +461,7 @@ public struct VoiceID: AWSService {
     /// Describes the specified speaker.
     @Sendable
     @inlinable
-    public func describeSpeaker(_ input: DescribeSpeakerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSpeakerResponse {
+    public func describeSpeaker(_ input: DescribeSpeakerRequest, logger: Logger = .current) async throws -> DescribeSpeakerResponse {
         try await self.client.execute(
             operation: "DescribeSpeaker", 
             path: "/", 
@@ -481,7 +481,7 @@ public struct VoiceID: AWSService {
     public func describeSpeaker(
         domainId: String,
         speakerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSpeakerResponse {
         let input = DescribeSpeakerRequest(
             domainId: domainId, 
@@ -493,7 +493,7 @@ public struct VoiceID: AWSService {
     /// Describes the specified speaker enrollment job.
     @Sendable
     @inlinable
-    public func describeSpeakerEnrollmentJob(_ input: DescribeSpeakerEnrollmentJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSpeakerEnrollmentJobResponse {
+    public func describeSpeakerEnrollmentJob(_ input: DescribeSpeakerEnrollmentJobRequest, logger: Logger = .current) async throws -> DescribeSpeakerEnrollmentJobResponse {
         try await self.client.execute(
             operation: "DescribeSpeakerEnrollmentJob", 
             path: "/", 
@@ -513,7 +513,7 @@ public struct VoiceID: AWSService {
     public func describeSpeakerEnrollmentJob(
         domainId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSpeakerEnrollmentJobResponse {
         let input = DescribeSpeakerEnrollmentJobRequest(
             domainId: domainId, 
@@ -525,7 +525,7 @@ public struct VoiceID: AWSService {
     /// Describes the specified watchlist.
     @Sendable
     @inlinable
-    public func describeWatchlist(_ input: DescribeWatchlistRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWatchlistResponse {
+    public func describeWatchlist(_ input: DescribeWatchlistRequest, logger: Logger = .current) async throws -> DescribeWatchlistResponse {
         try await self.client.execute(
             operation: "DescribeWatchlist", 
             path: "/", 
@@ -545,7 +545,7 @@ public struct VoiceID: AWSService {
     public func describeWatchlist(
         domainId: String,
         watchlistId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWatchlistResponse {
         let input = DescribeWatchlistRequest(
             domainId: domainId, 
@@ -557,7 +557,7 @@ public struct VoiceID: AWSService {
     /// Disassociates the fraudsters from the watchlist specified. Voice ID always expects a fraudster to be a part of at least one watchlist. If you try to disassociate a fraudster from its only watchlist, a ValidationException is thrown.
     @Sendable
     @inlinable
-    public func disassociateFraudster(_ input: DisassociateFraudsterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFraudsterResponse {
+    public func disassociateFraudster(_ input: DisassociateFraudsterRequest, logger: Logger = .current) async throws -> DisassociateFraudsterResponse {
         try await self.client.execute(
             operation: "DisassociateFraudster", 
             path: "/", 
@@ -579,7 +579,7 @@ public struct VoiceID: AWSService {
         domainId: String,
         fraudsterId: String,
         watchlistId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFraudsterResponse {
         let input = DisassociateFraudsterRequest(
             domainId: domainId, 
@@ -592,7 +592,7 @@ public struct VoiceID: AWSService {
     /// Evaluates a specified session based on audio data accumulated during a streaming Amazon Connect Voice ID call.
     @Sendable
     @inlinable
-    public func evaluateSession(_ input: EvaluateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EvaluateSessionResponse {
+    public func evaluateSession(_ input: EvaluateSessionRequest, logger: Logger = .current) async throws -> EvaluateSessionResponse {
         try await self.client.execute(
             operation: "EvaluateSession", 
             path: "/", 
@@ -612,7 +612,7 @@ public struct VoiceID: AWSService {
     public func evaluateSession(
         domainId: String,
         sessionNameOrId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EvaluateSessionResponse {
         let input = EvaluateSessionRequest(
             domainId: domainId, 
@@ -624,7 +624,7 @@ public struct VoiceID: AWSService {
     /// Lists all the domains in the Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsResponse {
+    public func listDomains(_ input: ListDomainsRequest, logger: Logger = .current) async throws -> ListDomainsResponse {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/", 
@@ -644,7 +644,7 @@ public struct VoiceID: AWSService {
     public func listDomains(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsResponse {
         let input = ListDomainsRequest(
             maxResults: maxResults, 
@@ -656,7 +656,7 @@ public struct VoiceID: AWSService {
     /// Lists all the fraudster registration jobs in the domain with the given JobStatus. If JobStatus is not provided, this lists all fraudster registration jobs in the given domain.
     @Sendable
     @inlinable
-    public func listFraudsterRegistrationJobs(_ input: ListFraudsterRegistrationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFraudsterRegistrationJobsResponse {
+    public func listFraudsterRegistrationJobs(_ input: ListFraudsterRegistrationJobsRequest, logger: Logger = .current) async throws -> ListFraudsterRegistrationJobsResponse {
         try await self.client.execute(
             operation: "ListFraudsterRegistrationJobs", 
             path: "/", 
@@ -680,7 +680,7 @@ public struct VoiceID: AWSService {
         jobStatus: FraudsterRegistrationJobStatus? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFraudsterRegistrationJobsResponse {
         let input = ListFraudsterRegistrationJobsRequest(
             domainId: domainId, 
@@ -694,7 +694,7 @@ public struct VoiceID: AWSService {
     /// Lists all fraudsters in a specified watchlist or domain.
     @Sendable
     @inlinable
-    public func listFraudsters(_ input: ListFraudstersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFraudstersResponse {
+    public func listFraudsters(_ input: ListFraudstersRequest, logger: Logger = .current) async throws -> ListFraudstersResponse {
         try await self.client.execute(
             operation: "ListFraudsters", 
             path: "/", 
@@ -718,7 +718,7 @@ public struct VoiceID: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         watchlistId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFraudstersResponse {
         let input = ListFraudstersRequest(
             domainId: domainId, 
@@ -732,7 +732,7 @@ public struct VoiceID: AWSService {
     /// Lists all the speaker enrollment jobs in the domain with the specified JobStatus. If JobStatus is not provided, this lists all jobs with all possible speaker enrollment job statuses.
     @Sendable
     @inlinable
-    public func listSpeakerEnrollmentJobs(_ input: ListSpeakerEnrollmentJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpeakerEnrollmentJobsResponse {
+    public func listSpeakerEnrollmentJobs(_ input: ListSpeakerEnrollmentJobsRequest, logger: Logger = .current) async throws -> ListSpeakerEnrollmentJobsResponse {
         try await self.client.execute(
             operation: "ListSpeakerEnrollmentJobs", 
             path: "/", 
@@ -756,7 +756,7 @@ public struct VoiceID: AWSService {
         jobStatus: SpeakerEnrollmentJobStatus? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpeakerEnrollmentJobsResponse {
         let input = ListSpeakerEnrollmentJobsRequest(
             domainId: domainId, 
@@ -770,7 +770,7 @@ public struct VoiceID: AWSService {
     /// Lists all speakers in a specified domain.
     @Sendable
     @inlinable
-    public func listSpeakers(_ input: ListSpeakersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpeakersResponse {
+    public func listSpeakers(_ input: ListSpeakersRequest, logger: Logger = .current) async throws -> ListSpeakersResponse {
         try await self.client.execute(
             operation: "ListSpeakers", 
             path: "/", 
@@ -792,7 +792,7 @@ public struct VoiceID: AWSService {
         domainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpeakersResponse {
         let input = ListSpeakersRequest(
             domainId: domainId, 
@@ -805,7 +805,7 @@ public struct VoiceID: AWSService {
     /// Lists all tags associated with a specified Voice ID resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -823,7 +823,7 @@ public struct VoiceID: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -834,7 +834,7 @@ public struct VoiceID: AWSService {
     /// Lists all watchlists in a specified domain.
     @Sendable
     @inlinable
-    public func listWatchlists(_ input: ListWatchlistsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWatchlistsResponse {
+    public func listWatchlists(_ input: ListWatchlistsRequest, logger: Logger = .current) async throws -> ListWatchlistsResponse {
         try await self.client.execute(
             operation: "ListWatchlists", 
             path: "/", 
@@ -856,7 +856,7 @@ public struct VoiceID: AWSService {
         domainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWatchlistsResponse {
         let input = ListWatchlistsRequest(
             domainId: domainId, 
@@ -869,7 +869,7 @@ public struct VoiceID: AWSService {
     /// Opts out a speaker from Voice ID. A speaker can be opted out regardless of whether or not they already exist in Voice ID. If they don't yet exist, a new speaker is created in an opted out state. If they already exist, their existing status is overridden and they are opted out. Enrollment and evaluation authentication requests are rejected for opted out speakers, and opted out speakers have no voice embeddings stored in Voice ID.
     @Sendable
     @inlinable
-    public func optOutSpeaker(_ input: OptOutSpeakerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> OptOutSpeakerResponse {
+    public func optOutSpeaker(_ input: OptOutSpeakerRequest, logger: Logger = .current) async throws -> OptOutSpeakerResponse {
         try await self.client.execute(
             operation: "OptOutSpeaker", 
             path: "/", 
@@ -889,7 +889,7 @@ public struct VoiceID: AWSService {
     public func optOutSpeaker(
         domainId: String,
         speakerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> OptOutSpeakerResponse {
         let input = OptOutSpeakerRequest(
             domainId: domainId, 
@@ -901,7 +901,7 @@ public struct VoiceID: AWSService {
     /// Starts a new batch fraudster registration job using provided details.
     @Sendable
     @inlinable
-    public func startFraudsterRegistrationJob(_ input: StartFraudsterRegistrationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFraudsterRegistrationJobResponse {
+    public func startFraudsterRegistrationJob(_ input: StartFraudsterRegistrationJobRequest, logger: Logger = .current) async throws -> StartFraudsterRegistrationJobResponse {
         try await self.client.execute(
             operation: "StartFraudsterRegistrationJob", 
             path: "/", 
@@ -931,7 +931,7 @@ public struct VoiceID: AWSService {
         jobName: String? = nil,
         outputDataConfig: OutputDataConfig,
         registrationConfig: RegistrationConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFraudsterRegistrationJobResponse {
         let input = StartFraudsterRegistrationJobRequest(
             clientToken: clientToken, 
@@ -948,7 +948,7 @@ public struct VoiceID: AWSService {
     /// Starts a new batch speaker enrollment job using specified details.
     @Sendable
     @inlinable
-    public func startSpeakerEnrollmentJob(_ input: StartSpeakerEnrollmentJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSpeakerEnrollmentJobResponse {
+    public func startSpeakerEnrollmentJob(_ input: StartSpeakerEnrollmentJobRequest, logger: Logger = .current) async throws -> StartSpeakerEnrollmentJobResponse {
         try await self.client.execute(
             operation: "StartSpeakerEnrollmentJob", 
             path: "/", 
@@ -978,7 +978,7 @@ public struct VoiceID: AWSService {
         inputDataConfig: InputDataConfig,
         jobName: String? = nil,
         outputDataConfig: OutputDataConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSpeakerEnrollmentJobResponse {
         let input = StartSpeakerEnrollmentJobRequest(
             clientToken: clientToken, 
@@ -995,7 +995,7 @@ public struct VoiceID: AWSService {
     /// Tags a Voice ID resource with the provided list of tags.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1015,7 +1015,7 @@ public struct VoiceID: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1027,7 +1027,7 @@ public struct VoiceID: AWSService {
     /// Removes specified tags from a specified Amazon Connect Voice ID resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1047,7 +1047,7 @@ public struct VoiceID: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1059,7 +1059,7 @@ public struct VoiceID: AWSService {
     /// Updates the specified domain. This API has clobber behavior, and clears and replaces all attributes. If an optional field, such as 'Description' is not provided, it is removed from the domain.
     @Sendable
     @inlinable
-    public func updateDomain(_ input: UpdateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainResponse {
+    public func updateDomain(_ input: UpdateDomainRequest, logger: Logger = .current) async throws -> UpdateDomainResponse {
         try await self.client.execute(
             operation: "UpdateDomain", 
             path: "/", 
@@ -1083,7 +1083,7 @@ public struct VoiceID: AWSService {
         domainId: String,
         name: String,
         serverSideEncryptionConfiguration: ServerSideEncryptionConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainResponse {
         let input = UpdateDomainRequest(
             description: description, 
@@ -1097,7 +1097,7 @@ public struct VoiceID: AWSService {
     /// Updates the specified watchlist. Every domain has a default watchlist which cannot be updated.
     @Sendable
     @inlinable
-    public func updateWatchlist(_ input: UpdateWatchlistRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWatchlistResponse {
+    public func updateWatchlist(_ input: UpdateWatchlistRequest, logger: Logger = .current) async throws -> UpdateWatchlistResponse {
         try await self.client.execute(
             operation: "UpdateWatchlist", 
             path: "/", 
@@ -1121,7 +1121,7 @@ public struct VoiceID: AWSService {
         domainId: String,
         name: String? = nil,
         watchlistId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWatchlistResponse {
         let input = UpdateWatchlistRequest(
             description: description, 
@@ -1154,7 +1154,7 @@ extension VoiceID {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         return .init(
             input: input,
@@ -1172,7 +1172,7 @@ extension VoiceID {
     @inlinable
     public func listDomainsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         let input = ListDomainsRequest(
             maxResults: maxResults
@@ -1188,7 +1188,7 @@ extension VoiceID {
     @inlinable
     public func listFraudsterRegistrationJobsPaginator(
         _ input: ListFraudsterRegistrationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFraudsterRegistrationJobsRequest, ListFraudsterRegistrationJobsResponse> {
         return .init(
             input: input,
@@ -1210,7 +1210,7 @@ extension VoiceID {
         domainId: String,
         jobStatus: FraudsterRegistrationJobStatus? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFraudsterRegistrationJobsRequest, ListFraudsterRegistrationJobsResponse> {
         let input = ListFraudsterRegistrationJobsRequest(
             domainId: domainId, 
@@ -1228,7 +1228,7 @@ extension VoiceID {
     @inlinable
     public func listFraudstersPaginator(
         _ input: ListFraudstersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFraudstersRequest, ListFraudstersResponse> {
         return .init(
             input: input,
@@ -1250,7 +1250,7 @@ extension VoiceID {
         domainId: String,
         maxResults: Int? = nil,
         watchlistId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFraudstersRequest, ListFraudstersResponse> {
         let input = ListFraudstersRequest(
             domainId: domainId, 
@@ -1268,7 +1268,7 @@ extension VoiceID {
     @inlinable
     public func listSpeakerEnrollmentJobsPaginator(
         _ input: ListSpeakerEnrollmentJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSpeakerEnrollmentJobsRequest, ListSpeakerEnrollmentJobsResponse> {
         return .init(
             input: input,
@@ -1290,7 +1290,7 @@ extension VoiceID {
         domainId: String,
         jobStatus: SpeakerEnrollmentJobStatus? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSpeakerEnrollmentJobsRequest, ListSpeakerEnrollmentJobsResponse> {
         let input = ListSpeakerEnrollmentJobsRequest(
             domainId: domainId, 
@@ -1308,7 +1308,7 @@ extension VoiceID {
     @inlinable
     public func listSpeakersPaginator(
         _ input: ListSpeakersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSpeakersRequest, ListSpeakersResponse> {
         return .init(
             input: input,
@@ -1328,7 +1328,7 @@ extension VoiceID {
     public func listSpeakersPaginator(
         domainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSpeakersRequest, ListSpeakersResponse> {
         let input = ListSpeakersRequest(
             domainId: domainId, 
@@ -1345,7 +1345,7 @@ extension VoiceID {
     @inlinable
     public func listWatchlistsPaginator(
         _ input: ListWatchlistsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWatchlistsRequest, ListWatchlistsResponse> {
         return .init(
             input: input,
@@ -1365,7 +1365,7 @@ extension VoiceID {
     public func listWatchlistsPaginator(
         domainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWatchlistsRequest, ListWatchlistsResponse> {
         let input = ListWatchlistsRequest(
             domainId: domainId, 

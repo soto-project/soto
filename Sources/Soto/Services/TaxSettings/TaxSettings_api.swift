@@ -120,7 +120,7 @@ public struct TaxSettings: AWSService {
     /// Deletes tax registration for multiple accounts in batch. This can be used to delete tax registrations for up to five accounts in one batch.   This API operation can't be used to delete your tax registration in Brazil. Use the Payment preferences page in the Billing and Cost Management console instead.
     @Sendable
     @inlinable
-    public func batchDeleteTaxRegistration(_ input: BatchDeleteTaxRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteTaxRegistrationResponse {
+    public func batchDeleteTaxRegistration(_ input: BatchDeleteTaxRegistrationRequest, logger: Logger = .current) async throws -> BatchDeleteTaxRegistrationResponse {
         try await self.client.execute(
             operation: "BatchDeleteTaxRegistration", 
             path: "/BatchDeleteTaxRegistration", 
@@ -138,7 +138,7 @@ public struct TaxSettings: AWSService {
     @inlinable
     public func batchDeleteTaxRegistration(
         accountIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteTaxRegistrationResponse {
         let input = BatchDeleteTaxRegistrationRequest(
             accountIds: accountIds
@@ -149,7 +149,7 @@ public struct TaxSettings: AWSService {
     /// Get the active tax exemptions for a given list of accounts. The IAM action is tax:GetExemptions.
     @Sendable
     @inlinable
-    public func batchGetTaxExemptions(_ input: BatchGetTaxExemptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetTaxExemptionsResponse {
+    public func batchGetTaxExemptions(_ input: BatchGetTaxExemptionsRequest, logger: Logger = .current) async throws -> BatchGetTaxExemptionsResponse {
         try await self.client.execute(
             operation: "BatchGetTaxExemptions", 
             path: "/BatchGetTaxExemptions", 
@@ -167,7 +167,7 @@ public struct TaxSettings: AWSService {
     @inlinable
     public func batchGetTaxExemptions(
         accountIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetTaxExemptionsResponse {
         let input = BatchGetTaxExemptionsRequest(
             accountIds: accountIds
@@ -178,7 +178,7 @@ public struct TaxSettings: AWSService {
     /// Adds or updates tax registration for multiple accounts in batch. This can be used to add or update tax registrations for up to five accounts in one batch. You can't set a TRN if there's a pending TRN. You'll need to delete the pending TRN first. To call this API operation for specific countries, see the following country-specific requirements.  Bangladesh    You must specify the tax registration certificate document in the taxRegistrationDocuments field of the VerificationDetails object.    Brazil    You must complete the tax registration process in the Payment preferences page in the Billing and Cost Management console. After your TRN and billing address are verified, you can call this API operation.   For Amazon Web Services accounts created through Organizations, you can call this API operation when you don't have a billing address.    Georgia    The valid personType values are Physical Person and Business.    Indonesia     PutTaxRegistration: The use of this operation to submit tax information is subject to the Amazon Web Services service terms. By submitting, you’re providing consent for Amazon Web Services to validate NIK, NPWP, and NITKU data, provided by you with the Directorate General of Taxes of Indonesia in accordance with the Minister of Finance Regulation (PMK) Number 112/PMK.03/2022.    BatchPutTaxRegistration: The use of this operation to submit tax information is subject to the Amazon Web Services service terms. By submitting, you’re providing consent for Amazon Web Services to validate NIK, NPWP, and NITKU data, provided by you with the Directorate General of Taxes of Indonesia in accordance with the Minister of Finance Regulation (PMK) Number 112/PMK.03/2022, through our third-party partner PT Achilles Advanced Management (OnlinePajak).   You must specify the taxRegistrationNumberType in the indonesiaAdditionalInfo field of the additionalTaxInformation object.   If you specify decisionNumber, you must specify the ppnExceptionDesignationCode in the indonesiaAdditionalInfo field of the additionalTaxInformation object. If the taxRegistrationNumberType is set to NPWP or NITKU, valid values for ppnExceptionDesignationCode are either 01, 02, 03, 07, or 08. For other taxRegistrationNumberType values, ppnExceptionDesignationCode must be either 01, 07, or 08.   If ppnExceptionDesignationCode is 07 or 08, you must specify the decisionNumber in the indonesiaAdditionalInfo field of the additionalTaxInformation object.    Kenya    You must specify the personType in the kenyaAdditionalInfo field of the additionalTaxInformation object.   If the personType is Physical Person, you must specify the tax registration certificate document in the taxRegistrationDocuments field of the VerificationDetails object.    Malaysia    The sector valid values are Business and Individual.    RegistrationType valid values are NRIC for individual, and TIN and sales and service tax (SST) for Business.   For individual, you can specify the taxInformationNumber in MalaysiaAdditionalInfo with NRIC type, and a valid MyKad or NRIC number.   For business, you must specify a businessRegistrationNumber in MalaysiaAdditionalInfo with a TIN type and tax identification number.   For business resellers, you must specify a businessRegistrationNumber and taxInformationNumber in MalaysiaAdditionalInfo with a sales and service tax (SST) type and a valid SST number.   For business resellers with service codes, you must specify businessRegistrationNumber, taxInformationNumber, and distinct serviceTaxCodes in MalaysiaAdditionalInfo with a SST type and valid sales and service tax (SST) number. By using this API operation, Amazon Web Services registers your self-declaration that you’re an authorized business reseller registered with the Royal Malaysia Customs Department (RMCD), and have a valid SST number.   Amazon Web Services reserves the right to seek additional information and/or take other actions to support your self-declaration as appropriate.   Amazon Web Services is currently registered under the following service tax codes. You must include at least one of the service tax codes in the service tax code strings to declare yourself as an authorized registered business reseller. Taxable service and service tax codes: Consultancy - 9907061674 Training or coaching service - 9907071685 IT service - 9907101676 Digital services and electronic medium - 9907121690    Mexico    You must provide a Constancia de Situación fiscal (CSF) document in the verificationDetails field.   You do not need to provide address and legal name. These will be populated based on your tax registration number.    Nepal    The sector valid values are Business and Individual.    Saudi Arabia    For address, you must specify addressLine3.    South Korea    You must specify the certifiedEmailId and legalName in the TaxRegistrationEntry object. Use Korean characters for legalName.   You must specify the businessRepresentativeName, itemOfBusiness, and lineOfBusiness in the southKoreaAdditionalInfo field of the additionalTaxInformation object. Use Korean characters for these fields.   You must specify the tax registration certificate document in the taxRegistrationDocuments field of the VerificationDetails object.   For the address object, use Korean characters for addressLine1, addressLine2 city, postalCode, and stateOrRegion.    Spain    You must specify the registrationType in the spainAdditionalInfo field of the additionalTaxInformation object.   If the registrationType is Local, you must specify the tax registration certificate document in the taxRegistrationDocuments field of the VerificationDetails object.    Turkey    You must specify the sector in the taxRegistrationEntry object.   If your sector is Business, Individual, or Government:   Specify the taxOffice. If your sector is Individual, don't enter this value.   (Optional) Specify the kepEmailId. If your sector is Individual, don't enter this value.    Note: In the Tax Settings page of the Billing console, Government appears as Public institutions      If your sector is Business and you're subject to KDV tax, you must specify your industry in the industries field.   For address, you must specify districtOrCounty.    Ukraine    The sector valid values are Business and Individual.    Philippines    You can optionally specify the isVatRegistered in the philippinesAdditionalInfo field of the additionalTaxInformation object to indicate your VAT registration status with the Bureau of Internal Revenue (BIR).    Belgium    You can optionally specify the peppolId in the belgiumAdditionalInfo field of the additionalTaxInformation object.    Chile    You can optionally specify the documentType and businessActivity in the chileAdditionalInfo field of the additionalTaxInformation object.    France    You must specify the sirenNumber in the franceAdditionalInfo field of the additionalTaxInformation object.   You can optionally specify the eInvoiceRoutingCode in the franceAdditionalInfo field of the additionalTaxInformation object.    Monaco    You must specify the businessNumber in the monacoAdditionalInfo field of the additionalTaxInformation object.    Poland    You can optionally specify the taxRegistrationNumberType in the polandAdditionalInfo field of the additionalTaxInformation object. Valid values are EUTaxRegistrationNumber, LocalTaxRegistrationNumber, or LocalRegistrationNumber.
     @Sendable
     @inlinable
-    public func batchPutTaxRegistration(_ input: BatchPutTaxRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutTaxRegistrationResponse {
+    public func batchPutTaxRegistration(_ input: BatchPutTaxRegistrationRequest, logger: Logger = .current) async throws -> BatchPutTaxRegistrationResponse {
         try await self.client.execute(
             operation: "BatchPutTaxRegistration", 
             path: "/BatchPutTaxRegistration", 
@@ -198,7 +198,7 @@ public struct TaxSettings: AWSService {
     public func batchPutTaxRegistration(
         accountIds: [String],
         taxRegistrationEntry: TaxRegistrationEntry,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutTaxRegistrationResponse {
         let input = BatchPutTaxRegistrationRequest(
             accountIds: accountIds, 
@@ -210,7 +210,7 @@ public struct TaxSettings: AWSService {
     ///  Deletes a supplemental tax registration for a single account.
     @Sendable
     @inlinable
-    public func deleteSupplementalTaxRegistration(_ input: DeleteSupplementalTaxRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSupplementalTaxRegistrationResponse {
+    public func deleteSupplementalTaxRegistration(_ input: DeleteSupplementalTaxRegistrationRequest, logger: Logger = .current) async throws -> DeleteSupplementalTaxRegistrationResponse {
         try await self.client.execute(
             operation: "DeleteSupplementalTaxRegistration", 
             path: "/DeleteSupplementalTaxRegistration", 
@@ -228,7 +228,7 @@ public struct TaxSettings: AWSService {
     @inlinable
     public func deleteSupplementalTaxRegistration(
         authorityId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSupplementalTaxRegistrationResponse {
         let input = DeleteSupplementalTaxRegistrationRequest(
             authorityId: authorityId
@@ -239,7 +239,7 @@ public struct TaxSettings: AWSService {
     /// Deletes tax registration for a single account.   This API operation can't be used to delete your tax registration in Brazil. Use the Payment preferences page in the Billing and Cost Management console instead.
     @Sendable
     @inlinable
-    public func deleteTaxRegistration(_ input: DeleteTaxRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTaxRegistrationResponse {
+    public func deleteTaxRegistration(_ input: DeleteTaxRegistrationRequest, logger: Logger = .current) async throws -> DeleteTaxRegistrationResponse {
         try await self.client.execute(
             operation: "DeleteTaxRegistration", 
             path: "/DeleteTaxRegistration", 
@@ -257,7 +257,7 @@ public struct TaxSettings: AWSService {
     @inlinable
     public func deleteTaxRegistration(
         accountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTaxRegistrationResponse {
         let input = DeleteTaxRegistrationRequest(
             accountId: accountId
@@ -268,7 +268,7 @@ public struct TaxSettings: AWSService {
     /// Get supported tax exemption types. The IAM action is tax:GetExemptions.
     @Sendable
     @inlinable
-    public func getTaxExemptionTypes(logger: Logger = AWSClient.loggingDisabled) async throws -> GetTaxExemptionTypesResponse {
+    public func getTaxExemptionTypes(logger: Logger = .current) async throws -> GetTaxExemptionTypesResponse {
         try await self.client.execute(
             operation: "GetTaxExemptionTypes", 
             path: "/GetTaxExemptionTypes", 
@@ -281,7 +281,7 @@ public struct TaxSettings: AWSService {
     /// The get account tax inheritance status.
     @Sendable
     @inlinable
-    public func getTaxInheritance(logger: Logger = AWSClient.loggingDisabled) async throws -> GetTaxInheritanceResponse {
+    public func getTaxInheritance(logger: Logger = .current) async throws -> GetTaxInheritanceResponse {
         try await self.client.execute(
             operation: "GetTaxInheritance", 
             path: "/GetTaxInheritance", 
@@ -294,7 +294,7 @@ public struct TaxSettings: AWSService {
     /// Retrieves tax registration for a single account.
     @Sendable
     @inlinable
-    public func getTaxRegistration(_ input: GetTaxRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTaxRegistrationResponse {
+    public func getTaxRegistration(_ input: GetTaxRegistrationRequest, logger: Logger = .current) async throws -> GetTaxRegistrationResponse {
         try await self.client.execute(
             operation: "GetTaxRegistration", 
             path: "/GetTaxRegistration", 
@@ -312,7 +312,7 @@ public struct TaxSettings: AWSService {
     @inlinable
     public func getTaxRegistration(
         accountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTaxRegistrationResponse {
         let input = GetTaxRegistrationRequest(
             accountId: accountId
@@ -323,7 +323,7 @@ public struct TaxSettings: AWSService {
     /// Downloads your tax documents to the Amazon S3 bucket that you specify in your request.
     @Sendable
     @inlinable
-    public func getTaxRegistrationDocument(_ input: GetTaxRegistrationDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTaxRegistrationDocumentResponse {
+    public func getTaxRegistrationDocument(_ input: GetTaxRegistrationDocumentRequest, logger: Logger = .current) async throws -> GetTaxRegistrationDocumentResponse {
         try await self.client.execute(
             operation: "GetTaxRegistrationDocument", 
             path: "/GetTaxRegistrationDocument", 
@@ -343,7 +343,7 @@ public struct TaxSettings: AWSService {
     public func getTaxRegistrationDocument(
         destinationS3Location: DestinationS3Location? = nil,
         taxDocumentMetadata: TaxDocumentMetadata,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTaxRegistrationDocumentResponse {
         let input = GetTaxRegistrationDocumentRequest(
             destinationS3Location: destinationS3Location, 
@@ -355,7 +355,7 @@ public struct TaxSettings: AWSService {
     ///  Retrieves supplemental tax registrations for a single account.
     @Sendable
     @inlinable
-    public func listSupplementalTaxRegistrations(_ input: ListSupplementalTaxRegistrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSupplementalTaxRegistrationsResponse {
+    public func listSupplementalTaxRegistrations(_ input: ListSupplementalTaxRegistrationsRequest, logger: Logger = .current) async throws -> ListSupplementalTaxRegistrationsResponse {
         try await self.client.execute(
             operation: "ListSupplementalTaxRegistrations", 
             path: "/ListSupplementalTaxRegistrations", 
@@ -375,7 +375,7 @@ public struct TaxSettings: AWSService {
     public func listSupplementalTaxRegistrations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSupplementalTaxRegistrationsResponse {
         let input = ListSupplementalTaxRegistrationsRequest(
             maxResults: maxResults, 
@@ -387,7 +387,7 @@ public struct TaxSettings: AWSService {
     /// Retrieves the tax exemption of accounts listed in a consolidated billing family. The IAM action is tax:GetExemptions.
     @Sendable
     @inlinable
-    public func listTaxExemptions(_ input: ListTaxExemptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTaxExemptionsResponse {
+    public func listTaxExemptions(_ input: ListTaxExemptionsRequest, logger: Logger = .current) async throws -> ListTaxExemptionsResponse {
         try await self.client.execute(
             operation: "ListTaxExemptions", 
             path: "/ListTaxExemptions", 
@@ -407,7 +407,7 @@ public struct TaxSettings: AWSService {
     public func listTaxExemptions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTaxExemptionsResponse {
         let input = ListTaxExemptionsRequest(
             maxResults: maxResults, 
@@ -419,7 +419,7 @@ public struct TaxSettings: AWSService {
     /// Retrieves the tax registration of accounts listed in a consolidated billing family. This can be used to retrieve up to 100 accounts' tax registrations in one call (default 50).
     @Sendable
     @inlinable
-    public func listTaxRegistrations(_ input: ListTaxRegistrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTaxRegistrationsResponse {
+    public func listTaxRegistrations(_ input: ListTaxRegistrationsRequest, logger: Logger = .current) async throws -> ListTaxRegistrationsResponse {
         try await self.client.execute(
             operation: "ListTaxRegistrations", 
             path: "/ListTaxRegistrations", 
@@ -439,7 +439,7 @@ public struct TaxSettings: AWSService {
     public func listTaxRegistrations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTaxRegistrationsResponse {
         let input = ListTaxRegistrationsRequest(
             maxResults: maxResults, 
@@ -451,7 +451,7 @@ public struct TaxSettings: AWSService {
     ///  Stores supplemental tax registration for a single account.
     @Sendable
     @inlinable
-    public func putSupplementalTaxRegistration(_ input: PutSupplementalTaxRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSupplementalTaxRegistrationResponse {
+    public func putSupplementalTaxRegistration(_ input: PutSupplementalTaxRegistrationRequest, logger: Logger = .current) async throws -> PutSupplementalTaxRegistrationResponse {
         try await self.client.execute(
             operation: "PutSupplementalTaxRegistration", 
             path: "/PutSupplementalTaxRegistration", 
@@ -469,7 +469,7 @@ public struct TaxSettings: AWSService {
     @inlinable
     public func putSupplementalTaxRegistration(
         taxRegistrationEntry: SupplementalTaxRegistrationEntry,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSupplementalTaxRegistrationResponse {
         let input = PutSupplementalTaxRegistrationRequest(
             taxRegistrationEntry: taxRegistrationEntry
@@ -480,7 +480,7 @@ public struct TaxSettings: AWSService {
     /// Adds the tax exemption for a single account or all accounts listed in a consolidated billing family. The IAM action is tax:UpdateExemptions.
     @Sendable
     @inlinable
-    public func putTaxExemption(_ input: PutTaxExemptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTaxExemptionResponse {
+    public func putTaxExemption(_ input: PutTaxExemptionRequest, logger: Logger = .current) async throws -> PutTaxExemptionResponse {
         try await self.client.execute(
             operation: "PutTaxExemption", 
             path: "/PutTaxExemption", 
@@ -504,7 +504,7 @@ public struct TaxSettings: AWSService {
         authority: Authority,
         exemptionCertificate: ExemptionCertificate,
         exemptionType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutTaxExemptionResponse {
         let input = PutTaxExemptionRequest(
             accountIds: accountIds, 
@@ -518,7 +518,7 @@ public struct TaxSettings: AWSService {
     /// The updated tax inheritance status.
     @Sendable
     @inlinable
-    public func putTaxInheritance(_ input: PutTaxInheritanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTaxInheritanceResponse {
+    public func putTaxInheritance(_ input: PutTaxInheritanceRequest, logger: Logger = .current) async throws -> PutTaxInheritanceResponse {
         try await self.client.execute(
             operation: "PutTaxInheritance", 
             path: "/PutTaxInheritance", 
@@ -536,7 +536,7 @@ public struct TaxSettings: AWSService {
     @inlinable
     public func putTaxInheritance(
         heritageStatus: HeritageStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutTaxInheritanceResponse {
         let input = PutTaxInheritanceRequest(
             heritageStatus: heritageStatus
@@ -547,7 +547,7 @@ public struct TaxSettings: AWSService {
     /// Adds or updates tax registration for a single account. You can't set a TRN if there's a pending TRN. You'll need to delete the pending TRN first. To call this API operation for specific countries, see the following country-specific requirements.  Bangladesh    You must specify the tax registration certificate document in the taxRegistrationDocuments field of the VerificationDetails object.    Brazil    You must complete the tax registration process in the Payment preferences page in the Billing and Cost Management console. After your TRN and billing address are verified, you can call this API operation.   For Amazon Web Services accounts created through Organizations, you can call this API operation when you don't have a billing address.    Georgia    The valid personType values are Physical Person and Business.    Indonesia     PutTaxRegistration: The use of this operation to submit tax information is subject to the Amazon Web Services service terms. By submitting, you’re providing consent for Amazon Web Services to validate NIK, NPWP, and NITKU data, provided by you with the Directorate General of Taxes of Indonesia in accordance with the Minister of Finance Regulation (PMK) Number 112/PMK.03/2022.    BatchPutTaxRegistration: The use of this operation to submit tax information is subject to the Amazon Web Services service terms. By submitting, you’re providing consent for Amazon Web Services to validate NIK, NPWP, and NITKU data, provided by you with the Directorate General of Taxes of Indonesia in accordance with the Minister of Finance Regulation (PMK) Number 112/PMK.03/2022, through our third-party partner PT Achilles Advanced Management (OnlinePajak).   You must specify the taxRegistrationNumberType in the indonesiaAdditionalInfo field of the additionalTaxInformation object.   If you specify decisionNumber, you must specify the ppnExceptionDesignationCode in the indonesiaAdditionalInfo field of the additionalTaxInformation object. If the taxRegistrationNumberType is set to NPWP or NITKU, valid values for ppnExceptionDesignationCode are either 01, 02, 03, 07, or 08. For other taxRegistrationNumberType values, ppnExceptionDesignationCode must be either 01, 07, or 08.   If ppnExceptionDesignationCode is 07 or 08, you must specify the decisionNumber in the indonesiaAdditionalInfo field of the additionalTaxInformation object.    Kenya    You must specify the personType in the kenyaAdditionalInfo field of the additionalTaxInformation object.   If the personType is Physical Person, you must specify the tax registration certificate document in the taxRegistrationDocuments field of the VerificationDetails object.    Malaysia    The sector valid values are Business and Individual.    RegistrationType valid values are NRIC for individual, and TIN and sales and service tax (SST) for Business.   For individual, you can specify the taxInformationNumber in MalaysiaAdditionalInfo with NRIC type, and a valid MyKad or NRIC number.   For business, you must specify a businessRegistrationNumber in MalaysiaAdditionalInfo with a TIN type and tax identification number.   For business resellers, you must specify a businessRegistrationNumber and taxInformationNumber in MalaysiaAdditionalInfo with a sales and service tax (SST) type and a valid SST number.   For business resellers with service codes, you must specify businessRegistrationNumber, taxInformationNumber, and distinct serviceTaxCodes in MalaysiaAdditionalInfo with a SST type and valid sales and service tax (SST) number. By using this API operation, Amazon Web Services registers your self-declaration that you’re an authorized business reseller registered with the Royal Malaysia Customs Department (RMCD), and have a valid SST number.   Amazon Web Services reserves the right to seek additional information and/or take other actions to support your self-declaration as appropriate.   Amazon Web Services is currently registered under the following service tax codes. You must include at least one of the service tax codes in the service tax code strings to declare yourself as an authorized registered business reseller. Taxable service and service tax codes: Consultancy - 9907061674 Training or coaching service - 9907071685 IT service - 9907101676 Digital services and electronic medium - 9907121690    Mexico    You must provide a Constancia de Situación fiscal (CSF) document in the verificationDetails field.   You do not need to provide address and legal name. These will be populated based on your tax registration number.    Nepal    The sector valid values are Business and Individual.    Saudi Arabia    For address, you must specify addressLine3.    South Korea    You must specify the certifiedEmailId and legalName in the TaxRegistrationEntry object. Use Korean characters for legalName.   You must specify the businessRepresentativeName, itemOfBusiness, and lineOfBusiness in the southKoreaAdditionalInfo field of the additionalTaxInformation object. Use Korean characters for these fields.   You must specify the tax registration certificate document in the taxRegistrationDocuments field of the VerificationDetails object.   For the address object, use Korean characters for addressLine1, addressLine2 city, postalCode, and stateOrRegion.    Spain    You must specify the registrationType in the spainAdditionalInfo field of the additionalTaxInformation object.   If the registrationType is Local, you must specify the tax registration certificate document in the taxRegistrationDocuments field of the VerificationDetails object.    Turkey    You must specify the sector in the taxRegistrationEntry object.   If your sector is Business, Individual, or Government:   Specify the taxOffice. If your sector is Individual, don't enter this value.   (Optional) Specify the kepEmailId. If your sector is Individual, don't enter this value.    Note: In the Tax Settings page of the Billing console, Government appears as Public institutions      If your sector is Business and you're subject to KDV tax, you must specify your industry in the industries field.   For address, you must specify districtOrCounty.    Ukraine    The sector valid values are Business and Individual.    Philippines    You can optionally specify the isVatRegistered in the philippinesAdditionalInfo field of the additionalTaxInformation object to indicate your VAT registration status with the Bureau of Internal Revenue (BIR).    Belgium    You can optionally specify the peppolId in the belgiumAdditionalInfo field of the additionalTaxInformation object.    Chile    You can optionally specify the documentType and businessActivity in the chileAdditionalInfo field of the additionalTaxInformation object.    France    You must specify the sirenNumber in the franceAdditionalInfo field of the additionalTaxInformation object.   You can optionally specify the eInvoiceRoutingCode in the franceAdditionalInfo field of the additionalTaxInformation object.    Monaco    You must specify the businessNumber in the monacoAdditionalInfo field of the additionalTaxInformation object.    Poland    You can optionally specify the taxRegistrationNumberType in the polandAdditionalInfo field of the additionalTaxInformation object. Valid values are EUTaxRegistrationNumber, LocalTaxRegistrationNumber, or LocalRegistrationNumber.
     @Sendable
     @inlinable
-    public func putTaxRegistration(_ input: PutTaxRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTaxRegistrationResponse {
+    public func putTaxRegistration(_ input: PutTaxRegistrationRequest, logger: Logger = .current) async throws -> PutTaxRegistrationResponse {
         try await self.client.execute(
             operation: "PutTaxRegistration", 
             path: "/PutTaxRegistration", 
@@ -567,7 +567,7 @@ public struct TaxSettings: AWSService {
     public func putTaxRegistration(
         accountId: String? = nil,
         taxRegistrationEntry: TaxRegistrationEntry,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutTaxRegistrationResponse {
         let input = PutTaxRegistrationRequest(
             accountId: accountId, 
@@ -598,7 +598,7 @@ extension TaxSettings {
     @inlinable
     public func listSupplementalTaxRegistrationsPaginator(
         _ input: ListSupplementalTaxRegistrationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSupplementalTaxRegistrationsRequest, ListSupplementalTaxRegistrationsResponse> {
         return .init(
             input: input,
@@ -616,7 +616,7 @@ extension TaxSettings {
     @inlinable
     public func listSupplementalTaxRegistrationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSupplementalTaxRegistrationsRequest, ListSupplementalTaxRegistrationsResponse> {
         let input = ListSupplementalTaxRegistrationsRequest(
             maxResults: maxResults
@@ -632,7 +632,7 @@ extension TaxSettings {
     @inlinable
     public func listTaxExemptionsPaginator(
         _ input: ListTaxExemptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTaxExemptionsRequest, ListTaxExemptionsResponse> {
         return .init(
             input: input,
@@ -650,7 +650,7 @@ extension TaxSettings {
     @inlinable
     public func listTaxExemptionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTaxExemptionsRequest, ListTaxExemptionsResponse> {
         let input = ListTaxExemptionsRequest(
             maxResults: maxResults
@@ -666,7 +666,7 @@ extension TaxSettings {
     @inlinable
     public func listTaxRegistrationsPaginator(
         _ input: ListTaxRegistrationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTaxRegistrationsRequest, ListTaxRegistrationsResponse> {
         return .init(
             input: input,
@@ -684,7 +684,7 @@ extension TaxSettings {
     @inlinable
     public func listTaxRegistrationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTaxRegistrationsRequest, ListTaxRegistrationsResponse> {
         let input = ListTaxRegistrationsRequest(
             maxResults: maxResults

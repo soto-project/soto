@@ -63,7 +63,7 @@ extension S3 {
         _ input: GetObjectRequest,
         partSize: Int = 5 * 1024 * 1024,
         concurrentDownloads: Int = 4,
-        logger: Logger = AWSClient.loggingDisabled,
+        logger: Logger = .current,
         outputStream: (ByteBuffer, Int64) async throws -> Void
     ) async throws -> Int64 {
         // get object size before downloading
@@ -180,7 +180,7 @@ extension S3 {
         filename: String,
         concurrentDownloads: Int = 4,
         threadPool: NIOThreadPool = .singleton,
-        logger: Logger = AWSClient.loggingDisabled,
+        logger: Logger = .current,
         progress: @escaping @Sendable (Double) async throws -> Void = { _ in }
     ) async throws -> Int64 {
         let fileSystem = FileSystem(threadPool: threadPool)
@@ -229,7 +229,7 @@ extension S3 {
         buffer: ByteBuffer,
         concurrentUploads: Int = 4,
         abortOnFail: Bool = true,
-        logger: Logger = AWSClient.loggingDisabled,
+        logger: Logger = .current,
         progress: (@Sendable (Int) async throws -> Void)? = nil
     ) async throws -> CompleteMultipartUploadOutput {
         try await self.multipartUpload(
@@ -270,7 +270,7 @@ extension S3 {
         concurrentUploads: Int = 4,
         abortOnFail: Bool = true,
         threadPool: NIOThreadPool = .singleton,
-        logger: Logger = AWSClient.loggingDisabled,
+        logger: Logger = .current,
         progress: @escaping @Sendable (Double) async throws -> Void = { _ in }
     ) async throws -> CompleteMultipartUploadOutput {
         let fileSystem = FileSystem(threadPool: threadPool)
@@ -312,7 +312,7 @@ extension S3 {
         buffer: ByteBuffer,
         concurrentUploads: Int = 4,
         abortOnFail: Bool = true,
-        logger: Logger = AWSClient.loggingDisabled,
+        logger: Logger = .current,
         progress: (@Sendable (Int) async throws -> Void)? = nil
     ) async throws -> CompleteMultipartUploadOutput {
         try await self.resumeMultipartUpload(
@@ -350,7 +350,7 @@ extension S3 {
         concurrentUploads: Int = 4,
         abortOnFail: Bool = true,
         threadPool: NIOThreadPool = .singleton,
-        logger: Logger = AWSClient.loggingDisabled,
+        logger: Logger = .current,
         progress: @escaping @Sendable (Double) async throws -> Void = { _ in }
     ) async throws -> CompleteMultipartUploadOutput {
         let fileSystem = FileSystem(threadPool: threadPool)
@@ -382,7 +382,7 @@ extension S3 {
     public func multipartCopy(
         _ input: CopyObjectRequest,
         partSize: Int = 8 * 1024 * 1024,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws -> CompleteMultipartUploadOutput {
         // get object bucket, key and version from copySource
         guard let copySourceValues = getBucketKeyVersion(from: input.copySource) else { throw AWSResponseError.validationError }
@@ -516,7 +516,7 @@ extension S3 {
         bufferSequence: ByteBufferSequence,
         concurrentUploads: Int = 4,
         abortOnFail: Bool = true,
-        logger: Logger = AWSClient.loggingDisabled,
+        logger: Logger = .current,
         progress: (@Sendable (Int) async throws -> Void)? = nil
     ) async throws -> CompleteMultipartUploadOutput where ByteBufferSequence.Element == ByteBuffer {
         // initialize multipart upload
@@ -602,7 +602,7 @@ extension S3 {
         bufferSequence: ByteBufferSequence,
         concurrentUploads: Int = 4,
         abortOnFail: Bool = true,
-        logger: Logger = AWSClient.loggingDisabled,
+        logger: Logger = .current,
         progress: (@Sendable (Int) async throws -> Void)? = nil
     ) async throws -> CompleteMultipartUploadOutput where ByteBufferSequence.Element == ByteBuffer {
         // upload all the parts
@@ -644,7 +644,7 @@ extension S3 {
         partSequence: PartsSequence,
         concurrentUploads: Int = 4,
         abortOnFail: Bool = true,
-        logger: Logger = AWSClient.loggingDisabled,
+        logger: Logger = .current,
         progress: (@Sendable (Int) async throws -> Void)? = nil
     ) async throws -> CompleteMultipartUploadOutput where PartsSequence.Element == (Int, ByteBuffer) {
         let uploadRequest = input.uploadRequest

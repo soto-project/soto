@@ -126,7 +126,7 @@ public struct CloudDirectory: AWSService {
     /// Adds a new Facet to an object. An object can have more than one facet applied on it.
     @Sendable
     @inlinable
-    public func addFacetToObject(_ input: AddFacetToObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddFacetToObjectResponse {
+    public func addFacetToObject(_ input: AddFacetToObjectRequest, logger: Logger = .current) async throws -> AddFacetToObjectResponse {
         try await self.client.execute(
             operation: "AddFacetToObject", 
             path: "/amazonclouddirectory/2017-01-11/object/facets", 
@@ -150,7 +150,7 @@ public struct CloudDirectory: AWSService {
         objectAttributeList: [AttributeKeyAndValue]? = nil,
         objectReference: ObjectReference,
         schemaFacet: SchemaFacet,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddFacetToObjectResponse {
         let input = AddFacetToObjectRequest(
             directoryArn: directoryArn, 
@@ -164,7 +164,7 @@ public struct CloudDirectory: AWSService {
     /// Copies the input published schema, at the specified version, into the Directory with the same name and version as that of the published schema.
     @Sendable
     @inlinable
-    public func applySchema(_ input: ApplySchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplySchemaResponse {
+    public func applySchema(_ input: ApplySchemaRequest, logger: Logger = .current) async throws -> ApplySchemaResponse {
         try await self.client.execute(
             operation: "ApplySchema", 
             path: "/amazonclouddirectory/2017-01-11/schema/apply", 
@@ -184,7 +184,7 @@ public struct CloudDirectory: AWSService {
     public func applySchema(
         directoryArn: String,
         publishedSchemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplySchemaResponse {
         let input = ApplySchemaRequest(
             directoryArn: directoryArn, 
@@ -196,7 +196,7 @@ public struct CloudDirectory: AWSService {
     /// Attaches an existing object to another object. An object can be accessed in two ways:   Using the path   Using ObjectIdentifier
     @Sendable
     @inlinable
-    public func attachObject(_ input: AttachObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachObjectResponse {
+    public func attachObject(_ input: AttachObjectRequest, logger: Logger = .current) async throws -> AttachObjectResponse {
         try await self.client.execute(
             operation: "AttachObject", 
             path: "/amazonclouddirectory/2017-01-11/object/attach", 
@@ -220,7 +220,7 @@ public struct CloudDirectory: AWSService {
         directoryArn: String,
         linkName: String,
         parentReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachObjectResponse {
         let input = AttachObjectRequest(
             childReference: childReference, 
@@ -234,7 +234,7 @@ public struct CloudDirectory: AWSService {
     /// Attaches a policy object to a regular object. An object can have a limited number of attached policies.
     @Sendable
     @inlinable
-    public func attachPolicy(_ input: AttachPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachPolicyResponse {
+    public func attachPolicy(_ input: AttachPolicyRequest, logger: Logger = .current) async throws -> AttachPolicyResponse {
         try await self.client.execute(
             operation: "AttachPolicy", 
             path: "/amazonclouddirectory/2017-01-11/policy/attach", 
@@ -256,7 +256,7 @@ public struct CloudDirectory: AWSService {
         directoryArn: String,
         objectReference: ObjectReference,
         policyReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachPolicyResponse {
         let input = AttachPolicyRequest(
             directoryArn: directoryArn, 
@@ -269,7 +269,7 @@ public struct CloudDirectory: AWSService {
     /// Attaches the specified object to the specified index.
     @Sendable
     @inlinable
-    public func attachToIndex(_ input: AttachToIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachToIndexResponse {
+    public func attachToIndex(_ input: AttachToIndexRequest, logger: Logger = .current) async throws -> AttachToIndexResponse {
         try await self.client.execute(
             operation: "AttachToIndex", 
             path: "/amazonclouddirectory/2017-01-11/index/attach", 
@@ -291,7 +291,7 @@ public struct CloudDirectory: AWSService {
         directoryArn: String,
         indexReference: ObjectReference,
         targetReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachToIndexResponse {
         let input = AttachToIndexRequest(
             directoryArn: directoryArn, 
@@ -304,7 +304,7 @@ public struct CloudDirectory: AWSService {
     /// Attaches a typed link to a specified source and target object. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func attachTypedLink(_ input: AttachTypedLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachTypedLinkResponse {
+    public func attachTypedLink(_ input: AttachTypedLinkRequest, logger: Logger = .current) async throws -> AttachTypedLinkResponse {
         try await self.client.execute(
             operation: "AttachTypedLink", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/attach", 
@@ -330,7 +330,7 @@ public struct CloudDirectory: AWSService {
         sourceObjectReference: ObjectReference,
         targetObjectReference: ObjectReference,
         typedLinkFacet: TypedLinkSchemaAndFacetName,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachTypedLinkResponse {
         let input = AttachTypedLinkRequest(
             attributes: attributes, 
@@ -345,7 +345,7 @@ public struct CloudDirectory: AWSService {
     /// Performs all the read operations in a batch.
     @Sendable
     @inlinable
-    public func batchRead(_ input: BatchReadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchReadResponse {
+    public func batchRead(_ input: BatchReadRequest, logger: Logger = .current) async throws -> BatchReadResponse {
         try await self.client.execute(
             operation: "BatchRead", 
             path: "/amazonclouddirectory/2017-01-11/batchread", 
@@ -367,7 +367,7 @@ public struct CloudDirectory: AWSService {
         consistencyLevel: ConsistencyLevel? = nil,
         directoryArn: String,
         operations: [BatchReadOperation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchReadResponse {
         let input = BatchReadRequest(
             consistencyLevel: consistencyLevel, 
@@ -380,7 +380,7 @@ public struct CloudDirectory: AWSService {
     /// Performs all the write operations in a batch. Either all the operations succeed or none.
     @Sendable
     @inlinable
-    public func batchWrite(_ input: BatchWriteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchWriteResponse {
+    public func batchWrite(_ input: BatchWriteRequest, logger: Logger = .current) async throws -> BatchWriteResponse {
         try await self.client.execute(
             operation: "BatchWrite", 
             path: "/amazonclouddirectory/2017-01-11/batchwrite", 
@@ -400,7 +400,7 @@ public struct CloudDirectory: AWSService {
     public func batchWrite(
         directoryArn: String,
         operations: [BatchWriteOperation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchWriteResponse {
         let input = BatchWriteRequest(
             directoryArn: directoryArn, 
@@ -412,7 +412,7 @@ public struct CloudDirectory: AWSService {
     /// Creates a Directory by copying the published schema into the directory. A directory cannot be created without a schema. You can also quickly create a directory using a managed schema, called the QuickStartSchema. For more information, see Managed Schema in the Amazon Cloud Directory Developer Guide.
     @Sendable
     @inlinable
-    public func createDirectory(_ input: CreateDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDirectoryResponse {
+    public func createDirectory(_ input: CreateDirectoryRequest, logger: Logger = .current) async throws -> CreateDirectoryResponse {
         try await self.client.execute(
             operation: "CreateDirectory", 
             path: "/amazonclouddirectory/2017-01-11/directory/create", 
@@ -432,7 +432,7 @@ public struct CloudDirectory: AWSService {
     public func createDirectory(
         name: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDirectoryResponse {
         let input = CreateDirectoryRequest(
             name: name, 
@@ -444,7 +444,7 @@ public struct CloudDirectory: AWSService {
     /// Creates a new Facet in a schema. Facet creation is allowed only in development or applied schemas.
     @Sendable
     @inlinable
-    public func createFacet(_ input: CreateFacetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFacetResponse {
+    public func createFacet(_ input: CreateFacetRequest, logger: Logger = .current) async throws -> CreateFacetResponse {
         try await self.client.execute(
             operation: "CreateFacet", 
             path: "/amazonclouddirectory/2017-01-11/facet/create", 
@@ -470,7 +470,7 @@ public struct CloudDirectory: AWSService {
         name: String,
         objectType: ObjectType? = nil,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFacetResponse {
         let input = CreateFacetRequest(
             attributes: attributes, 
@@ -485,7 +485,7 @@ public struct CloudDirectory: AWSService {
     /// Creates an index object. See Indexing and search for more information.
     @Sendable
     @inlinable
-    public func createIndex(_ input: CreateIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIndexResponse {
+    public func createIndex(_ input: CreateIndexRequest, logger: Logger = .current) async throws -> CreateIndexResponse {
         try await self.client.execute(
             operation: "CreateIndex", 
             path: "/amazonclouddirectory/2017-01-11/index", 
@@ -511,7 +511,7 @@ public struct CloudDirectory: AWSService {
         linkName: String? = nil,
         orderedIndexedAttributeList: [AttributeKey],
         parentReference: ObjectReference? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIndexResponse {
         let input = CreateIndexRequest(
             directoryArn: directoryArn, 
@@ -526,7 +526,7 @@ public struct CloudDirectory: AWSService {
     /// Creates an object in a Directory. Additionally attaches the object to a parent, if a parent reference and LinkName is specified. An object is simply a collection of Facet attributes. You can also use this API call to create a policy object, if the facet from which you create the object is a policy facet.
     @Sendable
     @inlinable
-    public func createObject(_ input: CreateObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateObjectResponse {
+    public func createObject(_ input: CreateObjectRequest, logger: Logger = .current) async throws -> CreateObjectResponse {
         try await self.client.execute(
             operation: "CreateObject", 
             path: "/amazonclouddirectory/2017-01-11/object", 
@@ -552,7 +552,7 @@ public struct CloudDirectory: AWSService {
         objectAttributeList: [AttributeKeyAndValue]? = nil,
         parentReference: ObjectReference? = nil,
         schemaFacets: [SchemaFacet],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateObjectResponse {
         let input = CreateObjectRequest(
             directoryArn: directoryArn, 
@@ -567,7 +567,7 @@ public struct CloudDirectory: AWSService {
     /// Creates a new schema in a development state. A schema can exist in three phases:    Development: This is a mutable phase of the schema. All new schemas are in the development phase. Once the schema is finalized, it can be published.    Published: Published schemas are immutable and have a version associated with them.    Applied: Applied schemas are mutable in a way that allows you to add new schema facets. You can also add new, nonrequired attributes to existing schema facets. You can apply only published schemas to directories.
     @Sendable
     @inlinable
-    public func createSchema(_ input: CreateSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSchemaResponse {
+    public func createSchema(_ input: CreateSchemaRequest, logger: Logger = .current) async throws -> CreateSchemaResponse {
         try await self.client.execute(
             operation: "CreateSchema", 
             path: "/amazonclouddirectory/2017-01-11/schema/create", 
@@ -585,7 +585,7 @@ public struct CloudDirectory: AWSService {
     @inlinable
     public func createSchema(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSchemaResponse {
         let input = CreateSchemaRequest(
             name: name
@@ -596,7 +596,7 @@ public struct CloudDirectory: AWSService {
     /// Creates a TypedLinkFacet. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func createTypedLinkFacet(_ input: CreateTypedLinkFacetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTypedLinkFacetResponse {
+    public func createTypedLinkFacet(_ input: CreateTypedLinkFacetRequest, logger: Logger = .current) async throws -> CreateTypedLinkFacetResponse {
         try await self.client.execute(
             operation: "CreateTypedLinkFacet", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/facet/create", 
@@ -616,7 +616,7 @@ public struct CloudDirectory: AWSService {
     public func createTypedLinkFacet(
         facet: TypedLinkFacet,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTypedLinkFacetResponse {
         let input = CreateTypedLinkFacetRequest(
             facet: facet, 
@@ -628,7 +628,7 @@ public struct CloudDirectory: AWSService {
     /// Deletes a directory. Only disabled directories can be deleted. A deleted directory cannot be undone. Exercise extreme caution when deleting directories.
     @Sendable
     @inlinable
-    public func deleteDirectory(_ input: DeleteDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDirectoryResponse {
+    public func deleteDirectory(_ input: DeleteDirectoryRequest, logger: Logger = .current) async throws -> DeleteDirectoryResponse {
         try await self.client.execute(
             operation: "DeleteDirectory", 
             path: "/amazonclouddirectory/2017-01-11/directory", 
@@ -646,7 +646,7 @@ public struct CloudDirectory: AWSService {
     @inlinable
     public func deleteDirectory(
         directoryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDirectoryResponse {
         let input = DeleteDirectoryRequest(
             directoryArn: directoryArn
@@ -657,7 +657,7 @@ public struct CloudDirectory: AWSService {
     /// Deletes a given Facet. All attributes and Rules that are associated with the facet will be deleted. Only development schema facets are allowed deletion.
     @Sendable
     @inlinable
-    public func deleteFacet(_ input: DeleteFacetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFacetResponse {
+    public func deleteFacet(_ input: DeleteFacetRequest, logger: Logger = .current) async throws -> DeleteFacetResponse {
         try await self.client.execute(
             operation: "DeleteFacet", 
             path: "/amazonclouddirectory/2017-01-11/facet/delete", 
@@ -677,7 +677,7 @@ public struct CloudDirectory: AWSService {
     public func deleteFacet(
         name: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFacetResponse {
         let input = DeleteFacetRequest(
             name: name, 
@@ -689,7 +689,7 @@ public struct CloudDirectory: AWSService {
     /// Deletes an object and its associated attributes. Only objects with no children and no parents can be deleted. The maximum number of attributes that can be deleted during an object deletion is 30. For more information, see Amazon Cloud Directory Limits.
     @Sendable
     @inlinable
-    public func deleteObject(_ input: DeleteObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteObjectResponse {
+    public func deleteObject(_ input: DeleteObjectRequest, logger: Logger = .current) async throws -> DeleteObjectResponse {
         try await self.client.execute(
             operation: "DeleteObject", 
             path: "/amazonclouddirectory/2017-01-11/object/delete", 
@@ -709,7 +709,7 @@ public struct CloudDirectory: AWSService {
     public func deleteObject(
         directoryArn: String,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteObjectResponse {
         let input = DeleteObjectRequest(
             directoryArn: directoryArn, 
@@ -721,7 +721,7 @@ public struct CloudDirectory: AWSService {
     /// Deletes a given schema. Schemas in a development and published state can only be deleted.
     @Sendable
     @inlinable
-    public func deleteSchema(_ input: DeleteSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSchemaResponse {
+    public func deleteSchema(_ input: DeleteSchemaRequest, logger: Logger = .current) async throws -> DeleteSchemaResponse {
         try await self.client.execute(
             operation: "DeleteSchema", 
             path: "/amazonclouddirectory/2017-01-11/schema", 
@@ -739,7 +739,7 @@ public struct CloudDirectory: AWSService {
     @inlinable
     public func deleteSchema(
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSchemaResponse {
         let input = DeleteSchemaRequest(
             schemaArn: schemaArn
@@ -750,7 +750,7 @@ public struct CloudDirectory: AWSService {
     /// Deletes a TypedLinkFacet. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func deleteTypedLinkFacet(_ input: DeleteTypedLinkFacetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTypedLinkFacetResponse {
+    public func deleteTypedLinkFacet(_ input: DeleteTypedLinkFacetRequest, logger: Logger = .current) async throws -> DeleteTypedLinkFacetResponse {
         try await self.client.execute(
             operation: "DeleteTypedLinkFacet", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/facet/delete", 
@@ -770,7 +770,7 @@ public struct CloudDirectory: AWSService {
     public func deleteTypedLinkFacet(
         name: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTypedLinkFacetResponse {
         let input = DeleteTypedLinkFacetRequest(
             name: name, 
@@ -782,7 +782,7 @@ public struct CloudDirectory: AWSService {
     /// Detaches the specified object from the specified index.
     @Sendable
     @inlinable
-    public func detachFromIndex(_ input: DetachFromIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachFromIndexResponse {
+    public func detachFromIndex(_ input: DetachFromIndexRequest, logger: Logger = .current) async throws -> DetachFromIndexResponse {
         try await self.client.execute(
             operation: "DetachFromIndex", 
             path: "/amazonclouddirectory/2017-01-11/index/detach", 
@@ -804,7 +804,7 @@ public struct CloudDirectory: AWSService {
         directoryArn: String,
         indexReference: ObjectReference,
         targetReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachFromIndexResponse {
         let input = DetachFromIndexRequest(
             directoryArn: directoryArn, 
@@ -817,7 +817,7 @@ public struct CloudDirectory: AWSService {
     /// Detaches a given object from the parent object. The object that is to be detached from the parent is specified by the link name.
     @Sendable
     @inlinable
-    public func detachObject(_ input: DetachObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachObjectResponse {
+    public func detachObject(_ input: DetachObjectRequest, logger: Logger = .current) async throws -> DetachObjectResponse {
         try await self.client.execute(
             operation: "DetachObject", 
             path: "/amazonclouddirectory/2017-01-11/object/detach", 
@@ -839,7 +839,7 @@ public struct CloudDirectory: AWSService {
         directoryArn: String,
         linkName: String,
         parentReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachObjectResponse {
         let input = DetachObjectRequest(
             directoryArn: directoryArn, 
@@ -852,7 +852,7 @@ public struct CloudDirectory: AWSService {
     /// Detaches a policy from an object.
     @Sendable
     @inlinable
-    public func detachPolicy(_ input: DetachPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachPolicyResponse {
+    public func detachPolicy(_ input: DetachPolicyRequest, logger: Logger = .current) async throws -> DetachPolicyResponse {
         try await self.client.execute(
             operation: "DetachPolicy", 
             path: "/amazonclouddirectory/2017-01-11/policy/detach", 
@@ -874,7 +874,7 @@ public struct CloudDirectory: AWSService {
         directoryArn: String,
         objectReference: ObjectReference,
         policyReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachPolicyResponse {
         let input = DetachPolicyRequest(
             directoryArn: directoryArn, 
@@ -887,7 +887,7 @@ public struct CloudDirectory: AWSService {
     /// Detaches a typed link from a specified source and target object. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func detachTypedLink(_ input: DetachTypedLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func detachTypedLink(_ input: DetachTypedLinkRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DetachTypedLink", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/detach", 
@@ -907,7 +907,7 @@ public struct CloudDirectory: AWSService {
     public func detachTypedLink(
         directoryArn: String,
         typedLinkSpecifier: TypedLinkSpecifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DetachTypedLinkRequest(
             directoryArn: directoryArn, 
@@ -919,7 +919,7 @@ public struct CloudDirectory: AWSService {
     /// Disables the specified directory. Disabled directories cannot be read or written to. Only enabled directories can be disabled. Disabled directories may be reenabled.
     @Sendable
     @inlinable
-    public func disableDirectory(_ input: DisableDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableDirectoryResponse {
+    public func disableDirectory(_ input: DisableDirectoryRequest, logger: Logger = .current) async throws -> DisableDirectoryResponse {
         try await self.client.execute(
             operation: "DisableDirectory", 
             path: "/amazonclouddirectory/2017-01-11/directory/disable", 
@@ -937,7 +937,7 @@ public struct CloudDirectory: AWSService {
     @inlinable
     public func disableDirectory(
         directoryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableDirectoryResponse {
         let input = DisableDirectoryRequest(
             directoryArn: directoryArn
@@ -948,7 +948,7 @@ public struct CloudDirectory: AWSService {
     /// Enables the specified directory. Only disabled directories can be enabled. Once enabled, the directory can then be read and written to.
     @Sendable
     @inlinable
-    public func enableDirectory(_ input: EnableDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableDirectoryResponse {
+    public func enableDirectory(_ input: EnableDirectoryRequest, logger: Logger = .current) async throws -> EnableDirectoryResponse {
         try await self.client.execute(
             operation: "EnableDirectory", 
             path: "/amazonclouddirectory/2017-01-11/directory/enable", 
@@ -966,7 +966,7 @@ public struct CloudDirectory: AWSService {
     @inlinable
     public func enableDirectory(
         directoryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableDirectoryResponse {
         let input = EnableDirectoryRequest(
             directoryArn: directoryArn
@@ -977,7 +977,7 @@ public struct CloudDirectory: AWSService {
     /// Returns current applied schema version ARN, including the minor version in use.
     @Sendable
     @inlinable
-    public func getAppliedSchemaVersion(_ input: GetAppliedSchemaVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppliedSchemaVersionResponse {
+    public func getAppliedSchemaVersion(_ input: GetAppliedSchemaVersionRequest, logger: Logger = .current) async throws -> GetAppliedSchemaVersionResponse {
         try await self.client.execute(
             operation: "GetAppliedSchemaVersion", 
             path: "/amazonclouddirectory/2017-01-11/schema/getappliedschema", 
@@ -995,7 +995,7 @@ public struct CloudDirectory: AWSService {
     @inlinable
     public func getAppliedSchemaVersion(
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppliedSchemaVersionResponse {
         let input = GetAppliedSchemaVersionRequest(
             schemaArn: schemaArn
@@ -1006,7 +1006,7 @@ public struct CloudDirectory: AWSService {
     /// Retrieves metadata about a directory.
     @Sendable
     @inlinable
-    public func getDirectory(_ input: GetDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDirectoryResponse {
+    public func getDirectory(_ input: GetDirectoryRequest, logger: Logger = .current) async throws -> GetDirectoryResponse {
         try await self.client.execute(
             operation: "GetDirectory", 
             path: "/amazonclouddirectory/2017-01-11/directory/get", 
@@ -1024,7 +1024,7 @@ public struct CloudDirectory: AWSService {
     @inlinable
     public func getDirectory(
         directoryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDirectoryResponse {
         let input = GetDirectoryRequest(
             directoryArn: directoryArn
@@ -1035,7 +1035,7 @@ public struct CloudDirectory: AWSService {
     /// Gets details of the Facet, such as facet name, attributes, Rules, or ObjectType. You can call this on all kinds of schema facets -- published, development, or applied.
     @Sendable
     @inlinable
-    public func getFacet(_ input: GetFacetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFacetResponse {
+    public func getFacet(_ input: GetFacetRequest, logger: Logger = .current) async throws -> GetFacetResponse {
         try await self.client.execute(
             operation: "GetFacet", 
             path: "/amazonclouddirectory/2017-01-11/facet", 
@@ -1055,7 +1055,7 @@ public struct CloudDirectory: AWSService {
     public func getFacet(
         name: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFacetResponse {
         let input = GetFacetRequest(
             name: name, 
@@ -1067,7 +1067,7 @@ public struct CloudDirectory: AWSService {
     /// Retrieves attributes that are associated with a typed link.
     @Sendable
     @inlinable
-    public func getLinkAttributes(_ input: GetLinkAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLinkAttributesResponse {
+    public func getLinkAttributes(_ input: GetLinkAttributesRequest, logger: Logger = .current) async throws -> GetLinkAttributesResponse {
         try await self.client.execute(
             operation: "GetLinkAttributes", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/attributes/get", 
@@ -1091,7 +1091,7 @@ public struct CloudDirectory: AWSService {
         consistencyLevel: ConsistencyLevel? = nil,
         directoryArn: String,
         typedLinkSpecifier: TypedLinkSpecifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLinkAttributesResponse {
         let input = GetLinkAttributesRequest(
             attributeNames: attributeNames, 
@@ -1105,7 +1105,7 @@ public struct CloudDirectory: AWSService {
     /// Retrieves attributes within a facet that are associated with an object.
     @Sendable
     @inlinable
-    public func getObjectAttributes(_ input: GetObjectAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectAttributesResponse {
+    public func getObjectAttributes(_ input: GetObjectAttributesRequest, logger: Logger = .current) async throws -> GetObjectAttributesResponse {
         try await self.client.execute(
             operation: "GetObjectAttributes", 
             path: "/amazonclouddirectory/2017-01-11/object/attributes/get", 
@@ -1131,7 +1131,7 @@ public struct CloudDirectory: AWSService {
         directoryArn: String,
         objectReference: ObjectReference,
         schemaFacet: SchemaFacet,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectAttributesResponse {
         let input = GetObjectAttributesRequest(
             attributeNames: attributeNames, 
@@ -1146,7 +1146,7 @@ public struct CloudDirectory: AWSService {
     /// Retrieves metadata about an object.
     @Sendable
     @inlinable
-    public func getObjectInformation(_ input: GetObjectInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectInformationResponse {
+    public func getObjectInformation(_ input: GetObjectInformationRequest, logger: Logger = .current) async throws -> GetObjectInformationResponse {
         try await self.client.execute(
             operation: "GetObjectInformation", 
             path: "/amazonclouddirectory/2017-01-11/object/information", 
@@ -1168,7 +1168,7 @@ public struct CloudDirectory: AWSService {
         consistencyLevel: ConsistencyLevel? = nil,
         directoryArn: String,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectInformationResponse {
         let input = GetObjectInformationRequest(
             consistencyLevel: consistencyLevel, 
@@ -1181,7 +1181,7 @@ public struct CloudDirectory: AWSService {
     /// Retrieves a JSON representation of the schema. See JSON Schema Format for more information.
     @Sendable
     @inlinable
-    public func getSchemaAsJson(_ input: GetSchemaAsJsonRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaAsJsonResponse {
+    public func getSchemaAsJson(_ input: GetSchemaAsJsonRequest, logger: Logger = .current) async throws -> GetSchemaAsJsonResponse {
         try await self.client.execute(
             operation: "GetSchemaAsJson", 
             path: "/amazonclouddirectory/2017-01-11/schema/json", 
@@ -1199,7 +1199,7 @@ public struct CloudDirectory: AWSService {
     @inlinable
     public func getSchemaAsJson(
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaAsJsonResponse {
         let input = GetSchemaAsJsonRequest(
             schemaArn: schemaArn
@@ -1210,7 +1210,7 @@ public struct CloudDirectory: AWSService {
     /// Returns the identity attribute order for a specific TypedLinkFacet. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func getTypedLinkFacetInformation(_ input: GetTypedLinkFacetInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTypedLinkFacetInformationResponse {
+    public func getTypedLinkFacetInformation(_ input: GetTypedLinkFacetInformationRequest, logger: Logger = .current) async throws -> GetTypedLinkFacetInformationResponse {
         try await self.client.execute(
             operation: "GetTypedLinkFacetInformation", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/facet/get", 
@@ -1230,7 +1230,7 @@ public struct CloudDirectory: AWSService {
     public func getTypedLinkFacetInformation(
         name: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTypedLinkFacetInformationResponse {
         let input = GetTypedLinkFacetInformationRequest(
             name: name, 
@@ -1242,7 +1242,7 @@ public struct CloudDirectory: AWSService {
     /// Lists schema major versions applied to a directory. If SchemaArn is provided, lists the minor version.
     @Sendable
     @inlinable
-    public func listAppliedSchemaArns(_ input: ListAppliedSchemaArnsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppliedSchemaArnsResponse {
+    public func listAppliedSchemaArns(_ input: ListAppliedSchemaArnsRequest, logger: Logger = .current) async throws -> ListAppliedSchemaArnsResponse {
         try await self.client.execute(
             operation: "ListAppliedSchemaArns", 
             path: "/amazonclouddirectory/2017-01-11/schema/applied", 
@@ -1266,7 +1266,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         schemaArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppliedSchemaArnsResponse {
         let input = ListAppliedSchemaArnsRequest(
             directoryArn: directoryArn, 
@@ -1280,7 +1280,7 @@ public struct CloudDirectory: AWSService {
     /// Lists indices attached to the specified object.
     @Sendable
     @inlinable
-    public func listAttachedIndices(_ input: ListAttachedIndicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachedIndicesResponse {
+    public func listAttachedIndices(_ input: ListAttachedIndicesRequest, logger: Logger = .current) async throws -> ListAttachedIndicesResponse {
         try await self.client.execute(
             operation: "ListAttachedIndices", 
             path: "/amazonclouddirectory/2017-01-11/object/indices", 
@@ -1306,7 +1306,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         targetReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttachedIndicesResponse {
         let input = ListAttachedIndicesRequest(
             consistencyLevel: consistencyLevel, 
@@ -1321,7 +1321,7 @@ public struct CloudDirectory: AWSService {
     /// Retrieves each Amazon Resource Name (ARN) of schemas in the development state.
     @Sendable
     @inlinable
-    public func listDevelopmentSchemaArns(_ input: ListDevelopmentSchemaArnsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevelopmentSchemaArnsResponse {
+    public func listDevelopmentSchemaArns(_ input: ListDevelopmentSchemaArnsRequest, logger: Logger = .current) async throws -> ListDevelopmentSchemaArnsResponse {
         try await self.client.execute(
             operation: "ListDevelopmentSchemaArns", 
             path: "/amazonclouddirectory/2017-01-11/schema/development", 
@@ -1341,7 +1341,7 @@ public struct CloudDirectory: AWSService {
     public func listDevelopmentSchemaArns(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevelopmentSchemaArnsResponse {
         let input = ListDevelopmentSchemaArnsRequest(
             maxResults: maxResults, 
@@ -1353,7 +1353,7 @@ public struct CloudDirectory: AWSService {
     /// Lists directories created within an account.
     @Sendable
     @inlinable
-    public func listDirectories(_ input: ListDirectoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDirectoriesResponse {
+    public func listDirectories(_ input: ListDirectoriesRequest, logger: Logger = .current) async throws -> ListDirectoriesResponse {
         try await self.client.execute(
             operation: "ListDirectories", 
             path: "/amazonclouddirectory/2017-01-11/directory/list", 
@@ -1375,7 +1375,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         state: DirectoryState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDirectoriesResponse {
         let input = ListDirectoriesRequest(
             maxResults: maxResults, 
@@ -1388,7 +1388,7 @@ public struct CloudDirectory: AWSService {
     /// Retrieves attributes attached to the facet.
     @Sendable
     @inlinable
-    public func listFacetAttributes(_ input: ListFacetAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFacetAttributesResponse {
+    public func listFacetAttributes(_ input: ListFacetAttributesRequest, logger: Logger = .current) async throws -> ListFacetAttributesResponse {
         try await self.client.execute(
             operation: "ListFacetAttributes", 
             path: "/amazonclouddirectory/2017-01-11/facet/attributes", 
@@ -1412,7 +1412,7 @@ public struct CloudDirectory: AWSService {
         name: String,
         nextToken: String? = nil,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFacetAttributesResponse {
         let input = ListFacetAttributesRequest(
             maxResults: maxResults, 
@@ -1426,7 +1426,7 @@ public struct CloudDirectory: AWSService {
     /// Retrieves the names of facets that exist in a schema.
     @Sendable
     @inlinable
-    public func listFacetNames(_ input: ListFacetNamesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFacetNamesResponse {
+    public func listFacetNames(_ input: ListFacetNamesRequest, logger: Logger = .current) async throws -> ListFacetNamesResponse {
         try await self.client.execute(
             operation: "ListFacetNames", 
             path: "/amazonclouddirectory/2017-01-11/facet/list", 
@@ -1448,7 +1448,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFacetNamesResponse {
         let input = ListFacetNamesRequest(
             maxResults: maxResults, 
@@ -1461,7 +1461,7 @@ public struct CloudDirectory: AWSService {
     /// Returns a paginated list of all the incoming TypedLinkSpecifier information for an object. It also supports filtering by typed link facet and identity attributes. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func listIncomingTypedLinks(_ input: ListIncomingTypedLinksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIncomingTypedLinksResponse {
+    public func listIncomingTypedLinks(_ input: ListIncomingTypedLinksRequest, logger: Logger = .current) async throws -> ListIncomingTypedLinksResponse {
         try await self.client.execute(
             operation: "ListIncomingTypedLinks", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/incoming", 
@@ -1491,7 +1491,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIncomingTypedLinksResponse {
         let input = ListIncomingTypedLinksRequest(
             consistencyLevel: consistencyLevel, 
@@ -1508,7 +1508,7 @@ public struct CloudDirectory: AWSService {
     /// Lists objects attached to the specified index.
     @Sendable
     @inlinable
-    public func listIndex(_ input: ListIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIndexResponse {
+    public func listIndex(_ input: ListIndexRequest, logger: Logger = .current) async throws -> ListIndexResponse {
         try await self.client.execute(
             operation: "ListIndex", 
             path: "/amazonclouddirectory/2017-01-11/index/targets", 
@@ -1536,7 +1536,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         rangesOnIndexedValues: [ObjectAttributeRange]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIndexResponse {
         let input = ListIndexRequest(
             consistencyLevel: consistencyLevel, 
@@ -1552,7 +1552,7 @@ public struct CloudDirectory: AWSService {
     /// Lists the major version families of each managed schema. If a major version ARN is provided as SchemaArn, the minor version revisions in that family are listed instead.
     @Sendable
     @inlinable
-    public func listManagedSchemaArns(_ input: ListManagedSchemaArnsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedSchemaArnsResponse {
+    public func listManagedSchemaArns(_ input: ListManagedSchemaArnsRequest, logger: Logger = .current) async throws -> ListManagedSchemaArnsResponse {
         try await self.client.execute(
             operation: "ListManagedSchemaArns", 
             path: "/amazonclouddirectory/2017-01-11/schema/managed", 
@@ -1574,7 +1574,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         schemaArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedSchemaArnsResponse {
         let input = ListManagedSchemaArnsRequest(
             maxResults: maxResults, 
@@ -1587,7 +1587,7 @@ public struct CloudDirectory: AWSService {
     /// Lists all attributes that are associated with an object.
     @Sendable
     @inlinable
-    public func listObjectAttributes(_ input: ListObjectAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectAttributesResponse {
+    public func listObjectAttributes(_ input: ListObjectAttributesRequest, logger: Logger = .current) async throws -> ListObjectAttributesResponse {
         try await self.client.execute(
             operation: "ListObjectAttributes", 
             path: "/amazonclouddirectory/2017-01-11/object/attributes", 
@@ -1615,7 +1615,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectAttributesResponse {
         let input = ListObjectAttributesRequest(
             consistencyLevel: consistencyLevel, 
@@ -1631,7 +1631,7 @@ public struct CloudDirectory: AWSService {
     /// Returns a paginated list of child objects that are associated with a given object.
     @Sendable
     @inlinable
-    public func listObjectChildren(_ input: ListObjectChildrenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectChildrenResponse {
+    public func listObjectChildren(_ input: ListObjectChildrenRequest, logger: Logger = .current) async throws -> ListObjectChildrenResponse {
         try await self.client.execute(
             operation: "ListObjectChildren", 
             path: "/amazonclouddirectory/2017-01-11/object/children", 
@@ -1657,7 +1657,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectChildrenResponse {
         let input = ListObjectChildrenRequest(
             consistencyLevel: consistencyLevel, 
@@ -1672,7 +1672,7 @@ public struct CloudDirectory: AWSService {
     /// Retrieves all available parent paths for any object type such as node, leaf node, policy node, and index node objects. For more information about objects, see Directory Structure. Use this API to evaluate all parents for an object. The call returns all objects from the root of the directory up to the requested object. The API returns the number of paths based on user-defined MaxResults, in case there are multiple paths to the parent. The order of the paths and nodes returned is consistent among multiple API calls unless the objects are deleted or moved. Paths not leading to the directory root are ignored from the target object.
     @Sendable
     @inlinable
-    public func listObjectParentPaths(_ input: ListObjectParentPathsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectParentPathsResponse {
+    public func listObjectParentPaths(_ input: ListObjectParentPathsRequest, logger: Logger = .current) async throws -> ListObjectParentPathsResponse {
         try await self.client.execute(
             operation: "ListObjectParentPaths", 
             path: "/amazonclouddirectory/2017-01-11/object/parentpaths", 
@@ -1696,7 +1696,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectParentPathsResponse {
         let input = ListObjectParentPathsRequest(
             directoryArn: directoryArn, 
@@ -1710,7 +1710,7 @@ public struct CloudDirectory: AWSService {
     /// Lists parent objects that are associated with a given object in pagination fashion.
     @Sendable
     @inlinable
-    public func listObjectParents(_ input: ListObjectParentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectParentsResponse {
+    public func listObjectParents(_ input: ListObjectParentsRequest, logger: Logger = .current) async throws -> ListObjectParentsResponse {
         try await self.client.execute(
             operation: "ListObjectParents", 
             path: "/amazonclouddirectory/2017-01-11/object/parent", 
@@ -1738,7 +1738,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectParentsResponse {
         let input = ListObjectParentsRequest(
             consistencyLevel: consistencyLevel, 
@@ -1754,7 +1754,7 @@ public struct CloudDirectory: AWSService {
     /// Returns policies attached to an object in pagination fashion.
     @Sendable
     @inlinable
-    public func listObjectPolicies(_ input: ListObjectPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectPoliciesResponse {
+    public func listObjectPolicies(_ input: ListObjectPoliciesRequest, logger: Logger = .current) async throws -> ListObjectPoliciesResponse {
         try await self.client.execute(
             operation: "ListObjectPolicies", 
             path: "/amazonclouddirectory/2017-01-11/object/policy", 
@@ -1780,7 +1780,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectPoliciesResponse {
         let input = ListObjectPoliciesRequest(
             consistencyLevel: consistencyLevel, 
@@ -1795,7 +1795,7 @@ public struct CloudDirectory: AWSService {
     /// Returns a paginated list of all the outgoing TypedLinkSpecifier information for an object. It also supports filtering by typed link facet and identity attributes. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func listOutgoingTypedLinks(_ input: ListOutgoingTypedLinksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOutgoingTypedLinksResponse {
+    public func listOutgoingTypedLinks(_ input: ListOutgoingTypedLinksRequest, logger: Logger = .current) async throws -> ListOutgoingTypedLinksResponse {
         try await self.client.execute(
             operation: "ListOutgoingTypedLinks", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/outgoing", 
@@ -1825,7 +1825,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOutgoingTypedLinksResponse {
         let input = ListOutgoingTypedLinksRequest(
             consistencyLevel: consistencyLevel, 
@@ -1842,7 +1842,7 @@ public struct CloudDirectory: AWSService {
     /// Returns all of the ObjectIdentifiers to which a given policy is attached.
     @Sendable
     @inlinable
-    public func listPolicyAttachments(_ input: ListPolicyAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyAttachmentsResponse {
+    public func listPolicyAttachments(_ input: ListPolicyAttachmentsRequest, logger: Logger = .current) async throws -> ListPolicyAttachmentsResponse {
         try await self.client.execute(
             operation: "ListPolicyAttachments", 
             path: "/amazonclouddirectory/2017-01-11/policy/attachment", 
@@ -1868,7 +1868,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyAttachmentsResponse {
         let input = ListPolicyAttachmentsRequest(
             consistencyLevel: consistencyLevel, 
@@ -1883,7 +1883,7 @@ public struct CloudDirectory: AWSService {
     /// Lists the major version families of each published schema. If a major version ARN is provided as SchemaArn, the minor version revisions in that family are listed instead.
     @Sendable
     @inlinable
-    public func listPublishedSchemaArns(_ input: ListPublishedSchemaArnsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPublishedSchemaArnsResponse {
+    public func listPublishedSchemaArns(_ input: ListPublishedSchemaArnsRequest, logger: Logger = .current) async throws -> ListPublishedSchemaArnsResponse {
         try await self.client.execute(
             operation: "ListPublishedSchemaArns", 
             path: "/amazonclouddirectory/2017-01-11/schema/published", 
@@ -1905,7 +1905,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         schemaArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPublishedSchemaArnsResponse {
         let input = ListPublishedSchemaArnsRequest(
             maxResults: maxResults, 
@@ -1918,7 +1918,7 @@ public struct CloudDirectory: AWSService {
     /// Returns tags for a resource. Tagging is currently supported only for directories with a limit of 50 tags per directory. All 50 tags are returned for a given directory with this API call.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/amazonclouddirectory/2017-01-11/tags", 
@@ -1940,7 +1940,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -1953,7 +1953,7 @@ public struct CloudDirectory: AWSService {
     /// Returns a paginated list of all attribute definitions for a particular TypedLinkFacet. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func listTypedLinkFacetAttributes(_ input: ListTypedLinkFacetAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTypedLinkFacetAttributesResponse {
+    public func listTypedLinkFacetAttributes(_ input: ListTypedLinkFacetAttributesRequest, logger: Logger = .current) async throws -> ListTypedLinkFacetAttributesResponse {
         try await self.client.execute(
             operation: "ListTypedLinkFacetAttributes", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/facet/attributes", 
@@ -1977,7 +1977,7 @@ public struct CloudDirectory: AWSService {
         name: String,
         nextToken: String? = nil,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTypedLinkFacetAttributesResponse {
         let input = ListTypedLinkFacetAttributesRequest(
             maxResults: maxResults, 
@@ -1991,7 +1991,7 @@ public struct CloudDirectory: AWSService {
     /// Returns a paginated list of TypedLink facet names for a particular schema. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func listTypedLinkFacetNames(_ input: ListTypedLinkFacetNamesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTypedLinkFacetNamesResponse {
+    public func listTypedLinkFacetNames(_ input: ListTypedLinkFacetNamesRequest, logger: Logger = .current) async throws -> ListTypedLinkFacetNamesResponse {
         try await self.client.execute(
             operation: "ListTypedLinkFacetNames", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/facet/list", 
@@ -2013,7 +2013,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTypedLinkFacetNamesResponse {
         let input = ListTypedLinkFacetNamesRequest(
             maxResults: maxResults, 
@@ -2026,7 +2026,7 @@ public struct CloudDirectory: AWSService {
     /// Lists all policies from the root of the Directory to the object specified. If there are no policies present, an empty list is returned. If policies are present, and if some objects don't have the policies attached, it returns the ObjectIdentifier for such objects. If policies are present, it returns ObjectIdentifier, policyId, and policyType. Paths that don't lead to the root from the target object are ignored. For more information, see Policies.
     @Sendable
     @inlinable
-    public func lookupPolicy(_ input: LookupPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LookupPolicyResponse {
+    public func lookupPolicy(_ input: LookupPolicyRequest, logger: Logger = .current) async throws -> LookupPolicyResponse {
         try await self.client.execute(
             operation: "LookupPolicy", 
             path: "/amazonclouddirectory/2017-01-11/policy/lookup", 
@@ -2050,7 +2050,7 @@ public struct CloudDirectory: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LookupPolicyResponse {
         let input = LookupPolicyRequest(
             directoryArn: directoryArn, 
@@ -2064,7 +2064,7 @@ public struct CloudDirectory: AWSService {
     /// Publishes a development schema with a major version and a recommended minor version.
     @Sendable
     @inlinable
-    public func publishSchema(_ input: PublishSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishSchemaResponse {
+    public func publishSchema(_ input: PublishSchemaRequest, logger: Logger = .current) async throws -> PublishSchemaResponse {
         try await self.client.execute(
             operation: "PublishSchema", 
             path: "/amazonclouddirectory/2017-01-11/schema/publish", 
@@ -2088,7 +2088,7 @@ public struct CloudDirectory: AWSService {
         minorVersion: String? = nil,
         name: String? = nil,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishSchemaResponse {
         let input = PublishSchemaRequest(
             developmentSchemaArn: developmentSchemaArn, 
@@ -2102,7 +2102,7 @@ public struct CloudDirectory: AWSService {
     /// Allows a schema to be updated using JSON upload. Only available for development schemas. See JSON Schema Format for more information.
     @Sendable
     @inlinable
-    public func putSchemaFromJson(_ input: PutSchemaFromJsonRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSchemaFromJsonResponse {
+    public func putSchemaFromJson(_ input: PutSchemaFromJsonRequest, logger: Logger = .current) async throws -> PutSchemaFromJsonResponse {
         try await self.client.execute(
             operation: "PutSchemaFromJson", 
             path: "/amazonclouddirectory/2017-01-11/schema/json", 
@@ -2122,7 +2122,7 @@ public struct CloudDirectory: AWSService {
     public func putSchemaFromJson(
         document: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSchemaFromJsonResponse {
         let input = PutSchemaFromJsonRequest(
             document: document, 
@@ -2134,7 +2134,7 @@ public struct CloudDirectory: AWSService {
     /// Removes the specified facet from the specified object.
     @Sendable
     @inlinable
-    public func removeFacetFromObject(_ input: RemoveFacetFromObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveFacetFromObjectResponse {
+    public func removeFacetFromObject(_ input: RemoveFacetFromObjectRequest, logger: Logger = .current) async throws -> RemoveFacetFromObjectResponse {
         try await self.client.execute(
             operation: "RemoveFacetFromObject", 
             path: "/amazonclouddirectory/2017-01-11/object/facets/delete", 
@@ -2156,7 +2156,7 @@ public struct CloudDirectory: AWSService {
         directoryArn: String,
         objectReference: ObjectReference,
         schemaFacet: SchemaFacet,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveFacetFromObjectResponse {
         let input = RemoveFacetFromObjectRequest(
             directoryArn: directoryArn, 
@@ -2169,7 +2169,7 @@ public struct CloudDirectory: AWSService {
     /// An API operation for adding tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/amazonclouddirectory/2017-01-11/tags/add", 
@@ -2189,7 +2189,7 @@ public struct CloudDirectory: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2201,7 +2201,7 @@ public struct CloudDirectory: AWSService {
     /// An API operation for removing tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/amazonclouddirectory/2017-01-11/tags/remove", 
@@ -2221,7 +2221,7 @@ public struct CloudDirectory: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2233,7 +2233,7 @@ public struct CloudDirectory: AWSService {
     /// Does the following:   Adds new Attributes, Rules, or ObjectTypes.   Updates existing Attributes, Rules, or ObjectTypes.   Deletes existing Attributes, Rules, or ObjectTypes.
     @Sendable
     @inlinable
-    public func updateFacet(_ input: UpdateFacetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFacetResponse {
+    public func updateFacet(_ input: UpdateFacetRequest, logger: Logger = .current) async throws -> UpdateFacetResponse {
         try await self.client.execute(
             operation: "UpdateFacet", 
             path: "/amazonclouddirectory/2017-01-11/facet", 
@@ -2257,7 +2257,7 @@ public struct CloudDirectory: AWSService {
         name: String,
         objectType: ObjectType? = nil,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFacetResponse {
         let input = UpdateFacetRequest(
             attributeUpdates: attributeUpdates, 
@@ -2271,7 +2271,7 @@ public struct CloudDirectory: AWSService {
     /// Updates a given typed link’s attributes. Attributes to be updated must not contribute to the typed link’s identity, as defined by its IdentityAttributeOrder.
     @Sendable
     @inlinable
-    public func updateLinkAttributes(_ input: UpdateLinkAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLinkAttributesResponse {
+    public func updateLinkAttributes(_ input: UpdateLinkAttributesRequest, logger: Logger = .current) async throws -> UpdateLinkAttributesResponse {
         try await self.client.execute(
             operation: "UpdateLinkAttributes", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/attributes/update", 
@@ -2293,7 +2293,7 @@ public struct CloudDirectory: AWSService {
         attributeUpdates: [LinkAttributeUpdate],
         directoryArn: String,
         typedLinkSpecifier: TypedLinkSpecifier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLinkAttributesResponse {
         let input = UpdateLinkAttributesRequest(
             attributeUpdates: attributeUpdates, 
@@ -2306,7 +2306,7 @@ public struct CloudDirectory: AWSService {
     /// Updates a given object's attributes.
     @Sendable
     @inlinable
-    public func updateObjectAttributes(_ input: UpdateObjectAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateObjectAttributesResponse {
+    public func updateObjectAttributes(_ input: UpdateObjectAttributesRequest, logger: Logger = .current) async throws -> UpdateObjectAttributesResponse {
         try await self.client.execute(
             operation: "UpdateObjectAttributes", 
             path: "/amazonclouddirectory/2017-01-11/object/update", 
@@ -2328,7 +2328,7 @@ public struct CloudDirectory: AWSService {
         attributeUpdates: [ObjectAttributeUpdate],
         directoryArn: String,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateObjectAttributesResponse {
         let input = UpdateObjectAttributesRequest(
             attributeUpdates: attributeUpdates, 
@@ -2341,7 +2341,7 @@ public struct CloudDirectory: AWSService {
     /// Updates the schema name with a new name. Only development schema names can be updated.
     @Sendable
     @inlinable
-    public func updateSchema(_ input: UpdateSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSchemaResponse {
+    public func updateSchema(_ input: UpdateSchemaRequest, logger: Logger = .current) async throws -> UpdateSchemaResponse {
         try await self.client.execute(
             operation: "UpdateSchema", 
             path: "/amazonclouddirectory/2017-01-11/schema/update", 
@@ -2361,7 +2361,7 @@ public struct CloudDirectory: AWSService {
     public func updateSchema(
         name: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSchemaResponse {
         let input = UpdateSchemaRequest(
             name: name, 
@@ -2373,7 +2373,7 @@ public struct CloudDirectory: AWSService {
     /// Updates a TypedLinkFacet. For more information, see Typed Links.
     @Sendable
     @inlinable
-    public func updateTypedLinkFacet(_ input: UpdateTypedLinkFacetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTypedLinkFacetResponse {
+    public func updateTypedLinkFacet(_ input: UpdateTypedLinkFacetRequest, logger: Logger = .current) async throws -> UpdateTypedLinkFacetResponse {
         try await self.client.execute(
             operation: "UpdateTypedLinkFacet", 
             path: "/amazonclouddirectory/2017-01-11/typedlink/facet", 
@@ -2397,7 +2397,7 @@ public struct CloudDirectory: AWSService {
         identityAttributeOrder: [String],
         name: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTypedLinkFacetResponse {
         let input = UpdateTypedLinkFacetRequest(
             attributeUpdates: attributeUpdates, 
@@ -2411,7 +2411,7 @@ public struct CloudDirectory: AWSService {
     /// Upgrades a single directory in-place using the PublishedSchemaArn with schema updates found in MinorVersion. Backwards-compatible minor version upgrades are instantaneously available for readers on all objects in the directory. Note: This is a synchronous API call and upgrades only one schema on a given directory per call. To upgrade multiple directories from one schema, you would need to call this API on each directory.
     @Sendable
     @inlinable
-    public func upgradeAppliedSchema(_ input: UpgradeAppliedSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpgradeAppliedSchemaResponse {
+    public func upgradeAppliedSchema(_ input: UpgradeAppliedSchemaRequest, logger: Logger = .current) async throws -> UpgradeAppliedSchemaResponse {
         try await self.client.execute(
             operation: "UpgradeAppliedSchema", 
             path: "/amazonclouddirectory/2017-01-11/schema/upgradeapplied", 
@@ -2433,7 +2433,7 @@ public struct CloudDirectory: AWSService {
         directoryArn: String,
         dryRun: Bool? = nil,
         publishedSchemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpgradeAppliedSchemaResponse {
         let input = UpgradeAppliedSchemaRequest(
             directoryArn: directoryArn, 
@@ -2446,7 +2446,7 @@ public struct CloudDirectory: AWSService {
     /// Upgrades a published schema under a new minor version revision using the current contents of DevelopmentSchemaArn.
     @Sendable
     @inlinable
-    public func upgradePublishedSchema(_ input: UpgradePublishedSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpgradePublishedSchemaResponse {
+    public func upgradePublishedSchema(_ input: UpgradePublishedSchemaRequest, logger: Logger = .current) async throws -> UpgradePublishedSchemaResponse {
         try await self.client.execute(
             operation: "UpgradePublishedSchema", 
             path: "/amazonclouddirectory/2017-01-11/schema/upgradepublished", 
@@ -2470,7 +2470,7 @@ public struct CloudDirectory: AWSService {
         dryRun: Bool? = nil,
         minorVersion: String,
         publishedSchemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpgradePublishedSchemaResponse {
         let input = UpgradePublishedSchemaRequest(
             developmentSchemaArn: developmentSchemaArn, 
@@ -2503,7 +2503,7 @@ extension CloudDirectory {
     @inlinable
     public func listAppliedSchemaArnsPaginator(
         _ input: ListAppliedSchemaArnsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppliedSchemaArnsRequest, ListAppliedSchemaArnsResponse> {
         return .init(
             input: input,
@@ -2525,7 +2525,7 @@ extension CloudDirectory {
         directoryArn: String,
         maxResults: Int? = nil,
         schemaArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppliedSchemaArnsRequest, ListAppliedSchemaArnsResponse> {
         let input = ListAppliedSchemaArnsRequest(
             directoryArn: directoryArn, 
@@ -2543,7 +2543,7 @@ extension CloudDirectory {
     @inlinable
     public func listAttachedIndicesPaginator(
         _ input: ListAttachedIndicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttachedIndicesRequest, ListAttachedIndicesResponse> {
         return .init(
             input: input,
@@ -2567,7 +2567,7 @@ extension CloudDirectory {
         directoryArn: String,
         maxResults: Int? = nil,
         targetReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttachedIndicesRequest, ListAttachedIndicesResponse> {
         let input = ListAttachedIndicesRequest(
             consistencyLevel: consistencyLevel, 
@@ -2586,7 +2586,7 @@ extension CloudDirectory {
     @inlinable
     public func listDevelopmentSchemaArnsPaginator(
         _ input: ListDevelopmentSchemaArnsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevelopmentSchemaArnsRequest, ListDevelopmentSchemaArnsResponse> {
         return .init(
             input: input,
@@ -2604,7 +2604,7 @@ extension CloudDirectory {
     @inlinable
     public func listDevelopmentSchemaArnsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevelopmentSchemaArnsRequest, ListDevelopmentSchemaArnsResponse> {
         let input = ListDevelopmentSchemaArnsRequest(
             maxResults: maxResults
@@ -2620,7 +2620,7 @@ extension CloudDirectory {
     @inlinable
     public func listDirectoriesPaginator(
         _ input: ListDirectoriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDirectoriesRequest, ListDirectoriesResponse> {
         return .init(
             input: input,
@@ -2640,7 +2640,7 @@ extension CloudDirectory {
     public func listDirectoriesPaginator(
         maxResults: Int? = nil,
         state: DirectoryState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDirectoriesRequest, ListDirectoriesResponse> {
         let input = ListDirectoriesRequest(
             maxResults: maxResults, 
@@ -2657,7 +2657,7 @@ extension CloudDirectory {
     @inlinable
     public func listFacetAttributesPaginator(
         _ input: ListFacetAttributesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFacetAttributesRequest, ListFacetAttributesResponse> {
         return .init(
             input: input,
@@ -2679,7 +2679,7 @@ extension CloudDirectory {
         maxResults: Int? = nil,
         name: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFacetAttributesRequest, ListFacetAttributesResponse> {
         let input = ListFacetAttributesRequest(
             maxResults: maxResults, 
@@ -2697,7 +2697,7 @@ extension CloudDirectory {
     @inlinable
     public func listFacetNamesPaginator(
         _ input: ListFacetNamesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFacetNamesRequest, ListFacetNamesResponse> {
         return .init(
             input: input,
@@ -2717,7 +2717,7 @@ extension CloudDirectory {
     public func listFacetNamesPaginator(
         maxResults: Int? = nil,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFacetNamesRequest, ListFacetNamesResponse> {
         let input = ListFacetNamesRequest(
             maxResults: maxResults, 
@@ -2734,7 +2734,7 @@ extension CloudDirectory {
     @inlinable
     public func listIndexPaginator(
         _ input: ListIndexRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIndexRequest, ListIndexResponse> {
         return .init(
             input: input,
@@ -2760,7 +2760,7 @@ extension CloudDirectory {
         indexReference: ObjectReference,
         maxResults: Int? = nil,
         rangesOnIndexedValues: [ObjectAttributeRange]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIndexRequest, ListIndexResponse> {
         let input = ListIndexRequest(
             consistencyLevel: consistencyLevel, 
@@ -2780,7 +2780,7 @@ extension CloudDirectory {
     @inlinable
     public func listManagedSchemaArnsPaginator(
         _ input: ListManagedSchemaArnsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedSchemaArnsRequest, ListManagedSchemaArnsResponse> {
         return .init(
             input: input,
@@ -2800,7 +2800,7 @@ extension CloudDirectory {
     public func listManagedSchemaArnsPaginator(
         maxResults: Int? = nil,
         schemaArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedSchemaArnsRequest, ListManagedSchemaArnsResponse> {
         let input = ListManagedSchemaArnsRequest(
             maxResults: maxResults, 
@@ -2817,7 +2817,7 @@ extension CloudDirectory {
     @inlinable
     public func listObjectAttributesPaginator(
         _ input: ListObjectAttributesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObjectAttributesRequest, ListObjectAttributesResponse> {
         return .init(
             input: input,
@@ -2843,7 +2843,7 @@ extension CloudDirectory {
         facetFilter: SchemaFacet? = nil,
         maxResults: Int? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObjectAttributesRequest, ListObjectAttributesResponse> {
         let input = ListObjectAttributesRequest(
             consistencyLevel: consistencyLevel, 
@@ -2863,7 +2863,7 @@ extension CloudDirectory {
     @inlinable
     public func listObjectChildrenPaginator(
         _ input: ListObjectChildrenRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObjectChildrenRequest, ListObjectChildrenResponse> {
         return .init(
             input: input,
@@ -2887,7 +2887,7 @@ extension CloudDirectory {
         directoryArn: String,
         maxResults: Int? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObjectChildrenRequest, ListObjectChildrenResponse> {
         let input = ListObjectChildrenRequest(
             consistencyLevel: consistencyLevel, 
@@ -2906,7 +2906,7 @@ extension CloudDirectory {
     @inlinable
     public func listObjectParentPathsPaginator(
         _ input: ListObjectParentPathsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObjectParentPathsRequest, ListObjectParentPathsResponse> {
         return .init(
             input: input,
@@ -2928,7 +2928,7 @@ extension CloudDirectory {
         directoryArn: String,
         maxResults: Int? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObjectParentPathsRequest, ListObjectParentPathsResponse> {
         let input = ListObjectParentPathsRequest(
             directoryArn: directoryArn, 
@@ -2946,7 +2946,7 @@ extension CloudDirectory {
     @inlinable
     public func listObjectParentsPaginator(
         _ input: ListObjectParentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObjectParentsRequest, ListObjectParentsResponse> {
         return .init(
             input: input,
@@ -2972,7 +2972,7 @@ extension CloudDirectory {
         includeAllLinksToEachParent: Bool? = nil,
         maxResults: Int? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObjectParentsRequest, ListObjectParentsResponse> {
         let input = ListObjectParentsRequest(
             consistencyLevel: consistencyLevel, 
@@ -2992,7 +2992,7 @@ extension CloudDirectory {
     @inlinable
     public func listObjectPoliciesPaginator(
         _ input: ListObjectPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObjectPoliciesRequest, ListObjectPoliciesResponse> {
         return .init(
             input: input,
@@ -3016,7 +3016,7 @@ extension CloudDirectory {
         directoryArn: String,
         maxResults: Int? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObjectPoliciesRequest, ListObjectPoliciesResponse> {
         let input = ListObjectPoliciesRequest(
             consistencyLevel: consistencyLevel, 
@@ -3035,7 +3035,7 @@ extension CloudDirectory {
     @inlinable
     public func listPolicyAttachmentsPaginator(
         _ input: ListPolicyAttachmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyAttachmentsRequest, ListPolicyAttachmentsResponse> {
         return .init(
             input: input,
@@ -3059,7 +3059,7 @@ extension CloudDirectory {
         directoryArn: String,
         maxResults: Int? = nil,
         policyReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyAttachmentsRequest, ListPolicyAttachmentsResponse> {
         let input = ListPolicyAttachmentsRequest(
             consistencyLevel: consistencyLevel, 
@@ -3078,7 +3078,7 @@ extension CloudDirectory {
     @inlinable
     public func listPublishedSchemaArnsPaginator(
         _ input: ListPublishedSchemaArnsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPublishedSchemaArnsRequest, ListPublishedSchemaArnsResponse> {
         return .init(
             input: input,
@@ -3098,7 +3098,7 @@ extension CloudDirectory {
     public func listPublishedSchemaArnsPaginator(
         maxResults: Int? = nil,
         schemaArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPublishedSchemaArnsRequest, ListPublishedSchemaArnsResponse> {
         let input = ListPublishedSchemaArnsRequest(
             maxResults: maxResults, 
@@ -3115,7 +3115,7 @@ extension CloudDirectory {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -3135,7 +3135,7 @@ extension CloudDirectory {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -3152,7 +3152,7 @@ extension CloudDirectory {
     @inlinable
     public func listTypedLinkFacetAttributesPaginator(
         _ input: ListTypedLinkFacetAttributesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTypedLinkFacetAttributesRequest, ListTypedLinkFacetAttributesResponse> {
         return .init(
             input: input,
@@ -3174,7 +3174,7 @@ extension CloudDirectory {
         maxResults: Int? = nil,
         name: String,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTypedLinkFacetAttributesRequest, ListTypedLinkFacetAttributesResponse> {
         let input = ListTypedLinkFacetAttributesRequest(
             maxResults: maxResults, 
@@ -3192,7 +3192,7 @@ extension CloudDirectory {
     @inlinable
     public func listTypedLinkFacetNamesPaginator(
         _ input: ListTypedLinkFacetNamesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTypedLinkFacetNamesRequest, ListTypedLinkFacetNamesResponse> {
         return .init(
             input: input,
@@ -3212,7 +3212,7 @@ extension CloudDirectory {
     public func listTypedLinkFacetNamesPaginator(
         maxResults: Int? = nil,
         schemaArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTypedLinkFacetNamesRequest, ListTypedLinkFacetNamesResponse> {
         let input = ListTypedLinkFacetNamesRequest(
             maxResults: maxResults, 
@@ -3229,7 +3229,7 @@ extension CloudDirectory {
     @inlinable
     public func lookupPolicyPaginator(
         _ input: LookupPolicyRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<LookupPolicyRequest, LookupPolicyResponse> {
         return .init(
             input: input,
@@ -3251,7 +3251,7 @@ extension CloudDirectory {
         directoryArn: String,
         maxResults: Int? = nil,
         objectReference: ObjectReference,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<LookupPolicyRequest, LookupPolicyResponse> {
         let input = LookupPolicyRequest(
             directoryArn: directoryArn, 

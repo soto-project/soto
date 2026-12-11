@@ -130,7 +130,7 @@ public struct Imagebuilder: AWSService {
     /// 			created, such as AMIs and snapshots, aren't removed.
     @Sendable
     @inlinable
-    public func cancelImageCreation(_ input: CancelImageCreationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelImageCreationResponse {
+    public func cancelImageCreation(_ input: CancelImageCreationRequest, logger: Logger = .current) async throws -> CancelImageCreationResponse {
         try await self.client.execute(
             operation: "CancelImageCreation", 
             path: "/CancelImageCreation", 
@@ -154,7 +154,7 @@ public struct Imagebuilder: AWSService {
     public func cancelImageCreation(
         clientToken: String = CancelImageCreationRequest.idempotencyToken(),
         imageBuildVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelImageCreationResponse {
         let input = CancelImageCreationRequest(
             clientToken: clientToken, 
@@ -170,7 +170,7 @@ public struct Imagebuilder: AWSService {
     /// 			completed lifecycle actions.
     @Sendable
     @inlinable
-    public func cancelLifecycleExecution(_ input: CancelLifecycleExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelLifecycleExecutionResponse {
+    public func cancelLifecycleExecution(_ input: CancelLifecycleExecutionRequest, logger: Logger = .current) async throws -> CancelLifecycleExecutionResponse {
         try await self.client.execute(
             operation: "CancelLifecycleExecution", 
             path: "/CancelLifecycleExecution", 
@@ -194,7 +194,7 @@ public struct Imagebuilder: AWSService {
     public func cancelLifecycleExecution(
         clientToken: String = CancelLifecycleExecutionRequest.idempotencyToken(),
         lifecycleExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelLifecycleExecutionResponse {
         let input = CancelLifecycleExecutionRequest(
             clientToken: clientToken, 
@@ -211,7 +211,7 @@ public struct Imagebuilder: AWSService {
     /// 			TEST. Otherwise, the component type is BUILD.
     @Sendable
     @inlinable
-    public func createComponent(_ input: CreateComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComponentResponse {
+    public func createComponent(_ input: CreateComponentRequest, logger: Logger = .current) async throws -> CreateComponentResponse {
         try await self.client.execute(
             operation: "CreateComponent", 
             path: "/CreateComponent", 
@@ -256,7 +256,7 @@ public struct Imagebuilder: AWSService {
         supportedOsVersions: [String]? = nil,
         tags: [String: String]? = nil,
         uri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComponentResponse {
         let input = CreateComponentRequest(
             changeDescription: changeDescription, 
@@ -279,7 +279,7 @@ public struct Imagebuilder: AWSService {
     /// 			tested, and assessed.
     @Sendable
     @inlinable
-    public func createContainerRecipe(_ input: CreateContainerRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContainerRecipeResponse {
+    public func createContainerRecipe(_ input: CreateContainerRecipeRequest, logger: Logger = .current) async throws -> CreateContainerRecipeResponse {
         try await self.client.execute(
             operation: "CreateContainerRecipe", 
             path: "/CreateContainerRecipe", 
@@ -330,7 +330,7 @@ public struct Imagebuilder: AWSService {
         tags: [String: String]? = nil,
         targetRepository: TargetContainerRepository,
         workingDirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContainerRecipeResponse {
         let input = CreateContainerRecipeRequest(
             clientToken: clientToken, 
@@ -359,7 +359,7 @@ public struct Imagebuilder: AWSService {
     /// 			accounts, and settings for each Region.
     @Sendable
     @inlinable
-    public func createDistributionConfiguration(_ input: CreateDistributionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDistributionConfigurationResponse {
+    public func createDistributionConfiguration(_ input: CreateDistributionConfigurationRequest, logger: Logger = .current) async throws -> CreateDistributionConfigurationResponse {
         try await self.client.execute(
             operation: "CreateDistributionConfiguration", 
             path: "/CreateDistributionConfiguration", 
@@ -389,7 +389,7 @@ public struct Imagebuilder: AWSService {
         dryRun: Bool? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDistributionConfigurationResponse {
         let input = CreateDistributionConfigurationRequest(
             clientToken: clientToken, 
@@ -409,7 +409,7 @@ public struct Imagebuilder: AWSService {
     /// 			GetImage and check the image status.
     @Sendable
     @inlinable
-    public func createImage(_ input: CreateImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImageResponse {
+    public func createImage(_ input: CreateImageRequest, logger: Logger = .current) async throws -> CreateImageResponse {
         try await self.client.execute(
             operation: "CreateImage", 
             path: "/CreateImage", 
@@ -453,7 +453,7 @@ public struct Imagebuilder: AWSService {
         loggingConfiguration: ImageLoggingConfiguration? = nil,
         tags: [String: String]? = nil,
         workflows: [WorkflowConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImageResponse {
         let input = CreateImageRequest(
             clientToken: clientToken, 
@@ -478,7 +478,7 @@ public struct Imagebuilder: AWSService {
     /// 			imageRecipeArn.
     @Sendable
     @inlinable
-    public func createImagePipeline(_ input: CreateImagePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImagePipelineResponse {
+    public func createImagePipeline(_ input: CreateImagePipelineRequest, logger: Logger = .current) async throws -> CreateImagePipelineResponse {
         try await self.client.execute(
             operation: "CreateImagePipeline", 
             path: "/CreateImagePipeline", 
@@ -533,7 +533,7 @@ public struct Imagebuilder: AWSService {
         status: PipelineStatus? = nil,
         tags: [String: String]? = nil,
         workflows: [WorkflowConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImagePipelineResponse {
         let input = CreateImagePipelineRequest(
             clientToken: clientToken, 
@@ -562,7 +562,7 @@ public struct Imagebuilder: AWSService {
     /// 			and assessed.
     @Sendable
     @inlinable
-    public func createImageRecipe(_ input: CreateImageRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImageRecipeResponse {
+    public func createImageRecipe(_ input: CreateImageRecipeRequest, logger: Logger = .current) async throws -> CreateImageRecipeResponse {
         try await self.client.execute(
             operation: "CreateImageRecipe", 
             path: "/CreateImageRecipe", 
@@ -605,7 +605,7 @@ public struct Imagebuilder: AWSService {
         semanticVersion: String,
         tags: [String: String]? = nil,
         workingDirectory: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImageRecipeResponse {
         let input = CreateImageRecipeRequest(
             additionalInstanceConfiguration: additionalInstanceConfiguration, 
@@ -629,7 +629,7 @@ public struct Imagebuilder: AWSService {
     /// 			the environment in which your image will be built and tested.
     @Sendable
     @inlinable
-    public func createInfrastructureConfiguration(_ input: CreateInfrastructureConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInfrastructureConfigurationResponse {
+    public func createInfrastructureConfiguration(_ input: CreateInfrastructureConfigurationRequest, logger: Logger = .current) async throws -> CreateInfrastructureConfigurationResponse {
         try await self.client.execute(
             operation: "CreateInfrastructureConfiguration", 
             path: "/CreateInfrastructureConfiguration", 
@@ -678,7 +678,7 @@ public struct Imagebuilder: AWSService {
         subnetId: String? = nil,
         tags: [String: String]? = nil,
         terminateInstanceOnFailure: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInfrastructureConfigurationResponse {
         let input = CreateInfrastructureConfigurationRequest(
             clientToken: clientToken, 
@@ -704,7 +704,7 @@ public struct Imagebuilder: AWSService {
     /// Creates a lifecycle policy resource.
     @Sendable
     @inlinable
-    public func createLifecyclePolicy(_ input: CreateLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLifecyclePolicyResponse {
+    public func createLifecyclePolicy(_ input: CreateLifecyclePolicyRequest, logger: Logger = .current) async throws -> CreateLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "CreateLifecyclePolicy", 
             path: "/CreateLifecyclePolicy", 
@@ -740,7 +740,7 @@ public struct Imagebuilder: AWSService {
         resourceType: LifecyclePolicyResourceType,
         status: LifecyclePolicyStatus? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLifecyclePolicyResponse {
         let input = CreateLifecyclePolicyRequest(
             clientToken: clientToken, 
@@ -764,7 +764,7 @@ public struct Imagebuilder: AWSService {
     /// 			fails because that workflow configuration already exists.
     @Sendable
     @inlinable
-    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowResponse {
+    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = .current) async throws -> CreateWorkflowResponse {
         try await self.client.execute(
             operation: "CreateWorkflow", 
             path: "/CreateWorkflow", 
@@ -806,7 +806,7 @@ public struct Imagebuilder: AWSService {
         tags: [String: String]? = nil,
         type: WorkflowType,
         uri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowResponse {
         let input = CreateWorkflowRequest(
             changeDescription: changeDescription, 
@@ -830,7 +830,7 @@ public struct Imagebuilder: AWSService {
     /// 			build version is shared with other accounts.
     @Sendable
     @inlinable
-    public func deleteComponent(_ input: DeleteComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteComponentResponse {
+    public func deleteComponent(_ input: DeleteComponentRequest, logger: Logger = .current) async throws -> DeleteComponentResponse {
         try await self.client.execute(
             operation: "DeleteComponent", 
             path: "/DeleteComponent", 
@@ -851,7 +851,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func deleteComponent(
         componentBuildVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteComponentResponse {
         let input = DeleteComponentRequest(
             componentBuildVersionArn: componentBuildVersionArn
@@ -864,7 +864,7 @@ public struct Imagebuilder: AWSService {
     /// 			accounts, or if an image pipeline references it.
     @Sendable
     @inlinable
-    public func deleteContainerRecipe(_ input: DeleteContainerRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContainerRecipeResponse {
+    public func deleteContainerRecipe(_ input: DeleteContainerRecipeRequest, logger: Logger = .current) async throws -> DeleteContainerRecipeResponse {
         try await self.client.execute(
             operation: "DeleteContainerRecipe", 
             path: "/DeleteContainerRecipe", 
@@ -884,7 +884,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func deleteContainerRecipe(
         containerRecipeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContainerRecipeResponse {
         let input = DeleteContainerRecipeRequest(
             containerRecipeArn: containerRecipeArn
@@ -898,7 +898,7 @@ public struct Imagebuilder: AWSService {
     /// 			pipelines first.
     @Sendable
     @inlinable
-    public func deleteDistributionConfiguration(_ input: DeleteDistributionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDistributionConfigurationResponse {
+    public func deleteDistributionConfiguration(_ input: DeleteDistributionConfigurationRequest, logger: Logger = .current) async throws -> DeleteDistributionConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteDistributionConfiguration", 
             path: "/DeleteDistributionConfiguration", 
@@ -919,7 +919,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func deleteDistributionConfiguration(
         distributionConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDistributionConfigurationResponse {
         let input = DeleteDistributionConfigurationRequest(
             distributionConfigurationArn: distributionConfigurationArn
@@ -939,7 +939,7 @@ public struct Imagebuilder: AWSService {
     /// 						an image in the Amazon ECR User Guide.
     @Sendable
     @inlinable
-    public func deleteImage(_ input: DeleteImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImageResponse {
+    public func deleteImage(_ input: DeleteImageRequest, logger: Logger = .current) async throws -> DeleteImageResponse {
         try await self.client.execute(
             operation: "DeleteImage", 
             path: "/DeleteImage", 
@@ -966,7 +966,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func deleteImage(
         imageBuildVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImageResponse {
         let input = DeleteImageRequest(
             imageBuildVersionArn: imageBuildVersionArn
@@ -980,7 +980,7 @@ public struct Imagebuilder: AWSService {
     /// 			build continues independently.
     @Sendable
     @inlinable
-    public func deleteImagePipeline(_ input: DeleteImagePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImagePipelineResponse {
+    public func deleteImagePipeline(_ input: DeleteImagePipelineRequest, logger: Logger = .current) async throws -> DeleteImagePipelineResponse {
         try await self.client.execute(
             operation: "DeleteImagePipeline", 
             path: "/DeleteImagePipeline", 
@@ -1001,7 +1001,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func deleteImagePipeline(
         imagePipelineArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImagePipelineResponse {
         let input = DeleteImagePipelineRequest(
             imagePipelineArn: imagePipelineArn
@@ -1012,7 +1012,7 @@ public struct Imagebuilder: AWSService {
     /// Deletes an image recipe.
     @Sendable
     @inlinable
-    public func deleteImageRecipe(_ input: DeleteImageRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImageRecipeResponse {
+    public func deleteImageRecipe(_ input: DeleteImageRecipeRequest, logger: Logger = .current) async throws -> DeleteImageRecipeResponse {
         try await self.client.execute(
             operation: "DeleteImageRecipe", 
             path: "/DeleteImageRecipe", 
@@ -1030,7 +1030,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func deleteImageRecipe(
         imageRecipeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImageRecipeResponse {
         let input = DeleteImageRecipeRequest(
             imageRecipeArn: imageRecipeArn
@@ -1044,7 +1044,7 @@ public struct Imagebuilder: AWSService {
     /// 			pipelines first.
     @Sendable
     @inlinable
-    public func deleteInfrastructureConfiguration(_ input: DeleteInfrastructureConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInfrastructureConfigurationResponse {
+    public func deleteInfrastructureConfiguration(_ input: DeleteInfrastructureConfigurationRequest, logger: Logger = .current) async throws -> DeleteInfrastructureConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteInfrastructureConfiguration", 
             path: "/DeleteInfrastructureConfiguration", 
@@ -1065,7 +1065,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func deleteInfrastructureConfiguration(
         infrastructureConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInfrastructureConfigurationResponse {
         let input = DeleteInfrastructureConfigurationRequest(
             infrastructureConfigurationArn: infrastructureConfigurationArn
@@ -1080,7 +1080,7 @@ public struct Imagebuilder: AWSService {
     /// 			resources.
     @Sendable
     @inlinable
-    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLifecyclePolicyResponse {
+    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyRequest, logger: Logger = .current) async throws -> DeleteLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "DeleteLifecyclePolicy", 
             path: "/DeleteLifecyclePolicy", 
@@ -1102,7 +1102,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func deleteLifecyclePolicy(
         lifecyclePolicyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLifecyclePolicyResponse {
         let input = DeleteLifecyclePolicyRequest(
             lifecyclePolicyArn: lifecyclePolicyArn
@@ -1115,7 +1115,7 @@ public struct Imagebuilder: AWSService {
     /// 			ResourceDependencyException.
     @Sendable
     @inlinable
-    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkflowResponse {
+    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = .current) async throws -> DeleteWorkflowResponse {
         try await self.client.execute(
             operation: "DeleteWorkflow", 
             path: "/DeleteWorkflow", 
@@ -1135,7 +1135,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func deleteWorkflow(
         workflowBuildVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkflowResponse {
         let input = DeleteWorkflowRequest(
             workflowBuildVersionArn: workflowBuildVersionArn
@@ -1148,7 +1148,7 @@ public struct Imagebuilder: AWSService {
     /// 			phase on an image that has already been built.
     @Sendable
     @inlinable
-    public func distributeImage(_ input: DistributeImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DistributeImageResponse {
+    public func distributeImage(_ input: DistributeImageRequest, logger: Logger = .current) async throws -> DistributeImageResponse {
         try await self.client.execute(
             operation: "DistributeImage", 
             path: "/DistributeImage", 
@@ -1178,7 +1178,7 @@ public struct Imagebuilder: AWSService {
         loggingConfiguration: ImageLoggingConfiguration? = nil,
         sourceImage: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DistributeImageResponse {
         let input = DistributeImageRequest(
             clientToken: clientToken, 
@@ -1194,7 +1194,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves a component object.
     @Sendable
     @inlinable
-    public func getComponent(_ input: GetComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComponentResponse {
+    public func getComponent(_ input: GetComponentRequest, logger: Logger = .current) async throws -> GetComponentResponse {
         try await self.client.execute(
             operation: "GetComponent", 
             path: "/GetComponent", 
@@ -1212,7 +1212,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getComponent(
         componentBuildVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComponentResponse {
         let input = GetComponentRequest(
             componentBuildVersionArn: componentBuildVersionArn
@@ -1223,7 +1223,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves a component policy.
     @Sendable
     @inlinable
-    public func getComponentPolicy(_ input: GetComponentPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComponentPolicyResponse {
+    public func getComponentPolicy(_ input: GetComponentPolicyRequest, logger: Logger = .current) async throws -> GetComponentPolicyResponse {
         try await self.client.execute(
             operation: "GetComponentPolicy", 
             path: "/GetComponentPolicy", 
@@ -1241,7 +1241,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getComponentPolicy(
         componentArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComponentPolicyResponse {
         let input = GetComponentPolicyRequest(
             componentArn: componentArn
@@ -1252,7 +1252,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves a container recipe.
     @Sendable
     @inlinable
-    public func getContainerRecipe(_ input: GetContainerRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContainerRecipeResponse {
+    public func getContainerRecipe(_ input: GetContainerRecipeRequest, logger: Logger = .current) async throws -> GetContainerRecipeResponse {
         try await self.client.execute(
             operation: "GetContainerRecipe", 
             path: "/GetContainerRecipe", 
@@ -1270,7 +1270,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getContainerRecipe(
         containerRecipeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContainerRecipeResponse {
         let input = GetContainerRecipeRequest(
             containerRecipeArn: containerRecipeArn
@@ -1281,7 +1281,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves the policy for a container recipe.
     @Sendable
     @inlinable
-    public func getContainerRecipePolicy(_ input: GetContainerRecipePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContainerRecipePolicyResponse {
+    public func getContainerRecipePolicy(_ input: GetContainerRecipePolicyRequest, logger: Logger = .current) async throws -> GetContainerRecipePolicyResponse {
         try await self.client.execute(
             operation: "GetContainerRecipePolicy", 
             path: "/GetContainerRecipePolicy", 
@@ -1299,7 +1299,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getContainerRecipePolicy(
         containerRecipeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContainerRecipePolicyResponse {
         let input = GetContainerRecipePolicyRequest(
             containerRecipeArn: containerRecipeArn
@@ -1310,7 +1310,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves a distribution configuration.
     @Sendable
     @inlinable
-    public func getDistributionConfiguration(_ input: GetDistributionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDistributionConfigurationResponse {
+    public func getDistributionConfiguration(_ input: GetDistributionConfigurationRequest, logger: Logger = .current) async throws -> GetDistributionConfigurationResponse {
         try await self.client.execute(
             operation: "GetDistributionConfiguration", 
             path: "/GetDistributionConfiguration", 
@@ -1328,7 +1328,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getDistributionConfiguration(
         distributionConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDistributionConfigurationResponse {
         let input = GetDistributionConfigurationRequest(
             distributionConfigurationArn: distributionConfigurationArn
@@ -1339,7 +1339,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves an image.
     @Sendable
     @inlinable
-    public func getImage(_ input: GetImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImageResponse {
+    public func getImage(_ input: GetImageRequest, logger: Logger = .current) async throws -> GetImageResponse {
         try await self.client.execute(
             operation: "GetImage", 
             path: "/GetImage", 
@@ -1357,7 +1357,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getImage(
         imageBuildVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImageResponse {
         let input = GetImageRequest(
             imageBuildVersionArn: imageBuildVersionArn
@@ -1368,7 +1368,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves an image pipeline.
     @Sendable
     @inlinable
-    public func getImagePipeline(_ input: GetImagePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImagePipelineResponse {
+    public func getImagePipeline(_ input: GetImagePipelineRequest, logger: Logger = .current) async throws -> GetImagePipelineResponse {
         try await self.client.execute(
             operation: "GetImagePipeline", 
             path: "/GetImagePipeline", 
@@ -1386,7 +1386,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getImagePipeline(
         imagePipelineArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImagePipelineResponse {
         let input = GetImagePipelineRequest(
             imagePipelineArn: imagePipelineArn
@@ -1397,7 +1397,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves an image policy.
     @Sendable
     @inlinable
-    public func getImagePolicy(_ input: GetImagePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImagePolicyResponse {
+    public func getImagePolicy(_ input: GetImagePolicyRequest, logger: Logger = .current) async throws -> GetImagePolicyResponse {
         try await self.client.execute(
             operation: "GetImagePolicy", 
             path: "/GetImagePolicy", 
@@ -1415,7 +1415,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getImagePolicy(
         imageArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImagePolicyResponse {
         let input = GetImagePolicyRequest(
             imageArn: imageArn
@@ -1426,7 +1426,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves an image recipe.
     @Sendable
     @inlinable
-    public func getImageRecipe(_ input: GetImageRecipeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImageRecipeResponse {
+    public func getImageRecipe(_ input: GetImageRecipeRequest, logger: Logger = .current) async throws -> GetImageRecipeResponse {
         try await self.client.execute(
             operation: "GetImageRecipe", 
             path: "/GetImageRecipe", 
@@ -1444,7 +1444,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getImageRecipe(
         imageRecipeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImageRecipeResponse {
         let input = GetImageRecipeRequest(
             imageRecipeArn: imageRecipeArn
@@ -1455,7 +1455,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves an image recipe policy.
     @Sendable
     @inlinable
-    public func getImageRecipePolicy(_ input: GetImageRecipePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImageRecipePolicyResponse {
+    public func getImageRecipePolicy(_ input: GetImageRecipePolicyRequest, logger: Logger = .current) async throws -> GetImageRecipePolicyResponse {
         try await self.client.execute(
             operation: "GetImageRecipePolicy", 
             path: "/GetImageRecipePolicy", 
@@ -1473,7 +1473,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getImageRecipePolicy(
         imageRecipeArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImageRecipePolicyResponse {
         let input = GetImageRecipePolicyRequest(
             imageRecipeArn: imageRecipeArn
@@ -1484,7 +1484,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves an infrastructure configuration.
     @Sendable
     @inlinable
-    public func getInfrastructureConfiguration(_ input: GetInfrastructureConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInfrastructureConfigurationResponse {
+    public func getInfrastructureConfiguration(_ input: GetInfrastructureConfigurationRequest, logger: Logger = .current) async throws -> GetInfrastructureConfigurationResponse {
         try await self.client.execute(
             operation: "GetInfrastructureConfiguration", 
             path: "/GetInfrastructureConfiguration", 
@@ -1502,7 +1502,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getInfrastructureConfiguration(
         infrastructureConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInfrastructureConfigurationResponse {
         let input = GetInfrastructureConfigurationRequest(
             infrastructureConfigurationArn: infrastructureConfigurationArn
@@ -1515,7 +1515,7 @@ public struct Imagebuilder: AWSService {
     /// 			StartResourceStateUpdate request started.
     @Sendable
     @inlinable
-    public func getLifecycleExecution(_ input: GetLifecycleExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLifecycleExecutionResponse {
+    public func getLifecycleExecution(_ input: GetLifecycleExecutionRequest, logger: Logger = .current) async throws -> GetLifecycleExecutionResponse {
         try await self.client.execute(
             operation: "GetLifecycleExecution", 
             path: "/GetLifecycleExecution", 
@@ -1535,7 +1535,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getLifecycleExecution(
         lifecycleExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLifecycleExecutionResponse {
         let input = GetLifecycleExecutionRequest(
             lifecycleExecutionId: lifecycleExecutionId
@@ -1546,7 +1546,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves details for the specified image lifecycle policy.
     @Sendable
     @inlinable
-    public func getLifecyclePolicy(_ input: GetLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLifecyclePolicyResponse {
+    public func getLifecyclePolicy(_ input: GetLifecyclePolicyRequest, logger: Logger = .current) async throws -> GetLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "GetLifecyclePolicy", 
             path: "/GetLifecyclePolicy", 
@@ -1564,7 +1564,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getLifecyclePolicy(
         lifecyclePolicyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLifecyclePolicyResponse {
         let input = GetLifecyclePolicyRequest(
             lifecyclePolicyArn: lifecyclePolicyArn
@@ -1578,7 +1578,7 @@ public struct Imagebuilder: AWSService {
     /// 			and their artifacts.
     @Sendable
     @inlinable
-    public func getMarketplaceResource(_ input: GetMarketplaceResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMarketplaceResourceResponse {
+    public func getMarketplaceResource(_ input: GetMarketplaceResourceRequest, logger: Logger = .current) async throws -> GetMarketplaceResourceResponse {
         try await self.client.execute(
             operation: "GetMarketplaceResource", 
             path: "/GetMarketplaceResource", 
@@ -1603,7 +1603,7 @@ public struct Imagebuilder: AWSService {
         resourceArn: String,
         resourceLocation: String? = nil,
         resourceType: MarketplaceResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMarketplaceResourceResponse {
         let input = GetMarketplaceResourceRequest(
             resourceArn: resourceArn, 
@@ -1616,7 +1616,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves a workflow resource object.
     @Sendable
     @inlinable
-    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowResponse {
+    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = .current) async throws -> GetWorkflowResponse {
         try await self.client.execute(
             operation: "GetWorkflow", 
             path: "/GetWorkflow", 
@@ -1634,7 +1634,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getWorkflow(
         workflowBuildVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowResponse {
         let input = GetWorkflowRequest(
             workflowBuildVersionArn: workflowBuildVersionArn
@@ -1646,7 +1646,7 @@ public struct Imagebuilder: AWSService {
     /// 			of the workflow.
     @Sendable
     @inlinable
-    public func getWorkflowExecution(_ input: GetWorkflowExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowExecutionResponse {
+    public func getWorkflowExecution(_ input: GetWorkflowExecutionRequest, logger: Logger = .current) async throws -> GetWorkflowExecutionResponse {
         try await self.client.execute(
             operation: "GetWorkflowExecution", 
             path: "/GetWorkflowExecution", 
@@ -1665,7 +1665,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getWorkflowExecution(
         workflowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowExecutionResponse {
         let input = GetWorkflowExecutionRequest(
             workflowExecutionId: workflowExecutionId
@@ -1677,7 +1677,7 @@ public struct Imagebuilder: AWSService {
     /// 			the workflow step.
     @Sendable
     @inlinable
-    public func getWorkflowStepExecution(_ input: GetWorkflowStepExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowStepExecutionResponse {
+    public func getWorkflowStepExecution(_ input: GetWorkflowStepExecutionRequest, logger: Logger = .current) async throws -> GetWorkflowStepExecutionResponse {
         try await self.client.execute(
             operation: "GetWorkflowStepExecution", 
             path: "/GetWorkflowStepExecution", 
@@ -1696,7 +1696,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func getWorkflowStepExecution(
         stepExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowStepExecutionResponse {
         let input = GetWorkflowStepExecutionRequest(
             stepExecutionId: stepExecutionId
@@ -1709,7 +1709,7 @@ public struct Imagebuilder: AWSService {
     /// 			document with a single step that runs the script.
     @Sendable
     @inlinable
-    public func importComponent(_ input: ImportComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportComponentResponse {
+    public func importComponent(_ input: ImportComponentRequest, logger: Logger = .current) async throws -> ImportComponentResponse {
         try await self.client.execute(
             operation: "ImportComponent", 
             path: "/ImportComponent", 
@@ -1751,7 +1751,7 @@ public struct Imagebuilder: AWSService {
         tags: [String: String]? = nil,
         type: ComponentType,
         uri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportComponentResponse {
         let input = ImportComponentRequest(
             changeDescription: changeDescription, 
@@ -1777,7 +1777,7 @@ public struct Imagebuilder: AWSService {
     /// 			infrastructure configuration.
     @Sendable
     @inlinable
-    public func importDiskImage(_ input: ImportDiskImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportDiskImageResponse {
+    public func importDiskImage(_ input: ImportDiskImageRequest, logger: Logger = .current) async throws -> ImportDiskImageResponse {
         try await self.client.execute(
             operation: "ImportDiskImage", 
             path: "/ImportDiskImage", 
@@ -1823,7 +1823,7 @@ public struct Imagebuilder: AWSService {
         tags: [String: String]? = nil,
         uri: String,
         windowsConfiguration: WindowsConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportDiskImageResponse {
         let input = ImportDiskImageRequest(
             clientToken: clientToken, 
@@ -1854,7 +1854,7 @@ public struct Imagebuilder: AWSService {
     /// 			CLI command.
     @Sendable
     @inlinable
-    public func importVmImage(_ input: ImportVmImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportVmImageResponse {
+    public func importVmImage(_ input: ImportVmImageRequest, logger: Logger = .current) async throws -> ImportVmImageResponse {
         try await self.client.execute(
             operation: "ImportVmImage", 
             path: "/ImportVmImage", 
@@ -1896,7 +1896,7 @@ public struct Imagebuilder: AWSService {
         semanticVersion: String,
         tags: [String: String]? = nil,
         vmImportTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportVmImageResponse {
         let input = ImportVmImageRequest(
             clientToken: clientToken, 
@@ -1918,7 +1918,7 @@ public struct Imagebuilder: AWSService {
     /// 			results.
     @Sendable
     @inlinable
-    public func listComponentBuildVersions(_ input: ListComponentBuildVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentBuildVersionsResponse {
+    public func listComponentBuildVersions(_ input: ListComponentBuildVersionsRequest, logger: Logger = .current) async throws -> ListComponentBuildVersionsResponse {
         try await self.client.execute(
             operation: "ListComponentBuildVersions", 
             path: "/ListComponentBuildVersions", 
@@ -1943,7 +1943,7 @@ public struct Imagebuilder: AWSService {
         componentVersionArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentBuildVersionsResponse {
         let input = ListComponentBuildVersionsRequest(
             componentVersionArn: componentVersionArn, 
@@ -1962,7 +1962,7 @@ public struct Imagebuilder: AWSService {
     /// 	to the right of the first wildcard must also be wildcards.
     @Sendable
     @inlinable
-    public func listComponents(_ input: ListComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentsResponse {
+    public func listComponents(_ input: ListComponentsRequest, logger: Logger = .current) async throws -> ListComponentsResponse {
         try await self.client.execute(
             operation: "ListComponents", 
             path: "/ListComponents", 
@@ -1994,7 +1994,7 @@ public struct Imagebuilder: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentsResponse {
         let input = ListComponentsRequest(
             byName: byName, 
@@ -2009,7 +2009,7 @@ public struct Imagebuilder: AWSService {
     /// Returns a list of container recipes.
     @Sendable
     @inlinable
-    public func listContainerRecipes(_ input: ListContainerRecipesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContainerRecipesResponse {
+    public func listContainerRecipes(_ input: ListContainerRecipesRequest, logger: Logger = .current) async throws -> ListContainerRecipesResponse {
         try await self.client.execute(
             operation: "ListContainerRecipes", 
             path: "/ListContainerRecipes", 
@@ -2033,7 +2033,7 @@ public struct Imagebuilder: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContainerRecipesResponse {
         let input = ListContainerRecipesRequest(
             filters: filters, 
@@ -2047,7 +2047,7 @@ public struct Imagebuilder: AWSService {
     /// Returns a list of distribution configurations.
     @Sendable
     @inlinable
-    public func listDistributionConfigurations(_ input: ListDistributionConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDistributionConfigurationsResponse {
+    public func listDistributionConfigurations(_ input: ListDistributionConfigurationsRequest, logger: Logger = .current) async throws -> ListDistributionConfigurationsResponse {
         try await self.client.execute(
             operation: "ListDistributionConfigurations", 
             path: "/ListDistributionConfigurations", 
@@ -2069,7 +2069,7 @@ public struct Imagebuilder: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDistributionConfigurationsResponse {
         let input = ListDistributionConfigurationsRequest(
             filters: filters, 
@@ -2082,7 +2082,7 @@ public struct Imagebuilder: AWSService {
     /// Returns a list of image build versions.
     @Sendable
     @inlinable
-    public func listImageBuildVersions(_ input: ListImageBuildVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImageBuildVersionsResponse {
+    public func listImageBuildVersions(_ input: ListImageBuildVersionsRequest, logger: Logger = .current) async throws -> ListImageBuildVersionsResponse {
         try await self.client.execute(
             operation: "ListImageBuildVersions", 
             path: "/ListImageBuildVersions", 
@@ -2106,7 +2106,7 @@ public struct Imagebuilder: AWSService {
         imageVersionArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImageBuildVersionsResponse {
         let input = ListImageBuildVersionsRequest(
             filters: filters, 
@@ -2121,7 +2121,7 @@ public struct Imagebuilder: AWSService {
     /// 			Amazon Web Services Systems Manager Inventory at build time.
     @Sendable
     @inlinable
-    public func listImagePackages(_ input: ListImagePackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImagePackagesResponse {
+    public func listImagePackages(_ input: ListImagePackagesRequest, logger: Logger = .current) async throws -> ListImagePackagesResponse {
         try await self.client.execute(
             operation: "ListImagePackages", 
             path: "/ListImagePackages", 
@@ -2144,7 +2144,7 @@ public struct Imagebuilder: AWSService {
         imageBuildVersionArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImagePackagesResponse {
         let input = ListImagePackagesRequest(
             imageBuildVersionArn: imageBuildVersionArn, 
@@ -2157,7 +2157,7 @@ public struct Imagebuilder: AWSService {
     /// Returns a list of images created by the specified pipeline.
     @Sendable
     @inlinable
-    public func listImagePipelineImages(_ input: ListImagePipelineImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImagePipelineImagesResponse {
+    public func listImagePipelineImages(_ input: ListImagePipelineImagesRequest, logger: Logger = .current) async throws -> ListImagePipelineImagesResponse {
         try await self.client.execute(
             operation: "ListImagePipelineImages", 
             path: "/ListImagePipelineImages", 
@@ -2181,7 +2181,7 @@ public struct Imagebuilder: AWSService {
         imagePipelineArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImagePipelineImagesResponse {
         let input = ListImagePipelineImagesRequest(
             filters: filters, 
@@ -2195,7 +2195,7 @@ public struct Imagebuilder: AWSService {
     /// Returns a list of image pipelines.
     @Sendable
     @inlinable
-    public func listImagePipelines(_ input: ListImagePipelinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImagePipelinesResponse {
+    public func listImagePipelines(_ input: ListImagePipelinesRequest, logger: Logger = .current) async throws -> ListImagePipelinesResponse {
         try await self.client.execute(
             operation: "ListImagePipelines", 
             path: "/ListImagePipelines", 
@@ -2217,7 +2217,7 @@ public struct Imagebuilder: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImagePipelinesResponse {
         let input = ListImagePipelinesRequest(
             filters: filters, 
@@ -2230,7 +2230,7 @@ public struct Imagebuilder: AWSService {
     /// Returns a list of image recipes.
     @Sendable
     @inlinable
-    public func listImageRecipes(_ input: ListImageRecipesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImageRecipesResponse {
+    public func listImageRecipes(_ input: ListImageRecipesRequest, logger: Logger = .current) async throws -> ListImageRecipesResponse {
         try await self.client.execute(
             operation: "ListImageRecipes", 
             path: "/ListImageRecipes", 
@@ -2254,7 +2254,7 @@ public struct Imagebuilder: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImageRecipesResponse {
         let input = ListImageRecipesRequest(
             filters: filters, 
@@ -2272,7 +2272,7 @@ public struct Imagebuilder: AWSService {
     /// 			returns an aggregation for your account. To streamline results, you can use the following filters in your request:    imageBuildVersionArn     imagePipelineArn     vulnerabilityId
     @Sendable
     @inlinable
-    public func listImageScanFindingAggregations(_ input: ListImageScanFindingAggregationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImageScanFindingAggregationsResponse {
+    public func listImageScanFindingAggregations(_ input: ListImageScanFindingAggregationsRequest, logger: Logger = .current) async throws -> ListImageScanFindingAggregationsResponse {
         try await self.client.execute(
             operation: "ListImageScanFindingAggregations", 
             path: "/ListImageScanFindingAggregations", 
@@ -2296,7 +2296,7 @@ public struct Imagebuilder: AWSService {
     public func listImageScanFindingAggregations(
         filter: Filter? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImageScanFindingAggregationsResponse {
         let input = ListImageScanFindingAggregationsRequest(
             filter: filter, 
@@ -2309,7 +2309,7 @@ public struct Imagebuilder: AWSService {
     /// 			findings when it scans images that have scanning enabled.
     @Sendable
     @inlinable
-    public func listImageScanFindings(_ input: ListImageScanFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImageScanFindingsResponse {
+    public func listImageScanFindings(_ input: ListImageScanFindingsRequest, logger: Logger = .current) async throws -> ListImageScanFindingsResponse {
         try await self.client.execute(
             operation: "ListImageScanFindings", 
             path: "/ListImageScanFindings", 
@@ -2332,7 +2332,7 @@ public struct Imagebuilder: AWSService {
         filters: [ImageScanFindingsFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImageScanFindingsResponse {
         let input = ListImageScanFindingsRequest(
             filters: filters, 
@@ -2345,7 +2345,7 @@ public struct Imagebuilder: AWSService {
     /// Returns the list of images that you have access to.
     @Sendable
     @inlinable
-    public func listImages(_ input: ListImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImagesResponse {
+    public func listImages(_ input: ListImagesRequest, logger: Logger = .current) async throws -> ListImagesResponse {
         try await self.client.execute(
             operation: "ListImages", 
             path: "/ListImages", 
@@ -2373,7 +2373,7 @@ public struct Imagebuilder: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImagesResponse {
         let input = ListImagesRequest(
             byName: byName, 
@@ -2389,7 +2389,7 @@ public struct Imagebuilder: AWSService {
     /// Returns a list of infrastructure configurations.
     @Sendable
     @inlinable
-    public func listInfrastructureConfigurations(_ input: ListInfrastructureConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInfrastructureConfigurationsResponse {
+    public func listInfrastructureConfigurations(_ input: ListInfrastructureConfigurationsRequest, logger: Logger = .current) async throws -> ListInfrastructureConfigurationsResponse {
         try await self.client.execute(
             operation: "ListInfrastructureConfigurations", 
             path: "/ListInfrastructureConfigurations", 
@@ -2411,7 +2411,7 @@ public struct Imagebuilder: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInfrastructureConfigurationsResponse {
         let input = ListInfrastructureConfigurationsRequest(
             filters: filters, 
@@ -2424,7 +2424,7 @@ public struct Imagebuilder: AWSService {
     /// Lists resources that the runtime instance of the image lifecycle identified for lifecycle actions.
     @Sendable
     @inlinable
-    public func listLifecycleExecutionResources(_ input: ListLifecycleExecutionResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLifecycleExecutionResourcesResponse {
+    public func listLifecycleExecutionResources(_ input: ListLifecycleExecutionResourcesRequest, logger: Logger = .current) async throws -> ListLifecycleExecutionResourcesResponse {
         try await self.client.execute(
             operation: "ListLifecycleExecutionResources", 
             path: "/ListLifecycleExecutionResources", 
@@ -2448,7 +2448,7 @@ public struct Imagebuilder: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         parentResourceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLifecycleExecutionResourcesResponse {
         let input = ListLifecycleExecutionResourcesRequest(
             lifecycleExecutionId: lifecycleExecutionId, 
@@ -2462,7 +2462,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves the lifecycle runtime history for the specified resource.
     @Sendable
     @inlinable
-    public func listLifecycleExecutions(_ input: ListLifecycleExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLifecycleExecutionsResponse {
+    public func listLifecycleExecutions(_ input: ListLifecycleExecutionsRequest, logger: Logger = .current) async throws -> ListLifecycleExecutionsResponse {
         try await self.client.execute(
             operation: "ListLifecycleExecutions", 
             path: "/ListLifecycleExecutions", 
@@ -2484,7 +2484,7 @@ public struct Imagebuilder: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLifecycleExecutionsResponse {
         let input = ListLifecycleExecutionsRequest(
             maxResults: maxResults, 
@@ -2497,7 +2497,7 @@ public struct Imagebuilder: AWSService {
     /// Retrieves a list of lifecycle policies in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listLifecyclePolicies(_ input: ListLifecyclePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLifecyclePoliciesResponse {
+    public func listLifecyclePolicies(_ input: ListLifecyclePoliciesRequest, logger: Logger = .current) async throws -> ListLifecyclePoliciesResponse {
         try await self.client.execute(
             operation: "ListLifecyclePolicies", 
             path: "/ListLifecyclePolicies", 
@@ -2519,7 +2519,7 @@ public struct Imagebuilder: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLifecyclePoliciesResponse {
         let input = ListLifecyclePoliciesRequest(
             filters: filters, 
@@ -2532,7 +2532,7 @@ public struct Imagebuilder: AWSService {
     /// Returns the list of tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -2550,7 +2550,7 @@ public struct Imagebuilder: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2563,7 +2563,7 @@ public struct Imagebuilder: AWSService {
     /// 			a response, call SendWorkflowStepAction.
     @Sendable
     @inlinable
-    public func listWaitingWorkflowSteps(_ input: ListWaitingWorkflowStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWaitingWorkflowStepsResponse {
+    public func listWaitingWorkflowSteps(_ input: ListWaitingWorkflowStepsRequest, logger: Logger = .current) async throws -> ListWaitingWorkflowStepsResponse {
         try await self.client.execute(
             operation: "ListWaitingWorkflowSteps", 
             path: "/ListWaitingWorkflowSteps", 
@@ -2585,7 +2585,7 @@ public struct Imagebuilder: AWSService {
     public func listWaitingWorkflowSteps(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWaitingWorkflowStepsResponse {
         let input = ListWaitingWorkflowStepsRequest(
             maxResults: maxResults, 
@@ -2597,7 +2597,7 @@ public struct Imagebuilder: AWSService {
     /// Returns a list of build versions for a specific workflow resource.
     @Sendable
     @inlinable
-    public func listWorkflowBuildVersions(_ input: ListWorkflowBuildVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowBuildVersionsResponse {
+    public func listWorkflowBuildVersions(_ input: ListWorkflowBuildVersionsRequest, logger: Logger = .current) async throws -> ListWorkflowBuildVersionsResponse {
         try await self.client.execute(
             operation: "ListWorkflowBuildVersions", 
             path: "/ListWorkflowBuildVersions", 
@@ -2619,7 +2619,7 @@ public struct Imagebuilder: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workflowVersionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowBuildVersionsResponse {
         let input = ListWorkflowBuildVersionsRequest(
             maxResults: maxResults, 
@@ -2633,7 +2633,7 @@ public struct Imagebuilder: AWSService {
     /// 			version.
     @Sendable
     @inlinable
-    public func listWorkflowExecutions(_ input: ListWorkflowExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowExecutionsResponse {
+    public func listWorkflowExecutions(_ input: ListWorkflowExecutionsRequest, logger: Logger = .current) async throws -> ListWorkflowExecutionsResponse {
         try await self.client.execute(
             operation: "ListWorkflowExecutions", 
             path: "/ListWorkflowExecutions", 
@@ -2656,7 +2656,7 @@ public struct Imagebuilder: AWSService {
         imageBuildVersionArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowExecutionsResponse {
         let input = ListWorkflowExecutionsRequest(
             imageBuildVersionArn: imageBuildVersionArn, 
@@ -2670,7 +2670,7 @@ public struct Imagebuilder: AWSService {
     /// 			that you specify in the request.
     @Sendable
     @inlinable
-    public func listWorkflowStepExecutions(_ input: ListWorkflowStepExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowStepExecutionsResponse {
+    public func listWorkflowStepExecutions(_ input: ListWorkflowStepExecutionsRequest, logger: Logger = .current) async throws -> ListWorkflowStepExecutionsResponse {
         try await self.client.execute(
             operation: "ListWorkflowStepExecutions", 
             path: "/ListWorkflowStepExecutions", 
@@ -2693,7 +2693,7 @@ public struct Imagebuilder: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workflowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowStepExecutionsResponse {
         let input = ListWorkflowStepExecutionsRequest(
             maxResults: maxResults, 
@@ -2708,7 +2708,7 @@ public struct Imagebuilder: AWSService {
     /// 			ListWorkflowBuildVersions.
     @Sendable
     @inlinable
-    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowsResponse {
+    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = .current) async throws -> ListWorkflowsResponse {
         try await self.client.execute(
             operation: "ListWorkflows", 
             path: "/ListWorkflows", 
@@ -2736,7 +2736,7 @@ public struct Imagebuilder: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowsResponse {
         let input = ListWorkflowsRequest(
             byName: byName, 
@@ -2754,7 +2754,7 @@ public struct Imagebuilder: AWSService {
     /// 			isn't visible to the principals that it's shared with.
     @Sendable
     @inlinable
-    public func putComponentPolicy(_ input: PutComponentPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutComponentPolicyResponse {
+    public func putComponentPolicy(_ input: PutComponentPolicyRequest, logger: Logger = .current) async throws -> PutComponentPolicyResponse {
         try await self.client.execute(
             operation: "PutComponentPolicy", 
             path: "/PutComponentPolicy", 
@@ -2777,7 +2777,7 @@ public struct Imagebuilder: AWSService {
     public func putComponentPolicy(
         componentArn: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutComponentPolicyResponse {
         let input = PutComponentPolicyRequest(
             componentArn: componentArn, 
@@ -2792,7 +2792,7 @@ public struct Imagebuilder: AWSService {
     /// 			isn't visible to the principals that it's shared with.
     @Sendable
     @inlinable
-    public func putContainerRecipePolicy(_ input: PutContainerRecipePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutContainerRecipePolicyResponse {
+    public func putContainerRecipePolicy(_ input: PutContainerRecipePolicyRequest, logger: Logger = .current) async throws -> PutContainerRecipePolicyResponse {
         try await self.client.execute(
             operation: "PutContainerRecipePolicy", 
             path: "/PutContainerRecipePolicy", 
@@ -2815,7 +2815,7 @@ public struct Imagebuilder: AWSService {
     public func putContainerRecipePolicy(
         containerRecipeArn: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutContainerRecipePolicyResponse {
         let input = PutContainerRecipePolicyRequest(
             containerRecipeArn: containerRecipeArn, 
@@ -2830,7 +2830,7 @@ public struct Imagebuilder: AWSService {
     /// 			isn't visible to the principals that it's shared with.
     @Sendable
     @inlinable
-    public func putImagePolicy(_ input: PutImagePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutImagePolicyResponse {
+    public func putImagePolicy(_ input: PutImagePolicyRequest, logger: Logger = .current) async throws -> PutImagePolicyResponse {
         try await self.client.execute(
             operation: "PutImagePolicy", 
             path: "/PutImagePolicy", 
@@ -2853,7 +2853,7 @@ public struct Imagebuilder: AWSService {
     public func putImagePolicy(
         imageArn: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutImagePolicyResponse {
         let input = PutImagePolicyRequest(
             imageArn: imageArn, 
@@ -2868,7 +2868,7 @@ public struct Imagebuilder: AWSService {
     /// 			isn't visible to the principals that it's shared with.
     @Sendable
     @inlinable
-    public func putImageRecipePolicy(_ input: PutImageRecipePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutImageRecipePolicyResponse {
+    public func putImageRecipePolicy(_ input: PutImageRecipePolicyRequest, logger: Logger = .current) async throws -> PutImageRecipePolicyResponse {
         try await self.client.execute(
             operation: "PutImageRecipePolicy", 
             path: "/PutImageRecipePolicy", 
@@ -2891,7 +2891,7 @@ public struct Imagebuilder: AWSService {
     public func putImageRecipePolicy(
         imageRecipeArn: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutImageRecipePolicyResponse {
         let input = PutImageRecipePolicyRequest(
             imageRecipeArn: imageRecipeArn, 
@@ -2907,7 +2907,7 @@ public struct Imagebuilder: AWSService {
     /// 			supported for AMI-based images.
     @Sendable
     @inlinable
-    public func retryImage(_ input: RetryImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetryImageResponse {
+    public func retryImage(_ input: RetryImageRequest, logger: Logger = .current) async throws -> RetryImageResponse {
         try await self.client.execute(
             operation: "RetryImage", 
             path: "/RetryImage", 
@@ -2931,7 +2931,7 @@ public struct Imagebuilder: AWSService {
     public func retryImage(
         clientToken: String = RetryImageRequest.idempotencyToken(),
         imageBuildVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetryImageResponse {
         let input = RetryImageRequest(
             clientToken: clientToken, 
@@ -2946,7 +2946,7 @@ public struct Imagebuilder: AWSService {
     /// 			ListWaitingWorkflowSteps.
     @Sendable
     @inlinable
-    public func sendWorkflowStepAction(_ input: SendWorkflowStepActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendWorkflowStepActionResponse {
+    public func sendWorkflowStepAction(_ input: SendWorkflowStepActionRequest, logger: Logger = .current) async throws -> SendWorkflowStepActionResponse {
         try await self.client.execute(
             operation: "SendWorkflowStepAction", 
             path: "/SendWorkflowStepAction", 
@@ -2975,7 +2975,7 @@ public struct Imagebuilder: AWSService {
         imageBuildVersionArn: String,
         reason: String? = nil,
         stepExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendWorkflowStepActionResponse {
         let input = SendWorkflowStepActionRequest(
             action: action, 
@@ -2994,7 +2994,7 @@ public struct Imagebuilder: AWSService {
     /// 			GetImage to track build progress.
     @Sendable
     @inlinable
-    public func startImagePipelineExecution(_ input: StartImagePipelineExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImagePipelineExecutionResponse {
+    public func startImagePipelineExecution(_ input: StartImagePipelineExecutionRequest, logger: Logger = .current) async throws -> StartImagePipelineExecutionResponse {
         try await self.client.execute(
             operation: "StartImagePipelineExecution", 
             path: "/StartImagePipelineExecution", 
@@ -3020,7 +3020,7 @@ public struct Imagebuilder: AWSService {
         clientToken: String = StartImagePipelineExecutionRequest.idempotencyToken(),
         imagePipelineArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImagePipelineExecutionResponse {
         let input = StartImagePipelineExecutionRequest(
             clientToken: clientToken, 
@@ -3041,7 +3041,7 @@ public struct Imagebuilder: AWSService {
     /// 			progress, Image Builder rejects it.
     @Sendable
     @inlinable
-    public func startResourceStateUpdate(_ input: StartResourceStateUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartResourceStateUpdateResponse {
+    public func startResourceStateUpdate(_ input: StartResourceStateUpdateRequest, logger: Logger = .current) async throws -> StartResourceStateUpdateResponse {
         try await self.client.execute(
             operation: "StartResourceStateUpdate", 
             path: "/StartResourceStateUpdate", 
@@ -3079,7 +3079,7 @@ public struct Imagebuilder: AWSService {
         resourceArn: String,
         state: ResourceState,
         updateAt: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartResourceStateUpdateResponse {
         let input = StartResourceStateUpdateRequest(
             clientToken: clientToken, 
@@ -3096,7 +3096,7 @@ public struct Imagebuilder: AWSService {
     /// Adds a tag to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -3116,7 +3116,7 @@ public struct Imagebuilder: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3128,7 +3128,7 @@ public struct Imagebuilder: AWSService {
     /// Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -3148,7 +3148,7 @@ public struct Imagebuilder: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3164,7 +3164,7 @@ public struct Imagebuilder: AWSService {
     /// 				want to keep.
     @Sendable
     @inlinable
-    public func updateDistributionConfiguration(_ input: UpdateDistributionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDistributionConfigurationResponse {
+    public func updateDistributionConfiguration(_ input: UpdateDistributionConfigurationRequest, logger: Logger = .current) async throws -> UpdateDistributionConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateDistributionConfiguration", 
             path: "/UpdateDistributionConfiguration", 
@@ -3192,7 +3192,7 @@ public struct Imagebuilder: AWSService {
         description: String? = nil,
         distributionConfigurationArn: String,
         distributions: [Distribution],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDistributionConfigurationResponse {
         let input = UpdateDistributionConfigurationRequest(
             clientToken: clientToken, 
@@ -3213,7 +3213,7 @@ public struct Imagebuilder: AWSService {
     /// 				or reset to its default.
     @Sendable
     @inlinable
-    public func updateImagePipeline(_ input: UpdateImagePipelineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateImagePipelineResponse {
+    public func updateImagePipeline(_ input: UpdateImagePipelineRequest, logger: Logger = .current) async throws -> UpdateImagePipelineResponse {
         try await self.client.execute(
             operation: "UpdateImagePipeline", 
             path: "/UpdateImagePipeline", 
@@ -3268,7 +3268,7 @@ public struct Imagebuilder: AWSService {
         schedule: Schedule? = nil,
         status: PipelineStatus? = nil,
         workflows: [WorkflowConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateImagePipelineResponse {
         let input = UpdateImagePipelineRequest(
             clientToken: clientToken, 
@@ -3297,7 +3297,7 @@ public struct Imagebuilder: AWSService {
     /// 				you want to keep. Omitted optional properties are cleared.
     @Sendable
     @inlinable
-    public func updateInfrastructureConfiguration(_ input: UpdateInfrastructureConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInfrastructureConfigurationResponse {
+    public func updateInfrastructureConfiguration(_ input: UpdateInfrastructureConfigurationRequest, logger: Logger = .current) async throws -> UpdateInfrastructureConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateInfrastructureConfiguration", 
             path: "/UpdateInfrastructureConfiguration", 
@@ -3344,7 +3344,7 @@ public struct Imagebuilder: AWSService {
         snsTopicArn: String? = nil,
         subnetId: String? = nil,
         terminateInstanceOnFailure: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInfrastructureConfigurationResponse {
         let input = UpdateInfrastructureConfigurationRequest(
             clientToken: clientToken, 
@@ -3371,7 +3371,7 @@ public struct Imagebuilder: AWSService {
     /// 			policy's value.
     @Sendable
     @inlinable
-    public func updateLifecyclePolicy(_ input: UpdateLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLifecyclePolicyResponse {
+    public func updateLifecyclePolicy(_ input: UpdateLifecyclePolicyRequest, logger: Logger = .current) async throws -> UpdateLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "UpdateLifecyclePolicy", 
             path: "/UpdateLifecyclePolicy", 
@@ -3406,7 +3406,7 @@ public struct Imagebuilder: AWSService {
         resourceSelection: LifecyclePolicyResourceSelection,
         resourceType: LifecyclePolicyResourceType,
         status: LifecyclePolicyStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLifecyclePolicyResponse {
         let input = UpdateLifecyclePolicyRequest(
             clientToken: clientToken, 
@@ -3443,7 +3443,7 @@ extension Imagebuilder {
     @inlinable
     public func listComponentBuildVersionsPaginator(
         _ input: ListComponentBuildVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentBuildVersionsRequest, ListComponentBuildVersionsResponse> {
         return .init(
             input: input,
@@ -3463,7 +3463,7 @@ extension Imagebuilder {
     public func listComponentBuildVersionsPaginator(
         componentVersionArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentBuildVersionsRequest, ListComponentBuildVersionsResponse> {
         let input = ListComponentBuildVersionsRequest(
             componentVersionArn: componentVersionArn, 
@@ -3480,7 +3480,7 @@ extension Imagebuilder {
     @inlinable
     public func listComponentsPaginator(
         _ input: ListComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         return .init(
             input: input,
@@ -3504,7 +3504,7 @@ extension Imagebuilder {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         let input = ListComponentsRequest(
             byName: byName, 
@@ -3523,7 +3523,7 @@ extension Imagebuilder {
     @inlinable
     public func listContainerRecipesPaginator(
         _ input: ListContainerRecipesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContainerRecipesRequest, ListContainerRecipesResponse> {
         return .init(
             input: input,
@@ -3545,7 +3545,7 @@ extension Imagebuilder {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContainerRecipesRequest, ListContainerRecipesResponse> {
         let input = ListContainerRecipesRequest(
             filters: filters, 
@@ -3563,7 +3563,7 @@ extension Imagebuilder {
     @inlinable
     public func listDistributionConfigurationsPaginator(
         _ input: ListDistributionConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDistributionConfigurationsRequest, ListDistributionConfigurationsResponse> {
         return .init(
             input: input,
@@ -3583,7 +3583,7 @@ extension Imagebuilder {
     public func listDistributionConfigurationsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDistributionConfigurationsRequest, ListDistributionConfigurationsResponse> {
         let input = ListDistributionConfigurationsRequest(
             filters: filters, 
@@ -3600,7 +3600,7 @@ extension Imagebuilder {
     @inlinable
     public func listImageBuildVersionsPaginator(
         _ input: ListImageBuildVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImageBuildVersionsRequest, ListImageBuildVersionsResponse> {
         return .init(
             input: input,
@@ -3622,7 +3622,7 @@ extension Imagebuilder {
         filters: [Filter]? = nil,
         imageVersionArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImageBuildVersionsRequest, ListImageBuildVersionsResponse> {
         let input = ListImageBuildVersionsRequest(
             filters: filters, 
@@ -3640,7 +3640,7 @@ extension Imagebuilder {
     @inlinable
     public func listImagePackagesPaginator(
         _ input: ListImagePackagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImagePackagesRequest, ListImagePackagesResponse> {
         return .init(
             input: input,
@@ -3660,7 +3660,7 @@ extension Imagebuilder {
     public func listImagePackagesPaginator(
         imageBuildVersionArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImagePackagesRequest, ListImagePackagesResponse> {
         let input = ListImagePackagesRequest(
             imageBuildVersionArn: imageBuildVersionArn, 
@@ -3677,7 +3677,7 @@ extension Imagebuilder {
     @inlinable
     public func listImagePipelineImagesPaginator(
         _ input: ListImagePipelineImagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImagePipelineImagesRequest, ListImagePipelineImagesResponse> {
         return .init(
             input: input,
@@ -3699,7 +3699,7 @@ extension Imagebuilder {
         filters: [Filter]? = nil,
         imagePipelineArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImagePipelineImagesRequest, ListImagePipelineImagesResponse> {
         let input = ListImagePipelineImagesRequest(
             filters: filters, 
@@ -3717,7 +3717,7 @@ extension Imagebuilder {
     @inlinable
     public func listImagePipelinesPaginator(
         _ input: ListImagePipelinesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImagePipelinesRequest, ListImagePipelinesResponse> {
         return .init(
             input: input,
@@ -3737,7 +3737,7 @@ extension Imagebuilder {
     public func listImagePipelinesPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImagePipelinesRequest, ListImagePipelinesResponse> {
         let input = ListImagePipelinesRequest(
             filters: filters, 
@@ -3754,7 +3754,7 @@ extension Imagebuilder {
     @inlinable
     public func listImageRecipesPaginator(
         _ input: ListImageRecipesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImageRecipesRequest, ListImageRecipesResponse> {
         return .init(
             input: input,
@@ -3776,7 +3776,7 @@ extension Imagebuilder {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImageRecipesRequest, ListImageRecipesResponse> {
         let input = ListImageRecipesRequest(
             filters: filters, 
@@ -3794,7 +3794,7 @@ extension Imagebuilder {
     @inlinable
     public func listImageScanFindingAggregationsPaginator(
         _ input: ListImageScanFindingAggregationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImageScanFindingAggregationsRequest, ListImageScanFindingAggregationsResponse> {
         return .init(
             input: input,
@@ -3812,7 +3812,7 @@ extension Imagebuilder {
     @inlinable
     public func listImageScanFindingAggregationsPaginator(
         filter: Filter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImageScanFindingAggregationsRequest, ListImageScanFindingAggregationsResponse> {
         let input = ListImageScanFindingAggregationsRequest(
             filter: filter
@@ -3828,7 +3828,7 @@ extension Imagebuilder {
     @inlinable
     public func listImageScanFindingsPaginator(
         _ input: ListImageScanFindingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImageScanFindingsRequest, ListImageScanFindingsResponse> {
         return .init(
             input: input,
@@ -3848,7 +3848,7 @@ extension Imagebuilder {
     public func listImageScanFindingsPaginator(
         filters: [ImageScanFindingsFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImageScanFindingsRequest, ListImageScanFindingsResponse> {
         let input = ListImageScanFindingsRequest(
             filters: filters, 
@@ -3865,7 +3865,7 @@ extension Imagebuilder {
     @inlinable
     public func listImagesPaginator(
         _ input: ListImagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImagesRequest, ListImagesResponse> {
         return .init(
             input: input,
@@ -3891,7 +3891,7 @@ extension Imagebuilder {
         includeDeprecated: Bool? = nil,
         maxResults: Int? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImagesRequest, ListImagesResponse> {
         let input = ListImagesRequest(
             byName: byName, 
@@ -3911,7 +3911,7 @@ extension Imagebuilder {
     @inlinable
     public func listInfrastructureConfigurationsPaginator(
         _ input: ListInfrastructureConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInfrastructureConfigurationsRequest, ListInfrastructureConfigurationsResponse> {
         return .init(
             input: input,
@@ -3931,7 +3931,7 @@ extension Imagebuilder {
     public func listInfrastructureConfigurationsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInfrastructureConfigurationsRequest, ListInfrastructureConfigurationsResponse> {
         let input = ListInfrastructureConfigurationsRequest(
             filters: filters, 
@@ -3948,7 +3948,7 @@ extension Imagebuilder {
     @inlinable
     public func listLifecycleExecutionResourcesPaginator(
         _ input: ListLifecycleExecutionResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLifecycleExecutionResourcesRequest, ListLifecycleExecutionResourcesResponse> {
         return .init(
             input: input,
@@ -3970,7 +3970,7 @@ extension Imagebuilder {
         lifecycleExecutionId: String,
         maxResults: Int? = nil,
         parentResourceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLifecycleExecutionResourcesRequest, ListLifecycleExecutionResourcesResponse> {
         let input = ListLifecycleExecutionResourcesRequest(
             lifecycleExecutionId: lifecycleExecutionId, 
@@ -3988,7 +3988,7 @@ extension Imagebuilder {
     @inlinable
     public func listLifecycleExecutionsPaginator(
         _ input: ListLifecycleExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLifecycleExecutionsRequest, ListLifecycleExecutionsResponse> {
         return .init(
             input: input,
@@ -4008,7 +4008,7 @@ extension Imagebuilder {
     public func listLifecycleExecutionsPaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLifecycleExecutionsRequest, ListLifecycleExecutionsResponse> {
         let input = ListLifecycleExecutionsRequest(
             maxResults: maxResults, 
@@ -4025,7 +4025,7 @@ extension Imagebuilder {
     @inlinable
     public func listLifecyclePoliciesPaginator(
         _ input: ListLifecyclePoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLifecyclePoliciesRequest, ListLifecyclePoliciesResponse> {
         return .init(
             input: input,
@@ -4045,7 +4045,7 @@ extension Imagebuilder {
     public func listLifecyclePoliciesPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLifecyclePoliciesRequest, ListLifecyclePoliciesResponse> {
         let input = ListLifecyclePoliciesRequest(
             filters: filters, 
@@ -4062,7 +4062,7 @@ extension Imagebuilder {
     @inlinable
     public func listWaitingWorkflowStepsPaginator(
         _ input: ListWaitingWorkflowStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWaitingWorkflowStepsRequest, ListWaitingWorkflowStepsResponse> {
         return .init(
             input: input,
@@ -4080,7 +4080,7 @@ extension Imagebuilder {
     @inlinable
     public func listWaitingWorkflowStepsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWaitingWorkflowStepsRequest, ListWaitingWorkflowStepsResponse> {
         let input = ListWaitingWorkflowStepsRequest(
             maxResults: maxResults
@@ -4096,7 +4096,7 @@ extension Imagebuilder {
     @inlinable
     public func listWorkflowBuildVersionsPaginator(
         _ input: ListWorkflowBuildVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowBuildVersionsRequest, ListWorkflowBuildVersionsResponse> {
         return .init(
             input: input,
@@ -4116,7 +4116,7 @@ extension Imagebuilder {
     public func listWorkflowBuildVersionsPaginator(
         maxResults: Int? = nil,
         workflowVersionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowBuildVersionsRequest, ListWorkflowBuildVersionsResponse> {
         let input = ListWorkflowBuildVersionsRequest(
             maxResults: maxResults, 
@@ -4133,7 +4133,7 @@ extension Imagebuilder {
     @inlinable
     public func listWorkflowExecutionsPaginator(
         _ input: ListWorkflowExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowExecutionsRequest, ListWorkflowExecutionsResponse> {
         return .init(
             input: input,
@@ -4153,7 +4153,7 @@ extension Imagebuilder {
     public func listWorkflowExecutionsPaginator(
         imageBuildVersionArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowExecutionsRequest, ListWorkflowExecutionsResponse> {
         let input = ListWorkflowExecutionsRequest(
             imageBuildVersionArn: imageBuildVersionArn, 
@@ -4170,7 +4170,7 @@ extension Imagebuilder {
     @inlinable
     public func listWorkflowStepExecutionsPaginator(
         _ input: ListWorkflowStepExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowStepExecutionsRequest, ListWorkflowStepExecutionsResponse> {
         return .init(
             input: input,
@@ -4190,7 +4190,7 @@ extension Imagebuilder {
     public func listWorkflowStepExecutionsPaginator(
         maxResults: Int? = nil,
         workflowExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowStepExecutionsRequest, ListWorkflowStepExecutionsResponse> {
         let input = ListWorkflowStepExecutionsRequest(
             maxResults: maxResults, 
@@ -4207,7 +4207,7 @@ extension Imagebuilder {
     @inlinable
     public func listWorkflowsPaginator(
         _ input: ListWorkflowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         return .init(
             input: input,
@@ -4231,7 +4231,7 @@ extension Imagebuilder {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         let input = ListWorkflowsRequest(
             byName: byName, 

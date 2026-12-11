@@ -120,7 +120,7 @@ public struct CodeArtifact: AWSService {
     /// Adds an existing external connection to a repository. One external connection is allowed per repository.  A repository can have one or more upstream repositories, or an external connection.
     @Sendable
     @inlinable
-    public func associateExternalConnection(_ input: AssociateExternalConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateExternalConnectionResult {
+    public func associateExternalConnection(_ input: AssociateExternalConnectionRequest, logger: Logger = .current) async throws -> AssociateExternalConnectionResult {
         try await self.client.execute(
             operation: "AssociateExternalConnection", 
             path: "/v1/repository/external-connection", 
@@ -144,7 +144,7 @@ public struct CodeArtifact: AWSService {
         domainOwner: String? = nil,
         externalConnection: String,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateExternalConnectionResult {
         let input = AssociateExternalConnectionRequest(
             domain: domain, 
@@ -158,7 +158,7 @@ public struct CodeArtifact: AWSService {
     ///  Copies package versions from one repository to another repository in the same domain.    You must specify versions or versionRevisions. You cannot specify both.
     @Sendable
     @inlinable
-    public func copyPackageVersions(_ input: CopyPackageVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyPackageVersionsResult {
+    public func copyPackageVersions(_ input: CopyPackageVersionsRequest, logger: Logger = .current) async throws -> CopyPackageVersionsResult {
         try await self.client.execute(
             operation: "CopyPackageVersions", 
             path: "/v1/package/versions/copy", 
@@ -196,7 +196,7 @@ public struct CodeArtifact: AWSService {
         sourceRepository: String,
         versionRevisions: [String: String]? = nil,
         versions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyPackageVersionsResult {
         let input = CopyPackageVersionsRequest(
             allowOverwrite: allowOverwrite, 
@@ -217,7 +217,7 @@ public struct CodeArtifact: AWSService {
     ///  Creates a domain. CodeArtifact domains make it easier to manage multiple repositories across an organization. You can use a domain to apply permissions across many repositories owned by different Amazon Web Services accounts. An asset is stored only once in a domain, even if it's in multiple repositories.   Although you can have multiple domains, we recommend a single production domain that contains all published artifacts so that your development teams can find and share packages. You can use a second pre-production domain to test changes to the production domain configuration.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainResult {
+    public func createDomain(_ input: CreateDomainRequest, logger: Logger = .current) async throws -> CreateDomainResult {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/v1/domain", 
@@ -239,7 +239,7 @@ public struct CodeArtifact: AWSService {
         domain: String,
         encryptionKey: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainResult {
         let input = CreateDomainRequest(
             domain: domain, 
@@ -252,7 +252,7 @@ public struct CodeArtifact: AWSService {
     ///  Creates a package group. For more information about creating package groups, including example CLI commands, see Create a package group in the CodeArtifact User Guide.
     @Sendable
     @inlinable
-    public func createPackageGroup(_ input: CreatePackageGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePackageGroupResult {
+    public func createPackageGroup(_ input: CreatePackageGroupRequest, logger: Logger = .current) async throws -> CreatePackageGroupResult {
         try await self.client.execute(
             operation: "CreatePackageGroup", 
             path: "/v1/package-group", 
@@ -280,7 +280,7 @@ public struct CodeArtifact: AWSService {
         domainOwner: String? = nil,
         packageGroup: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePackageGroupResult {
         let input = CreatePackageGroupRequest(
             contactInfo: contactInfo, 
@@ -296,7 +296,7 @@ public struct CodeArtifact: AWSService {
     ///  Creates a repository.
     @Sendable
     @inlinable
-    public func createRepository(_ input: CreateRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRepositoryResult {
+    public func createRepository(_ input: CreateRepositoryRequest, logger: Logger = .current) async throws -> CreateRepositoryResult {
         try await self.client.execute(
             operation: "CreateRepository", 
             path: "/v1/repository", 
@@ -324,7 +324,7 @@ public struct CodeArtifact: AWSService {
         repository: String,
         tags: [Tag]? = nil,
         upstreams: [UpstreamRepository]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRepositoryResult {
         let input = CreateRepositoryRequest(
             description: description, 
@@ -340,7 +340,7 @@ public struct CodeArtifact: AWSService {
     ///  Deletes a domain. You cannot delete a domain that contains repositories. If you want to delete a domain with repositories, first delete its repositories.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainResult {
+    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = .current) async throws -> DeleteDomainResult {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/v1/domain", 
@@ -360,7 +360,7 @@ public struct CodeArtifact: AWSService {
     public func deleteDomain(
         domain: String,
         domainOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainResult {
         let input = DeleteDomainRequest(
             domain: domain, 
@@ -372,7 +372,7 @@ public struct CodeArtifact: AWSService {
     ///  Deletes the resource policy set on a domain.
     @Sendable
     @inlinable
-    public func deleteDomainPermissionsPolicy(_ input: DeleteDomainPermissionsPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainPermissionsPolicyResult {
+    public func deleteDomainPermissionsPolicy(_ input: DeleteDomainPermissionsPolicyRequest, logger: Logger = .current) async throws -> DeleteDomainPermissionsPolicyResult {
         try await self.client.execute(
             operation: "DeleteDomainPermissionsPolicy", 
             path: "/v1/domain/permissions/policy", 
@@ -394,7 +394,7 @@ public struct CodeArtifact: AWSService {
         domain: String,
         domainOwner: String? = nil,
         policyRevision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainPermissionsPolicyResult {
         let input = DeleteDomainPermissionsPolicyRequest(
             domain: domain, 
@@ -407,7 +407,7 @@ public struct CodeArtifact: AWSService {
     /// Deletes a package and all associated package versions. A deleted package cannot be restored. To delete one or more package versions, use the DeletePackageVersions API.
     @Sendable
     @inlinable
-    public func deletePackage(_ input: DeletePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePackageResult {
+    public func deletePackage(_ input: DeletePackageRequest, logger: Logger = .current) async throws -> DeletePackageResult {
         try await self.client.execute(
             operation: "DeletePackage", 
             path: "/v1/package", 
@@ -435,7 +435,7 @@ public struct CodeArtifact: AWSService {
         namespace: String? = nil,
         package: String,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePackageResult {
         let input = DeletePackageRequest(
             domain: domain, 
@@ -451,7 +451,7 @@ public struct CodeArtifact: AWSService {
     /// Deletes a package group.  Deleting a package group does not delete packages or package versions associated with the package group.  When a package group is deleted, the direct child package groups will become children of the package  group's direct parent package group. Therefore, if any of the child groups are inheriting any settings  from the parent, those settings could change.
     @Sendable
     @inlinable
-    public func deletePackageGroup(_ input: DeletePackageGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePackageGroupResult {
+    public func deletePackageGroup(_ input: DeletePackageGroupRequest, logger: Logger = .current) async throws -> DeletePackageGroupResult {
         try await self.client.execute(
             operation: "DeletePackageGroup", 
             path: "/v1/package-group", 
@@ -473,7 +473,7 @@ public struct CodeArtifact: AWSService {
         domain: String,
         domainOwner: String? = nil,
         packageGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePackageGroupResult {
         let input = DeletePackageGroupRequest(
             domain: domain, 
@@ -486,7 +486,7 @@ public struct CodeArtifact: AWSService {
     ///  Deletes one or more versions of a package. A deleted package version cannot be restored in your repository. If you want to remove a package version from your repository and be able to restore it later, set its status to Archived. Archived packages cannot be downloaded from a repository and don't show up with list package APIs (for example, ListPackageVersions), but you can restore them using UpdatePackageVersionsStatus.
     @Sendable
     @inlinable
-    public func deletePackageVersions(_ input: DeletePackageVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePackageVersionsResult {
+    public func deletePackageVersions(_ input: DeletePackageVersionsRequest, logger: Logger = .current) async throws -> DeletePackageVersionsResult {
         try await self.client.execute(
             operation: "DeletePackageVersions", 
             path: "/v1/package/versions/delete", 
@@ -518,7 +518,7 @@ public struct CodeArtifact: AWSService {
         package: String,
         repository: String,
         versions: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePackageVersionsResult {
         let input = DeletePackageVersionsRequest(
             domain: domain, 
@@ -536,7 +536,7 @@ public struct CodeArtifact: AWSService {
     ///  Deletes a repository.
     @Sendable
     @inlinable
-    public func deleteRepository(_ input: DeleteRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRepositoryResult {
+    public func deleteRepository(_ input: DeleteRepositoryRequest, logger: Logger = .current) async throws -> DeleteRepositoryResult {
         try await self.client.execute(
             operation: "DeleteRepository", 
             path: "/v1/repository", 
@@ -558,7 +558,7 @@ public struct CodeArtifact: AWSService {
         domain: String,
         domainOwner: String? = nil,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRepositoryResult {
         let input = DeleteRepositoryRequest(
             domain: domain, 
@@ -571,7 +571,7 @@ public struct CodeArtifact: AWSService {
     ///  Deletes the resource policy that is set on a repository. After a resource policy is deleted, the permissions allowed and denied by the deleted policy are removed. The effect of deleting a resource policy might not be immediate.    Use DeleteRepositoryPermissionsPolicy with caution. After a policy is deleted, Amazon Web Services users, roles, and accounts lose permissions to perform the repository actions granted by the deleted policy.
     @Sendable
     @inlinable
-    public func deleteRepositoryPermissionsPolicy(_ input: DeleteRepositoryPermissionsPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRepositoryPermissionsPolicyResult {
+    public func deleteRepositoryPermissionsPolicy(_ input: DeleteRepositoryPermissionsPolicyRequest, logger: Logger = .current) async throws -> DeleteRepositoryPermissionsPolicyResult {
         try await self.client.execute(
             operation: "DeleteRepositoryPermissionsPolicy", 
             path: "/v1/repository/permissions/policies", 
@@ -595,7 +595,7 @@ public struct CodeArtifact: AWSService {
         domainOwner: String? = nil,
         policyRevision: String? = nil,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRepositoryPermissionsPolicyResult {
         let input = DeleteRepositoryPermissionsPolicyRequest(
             domain: domain, 
@@ -609,7 +609,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a  DomainDescription  object that contains information about the requested domain.
     @Sendable
     @inlinable
-    public func describeDomain(_ input: DescribeDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainResult {
+    public func describeDomain(_ input: DescribeDomainRequest, logger: Logger = .current) async throws -> DescribeDomainResult {
         try await self.client.execute(
             operation: "DescribeDomain", 
             path: "/v1/domain", 
@@ -629,7 +629,7 @@ public struct CodeArtifact: AWSService {
     public func describeDomain(
         domain: String,
         domainOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainResult {
         let input = DescribeDomainRequest(
             domain: domain, 
@@ -641,7 +641,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a  PackageDescription  object that contains information about the requested package.
     @Sendable
     @inlinable
-    public func describePackage(_ input: DescribePackageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePackageResult {
+    public func describePackage(_ input: DescribePackageRequest, logger: Logger = .current) async throws -> DescribePackageResult {
         try await self.client.execute(
             operation: "DescribePackage", 
             path: "/v1/package", 
@@ -669,7 +669,7 @@ public struct CodeArtifact: AWSService {
         namespace: String? = nil,
         package: String,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePackageResult {
         let input = DescribePackageRequest(
             domain: domain, 
@@ -685,7 +685,7 @@ public struct CodeArtifact: AWSService {
     /// Returns a PackageGroupDescription object that  contains information about the requested package group.
     @Sendable
     @inlinable
-    public func describePackageGroup(_ input: DescribePackageGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePackageGroupResult {
+    public func describePackageGroup(_ input: DescribePackageGroupRequest, logger: Logger = .current) async throws -> DescribePackageGroupResult {
         try await self.client.execute(
             operation: "DescribePackageGroup", 
             path: "/v1/package-group", 
@@ -707,7 +707,7 @@ public struct CodeArtifact: AWSService {
         domain: String,
         domainOwner: String? = nil,
         packageGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePackageGroupResult {
         let input = DescribePackageGroupRequest(
             domain: domain, 
@@ -720,7 +720,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a  PackageVersionDescription  object that contains information about the requested package version.
     @Sendable
     @inlinable
-    public func describePackageVersion(_ input: DescribePackageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePackageVersionResult {
+    public func describePackageVersion(_ input: DescribePackageVersionRequest, logger: Logger = .current) async throws -> DescribePackageVersionResult {
         try await self.client.execute(
             operation: "DescribePackageVersion", 
             path: "/v1/package/version", 
@@ -750,7 +750,7 @@ public struct CodeArtifact: AWSService {
         package: String,
         packageVersion: String,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePackageVersionResult {
         let input = DescribePackageVersionRequest(
             domain: domain, 
@@ -767,7 +767,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a RepositoryDescription object that contains detailed information  about the requested repository.
     @Sendable
     @inlinable
-    public func describeRepository(_ input: DescribeRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRepositoryResult {
+    public func describeRepository(_ input: DescribeRepositoryRequest, logger: Logger = .current) async throws -> DescribeRepositoryResult {
         try await self.client.execute(
             operation: "DescribeRepository", 
             path: "/v1/repository", 
@@ -789,7 +789,7 @@ public struct CodeArtifact: AWSService {
         domain: String,
         domainOwner: String? = nil,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRepositoryResult {
         let input = DescribeRepositoryRequest(
             domain: domain, 
@@ -802,7 +802,7 @@ public struct CodeArtifact: AWSService {
     ///  Removes an existing external connection from a repository.
     @Sendable
     @inlinable
-    public func disassociateExternalConnection(_ input: DisassociateExternalConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateExternalConnectionResult {
+    public func disassociateExternalConnection(_ input: DisassociateExternalConnectionRequest, logger: Logger = .current) async throws -> DisassociateExternalConnectionResult {
         try await self.client.execute(
             operation: "DisassociateExternalConnection", 
             path: "/v1/repository/external-connection", 
@@ -826,7 +826,7 @@ public struct CodeArtifact: AWSService {
         domainOwner: String? = nil,
         externalConnection: String,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateExternalConnectionResult {
         let input = DisassociateExternalConnectionRequest(
             domain: domain, 
@@ -840,7 +840,7 @@ public struct CodeArtifact: AWSService {
     ///  Deletes the assets in package versions and sets the package versions' status to Disposed. A disposed package version cannot be restored in your repository because its assets are deleted.   To view all disposed package versions in a repository, use ListPackageVersions and set the  status parameter  to Disposed.   To view information about a disposed package version, use DescribePackageVersion.
     @Sendable
     @inlinable
-    public func disposePackageVersions(_ input: DisposePackageVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisposePackageVersionsResult {
+    public func disposePackageVersions(_ input: DisposePackageVersionsRequest, logger: Logger = .current) async throws -> DisposePackageVersionsResult {
         try await self.client.execute(
             operation: "DisposePackageVersions", 
             path: "/v1/package/versions/dispose", 
@@ -874,7 +874,7 @@ public struct CodeArtifact: AWSService {
         repository: String,
         versionRevisions: [String: String]? = nil,
         versions: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisposePackageVersionsResult {
         let input = DisposePackageVersionsRequest(
             domain: domain, 
@@ -893,7 +893,7 @@ public struct CodeArtifact: AWSService {
     /// Returns the most closely associated package group to the specified package. This API does not require that the package exist  in any repository in the domain. As such, GetAssociatedPackageGroup can be used to see which package group's origin configuration  applies to a package before that package is in a repository. This can be helpful to check if public packages are blocked without ingesting them. For information package group association and matching, see  Package group  definition syntax and matching behavior in the CodeArtifact User Guide.
     @Sendable
     @inlinable
-    public func getAssociatedPackageGroup(_ input: GetAssociatedPackageGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssociatedPackageGroupResult {
+    public func getAssociatedPackageGroup(_ input: GetAssociatedPackageGroupRequest, logger: Logger = .current) async throws -> GetAssociatedPackageGroupResult {
         try await self.client.execute(
             operation: "GetAssociatedPackageGroup", 
             path: "/v1/get-associated-package-group", 
@@ -919,7 +919,7 @@ public struct CodeArtifact: AWSService {
         format: PackageFormat,
         namespace: String? = nil,
         package: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssociatedPackageGroupResult {
         let input = GetAssociatedPackageGroupRequest(
             domain: domain, 
@@ -934,7 +934,7 @@ public struct CodeArtifact: AWSService {
     ///  Generates a temporary authorization token for accessing repositories in the domain.  This API requires the codeartifact:GetAuthorizationToken and sts:GetServiceBearerToken permissions.  For more information about authorization tokens, see  CodeArtifact authentication and tokens.   CodeArtifact authorization tokens are valid for a period of 12 hours when created with the login command.  You can call login periodically to refresh the token. When  you create an authorization token with the GetAuthorizationToken API, you can set a custom authorization period,  up to a maximum of 12 hours, with the durationSeconds parameter. The authorization period begins after login  or GetAuthorizationToken is called. If login or GetAuthorizationToken is called while  assuming a role, the token lifetime is independent of the maximum session duration  of the role. For example, if you call sts assume-role and specify a session duration of 15 minutes, then  generate a CodeArtifact authorization token, the token will be valid for the full authorization period  even though this is longer than the 15-minute session duration. See  Using IAM Roles  for more information on controlling session duration.
     @Sendable
     @inlinable
-    public func getAuthorizationToken(_ input: GetAuthorizationTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAuthorizationTokenResult {
+    public func getAuthorizationToken(_ input: GetAuthorizationTokenRequest, logger: Logger = .current) async throws -> GetAuthorizationTokenResult {
         try await self.client.execute(
             operation: "GetAuthorizationToken", 
             path: "/v1/authorization-token", 
@@ -956,7 +956,7 @@ public struct CodeArtifact: AWSService {
         domain: String,
         domainOwner: String? = nil,
         durationSeconds: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAuthorizationTokenResult {
         let input = GetAuthorizationTokenRequest(
             domain: domain, 
@@ -969,7 +969,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns the resource policy attached to the specified domain.    The policy is a resource-based policy, not an identity-based policy. For more information, see Identity-based policies and resource-based policies  in the IAM User Guide.
     @Sendable
     @inlinable
-    public func getDomainPermissionsPolicy(_ input: GetDomainPermissionsPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainPermissionsPolicyResult {
+    public func getDomainPermissionsPolicy(_ input: GetDomainPermissionsPolicyRequest, logger: Logger = .current) async throws -> GetDomainPermissionsPolicyResult {
         try await self.client.execute(
             operation: "GetDomainPermissionsPolicy", 
             path: "/v1/domain/permissions/policy", 
@@ -989,7 +989,7 @@ public struct CodeArtifact: AWSService {
     public func getDomainPermissionsPolicy(
         domain: String,
         domainOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainPermissionsPolicyResult {
         let input = GetDomainPermissionsPolicyRequest(
             domain: domain, 
@@ -1001,7 +1001,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns an asset (or file) that is in a package. For example, for a Maven package version, use  GetPackageVersionAsset to download a JAR file, a POM file,  or any other assets in the package version.
     @Sendable
     @inlinable
-    public func getPackageVersionAsset(_ input: GetPackageVersionAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPackageVersionAssetResult {
+    public func getPackageVersionAsset(_ input: GetPackageVersionAssetRequest, logger: Logger = .current) async throws -> GetPackageVersionAssetResult {
         try await self.client.execute(
             operation: "GetPackageVersionAsset", 
             path: "/v1/package/version/asset", 
@@ -1035,7 +1035,7 @@ public struct CodeArtifact: AWSService {
         packageVersion: String,
         packageVersionRevision: String? = nil,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPackageVersionAssetResult {
         let input = GetPackageVersionAssetRequest(
             asset: asset, 
@@ -1054,7 +1054,7 @@ public struct CodeArtifact: AWSService {
     ///  Gets the readme file or descriptive text for a package version.   The returned text might contain formatting. For example, it might contain formatting for Markdown or reStructuredText.
     @Sendable
     @inlinable
-    public func getPackageVersionReadme(_ input: GetPackageVersionReadmeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPackageVersionReadmeResult {
+    public func getPackageVersionReadme(_ input: GetPackageVersionReadmeRequest, logger: Logger = .current) async throws -> GetPackageVersionReadmeResult {
         try await self.client.execute(
             operation: "GetPackageVersionReadme", 
             path: "/v1/package/version/readme", 
@@ -1084,7 +1084,7 @@ public struct CodeArtifact: AWSService {
         package: String,
         packageVersion: String,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPackageVersionReadmeResult {
         let input = GetPackageVersionReadmeRequest(
             domain: domain, 
@@ -1101,7 +1101,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns the endpoint of a repository for a specific package format. A repository has one endpoint for each  package format:     cargo     generic     maven     npm     nuget     pypi     ruby     swift
     @Sendable
     @inlinable
-    public func getRepositoryEndpoint(_ input: GetRepositoryEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRepositoryEndpointResult {
+    public func getRepositoryEndpoint(_ input: GetRepositoryEndpointRequest, logger: Logger = .current) async throws -> GetRepositoryEndpointResult {
         try await self.client.execute(
             operation: "GetRepositoryEndpoint", 
             path: "/v1/repository/endpoint", 
@@ -1127,7 +1127,7 @@ public struct CodeArtifact: AWSService {
         endpointType: EndpointType? = nil,
         format: PackageFormat,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRepositoryEndpointResult {
         let input = GetRepositoryEndpointRequest(
             domain: domain, 
@@ -1142,7 +1142,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns the resource policy that is set on a repository.
     @Sendable
     @inlinable
-    public func getRepositoryPermissionsPolicy(_ input: GetRepositoryPermissionsPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRepositoryPermissionsPolicyResult {
+    public func getRepositoryPermissionsPolicy(_ input: GetRepositoryPermissionsPolicyRequest, logger: Logger = .current) async throws -> GetRepositoryPermissionsPolicyResult {
         try await self.client.execute(
             operation: "GetRepositoryPermissionsPolicy", 
             path: "/v1/repository/permissions/policy", 
@@ -1164,7 +1164,7 @@ public struct CodeArtifact: AWSService {
         domain: String,
         domainOwner: String? = nil,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRepositoryPermissionsPolicyResult {
         let input = GetRepositoryPermissionsPolicyRequest(
             domain: domain, 
@@ -1177,7 +1177,7 @@ public struct CodeArtifact: AWSService {
     /// Lists the repositories in the added repositories list of the specified restriction type for a package group. For more information about restriction types  and added repository lists, see Package group origin controls in the CodeArtifact User Guide.
     @Sendable
     @inlinable
-    public func listAllowedRepositoriesForGroup(_ input: ListAllowedRepositoriesForGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAllowedRepositoriesForGroupResult {
+    public func listAllowedRepositoriesForGroup(_ input: ListAllowedRepositoriesForGroupRequest, logger: Logger = .current) async throws -> ListAllowedRepositoriesForGroupResult {
         try await self.client.execute(
             operation: "ListAllowedRepositoriesForGroup", 
             path: "/v1/package-group-allowed-repositories", 
@@ -1205,7 +1205,7 @@ public struct CodeArtifact: AWSService {
         nextToken: String? = nil,
         originRestrictionType: PackageGroupOriginRestrictionType,
         packageGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAllowedRepositoriesForGroupResult {
         let input = ListAllowedRepositoriesForGroupRequest(
             domain: domain, 
@@ -1221,7 +1221,7 @@ public struct CodeArtifact: AWSService {
     /// Returns a list of packages associated with the requested package group. For information package group association and matching, see  Package group  definition syntax and matching behavior in the CodeArtifact User Guide.
     @Sendable
     @inlinable
-    public func listAssociatedPackages(_ input: ListAssociatedPackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedPackagesResult {
+    public func listAssociatedPackages(_ input: ListAssociatedPackagesRequest, logger: Logger = .current) async throws -> ListAssociatedPackagesResult {
         try await self.client.execute(
             operation: "ListAssociatedPackages", 
             path: "/v1/list-associated-packages", 
@@ -1249,7 +1249,7 @@ public struct CodeArtifact: AWSService {
         nextToken: String? = nil,
         packageGroup: String,
         preview: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedPackagesResult {
         let input = ListAssociatedPackagesRequest(
             domain: domain, 
@@ -1265,7 +1265,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a list of DomainSummary objects for all domains owned by the Amazon Web Services account that makes this call. Each returned DomainSummary object contains information about a domain.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsResult {
+    public func listDomains(_ input: ListDomainsRequest, logger: Logger = .current) async throws -> ListDomainsResult {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/v1/domains", 
@@ -1285,7 +1285,7 @@ public struct CodeArtifact: AWSService {
     public func listDomains(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsResult {
         let input = ListDomainsRequest(
             maxResults: maxResults, 
@@ -1297,7 +1297,7 @@ public struct CodeArtifact: AWSService {
     /// Returns a list of package groups in the requested domain.
     @Sendable
     @inlinable
-    public func listPackageGroups(_ input: ListPackageGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackageGroupsResult {
+    public func listPackageGroups(_ input: ListPackageGroupsRequest, logger: Logger = .current) async throws -> ListPackageGroupsResult {
         try await self.client.execute(
             operation: "ListPackageGroups", 
             path: "/v1/package-groups", 
@@ -1323,7 +1323,7 @@ public struct CodeArtifact: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackageGroupsResult {
         let input = ListPackageGroupsRequest(
             domain: domain, 
@@ -1338,7 +1338,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a list of  AssetSummary  objects for assets in a package version.
     @Sendable
     @inlinable
-    public func listPackageVersionAssets(_ input: ListPackageVersionAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackageVersionAssetsResult {
+    public func listPackageVersionAssets(_ input: ListPackageVersionAssetsRequest, logger: Logger = .current) async throws -> ListPackageVersionAssetsResult {
         try await self.client.execute(
             operation: "ListPackageVersionAssets", 
             path: "/v1/package/version/assets", 
@@ -1372,7 +1372,7 @@ public struct CodeArtifact: AWSService {
         package: String,
         packageVersion: String,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackageVersionAssetsResult {
         let input = ListPackageVersionAssetsRequest(
             domain: domain, 
@@ -1391,7 +1391,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns the direct dependencies for a package version. The dependencies are returned as  PackageDependency  objects. CodeArtifact extracts the dependencies for a package version from the metadata file for the package  format (for example, the package.json file for npm packages and the pom.xml file  for Maven). Any package version dependencies that are not listed in the configuration file are not returned.
     @Sendable
     @inlinable
-    public func listPackageVersionDependencies(_ input: ListPackageVersionDependenciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackageVersionDependenciesResult {
+    public func listPackageVersionDependencies(_ input: ListPackageVersionDependenciesRequest, logger: Logger = .current) async throws -> ListPackageVersionDependenciesResult {
         try await self.client.execute(
             operation: "ListPackageVersionDependencies", 
             path: "/v1/package/version/dependencies", 
@@ -1423,7 +1423,7 @@ public struct CodeArtifact: AWSService {
         package: String,
         packageVersion: String,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackageVersionDependenciesResult {
         let input = ListPackageVersionDependenciesRequest(
             domain: domain, 
@@ -1441,7 +1441,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a list of  PackageVersionSummary  objects for package versions in a repository that match the request parameters. Package versions of all statuses will be returned by default when calling list-package-versions with no  --status parameter.
     @Sendable
     @inlinable
-    public func listPackageVersions(_ input: ListPackageVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackageVersionsResult {
+    public func listPackageVersions(_ input: ListPackageVersionsRequest, logger: Logger = .current) async throws -> ListPackageVersionsResult {
         try await self.client.execute(
             operation: "ListPackageVersions", 
             path: "/v1/package/versions", 
@@ -1479,7 +1479,7 @@ public struct CodeArtifact: AWSService {
         repository: String,
         sortBy: PackageVersionSortType? = nil,
         status: PackageVersionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackageVersionsResult {
         let input = ListPackageVersionsRequest(
             domain: domain, 
@@ -1500,7 +1500,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a list of  PackageSummary  objects for packages in a repository that match the request parameters.
     @Sendable
     @inlinable
-    public func listPackages(_ input: ListPackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackagesResult {
+    public func listPackages(_ input: ListPackagesRequest, logger: Logger = .current) async throws -> ListPackagesResult {
         try await self.client.execute(
             operation: "ListPackages", 
             path: "/v1/packages", 
@@ -1536,7 +1536,7 @@ public struct CodeArtifact: AWSService {
         publish: AllowPublish? = nil,
         repository: String,
         upstream: AllowUpstream? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackagesResult {
         let input = ListPackagesRequest(
             domain: domain, 
@@ -1556,7 +1556,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a list of  RepositorySummary  objects. Each RepositorySummary contains information about a repository in the specified Amazon Web Services account and that matches the input  parameters.
     @Sendable
     @inlinable
-    public func listRepositories(_ input: ListRepositoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRepositoriesResult {
+    public func listRepositories(_ input: ListRepositoriesRequest, logger: Logger = .current) async throws -> ListRepositoriesResult {
         try await self.client.execute(
             operation: "ListRepositories", 
             path: "/v1/repositories", 
@@ -1578,7 +1578,7 @@ public struct CodeArtifact: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         repositoryPrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRepositoriesResult {
         let input = ListRepositoriesRequest(
             maxResults: maxResults, 
@@ -1591,7 +1591,7 @@ public struct CodeArtifact: AWSService {
     ///  Returns a list of  RepositorySummary  objects. Each RepositorySummary contains information about a repository in the specified domain and that matches the input  parameters.
     @Sendable
     @inlinable
-    public func listRepositoriesInDomain(_ input: ListRepositoriesInDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRepositoriesInDomainResult {
+    public func listRepositoriesInDomain(_ input: ListRepositoriesInDomainRequest, logger: Logger = .current) async throws -> ListRepositoriesInDomainResult {
         try await self.client.execute(
             operation: "ListRepositoriesInDomain", 
             path: "/v1/domain/repositories", 
@@ -1619,7 +1619,7 @@ public struct CodeArtifact: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         repositoryPrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRepositoriesInDomainResult {
         let input = ListRepositoriesInDomainRequest(
             administratorAccount: administratorAccount, 
@@ -1635,7 +1635,7 @@ public struct CodeArtifact: AWSService {
     /// Returns a list of direct children of the specified package group. For information package group hierarchy, see  Package group  definition syntax and matching behavior in the CodeArtifact User Guide.
     @Sendable
     @inlinable
-    public func listSubPackageGroups(_ input: ListSubPackageGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubPackageGroupsResult {
+    public func listSubPackageGroups(_ input: ListSubPackageGroupsRequest, logger: Logger = .current) async throws -> ListSubPackageGroupsResult {
         try await self.client.execute(
             operation: "ListSubPackageGroups", 
             path: "/v1/package-groups/sub-groups", 
@@ -1661,7 +1661,7 @@ public struct CodeArtifact: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         packageGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubPackageGroupsResult {
         let input = ListSubPackageGroupsRequest(
             domain: domain, 
@@ -1676,7 +1676,7 @@ public struct CodeArtifact: AWSService {
     /// Gets information about Amazon Web Services tags for a specified Amazon Resource Name (ARN) in CodeArtifact.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResult {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResult {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags", 
@@ -1694,7 +1694,7 @@ public struct CodeArtifact: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResult {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1705,7 +1705,7 @@ public struct CodeArtifact: AWSService {
     /// Creates a new package version containing one or more assets (or files). The unfinished flag can be used to keep the package version in the Unfinished state until all of its assets have been uploaded (see Package version status in the CodeArtifact user guide). To set the package version’s status to Published, omit the unfinished flag when uploading the final asset, or set the status using UpdatePackageVersionStatus. Once a package version’s status is set to Published, it cannot change back to Unfinished.  Only generic packages can be published using this API. For more information, see Using generic packages in the CodeArtifact User Guide.
     @Sendable
     @inlinable
-    public func publishPackageVersion(_ input: PublishPackageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishPackageVersionResult {
+    public func publishPackageVersion(_ input: PublishPackageVersionRequest, logger: Logger = .current) async throws -> PublishPackageVersionResult {
         try await self.client.execute(
             operation: "PublishPackageVersion", 
             path: "/v1/package/version/publish", 
@@ -1743,7 +1743,7 @@ public struct CodeArtifact: AWSService {
         packageVersion: String,
         repository: String,
         unfinished: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishPackageVersionResult {
         let input = PublishPackageVersionRequest(
             assetContent: assetContent, 
@@ -1764,7 +1764,7 @@ public struct CodeArtifact: AWSService {
     ///  Sets a resource policy on a domain that specifies permissions to access it.   When you call PutDomainPermissionsPolicy, the resource policy on the domain is ignored when evaluting permissions.  This ensures that the owner of a domain cannot lock themselves out of the domain, which would prevent them from being  able to update the resource policy.
     @Sendable
     @inlinable
-    public func putDomainPermissionsPolicy(_ input: PutDomainPermissionsPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDomainPermissionsPolicyResult {
+    public func putDomainPermissionsPolicy(_ input: PutDomainPermissionsPolicyRequest, logger: Logger = .current) async throws -> PutDomainPermissionsPolicyResult {
         try await self.client.execute(
             operation: "PutDomainPermissionsPolicy", 
             path: "/v1/domain/permissions/policy", 
@@ -1788,7 +1788,7 @@ public struct CodeArtifact: AWSService {
         domainOwner: String? = nil,
         policyDocument: String,
         policyRevision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDomainPermissionsPolicyResult {
         let input = PutDomainPermissionsPolicyRequest(
             domain: domain, 
@@ -1802,7 +1802,7 @@ public struct CodeArtifact: AWSService {
     /// Sets the package origin configuration for a package. The package origin configuration determines how new versions of a package can be added to a repository. You can allow or block direct  publishing of new package versions, or ingestion and retaining of new package versions from an external connection or upstream source.  For more information about package origin controls and configuration, see Editing package origin controls in the CodeArtifact User Guide.  PutPackageOriginConfiguration can be called on a package that doesn't yet exist in the repository. When called  on a package that does not exist, a package is created in the repository with no versions and the requested restrictions are set on the package.  This can be used to preemptively block ingesting or retaining any versions from external connections or upstream repositories, or to block  publishing any versions of the package into the repository before connecting any package managers or publishers to the repository.
     @Sendable
     @inlinable
-    public func putPackageOriginConfiguration(_ input: PutPackageOriginConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPackageOriginConfigurationResult {
+    public func putPackageOriginConfiguration(_ input: PutPackageOriginConfigurationRequest, logger: Logger = .current) async throws -> PutPackageOriginConfigurationResult {
         try await self.client.execute(
             operation: "PutPackageOriginConfiguration", 
             path: "/v1/package", 
@@ -1832,7 +1832,7 @@ public struct CodeArtifact: AWSService {
         package: String,
         repository: String,
         restrictions: PackageOriginRestrictions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPackageOriginConfigurationResult {
         let input = PutPackageOriginConfigurationRequest(
             domain: domain, 
@@ -1849,7 +1849,7 @@ public struct CodeArtifact: AWSService {
     ///  Sets the resource policy on a repository that specifies permissions to access it.   When you call PutRepositoryPermissionsPolicy, the resource policy on the repository is ignored when evaluting permissions.  This ensures that the owner of a repository cannot lock themselves out of the repository, which would prevent them from being  able to update the resource policy.
     @Sendable
     @inlinable
-    public func putRepositoryPermissionsPolicy(_ input: PutRepositoryPermissionsPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRepositoryPermissionsPolicyResult {
+    public func putRepositoryPermissionsPolicy(_ input: PutRepositoryPermissionsPolicyRequest, logger: Logger = .current) async throws -> PutRepositoryPermissionsPolicyResult {
         try await self.client.execute(
             operation: "PutRepositoryPermissionsPolicy", 
             path: "/v1/repository/permissions/policy", 
@@ -1875,7 +1875,7 @@ public struct CodeArtifact: AWSService {
         policyDocument: String,
         policyRevision: String? = nil,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRepositoryPermissionsPolicyResult {
         let input = PutRepositoryPermissionsPolicyRequest(
             domain: domain, 
@@ -1890,7 +1890,7 @@ public struct CodeArtifact: AWSService {
     /// Adds or updates tags for a resource in CodeArtifact.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResult {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResult {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tag", 
@@ -1910,7 +1910,7 @@ public struct CodeArtifact: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResult {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1922,7 +1922,7 @@ public struct CodeArtifact: AWSService {
     /// Removes tags from a resource in CodeArtifact.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResult {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResult {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/untag", 
@@ -1942,7 +1942,7 @@ public struct CodeArtifact: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResult {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1954,7 +1954,7 @@ public struct CodeArtifact: AWSService {
     /// Updates a package group. This API cannot be used to update a package group's origin configuration or pattern. To update a  package group's origin configuration, use UpdatePackageGroupOriginConfiguration.
     @Sendable
     @inlinable
-    public func updatePackageGroup(_ input: UpdatePackageGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackageGroupResult {
+    public func updatePackageGroup(_ input: UpdatePackageGroupRequest, logger: Logger = .current) async throws -> UpdatePackageGroupResult {
         try await self.client.execute(
             operation: "UpdatePackageGroup", 
             path: "/v1/package-group", 
@@ -1980,7 +1980,7 @@ public struct CodeArtifact: AWSService {
         domain: String,
         domainOwner: String? = nil,
         packageGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackageGroupResult {
         let input = UpdatePackageGroupRequest(
             contactInfo: contactInfo, 
@@ -1995,7 +1995,7 @@ public struct CodeArtifact: AWSService {
     /// Updates the package origin configuration for a package group. The package origin configuration determines how new versions of a package can be added to a repository. You can allow or block direct  publishing of new package versions, or ingestion and retaining of new package versions from an external connection or upstream source.  For more information about package group origin controls and configuration, see  Package group origin controls  in the CodeArtifact User Guide.
     @Sendable
     @inlinable
-    public func updatePackageGroupOriginConfiguration(_ input: UpdatePackageGroupOriginConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackageGroupOriginConfigurationResult {
+    public func updatePackageGroupOriginConfiguration(_ input: UpdatePackageGroupOriginConfigurationRequest, logger: Logger = .current) async throws -> UpdatePackageGroupOriginConfigurationResult {
         try await self.client.execute(
             operation: "UpdatePackageGroupOriginConfiguration", 
             path: "/v1/package-group-origin-configuration", 
@@ -2023,7 +2023,7 @@ public struct CodeArtifact: AWSService {
         packageGroup: String,
         removeAllowedRepositories: [PackageGroupAllowedRepository]? = nil,
         restrictions: [PackageGroupOriginRestrictionType: PackageGroupOriginRestrictionMode]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackageGroupOriginConfigurationResult {
         let input = UpdatePackageGroupOriginConfigurationRequest(
             addAllowedRepositories: addAllowedRepositories, 
@@ -2039,7 +2039,7 @@ public struct CodeArtifact: AWSService {
     ///  Updates the status of one or more versions of a package. Using UpdatePackageVersionsStatus,  you can update the status of package versions to Archived, Published, or Unlisted.  To set the status of a package version to Disposed, use  DisposePackageVersions.
     @Sendable
     @inlinable
-    public func updatePackageVersionsStatus(_ input: UpdatePackageVersionsStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackageVersionsStatusResult {
+    public func updatePackageVersionsStatus(_ input: UpdatePackageVersionsStatusRequest, logger: Logger = .current) async throws -> UpdatePackageVersionsStatusResult {
         try await self.client.execute(
             operation: "UpdatePackageVersionsStatus", 
             path: "/v1/package/versions/update_status", 
@@ -2075,7 +2075,7 @@ public struct CodeArtifact: AWSService {
         targetStatus: PackageVersionStatus,
         versionRevisions: [String: String]? = nil,
         versions: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackageVersionsStatusResult {
         let input = UpdatePackageVersionsStatusRequest(
             domain: domain, 
@@ -2095,7 +2095,7 @@ public struct CodeArtifact: AWSService {
     ///  Update the properties of a repository.
     @Sendable
     @inlinable
-    public func updateRepository(_ input: UpdateRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRepositoryResult {
+    public func updateRepository(_ input: UpdateRepositoryRequest, logger: Logger = .current) async throws -> UpdateRepositoryResult {
         try await self.client.execute(
             operation: "UpdateRepository", 
             path: "/v1/repository", 
@@ -2121,7 +2121,7 @@ public struct CodeArtifact: AWSService {
         domainOwner: String? = nil,
         repository: String,
         upstreams: [UpstreamRepository]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRepositoryResult {
         let input = UpdateRepositoryRequest(
             description: description, 
@@ -2155,7 +2155,7 @@ extension CodeArtifact {
     @inlinable
     public func listAllowedRepositoriesForGroupPaginator(
         _ input: ListAllowedRepositoriesForGroupRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAllowedRepositoriesForGroupRequest, ListAllowedRepositoriesForGroupResult> {
         return .init(
             input: input,
@@ -2181,7 +2181,7 @@ extension CodeArtifact {
         maxResults: Int? = nil,
         originRestrictionType: PackageGroupOriginRestrictionType,
         packageGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAllowedRepositoriesForGroupRequest, ListAllowedRepositoriesForGroupResult> {
         let input = ListAllowedRepositoriesForGroupRequest(
             domain: domain, 
@@ -2201,7 +2201,7 @@ extension CodeArtifact {
     @inlinable
     public func listAssociatedPackagesPaginator(
         _ input: ListAssociatedPackagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociatedPackagesRequest, ListAssociatedPackagesResult> {
         return .init(
             input: input,
@@ -2227,7 +2227,7 @@ extension CodeArtifact {
         maxResults: Int? = nil,
         packageGroup: String,
         preview: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociatedPackagesRequest, ListAssociatedPackagesResult> {
         let input = ListAssociatedPackagesRequest(
             domain: domain, 
@@ -2247,7 +2247,7 @@ extension CodeArtifact {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResult> {
         return .init(
             input: input,
@@ -2265,7 +2265,7 @@ extension CodeArtifact {
     @inlinable
     public func listDomainsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResult> {
         let input = ListDomainsRequest(
             maxResults: maxResults
@@ -2281,7 +2281,7 @@ extension CodeArtifact {
     @inlinable
     public func listPackageGroupsPaginator(
         _ input: ListPackageGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackageGroupsRequest, ListPackageGroupsResult> {
         return .init(
             input: input,
@@ -2305,7 +2305,7 @@ extension CodeArtifact {
         domainOwner: String? = nil,
         maxResults: Int? = nil,
         prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackageGroupsRequest, ListPackageGroupsResult> {
         let input = ListPackageGroupsRequest(
             domain: domain, 
@@ -2324,7 +2324,7 @@ extension CodeArtifact {
     @inlinable
     public func listPackageVersionAssetsPaginator(
         _ input: ListPackageVersionAssetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackageVersionAssetsRequest, ListPackageVersionAssetsResult> {
         return .init(
             input: input,
@@ -2356,7 +2356,7 @@ extension CodeArtifact {
         package: String,
         packageVersion: String,
         repository: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackageVersionAssetsRequest, ListPackageVersionAssetsResult> {
         let input = ListPackageVersionAssetsRequest(
             domain: domain, 
@@ -2379,7 +2379,7 @@ extension CodeArtifact {
     @inlinable
     public func listPackageVersionsPaginator(
         _ input: ListPackageVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackageVersionsRequest, ListPackageVersionsResult> {
         return .init(
             input: input,
@@ -2415,7 +2415,7 @@ extension CodeArtifact {
         repository: String,
         sortBy: PackageVersionSortType? = nil,
         status: PackageVersionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackageVersionsRequest, ListPackageVersionsResult> {
         let input = ListPackageVersionsRequest(
             domain: domain, 
@@ -2440,7 +2440,7 @@ extension CodeArtifact {
     @inlinable
     public func listPackagesPaginator(
         _ input: ListPackagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackagesRequest, ListPackagesResult> {
         return .init(
             input: input,
@@ -2474,7 +2474,7 @@ extension CodeArtifact {
         publish: AllowPublish? = nil,
         repository: String,
         upstream: AllowUpstream? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackagesRequest, ListPackagesResult> {
         let input = ListPackagesRequest(
             domain: domain, 
@@ -2498,7 +2498,7 @@ extension CodeArtifact {
     @inlinable
     public func listRepositoriesPaginator(
         _ input: ListRepositoriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRepositoriesRequest, ListRepositoriesResult> {
         return .init(
             input: input,
@@ -2518,7 +2518,7 @@ extension CodeArtifact {
     public func listRepositoriesPaginator(
         maxResults: Int? = nil,
         repositoryPrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRepositoriesRequest, ListRepositoriesResult> {
         let input = ListRepositoriesRequest(
             maxResults: maxResults, 
@@ -2535,7 +2535,7 @@ extension CodeArtifact {
     @inlinable
     public func listRepositoriesInDomainPaginator(
         _ input: ListRepositoriesInDomainRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRepositoriesInDomainRequest, ListRepositoriesInDomainResult> {
         return .init(
             input: input,
@@ -2561,7 +2561,7 @@ extension CodeArtifact {
         domainOwner: String? = nil,
         maxResults: Int? = nil,
         repositoryPrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRepositoriesInDomainRequest, ListRepositoriesInDomainResult> {
         let input = ListRepositoriesInDomainRequest(
             administratorAccount: administratorAccount, 
@@ -2581,7 +2581,7 @@ extension CodeArtifact {
     @inlinable
     public func listSubPackageGroupsPaginator(
         _ input: ListSubPackageGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubPackageGroupsRequest, ListSubPackageGroupsResult> {
         return .init(
             input: input,
@@ -2605,7 +2605,7 @@ extension CodeArtifact {
         domainOwner: String? = nil,
         maxResults: Int? = nil,
         packageGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubPackageGroupsRequest, ListSubPackageGroupsResult> {
         let input = ListSubPackageGroupsRequest(
             domain: domain, 

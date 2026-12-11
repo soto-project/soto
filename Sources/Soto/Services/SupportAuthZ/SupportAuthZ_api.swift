@@ -120,7 +120,7 @@ public struct SupportAuthZ: AWSService {
     /// Creates a support permit that authorizes an AWS support operator to perform specified actions on specified resources. The permit is cryptographically signed using a customer-managed AWS KMS key (ECC_NIST_P384, SIGN_VERIFY) to ensure non-repudiation.
     @Sendable
     @inlinable
-    public func createSupportPermit(_ input: CreateSupportPermitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSupportPermitOutput {
+    public func createSupportPermit(_ input: CreateSupportPermitInput, logger: Logger = .current) async throws -> CreateSupportPermitOutput {
         try await self.client.execute(
             operation: "CreateSupportPermit", 
             path: "/support-permits", 
@@ -150,7 +150,7 @@ public struct SupportAuthZ: AWSService {
         signingKeyInfo: SigningKeyInfo,
         supportCaseDisplayId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSupportPermitOutput {
         let input = CreateSupportPermitInput(
             clientToken: clientToken, 
@@ -167,7 +167,7 @@ public struct SupportAuthZ: AWSService {
     /// Deletes a support permit, revoking the authorization previously granted to the AWS support operator.
     @Sendable
     @inlinable
-    public func deleteSupportPermit(_ input: DeleteSupportPermitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSupportPermitOutput {
+    public func deleteSupportPermit(_ input: DeleteSupportPermitInput, logger: Logger = .current) async throws -> DeleteSupportPermitOutput {
         try await self.client.execute(
             operation: "DeleteSupportPermit", 
             path: "/support-permits/{supportPermitIdentifier}", 
@@ -185,7 +185,7 @@ public struct SupportAuthZ: AWSService {
     @inlinable
     public func deleteSupportPermit(
         supportPermitIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSupportPermitOutput {
         let input = DeleteSupportPermitInput(
             supportPermitIdentifier: supportPermitIdentifier
@@ -196,7 +196,7 @@ public struct SupportAuthZ: AWSService {
     /// Retrieves the description of a specific support action.
     @Sendable
     @inlinable
-    public func getAction(_ input: GetActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetActionOutput {
+    public func getAction(_ input: GetActionInput, logger: Logger = .current) async throws -> GetActionOutput {
         try await self.client.execute(
             operation: "GetAction", 
             path: "/actions/{action}", 
@@ -214,7 +214,7 @@ public struct SupportAuthZ: AWSService {
     @inlinable
     public func getAction(
         action: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetActionOutput {
         let input = GetActionInput(
             action: action
@@ -225,7 +225,7 @@ public struct SupportAuthZ: AWSService {
     /// Retrieves the details of a support permit by its ARN or name.
     @Sendable
     @inlinable
-    public func getSupportPermit(_ input: GetSupportPermitInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSupportPermitOutput {
+    public func getSupportPermit(_ input: GetSupportPermitInput, logger: Logger = .current) async throws -> GetSupportPermitOutput {
         try await self.client.execute(
             operation: "GetSupportPermit", 
             path: "/support-permits/{supportPermitIdentifier}", 
@@ -243,7 +243,7 @@ public struct SupportAuthZ: AWSService {
     @inlinable
     public func getSupportPermit(
         supportPermitIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSupportPermitOutput {
         let input = GetSupportPermitInput(
             supportPermitIdentifier: supportPermitIdentifier
@@ -254,7 +254,7 @@ public struct SupportAuthZ: AWSService {
     /// Lists available support actions for a specified AWS service. Use pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listActions(_ input: ListActionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActionsOutput {
+    public func listActions(_ input: ListActionsInput, logger: Logger = .current) async throws -> ListActionsOutput {
         try await self.client.execute(
             operation: "ListActions", 
             path: "/actions", 
@@ -276,7 +276,7 @@ public struct SupportAuthZ: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         service: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActionsOutput {
         let input = ListActionsInput(
             maxResults: maxResults, 
@@ -289,7 +289,7 @@ public struct SupportAuthZ: AWSService {
     /// Lists permit requests from AWS support operators. Use pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listSupportPermitRequests(_ input: ListSupportPermitRequestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSupportPermitRequestsOutput {
+    public func listSupportPermitRequests(_ input: ListSupportPermitRequestsInput, logger: Logger = .current) async throws -> ListSupportPermitRequestsOutput {
         try await self.client.execute(
             operation: "ListSupportPermitRequests", 
             path: "/support-permit-requests", 
@@ -311,7 +311,7 @@ public struct SupportAuthZ: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         supportCaseDisplayId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSupportPermitRequestsOutput {
         let input = ListSupportPermitRequestsInput(
             maxResults: maxResults, 
@@ -324,7 +324,7 @@ public struct SupportAuthZ: AWSService {
     /// Lists all support permits in the caller's account. Use pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listSupportPermits(_ input: ListSupportPermitsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSupportPermitsOutput {
+    public func listSupportPermits(_ input: ListSupportPermitsInput, logger: Logger = .current) async throws -> ListSupportPermitsOutput {
         try await self.client.execute(
             operation: "ListSupportPermits", 
             path: "/support-permits", 
@@ -346,7 +346,7 @@ public struct SupportAuthZ: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         supportPermitStatuses: [SupportPermitStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSupportPermitsOutput {
         let input = ListSupportPermitsInput(
             maxResults: maxResults, 
@@ -359,7 +359,7 @@ public struct SupportAuthZ: AWSService {
     /// Lists the tags associated with a support permit resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -377,7 +377,7 @@ public struct SupportAuthZ: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -388,7 +388,7 @@ public struct SupportAuthZ: AWSService {
     /// Rejects a permit request from an AWS support operator. The operator cannot proceed with the requested action.
     @Sendable
     @inlinable
-    public func rejectSupportPermitRequest(_ input: RejectSupportPermitRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectSupportPermitRequestOutput {
+    public func rejectSupportPermitRequest(_ input: RejectSupportPermitRequestInput, logger: Logger = .current) async throws -> RejectSupportPermitRequestOutput {
         try await self.client.execute(
             operation: "RejectSupportPermitRequest", 
             path: "/support-permit-requests/{requestArn}/reject", 
@@ -406,7 +406,7 @@ public struct SupportAuthZ: AWSService {
     @inlinable
     public func rejectSupportPermitRequest(
         requestArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectSupportPermitRequestOutput {
         let input = RejectSupportPermitRequestInput(
             requestArn: requestArn
@@ -417,7 +417,7 @@ public struct SupportAuthZ: AWSService {
     /// Adds or overwrites one or more tags for a support permit resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -437,7 +437,7 @@ public struct SupportAuthZ: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -449,7 +449,7 @@ public struct SupportAuthZ: AWSService {
     /// Removes one or more tags from a support permit resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -469,7 +469,7 @@ public struct SupportAuthZ: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -500,7 +500,7 @@ extension SupportAuthZ {
     @inlinable
     public func listActionsPaginator(
         _ input: ListActionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActionsInput, ListActionsOutput> {
         return .init(
             input: input,
@@ -520,7 +520,7 @@ extension SupportAuthZ {
     public func listActionsPaginator(
         maxResults: Int? = nil,
         service: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActionsInput, ListActionsOutput> {
         let input = ListActionsInput(
             maxResults: maxResults, 
@@ -537,7 +537,7 @@ extension SupportAuthZ {
     @inlinable
     public func listSupportPermitRequestsPaginator(
         _ input: ListSupportPermitRequestsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSupportPermitRequestsInput, ListSupportPermitRequestsOutput> {
         return .init(
             input: input,
@@ -557,7 +557,7 @@ extension SupportAuthZ {
     public func listSupportPermitRequestsPaginator(
         maxResults: Int? = nil,
         supportCaseDisplayId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSupportPermitRequestsInput, ListSupportPermitRequestsOutput> {
         let input = ListSupportPermitRequestsInput(
             maxResults: maxResults, 
@@ -574,7 +574,7 @@ extension SupportAuthZ {
     @inlinable
     public func listSupportPermitsPaginator(
         _ input: ListSupportPermitsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSupportPermitsInput, ListSupportPermitsOutput> {
         return .init(
             input: input,
@@ -594,7 +594,7 @@ extension SupportAuthZ {
     public func listSupportPermitsPaginator(
         maxResults: Int? = nil,
         supportPermitStatuses: [SupportPermitStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSupportPermitsInput, ListSupportPermitsOutput> {
         let input = ListSupportPermitsInput(
             maxResults: maxResults, 

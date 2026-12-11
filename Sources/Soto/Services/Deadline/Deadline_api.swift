@@ -120,7 +120,7 @@ public struct Deadline: AWSService {
     /// Assigns a farm membership level to a member.
     @Sendable
     @inlinable
-    public func associateMemberToFarm(_ input: AssociateMemberToFarmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateMemberToFarmResponse {
+    public func associateMemberToFarm(_ input: AssociateMemberToFarmRequest, logger: Logger = .current) async throws -> AssociateMemberToFarmResponse {
         try await self.client.execute(
             operation: "AssociateMemberToFarm", 
             path: "/2023-10-12/farms/{farmId}/members/{principalId}", 
@@ -149,7 +149,7 @@ public struct Deadline: AWSService {
         membershipLevel: MembershipLevel,
         principalId: String,
         principalType: DeadlinePrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateMemberToFarmResponse {
         let input = AssociateMemberToFarmRequest(
             farmId: farmId, 
@@ -165,7 +165,7 @@ public struct Deadline: AWSService {
     /// Assigns a fleet membership level to a member.
     @Sendable
     @inlinable
-    public func associateMemberToFleet(_ input: AssociateMemberToFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateMemberToFleetResponse {
+    public func associateMemberToFleet(_ input: AssociateMemberToFleetRequest, logger: Logger = .current) async throws -> AssociateMemberToFleetResponse {
         try await self.client.execute(
             operation: "AssociateMemberToFleet", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/members/{principalId}", 
@@ -196,7 +196,7 @@ public struct Deadline: AWSService {
         membershipLevel: MembershipLevel,
         principalId: String,
         principalType: DeadlinePrincipalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateMemberToFleetResponse {
         let input = AssociateMemberToFleetRequest(
             farmId: farmId, 
@@ -213,7 +213,7 @@ public struct Deadline: AWSService {
     /// Assigns a job membership level to a member
     @Sendable
     @inlinable
-    public func associateMemberToJob(_ input: AssociateMemberToJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateMemberToJobResponse {
+    public func associateMemberToJob(_ input: AssociateMemberToJobRequest, logger: Logger = .current) async throws -> AssociateMemberToJobResponse {
         try await self.client.execute(
             operation: "AssociateMemberToJob", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members/{principalId}", 
@@ -246,7 +246,7 @@ public struct Deadline: AWSService {
         principalId: String,
         principalType: DeadlinePrincipalType,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateMemberToJobResponse {
         let input = AssociateMemberToJobRequest(
             farmId: farmId, 
@@ -264,7 +264,7 @@ public struct Deadline: AWSService {
     /// Assigns a queue membership level to a member
     @Sendable
     @inlinable
-    public func associateMemberToQueue(_ input: AssociateMemberToQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateMemberToQueueResponse {
+    public func associateMemberToQueue(_ input: AssociateMemberToQueueRequest, logger: Logger = .current) async throws -> AssociateMemberToQueueResponse {
         try await self.client.execute(
             operation: "AssociateMemberToQueue", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/members/{principalId}", 
@@ -295,7 +295,7 @@ public struct Deadline: AWSService {
         principalId: String,
         principalType: DeadlinePrincipalType,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateMemberToQueueResponse {
         let input = AssociateMemberToQueueRequest(
             farmId: farmId, 
@@ -312,7 +312,7 @@ public struct Deadline: AWSService {
     /// Get Amazon Web Services credentials from the fleet role. The IAM permissions of the credentials are scoped down to have read-only access.
     @Sendable
     @inlinable
-    public func assumeFleetRoleForRead(_ input: AssumeFleetRoleForReadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssumeFleetRoleForReadResponse {
+    public func assumeFleetRoleForRead(_ input: AssumeFleetRoleForReadRequest, logger: Logger = .current) async throws -> AssumeFleetRoleForReadResponse {
         try await self.client.execute(
             operation: "AssumeFleetRoleForRead", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/read-roles", 
@@ -333,7 +333,7 @@ public struct Deadline: AWSService {
     public func assumeFleetRoleForRead(
         farmId: String,
         fleetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssumeFleetRoleForReadResponse {
         let input = AssumeFleetRoleForReadRequest(
             farmId: farmId, 
@@ -345,7 +345,7 @@ public struct Deadline: AWSService {
     /// Get credentials from the fleet role for a worker.
     @Sendable
     @inlinable
-    public func assumeFleetRoleForWorker(_ input: AssumeFleetRoleForWorkerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssumeFleetRoleForWorkerResponse {
+    public func assumeFleetRoleForWorker(_ input: AssumeFleetRoleForWorkerRequest, logger: Logger = .current) async throws -> AssumeFleetRoleForWorkerResponse {
         try await self.client.execute(
             operation: "AssumeFleetRoleForWorker", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/fleet-roles", 
@@ -368,7 +368,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fleetId: String,
         workerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssumeFleetRoleForWorkerResponse {
         let input = AssumeFleetRoleForWorkerRequest(
             farmId: farmId, 
@@ -381,7 +381,7 @@ public struct Deadline: AWSService {
     /// Gets Amazon Web Services credentials from the queue role. The IAM permissions of the credentials are scoped down to have read-only access.
     @Sendable
     @inlinable
-    public func assumeQueueRoleForRead(_ input: AssumeQueueRoleForReadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssumeQueueRoleForReadResponse {
+    public func assumeQueueRoleForRead(_ input: AssumeQueueRoleForReadRequest, logger: Logger = .current) async throws -> AssumeQueueRoleForReadResponse {
         try await self.client.execute(
             operation: "AssumeQueueRoleForRead", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/read-roles", 
@@ -402,7 +402,7 @@ public struct Deadline: AWSService {
     public func assumeQueueRoleForRead(
         farmId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssumeQueueRoleForReadResponse {
         let input = AssumeQueueRoleForReadRequest(
             farmId: farmId, 
@@ -414,7 +414,7 @@ public struct Deadline: AWSService {
     /// Allows a user to assume a role for a queue.
     @Sendable
     @inlinable
-    public func assumeQueueRoleForUser(_ input: AssumeQueueRoleForUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssumeQueueRoleForUserResponse {
+    public func assumeQueueRoleForUser(_ input: AssumeQueueRoleForUserRequest, logger: Logger = .current) async throws -> AssumeQueueRoleForUserResponse {
         try await self.client.execute(
             operation: "AssumeQueueRoleForUser", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/user-roles", 
@@ -435,7 +435,7 @@ public struct Deadline: AWSService {
     public func assumeQueueRoleForUser(
         farmId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssumeQueueRoleForUserResponse {
         let input = AssumeQueueRoleForUserRequest(
             farmId: farmId, 
@@ -447,7 +447,7 @@ public struct Deadline: AWSService {
     /// Allows a worker to assume a queue role.
     @Sendable
     @inlinable
-    public func assumeQueueRoleForWorker(_ input: AssumeQueueRoleForWorkerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssumeQueueRoleForWorkerResponse {
+    public func assumeQueueRoleForWorker(_ input: AssumeQueueRoleForWorkerRequest, logger: Logger = .current) async throws -> AssumeQueueRoleForWorkerResponse {
         try await self.client.execute(
             operation: "AssumeQueueRoleForWorker", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/queue-roles", 
@@ -472,7 +472,7 @@ public struct Deadline: AWSService {
         fleetId: String,
         queueId: String,
         workerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssumeQueueRoleForWorkerResponse {
         let input = AssumeQueueRoleForWorkerRequest(
             farmId: farmId, 
@@ -486,7 +486,7 @@ public struct Deadline: AWSService {
     /// Retrieves multiple jobs in a single request. This is a batch version of the GetJob API. The result of getting each job is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func batchGetJob(_ input: BatchGetJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetJobResponse {
+    public func batchGetJob(_ input: BatchGetJobRequest, logger: Logger = .current) async throws -> BatchGetJobResponse {
         try await self.client.execute(
             operation: "BatchGetJob", 
             path: "/2023-10-12/batch-get-job", 
@@ -505,7 +505,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func batchGetJob(
         identifiers: [BatchGetJobIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetJobResponse {
         let input = BatchGetJobRequest(
             identifiers: identifiers
@@ -516,7 +516,7 @@ public struct Deadline: AWSService {
     /// Get batched job details for a worker.
     @Sendable
     @inlinable
-    public func batchGetJobEntity(_ input: BatchGetJobEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetJobEntityResponse {
+    public func batchGetJobEntity(_ input: BatchGetJobEntityRequest, logger: Logger = .current) async throws -> BatchGetJobEntityResponse {
         try await self.client.execute(
             operation: "BatchGetJobEntity", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/batchGetJobEntity", 
@@ -541,7 +541,7 @@ public struct Deadline: AWSService {
         fleetId: String,
         identifiers: [JobEntityIdentifiersUnion],
         workerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetJobEntityResponse {
         let input = BatchGetJobEntityRequest(
             farmId: farmId, 
@@ -555,7 +555,7 @@ public struct Deadline: AWSService {
     /// Retrieves multiple sessions in a single request. This is a batch version of the GetSession API. The result of getting each session is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func batchGetSession(_ input: BatchGetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetSessionResponse {
+    public func batchGetSession(_ input: BatchGetSessionRequest, logger: Logger = .current) async throws -> BatchGetSessionResponse {
         try await self.client.execute(
             operation: "BatchGetSession", 
             path: "/2023-10-12/batch-get-session", 
@@ -574,7 +574,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func batchGetSession(
         identifiers: [BatchGetSessionIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetSessionResponse {
         let input = BatchGetSessionRequest(
             identifiers: identifiers
@@ -585,7 +585,7 @@ public struct Deadline: AWSService {
     /// Retrieves multiple session actions in a single request. This is a batch version of the GetSessionAction API. The result of getting each session action is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func batchGetSessionAction(_ input: BatchGetSessionActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetSessionActionResponse {
+    public func batchGetSessionAction(_ input: BatchGetSessionActionRequest, logger: Logger = .current) async throws -> BatchGetSessionActionResponse {
         try await self.client.execute(
             operation: "BatchGetSessionAction", 
             path: "/2023-10-12/batch-get-session-action", 
@@ -604,7 +604,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func batchGetSessionAction(
         identifiers: [BatchGetSessionActionIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetSessionActionResponse {
         let input = BatchGetSessionActionRequest(
             identifiers: identifiers
@@ -615,7 +615,7 @@ public struct Deadline: AWSService {
     /// Retrieves multiple steps in a single request. This is a batch version of the GetStep API. The result of getting each step is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func batchGetStep(_ input: BatchGetStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetStepResponse {
+    public func batchGetStep(_ input: BatchGetStepRequest, logger: Logger = .current) async throws -> BatchGetStepResponse {
         try await self.client.execute(
             operation: "BatchGetStep", 
             path: "/2023-10-12/batch-get-step", 
@@ -634,7 +634,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func batchGetStep(
         identifiers: [BatchGetStepIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetStepResponse {
         let input = BatchGetStepRequest(
             identifiers: identifiers
@@ -645,7 +645,7 @@ public struct Deadline: AWSService {
     /// Retrieves multiple tasks in a single request. This is a batch version of the GetTask API. The result of getting each task is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func batchGetTask(_ input: BatchGetTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetTaskResponse {
+    public func batchGetTask(_ input: BatchGetTaskRequest, logger: Logger = .current) async throws -> BatchGetTaskResponse {
         try await self.client.execute(
             operation: "BatchGetTask", 
             path: "/2023-10-12/batch-get-task", 
@@ -664,7 +664,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func batchGetTask(
         identifiers: [BatchGetTaskIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetTaskResponse {
         let input = BatchGetTaskRequest(
             identifiers: identifiers
@@ -675,7 +675,7 @@ public struct Deadline: AWSService {
     /// Retrieves multiple workers in a single request. This is a batch version of the GetWorker API. The result of getting each worker is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func batchGetWorker(_ input: BatchGetWorkerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetWorkerResponse {
+    public func batchGetWorker(_ input: BatchGetWorkerRequest, logger: Logger = .current) async throws -> BatchGetWorkerResponse {
         try await self.client.execute(
             operation: "BatchGetWorker", 
             path: "/2023-10-12/batch-get-worker", 
@@ -694,7 +694,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func batchGetWorker(
         identifiers: [BatchGetWorkerIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetWorkerResponse {
         let input = BatchGetWorkerRequest(
             identifiers: identifiers
@@ -705,7 +705,7 @@ public struct Deadline: AWSService {
     /// Updates multiple jobs in a single request. This is a batch version of the UpdateJob API. The result of updating each job is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200. When you change the status of a job to ARCHIVED, the job can't be scheduled or archived.  An archived job and its steps and tasks are deleted after 120 days. The job can't be recovered.
     @Sendable
     @inlinable
-    public func batchUpdateJob(_ input: BatchUpdateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateJobResponse {
+    public func batchUpdateJob(_ input: BatchUpdateJobRequest, logger: Logger = .current) async throws -> BatchUpdateJobResponse {
         try await self.client.execute(
             operation: "BatchUpdateJob", 
             path: "/2023-10-12/batch-update-job", 
@@ -726,7 +726,7 @@ public struct Deadline: AWSService {
     public func batchUpdateJob(
         clientToken: String? = BatchUpdateJobRequest.idempotencyToken(),
         jobs: [BatchUpdateJobItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateJobResponse {
         let input = BatchUpdateJobRequest(
             clientToken: clientToken, 
@@ -738,7 +738,7 @@ public struct Deadline: AWSService {
     /// Updates multiple tasks in a single request. This is a batch version of the UpdateTask API. The result of updating each task is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
     @Sendable
     @inlinable
-    public func batchUpdateTask(_ input: BatchUpdateTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateTaskResponse {
+    public func batchUpdateTask(_ input: BatchUpdateTaskRequest, logger: Logger = .current) async throws -> BatchUpdateTaskResponse {
         try await self.client.execute(
             operation: "BatchUpdateTask", 
             path: "/2023-10-12/batch-update-task", 
@@ -759,7 +759,7 @@ public struct Deadline: AWSService {
     public func batchUpdateTask(
         clientToken: String? = BatchUpdateTaskRequest.idempotencyToken(),
         tasks: [BatchUpdateTaskItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateTaskResponse {
         let input = BatchUpdateTaskRequest(
             clientToken: clientToken, 
@@ -771,7 +771,7 @@ public struct Deadline: AWSService {
     /// Copies a job template to an Amazon S3 bucket.
     @Sendable
     @inlinable
-    public func copyJobTemplate(_ input: CopyJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyJobTemplateResponse {
+    public func copyJobTemplate(_ input: CopyJobTemplateRequest, logger: Logger = .current) async throws -> CopyJobTemplateResponse {
         try await self.client.execute(
             operation: "CopyJobTemplate", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/template", 
@@ -796,7 +796,7 @@ public struct Deadline: AWSService {
         jobId: String,
         queueId: String,
         targetS3Location: S3Location,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyJobTemplateResponse {
         let input = CopyJobTemplateRequest(
             farmId: farmId, 
@@ -810,7 +810,7 @@ public struct Deadline: AWSService {
     /// Creates a budget to set spending thresholds for your rendering activity.
     @Sendable
     @inlinable
-    public func createBudget(_ input: CreateBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBudgetResponse {
+    public func createBudget(_ input: CreateBudgetRequest, logger: Logger = .current) async throws -> CreateBudgetResponse {
         try await self.client.execute(
             operation: "CreateBudget", 
             path: "/2023-10-12/farms/{farmId}/budgets", 
@@ -845,7 +845,7 @@ public struct Deadline: AWSService {
         schedule: BudgetSchedule,
         tags: [String: String]? = nil,
         usageTrackingResource: UsageTrackingResource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBudgetResponse {
         let input = CreateBudgetRequest(
             actions: actions, 
@@ -864,7 +864,7 @@ public struct Deadline: AWSService {
     /// Creates a farm to allow space for queues and fleets. Farms are the space where the components of your renders gather and are pieced together in the cloud. Farms contain budgets and allow you to enforce permissions. Deadline Cloud farms are a useful container for large projects.
     @Sendable
     @inlinable
-    public func createFarm(_ input: CreateFarmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFarmResponse {
+    public func createFarm(_ input: CreateFarmRequest, logger: Logger = .current) async throws -> CreateFarmResponse {
         try await self.client.execute(
             operation: "CreateFarm", 
             path: "/2023-10-12/farms", 
@@ -893,7 +893,7 @@ public struct Deadline: AWSService {
         displayName: String,
         kmsKeyArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFarmResponse {
         let input = CreateFarmRequest(
             clientToken: clientToken, 
@@ -909,7 +909,7 @@ public struct Deadline: AWSService {
     /// Creates a fleet. Fleets gather information relating to compute, or capacity, for renders within your farms. You can choose to manage your own capacity or opt to have fleets fully managed by Deadline Cloud.
     @Sendable
     @inlinable
-    public func createFleet(_ input: CreateFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFleetResponse {
+    public func createFleet(_ input: CreateFleetRequest, logger: Logger = .current) async throws -> CreateFleetResponse {
         try await self.client.execute(
             operation: "CreateFleet", 
             path: "/2023-10-12/farms/{farmId}/fleets", 
@@ -946,7 +946,7 @@ public struct Deadline: AWSService {
         minWorkerCount: Int? = nil,
         roleArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFleetResponse {
         let input = CreateFleetRequest(
             clientToken: clientToken, 
@@ -966,7 +966,7 @@ public struct Deadline: AWSService {
     /// Creates a job. A job is a set of instructions that Deadline Cloud uses to schedule and run work on available workers. For more information, see Deadline Cloud jobs.
     @Sendable
     @inlinable
-    public func createJob(_ input: CreateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobResponse {
+    public func createJob(_ input: CreateJobRequest, logger: Logger = .current) async throws -> CreateJobResponse {
         try await self.client.execute(
             operation: "CreateJob", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs", 
@@ -1017,7 +1017,7 @@ public struct Deadline: AWSService {
         targetTaskRunStatus: CreateJobTargetTaskRunStatus? = nil,
         template: String? = nil,
         templateType: JobTemplateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobResponse {
         let input = CreateJobRequest(
             attachments: attachments, 
@@ -1044,7 +1044,7 @@ public struct Deadline: AWSService {
     /// Creates a license endpoint to integrate your various licensed software used for rendering on Deadline Cloud.
     @Sendable
     @inlinable
-    public func createLicenseEndpoint(_ input: CreateLicenseEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLicenseEndpointResponse {
+    public func createLicenseEndpoint(_ input: CreateLicenseEndpointRequest, logger: Logger = .current) async throws -> CreateLicenseEndpointResponse {
         try await self.client.execute(
             operation: "CreateLicenseEndpoint", 
             path: "/2023-10-12/license-endpoints", 
@@ -1071,7 +1071,7 @@ public struct Deadline: AWSService {
         subnetIds: [String],
         tags: [String: String]? = nil,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLicenseEndpointResponse {
         let input = CreateLicenseEndpointRequest(
             clientToken: clientToken, 
@@ -1086,7 +1086,7 @@ public struct Deadline: AWSService {
     /// Creates a limit that manages the distribution of shared resources, such as floating licenses. A limit can throttle work assignments, help manage workloads, and track current usage. Before you use a limit, you must associate the limit with one or more queues.  You must add the amountRequirementName to a step in a job template to declare the limit requirement.
     @Sendable
     @inlinable
-    public func createLimit(_ input: CreateLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLimitResponse {
+    public func createLimit(_ input: CreateLimitRequest, logger: Logger = .current) async throws -> CreateLimitResponse {
         try await self.client.execute(
             operation: "CreateLimit", 
             path: "/2023-10-12/farms/{farmId}/limits", 
@@ -1115,7 +1115,7 @@ public struct Deadline: AWSService {
         displayName: String,
         farmId: String,
         maxCount: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLimitResponse {
         let input = CreateLimitRequest(
             amountRequirementName: amountRequirementName, 
@@ -1131,7 +1131,7 @@ public struct Deadline: AWSService {
     /// Creates an Amazon Web Services Deadline Cloud monitor that you can use to view your farms, queues, and fleets. After you submit a job, you can track the progress of the tasks and steps that make up the job, and then download the job's results.
     @Sendable
     @inlinable
-    public func createMonitor(_ input: CreateMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMonitorResponse {
+    public func createMonitor(_ input: CreateMonitorRequest, logger: Logger = .current) async throws -> CreateMonitorResponse {
         try await self.client.execute(
             operation: "CreateMonitor", 
             path: "/2023-10-12/monitors", 
@@ -1162,7 +1162,7 @@ public struct Deadline: AWSService {
         roleArn: String,
         subdomain: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMonitorResponse {
         let input = CreateMonitorRequest(
             clientToken: clientToken, 
@@ -1179,7 +1179,7 @@ public struct Deadline: AWSService {
     /// Creates a queue to coordinate the order in which jobs run on a farm. A queue can also specify where to pull resources and indicate where to output completed jobs.
     @Sendable
     @inlinable
-    public func createQueue(_ input: CreateQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueueResponse {
+    public func createQueue(_ input: CreateQueueRequest, logger: Logger = .current) async throws -> CreateQueueResponse {
         try await self.client.execute(
             operation: "CreateQueue", 
             path: "/2023-10-12/farms/{farmId}/queues", 
@@ -1220,7 +1220,7 @@ public struct Deadline: AWSService {
         roleArn: String? = nil,
         schedulingConfiguration: SchedulingConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueueResponse {
         let input = CreateQueueRequest(
             allowedStorageProfileIds: allowedStorageProfileIds, 
@@ -1242,7 +1242,7 @@ public struct Deadline: AWSService {
     /// Creates an environment for a queue that defines how jobs in the queue run.
     @Sendable
     @inlinable
-    public func createQueueEnvironment(_ input: CreateQueueEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueueEnvironmentResponse {
+    public func createQueueEnvironment(_ input: CreateQueueEnvironmentRequest, logger: Logger = .current) async throws -> CreateQueueEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateQueueEnvironment", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/environments", 
@@ -1271,7 +1271,7 @@ public struct Deadline: AWSService {
         queueId: String,
         template: String,
         templateType: EnvironmentTemplateType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueueEnvironmentResponse {
         let input = CreateQueueEnvironmentRequest(
             clientToken: clientToken, 
@@ -1287,7 +1287,7 @@ public struct Deadline: AWSService {
     /// Creates an association between a queue and a fleet.
     @Sendable
     @inlinable
-    public func createQueueFleetAssociation(_ input: CreateQueueFleetAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueueFleetAssociationResponse {
+    public func createQueueFleetAssociation(_ input: CreateQueueFleetAssociationRequest, logger: Logger = .current) async throws -> CreateQueueFleetAssociationResponse {
         try await self.client.execute(
             operation: "CreateQueueFleetAssociation", 
             path: "/2023-10-12/farms/{farmId}/queue-fleet-associations", 
@@ -1310,7 +1310,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fleetId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueueFleetAssociationResponse {
         let input = CreateQueueFleetAssociationRequest(
             farmId: farmId, 
@@ -1323,7 +1323,7 @@ public struct Deadline: AWSService {
     /// Associates a limit with a particular queue. After the limit is associated, all workers for jobs that specify the limit associated with the queue are subject to the limit. You can't associate two limits with the same amountRequirementName to the same queue.
     @Sendable
     @inlinable
-    public func createQueueLimitAssociation(_ input: CreateQueueLimitAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueueLimitAssociationResponse {
+    public func createQueueLimitAssociation(_ input: CreateQueueLimitAssociationRequest, logger: Logger = .current) async throws -> CreateQueueLimitAssociationResponse {
         try await self.client.execute(
             operation: "CreateQueueLimitAssociation", 
             path: "/2023-10-12/farms/{farmId}/queue-limit-associations", 
@@ -1346,7 +1346,7 @@ public struct Deadline: AWSService {
         farmId: String,
         limitId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueueLimitAssociationResponse {
         let input = CreateQueueLimitAssociationRequest(
             farmId: farmId, 
@@ -1359,7 +1359,7 @@ public struct Deadline: AWSService {
     /// Creates a storage profile that specifies the operating system, file type, and file location of resources used on a farm.
     @Sendable
     @inlinable
-    public func createStorageProfile(_ input: CreateStorageProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStorageProfileResponse {
+    public func createStorageProfile(_ input: CreateStorageProfileRequest, logger: Logger = .current) async throws -> CreateStorageProfileResponse {
         try await self.client.execute(
             operation: "CreateStorageProfile", 
             path: "/2023-10-12/farms/{farmId}/storage-profiles", 
@@ -1386,7 +1386,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fileSystemLocations: [FileSystemLocation]? = nil,
         osFamily: StorageProfileOperatingSystemFamily,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStorageProfileResponse {
         let input = CreateStorageProfileRequest(
             clientToken: clientToken, 
@@ -1401,7 +1401,7 @@ public struct Deadline: AWSService {
     /// Creates a worker. A worker tells your instance how much processing power (vCPU), and memory (GiB) you’ll need to assemble the digital assets held within a particular instance. You can specify certain instance types to use, or let the worker know which instances types to exclude. Deadline Cloud limits the number of workers to less than or equal to the fleet's maximum worker count. The service maintains eventual consistency for the worker count. If you make multiple rapid calls to CreateWorker before the field updates, you might exceed your fleet's maximum worker count. For example, if your maxWorkerCount is 10 and you currently have 9 workers, making two quick CreateWorker calls might successfully create 2 workers instead of 1, resulting in 11 total workers.
     @Sendable
     @inlinable
-    public func createWorker(_ input: CreateWorkerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkerResponse {
+    public func createWorker(_ input: CreateWorkerRequest, logger: Logger = .current) async throws -> CreateWorkerResponse {
         try await self.client.execute(
             operation: "CreateWorker", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers", 
@@ -1428,7 +1428,7 @@ public struct Deadline: AWSService {
         fleetId: String,
         hostProperties: HostPropertiesRequest? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkerResponse {
         let input = CreateWorkerRequest(
             clientToken: clientToken, 
@@ -1443,7 +1443,7 @@ public struct Deadline: AWSService {
     /// Deletes a budget.
     @Sendable
     @inlinable
-    public func deleteBudget(_ input: DeleteBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBudgetResponse {
+    public func deleteBudget(_ input: DeleteBudgetRequest, logger: Logger = .current) async throws -> DeleteBudgetResponse {
         try await self.client.execute(
             operation: "DeleteBudget", 
             path: "/2023-10-12/farms/{farmId}/budgets/{budgetId}", 
@@ -1464,7 +1464,7 @@ public struct Deadline: AWSService {
     public func deleteBudget(
         budgetId: String,
         farmId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBudgetResponse {
         let input = DeleteBudgetRequest(
             budgetId: budgetId, 
@@ -1476,7 +1476,7 @@ public struct Deadline: AWSService {
     /// Deletes a farm.
     @Sendable
     @inlinable
-    public func deleteFarm(_ input: DeleteFarmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFarmResponse {
+    public func deleteFarm(_ input: DeleteFarmRequest, logger: Logger = .current) async throws -> DeleteFarmResponse {
         try await self.client.execute(
             operation: "DeleteFarm", 
             path: "/2023-10-12/farms/{farmId}", 
@@ -1495,7 +1495,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func deleteFarm(
         farmId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFarmResponse {
         let input = DeleteFarmRequest(
             farmId: farmId
@@ -1506,7 +1506,7 @@ public struct Deadline: AWSService {
     /// Deletes a fleet.
     @Sendable
     @inlinable
-    public func deleteFleet(_ input: DeleteFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFleetResponse {
+    public func deleteFleet(_ input: DeleteFleetRequest, logger: Logger = .current) async throws -> DeleteFleetResponse {
         try await self.client.execute(
             operation: "DeleteFleet", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}", 
@@ -1529,7 +1529,7 @@ public struct Deadline: AWSService {
         clientToken: String? = DeleteFleetRequest.idempotencyToken(),
         farmId: String,
         fleetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFleetResponse {
         let input = DeleteFleetRequest(
             clientToken: clientToken, 
@@ -1542,7 +1542,7 @@ public struct Deadline: AWSService {
     /// Deletes a license endpoint.
     @Sendable
     @inlinable
-    public func deleteLicenseEndpoint(_ input: DeleteLicenseEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLicenseEndpointResponse {
+    public func deleteLicenseEndpoint(_ input: DeleteLicenseEndpointRequest, logger: Logger = .current) async throws -> DeleteLicenseEndpointResponse {
         try await self.client.execute(
             operation: "DeleteLicenseEndpoint", 
             path: "/2023-10-12/license-endpoints/{licenseEndpointId}", 
@@ -1561,7 +1561,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func deleteLicenseEndpoint(
         licenseEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLicenseEndpointResponse {
         let input = DeleteLicenseEndpointRequest(
             licenseEndpointId: licenseEndpointId
@@ -1572,7 +1572,7 @@ public struct Deadline: AWSService {
     /// Removes a limit from the specified farm. Before you delete a limit you must use the DeleteQueueLimitAssociation operation to remove the association with any queues.
     @Sendable
     @inlinable
-    public func deleteLimit(_ input: DeleteLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLimitResponse {
+    public func deleteLimit(_ input: DeleteLimitRequest, logger: Logger = .current) async throws -> DeleteLimitResponse {
         try await self.client.execute(
             operation: "DeleteLimit", 
             path: "/2023-10-12/farms/{farmId}/limits/{limitId}", 
@@ -1593,7 +1593,7 @@ public struct Deadline: AWSService {
     public func deleteLimit(
         farmId: String,
         limitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLimitResponse {
         let input = DeleteLimitRequest(
             farmId: farmId, 
@@ -1605,7 +1605,7 @@ public struct Deadline: AWSService {
     /// Deletes a metered product.
     @Sendable
     @inlinable
-    public func deleteMeteredProduct(_ input: DeleteMeteredProductRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMeteredProductResponse {
+    public func deleteMeteredProduct(_ input: DeleteMeteredProductRequest, logger: Logger = .current) async throws -> DeleteMeteredProductResponse {
         try await self.client.execute(
             operation: "DeleteMeteredProduct", 
             path: "/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products/{productId}", 
@@ -1626,7 +1626,7 @@ public struct Deadline: AWSService {
     public func deleteMeteredProduct(
         licenseEndpointId: String,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMeteredProductResponse {
         let input = DeleteMeteredProductRequest(
             licenseEndpointId: licenseEndpointId, 
@@ -1638,7 +1638,7 @@ public struct Deadline: AWSService {
     /// Removes a Deadline Cloud monitor. After you delete a monitor, you can create a new one and attach farms to the monitor.
     @Sendable
     @inlinable
-    public func deleteMonitor(_ input: DeleteMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMonitorResponse {
+    public func deleteMonitor(_ input: DeleteMonitorRequest, logger: Logger = .current) async throws -> DeleteMonitorResponse {
         try await self.client.execute(
             operation: "DeleteMonitor", 
             path: "/2023-10-12/monitors/{monitorId}", 
@@ -1657,7 +1657,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func deleteMonitor(
         monitorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMonitorResponse {
         let input = DeleteMonitorRequest(
             monitorId: monitorId
@@ -1668,7 +1668,7 @@ public struct Deadline: AWSService {
     /// Deletes a queue.  You can't recover the jobs in a queue if you delete the queue. Deleting the queue also deletes the jobs in that queue.
     @Sendable
     @inlinable
-    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueueResponse {
+    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = .current) async throws -> DeleteQueueResponse {
         try await self.client.execute(
             operation: "DeleteQueue", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}", 
@@ -1689,7 +1689,7 @@ public struct Deadline: AWSService {
     public func deleteQueue(
         farmId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueueResponse {
         let input = DeleteQueueRequest(
             farmId: farmId, 
@@ -1701,7 +1701,7 @@ public struct Deadline: AWSService {
     /// Deletes a queue environment.
     @Sendable
     @inlinable
-    public func deleteQueueEnvironment(_ input: DeleteQueueEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueueEnvironmentResponse {
+    public func deleteQueueEnvironment(_ input: DeleteQueueEnvironmentRequest, logger: Logger = .current) async throws -> DeleteQueueEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteQueueEnvironment", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}", 
@@ -1724,7 +1724,7 @@ public struct Deadline: AWSService {
         farmId: String,
         queueEnvironmentId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueueEnvironmentResponse {
         let input = DeleteQueueEnvironmentRequest(
             farmId: farmId, 
@@ -1737,7 +1737,7 @@ public struct Deadline: AWSService {
     /// Deletes a queue-fleet association.
     @Sendable
     @inlinable
-    public func deleteQueueFleetAssociation(_ input: DeleteQueueFleetAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueueFleetAssociationResponse {
+    public func deleteQueueFleetAssociation(_ input: DeleteQueueFleetAssociationRequest, logger: Logger = .current) async throws -> DeleteQueueFleetAssociationResponse {
         try await self.client.execute(
             operation: "DeleteQueueFleetAssociation", 
             path: "/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}", 
@@ -1760,7 +1760,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fleetId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueueFleetAssociationResponse {
         let input = DeleteQueueFleetAssociationRequest(
             farmId: farmId, 
@@ -1773,7 +1773,7 @@ public struct Deadline: AWSService {
     /// Removes the association between a queue and a limit. You must use the UpdateQueueLimitAssociation operation to set the status to STOP_LIMIT_USAGE_AND_COMPLETE_TASKS or STOP_LIMIT_USAGE_AND_CANCEL_TASKS. The status does not change immediately. Use the GetQueueLimitAssociation operation to see if the status changed to STOPPED before deleting the association.
     @Sendable
     @inlinable
-    public func deleteQueueLimitAssociation(_ input: DeleteQueueLimitAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueueLimitAssociationResponse {
+    public func deleteQueueLimitAssociation(_ input: DeleteQueueLimitAssociationRequest, logger: Logger = .current) async throws -> DeleteQueueLimitAssociationResponse {
         try await self.client.execute(
             operation: "DeleteQueueLimitAssociation", 
             path: "/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}", 
@@ -1796,7 +1796,7 @@ public struct Deadline: AWSService {
         farmId: String,
         limitId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueueLimitAssociationResponse {
         let input = DeleteQueueLimitAssociationRequest(
             farmId: farmId, 
@@ -1809,7 +1809,7 @@ public struct Deadline: AWSService {
     /// Deletes a storage profile.
     @Sendable
     @inlinable
-    public func deleteStorageProfile(_ input: DeleteStorageProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStorageProfileResponse {
+    public func deleteStorageProfile(_ input: DeleteStorageProfileRequest, logger: Logger = .current) async throws -> DeleteStorageProfileResponse {
         try await self.client.execute(
             operation: "DeleteStorageProfile", 
             path: "/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}", 
@@ -1830,7 +1830,7 @@ public struct Deadline: AWSService {
     public func deleteStorageProfile(
         farmId: String,
         storageProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStorageProfileResponse {
         let input = DeleteStorageProfileRequest(
             farmId: farmId, 
@@ -1842,7 +1842,7 @@ public struct Deadline: AWSService {
     /// Deletes a persistent volume.
     @Sendable
     @inlinable
-    public func deleteVolume(_ input: DeleteVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVolumeResponse {
+    public func deleteVolume(_ input: DeleteVolumeRequest, logger: Logger = .current) async throws -> DeleteVolumeResponse {
         try await self.client.execute(
             operation: "DeleteVolume", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes/{volumeId}", 
@@ -1865,7 +1865,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fleetId: String,
         volumeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVolumeResponse {
         let input = DeleteVolumeRequest(
             farmId: farmId, 
@@ -1878,7 +1878,7 @@ public struct Deadline: AWSService {
     /// Deletes a worker.
     @Sendable
     @inlinable
-    public func deleteWorker(_ input: DeleteWorkerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkerResponse {
+    public func deleteWorker(_ input: DeleteWorkerRequest, logger: Logger = .current) async throws -> DeleteWorkerResponse {
         try await self.client.execute(
             operation: "DeleteWorker", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}", 
@@ -1901,7 +1901,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fleetId: String,
         workerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkerResponse {
         let input = DeleteWorkerRequest(
             farmId: farmId, 
@@ -1914,7 +1914,7 @@ public struct Deadline: AWSService {
     /// Disassociates a member from a farm.
     @Sendable
     @inlinable
-    public func disassociateMemberFromFarm(_ input: DisassociateMemberFromFarmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMemberFromFarmResponse {
+    public func disassociateMemberFromFarm(_ input: DisassociateMemberFromFarmRequest, logger: Logger = .current) async throws -> DisassociateMemberFromFarmResponse {
         try await self.client.execute(
             operation: "DisassociateMemberFromFarm", 
             path: "/2023-10-12/farms/{farmId}/members/{principalId}", 
@@ -1935,7 +1935,7 @@ public struct Deadline: AWSService {
     public func disassociateMemberFromFarm(
         farmId: String,
         principalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMemberFromFarmResponse {
         let input = DisassociateMemberFromFarmRequest(
             farmId: farmId, 
@@ -1947,7 +1947,7 @@ public struct Deadline: AWSService {
     /// Disassociates a member from a fleet.
     @Sendable
     @inlinable
-    public func disassociateMemberFromFleet(_ input: DisassociateMemberFromFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMemberFromFleetResponse {
+    public func disassociateMemberFromFleet(_ input: DisassociateMemberFromFleetRequest, logger: Logger = .current) async throws -> DisassociateMemberFromFleetResponse {
         try await self.client.execute(
             operation: "DisassociateMemberFromFleet", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/members/{principalId}", 
@@ -1970,7 +1970,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fleetId: String,
         principalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMemberFromFleetResponse {
         let input = DisassociateMemberFromFleetRequest(
             farmId: farmId, 
@@ -1983,7 +1983,7 @@ public struct Deadline: AWSService {
     /// Disassociates a member from a job.
     @Sendable
     @inlinable
-    public func disassociateMemberFromJob(_ input: DisassociateMemberFromJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMemberFromJobResponse {
+    public func disassociateMemberFromJob(_ input: DisassociateMemberFromJobRequest, logger: Logger = .current) async throws -> DisassociateMemberFromJobResponse {
         try await self.client.execute(
             operation: "DisassociateMemberFromJob", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members/{principalId}", 
@@ -2008,7 +2008,7 @@ public struct Deadline: AWSService {
         jobId: String,
         principalId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMemberFromJobResponse {
         let input = DisassociateMemberFromJobRequest(
             farmId: farmId, 
@@ -2022,7 +2022,7 @@ public struct Deadline: AWSService {
     /// Disassociates a member from a queue.
     @Sendable
     @inlinable
-    public func disassociateMemberFromQueue(_ input: DisassociateMemberFromQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMemberFromQueueResponse {
+    public func disassociateMemberFromQueue(_ input: DisassociateMemberFromQueueRequest, logger: Logger = .current) async throws -> DisassociateMemberFromQueueResponse {
         try await self.client.execute(
             operation: "DisassociateMemberFromQueue", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/members/{principalId}", 
@@ -2045,7 +2045,7 @@ public struct Deadline: AWSService {
         farmId: String,
         principalId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMemberFromQueueResponse {
         let input = DisassociateMemberFromQueueRequest(
             farmId: farmId, 
@@ -2058,7 +2058,7 @@ public struct Deadline: AWSService {
     /// Get a budget.
     @Sendable
     @inlinable
-    public func getBudget(_ input: GetBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBudgetResponse {
+    public func getBudget(_ input: GetBudgetRequest, logger: Logger = .current) async throws -> GetBudgetResponse {
         try await self.client.execute(
             operation: "GetBudget", 
             path: "/2023-10-12/farms/{farmId}/budgets/{budgetId}", 
@@ -2079,7 +2079,7 @@ public struct Deadline: AWSService {
     public func getBudget(
         budgetId: String,
         farmId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBudgetResponse {
         let input = GetBudgetRequest(
             budgetId: budgetId, 
@@ -2091,7 +2091,7 @@ public struct Deadline: AWSService {
     /// Get a farm.
     @Sendable
     @inlinable
-    public func getFarm(_ input: GetFarmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFarmResponse {
+    public func getFarm(_ input: GetFarmRequest, logger: Logger = .current) async throws -> GetFarmResponse {
         try await self.client.execute(
             operation: "GetFarm", 
             path: "/2023-10-12/farms/{farmId}", 
@@ -2110,7 +2110,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func getFarm(
         farmId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFarmResponse {
         let input = GetFarmRequest(
             farmId: farmId
@@ -2121,7 +2121,7 @@ public struct Deadline: AWSService {
     /// Get a fleet.
     @Sendable
     @inlinable
-    public func getFleet(_ input: GetFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFleetResponse {
+    public func getFleet(_ input: GetFleetRequest, logger: Logger = .current) async throws -> GetFleetResponse {
         try await self.client.execute(
             operation: "GetFleet", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}", 
@@ -2142,7 +2142,7 @@ public struct Deadline: AWSService {
     public func getFleet(
         farmId: String,
         fleetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFleetResponse {
         let input = GetFleetRequest(
             farmId: farmId, 
@@ -2154,7 +2154,7 @@ public struct Deadline: AWSService {
     /// Gets a Deadline Cloud job.
     @Sendable
     @inlinable
-    public func getJob(_ input: GetJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobResponse {
+    public func getJob(_ input: GetJobRequest, logger: Logger = .current) async throws -> GetJobResponse {
         try await self.client.execute(
             operation: "GetJob", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}", 
@@ -2177,7 +2177,7 @@ public struct Deadline: AWSService {
         farmId: String,
         jobId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobResponse {
         let input = GetJobRequest(
             farmId: farmId, 
@@ -2190,7 +2190,7 @@ public struct Deadline: AWSService {
     /// Gets a licence endpoint.
     @Sendable
     @inlinable
-    public func getLicenseEndpoint(_ input: GetLicenseEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLicenseEndpointResponse {
+    public func getLicenseEndpoint(_ input: GetLicenseEndpointRequest, logger: Logger = .current) async throws -> GetLicenseEndpointResponse {
         try await self.client.execute(
             operation: "GetLicenseEndpoint", 
             path: "/2023-10-12/license-endpoints/{licenseEndpointId}", 
@@ -2209,7 +2209,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func getLicenseEndpoint(
         licenseEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLicenseEndpointResponse {
         let input = GetLicenseEndpointRequest(
             licenseEndpointId: licenseEndpointId
@@ -2220,7 +2220,7 @@ public struct Deadline: AWSService {
     /// Gets information about a specific limit.
     @Sendable
     @inlinable
-    public func getLimit(_ input: GetLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLimitResponse {
+    public func getLimit(_ input: GetLimitRequest, logger: Logger = .current) async throws -> GetLimitResponse {
         try await self.client.execute(
             operation: "GetLimit", 
             path: "/2023-10-12/farms/{farmId}/limits/{limitId}", 
@@ -2241,7 +2241,7 @@ public struct Deadline: AWSService {
     public func getLimit(
         farmId: String,
         limitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLimitResponse {
         let input = GetLimitRequest(
             farmId: farmId, 
@@ -2253,7 +2253,7 @@ public struct Deadline: AWSService {
     /// Gets information about the specified monitor.
     @Sendable
     @inlinable
-    public func getMonitor(_ input: GetMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMonitorResponse {
+    public func getMonitor(_ input: GetMonitorRequest, logger: Logger = .current) async throws -> GetMonitorResponse {
         try await self.client.execute(
             operation: "GetMonitor", 
             path: "/2023-10-12/monitors/{monitorId}", 
@@ -2272,7 +2272,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func getMonitor(
         monitorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMonitorResponse {
         let input = GetMonitorRequest(
             monitorId: monitorId
@@ -2283,7 +2283,7 @@ public struct Deadline: AWSService {
     /// Gets the settings for a Deadline Cloud monitor.
     @Sendable
     @inlinable
-    public func getMonitorSettings(_ input: GetMonitorSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMonitorSettingsResponse {
+    public func getMonitorSettings(_ input: GetMonitorSettingsRequest, logger: Logger = .current) async throws -> GetMonitorSettingsResponse {
         try await self.client.execute(
             operation: "GetMonitorSettings", 
             path: "/2023-10-12/monitors/{monitorId}/settings", 
@@ -2302,7 +2302,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func getMonitorSettings(
         monitorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMonitorSettingsResponse {
         let input = GetMonitorSettingsRequest(
             monitorId: monitorId
@@ -2313,7 +2313,7 @@ public struct Deadline: AWSService {
     /// Gets a queue.
     @Sendable
     @inlinable
-    public func getQueue(_ input: GetQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueueResponse {
+    public func getQueue(_ input: GetQueueRequest, logger: Logger = .current) async throws -> GetQueueResponse {
         try await self.client.execute(
             operation: "GetQueue", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}", 
@@ -2334,7 +2334,7 @@ public struct Deadline: AWSService {
     public func getQueue(
         farmId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueueResponse {
         let input = GetQueueRequest(
             farmId: farmId, 
@@ -2346,7 +2346,7 @@ public struct Deadline: AWSService {
     /// Gets a queue environment.
     @Sendable
     @inlinable
-    public func getQueueEnvironment(_ input: GetQueueEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueueEnvironmentResponse {
+    public func getQueueEnvironment(_ input: GetQueueEnvironmentRequest, logger: Logger = .current) async throws -> GetQueueEnvironmentResponse {
         try await self.client.execute(
             operation: "GetQueueEnvironment", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}", 
@@ -2369,7 +2369,7 @@ public struct Deadline: AWSService {
         farmId: String,
         queueEnvironmentId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueueEnvironmentResponse {
         let input = GetQueueEnvironmentRequest(
             farmId: farmId, 
@@ -2382,7 +2382,7 @@ public struct Deadline: AWSService {
     /// Gets a queue-fleet association.
     @Sendable
     @inlinable
-    public func getQueueFleetAssociation(_ input: GetQueueFleetAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueueFleetAssociationResponse {
+    public func getQueueFleetAssociation(_ input: GetQueueFleetAssociationRequest, logger: Logger = .current) async throws -> GetQueueFleetAssociationResponse {
         try await self.client.execute(
             operation: "GetQueueFleetAssociation", 
             path: "/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}", 
@@ -2405,7 +2405,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fleetId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueueFleetAssociationResponse {
         let input = GetQueueFleetAssociationRequest(
             farmId: farmId, 
@@ -2418,7 +2418,7 @@ public struct Deadline: AWSService {
     /// Gets information about a specific association between a queue and a limit.
     @Sendable
     @inlinable
-    public func getQueueLimitAssociation(_ input: GetQueueLimitAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueueLimitAssociationResponse {
+    public func getQueueLimitAssociation(_ input: GetQueueLimitAssociationRequest, logger: Logger = .current) async throws -> GetQueueLimitAssociationResponse {
         try await self.client.execute(
             operation: "GetQueueLimitAssociation", 
             path: "/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}", 
@@ -2441,7 +2441,7 @@ public struct Deadline: AWSService {
         farmId: String,
         limitId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueueLimitAssociationResponse {
         let input = GetQueueLimitAssociationRequest(
             farmId: farmId, 
@@ -2454,7 +2454,7 @@ public struct Deadline: AWSService {
     /// Gets a session.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions/{sessionId}", 
@@ -2479,7 +2479,7 @@ public struct Deadline: AWSService {
         jobId: String,
         queueId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             farmId: farmId, 
@@ -2493,7 +2493,7 @@ public struct Deadline: AWSService {
     /// Gets a session action for the job.
     @Sendable
     @inlinable
-    public func getSessionAction(_ input: GetSessionActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionActionResponse {
+    public func getSessionAction(_ input: GetSessionActionRequest, logger: Logger = .current) async throws -> GetSessionActionResponse {
         try await self.client.execute(
             operation: "GetSessionAction", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/session-actions/{sessionActionId}", 
@@ -2518,7 +2518,7 @@ public struct Deadline: AWSService {
         jobId: String,
         queueId: String,
         sessionActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionActionResponse {
         let input = GetSessionActionRequest(
             farmId: farmId, 
@@ -2532,7 +2532,7 @@ public struct Deadline: AWSService {
     /// Gets a set of statistics for queues or farms. Before you can call the GetSessionStatisticsAggregation operation, you must first call the StartSessionsStatisticsAggregation operation. Statistics are available for 1 hour after you call the StartSessionsStatisticsAggregation operation.
     @Sendable
     @inlinable
-    public func getSessionsStatisticsAggregation(_ input: GetSessionsStatisticsAggregationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionsStatisticsAggregationResponse {
+    public func getSessionsStatisticsAggregation(_ input: GetSessionsStatisticsAggregationRequest, logger: Logger = .current) async throws -> GetSessionsStatisticsAggregationResponse {
         try await self.client.execute(
             operation: "GetSessionsStatisticsAggregation", 
             path: "/2023-10-12/farms/{farmId}/sessions-statistics-aggregation", 
@@ -2557,7 +2557,7 @@ public struct Deadline: AWSService {
         farmId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionsStatisticsAggregationResponse {
         let input = GetSessionsStatisticsAggregationRequest(
             aggregationId: aggregationId, 
@@ -2571,7 +2571,7 @@ public struct Deadline: AWSService {
     /// Gets a step.
     @Sendable
     @inlinable
-    public func getStep(_ input: GetStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStepResponse {
+    public func getStep(_ input: GetStepRequest, logger: Logger = .current) async throws -> GetStepResponse {
         try await self.client.execute(
             operation: "GetStep", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}", 
@@ -2596,7 +2596,7 @@ public struct Deadline: AWSService {
         jobId: String,
         queueId: String,
         stepId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStepResponse {
         let input = GetStepRequest(
             farmId: farmId, 
@@ -2610,7 +2610,7 @@ public struct Deadline: AWSService {
     /// Gets a storage profile.
     @Sendable
     @inlinable
-    public func getStorageProfile(_ input: GetStorageProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStorageProfileResponse {
+    public func getStorageProfile(_ input: GetStorageProfileRequest, logger: Logger = .current) async throws -> GetStorageProfileResponse {
         try await self.client.execute(
             operation: "GetStorageProfile", 
             path: "/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}", 
@@ -2631,7 +2631,7 @@ public struct Deadline: AWSService {
     public func getStorageProfile(
         farmId: String,
         storageProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStorageProfileResponse {
         let input = GetStorageProfileRequest(
             farmId: farmId, 
@@ -2643,7 +2643,7 @@ public struct Deadline: AWSService {
     /// Gets a storage profile for a queue.
     @Sendable
     @inlinable
-    public func getStorageProfileForQueue(_ input: GetStorageProfileForQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStorageProfileForQueueResponse {
+    public func getStorageProfileForQueue(_ input: GetStorageProfileForQueueRequest, logger: Logger = .current) async throws -> GetStorageProfileForQueueResponse {
         try await self.client.execute(
             operation: "GetStorageProfileForQueue", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/storage-profiles/{storageProfileId}", 
@@ -2666,7 +2666,7 @@ public struct Deadline: AWSService {
         farmId: String,
         queueId: String,
         storageProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStorageProfileForQueueResponse {
         let input = GetStorageProfileForQueueRequest(
             farmId: farmId, 
@@ -2679,7 +2679,7 @@ public struct Deadline: AWSService {
     /// Gets a task.
     @Sendable
     @inlinable
-    public func getTask(_ input: GetTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTaskResponse {
+    public func getTask(_ input: GetTaskRequest, logger: Logger = .current) async throws -> GetTaskResponse {
         try await self.client.execute(
             operation: "GetTask", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks/{taskId}", 
@@ -2706,7 +2706,7 @@ public struct Deadline: AWSService {
         queueId: String,
         stepId: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTaskResponse {
         let input = GetTaskRequest(
             farmId: farmId, 
@@ -2721,7 +2721,7 @@ public struct Deadline: AWSService {
     /// Gets a persistent volume.
     @Sendable
     @inlinable
-    public func getVolume(_ input: GetVolumeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVolumeResponse {
+    public func getVolume(_ input: GetVolumeRequest, logger: Logger = .current) async throws -> GetVolumeResponse {
         try await self.client.execute(
             operation: "GetVolume", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes/{volumeId}", 
@@ -2744,7 +2744,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fleetId: String,
         volumeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVolumeResponse {
         let input = GetVolumeRequest(
             farmId: farmId, 
@@ -2757,7 +2757,7 @@ public struct Deadline: AWSService {
     /// Gets a worker.
     @Sendable
     @inlinable
-    public func getWorker(_ input: GetWorkerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkerResponse {
+    public func getWorker(_ input: GetWorkerRequest, logger: Logger = .current) async throws -> GetWorkerResponse {
         try await self.client.execute(
             operation: "GetWorker", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}", 
@@ -2780,7 +2780,7 @@ public struct Deadline: AWSService {
         farmId: String,
         fleetId: String,
         workerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkerResponse {
         let input = GetWorkerRequest(
             farmId: farmId, 
@@ -2793,7 +2793,7 @@ public struct Deadline: AWSService {
     /// A list of the available metered products.
     @Sendable
     @inlinable
-    public func listAvailableMeteredProducts(_ input: ListAvailableMeteredProductsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableMeteredProductsResponse {
+    public func listAvailableMeteredProducts(_ input: ListAvailableMeteredProductsRequest, logger: Logger = .current) async throws -> ListAvailableMeteredProductsResponse {
         try await self.client.execute(
             operation: "ListAvailableMeteredProducts", 
             path: "/2023-10-12/metered-products", 
@@ -2814,7 +2814,7 @@ public struct Deadline: AWSService {
     public func listAvailableMeteredProducts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAvailableMeteredProductsResponse {
         let input = ListAvailableMeteredProductsRequest(
             maxResults: maxResults, 
@@ -2826,7 +2826,7 @@ public struct Deadline: AWSService {
     /// A list of budgets in a farm.
     @Sendable
     @inlinable
-    public func listBudgets(_ input: ListBudgetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBudgetsResponse {
+    public func listBudgets(_ input: ListBudgetsRequest, logger: Logger = .current) async throws -> ListBudgetsResponse {
         try await self.client.execute(
             operation: "ListBudgets", 
             path: "/2023-10-12/farms/{farmId}/budgets", 
@@ -2851,7 +2851,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: BudgetStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBudgetsResponse {
         let input = ListBudgetsRequest(
             farmId: farmId, 
@@ -2865,7 +2865,7 @@ public struct Deadline: AWSService {
     /// Lists the members of a farm.
     @Sendable
     @inlinable
-    public func listFarmMembers(_ input: ListFarmMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFarmMembersResponse {
+    public func listFarmMembers(_ input: ListFarmMembersRequest, logger: Logger = .current) async throws -> ListFarmMembersResponse {
         try await self.client.execute(
             operation: "ListFarmMembers", 
             path: "/2023-10-12/farms/{farmId}/members", 
@@ -2888,7 +2888,7 @@ public struct Deadline: AWSService {
         farmId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFarmMembersResponse {
         let input = ListFarmMembersRequest(
             farmId: farmId, 
@@ -2901,7 +2901,7 @@ public struct Deadline: AWSService {
     /// Lists farms.
     @Sendable
     @inlinable
-    public func listFarms(_ input: ListFarmsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFarmsResponse {
+    public func listFarms(_ input: ListFarmsRequest, logger: Logger = .current) async throws -> ListFarmsResponse {
         try await self.client.execute(
             operation: "ListFarms", 
             path: "/2023-10-12/farms", 
@@ -2924,7 +2924,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         principalId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFarmsResponse {
         let input = ListFarmsRequest(
             maxResults: maxResults, 
@@ -2937,7 +2937,7 @@ public struct Deadline: AWSService {
     /// Lists fleet members.
     @Sendable
     @inlinable
-    public func listFleetMembers(_ input: ListFleetMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFleetMembersResponse {
+    public func listFleetMembers(_ input: ListFleetMembersRequest, logger: Logger = .current) async throws -> ListFleetMembersResponse {
         try await self.client.execute(
             operation: "ListFleetMembers", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/members", 
@@ -2962,7 +2962,7 @@ public struct Deadline: AWSService {
         fleetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFleetMembersResponse {
         let input = ListFleetMembersRequest(
             farmId: farmId, 
@@ -2976,7 +2976,7 @@ public struct Deadline: AWSService {
     /// Lists fleets.
     @Sendable
     @inlinable
-    public func listFleets(_ input: ListFleetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFleetsResponse {
+    public func listFleets(_ input: ListFleetsRequest, logger: Logger = .current) async throws -> ListFleetsResponse {
         try await self.client.execute(
             operation: "ListFleets", 
             path: "/2023-10-12/farms/{farmId}/fleets", 
@@ -3005,7 +3005,7 @@ public struct Deadline: AWSService {
         nextToken: String? = nil,
         principalId: String? = nil,
         status: FleetStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFleetsResponse {
         let input = ListFleetsRequest(
             displayName: displayName, 
@@ -3021,7 +3021,7 @@ public struct Deadline: AWSService {
     /// Lists members on a job.
     @Sendable
     @inlinable
-    public func listJobMembers(_ input: ListJobMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobMembersResponse {
+    public func listJobMembers(_ input: ListJobMembersRequest, logger: Logger = .current) async throws -> ListJobMembersResponse {
         try await self.client.execute(
             operation: "ListJobMembers", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members", 
@@ -3048,7 +3048,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobMembersResponse {
         let input = ListJobMembersRequest(
             farmId: farmId, 
@@ -3063,7 +3063,7 @@ public struct Deadline: AWSService {
     /// Lists parameter definitions of a job.
     @Sendable
     @inlinable
-    public func listJobParameterDefinitions(_ input: ListJobParameterDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobParameterDefinitionsResponse {
+    public func listJobParameterDefinitions(_ input: ListJobParameterDefinitionsRequest, logger: Logger = .current) async throws -> ListJobParameterDefinitionsResponse {
         try await self.client.execute(
             operation: "ListJobParameterDefinitions", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/parameter-definitions", 
@@ -3090,7 +3090,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobParameterDefinitionsResponse {
         let input = ListJobParameterDefinitionsRequest(
             farmId: farmId, 
@@ -3105,7 +3105,7 @@ public struct Deadline: AWSService {
     /// Lists jobs.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResponse {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResponse {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs", 
@@ -3132,7 +3132,7 @@ public struct Deadline: AWSService {
         nextToken: String? = nil,
         principalId: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResponse {
         let input = ListJobsRequest(
             farmId: farmId, 
@@ -3147,7 +3147,7 @@ public struct Deadline: AWSService {
     /// Lists license endpoints.
     @Sendable
     @inlinable
-    public func listLicenseEndpoints(_ input: ListLicenseEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseEndpointsResponse {
+    public func listLicenseEndpoints(_ input: ListLicenseEndpointsRequest, logger: Logger = .current) async throws -> ListLicenseEndpointsResponse {
         try await self.client.execute(
             operation: "ListLicenseEndpoints", 
             path: "/2023-10-12/license-endpoints", 
@@ -3168,7 +3168,7 @@ public struct Deadline: AWSService {
     public func listLicenseEndpoints(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseEndpointsResponse {
         let input = ListLicenseEndpointsRequest(
             maxResults: maxResults, 
@@ -3180,7 +3180,7 @@ public struct Deadline: AWSService {
     /// Gets a list of limits defined in the specified farm.
     @Sendable
     @inlinable
-    public func listLimits(_ input: ListLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLimitsResponse {
+    public func listLimits(_ input: ListLimitsRequest, logger: Logger = .current) async throws -> ListLimitsResponse {
         try await self.client.execute(
             operation: "ListLimits", 
             path: "/2023-10-12/farms/{farmId}/limits", 
@@ -3203,7 +3203,7 @@ public struct Deadline: AWSService {
         farmId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLimitsResponse {
         let input = ListLimitsRequest(
             farmId: farmId, 
@@ -3216,7 +3216,7 @@ public struct Deadline: AWSService {
     /// Lists metered products.
     @Sendable
     @inlinable
-    public func listMeteredProducts(_ input: ListMeteredProductsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMeteredProductsResponse {
+    public func listMeteredProducts(_ input: ListMeteredProductsRequest, logger: Logger = .current) async throws -> ListMeteredProductsResponse {
         try await self.client.execute(
             operation: "ListMeteredProducts", 
             path: "/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products", 
@@ -3239,7 +3239,7 @@ public struct Deadline: AWSService {
         licenseEndpointId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMeteredProductsResponse {
         let input = ListMeteredProductsRequest(
             licenseEndpointId: licenseEndpointId, 
@@ -3252,7 +3252,7 @@ public struct Deadline: AWSService {
     /// Gets a list of your monitors in Deadline Cloud.
     @Sendable
     @inlinable
-    public func listMonitors(_ input: ListMonitorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitorsResponse {
+    public func listMonitors(_ input: ListMonitorsRequest, logger: Logger = .current) async throws -> ListMonitorsResponse {
         try await self.client.execute(
             operation: "ListMonitors", 
             path: "/2023-10-12/monitors", 
@@ -3273,7 +3273,7 @@ public struct Deadline: AWSService {
     public func listMonitors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitorsResponse {
         let input = ListMonitorsRequest(
             maxResults: maxResults, 
@@ -3285,7 +3285,7 @@ public struct Deadline: AWSService {
     /// Lists queue environments.
     @Sendable
     @inlinable
-    public func listQueueEnvironments(_ input: ListQueueEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueueEnvironmentsResponse {
+    public func listQueueEnvironments(_ input: ListQueueEnvironmentsRequest, logger: Logger = .current) async throws -> ListQueueEnvironmentsResponse {
         try await self.client.execute(
             operation: "ListQueueEnvironments", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/environments", 
@@ -3310,7 +3310,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueueEnvironmentsResponse {
         let input = ListQueueEnvironmentsRequest(
             farmId: farmId, 
@@ -3324,7 +3324,7 @@ public struct Deadline: AWSService {
     /// Lists queue-fleet associations.
     @Sendable
     @inlinable
-    public func listQueueFleetAssociations(_ input: ListQueueFleetAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueueFleetAssociationsResponse {
+    public func listQueueFleetAssociations(_ input: ListQueueFleetAssociationsRequest, logger: Logger = .current) async throws -> ListQueueFleetAssociationsResponse {
         try await self.client.execute(
             operation: "ListQueueFleetAssociations", 
             path: "/2023-10-12/farms/{farmId}/queue-fleet-associations", 
@@ -3351,7 +3351,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueueFleetAssociationsResponse {
         let input = ListQueueFleetAssociationsRequest(
             farmId: farmId, 
@@ -3366,7 +3366,7 @@ public struct Deadline: AWSService {
     /// Gets a list of the associations between queues and limits defined in a farm.
     @Sendable
     @inlinable
-    public func listQueueLimitAssociations(_ input: ListQueueLimitAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueueLimitAssociationsResponse {
+    public func listQueueLimitAssociations(_ input: ListQueueLimitAssociationsRequest, logger: Logger = .current) async throws -> ListQueueLimitAssociationsResponse {
         try await self.client.execute(
             operation: "ListQueueLimitAssociations", 
             path: "/2023-10-12/farms/{farmId}/queue-limit-associations", 
@@ -3393,7 +3393,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueueLimitAssociationsResponse {
         let input = ListQueueLimitAssociationsRequest(
             farmId: farmId, 
@@ -3408,7 +3408,7 @@ public struct Deadline: AWSService {
     /// Lists the members in a queue.
     @Sendable
     @inlinable
-    public func listQueueMembers(_ input: ListQueueMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueueMembersResponse {
+    public func listQueueMembers(_ input: ListQueueMembersRequest, logger: Logger = .current) async throws -> ListQueueMembersResponse {
         try await self.client.execute(
             operation: "ListQueueMembers", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/members", 
@@ -3433,7 +3433,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueueMembersResponse {
         let input = ListQueueMembersRequest(
             farmId: farmId, 
@@ -3447,7 +3447,7 @@ public struct Deadline: AWSService {
     /// Lists queues.
     @Sendable
     @inlinable
-    public func listQueues(_ input: ListQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueuesResponse {
+    public func listQueues(_ input: ListQueuesRequest, logger: Logger = .current) async throws -> ListQueuesResponse {
         try await self.client.execute(
             operation: "ListQueues", 
             path: "/2023-10-12/farms/{farmId}/queues", 
@@ -3474,7 +3474,7 @@ public struct Deadline: AWSService {
         nextToken: String? = nil,
         principalId: String? = nil,
         status: QueueStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueuesResponse {
         let input = ListQueuesRequest(
             farmId: farmId, 
@@ -3489,7 +3489,7 @@ public struct Deadline: AWSService {
     /// Lists session actions.
     @Sendable
     @inlinable
-    public func listSessionActions(_ input: ListSessionActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionActionsResponse {
+    public func listSessionActions(_ input: ListSessionActionsRequest, logger: Logger = .current) async throws -> ListSessionActionsResponse {
         try await self.client.execute(
             operation: "ListSessionActions", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/session-actions", 
@@ -3520,7 +3520,7 @@ public struct Deadline: AWSService {
         queueId: String,
         sessionId: String? = nil,
         taskId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionActionsResponse {
         let input = ListSessionActionsRequest(
             farmId: farmId, 
@@ -3537,7 +3537,7 @@ public struct Deadline: AWSService {
     /// Lists sessions.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsResponse {
+    public func listSessions(_ input: ListSessionsRequest, logger: Logger = .current) async throws -> ListSessionsResponse {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions", 
@@ -3564,7 +3564,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsResponse {
         let input = ListSessionsRequest(
             farmId: farmId, 
@@ -3579,7 +3579,7 @@ public struct Deadline: AWSService {
     /// Lists sessions for a worker.
     @Sendable
     @inlinable
-    public func listSessionsForWorker(_ input: ListSessionsForWorkerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsForWorkerResponse {
+    public func listSessionsForWorker(_ input: ListSessionsForWorkerRequest, logger: Logger = .current) async throws -> ListSessionsForWorkerResponse {
         try await self.client.execute(
             operation: "ListSessionsForWorker", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/sessions", 
@@ -3606,7 +3606,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsForWorkerResponse {
         let input = ListSessionsForWorkerRequest(
             farmId: farmId, 
@@ -3621,7 +3621,7 @@ public struct Deadline: AWSService {
     /// Lists step consumers.
     @Sendable
     @inlinable
-    public func listStepConsumers(_ input: ListStepConsumersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStepConsumersResponse {
+    public func listStepConsumers(_ input: ListStepConsumersRequest, logger: Logger = .current) async throws -> ListStepConsumersResponse {
         try await self.client.execute(
             operation: "ListStepConsumers", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/consumers", 
@@ -3650,7 +3650,7 @@ public struct Deadline: AWSService {
         nextToken: String? = nil,
         queueId: String,
         stepId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStepConsumersResponse {
         let input = ListStepConsumersRequest(
             farmId: farmId, 
@@ -3666,7 +3666,7 @@ public struct Deadline: AWSService {
     /// Lists the dependencies for a step.
     @Sendable
     @inlinable
-    public func listStepDependencies(_ input: ListStepDependenciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStepDependenciesResponse {
+    public func listStepDependencies(_ input: ListStepDependenciesRequest, logger: Logger = .current) async throws -> ListStepDependenciesResponse {
         try await self.client.execute(
             operation: "ListStepDependencies", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/dependencies", 
@@ -3695,7 +3695,7 @@ public struct Deadline: AWSService {
         nextToken: String? = nil,
         queueId: String,
         stepId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStepDependenciesResponse {
         let input = ListStepDependenciesRequest(
             farmId: farmId, 
@@ -3711,7 +3711,7 @@ public struct Deadline: AWSService {
     /// Lists steps for a job.
     @Sendable
     @inlinable
-    public func listSteps(_ input: ListStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStepsResponse {
+    public func listSteps(_ input: ListStepsRequest, logger: Logger = .current) async throws -> ListStepsResponse {
         try await self.client.execute(
             operation: "ListSteps", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps", 
@@ -3738,7 +3738,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStepsResponse {
         let input = ListStepsRequest(
             farmId: farmId, 
@@ -3753,7 +3753,7 @@ public struct Deadline: AWSService {
     /// Lists storage profiles.
     @Sendable
     @inlinable
-    public func listStorageProfiles(_ input: ListStorageProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStorageProfilesResponse {
+    public func listStorageProfiles(_ input: ListStorageProfilesRequest, logger: Logger = .current) async throws -> ListStorageProfilesResponse {
         try await self.client.execute(
             operation: "ListStorageProfiles", 
             path: "/2023-10-12/farms/{farmId}/storage-profiles", 
@@ -3776,7 +3776,7 @@ public struct Deadline: AWSService {
         farmId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStorageProfilesResponse {
         let input = ListStorageProfilesRequest(
             farmId: farmId, 
@@ -3789,7 +3789,7 @@ public struct Deadline: AWSService {
     /// Lists storage profiles for a queue.
     @Sendable
     @inlinable
-    public func listStorageProfilesForQueue(_ input: ListStorageProfilesForQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStorageProfilesForQueueResponse {
+    public func listStorageProfilesForQueue(_ input: ListStorageProfilesForQueueRequest, logger: Logger = .current) async throws -> ListStorageProfilesForQueueResponse {
         try await self.client.execute(
             operation: "ListStorageProfilesForQueue", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/storage-profiles", 
@@ -3814,7 +3814,7 @@ public struct Deadline: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStorageProfilesForQueueResponse {
         let input = ListStorageProfilesForQueueRequest(
             farmId: farmId, 
@@ -3828,7 +3828,7 @@ public struct Deadline: AWSService {
     /// Lists tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/2023-10-12/tags/{resourceArn}", 
@@ -3847,7 +3847,7 @@ public struct Deadline: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -3858,7 +3858,7 @@ public struct Deadline: AWSService {
     /// Lists tasks for a job.
     @Sendable
     @inlinable
-    public func listTasks(_ input: ListTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTasksResponse {
+    public func listTasks(_ input: ListTasksRequest, logger: Logger = .current) async throws -> ListTasksResponse {
         try await self.client.execute(
             operation: "ListTasks", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks", 
@@ -3887,7 +3887,7 @@ public struct Deadline: AWSService {
         nextToken: String? = nil,
         queueId: String,
         stepId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTasksResponse {
         let input = ListTasksRequest(
             farmId: farmId, 
@@ -3903,7 +3903,7 @@ public struct Deadline: AWSService {
     /// Lists the persistent volumes in a fleet.
     @Sendable
     @inlinable
-    public func listVolumes(_ input: ListVolumesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVolumesResponse {
+    public func listVolumes(_ input: ListVolumesRequest, logger: Logger = .current) async throws -> ListVolumesResponse {
         try await self.client.execute(
             operation: "ListVolumes", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes", 
@@ -3928,7 +3928,7 @@ public struct Deadline: AWSService {
         fleetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVolumesResponse {
         let input = ListVolumesRequest(
             farmId: farmId, 
@@ -3942,7 +3942,7 @@ public struct Deadline: AWSService {
     /// Lists workers.
     @Sendable
     @inlinable
-    public func listWorkers(_ input: ListWorkersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkersResponse {
+    public func listWorkers(_ input: ListWorkersRequest, logger: Logger = .current) async throws -> ListWorkersResponse {
         try await self.client.execute(
             operation: "ListWorkers", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers", 
@@ -3967,7 +3967,7 @@ public struct Deadline: AWSService {
         fleetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkersResponse {
         let input = ListWorkersRequest(
             farmId: farmId, 
@@ -3981,7 +3981,7 @@ public struct Deadline: AWSService {
     /// Adds a metered product.
     @Sendable
     @inlinable
-    public func putMeteredProduct(_ input: PutMeteredProductRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutMeteredProductResponse {
+    public func putMeteredProduct(_ input: PutMeteredProductRequest, logger: Logger = .current) async throws -> PutMeteredProductResponse {
         try await self.client.execute(
             operation: "PutMeteredProduct", 
             path: "/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products/{productId}", 
@@ -4002,7 +4002,7 @@ public struct Deadline: AWSService {
     public func putMeteredProduct(
         licenseEndpointId: String,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutMeteredProductResponse {
         let input = PutMeteredProductRequest(
             licenseEndpointId: licenseEndpointId, 
@@ -4014,7 +4014,7 @@ public struct Deadline: AWSService {
     /// Searches for jobs.
     @Sendable
     @inlinable
-    public func searchJobs(_ input: SearchJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchJobsResponse {
+    public func searchJobs(_ input: SearchJobsRequest, logger: Logger = .current) async throws -> SearchJobsResponse {
         try await self.client.execute(
             operation: "SearchJobs", 
             path: "/2023-10-12/farms/{farmId}/search/jobs", 
@@ -4043,7 +4043,7 @@ public struct Deadline: AWSService {
         pageSize: Int? = nil,
         queueIds: [String],
         sortExpressions: [SearchSortExpression]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchJobsResponse {
         let input = SearchJobsRequest(
             farmId: farmId, 
@@ -4059,7 +4059,7 @@ public struct Deadline: AWSService {
     /// Searches for steps.
     @Sendable
     @inlinable
-    public func searchSteps(_ input: SearchStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchStepsResponse {
+    public func searchSteps(_ input: SearchStepsRequest, logger: Logger = .current) async throws -> SearchStepsResponse {
         try await self.client.execute(
             operation: "SearchSteps", 
             path: "/2023-10-12/farms/{farmId}/search/steps", 
@@ -4090,7 +4090,7 @@ public struct Deadline: AWSService {
         pageSize: Int? = nil,
         queueIds: [String],
         sortExpressions: [SearchSortExpression]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchStepsResponse {
         let input = SearchStepsRequest(
             farmId: farmId, 
@@ -4107,7 +4107,7 @@ public struct Deadline: AWSService {
     /// Searches for tasks.
     @Sendable
     @inlinable
-    public func searchTasks(_ input: SearchTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchTasksResponse {
+    public func searchTasks(_ input: SearchTasksRequest, logger: Logger = .current) async throws -> SearchTasksResponse {
         try await self.client.execute(
             operation: "SearchTasks", 
             path: "/2023-10-12/farms/{farmId}/search/tasks", 
@@ -4138,7 +4138,7 @@ public struct Deadline: AWSService {
         pageSize: Int? = nil,
         queueIds: [String],
         sortExpressions: [SearchSortExpression]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchTasksResponse {
         let input = SearchTasksRequest(
             farmId: farmId, 
@@ -4155,7 +4155,7 @@ public struct Deadline: AWSService {
     /// Searches for workers.
     @Sendable
     @inlinable
-    public func searchWorkers(_ input: SearchWorkersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchWorkersResponse {
+    public func searchWorkers(_ input: SearchWorkersRequest, logger: Logger = .current) async throws -> SearchWorkersResponse {
         try await self.client.execute(
             operation: "SearchWorkers", 
             path: "/2023-10-12/farms/{farmId}/search/workers", 
@@ -4184,7 +4184,7 @@ public struct Deadline: AWSService {
         itemOffset: Int,
         pageSize: Int? = nil,
         sortExpressions: [SearchSortExpression]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchWorkersResponse {
         let input = SearchWorkersRequest(
             farmId: farmId, 
@@ -4200,7 +4200,7 @@ public struct Deadline: AWSService {
     /// Starts an asynchronous request for getting aggregated statistics about queues and farms. Get the statistics using the GetSessionsStatisticsAggregation operation. You can only have one running aggregation for your Deadline Cloud farm. Call the GetSessionsStatisticsAggregation operation and check the status field to see if an aggregation is running. Statistics are available for 1 hour after you call the StartSessionsStatisticsAggregation operation.
     @Sendable
     @inlinable
-    public func startSessionsStatisticsAggregation(_ input: StartSessionsStatisticsAggregationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSessionsStatisticsAggregationResponse {
+    public func startSessionsStatisticsAggregation(_ input: StartSessionsStatisticsAggregationRequest, logger: Logger = .current) async throws -> StartSessionsStatisticsAggregationResponse {
         try await self.client.execute(
             operation: "StartSessionsStatisticsAggregation", 
             path: "/2023-10-12/farms/{farmId}/sessions-statistics-aggregation", 
@@ -4233,7 +4233,7 @@ public struct Deadline: AWSService {
         startTime: Date,
         statistics: [UsageStatistic],
         timezone: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSessionsStatisticsAggregationResponse {
         let input = StartSessionsStatisticsAggregationRequest(
             endTime: endTime, 
@@ -4251,7 +4251,7 @@ public struct Deadline: AWSService {
     /// Tags a resource using the resource's ARN and desired tags.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/2023-10-12/tags/{resourceArn}", 
@@ -4272,7 +4272,7 @@ public struct Deadline: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -4284,7 +4284,7 @@ public struct Deadline: AWSService {
     /// Removes a tag from a resource using the resource's ARN and tag to remove.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/2023-10-12/tags/{resourceArn}", 
@@ -4305,7 +4305,7 @@ public struct Deadline: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -4317,7 +4317,7 @@ public struct Deadline: AWSService {
     /// Updates a budget that sets spending thresholds for rendering activity.
     @Sendable
     @inlinable
-    public func updateBudget(_ input: UpdateBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBudgetResponse {
+    public func updateBudget(_ input: UpdateBudgetRequest, logger: Logger = .current) async throws -> UpdateBudgetResponse {
         try await self.client.execute(
             operation: "UpdateBudget", 
             path: "/2023-10-12/farms/{farmId}/budgets/{budgetId}", 
@@ -4354,7 +4354,7 @@ public struct Deadline: AWSService {
         farmId: String,
         schedule: BudgetSchedule? = nil,
         status: BudgetStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBudgetResponse {
         let input = UpdateBudgetRequest(
             actionsToAdd: actionsToAdd, 
@@ -4374,7 +4374,7 @@ public struct Deadline: AWSService {
     /// Updates a farm.
     @Sendable
     @inlinable
-    public func updateFarm(_ input: UpdateFarmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFarmResponse {
+    public func updateFarm(_ input: UpdateFarmRequest, logger: Logger = .current) async throws -> UpdateFarmResponse {
         try await self.client.execute(
             operation: "UpdateFarm", 
             path: "/2023-10-12/farms/{farmId}", 
@@ -4399,7 +4399,7 @@ public struct Deadline: AWSService {
         description: String? = nil,
         displayName: String? = nil,
         farmId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFarmResponse {
         let input = UpdateFarmRequest(
             costScaleFactor: costScaleFactor, 
@@ -4413,7 +4413,7 @@ public struct Deadline: AWSService {
     /// Updates a fleet.
     @Sendable
     @inlinable
-    public func updateFleet(_ input: UpdateFleetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFleetResponse {
+    public func updateFleet(_ input: UpdateFleetRequest, logger: Logger = .current) async throws -> UpdateFleetResponse {
         try await self.client.execute(
             operation: "UpdateFleet", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}", 
@@ -4450,7 +4450,7 @@ public struct Deadline: AWSService {
         maxWorkerCount: Int? = nil,
         minWorkerCount: Int? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFleetResponse {
         let input = UpdateFleetRequest(
             clientToken: clientToken, 
@@ -4470,7 +4470,7 @@ public struct Deadline: AWSService {
     /// Updates a job.  When you change the status of the job to ARCHIVED, the job can't be scheduled or archived.  An archived jobs and its steps and tasks are deleted after 120 days. The job can't be recovered.
     @Sendable
     @inlinable
-    public func updateJob(_ input: UpdateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJobResponse {
+    public func updateJob(_ input: UpdateJobRequest, logger: Logger = .current) async throws -> UpdateJobResponse {
         try await self.client.execute(
             operation: "UpdateJob", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}", 
@@ -4511,7 +4511,7 @@ public struct Deadline: AWSService {
         priority: Int? = nil,
         queueId: String,
         targetTaskRunStatus: JobTargetTaskRunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJobResponse {
         let input = UpdateJobRequest(
             clientToken: clientToken, 
@@ -4533,7 +4533,7 @@ public struct Deadline: AWSService {
     /// Updates the properties of the specified limit.
     @Sendable
     @inlinable
-    public func updateLimit(_ input: UpdateLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLimitResponse {
+    public func updateLimit(_ input: UpdateLimitRequest, logger: Logger = .current) async throws -> UpdateLimitResponse {
         try await self.client.execute(
             operation: "UpdateLimit", 
             path: "/2023-10-12/farms/{farmId}/limits/{limitId}", 
@@ -4560,7 +4560,7 @@ public struct Deadline: AWSService {
         farmId: String,
         limitId: String,
         maxCount: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLimitResponse {
         let input = UpdateLimitRequest(
             description: description, 
@@ -4575,7 +4575,7 @@ public struct Deadline: AWSService {
     /// Modifies the settings for a Deadline Cloud monitor. You can modify one or all of the settings when you call UpdateMonitor.
     @Sendable
     @inlinable
-    public func updateMonitor(_ input: UpdateMonitorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMonitorResponse {
+    public func updateMonitor(_ input: UpdateMonitorRequest, logger: Logger = .current) async throws -> UpdateMonitorResponse {
         try await self.client.execute(
             operation: "UpdateMonitor", 
             path: "/2023-10-12/monitors/{monitorId}", 
@@ -4600,7 +4600,7 @@ public struct Deadline: AWSService {
         monitorId: String,
         roleArn: String? = nil,
         subdomain: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMonitorResponse {
         let input = UpdateMonitorRequest(
             displayName: displayName, 
@@ -4614,7 +4614,7 @@ public struct Deadline: AWSService {
     /// Updates the settings for a Deadline Cloud monitor. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.
     @Sendable
     @inlinable
-    public func updateMonitorSettings(_ input: UpdateMonitorSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMonitorSettingsResponse {
+    public func updateMonitorSettings(_ input: UpdateMonitorSettingsRequest, logger: Logger = .current) async throws -> UpdateMonitorSettingsResponse {
         try await self.client.execute(
             operation: "UpdateMonitorSettings", 
             path: "/2023-10-12/monitors/{monitorId}/settings", 
@@ -4635,7 +4635,7 @@ public struct Deadline: AWSService {
     public func updateMonitorSettings(
         monitorId: String,
         settings: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMonitorSettingsResponse {
         let input = UpdateMonitorSettingsRequest(
             monitorId: monitorId, 
@@ -4647,7 +4647,7 @@ public struct Deadline: AWSService {
     /// Updates a queue.
     @Sendable
     @inlinable
-    public func updateQueue(_ input: UpdateQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQueueResponse {
+    public func updateQueue(_ input: UpdateQueueRequest, logger: Logger = .current) async throws -> UpdateQueueResponse {
         try await self.client.execute(
             operation: "UpdateQueue", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}", 
@@ -4692,7 +4692,7 @@ public struct Deadline: AWSService {
         requiredFileSystemLocationNamesToRemove: [String]? = nil,
         roleArn: String? = nil,
         schedulingConfiguration: SchedulingConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQueueResponse {
         let input = UpdateQueueRequest(
             allowedStorageProfileIdsToAdd: allowedStorageProfileIdsToAdd, 
@@ -4716,7 +4716,7 @@ public struct Deadline: AWSService {
     /// Updates the queue environment.
     @Sendable
     @inlinable
-    public func updateQueueEnvironment(_ input: UpdateQueueEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQueueEnvironmentResponse {
+    public func updateQueueEnvironment(_ input: UpdateQueueEnvironmentRequest, logger: Logger = .current) async throws -> UpdateQueueEnvironmentResponse {
         try await self.client.execute(
             operation: "UpdateQueueEnvironment", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}", 
@@ -4747,7 +4747,7 @@ public struct Deadline: AWSService {
         queueId: String,
         template: String? = nil,
         templateType: EnvironmentTemplateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQueueEnvironmentResponse {
         let input = UpdateQueueEnvironmentRequest(
             clientToken: clientToken, 
@@ -4764,7 +4764,7 @@ public struct Deadline: AWSService {
     /// Updates a queue-fleet association.
     @Sendable
     @inlinable
-    public func updateQueueFleetAssociation(_ input: UpdateQueueFleetAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQueueFleetAssociationResponse {
+    public func updateQueueFleetAssociation(_ input: UpdateQueueFleetAssociationRequest, logger: Logger = .current) async throws -> UpdateQueueFleetAssociationResponse {
         try await self.client.execute(
             operation: "UpdateQueueFleetAssociation", 
             path: "/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}", 
@@ -4789,7 +4789,7 @@ public struct Deadline: AWSService {
         fleetId: String,
         queueId: String,
         status: UpdateQueueFleetAssociationStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQueueFleetAssociationResponse {
         let input = UpdateQueueFleetAssociationRequest(
             farmId: farmId, 
@@ -4803,7 +4803,7 @@ public struct Deadline: AWSService {
     /// Updates the status of the queue. If you set the status to one of the STOP_LIMIT_USAGE* values, there will be a delay before the status transitions to the STOPPED state.
     @Sendable
     @inlinable
-    public func updateQueueLimitAssociation(_ input: UpdateQueueLimitAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQueueLimitAssociationResponse {
+    public func updateQueueLimitAssociation(_ input: UpdateQueueLimitAssociationRequest, logger: Logger = .current) async throws -> UpdateQueueLimitAssociationResponse {
         try await self.client.execute(
             operation: "UpdateQueueLimitAssociation", 
             path: "/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}", 
@@ -4828,7 +4828,7 @@ public struct Deadline: AWSService {
         limitId: String,
         queueId: String,
         status: UpdateQueueLimitAssociationStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQueueLimitAssociationResponse {
         let input = UpdateQueueLimitAssociationRequest(
             farmId: farmId, 
@@ -4842,7 +4842,7 @@ public struct Deadline: AWSService {
     /// Updates a session.
     @Sendable
     @inlinable
-    public func updateSession(_ input: UpdateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSessionResponse {
+    public func updateSession(_ input: UpdateSessionRequest, logger: Logger = .current) async throws -> UpdateSessionResponse {
         try await self.client.execute(
             operation: "UpdateSession", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions/{sessionId}", 
@@ -4871,7 +4871,7 @@ public struct Deadline: AWSService {
         queueId: String,
         sessionId: String,
         targetLifecycleStatus: SessionLifecycleTargetStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSessionResponse {
         let input = UpdateSessionRequest(
             clientToken: clientToken, 
@@ -4887,7 +4887,7 @@ public struct Deadline: AWSService {
     /// Updates a step.
     @Sendable
     @inlinable
-    public func updateStep(_ input: UpdateStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStepResponse {
+    public func updateStep(_ input: UpdateStepRequest, logger: Logger = .current) async throws -> UpdateStepResponse {
         try await self.client.execute(
             operation: "UpdateStep", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}", 
@@ -4916,7 +4916,7 @@ public struct Deadline: AWSService {
         queueId: String,
         stepId: String,
         targetTaskRunStatus: StepTargetTaskRunStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStepResponse {
         let input = UpdateStepRequest(
             clientToken: clientToken, 
@@ -4932,7 +4932,7 @@ public struct Deadline: AWSService {
     /// Updates a storage profile.
     @Sendable
     @inlinable
-    public func updateStorageProfile(_ input: UpdateStorageProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStorageProfileResponse {
+    public func updateStorageProfile(_ input: UpdateStorageProfileRequest, logger: Logger = .current) async throws -> UpdateStorageProfileResponse {
         try await self.client.execute(
             operation: "UpdateStorageProfile", 
             path: "/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}", 
@@ -4963,7 +4963,7 @@ public struct Deadline: AWSService {
         fileSystemLocationsToRemove: [FileSystemLocation]? = nil,
         osFamily: StorageProfileOperatingSystemFamily? = nil,
         storageProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStorageProfileResponse {
         let input = UpdateStorageProfileRequest(
             clientToken: clientToken, 
@@ -4980,7 +4980,7 @@ public struct Deadline: AWSService {
     /// Updates a task.
     @Sendable
     @inlinable
-    public func updateTask(_ input: UpdateTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTaskResponse {
+    public func updateTask(_ input: UpdateTaskRequest, logger: Logger = .current) async throws -> UpdateTaskResponse {
         try await self.client.execute(
             operation: "UpdateTask", 
             path: "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks/{taskId}", 
@@ -5011,7 +5011,7 @@ public struct Deadline: AWSService {
         stepId: String,
         targetRunStatus: TaskTargetRunStatus,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTaskResponse {
         let input = UpdateTaskRequest(
             clientToken: clientToken, 
@@ -5028,7 +5028,7 @@ public struct Deadline: AWSService {
     /// Updates a worker.
     @Sendable
     @inlinable
-    public func updateWorker(_ input: UpdateWorkerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkerResponse {
+    public func updateWorker(_ input: UpdateWorkerRequest, logger: Logger = .current) async throws -> UpdateWorkerResponse {
         try await self.client.execute(
             operation: "UpdateWorker", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}", 
@@ -5057,7 +5057,7 @@ public struct Deadline: AWSService {
         hostProperties: HostPropertiesRequest? = nil,
         status: UpdatedWorkerStatus? = nil,
         workerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkerResponse {
         let input = UpdateWorkerRequest(
             capabilities: capabilities, 
@@ -5073,7 +5073,7 @@ public struct Deadline: AWSService {
     /// Updates the schedule for a worker.
     @Sendable
     @inlinable
-    public func updateWorkerSchedule(_ input: UpdateWorkerScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkerScheduleResponse {
+    public func updateWorkerSchedule(_ input: UpdateWorkerScheduleRequest, logger: Logger = .current) async throws -> UpdateWorkerScheduleResponse {
         try await self.client.execute(
             operation: "UpdateWorkerSchedule", 
             path: "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/schedule", 
@@ -5098,7 +5098,7 @@ public struct Deadline: AWSService {
         fleetId: String,
         updatedSessionActions: [String: UpdatedSessionActionInfo]? = nil,
         workerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkerScheduleResponse {
         let input = UpdateWorkerScheduleRequest(
             farmId: farmId, 
@@ -5131,7 +5131,7 @@ extension Deadline {
     @inlinable
     public func getSessionsStatisticsAggregationPaginator(
         _ input: GetSessionsStatisticsAggregationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSessionsStatisticsAggregationRequest, GetSessionsStatisticsAggregationResponse> {
         return .init(
             input: input,
@@ -5153,7 +5153,7 @@ extension Deadline {
         aggregationId: String,
         farmId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSessionsStatisticsAggregationRequest, GetSessionsStatisticsAggregationResponse> {
         let input = GetSessionsStatisticsAggregationRequest(
             aggregationId: aggregationId, 
@@ -5171,7 +5171,7 @@ extension Deadline {
     @inlinable
     public func listAvailableMeteredProductsPaginator(
         _ input: ListAvailableMeteredProductsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAvailableMeteredProductsRequest, ListAvailableMeteredProductsResponse> {
         return .init(
             input: input,
@@ -5189,7 +5189,7 @@ extension Deadline {
     @inlinable
     public func listAvailableMeteredProductsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAvailableMeteredProductsRequest, ListAvailableMeteredProductsResponse> {
         let input = ListAvailableMeteredProductsRequest(
             maxResults: maxResults
@@ -5205,7 +5205,7 @@ extension Deadline {
     @inlinable
     public func listBudgetsPaginator(
         _ input: ListBudgetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBudgetsRequest, ListBudgetsResponse> {
         return .init(
             input: input,
@@ -5227,7 +5227,7 @@ extension Deadline {
         farmId: String,
         maxResults: Int? = nil,
         status: BudgetStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBudgetsRequest, ListBudgetsResponse> {
         let input = ListBudgetsRequest(
             farmId: farmId, 
@@ -5245,7 +5245,7 @@ extension Deadline {
     @inlinable
     public func listFarmMembersPaginator(
         _ input: ListFarmMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFarmMembersRequest, ListFarmMembersResponse> {
         return .init(
             input: input,
@@ -5265,7 +5265,7 @@ extension Deadline {
     public func listFarmMembersPaginator(
         farmId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFarmMembersRequest, ListFarmMembersResponse> {
         let input = ListFarmMembersRequest(
             farmId: farmId, 
@@ -5282,7 +5282,7 @@ extension Deadline {
     @inlinable
     public func listFarmsPaginator(
         _ input: ListFarmsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFarmsRequest, ListFarmsResponse> {
         return .init(
             input: input,
@@ -5302,7 +5302,7 @@ extension Deadline {
     public func listFarmsPaginator(
         maxResults: Int? = nil,
         principalId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFarmsRequest, ListFarmsResponse> {
         let input = ListFarmsRequest(
             maxResults: maxResults, 
@@ -5319,7 +5319,7 @@ extension Deadline {
     @inlinable
     public func listFleetMembersPaginator(
         _ input: ListFleetMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFleetMembersRequest, ListFleetMembersResponse> {
         return .init(
             input: input,
@@ -5341,7 +5341,7 @@ extension Deadline {
         farmId: String,
         fleetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFleetMembersRequest, ListFleetMembersResponse> {
         let input = ListFleetMembersRequest(
             farmId: farmId, 
@@ -5359,7 +5359,7 @@ extension Deadline {
     @inlinable
     public func listFleetsPaginator(
         _ input: ListFleetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFleetsRequest, ListFleetsResponse> {
         return .init(
             input: input,
@@ -5385,7 +5385,7 @@ extension Deadline {
         maxResults: Int? = nil,
         principalId: String? = nil,
         status: FleetStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFleetsRequest, ListFleetsResponse> {
         let input = ListFleetsRequest(
             displayName: displayName, 
@@ -5405,7 +5405,7 @@ extension Deadline {
     @inlinable
     public func listJobMembersPaginator(
         _ input: ListJobMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobMembersRequest, ListJobMembersResponse> {
         return .init(
             input: input,
@@ -5429,7 +5429,7 @@ extension Deadline {
         jobId: String,
         maxResults: Int? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobMembersRequest, ListJobMembersResponse> {
         let input = ListJobMembersRequest(
             farmId: farmId, 
@@ -5448,7 +5448,7 @@ extension Deadline {
     @inlinable
     public func listJobParameterDefinitionsPaginator(
         _ input: ListJobParameterDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobParameterDefinitionsRequest, ListJobParameterDefinitionsResponse> {
         return .init(
             input: input,
@@ -5472,7 +5472,7 @@ extension Deadline {
         jobId: String,
         maxResults: Int? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobParameterDefinitionsRequest, ListJobParameterDefinitionsResponse> {
         let input = ListJobParameterDefinitionsRequest(
             farmId: farmId, 
@@ -5491,7 +5491,7 @@ extension Deadline {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         return .init(
             input: input,
@@ -5515,7 +5515,7 @@ extension Deadline {
         maxResults: Int? = nil,
         principalId: String? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         let input = ListJobsRequest(
             farmId: farmId, 
@@ -5534,7 +5534,7 @@ extension Deadline {
     @inlinable
     public func listLicenseEndpointsPaginator(
         _ input: ListLicenseEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLicenseEndpointsRequest, ListLicenseEndpointsResponse> {
         return .init(
             input: input,
@@ -5552,7 +5552,7 @@ extension Deadline {
     @inlinable
     public func listLicenseEndpointsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLicenseEndpointsRequest, ListLicenseEndpointsResponse> {
         let input = ListLicenseEndpointsRequest(
             maxResults: maxResults
@@ -5568,7 +5568,7 @@ extension Deadline {
     @inlinable
     public func listLimitsPaginator(
         _ input: ListLimitsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLimitsRequest, ListLimitsResponse> {
         return .init(
             input: input,
@@ -5588,7 +5588,7 @@ extension Deadline {
     public func listLimitsPaginator(
         farmId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLimitsRequest, ListLimitsResponse> {
         let input = ListLimitsRequest(
             farmId: farmId, 
@@ -5605,7 +5605,7 @@ extension Deadline {
     @inlinable
     public func listMeteredProductsPaginator(
         _ input: ListMeteredProductsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMeteredProductsRequest, ListMeteredProductsResponse> {
         return .init(
             input: input,
@@ -5625,7 +5625,7 @@ extension Deadline {
     public func listMeteredProductsPaginator(
         licenseEndpointId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMeteredProductsRequest, ListMeteredProductsResponse> {
         let input = ListMeteredProductsRequest(
             licenseEndpointId: licenseEndpointId, 
@@ -5642,7 +5642,7 @@ extension Deadline {
     @inlinable
     public func listMonitorsPaginator(
         _ input: ListMonitorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitorsRequest, ListMonitorsResponse> {
         return .init(
             input: input,
@@ -5660,7 +5660,7 @@ extension Deadline {
     @inlinable
     public func listMonitorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitorsRequest, ListMonitorsResponse> {
         let input = ListMonitorsRequest(
             maxResults: maxResults
@@ -5676,7 +5676,7 @@ extension Deadline {
     @inlinable
     public func listQueueEnvironmentsPaginator(
         _ input: ListQueueEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueueEnvironmentsRequest, ListQueueEnvironmentsResponse> {
         return .init(
             input: input,
@@ -5698,7 +5698,7 @@ extension Deadline {
         farmId: String,
         maxResults: Int? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueueEnvironmentsRequest, ListQueueEnvironmentsResponse> {
         let input = ListQueueEnvironmentsRequest(
             farmId: farmId, 
@@ -5716,7 +5716,7 @@ extension Deadline {
     @inlinable
     public func listQueueFleetAssociationsPaginator(
         _ input: ListQueueFleetAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueueFleetAssociationsRequest, ListQueueFleetAssociationsResponse> {
         return .init(
             input: input,
@@ -5740,7 +5740,7 @@ extension Deadline {
         fleetId: String? = nil,
         maxResults: Int? = nil,
         queueId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueueFleetAssociationsRequest, ListQueueFleetAssociationsResponse> {
         let input = ListQueueFleetAssociationsRequest(
             farmId: farmId, 
@@ -5759,7 +5759,7 @@ extension Deadline {
     @inlinable
     public func listQueueLimitAssociationsPaginator(
         _ input: ListQueueLimitAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueueLimitAssociationsRequest, ListQueueLimitAssociationsResponse> {
         return .init(
             input: input,
@@ -5783,7 +5783,7 @@ extension Deadline {
         limitId: String? = nil,
         maxResults: Int? = nil,
         queueId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueueLimitAssociationsRequest, ListQueueLimitAssociationsResponse> {
         let input = ListQueueLimitAssociationsRequest(
             farmId: farmId, 
@@ -5802,7 +5802,7 @@ extension Deadline {
     @inlinable
     public func listQueueMembersPaginator(
         _ input: ListQueueMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueueMembersRequest, ListQueueMembersResponse> {
         return .init(
             input: input,
@@ -5824,7 +5824,7 @@ extension Deadline {
         farmId: String,
         maxResults: Int? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueueMembersRequest, ListQueueMembersResponse> {
         let input = ListQueueMembersRequest(
             farmId: farmId, 
@@ -5842,7 +5842,7 @@ extension Deadline {
     @inlinable
     public func listQueuesPaginator(
         _ input: ListQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResponse> {
         return .init(
             input: input,
@@ -5866,7 +5866,7 @@ extension Deadline {
         maxResults: Int? = nil,
         principalId: String? = nil,
         status: QueueStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResponse> {
         let input = ListQueuesRequest(
             farmId: farmId, 
@@ -5885,7 +5885,7 @@ extension Deadline {
     @inlinable
     public func listSessionActionsPaginator(
         _ input: ListSessionActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionActionsRequest, ListSessionActionsResponse> {
         return .init(
             input: input,
@@ -5913,7 +5913,7 @@ extension Deadline {
         queueId: String,
         sessionId: String? = nil,
         taskId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionActionsRequest, ListSessionActionsResponse> {
         let input = ListSessionActionsRequest(
             farmId: farmId, 
@@ -5934,7 +5934,7 @@ extension Deadline {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         return .init(
             input: input,
@@ -5958,7 +5958,7 @@ extension Deadline {
         jobId: String,
         maxResults: Int? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         let input = ListSessionsRequest(
             farmId: farmId, 
@@ -5977,7 +5977,7 @@ extension Deadline {
     @inlinable
     public func listSessionsForWorkerPaginator(
         _ input: ListSessionsForWorkerRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsForWorkerRequest, ListSessionsForWorkerResponse> {
         return .init(
             input: input,
@@ -6001,7 +6001,7 @@ extension Deadline {
         fleetId: String,
         maxResults: Int? = nil,
         workerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsForWorkerRequest, ListSessionsForWorkerResponse> {
         let input = ListSessionsForWorkerRequest(
             farmId: farmId, 
@@ -6020,7 +6020,7 @@ extension Deadline {
     @inlinable
     public func listStepConsumersPaginator(
         _ input: ListStepConsumersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStepConsumersRequest, ListStepConsumersResponse> {
         return .init(
             input: input,
@@ -6046,7 +6046,7 @@ extension Deadline {
         maxResults: Int? = nil,
         queueId: String,
         stepId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStepConsumersRequest, ListStepConsumersResponse> {
         let input = ListStepConsumersRequest(
             farmId: farmId, 
@@ -6066,7 +6066,7 @@ extension Deadline {
     @inlinable
     public func listStepDependenciesPaginator(
         _ input: ListStepDependenciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStepDependenciesRequest, ListStepDependenciesResponse> {
         return .init(
             input: input,
@@ -6092,7 +6092,7 @@ extension Deadline {
         maxResults: Int? = nil,
         queueId: String,
         stepId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStepDependenciesRequest, ListStepDependenciesResponse> {
         let input = ListStepDependenciesRequest(
             farmId: farmId, 
@@ -6112,7 +6112,7 @@ extension Deadline {
     @inlinable
     public func listStepsPaginator(
         _ input: ListStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStepsRequest, ListStepsResponse> {
         return .init(
             input: input,
@@ -6136,7 +6136,7 @@ extension Deadline {
         jobId: String,
         maxResults: Int? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStepsRequest, ListStepsResponse> {
         let input = ListStepsRequest(
             farmId: farmId, 
@@ -6155,7 +6155,7 @@ extension Deadline {
     @inlinable
     public func listStorageProfilesPaginator(
         _ input: ListStorageProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStorageProfilesRequest, ListStorageProfilesResponse> {
         return .init(
             input: input,
@@ -6175,7 +6175,7 @@ extension Deadline {
     public func listStorageProfilesPaginator(
         farmId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStorageProfilesRequest, ListStorageProfilesResponse> {
         let input = ListStorageProfilesRequest(
             farmId: farmId, 
@@ -6192,7 +6192,7 @@ extension Deadline {
     @inlinable
     public func listStorageProfilesForQueuePaginator(
         _ input: ListStorageProfilesForQueueRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStorageProfilesForQueueRequest, ListStorageProfilesForQueueResponse> {
         return .init(
             input: input,
@@ -6214,7 +6214,7 @@ extension Deadline {
         farmId: String,
         maxResults: Int? = nil,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStorageProfilesForQueueRequest, ListStorageProfilesForQueueResponse> {
         let input = ListStorageProfilesForQueueRequest(
             farmId: farmId, 
@@ -6232,7 +6232,7 @@ extension Deadline {
     @inlinable
     public func listTasksPaginator(
         _ input: ListTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTasksRequest, ListTasksResponse> {
         return .init(
             input: input,
@@ -6258,7 +6258,7 @@ extension Deadline {
         maxResults: Int? = nil,
         queueId: String,
         stepId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTasksRequest, ListTasksResponse> {
         let input = ListTasksRequest(
             farmId: farmId, 
@@ -6278,7 +6278,7 @@ extension Deadline {
     @inlinable
     public func listVolumesPaginator(
         _ input: ListVolumesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVolumesRequest, ListVolumesResponse> {
         return .init(
             input: input,
@@ -6300,7 +6300,7 @@ extension Deadline {
         farmId: String,
         fleetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVolumesRequest, ListVolumesResponse> {
         let input = ListVolumesRequest(
             farmId: farmId, 
@@ -6318,7 +6318,7 @@ extension Deadline {
     @inlinable
     public func listWorkersPaginator(
         _ input: ListWorkersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkersRequest, ListWorkersResponse> {
         return .init(
             input: input,
@@ -6340,7 +6340,7 @@ extension Deadline {
         farmId: String,
         fleetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkersRequest, ListWorkersResponse> {
         let input = ListWorkersRequest(
             farmId: farmId, 
@@ -6733,7 +6733,7 @@ extension Deadline {
     public func waitUntilFleetActive(
         _ input: GetFleetRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetFleetRequest, _>(
             acceptors: [
@@ -6757,7 +6757,7 @@ extension Deadline {
     public func waitUntilFleetActive(
         farmId: String,
         fleetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetFleetRequest(
             farmId: farmId, 
@@ -6775,7 +6775,7 @@ extension Deadline {
     public func waitUntilJobComplete(
         _ input: GetJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetJobRequest, _>(
             acceptors: [
@@ -6804,7 +6804,7 @@ extension Deadline {
         farmId: String,
         jobId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetJobRequest(
             farmId: farmId, 
@@ -6823,7 +6823,7 @@ extension Deadline {
     public func waitUntilJobCreateComplete(
         _ input: GetJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetJobRequest, _>(
             acceptors: [
@@ -6852,7 +6852,7 @@ extension Deadline {
         farmId: String,
         jobId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetJobRequest(
             farmId: farmId, 
@@ -6871,7 +6871,7 @@ extension Deadline {
     public func waitUntilJobSucceeded(
         _ input: GetJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetJobRequest, _>(
             acceptors: [
@@ -6900,7 +6900,7 @@ extension Deadline {
         farmId: String,
         jobId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetJobRequest(
             farmId: farmId, 
@@ -6919,7 +6919,7 @@ extension Deadline {
     public func waitUntilLicenseEndpointDeleted(
         _ input: GetLicenseEndpointRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetLicenseEndpointRequest, _>(
             acceptors: [
@@ -6940,7 +6940,7 @@ extension Deadline {
     @inlinable
     public func waitUntilLicenseEndpointDeleted(
         licenseEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetLicenseEndpointRequest(
             licenseEndpointId: licenseEndpointId
@@ -6957,7 +6957,7 @@ extension Deadline {
     public func waitUntilLicenseEndpointValid(
         _ input: GetLicenseEndpointRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetLicenseEndpointRequest, _>(
             acceptors: [
@@ -6978,7 +6978,7 @@ extension Deadline {
     @inlinable
     public func waitUntilLicenseEndpointValid(
         licenseEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetLicenseEndpointRequest(
             licenseEndpointId: licenseEndpointId
@@ -6995,7 +6995,7 @@ extension Deadline {
     public func waitUntilQueueFleetAssociationStopped(
         _ input: GetQueueFleetAssociationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetQueueFleetAssociationRequest, _>(
             acceptors: [
@@ -7019,7 +7019,7 @@ extension Deadline {
         farmId: String,
         fleetId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetQueueFleetAssociationRequest(
             farmId: farmId, 
@@ -7038,7 +7038,7 @@ extension Deadline {
     public func waitUntilQueueLimitAssociationStopped(
         _ input: GetQueueLimitAssociationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetQueueLimitAssociationRequest, _>(
             acceptors: [
@@ -7062,7 +7062,7 @@ extension Deadline {
         farmId: String,
         limitId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetQueueLimitAssociationRequest(
             farmId: farmId, 
@@ -7081,7 +7081,7 @@ extension Deadline {
     public func waitUntilQueueScheduling(
         _ input: GetQueueRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetQueueRequest, _>(
             acceptors: [
@@ -7103,7 +7103,7 @@ extension Deadline {
     public func waitUntilQueueScheduling(
         farmId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetQueueRequest(
             farmId: farmId, 
@@ -7121,7 +7121,7 @@ extension Deadline {
     public func waitUntilQueueSchedulingBlocked(
         _ input: GetQueueRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetQueueRequest, _>(
             acceptors: [
@@ -7143,7 +7143,7 @@ extension Deadline {
     public func waitUntilQueueSchedulingBlocked(
         farmId: String,
         queueId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetQueueRequest(
             farmId: farmId, 

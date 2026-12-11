@@ -121,7 +121,7 @@ public struct FreeTier: AWSService {
     ///  Returns a specific activity record that is available to the customer.
     @Sendable
     @inlinable
-    public func getAccountActivity(_ input: GetAccountActivityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountActivityResponse {
+    public func getAccountActivity(_ input: GetAccountActivityRequest, logger: Logger = .current) async throws -> GetAccountActivityResponse {
         try await self.client.execute(
             operation: "GetAccountActivity", 
             path: "/", 
@@ -141,7 +141,7 @@ public struct FreeTier: AWSService {
     public func getAccountActivity(
         activityId: String,
         languageCode: LanguageCode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccountActivityResponse {
         let input = GetAccountActivityRequest(
             activityId: activityId, 
@@ -153,7 +153,7 @@ public struct FreeTier: AWSService {
     ///  This returns all of the information related to the state of the account plan related to Free Tier.
     @Sendable
     @inlinable
-    public func getAccountPlanState(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountPlanStateResponse {
+    public func getAccountPlanState(logger: Logger = .current) async throws -> GetAccountPlanStateResponse {
         try await self.client.execute(
             operation: "GetAccountPlanState", 
             path: "/", 
@@ -166,7 +166,7 @@ public struct FreeTier: AWSService {
     /// Returns a list of all Free Tier usage objects that match your filters.
     @Sendable
     @inlinable
-    public func getFreeTierUsage(_ input: GetFreeTierUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFreeTierUsageResponse {
+    public func getFreeTierUsage(_ input: GetFreeTierUsageRequest, logger: Logger = .current) async throws -> GetFreeTierUsageResponse {
         try await self.client.execute(
             operation: "GetFreeTierUsage", 
             path: "/", 
@@ -188,7 +188,7 @@ public struct FreeTier: AWSService {
         filter: Expression? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFreeTierUsageResponse {
         let input = GetFreeTierUsageRequest(
             filter: filter, 
@@ -201,7 +201,7 @@ public struct FreeTier: AWSService {
     ///  Returns a list of activities that are available. This operation supports pagination and filtering by status.
     @Sendable
     @inlinable
-    public func listAccountActivities(_ input: ListAccountActivitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountActivitiesResponse {
+    public func listAccountActivities(_ input: ListAccountActivitiesRequest, logger: Logger = .current) async throws -> ListAccountActivitiesResponse {
         try await self.client.execute(
             operation: "ListAccountActivities", 
             path: "/", 
@@ -225,7 +225,7 @@ public struct FreeTier: AWSService {
         languageCode: LanguageCode? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountActivitiesResponse {
         let input = ListAccountActivitiesRequest(
             filterActivityStatuses: filterActivityStatuses, 
@@ -239,7 +239,7 @@ public struct FreeTier: AWSService {
     ///  The account plan type for the Amazon Web Services account.
     @Sendable
     @inlinable
-    public func upgradeAccountPlan(_ input: UpgradeAccountPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpgradeAccountPlanResponse {
+    public func upgradeAccountPlan(_ input: UpgradeAccountPlanRequest, logger: Logger = .current) async throws -> UpgradeAccountPlanResponse {
         try await self.client.execute(
             operation: "UpgradeAccountPlan", 
             path: "/", 
@@ -257,7 +257,7 @@ public struct FreeTier: AWSService {
     @inlinable
     public func upgradeAccountPlan(
         accountPlanType: AccountPlanType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpgradeAccountPlanResponse {
         let input = UpgradeAccountPlanRequest(
             accountPlanType: accountPlanType
@@ -287,7 +287,7 @@ extension FreeTier {
     @inlinable
     public func getFreeTierUsagePaginator(
         _ input: GetFreeTierUsageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetFreeTierUsageRequest, GetFreeTierUsageResponse> {
         return .init(
             input: input,
@@ -307,7 +307,7 @@ extension FreeTier {
     public func getFreeTierUsagePaginator(
         filter: Expression? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetFreeTierUsageRequest, GetFreeTierUsageResponse> {
         let input = GetFreeTierUsageRequest(
             filter: filter, 
@@ -324,7 +324,7 @@ extension FreeTier {
     @inlinable
     public func listAccountActivitiesPaginator(
         _ input: ListAccountActivitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountActivitiesRequest, ListAccountActivitiesResponse> {
         return .init(
             input: input,
@@ -346,7 +346,7 @@ extension FreeTier {
         filterActivityStatuses: [ActivityStatus]? = nil,
         languageCode: LanguageCode? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountActivitiesRequest, ListAccountActivitiesResponse> {
         let input = ListAccountActivitiesRequest(
             filterActivityStatuses: filterActivityStatuses, 

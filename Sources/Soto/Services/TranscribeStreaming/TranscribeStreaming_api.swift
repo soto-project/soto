@@ -160,7 +160,7 @@ public struct TranscribeStreaming: AWSService {
     /// Provides details about the specified Amazon Web Services HealthScribe streaming session. To view the status of the streaming session, check the StreamStatus field in the response. To get the details of post-stream analytics, including its status, check the PostStreamAnalyticsResult field in the response.
     @Sendable
     @inlinable
-    public func getMedicalScribeStream(_ input: GetMedicalScribeStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMedicalScribeStreamResponse {
+    public func getMedicalScribeStream(_ input: GetMedicalScribeStreamRequest, logger: Logger = .current) async throws -> GetMedicalScribeStreamResponse {
         try await self.client.execute(
             operation: "GetMedicalScribeStream", 
             path: "/medical-scribe-stream/{SessionId}", 
@@ -178,7 +178,7 @@ public struct TranscribeStreaming: AWSService {
     @inlinable
     public func getMedicalScribeStream(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMedicalScribeStreamResponse {
         let input = GetMedicalScribeStreamRequest(
             sessionId: sessionId
@@ -190,7 +190,7 @@ public struct TranscribeStreaming: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func startCallAnalyticsStreamTranscription(_ input: StartCallAnalyticsStreamTranscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCallAnalyticsStreamTranscriptionResponse {
+    public func startCallAnalyticsStreamTranscription(_ input: StartCallAnalyticsStreamTranscriptionRequest, logger: Logger = .current) async throws -> StartCallAnalyticsStreamTranscriptionResponse {
         try await self.client.execute(
             operation: "StartCallAnalyticsStreamTranscription", 
             path: "/call-analytics-stream-transcription", 
@@ -245,7 +245,7 @@ public struct TranscribeStreaming: AWSService {
         vocabularyFilterNames: String? = nil,
         vocabularyName: String? = nil,
         vocabularyNames: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCallAnalyticsStreamTranscriptionResponse {
         let input = StartCallAnalyticsStreamTranscriptionRequest(
             audioStream: audioStream, 
@@ -275,7 +275,7 @@ public struct TranscribeStreaming: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func startMedicalScribeStream(_ input: StartMedicalScribeStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMedicalScribeStreamResponse {
+    public func startMedicalScribeStream(_ input: StartMedicalScribeStreamRequest, logger: Logger = .current) async throws -> StartMedicalScribeStreamResponse {
         try await self.client.execute(
             operation: "StartMedicalScribeStream", 
             path: "/medical-scribe-stream", 
@@ -302,7 +302,7 @@ public struct TranscribeStreaming: AWSService {
         mediaEncoding: MedicalScribeMediaEncoding,
         mediaSampleRateHertz: Int,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMedicalScribeStreamResponse {
         let input = StartMedicalScribeStreamRequest(
             inputStream: inputStream, 
@@ -318,7 +318,7 @@ public struct TranscribeStreaming: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func startMedicalStreamTranscription(_ input: StartMedicalStreamTranscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMedicalStreamTranscriptionResponse {
+    public func startMedicalStreamTranscription(_ input: StartMedicalStreamTranscriptionRequest, logger: Logger = .current) async throws -> StartMedicalStreamTranscriptionResponse {
         try await self.client.execute(
             operation: "StartMedicalStreamTranscription", 
             path: "/medical-stream-transcription", 
@@ -359,7 +359,7 @@ public struct TranscribeStreaming: AWSService {
         specialty: Specialty,
         type: `Type`,
         vocabularyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMedicalStreamTranscriptionResponse {
         let input = StartMedicalStreamTranscriptionRequest(
             audioStream: audioStream, 
@@ -382,7 +382,7 @@ public struct TranscribeStreaming: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func startStreamTranscription(_ input: StartStreamTranscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartStreamTranscriptionResponse {
+    public func startStreamTranscription(_ input: StartStreamTranscriptionRequest, logger: Logger = .current) async throws -> StartStreamTranscriptionResponse {
         try await self.client.execute(
             operation: "StartStreamTranscription", 
             path: "/stream-transcription", 
@@ -449,7 +449,7 @@ public struct TranscribeStreaming: AWSService {
         vocabularyFilterNames: String? = nil,
         vocabularyName: String? = nil,
         vocabularyNames: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartStreamTranscriptionResponse {
         let input = StartStreamTranscriptionRequest(
             audioStream: audioStream, 

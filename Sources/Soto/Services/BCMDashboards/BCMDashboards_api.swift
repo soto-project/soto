@@ -121,7 +121,7 @@ public struct BCMDashboards: AWSService {
     /// Creates a new dashboard that can contain multiple widgets displaying cost and usage data. You can add custom widgets or use predefined widgets, arranging them in your preferred layout.
     @Sendable
     @inlinable
-    public func createDashboard(_ input: CreateDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDashboardResponse {
+    public func createDashboard(_ input: CreateDashboardRequest, logger: Logger = .current) async throws -> CreateDashboardResponse {
         try await self.client.execute(
             operation: "CreateDashboard", 
             path: "/", 
@@ -145,7 +145,7 @@ public struct BCMDashboards: AWSService {
         name: String,
         resourceTags: [ResourceTag]? = nil,
         widgets: [Widget],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDashboardResponse {
         let input = CreateDashboardRequest(
             description: description, 
@@ -159,7 +159,7 @@ public struct BCMDashboards: AWSService {
     /// Creates a new scheduled report for a dashboard. A scheduled report automatically generates and delivers dashboard snapshots on a recurring schedule. Reports are delivered within 15 minutes of the scheduled delivery time.
     @Sendable
     @inlinable
-    public func createScheduledReport(_ input: CreateScheduledReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScheduledReportResponse {
+    public func createScheduledReport(_ input: CreateScheduledReportRequest, logger: Logger = .current) async throws -> CreateScheduledReportResponse {
         try await self.client.execute(
             operation: "CreateScheduledReport", 
             path: "/", 
@@ -181,7 +181,7 @@ public struct BCMDashboards: AWSService {
         clientToken: String? = CreateScheduledReportRequest.idempotencyToken(),
         resourceTags: [ResourceTag]? = nil,
         scheduledReport: ScheduledReportInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScheduledReportResponse {
         let input = CreateScheduledReportRequest(
             clientToken: clientToken, 
@@ -194,7 +194,7 @@ public struct BCMDashboards: AWSService {
     /// Deletes a specified dashboard. This action cannot be undone.
     @Sendable
     @inlinable
-    public func deleteDashboard(_ input: DeleteDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDashboardResponse {
+    public func deleteDashboard(_ input: DeleteDashboardRequest, logger: Logger = .current) async throws -> DeleteDashboardResponse {
         try await self.client.execute(
             operation: "DeleteDashboard", 
             path: "/", 
@@ -212,7 +212,7 @@ public struct BCMDashboards: AWSService {
     @inlinable
     public func deleteDashboard(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDashboardResponse {
         let input = DeleteDashboardRequest(
             arn: arn
@@ -223,7 +223,7 @@ public struct BCMDashboards: AWSService {
     /// Deletes a specified scheduled report. This is an irreversible operation.
     @Sendable
     @inlinable
-    public func deleteScheduledReport(_ input: DeleteScheduledReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduledReportResponse {
+    public func deleteScheduledReport(_ input: DeleteScheduledReportRequest, logger: Logger = .current) async throws -> DeleteScheduledReportResponse {
         try await self.client.execute(
             operation: "DeleteScheduledReport", 
             path: "/", 
@@ -241,7 +241,7 @@ public struct BCMDashboards: AWSService {
     @inlinable
     public func deleteScheduledReport(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScheduledReportResponse {
         let input = DeleteScheduledReportRequest(
             arn: arn
@@ -252,7 +252,7 @@ public struct BCMDashboards: AWSService {
     /// Triggers an immediate execution of a scheduled report, outside of its regular schedule. The scheduled report must be in ENABLED state. Calling this operation on a DISABLED scheduled report returns a ValidationException.  If a clientToken is provided, the service uses it for idempotency. Requests with the same client token will not trigger a new execution within the same minute.
     @Sendable
     @inlinable
-    public func executeScheduledReport(_ input: ExecuteScheduledReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteScheduledReportResponse {
+    public func executeScheduledReport(_ input: ExecuteScheduledReportRequest, logger: Logger = .current) async throws -> ExecuteScheduledReportResponse {
         try await self.client.execute(
             operation: "ExecuteScheduledReport", 
             path: "/", 
@@ -274,7 +274,7 @@ public struct BCMDashboards: AWSService {
         arn: String,
         clientToken: String? = ExecuteScheduledReportRequest.idempotencyToken(),
         dryRun: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteScheduledReportResponse {
         let input = ExecuteScheduledReportRequest(
             arn: arn, 
@@ -287,7 +287,7 @@ public struct BCMDashboards: AWSService {
     /// Retrieves the configuration and metadata of a specified dashboard, including its widgets and layout settings.
     @Sendable
     @inlinable
-    public func getDashboard(_ input: GetDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDashboardResponse {
+    public func getDashboard(_ input: GetDashboardRequest, logger: Logger = .current) async throws -> GetDashboardResponse {
         try await self.client.execute(
             operation: "GetDashboard", 
             path: "/", 
@@ -305,7 +305,7 @@ public struct BCMDashboards: AWSService {
     @inlinable
     public func getDashboard(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDashboardResponse {
         let input = GetDashboardRequest(
             arn: arn
@@ -316,7 +316,7 @@ public struct BCMDashboards: AWSService {
     /// Retrieves the resource-based policy attached to a dashboard, showing sharing configurations and permissions.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -334,7 +334,7 @@ public struct BCMDashboards: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -345,7 +345,7 @@ public struct BCMDashboards: AWSService {
     /// Retrieves the configuration and metadata of a specified scheduled report.
     @Sendable
     @inlinable
-    public func getScheduledReport(_ input: GetScheduledReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScheduledReportResponse {
+    public func getScheduledReport(_ input: GetScheduledReportRequest, logger: Logger = .current) async throws -> GetScheduledReportResponse {
         try await self.client.execute(
             operation: "GetScheduledReport", 
             path: "/", 
@@ -363,7 +363,7 @@ public struct BCMDashboards: AWSService {
     @inlinable
     public func getScheduledReport(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScheduledReportResponse {
         let input = GetScheduledReportRequest(
             arn: arn
@@ -374,7 +374,7 @@ public struct BCMDashboards: AWSService {
     /// Returns a list of all dashboards in your account.
     @Sendable
     @inlinable
-    public func listDashboards(_ input: ListDashboardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDashboardsResponse {
+    public func listDashboards(_ input: ListDashboardsRequest, logger: Logger = .current) async throws -> ListDashboardsResponse {
         try await self.client.execute(
             operation: "ListDashboards", 
             path: "/", 
@@ -394,7 +394,7 @@ public struct BCMDashboards: AWSService {
     public func listDashboards(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDashboardsResponse {
         let input = ListDashboardsRequest(
             maxResults: maxResults, 
@@ -406,7 +406,7 @@ public struct BCMDashboards: AWSService {
     /// Returns a list of scheduled reports in your account.
     @Sendable
     @inlinable
-    public func listScheduledReports(_ input: ListScheduledReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScheduledReportsResponse {
+    public func listScheduledReports(_ input: ListScheduledReportsRequest, logger: Logger = .current) async throws -> ListScheduledReportsResponse {
         try await self.client.execute(
             operation: "ListScheduledReports", 
             path: "/", 
@@ -426,7 +426,7 @@ public struct BCMDashboards: AWSService {
     public func listScheduledReports(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScheduledReportsResponse {
         let input = ListScheduledReportsRequest(
             maxResults: maxResults, 
@@ -438,7 +438,7 @@ public struct BCMDashboards: AWSService {
     /// Returns a list of all tags associated with a specified dashboard resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -456,7 +456,7 @@ public struct BCMDashboards: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -467,7 +467,7 @@ public struct BCMDashboards: AWSService {
     /// Adds or updates tags for a specified dashboard resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -487,7 +487,7 @@ public struct BCMDashboards: AWSService {
     public func tagResource(
         resourceArn: String,
         resourceTags: [ResourceTag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -499,7 +499,7 @@ public struct BCMDashboards: AWSService {
     /// Removes specified tags from a dashboard resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -519,7 +519,7 @@ public struct BCMDashboards: AWSService {
     public func untagResource(
         resourceArn: String,
         resourceTagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -531,7 +531,7 @@ public struct BCMDashboards: AWSService {
     /// Updates an existing dashboard's properties, including its name, description, and widget configurations.
     @Sendable
     @inlinable
-    public func updateDashboard(_ input: UpdateDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDashboardResponse {
+    public func updateDashboard(_ input: UpdateDashboardRequest, logger: Logger = .current) async throws -> UpdateDashboardResponse {
         try await self.client.execute(
             operation: "UpdateDashboard", 
             path: "/", 
@@ -555,7 +555,7 @@ public struct BCMDashboards: AWSService {
         description: String? = nil,
         name: String,
         widgets: [Widget]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDashboardResponse {
         let input = UpdateDashboardRequest(
             arn: arn, 
@@ -569,7 +569,7 @@ public struct BCMDashboards: AWSService {
     /// Updates an existing scheduled report's properties, including its name, description, schedule configuration, and widget settings. Only the parameters included in the request are updated; all other properties remain unchanged.
     @Sendable
     @inlinable
-    public func updateScheduledReport(_ input: UpdateScheduledReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScheduledReportResponse {
+    public func updateScheduledReport(_ input: UpdateScheduledReportRequest, logger: Logger = .current) async throws -> UpdateScheduledReportResponse {
         try await self.client.execute(
             operation: "UpdateScheduledReport", 
             path: "/", 
@@ -605,7 +605,7 @@ public struct BCMDashboards: AWSService {
         scheduledReportExecutionRoleArn: String? = nil,
         widgetDateRangeOverride: DateTimeRange? = nil,
         widgetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScheduledReportResponse {
         let input = UpdateScheduledReportRequest(
             arn: arn, 
@@ -644,7 +644,7 @@ extension BCMDashboards {
     @inlinable
     public func listDashboardsPaginator(
         _ input: ListDashboardsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDashboardsRequest, ListDashboardsResponse> {
         return .init(
             input: input,
@@ -662,7 +662,7 @@ extension BCMDashboards {
     @inlinable
     public func listDashboardsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDashboardsRequest, ListDashboardsResponse> {
         let input = ListDashboardsRequest(
             maxResults: maxResults
@@ -678,7 +678,7 @@ extension BCMDashboards {
     @inlinable
     public func listScheduledReportsPaginator(
         _ input: ListScheduledReportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScheduledReportsRequest, ListScheduledReportsResponse> {
         return .init(
             input: input,
@@ -696,7 +696,7 @@ extension BCMDashboards {
     @inlinable
     public func listScheduledReportsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScheduledReportsRequest, ListScheduledReportsResponse> {
         let input = ListScheduledReportsRequest(
             maxResults: maxResults

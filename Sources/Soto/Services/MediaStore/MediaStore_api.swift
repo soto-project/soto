@@ -122,7 +122,7 @@ public struct MediaStore: AWSService {
     /// Creates a storage container to hold objects. A container is similar to a bucket in the Amazon S3 service.
     @Sendable
     @inlinable
-    public func createContainer(_ input: CreateContainerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContainerOutput {
+    public func createContainer(_ input: CreateContainerInput, logger: Logger = .current) async throws -> CreateContainerOutput {
         try await self.client.execute(
             operation: "CreateContainer", 
             path: "/", 
@@ -142,7 +142,7 @@ public struct MediaStore: AWSService {
     public func createContainer(
         containerName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContainerOutput {
         let input = CreateContainerInput(
             containerName: containerName, 
@@ -154,7 +154,7 @@ public struct MediaStore: AWSService {
     /// Deletes the specified container. Before you make a DeleteContainer request, delete any objects in the container or in any folders in the container. You can delete only empty containers.
     @Sendable
     @inlinable
-    public func deleteContainer(_ input: DeleteContainerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContainerOutput {
+    public func deleteContainer(_ input: DeleteContainerInput, logger: Logger = .current) async throws -> DeleteContainerOutput {
         try await self.client.execute(
             operation: "DeleteContainer", 
             path: "/", 
@@ -172,7 +172,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func deleteContainer(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContainerOutput {
         let input = DeleteContainerInput(
             containerName: containerName
@@ -183,7 +183,7 @@ public struct MediaStore: AWSService {
     /// Deletes the access policy that is associated with the specified container.
     @Sendable
     @inlinable
-    public func deleteContainerPolicy(_ input: DeleteContainerPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContainerPolicyOutput {
+    public func deleteContainerPolicy(_ input: DeleteContainerPolicyInput, logger: Logger = .current) async throws -> DeleteContainerPolicyOutput {
         try await self.client.execute(
             operation: "DeleteContainerPolicy", 
             path: "/", 
@@ -201,7 +201,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func deleteContainerPolicy(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContainerPolicyOutput {
         let input = DeleteContainerPolicyInput(
             containerName: containerName
@@ -212,7 +212,7 @@ public struct MediaStore: AWSService {
     /// Deletes the cross-origin resource sharing (CORS) configuration information that is set for the container. To use this operation, you must have permission to perform the MediaStore:DeleteCorsPolicy action. The container owner has this permission by default and can grant this permission to others.
     @Sendable
     @inlinable
-    public func deleteCorsPolicy(_ input: DeleteCorsPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCorsPolicyOutput {
+    public func deleteCorsPolicy(_ input: DeleteCorsPolicyInput, logger: Logger = .current) async throws -> DeleteCorsPolicyOutput {
         try await self.client.execute(
             operation: "DeleteCorsPolicy", 
             path: "/", 
@@ -230,7 +230,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func deleteCorsPolicy(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCorsPolicyOutput {
         let input = DeleteCorsPolicyInput(
             containerName: containerName
@@ -241,7 +241,7 @@ public struct MediaStore: AWSService {
     /// Removes an object lifecycle policy from a container. It takes up to 20 minutes for the change to take effect.
     @Sendable
     @inlinable
-    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLifecyclePolicyOutput {
+    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyInput, logger: Logger = .current) async throws -> DeleteLifecyclePolicyOutput {
         try await self.client.execute(
             operation: "DeleteLifecyclePolicy", 
             path: "/", 
@@ -259,7 +259,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func deleteLifecyclePolicy(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLifecyclePolicyOutput {
         let input = DeleteLifecyclePolicyInput(
             containerName: containerName
@@ -270,7 +270,7 @@ public struct MediaStore: AWSService {
     /// Deletes the metric policy that is associated with the specified container. If there is no metric policy associated with the container, MediaStore doesn't send metrics to CloudWatch.
     @Sendable
     @inlinable
-    public func deleteMetricPolicy(_ input: DeleteMetricPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMetricPolicyOutput {
+    public func deleteMetricPolicy(_ input: DeleteMetricPolicyInput, logger: Logger = .current) async throws -> DeleteMetricPolicyOutput {
         try await self.client.execute(
             operation: "DeleteMetricPolicy", 
             path: "/", 
@@ -288,7 +288,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func deleteMetricPolicy(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMetricPolicyOutput {
         let input = DeleteMetricPolicyInput(
             containerName: containerName
@@ -299,7 +299,7 @@ public struct MediaStore: AWSService {
     /// Retrieves the properties of the requested container. This request is commonly used to retrieve the endpoint of a container. An endpoint is a value assigned by the service when a new container is created. A container's endpoint does not change after it has been assigned. The DescribeContainer request returns a single Container object based on ContainerName. To return all Container objects that are associated with a specified AWS account, use ListContainers.
     @Sendable
     @inlinable
-    public func describeContainer(_ input: DescribeContainerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContainerOutput {
+    public func describeContainer(_ input: DescribeContainerInput, logger: Logger = .current) async throws -> DescribeContainerOutput {
         try await self.client.execute(
             operation: "DescribeContainer", 
             path: "/", 
@@ -317,7 +317,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func describeContainer(
         containerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContainerOutput {
         let input = DescribeContainerInput(
             containerName: containerName
@@ -328,7 +328,7 @@ public struct MediaStore: AWSService {
     /// Retrieves the access policy for the specified container. For information about the data that is included in an access policy, see the AWS Identity and Access Management User Guide.
     @Sendable
     @inlinable
-    public func getContainerPolicy(_ input: GetContainerPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContainerPolicyOutput {
+    public func getContainerPolicy(_ input: GetContainerPolicyInput, logger: Logger = .current) async throws -> GetContainerPolicyOutput {
         try await self.client.execute(
             operation: "GetContainerPolicy", 
             path: "/", 
@@ -346,7 +346,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func getContainerPolicy(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContainerPolicyOutput {
         let input = GetContainerPolicyInput(
             containerName: containerName
@@ -357,7 +357,7 @@ public struct MediaStore: AWSService {
     /// Returns the cross-origin resource sharing (CORS) configuration information that is set for the container. To use this operation, you must have permission to perform the MediaStore:GetCorsPolicy action. By default, the container owner has this permission and can grant it to others.
     @Sendable
     @inlinable
-    public func getCorsPolicy(_ input: GetCorsPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCorsPolicyOutput {
+    public func getCorsPolicy(_ input: GetCorsPolicyInput, logger: Logger = .current) async throws -> GetCorsPolicyOutput {
         try await self.client.execute(
             operation: "GetCorsPolicy", 
             path: "/", 
@@ -375,7 +375,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func getCorsPolicy(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCorsPolicyOutput {
         let input = GetCorsPolicyInput(
             containerName: containerName
@@ -386,7 +386,7 @@ public struct MediaStore: AWSService {
     /// Retrieves the object lifecycle policy that is assigned to a container.
     @Sendable
     @inlinable
-    public func getLifecyclePolicy(_ input: GetLifecyclePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLifecyclePolicyOutput {
+    public func getLifecyclePolicy(_ input: GetLifecyclePolicyInput, logger: Logger = .current) async throws -> GetLifecyclePolicyOutput {
         try await self.client.execute(
             operation: "GetLifecyclePolicy", 
             path: "/", 
@@ -404,7 +404,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func getLifecyclePolicy(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLifecyclePolicyOutput {
         let input = GetLifecyclePolicyInput(
             containerName: containerName
@@ -415,7 +415,7 @@ public struct MediaStore: AWSService {
     /// Returns the metric policy for the specified container.
     @Sendable
     @inlinable
-    public func getMetricPolicy(_ input: GetMetricPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetricPolicyOutput {
+    public func getMetricPolicy(_ input: GetMetricPolicyInput, logger: Logger = .current) async throws -> GetMetricPolicyOutput {
         try await self.client.execute(
             operation: "GetMetricPolicy", 
             path: "/", 
@@ -433,7 +433,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func getMetricPolicy(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetricPolicyOutput {
         let input = GetMetricPolicyInput(
             containerName: containerName
@@ -444,7 +444,7 @@ public struct MediaStore: AWSService {
     /// Lists the properties of all containers in AWS Elemental MediaStore.  You can query to receive all the containers in one response. Or you can include the MaxResults parameter to receive a limited number of containers in each response. In this case, the response includes a token. To get the next set of containers, send the command again, this time with the NextToken parameter (with the returned token as its value). The next set of responses appears, with a token if there are still more containers to receive.  See also DescribeContainer, which gets the properties of one container.
     @Sendable
     @inlinable
-    public func listContainers(_ input: ListContainersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContainersOutput {
+    public func listContainers(_ input: ListContainersInput, logger: Logger = .current) async throws -> ListContainersOutput {
         try await self.client.execute(
             operation: "ListContainers", 
             path: "/", 
@@ -464,7 +464,7 @@ public struct MediaStore: AWSService {
     public func listContainers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContainersOutput {
         let input = ListContainersInput(
             maxResults: maxResults, 
@@ -476,7 +476,7 @@ public struct MediaStore: AWSService {
     /// Returns a list of the tags assigned to the specified container.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -494,7 +494,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func listTagsForResource(
         resource: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resource: resource
@@ -505,7 +505,7 @@ public struct MediaStore: AWSService {
     /// Creates an access policy for the specified container to restrict the users and clients that can access it. For information about the data that is included in an access policy, see the AWS Identity and Access Management User Guide. For this release of the REST API, you can create only one policy for a container. If you enter PutContainerPolicy twice, the second command modifies the existing policy.
     @Sendable
     @inlinable
-    public func putContainerPolicy(_ input: PutContainerPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutContainerPolicyOutput {
+    public func putContainerPolicy(_ input: PutContainerPolicyInput, logger: Logger = .current) async throws -> PutContainerPolicyOutput {
         try await self.client.execute(
             operation: "PutContainerPolicy", 
             path: "/", 
@@ -525,7 +525,7 @@ public struct MediaStore: AWSService {
     public func putContainerPolicy(
         containerName: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutContainerPolicyOutput {
         let input = PutContainerPolicyInput(
             containerName: containerName, 
@@ -537,7 +537,7 @@ public struct MediaStore: AWSService {
     /// Sets the cross-origin resource sharing (CORS) configuration on a container so that the container can service cross-origin requests. For example, you might want to enable a request whose origin is http://www.example.com to access your AWS Elemental MediaStore container at my.example.container.com by using the browser's XMLHttpRequest capability. To enable CORS on a container, you attach a CORS policy to the container. In the CORS policy, you configure rules that identify origins and the HTTP methods that can be executed on your container. The policy can contain up to 398,000 characters. You can add up to 100 rules to a CORS policy. If more than one rule applies, the service uses the first applicable rule listed. To learn more about CORS, see Cross-Origin Resource Sharing (CORS) in AWS Elemental MediaStore.
     @Sendable
     @inlinable
-    public func putCorsPolicy(_ input: PutCorsPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutCorsPolicyOutput {
+    public func putCorsPolicy(_ input: PutCorsPolicyInput, logger: Logger = .current) async throws -> PutCorsPolicyOutput {
         try await self.client.execute(
             operation: "PutCorsPolicy", 
             path: "/", 
@@ -557,7 +557,7 @@ public struct MediaStore: AWSService {
     public func putCorsPolicy(
         containerName: String,
         corsPolicy: [CorsRule],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutCorsPolicyOutput {
         let input = PutCorsPolicyInput(
             containerName: containerName, 
@@ -569,7 +569,7 @@ public struct MediaStore: AWSService {
     /// Writes an object lifecycle policy to a container. If the container already has an object lifecycle policy, the service replaces the existing policy with the new policy. It takes up to 20 minutes for the change to take effect. For information about how to construct an object lifecycle policy, see Components of an Object Lifecycle Policy.
     @Sendable
     @inlinable
-    public func putLifecyclePolicy(_ input: PutLifecyclePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLifecyclePolicyOutput {
+    public func putLifecyclePolicy(_ input: PutLifecyclePolicyInput, logger: Logger = .current) async throws -> PutLifecyclePolicyOutput {
         try await self.client.execute(
             operation: "PutLifecyclePolicy", 
             path: "/", 
@@ -589,7 +589,7 @@ public struct MediaStore: AWSService {
     public func putLifecyclePolicy(
         containerName: String,
         lifecyclePolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLifecyclePolicyOutput {
         let input = PutLifecyclePolicyInput(
             containerName: containerName, 
@@ -601,7 +601,7 @@ public struct MediaStore: AWSService {
     /// The metric policy that you want to add to the container. A metric policy allows AWS Elemental MediaStore to send metrics to Amazon CloudWatch. It takes up to 20 minutes for the new policy to take effect.
     @Sendable
     @inlinable
-    public func putMetricPolicy(_ input: PutMetricPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutMetricPolicyOutput {
+    public func putMetricPolicy(_ input: PutMetricPolicyInput, logger: Logger = .current) async throws -> PutMetricPolicyOutput {
         try await self.client.execute(
             operation: "PutMetricPolicy", 
             path: "/", 
@@ -621,7 +621,7 @@ public struct MediaStore: AWSService {
     public func putMetricPolicy(
         containerName: String,
         metricPolicy: MetricPolicy,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutMetricPolicyOutput {
         let input = PutMetricPolicyInput(
             containerName: containerName, 
@@ -633,7 +633,7 @@ public struct MediaStore: AWSService {
     /// Starts access logging on the specified container. When you enable access logging on a container, MediaStore delivers access logs for objects stored in that container to Amazon CloudWatch Logs.
     @Sendable
     @inlinable
-    public func startAccessLogging(_ input: StartAccessLoggingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAccessLoggingOutput {
+    public func startAccessLogging(_ input: StartAccessLoggingInput, logger: Logger = .current) async throws -> StartAccessLoggingOutput {
         try await self.client.execute(
             operation: "StartAccessLogging", 
             path: "/", 
@@ -651,7 +651,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func startAccessLogging(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAccessLoggingOutput {
         let input = StartAccessLoggingInput(
             containerName: containerName
@@ -662,7 +662,7 @@ public struct MediaStore: AWSService {
     /// Stops access logging on the specified container. When you stop access logging on a container, MediaStore stops sending access logs to Amazon CloudWatch Logs. These access logs are not saved and are not retrievable.
     @Sendable
     @inlinable
-    public func stopAccessLogging(_ input: StopAccessLoggingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopAccessLoggingOutput {
+    public func stopAccessLogging(_ input: StopAccessLoggingInput, logger: Logger = .current) async throws -> StopAccessLoggingOutput {
         try await self.client.execute(
             operation: "StopAccessLogging", 
             path: "/", 
@@ -680,7 +680,7 @@ public struct MediaStore: AWSService {
     @inlinable
     public func stopAccessLogging(
         containerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopAccessLoggingOutput {
         let input = StopAccessLoggingInput(
             containerName: containerName
@@ -691,7 +691,7 @@ public struct MediaStore: AWSService {
     /// Adds tags to the specified AWS Elemental MediaStore container. Tags are key:value pairs that you can associate with AWS resources. For example, the tag key might be "customer" and the tag value might be "companyA." You can specify one or more tags to add to each container. You can add up to 50 tags to each container. For more information about tagging, including naming and usage conventions, see Tagging Resources in MediaStore.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -711,7 +711,7 @@ public struct MediaStore: AWSService {
     public func tagResource(
         resource: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resource: resource, 
@@ -723,7 +723,7 @@ public struct MediaStore: AWSService {
     /// Removes tags from the specified container. You can specify one or more tags to remove.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -743,7 +743,7 @@ public struct MediaStore: AWSService {
     public func untagResource(
         resource: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resource: resource, 
@@ -774,7 +774,7 @@ extension MediaStore {
     @inlinable
     public func listContainersPaginator(
         _ input: ListContainersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContainersInput, ListContainersOutput> {
         return .init(
             input: input,
@@ -792,7 +792,7 @@ extension MediaStore {
     @inlinable
     public func listContainersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContainersInput, ListContainersOutput> {
         let input = ListContainersInput(
             maxResults: maxResults

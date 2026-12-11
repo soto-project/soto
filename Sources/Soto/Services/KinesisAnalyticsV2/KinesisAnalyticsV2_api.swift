@@ -135,7 +135,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Adds an Amazon CloudWatch log stream to monitor application configuration errors.
     @Sendable
     @inlinable
-    public func addApplicationCloudWatchLoggingOption(_ input: AddApplicationCloudWatchLoggingOptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationCloudWatchLoggingOptionResponse {
+    public func addApplicationCloudWatchLoggingOption(_ input: AddApplicationCloudWatchLoggingOptionRequest, logger: Logger = .current) async throws -> AddApplicationCloudWatchLoggingOptionResponse {
         try await self.client.execute(
             operation: "AddApplicationCloudWatchLoggingOption", 
             path: "/", 
@@ -159,7 +159,7 @@ public struct KinesisAnalyticsV2: AWSService {
         cloudWatchLoggingOption: CloudWatchLoggingOption,
         conditionalToken: String? = nil,
         currentApplicationVersionId: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationCloudWatchLoggingOptionResponse {
         let input = AddApplicationCloudWatchLoggingOptionRequest(
             applicationName: applicationName, 
@@ -173,7 +173,7 @@ public struct KinesisAnalyticsV2: AWSService {
     ///  Adds a streaming source to your SQL-based Kinesis Data Analytics application.   You can add a streaming source when you create an application, or you can use this operation to add a streaming source after you create an application. For more information, see CreateApplication. Any configuration update, including adding a streaming source using this operation,   results in a new version of the application. You can use the DescribeApplication operation   to find the current application version.
     @Sendable
     @inlinable
-    public func addApplicationInput(_ input: AddApplicationInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationInputResponse {
+    public func addApplicationInput(_ input: AddApplicationInputRequest, logger: Logger = .current) async throws -> AddApplicationInputResponse {
         try await self.client.execute(
             operation: "AddApplicationInput", 
             path: "/", 
@@ -195,7 +195,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         input: Input,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationInputResponse {
         let input = AddApplicationInputRequest(
             applicationName: applicationName, 
@@ -208,7 +208,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Adds an InputProcessingConfiguration to a SQL-based Kinesis Data Analytics application. An input processor pre-processes records  on the input stream before the application's SQL code executes. Currently, the only input processor available is Amazon Lambda.
     @Sendable
     @inlinable
-    public func addApplicationInputProcessingConfiguration(_ input: AddApplicationInputProcessingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationInputProcessingConfigurationResponse {
+    public func addApplicationInputProcessingConfiguration(_ input: AddApplicationInputProcessingConfigurationRequest, logger: Logger = .current) async throws -> AddApplicationInputProcessingConfigurationResponse {
         try await self.client.execute(
             operation: "AddApplicationInputProcessingConfiguration", 
             path: "/", 
@@ -232,7 +232,7 @@ public struct KinesisAnalyticsV2: AWSService {
         currentApplicationVersionId: Int64,
         inputId: String,
         inputProcessingConfiguration: InputProcessingConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationInputProcessingConfigurationResponse {
         let input = AddApplicationInputProcessingConfigurationRequest(
             applicationName: applicationName, 
@@ -246,7 +246,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Adds an external destination to your SQL-based Kinesis Data Analytics application. If you want Kinesis Data Analytics to deliver data from an in-application stream within your application to an external destination (such as an Kinesis data stream, a Kinesis Data Firehose delivery stream, or an Amazon Lambda function), you add the relevant configuration to your application using this operation. You can configure one or more outputs for your application. Each output configuration maps an in-application stream and an external destination. You can use one of the output configurations to deliver data from your in-application error stream to an external destination so that you can analyze the errors.   Any configuration update, including adding a streaming source using this operation, results in a new version of the application. You can use the DescribeApplication operation to find the current application version.
     @Sendable
     @inlinable
-    public func addApplicationOutput(_ input: AddApplicationOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationOutputResponse {
+    public func addApplicationOutput(_ input: AddApplicationOutputRequest, logger: Logger = .current) async throws -> AddApplicationOutputResponse {
         try await self.client.execute(
             operation: "AddApplicationOutput", 
             path: "/", 
@@ -268,7 +268,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         output: Output,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationOutputResponse {
         let input = AddApplicationOutputRequest(
             applicationName: applicationName, 
@@ -281,7 +281,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Adds a reference data source to an existing SQL-based Kinesis Data Analytics application. Kinesis Data Analytics reads reference data (that is, an Amazon S3 object) and creates an in-application table within your application. In the request, you provide the source (S3 bucket name and object key name), name of the in-application table to create, and the necessary mapping information that describes how data in an Amazon S3 object maps to columns in the resulting in-application table.
     @Sendable
     @inlinable
-    public func addApplicationReferenceDataSource(_ input: AddApplicationReferenceDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationReferenceDataSourceResponse {
+    public func addApplicationReferenceDataSource(_ input: AddApplicationReferenceDataSourceRequest, logger: Logger = .current) async throws -> AddApplicationReferenceDataSourceResponse {
         try await self.client.execute(
             operation: "AddApplicationReferenceDataSource", 
             path: "/", 
@@ -303,7 +303,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         referenceDataSource: ReferenceDataSource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationReferenceDataSourceResponse {
         let input = AddApplicationReferenceDataSourceRequest(
             applicationName: applicationName, 
@@ -316,7 +316,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Adds a Virtual Private Cloud (VPC) configuration to the application. Applications can use VPCs to store  and access resources securely. Note the following about VPC configurations for Managed Service for Apache Flink applications:   VPC configurations are not supported for SQL applications.   When a VPC is added to a Managed Service for Apache Flink application, the application can no longer be accessed from the  Internet directly. To enable Internet access to the application, add an Internet gateway to your VPC.
     @Sendable
     @inlinable
-    public func addApplicationVpcConfiguration(_ input: AddApplicationVpcConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationVpcConfigurationResponse {
+    public func addApplicationVpcConfiguration(_ input: AddApplicationVpcConfigurationRequest, logger: Logger = .current) async throws -> AddApplicationVpcConfigurationResponse {
         try await self.client.execute(
             operation: "AddApplicationVpcConfiguration", 
             path: "/", 
@@ -340,7 +340,7 @@ public struct KinesisAnalyticsV2: AWSService {
         conditionalToken: String? = nil,
         currentApplicationVersionId: Int64? = nil,
         vpcConfiguration: VpcConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationVpcConfigurationResponse {
         let input = AddApplicationVpcConfigurationRequest(
             applicationName: applicationName, 
@@ -354,7 +354,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Creates a Managed Service for Apache Flink application. For information about creating a Managed Service for Apache Flink application, see Creating an Application.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/", 
@@ -386,7 +386,7 @@ public struct KinesisAnalyticsV2: AWSService {
         runtimeEnvironment: RuntimeEnvironment,
         serviceExecutionRole: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             applicationConfiguration: applicationConfiguration, 
@@ -404,7 +404,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Creates and returns a URL that you can use to connect to  an application's extension. The IAM role or user used to call this API defines the permissions to access the extension. After the presigned URL is created, no additional permission is required to access this URL. IAM authorization policies for this API are also enforced for every HTTP request that attempts to connect to the extension.  You    control the amount of time that the URL will be valid using the SessionExpirationDurationInSeconds parameter. If you do not provide this parameter, the returned URL is valid for twelve hours.  The URL that you get from a call to CreateApplicationPresignedUrl must be used within 3 minutes to be valid.  If you first try to use the URL after the 3-minute limit expires, the service returns an HTTP 403 Forbidden error.
     @Sendable
     @inlinable
-    public func createApplicationPresignedUrl(_ input: CreateApplicationPresignedUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationPresignedUrlResponse {
+    public func createApplicationPresignedUrl(_ input: CreateApplicationPresignedUrlRequest, logger: Logger = .current) async throws -> CreateApplicationPresignedUrlResponse {
         try await self.client.execute(
             operation: "CreateApplicationPresignedUrl", 
             path: "/", 
@@ -426,7 +426,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         sessionExpirationDurationInSeconds: Int64? = nil,
         urlType: UrlType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationPresignedUrlResponse {
         let input = CreateApplicationPresignedUrlRequest(
             applicationName: applicationName, 
@@ -439,7 +439,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Creates a snapshot of the application's state data.
     @Sendable
     @inlinable
-    public func createApplicationSnapshot(_ input: CreateApplicationSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationSnapshotResponse {
+    public func createApplicationSnapshot(_ input: CreateApplicationSnapshotRequest, logger: Logger = .current) async throws -> CreateApplicationSnapshotResponse {
         try await self.client.execute(
             operation: "CreateApplicationSnapshot", 
             path: "/", 
@@ -459,7 +459,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func createApplicationSnapshot(
         applicationName: String,
         snapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationSnapshotResponse {
         let input = CreateApplicationSnapshotRequest(
             applicationName: applicationName, 
@@ -471,7 +471,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Deletes the specified application. Managed Service for Apache Flink halts application execution and deletes the application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/", 
@@ -491,7 +491,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func deleteApplication(
         applicationName: String,
         createTimestamp: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             applicationName: applicationName, 
@@ -503,7 +503,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Deletes an Amazon CloudWatch log stream from an SQL-based Kinesis Data Analytics application.
     @Sendable
     @inlinable
-    public func deleteApplicationCloudWatchLoggingOption(_ input: DeleteApplicationCloudWatchLoggingOptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationCloudWatchLoggingOptionResponse {
+    public func deleteApplicationCloudWatchLoggingOption(_ input: DeleteApplicationCloudWatchLoggingOptionRequest, logger: Logger = .current) async throws -> DeleteApplicationCloudWatchLoggingOptionResponse {
         try await self.client.execute(
             operation: "DeleteApplicationCloudWatchLoggingOption", 
             path: "/", 
@@ -527,7 +527,7 @@ public struct KinesisAnalyticsV2: AWSService {
         cloudWatchLoggingOptionId: String,
         conditionalToken: String? = nil,
         currentApplicationVersionId: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationCloudWatchLoggingOptionResponse {
         let input = DeleteApplicationCloudWatchLoggingOptionRequest(
             applicationName: applicationName, 
@@ -541,7 +541,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Deletes an InputProcessingConfiguration from an input.
     @Sendable
     @inlinable
-    public func deleteApplicationInputProcessingConfiguration(_ input: DeleteApplicationInputProcessingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationInputProcessingConfigurationResponse {
+    public func deleteApplicationInputProcessingConfiguration(_ input: DeleteApplicationInputProcessingConfigurationRequest, logger: Logger = .current) async throws -> DeleteApplicationInputProcessingConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteApplicationInputProcessingConfiguration", 
             path: "/", 
@@ -563,7 +563,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         inputId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationInputProcessingConfigurationResponse {
         let input = DeleteApplicationInputProcessingConfigurationRequest(
             applicationName: applicationName, 
@@ -576,7 +576,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Deletes the output destination configuration from your SQL-based Kinesis Data Analytics application's configuration.  Kinesis Data Analytics will no longer write data from the corresponding in-application stream to the external output destination.
     @Sendable
     @inlinable
-    public func deleteApplicationOutput(_ input: DeleteApplicationOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationOutputResponse {
+    public func deleteApplicationOutput(_ input: DeleteApplicationOutputRequest, logger: Logger = .current) async throws -> DeleteApplicationOutputResponse {
         try await self.client.execute(
             operation: "DeleteApplicationOutput", 
             path: "/", 
@@ -598,7 +598,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         outputId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationOutputResponse {
         let input = DeleteApplicationOutputRequest(
             applicationName: applicationName, 
@@ -611,7 +611,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Deletes a reference data source configuration from the specified SQL-based Kinesis Data Analytics application's configuration. If the application is running, Kinesis Data Analytics immediately removes the in-application table that you created using the AddApplicationReferenceDataSource operation.
     @Sendable
     @inlinable
-    public func deleteApplicationReferenceDataSource(_ input: DeleteApplicationReferenceDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationReferenceDataSourceResponse {
+    public func deleteApplicationReferenceDataSource(_ input: DeleteApplicationReferenceDataSourceRequest, logger: Logger = .current) async throws -> DeleteApplicationReferenceDataSourceResponse {
         try await self.client.execute(
             operation: "DeleteApplicationReferenceDataSource", 
             path: "/", 
@@ -633,7 +633,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         referenceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationReferenceDataSourceResponse {
         let input = DeleteApplicationReferenceDataSourceRequest(
             applicationName: applicationName, 
@@ -646,7 +646,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Deletes a snapshot of application state.
     @Sendable
     @inlinable
-    public func deleteApplicationSnapshot(_ input: DeleteApplicationSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationSnapshotResponse {
+    public func deleteApplicationSnapshot(_ input: DeleteApplicationSnapshotRequest, logger: Logger = .current) async throws -> DeleteApplicationSnapshotResponse {
         try await self.client.execute(
             operation: "DeleteApplicationSnapshot", 
             path: "/", 
@@ -668,7 +668,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         snapshotCreationTimestamp: Date,
         snapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationSnapshotResponse {
         let input = DeleteApplicationSnapshotRequest(
             applicationName: applicationName, 
@@ -681,7 +681,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Removes a VPC configuration from a Managed Service for Apache Flink application.
     @Sendable
     @inlinable
-    public func deleteApplicationVpcConfiguration(_ input: DeleteApplicationVpcConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationVpcConfigurationResponse {
+    public func deleteApplicationVpcConfiguration(_ input: DeleteApplicationVpcConfigurationRequest, logger: Logger = .current) async throws -> DeleteApplicationVpcConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteApplicationVpcConfiguration", 
             path: "/", 
@@ -705,7 +705,7 @@ public struct KinesisAnalyticsV2: AWSService {
         conditionalToken: String? = nil,
         currentApplicationVersionId: Int64? = nil,
         vpcConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationVpcConfigurationResponse {
         let input = DeleteApplicationVpcConfigurationRequest(
             applicationName: applicationName, 
@@ -719,7 +719,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Returns information about a specific Managed Service for Apache Flink application. If you want to retrieve a list of all applications in your account, use the ListApplications operation.
     @Sendable
     @inlinable
-    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationResponse {
+    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = .current) async throws -> DescribeApplicationResponse {
         try await self.client.execute(
             operation: "DescribeApplication", 
             path: "/", 
@@ -739,7 +739,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func describeApplication(
         applicationName: String,
         includeAdditionalDetails: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationResponse {
         let input = DescribeApplicationRequest(
             applicationName: applicationName, 
@@ -751,7 +751,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Provides a detailed description of a specified application operation. To see a list of all the operations of an application, invoke the ListApplicationOperations operation.  This operation is supported only for Managed Service for Apache Flink.
     @Sendable
     @inlinable
-    public func describeApplicationOperation(_ input: DescribeApplicationOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationOperationResponse {
+    public func describeApplicationOperation(_ input: DescribeApplicationOperationRequest, logger: Logger = .current) async throws -> DescribeApplicationOperationResponse {
         try await self.client.execute(
             operation: "DescribeApplicationOperation", 
             path: "/", 
@@ -771,7 +771,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func describeApplicationOperation(
         applicationName: String,
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationOperationResponse {
         let input = DescribeApplicationOperationRequest(
             applicationName: applicationName, 
@@ -783,7 +783,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Returns information about a snapshot of application state data.
     @Sendable
     @inlinable
-    public func describeApplicationSnapshot(_ input: DescribeApplicationSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationSnapshotResponse {
+    public func describeApplicationSnapshot(_ input: DescribeApplicationSnapshotRequest, logger: Logger = .current) async throws -> DescribeApplicationSnapshotResponse {
         try await self.client.execute(
             operation: "DescribeApplicationSnapshot", 
             path: "/", 
@@ -803,7 +803,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func describeApplicationSnapshot(
         applicationName: String,
         snapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationSnapshotResponse {
         let input = DescribeApplicationSnapshotRequest(
             applicationName: applicationName, 
@@ -815,7 +815,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Provides a detailed description of a specified version of the application. To see a list of all the versions of an application, invoke the ListApplicationVersions operation.  This operation is supported only for Managed Service for Apache Flink.
     @Sendable
     @inlinable
-    public func describeApplicationVersion(_ input: DescribeApplicationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationVersionResponse {
+    public func describeApplicationVersion(_ input: DescribeApplicationVersionRequest, logger: Logger = .current) async throws -> DescribeApplicationVersionResponse {
         try await self.client.execute(
             operation: "DescribeApplicationVersion", 
             path: "/", 
@@ -835,7 +835,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func describeApplicationVersion(
         applicationName: String,
         applicationVersionId: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationVersionResponse {
         let input = DescribeApplicationVersionRequest(
             applicationName: applicationName, 
@@ -847,7 +847,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Infers a schema for a SQL-based Kinesis Data Analytics application by evaluating sample records on the specified streaming source (Kinesis data stream or Kinesis Data Firehose delivery stream) or Amazon S3 object. In the response, the operation returns the inferred schema and also the sample records that the operation used to infer the schema. You can use the inferred schema when configuring a streaming source for your application. When you create an application using the Kinesis Data Analytics console, the console uses this operation to infer a schema and show it in the console user interface.
     @Sendable
     @inlinable
-    public func discoverInputSchema(_ input: DiscoverInputSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DiscoverInputSchemaResponse {
+    public func discoverInputSchema(_ input: DiscoverInputSchemaRequest, logger: Logger = .current) async throws -> DiscoverInputSchemaResponse {
         try await self.client.execute(
             operation: "DiscoverInputSchema", 
             path: "/", 
@@ -873,7 +873,7 @@ public struct KinesisAnalyticsV2: AWSService {
         resourceARN: String? = nil,
         s3Configuration: S3Configuration? = nil,
         serviceExecutionRole: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DiscoverInputSchemaResponse {
         let input = DiscoverInputSchemaRequest(
             inputProcessingConfiguration: inputProcessingConfiguration, 
@@ -888,7 +888,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Lists all the operations performed for the specified application such as UpdateApplication, StartApplication etc. The response also includes a summary of the operation. To get the complete description of a specific operation, invoke the DescribeApplicationOperation operation.  This operation is supported only for Managed Service for Apache Flink.
     @Sendable
     @inlinable
-    public func listApplicationOperations(_ input: ListApplicationOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationOperationsResponse {
+    public func listApplicationOperations(_ input: ListApplicationOperationsRequest, logger: Logger = .current) async throws -> ListApplicationOperationsResponse {
         try await self.client.execute(
             operation: "ListApplicationOperations", 
             path: "/", 
@@ -914,7 +914,7 @@ public struct KinesisAnalyticsV2: AWSService {
         nextToken: String? = nil,
         operation: String? = nil,
         operationStatus: OperationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationOperationsResponse {
         let input = ListApplicationOperationsRequest(
             applicationName: applicationName, 
@@ -929,7 +929,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Lists information about the current application snapshots.
     @Sendable
     @inlinable
-    public func listApplicationSnapshots(_ input: ListApplicationSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationSnapshotsResponse {
+    public func listApplicationSnapshots(_ input: ListApplicationSnapshotsRequest, logger: Logger = .current) async throws -> ListApplicationSnapshotsResponse {
         try await self.client.execute(
             operation: "ListApplicationSnapshots", 
             path: "/", 
@@ -951,7 +951,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationSnapshotsResponse {
         let input = ListApplicationSnapshotsRequest(
             applicationName: applicationName, 
@@ -964,7 +964,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Lists all the versions for the specified application, including versions that were rolled back. The response also includes a summary of the configuration  associated with each version. To get the complete description of a specific application version, invoke the DescribeApplicationVersion operation.  This operation is supported only for Managed Service for Apache Flink.
     @Sendable
     @inlinable
-    public func listApplicationVersions(_ input: ListApplicationVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationVersionsResponse {
+    public func listApplicationVersions(_ input: ListApplicationVersionsRequest, logger: Logger = .current) async throws -> ListApplicationVersionsResponse {
         try await self.client.execute(
             operation: "ListApplicationVersions", 
             path: "/", 
@@ -986,7 +986,7 @@ public struct KinesisAnalyticsV2: AWSService {
         applicationName: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationVersionsResponse {
         let input = ListApplicationVersionsRequest(
             applicationName: applicationName, 
@@ -999,7 +999,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Returns a list of Managed Service for Apache Flink applications in your account. For each application, the response includes the application name, Amazon Resource Name (ARN), and status.  If you want detailed information about a specific application, use  DescribeApplication.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/", 
@@ -1019,7 +1019,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func listApplications(
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             limit: limit, 
@@ -1031,7 +1031,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Retrieves the list of key-value tags assigned to the application. For more information, see  Using Tagging.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1049,7 +1049,7 @@ public struct KinesisAnalyticsV2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -1060,7 +1060,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Reverts the application to the previous running version. You can roll back an application if you suspect it is stuck in a transient status or in the running status.  You can roll back an application only if it is in the UPDATING, AUTOSCALING, or  RUNNING statuses. When you rollback an application, it loads state data from the last successful snapshot. If the application has no snapshots, Managed Service for Apache Flink rejects the rollback request.
     @Sendable
     @inlinable
-    public func rollbackApplication(_ input: RollbackApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RollbackApplicationResponse {
+    public func rollbackApplication(_ input: RollbackApplicationRequest, logger: Logger = .current) async throws -> RollbackApplicationResponse {
         try await self.client.execute(
             operation: "RollbackApplication", 
             path: "/", 
@@ -1080,7 +1080,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func rollbackApplication(
         applicationName: String,
         currentApplicationVersionId: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RollbackApplicationResponse {
         let input = RollbackApplicationRequest(
             applicationName: applicationName, 
@@ -1092,7 +1092,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Starts the specified Managed Service for Apache Flink application. After creating an application, you must exclusively call this operation to  start your application.
     @Sendable
     @inlinable
-    public func startApplication(_ input: StartApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartApplicationResponse {
+    public func startApplication(_ input: StartApplicationRequest, logger: Logger = .current) async throws -> StartApplicationResponse {
         try await self.client.execute(
             operation: "StartApplication", 
             path: "/", 
@@ -1112,7 +1112,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func startApplication(
         applicationName: String,
         runConfiguration: RunConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartApplicationResponse {
         let input = StartApplicationRequest(
             applicationName: applicationName, 
@@ -1124,7 +1124,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Stops the application from processing data. You can stop an application only if it is in the running status, unless you set the Force  parameter to true. You can use the DescribeApplication operation to find the application status.  Managed Service for Apache Flink takes a snapshot when the application is stopped, unless Force is set  to true.
     @Sendable
     @inlinable
-    public func stopApplication(_ input: StopApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopApplicationResponse {
+    public func stopApplication(_ input: StopApplicationRequest, logger: Logger = .current) async throws -> StopApplicationResponse {
         try await self.client.execute(
             operation: "StopApplication", 
             path: "/", 
@@ -1144,7 +1144,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func stopApplication(
         applicationName: String,
         force: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopApplicationResponse {
         let input = StopApplicationRequest(
             applicationName: applicationName, 
@@ -1156,7 +1156,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Adds one or more key-value tags to a Managed Service for Apache Flink application. Note that the maximum number of application  tags includes system tags. The maximum number of user-defined application tags is 50. For more information, see Using Tagging.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1176,7 +1176,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1188,7 +1188,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Removes one or more tags from a Managed Service for Apache Flink application. For more information, see  Using Tagging.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1208,7 +1208,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1220,7 +1220,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Updates an existing Managed Service for Apache Flink application. Using this operation, you can update application code, input configuration, and output configuration.  Managed Service for Apache Flink updates the ApplicationVersionId each time you update your application.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/", 
@@ -1252,7 +1252,7 @@ public struct KinesisAnalyticsV2: AWSService {
         runConfigurationUpdate: RunConfigurationUpdate? = nil,
         runtimeEnvironmentUpdate: RuntimeEnvironment? = nil,
         serviceExecutionRoleUpdate: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             applicationConfigurationUpdate: applicationConfigurationUpdate, 
@@ -1270,7 +1270,7 @@ public struct KinesisAnalyticsV2: AWSService {
     /// Updates the maintenance configuration of the Managed Service for Apache Flink application.  You can invoke this operation on an application that is in one of the two following states: READY or RUNNING. If you invoke it when the application is in a state other than these two states, it throws a ResourceInUseException. The service makes use of the updated configuration the next time it schedules maintenance for the application. If you invoke this operation after the service schedules maintenance, the service will apply the configuration update the next time it schedules maintenance for the application. This means that you might not see the maintenance configuration update applied to the maintenance process that follows a successful invocation of this operation, but to the following maintenance process instead. To see the current maintenance configuration of your application, invoke the DescribeApplication operation. For information about application maintenance, see Managed Service for Apache Flink for Apache Flink Maintenance.  This operation is supported only for Managed Service for Apache Flink.
     @Sendable
     @inlinable
-    public func updateApplicationMaintenanceConfiguration(_ input: UpdateApplicationMaintenanceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationMaintenanceConfigurationResponse {
+    public func updateApplicationMaintenanceConfiguration(_ input: UpdateApplicationMaintenanceConfigurationRequest, logger: Logger = .current) async throws -> UpdateApplicationMaintenanceConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateApplicationMaintenanceConfiguration", 
             path: "/", 
@@ -1290,7 +1290,7 @@ public struct KinesisAnalyticsV2: AWSService {
     public func updateApplicationMaintenanceConfiguration(
         applicationMaintenanceConfigurationUpdate: ApplicationMaintenanceConfigurationUpdate,
         applicationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationMaintenanceConfigurationResponse {
         let input = UpdateApplicationMaintenanceConfigurationRequest(
             applicationMaintenanceConfigurationUpdate: applicationMaintenanceConfigurationUpdate, 
@@ -1321,7 +1321,7 @@ extension KinesisAnalyticsV2 {
     @inlinable
     public func listApplicationOperationsPaginator(
         _ input: ListApplicationOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationOperationsRequest, ListApplicationOperationsResponse> {
         return .init(
             input: input,
@@ -1345,7 +1345,7 @@ extension KinesisAnalyticsV2 {
         limit: Int? = nil,
         operation: String? = nil,
         operationStatus: OperationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationOperationsRequest, ListApplicationOperationsResponse> {
         let input = ListApplicationOperationsRequest(
             applicationName: applicationName, 
@@ -1364,7 +1364,7 @@ extension KinesisAnalyticsV2 {
     @inlinable
     public func listApplicationSnapshotsPaginator(
         _ input: ListApplicationSnapshotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationSnapshotsRequest, ListApplicationSnapshotsResponse> {
         return .init(
             input: input,
@@ -1384,7 +1384,7 @@ extension KinesisAnalyticsV2 {
     public func listApplicationSnapshotsPaginator(
         applicationName: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationSnapshotsRequest, ListApplicationSnapshotsResponse> {
         let input = ListApplicationSnapshotsRequest(
             applicationName: applicationName, 
@@ -1401,7 +1401,7 @@ extension KinesisAnalyticsV2 {
     @inlinable
     public func listApplicationVersionsPaginator(
         _ input: ListApplicationVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationVersionsRequest, ListApplicationVersionsResponse> {
         return .init(
             input: input,
@@ -1421,7 +1421,7 @@ extension KinesisAnalyticsV2 {
     public func listApplicationVersionsPaginator(
         applicationName: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationVersionsRequest, ListApplicationVersionsResponse> {
         let input = ListApplicationVersionsRequest(
             applicationName: applicationName, 
@@ -1438,7 +1438,7 @@ extension KinesisAnalyticsV2 {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -1456,7 +1456,7 @@ extension KinesisAnalyticsV2 {
     @inlinable
     public func listApplicationsPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             limit: limit

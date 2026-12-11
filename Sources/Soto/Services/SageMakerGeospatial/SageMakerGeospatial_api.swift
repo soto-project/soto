@@ -120,7 +120,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Use this operation to delete an Earth Observation job.
     @Sendable
     @inlinable
-    public func deleteEarthObservationJob(_ input: DeleteEarthObservationJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEarthObservationJobOutput {
+    public func deleteEarthObservationJob(_ input: DeleteEarthObservationJobInput, logger: Logger = .current) async throws -> DeleteEarthObservationJobOutput {
         try await self.client.execute(
             operation: "DeleteEarthObservationJob", 
             path: "/earth-observation-jobs/{Arn}", 
@@ -138,7 +138,7 @@ public struct SageMakerGeospatial: AWSService {
     @inlinable
     public func deleteEarthObservationJob(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEarthObservationJobOutput {
         let input = DeleteEarthObservationJobInput(
             arn: arn
@@ -149,7 +149,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Use this operation to delete a Vector Enrichment job.
     @Sendable
     @inlinable
-    public func deleteVectorEnrichmentJob(_ input: DeleteVectorEnrichmentJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVectorEnrichmentJobOutput {
+    public func deleteVectorEnrichmentJob(_ input: DeleteVectorEnrichmentJobInput, logger: Logger = .current) async throws -> DeleteVectorEnrichmentJobOutput {
         try await self.client.execute(
             operation: "DeleteVectorEnrichmentJob", 
             path: "/vector-enrichment-jobs/{Arn}", 
@@ -167,7 +167,7 @@ public struct SageMakerGeospatial: AWSService {
     @inlinable
     public func deleteVectorEnrichmentJob(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVectorEnrichmentJobOutput {
         let input = DeleteVectorEnrichmentJobInput(
             arn: arn
@@ -178,7 +178,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Use this operation to export results of an Earth Observation job and optionally source images used as input to the EOJ to an Amazon S3 location.
     @Sendable
     @inlinable
-    public func exportEarthObservationJob(_ input: ExportEarthObservationJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportEarthObservationJobOutput {
+    public func exportEarthObservationJob(_ input: ExportEarthObservationJobInput, logger: Logger = .current) async throws -> ExportEarthObservationJobOutput {
         try await self.client.execute(
             operation: "ExportEarthObservationJob", 
             path: "/export-earth-observation-job", 
@@ -204,7 +204,7 @@ public struct SageMakerGeospatial: AWSService {
         executionRoleArn: String,
         exportSourceImages: Bool? = nil,
         outputConfig: OutputConfigInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportEarthObservationJobOutput {
         let input = ExportEarthObservationJobInput(
             arn: arn, 
@@ -219,7 +219,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Use this operation to copy results of a Vector Enrichment job to an Amazon S3 location.
     @Sendable
     @inlinable
-    public func exportVectorEnrichmentJob(_ input: ExportVectorEnrichmentJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportVectorEnrichmentJobOutput {
+    public func exportVectorEnrichmentJob(_ input: ExportVectorEnrichmentJobInput, logger: Logger = .current) async throws -> ExportVectorEnrichmentJobOutput {
         try await self.client.execute(
             operation: "ExportVectorEnrichmentJob", 
             path: "/export-vector-enrichment-jobs", 
@@ -243,7 +243,7 @@ public struct SageMakerGeospatial: AWSService {
         clientToken: String? = ExportVectorEnrichmentJobInput.idempotencyToken(),
         executionRoleArn: String,
         outputConfig: ExportVectorEnrichmentJobOutputConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportVectorEnrichmentJobOutput {
         let input = ExportVectorEnrichmentJobInput(
             arn: arn, 
@@ -257,7 +257,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Get the details for a previously initiated Earth Observation job.
     @Sendable
     @inlinable
-    public func getEarthObservationJob(_ input: GetEarthObservationJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEarthObservationJobOutput {
+    public func getEarthObservationJob(_ input: GetEarthObservationJobInput, logger: Logger = .current) async throws -> GetEarthObservationJobOutput {
         try await self.client.execute(
             operation: "GetEarthObservationJob", 
             path: "/earth-observation-jobs/{Arn}", 
@@ -275,7 +275,7 @@ public struct SageMakerGeospatial: AWSService {
     @inlinable
     public func getEarthObservationJob(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEarthObservationJobOutput {
         let input = GetEarthObservationJobInput(
             arn: arn
@@ -286,7 +286,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Use this operation to get details of a specific raster data collection.
     @Sendable
     @inlinable
-    public func getRasterDataCollection(_ input: GetRasterDataCollectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRasterDataCollectionOutput {
+    public func getRasterDataCollection(_ input: GetRasterDataCollectionInput, logger: Logger = .current) async throws -> GetRasterDataCollectionOutput {
         try await self.client.execute(
             operation: "GetRasterDataCollection", 
             path: "/raster-data-collection/{Arn}", 
@@ -304,7 +304,7 @@ public struct SageMakerGeospatial: AWSService {
     @inlinable
     public func getRasterDataCollection(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRasterDataCollectionOutput {
         let input = GetRasterDataCollectionInput(
             arn: arn
@@ -315,7 +315,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Gets a web mercator tile for the given Earth Observation job.
     @Sendable
     @inlinable
-    public func getTile(_ input: GetTileInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTileOutput {
+    public func getTile(_ input: GetTileInput, logger: Logger = .current) async throws -> GetTileOutput {
         try await self.client.execute(
             operation: "GetTile", 
             path: "/tile/{z}/{x}/{y}", 
@@ -355,7 +355,7 @@ public struct SageMakerGeospatial: AWSService {
         x: Int,
         y: Int,
         z: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTileOutput {
         let input = GetTileInput(
             arn: arn, 
@@ -377,7 +377,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Retrieves details of a Vector Enrichment Job for a given job Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func getVectorEnrichmentJob(_ input: GetVectorEnrichmentJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVectorEnrichmentJobOutput {
+    public func getVectorEnrichmentJob(_ input: GetVectorEnrichmentJobInput, logger: Logger = .current) async throws -> GetVectorEnrichmentJobOutput {
         try await self.client.execute(
             operation: "GetVectorEnrichmentJob", 
             path: "/vector-enrichment-jobs/{Arn}", 
@@ -395,7 +395,7 @@ public struct SageMakerGeospatial: AWSService {
     @inlinable
     public func getVectorEnrichmentJob(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVectorEnrichmentJobOutput {
         let input = GetVectorEnrichmentJobInput(
             arn: arn
@@ -406,7 +406,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Use this operation to get a list of the Earth Observation jobs associated with the calling Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listEarthObservationJobs(_ input: ListEarthObservationJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEarthObservationJobOutput {
+    public func listEarthObservationJobs(_ input: ListEarthObservationJobInput, logger: Logger = .current) async throws -> ListEarthObservationJobOutput {
         try await self.client.execute(
             operation: "ListEarthObservationJobs", 
             path: "/list-earth-observation-jobs", 
@@ -432,7 +432,7 @@ public struct SageMakerGeospatial: AWSService {
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: EarthObservationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEarthObservationJobOutput {
         let input = ListEarthObservationJobInput(
             maxResults: maxResults, 
@@ -447,7 +447,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Use this operation to get raster data collections.
     @Sendable
     @inlinable
-    public func listRasterDataCollections(_ input: ListRasterDataCollectionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRasterDataCollectionsOutput {
+    public func listRasterDataCollections(_ input: ListRasterDataCollectionsInput, logger: Logger = .current) async throws -> ListRasterDataCollectionsOutput {
         try await self.client.execute(
             operation: "ListRasterDataCollections", 
             path: "/raster-data-collections", 
@@ -467,7 +467,7 @@ public struct SageMakerGeospatial: AWSService {
     public func listRasterDataCollections(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRasterDataCollectionsOutput {
         let input = ListRasterDataCollectionsInput(
             maxResults: maxResults, 
@@ -479,7 +479,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Lists the tags attached to the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -497,7 +497,7 @@ public struct SageMakerGeospatial: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -508,7 +508,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Retrieves a list of vector enrichment jobs.
     @Sendable
     @inlinable
-    public func listVectorEnrichmentJobs(_ input: ListVectorEnrichmentJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVectorEnrichmentJobOutput {
+    public func listVectorEnrichmentJobs(_ input: ListVectorEnrichmentJobInput, logger: Logger = .current) async throws -> ListVectorEnrichmentJobOutput {
         try await self.client.execute(
             operation: "ListVectorEnrichmentJobs", 
             path: "/list-vector-enrichment-jobs", 
@@ -534,7 +534,7 @@ public struct SageMakerGeospatial: AWSService {
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVectorEnrichmentJobOutput {
         let input = ListVectorEnrichmentJobInput(
             maxResults: maxResults, 
@@ -549,7 +549,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Allows you run image query on a specific raster data collection to get a list of the satellite imagery matching the selected filters.
     @Sendable
     @inlinable
-    public func searchRasterDataCollection(_ input: SearchRasterDataCollectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchRasterDataCollectionOutput {
+    public func searchRasterDataCollection(_ input: SearchRasterDataCollectionInput, logger: Logger = .current) async throws -> SearchRasterDataCollectionOutput {
         try await self.client.execute(
             operation: "SearchRasterDataCollection", 
             path: "/search-raster-data-collection", 
@@ -571,7 +571,7 @@ public struct SageMakerGeospatial: AWSService {
         arn: String,
         nextToken: String? = nil,
         rasterDataCollectionQuery: RasterDataCollectionQueryWithBandFilterInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchRasterDataCollectionOutput {
         let input = SearchRasterDataCollectionInput(
             arn: arn, 
@@ -584,7 +584,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Use this operation to create an Earth observation job.
     @Sendable
     @inlinable
-    public func startEarthObservationJob(_ input: StartEarthObservationJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartEarthObservationJobOutput {
+    public func startEarthObservationJob(_ input: StartEarthObservationJobInput, logger: Logger = .current) async throws -> StartEarthObservationJobOutput {
         try await self.client.execute(
             operation: "StartEarthObservationJob", 
             path: "/earth-observation-jobs", 
@@ -614,7 +614,7 @@ public struct SageMakerGeospatial: AWSService {
         kmsKeyId: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartEarthObservationJobOutput {
         let input = StartEarthObservationJobInput(
             clientToken: clientToken, 
@@ -631,7 +631,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Creates a Vector Enrichment job for the supplied job type.  Currently, there are two supported job types: reverse geocoding and map matching.
     @Sendable
     @inlinable
-    public func startVectorEnrichmentJob(_ input: StartVectorEnrichmentJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartVectorEnrichmentJobOutput {
+    public func startVectorEnrichmentJob(_ input: StartVectorEnrichmentJobInput, logger: Logger = .current) async throws -> StartVectorEnrichmentJobOutput {
         try await self.client.execute(
             operation: "StartVectorEnrichmentJob", 
             path: "/vector-enrichment-jobs", 
@@ -661,7 +661,7 @@ public struct SageMakerGeospatial: AWSService {
         kmsKeyId: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartVectorEnrichmentJobOutput {
         let input = StartVectorEnrichmentJobInput(
             clientToken: clientToken, 
@@ -678,7 +678,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Use this operation to stop an existing earth observation job.
     @Sendable
     @inlinable
-    public func stopEarthObservationJob(_ input: StopEarthObservationJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopEarthObservationJobOutput {
+    public func stopEarthObservationJob(_ input: StopEarthObservationJobInput, logger: Logger = .current) async throws -> StopEarthObservationJobOutput {
         try await self.client.execute(
             operation: "StopEarthObservationJob", 
             path: "/earth-observation-jobs/stop", 
@@ -696,7 +696,7 @@ public struct SageMakerGeospatial: AWSService {
     @inlinable
     public func stopEarthObservationJob(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopEarthObservationJobOutput {
         let input = StopEarthObservationJobInput(
             arn: arn
@@ -707,7 +707,7 @@ public struct SageMakerGeospatial: AWSService {
     /// Stops the  Vector Enrichment job for a given job ARN.
     @Sendable
     @inlinable
-    public func stopVectorEnrichmentJob(_ input: StopVectorEnrichmentJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopVectorEnrichmentJobOutput {
+    public func stopVectorEnrichmentJob(_ input: StopVectorEnrichmentJobInput, logger: Logger = .current) async throws -> StopVectorEnrichmentJobOutput {
         try await self.client.execute(
             operation: "StopVectorEnrichmentJob", 
             path: "/vector-enrichment-jobs/stop", 
@@ -725,7 +725,7 @@ public struct SageMakerGeospatial: AWSService {
     @inlinable
     public func stopVectorEnrichmentJob(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopVectorEnrichmentJobOutput {
         let input = StopVectorEnrichmentJobInput(
             arn: arn
@@ -736,7 +736,7 @@ public struct SageMakerGeospatial: AWSService {
     /// The resource you want to tag.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -756,7 +756,7 @@ public struct SageMakerGeospatial: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -768,7 +768,7 @@ public struct SageMakerGeospatial: AWSService {
     /// The resource you want to untag.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -788,7 +788,7 @@ public struct SageMakerGeospatial: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -819,7 +819,7 @@ extension SageMakerGeospatial {
     @inlinable
     public func listEarthObservationJobsPaginator(
         _ input: ListEarthObservationJobInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEarthObservationJobInput, ListEarthObservationJobOutput> {
         return .init(
             input: input,
@@ -843,7 +843,7 @@ extension SageMakerGeospatial {
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: EarthObservationJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEarthObservationJobInput, ListEarthObservationJobOutput> {
         let input = ListEarthObservationJobInput(
             maxResults: maxResults, 
@@ -862,7 +862,7 @@ extension SageMakerGeospatial {
     @inlinable
     public func listRasterDataCollectionsPaginator(
         _ input: ListRasterDataCollectionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRasterDataCollectionsInput, ListRasterDataCollectionsOutput> {
         return .init(
             input: input,
@@ -880,7 +880,7 @@ extension SageMakerGeospatial {
     @inlinable
     public func listRasterDataCollectionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRasterDataCollectionsInput, ListRasterDataCollectionsOutput> {
         let input = ListRasterDataCollectionsInput(
             maxResults: maxResults
@@ -896,7 +896,7 @@ extension SageMakerGeospatial {
     @inlinable
     public func listVectorEnrichmentJobsPaginator(
         _ input: ListVectorEnrichmentJobInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVectorEnrichmentJobInput, ListVectorEnrichmentJobOutput> {
         return .init(
             input: input,
@@ -920,7 +920,7 @@ extension SageMakerGeospatial {
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
         statusEquals: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVectorEnrichmentJobInput, ListVectorEnrichmentJobOutput> {
         let input = ListVectorEnrichmentJobInput(
             maxResults: maxResults, 
@@ -939,7 +939,7 @@ extension SageMakerGeospatial {
     @inlinable
     public func searchRasterDataCollectionPaginator(
         _ input: SearchRasterDataCollectionInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchRasterDataCollectionInput, SearchRasterDataCollectionOutput> {
         return .init(
             input: input,
@@ -959,7 +959,7 @@ extension SageMakerGeospatial {
     public func searchRasterDataCollectionPaginator(
         arn: String,
         rasterDataCollectionQuery: RasterDataCollectionQueryWithBandFilterInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchRasterDataCollectionInput, SearchRasterDataCollectionOutput> {
         let input = SearchRasterDataCollectionInput(
             arn: arn, 

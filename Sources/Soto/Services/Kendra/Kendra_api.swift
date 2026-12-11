@@ -131,7 +131,7 @@ public struct Kendra: AWSService {
     /// Grants users or groups in your IAM Identity Center identity source access  to your Amazon Kendra experience. You can create an Amazon Kendra experience such as a  search application. For more information on creating a search application  experience, see Building  a search experience with no code.
     @Sendable
     @inlinable
-    public func associateEntitiesToExperience(_ input: AssociateEntitiesToExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateEntitiesToExperienceResponse {
+    public func associateEntitiesToExperience(_ input: AssociateEntitiesToExperienceRequest, logger: Logger = .current) async throws -> AssociateEntitiesToExperienceResponse {
         try await self.client.execute(
             operation: "AssociateEntitiesToExperience", 
             path: "/", 
@@ -153,7 +153,7 @@ public struct Kendra: AWSService {
         entityList: [EntityConfiguration],
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateEntitiesToExperienceResponse {
         let input = AssociateEntitiesToExperienceRequest(
             entityList: entityList, 
@@ -166,7 +166,7 @@ public struct Kendra: AWSService {
     /// Defines the specific permissions of users or groups in your IAM Identity Center identity source with access to your Amazon Kendra experience. You can create an Amazon Kendra  experience such as a search application. For more information on creating a  search application experience, see Building  a search experience with no code.
     @Sendable
     @inlinable
-    public func associatePersonasToEntities(_ input: AssociatePersonasToEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePersonasToEntitiesResponse {
+    public func associatePersonasToEntities(_ input: AssociatePersonasToEntitiesRequest, logger: Logger = .current) async throws -> AssociatePersonasToEntitiesResponse {
         try await self.client.execute(
             operation: "AssociatePersonasToEntities", 
             path: "/", 
@@ -188,7 +188,7 @@ public struct Kendra: AWSService {
         id: String,
         indexId: String,
         personas: [EntityPersonaConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePersonasToEntitiesResponse {
         let input = AssociatePersonasToEntitiesRequest(
             id: id, 
@@ -201,7 +201,7 @@ public struct Kendra: AWSService {
     /// Removes one or more documents from an index. The documents must have been added with the BatchPutDocument API. The documents are deleted asynchronously. You can see the progress of the deletion by using Amazon Web Services CloudWatch. Any error messages related to the processing of the batch are sent to your Amazon Web Services CloudWatch log. You can also use the BatchGetDocumentStatus API to monitor the progress of deleting your documents. Deleting documents from an index using BatchDeleteDocument could take up to an hour or more, depending on the number of documents you want to delete.
     @Sendable
     @inlinable
-    public func batchDeleteDocument(_ input: BatchDeleteDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteDocumentResponse {
+    public func batchDeleteDocument(_ input: BatchDeleteDocumentRequest, logger: Logger = .current) async throws -> BatchDeleteDocumentResponse {
         try await self.client.execute(
             operation: "BatchDeleteDocument", 
             path: "/", 
@@ -223,7 +223,7 @@ public struct Kendra: AWSService {
         dataSourceSyncJobMetricTarget: DataSourceSyncJobMetricTarget? = nil,
         documentIdList: [String],
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteDocumentResponse {
         let input = BatchDeleteDocumentRequest(
             dataSourceSyncJobMetricTarget: dataSourceSyncJobMetricTarget, 
@@ -236,7 +236,7 @@ public struct Kendra: AWSService {
     /// Removes one or more sets of featured results. Features results are placed above all other results for certain queries. If there's an exact match of a  query, then one or more specific documents are featured in the search results.
     @Sendable
     @inlinable
-    public func batchDeleteFeaturedResultsSet(_ input: BatchDeleteFeaturedResultsSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteFeaturedResultsSetResponse {
+    public func batchDeleteFeaturedResultsSet(_ input: BatchDeleteFeaturedResultsSetRequest, logger: Logger = .current) async throws -> BatchDeleteFeaturedResultsSetResponse {
         try await self.client.execute(
             operation: "BatchDeleteFeaturedResultsSet", 
             path: "/", 
@@ -256,7 +256,7 @@ public struct Kendra: AWSService {
     public func batchDeleteFeaturedResultsSet(
         featuredResultsSetIds: [String],
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteFeaturedResultsSetResponse {
         let input = BatchDeleteFeaturedResultsSetRequest(
             featuredResultsSetIds: featuredResultsSetIds, 
@@ -268,7 +268,7 @@ public struct Kendra: AWSService {
     /// Returns the indexing status for one or more documents submitted with the  BatchPutDocument API. When you use the BatchPutDocument API, documents are indexed asynchronously. You can use the BatchGetDocumentStatus API to get the current status of a list of documents so that you can determine if they have been successfully indexed. You can also use the BatchGetDocumentStatus API to check the status of the  BatchDeleteDocument API. When a document is deleted from the index, Amazon Kendra returns NOT_FOUND as the status.
     @Sendable
     @inlinable
-    public func batchGetDocumentStatus(_ input: BatchGetDocumentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDocumentStatusResponse {
+    public func batchGetDocumentStatus(_ input: BatchGetDocumentStatusRequest, logger: Logger = .current) async throws -> BatchGetDocumentStatusResponse {
         try await self.client.execute(
             operation: "BatchGetDocumentStatus", 
             path: "/", 
@@ -288,7 +288,7 @@ public struct Kendra: AWSService {
     public func batchGetDocumentStatus(
         documentInfoList: [DocumentInfo],
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDocumentStatusResponse {
         let input = BatchGetDocumentStatusRequest(
             documentInfoList: documentInfoList, 
@@ -300,7 +300,7 @@ public struct Kendra: AWSService {
     /// Adds one or more documents to an index. The BatchPutDocument API enables you to ingest inline documents or a set of documents stored in an Amazon S3 bucket. Use this API to ingest your text and unstructured text into an index, add custom attributes to the documents, and to attach an access control list to the documents added to the index. The documents are indexed asynchronously. You can see the progress of the batch using Amazon Web Services CloudWatch. Any error messages related to processing the batch are sent to your Amazon Web Services CloudWatch log. You can also use the BatchGetDocumentStatus API to monitor the progress of indexing your documents. For an example of ingesting inline documents using Python and Java SDKs, see Adding files directly to an index.
     @Sendable
     @inlinable
-    public func batchPutDocument(_ input: BatchPutDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutDocumentResponse {
+    public func batchPutDocument(_ input: BatchPutDocumentRequest, logger: Logger = .current) async throws -> BatchPutDocumentResponse {
         try await self.client.execute(
             operation: "BatchPutDocument", 
             path: "/", 
@@ -324,7 +324,7 @@ public struct Kendra: AWSService {
         documents: [Document],
         indexId: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutDocumentResponse {
         let input = BatchPutDocumentRequest(
             customDocumentEnrichmentConfiguration: customDocumentEnrichmentConfiguration, 
@@ -338,7 +338,7 @@ public struct Kendra: AWSService {
     /// Clears existing query suggestions from an index. This deletes existing suggestions only, not the queries  in the query log. After you clear suggestions, Amazon Kendra learns  new suggestions based on new queries added to the query log  from the time you cleared suggestions. If you do not see any  new suggestions, then please allow Amazon Kendra to collect  enough queries to learn new suggestions.  ClearQuerySuggestions is currently not supported in the  Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func clearQuerySuggestions(_ input: ClearQuerySuggestionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func clearQuerySuggestions(_ input: ClearQuerySuggestionsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ClearQuerySuggestions", 
             path: "/", 
@@ -356,7 +356,7 @@ public struct Kendra: AWSService {
     @inlinable
     public func clearQuerySuggestions(
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ClearQuerySuggestionsRequest(
             indexId: indexId
@@ -367,7 +367,7 @@ public struct Kendra: AWSService {
     /// Creates an access configuration for your documents. This includes user and group access information for your documents. This is useful for user context filtering, where search results are filtered based on the user or their group access to documents. You can use this to re-configure your existing document level access control without indexing all of your documents again. For example, your index contains top-secret company documents that only certain employees or users should access. One of these users leaves the company or switches to a team that should be blocked from accessing top-secret documents. The user still has access to top-secret documents because the user had access when your documents were previously indexed. You can create a specific access control configuration for the user with deny access. You can later update the access control configuration to allow access if the user returns to the company and re-joins the 'top-secret' team. You can re-configure access control for your documents as circumstances change. To apply your access control configuration to certain documents, you call the BatchPutDocument API with the AccessControlConfigurationId included in the Document object. If you use an S3 bucket as a data source, you update the .metadata.json with the AccessControlConfigurationId and synchronize your data source. Amazon Kendra currently only supports access control configuration for S3 data sources and documents indexed using the BatchPutDocument API.  You can't configure access control using CreateAccessControlConfiguration for an Amazon Kendra Gen AI Enterprise Edition index. Amazon Kendra will return a ValidationException error for a Gen_AI_ENTERPRISE_EDITION index.
     @Sendable
     @inlinable
-    public func createAccessControlConfiguration(_ input: CreateAccessControlConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessControlConfigurationResponse {
+    public func createAccessControlConfiguration(_ input: CreateAccessControlConfigurationRequest, logger: Logger = .current) async throws -> CreateAccessControlConfigurationResponse {
         try await self.client.execute(
             operation: "CreateAccessControlConfiguration", 
             path: "/", 
@@ -395,7 +395,7 @@ public struct Kendra: AWSService {
         hierarchicalAccessControlList: [HierarchicalPrincipal]? = nil,
         indexId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessControlConfigurationResponse {
         let input = CreateAccessControlConfigurationRequest(
             accessControlList: accessControlList, 
@@ -411,7 +411,7 @@ public struct Kendra: AWSService {
     /// Creates a data source connector that you want to use with an Amazon Kendra index. You specify a name, data source connector type and description for your data source. You also specify configuration information for the data source connector.  CreateDataSource is a synchronous operation. The operation returns 200 if the data source was successfully created. Otherwise, an exception is raised. For an example of creating an index and data source using the Python SDK, see Getting started with Python SDK. For an example of creating an index and data source using the Java SDK, see Getting started with Java SDK.
     @Sendable
     @inlinable
-    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSourceResponse {
+    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = .current) async throws -> CreateDataSourceResponse {
         try await self.client.execute(
             operation: "CreateDataSource", 
             path: "/", 
@@ -451,7 +451,7 @@ public struct Kendra: AWSService {
         tags: [Tag]? = nil,
         type: DataSourceType,
         vpcConfiguration: DataSourceVpcConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSourceResponse {
         let input = CreateDataSourceRequest(
             clientToken: clientToken, 
@@ -473,7 +473,7 @@ public struct Kendra: AWSService {
     /// Creates an Amazon Kendra experience such as a search application. For more information  on creating a search application experience, including using the Python and Java SDKs,  see Building a  search experience with no code.
     @Sendable
     @inlinable
-    public func createExperience(_ input: CreateExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExperienceResponse {
+    public func createExperience(_ input: CreateExperienceRequest, logger: Logger = .current) async throws -> CreateExperienceResponse {
         try await self.client.execute(
             operation: "CreateExperience", 
             path: "/", 
@@ -501,7 +501,7 @@ public struct Kendra: AWSService {
         indexId: String,
         name: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExperienceResponse {
         let input = CreateExperienceRequest(
             clientToken: clientToken, 
@@ -517,7 +517,7 @@ public struct Kendra: AWSService {
     /// Creates a set of frequently ask questions (FAQs) using a specified FAQ file stored  in an Amazon S3 bucket. Adding FAQs to an index is an asynchronous operation. For an example of adding an FAQ to an index using Python and Java SDKs, see Using your FAQ file.
     @Sendable
     @inlinable
-    public func createFaq(_ input: CreateFaqRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFaqResponse {
+    public func createFaq(_ input: CreateFaqRequest, logger: Logger = .current) async throws -> CreateFaqResponse {
         try await self.client.execute(
             operation: "CreateFaq", 
             path: "/", 
@@ -551,7 +551,7 @@ public struct Kendra: AWSService {
         roleArn: String,
         s3Path: S3Path,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFaqResponse {
         let input = CreateFaqRequest(
             clientToken: clientToken, 
@@ -570,7 +570,7 @@ public struct Kendra: AWSService {
     /// Creates a set of featured results to display at the top of the search results page. Featured results are placed above all other results for certain queries. You map  specific queries to specific documents for featuring in the results. If a query  contains an exact match, then one or more specific documents are featured in the  search results. You can create up to 50 sets of featured results per index. You can request to  increase this limit by contacting Support.
     @Sendable
     @inlinable
-    public func createFeaturedResultsSet(_ input: CreateFeaturedResultsSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFeaturedResultsSetResponse {
+    public func createFeaturedResultsSet(_ input: CreateFeaturedResultsSetRequest, logger: Logger = .current) async throws -> CreateFeaturedResultsSetResponse {
         try await self.client.execute(
             operation: "CreateFeaturedResultsSet", 
             path: "/", 
@@ -602,7 +602,7 @@ public struct Kendra: AWSService {
         queryTexts: [String]? = nil,
         status: FeaturedResultsSetStatus? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFeaturedResultsSetResponse {
         let input = CreateFeaturedResultsSetRequest(
             clientToken: clientToken, 
@@ -620,7 +620,7 @@ public struct Kendra: AWSService {
     /// Creates an Amazon Kendra index. Index creation is an asynchronous API. To determine if index creation has completed, check the Status field returned from a call to DescribeIndex. The Status field is set to ACTIVE when the index is ready to use. Once the index is active, you can index your documents using the BatchPutDocument API or using one of the supported data sources. For an example of creating an index and data source using the Python SDK, see Getting started with Python SDK. For an example of creating an index and data source using the Java SDK, see Getting started with Java SDK.
     @Sendable
     @inlinable
-    public func createIndex(_ input: CreateIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIndexResponse {
+    public func createIndex(_ input: CreateIndexRequest, logger: Logger = .current) async throws -> CreateIndexResponse {
         try await self.client.execute(
             operation: "CreateIndex", 
             path: "/", 
@@ -656,7 +656,7 @@ public struct Kendra: AWSService {
         userContextPolicy: UserContextPolicy? = nil,
         userGroupResolutionConfiguration: UserGroupResolutionConfiguration? = nil,
         userTokenConfigurations: [UserTokenConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIndexResponse {
         let input = CreateIndexRequest(
             clientToken: clientToken, 
@@ -676,7 +676,7 @@ public struct Kendra: AWSService {
     /// Creates a block list to exlcude certain queries from suggestions. Any query that contains words or phrases specified in the block  list is blocked or filtered out from being shown as a suggestion. You need to provide the file location of your block list text file  in your S3 bucket. In your text file, enter each block word or phrase  on a separate line. For information on the current quota limits for block lists, see  Quotas  for Amazon Kendra.  CreateQuerySuggestionsBlockList is currently not supported in the  Amazon Web Services GovCloud (US-West) region. For an example of creating a block list for query suggestions using the  Python SDK, see Query  suggestions block list.
     @Sendable
     @inlinable
-    public func createQuerySuggestionsBlockList(_ input: CreateQuerySuggestionsBlockListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQuerySuggestionsBlockListResponse {
+    public func createQuerySuggestionsBlockList(_ input: CreateQuerySuggestionsBlockListRequest, logger: Logger = .current) async throws -> CreateQuerySuggestionsBlockListResponse {
         try await self.client.execute(
             operation: "CreateQuerySuggestionsBlockList", 
             path: "/", 
@@ -706,7 +706,7 @@ public struct Kendra: AWSService {
         roleArn: String,
         sourceS3Path: S3Path,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQuerySuggestionsBlockListResponse {
         let input = CreateQuerySuggestionsBlockListRequest(
             clientToken: clientToken, 
@@ -723,7 +723,7 @@ public struct Kendra: AWSService {
     /// Creates a thesaurus for an index. The thesaurus contains a list of synonyms in Solr format. For an example of adding a thesaurus file to an index, see  Adding  custom synonyms to an index.
     @Sendable
     @inlinable
-    public func createThesaurus(_ input: CreateThesaurusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThesaurusResponse {
+    public func createThesaurus(_ input: CreateThesaurusRequest, logger: Logger = .current) async throws -> CreateThesaurusResponse {
         try await self.client.execute(
             operation: "CreateThesaurus", 
             path: "/", 
@@ -753,7 +753,7 @@ public struct Kendra: AWSService {
         roleArn: String,
         sourceS3Path: S3Path,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThesaurusResponse {
         let input = CreateThesaurusRequest(
             clientToken: clientToken, 
@@ -770,7 +770,7 @@ public struct Kendra: AWSService {
     /// Deletes an access control configuration that you created for your documents in an index. This includes user and group access information for your documents. This is useful for user context filtering, where search results are filtered based on the user or their group access to documents.
     @Sendable
     @inlinable
-    public func deleteAccessControlConfiguration(_ input: DeleteAccessControlConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessControlConfigurationResponse {
+    public func deleteAccessControlConfiguration(_ input: DeleteAccessControlConfigurationRequest, logger: Logger = .current) async throws -> DeleteAccessControlConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteAccessControlConfiguration", 
             path: "/", 
@@ -790,7 +790,7 @@ public struct Kendra: AWSService {
     public func deleteAccessControlConfiguration(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessControlConfigurationResponse {
         let input = DeleteAccessControlConfigurationRequest(
             id: id, 
@@ -802,7 +802,7 @@ public struct Kendra: AWSService {
     /// Deletes an Amazon Kendra data source connector. An exception is not thrown if the data source is already being deleted. While the data source is being deleted, the Status field returned by a call to the DescribeDataSource API is set to DELETING. For more information, see Deleting Data Sources. Deleting an entire data source or re-syncing your index after deleting specific documents  from a data source could take up to an hour or more, depending on the number of documents you  want to delete.
     @Sendable
     @inlinable
-    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDataSource", 
             path: "/", 
@@ -822,7 +822,7 @@ public struct Kendra: AWSService {
     public func deleteDataSource(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDataSourceRequest(
             id: id, 
@@ -834,7 +834,7 @@ public struct Kendra: AWSService {
     /// Deletes your Amazon Kendra experience such as a search application. For more information on creating a search application experience, see Building a search experience with no code.
     @Sendable
     @inlinable
-    public func deleteExperience(_ input: DeleteExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExperienceResponse {
+    public func deleteExperience(_ input: DeleteExperienceRequest, logger: Logger = .current) async throws -> DeleteExperienceResponse {
         try await self.client.execute(
             operation: "DeleteExperience", 
             path: "/", 
@@ -854,7 +854,7 @@ public struct Kendra: AWSService {
     public func deleteExperience(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExperienceResponse {
         let input = DeleteExperienceRequest(
             id: id, 
@@ -866,7 +866,7 @@ public struct Kendra: AWSService {
     /// Removes a FAQ from an index.
     @Sendable
     @inlinable
-    public func deleteFaq(_ input: DeleteFaqRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFaq(_ input: DeleteFaqRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFaq", 
             path: "/", 
@@ -886,7 +886,7 @@ public struct Kendra: AWSService {
     public func deleteFaq(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFaqRequest(
             id: id, 
@@ -898,7 +898,7 @@ public struct Kendra: AWSService {
     /// Deletes an Amazon Kendra index. An exception is not thrown if the index is already being deleted. While the index is being deleted, the Status field returned by a call to the DescribeIndex API is set to DELETING.
     @Sendable
     @inlinable
-    public func deleteIndex(_ input: DeleteIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteIndex(_ input: DeleteIndexRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteIndex", 
             path: "/", 
@@ -916,7 +916,7 @@ public struct Kendra: AWSService {
     @inlinable
     public func deleteIndex(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteIndexRequest(
             id: id
@@ -927,7 +927,7 @@ public struct Kendra: AWSService {
     /// Deletes a group so that all users that belong to the group can no longer access documents only available to that group. For example, after deleting the group "Summer Interns", all interns who belonged to that group no longer see intern-only documents in their search results. If you want to delete or replace users or sub groups of a group, you need to use the PutPrincipalMapping operation. For example, if a user in the group "Engineering" leaves the engineering team and another user takes their place, you provide an updated list of users or sub groups that belong to the "Engineering" group when calling PutPrincipalMapping. You can update your internal list of users or sub groups and input this list when calling PutPrincipalMapping.  DeletePrincipalMapping is currently not supported in the Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func deletePrincipalMapping(_ input: DeletePrincipalMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePrincipalMapping(_ input: DeletePrincipalMappingRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePrincipalMapping", 
             path: "/", 
@@ -951,7 +951,7 @@ public struct Kendra: AWSService {
         groupId: String,
         indexId: String,
         orderingId: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePrincipalMappingRequest(
             dataSourceId: dataSourceId, 
@@ -965,7 +965,7 @@ public struct Kendra: AWSService {
     /// Deletes a block list used for query suggestions for an index. A deleted block list might not take effect right away. Amazon Kendra  needs to refresh the entire suggestions list to add back the  queries that were previously blocked.  DeleteQuerySuggestionsBlockList is currently not supported in the  Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func deleteQuerySuggestionsBlockList(_ input: DeleteQuerySuggestionsBlockListRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteQuerySuggestionsBlockList(_ input: DeleteQuerySuggestionsBlockListRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteQuerySuggestionsBlockList", 
             path: "/", 
@@ -985,7 +985,7 @@ public struct Kendra: AWSService {
     public func deleteQuerySuggestionsBlockList(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteQuerySuggestionsBlockListRequest(
             id: id, 
@@ -997,7 +997,7 @@ public struct Kendra: AWSService {
     /// Deletes an Amazon Kendra thesaurus.
     @Sendable
     @inlinable
-    public func deleteThesaurus(_ input: DeleteThesaurusRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteThesaurus(_ input: DeleteThesaurusRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteThesaurus", 
             path: "/", 
@@ -1017,7 +1017,7 @@ public struct Kendra: AWSService {
     public func deleteThesaurus(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteThesaurusRequest(
             id: id, 
@@ -1029,7 +1029,7 @@ public struct Kendra: AWSService {
     /// Gets information about an access control configuration that you created for your documents in an index. This includes user and group access information for your documents. This is useful for user context filtering, where search results are filtered based on the user or their group access to documents.
     @Sendable
     @inlinable
-    public func describeAccessControlConfiguration(_ input: DescribeAccessControlConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccessControlConfigurationResponse {
+    public func describeAccessControlConfiguration(_ input: DescribeAccessControlConfigurationRequest, logger: Logger = .current) async throws -> DescribeAccessControlConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeAccessControlConfiguration", 
             path: "/", 
@@ -1049,7 +1049,7 @@ public struct Kendra: AWSService {
     public func describeAccessControlConfiguration(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccessControlConfigurationResponse {
         let input = DescribeAccessControlConfigurationRequest(
             id: id, 
@@ -1061,7 +1061,7 @@ public struct Kendra: AWSService {
     /// Gets information about an Amazon Kendra data source connector.
     @Sendable
     @inlinable
-    public func describeDataSource(_ input: DescribeDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataSourceResponse {
+    public func describeDataSource(_ input: DescribeDataSourceRequest, logger: Logger = .current) async throws -> DescribeDataSourceResponse {
         try await self.client.execute(
             operation: "DescribeDataSource", 
             path: "/", 
@@ -1081,7 +1081,7 @@ public struct Kendra: AWSService {
     public func describeDataSource(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDataSourceResponse {
         let input = DescribeDataSourceRequest(
             id: id, 
@@ -1093,7 +1093,7 @@ public struct Kendra: AWSService {
     /// Gets information about your Amazon Kendra experience such as a search application.  For more information on creating a search application experience,  see Building  a search experience with no code.
     @Sendable
     @inlinable
-    public func describeExperience(_ input: DescribeExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExperienceResponse {
+    public func describeExperience(_ input: DescribeExperienceRequest, logger: Logger = .current) async throws -> DescribeExperienceResponse {
         try await self.client.execute(
             operation: "DescribeExperience", 
             path: "/", 
@@ -1113,7 +1113,7 @@ public struct Kendra: AWSService {
     public func describeExperience(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExperienceResponse {
         let input = DescribeExperienceRequest(
             id: id, 
@@ -1125,7 +1125,7 @@ public struct Kendra: AWSService {
     /// Gets information about a FAQ.
     @Sendable
     @inlinable
-    public func describeFaq(_ input: DescribeFaqRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFaqResponse {
+    public func describeFaq(_ input: DescribeFaqRequest, logger: Logger = .current) async throws -> DescribeFaqResponse {
         try await self.client.execute(
             operation: "DescribeFaq", 
             path: "/", 
@@ -1145,7 +1145,7 @@ public struct Kendra: AWSService {
     public func describeFaq(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFaqResponse {
         let input = DescribeFaqRequest(
             id: id, 
@@ -1157,7 +1157,7 @@ public struct Kendra: AWSService {
     /// Gets information about a set of featured results. Features results are placed above all other results for certain queries. If there's an exact match of a query,  then one or more specific documents are featured in the search results.
     @Sendable
     @inlinable
-    public func describeFeaturedResultsSet(_ input: DescribeFeaturedResultsSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFeaturedResultsSetResponse {
+    public func describeFeaturedResultsSet(_ input: DescribeFeaturedResultsSetRequest, logger: Logger = .current) async throws -> DescribeFeaturedResultsSetResponse {
         try await self.client.execute(
             operation: "DescribeFeaturedResultsSet", 
             path: "/", 
@@ -1177,7 +1177,7 @@ public struct Kendra: AWSService {
     public func describeFeaturedResultsSet(
         featuredResultsSetId: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFeaturedResultsSetResponse {
         let input = DescribeFeaturedResultsSetRequest(
             featuredResultsSetId: featuredResultsSetId, 
@@ -1189,7 +1189,7 @@ public struct Kendra: AWSService {
     /// Gets information about an Amazon Kendra index.
     @Sendable
     @inlinable
-    public func describeIndex(_ input: DescribeIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIndexResponse {
+    public func describeIndex(_ input: DescribeIndexRequest, logger: Logger = .current) async throws -> DescribeIndexResponse {
         try await self.client.execute(
             operation: "DescribeIndex", 
             path: "/", 
@@ -1207,7 +1207,7 @@ public struct Kendra: AWSService {
     @inlinable
     public func describeIndex(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIndexResponse {
         let input = DescribeIndexRequest(
             id: id
@@ -1218,7 +1218,7 @@ public struct Kendra: AWSService {
     /// Describes the processing of PUT and DELETE actions for mapping users to their groups. This includes information on the status of actions currently processing or yet to be processed, when actions were last updated, when actions were received by Amazon Kendra, the latest action that should process and apply after other actions, and useful error messages if an action could not be processed.  DescribePrincipalMapping is currently not supported in the Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func describePrincipalMapping(_ input: DescribePrincipalMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePrincipalMappingResponse {
+    public func describePrincipalMapping(_ input: DescribePrincipalMappingRequest, logger: Logger = .current) async throws -> DescribePrincipalMappingResponse {
         try await self.client.execute(
             operation: "DescribePrincipalMapping", 
             path: "/", 
@@ -1240,7 +1240,7 @@ public struct Kendra: AWSService {
         dataSourceId: String? = nil,
         groupId: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePrincipalMappingResponse {
         let input = DescribePrincipalMappingRequest(
             dataSourceId: dataSourceId, 
@@ -1253,7 +1253,7 @@ public struct Kendra: AWSService {
     /// Gets information about a block list used for query suggestions for  an index. This is used to check the current settings that are applied to a  block list.  DescribeQuerySuggestionsBlockList is currently not supported in the  Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func describeQuerySuggestionsBlockList(_ input: DescribeQuerySuggestionsBlockListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQuerySuggestionsBlockListResponse {
+    public func describeQuerySuggestionsBlockList(_ input: DescribeQuerySuggestionsBlockListRequest, logger: Logger = .current) async throws -> DescribeQuerySuggestionsBlockListResponse {
         try await self.client.execute(
             operation: "DescribeQuerySuggestionsBlockList", 
             path: "/", 
@@ -1273,7 +1273,7 @@ public struct Kendra: AWSService {
     public func describeQuerySuggestionsBlockList(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQuerySuggestionsBlockListResponse {
         let input = DescribeQuerySuggestionsBlockListRequest(
             id: id, 
@@ -1285,7 +1285,7 @@ public struct Kendra: AWSService {
     /// Gets information on the settings of query suggestions for an index. This is used to check the current settings applied  to query suggestions.  DescribeQuerySuggestionsConfig is currently not supported in the  Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func describeQuerySuggestionsConfig(_ input: DescribeQuerySuggestionsConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQuerySuggestionsConfigResponse {
+    public func describeQuerySuggestionsConfig(_ input: DescribeQuerySuggestionsConfigRequest, logger: Logger = .current) async throws -> DescribeQuerySuggestionsConfigResponse {
         try await self.client.execute(
             operation: "DescribeQuerySuggestionsConfig", 
             path: "/", 
@@ -1303,7 +1303,7 @@ public struct Kendra: AWSService {
     @inlinable
     public func describeQuerySuggestionsConfig(
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQuerySuggestionsConfigResponse {
         let input = DescribeQuerySuggestionsConfigRequest(
             indexId: indexId
@@ -1314,7 +1314,7 @@ public struct Kendra: AWSService {
     /// Gets information about an Amazon Kendra thesaurus.
     @Sendable
     @inlinable
-    public func describeThesaurus(_ input: DescribeThesaurusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeThesaurusResponse {
+    public func describeThesaurus(_ input: DescribeThesaurusRequest, logger: Logger = .current) async throws -> DescribeThesaurusResponse {
         try await self.client.execute(
             operation: "DescribeThesaurus", 
             path: "/", 
@@ -1334,7 +1334,7 @@ public struct Kendra: AWSService {
     public func describeThesaurus(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeThesaurusResponse {
         let input = DescribeThesaurusRequest(
             id: id, 
@@ -1346,7 +1346,7 @@ public struct Kendra: AWSService {
     /// Prevents users or groups in your IAM Identity Center identity source from accessing your Amazon Kendra experience. You can create an Amazon Kendra experience  such as a search application. For more information on creating a search  application experience, see Building  a search experience with no code.
     @Sendable
     @inlinable
-    public func disassociateEntitiesFromExperience(_ input: DisassociateEntitiesFromExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateEntitiesFromExperienceResponse {
+    public func disassociateEntitiesFromExperience(_ input: DisassociateEntitiesFromExperienceRequest, logger: Logger = .current) async throws -> DisassociateEntitiesFromExperienceResponse {
         try await self.client.execute(
             operation: "DisassociateEntitiesFromExperience", 
             path: "/", 
@@ -1368,7 +1368,7 @@ public struct Kendra: AWSService {
         entityList: [EntityConfiguration],
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateEntitiesFromExperienceResponse {
         let input = DisassociateEntitiesFromExperienceRequest(
             entityList: entityList, 
@@ -1381,7 +1381,7 @@ public struct Kendra: AWSService {
     /// Removes the specific permissions of users or groups in your IAM Identity Center  identity source with access to your Amazon Kendra experience. You can create an Amazon Kendra  experience such as a search application. For more information on creating a  search application experience, see Building a  search experience with no code.
     @Sendable
     @inlinable
-    public func disassociatePersonasFromEntities(_ input: DisassociatePersonasFromEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociatePersonasFromEntitiesResponse {
+    public func disassociatePersonasFromEntities(_ input: DisassociatePersonasFromEntitiesRequest, logger: Logger = .current) async throws -> DisassociatePersonasFromEntitiesResponse {
         try await self.client.execute(
             operation: "DisassociatePersonasFromEntities", 
             path: "/", 
@@ -1403,7 +1403,7 @@ public struct Kendra: AWSService {
         entityIds: [String],
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociatePersonasFromEntitiesResponse {
         let input = DisassociatePersonasFromEntitiesRequest(
             entityIds: entityIds, 
@@ -1416,7 +1416,7 @@ public struct Kendra: AWSService {
     /// Fetches the queries that are suggested to your users.  GetQuerySuggestions is currently not supported in the  Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func getQuerySuggestions(_ input: GetQuerySuggestionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQuerySuggestionsResponse {
+    public func getQuerySuggestions(_ input: GetQuerySuggestionsRequest, logger: Logger = .current) async throws -> GetQuerySuggestionsResponse {
         try await self.client.execute(
             operation: "GetQuerySuggestions", 
             path: "/", 
@@ -1442,7 +1442,7 @@ public struct Kendra: AWSService {
         maxSuggestionsCount: Int? = nil,
         queryText: String,
         suggestionTypes: [SuggestionType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQuerySuggestionsResponse {
         let input = GetQuerySuggestionsRequest(
             attributeSuggestionsConfig: attributeSuggestionsConfig, 
@@ -1457,7 +1457,7 @@ public struct Kendra: AWSService {
     /// Retrieves search metrics data. The data provides a snapshot of how your users interact with your search application and how effective the application is.
     @Sendable
     @inlinable
-    public func getSnapshots(_ input: GetSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSnapshotsResponse {
+    public func getSnapshots(_ input: GetSnapshotsRequest, logger: Logger = .current) async throws -> GetSnapshotsResponse {
         try await self.client.execute(
             operation: "GetSnapshots", 
             path: "/", 
@@ -1483,7 +1483,7 @@ public struct Kendra: AWSService {
         maxResults: Int? = nil,
         metricType: MetricType,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSnapshotsResponse {
         let input = GetSnapshotsRequest(
             indexId: indexId, 
@@ -1498,7 +1498,7 @@ public struct Kendra: AWSService {
     /// Lists one or more access control configurations for an index. This includes user and group access information for your documents. This is useful for user context filtering, where search results are filtered based on the user or their group access to documents.
     @Sendable
     @inlinable
-    public func listAccessControlConfigurations(_ input: ListAccessControlConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessControlConfigurationsResponse {
+    public func listAccessControlConfigurations(_ input: ListAccessControlConfigurationsRequest, logger: Logger = .current) async throws -> ListAccessControlConfigurationsResponse {
         try await self.client.execute(
             operation: "ListAccessControlConfigurations", 
             path: "/", 
@@ -1520,7 +1520,7 @@ public struct Kendra: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessControlConfigurationsResponse {
         let input = ListAccessControlConfigurationsRequest(
             indexId: indexId, 
@@ -1533,7 +1533,7 @@ public struct Kendra: AWSService {
     /// Gets statistics about synchronizing a data source connector.
     @Sendable
     @inlinable
-    public func listDataSourceSyncJobs(_ input: ListDataSourceSyncJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourceSyncJobsResponse {
+    public func listDataSourceSyncJobs(_ input: ListDataSourceSyncJobsRequest, logger: Logger = .current) async throws -> ListDataSourceSyncJobsResponse {
         try await self.client.execute(
             operation: "ListDataSourceSyncJobs", 
             path: "/", 
@@ -1561,7 +1561,7 @@ public struct Kendra: AWSService {
         nextToken: String? = nil,
         startTimeFilter: TimeRange? = nil,
         statusFilter: DataSourceSyncJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourceSyncJobsResponse {
         let input = ListDataSourceSyncJobsRequest(
             id: id, 
@@ -1577,7 +1577,7 @@ public struct Kendra: AWSService {
     /// Lists the data source connectors that you have created.
     @Sendable
     @inlinable
-    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourcesResponse {
+    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = .current) async throws -> ListDataSourcesResponse {
         try await self.client.execute(
             operation: "ListDataSources", 
             path: "/", 
@@ -1599,7 +1599,7 @@ public struct Kendra: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourcesResponse {
         let input = ListDataSourcesRequest(
             indexId: indexId, 
@@ -1612,7 +1612,7 @@ public struct Kendra: AWSService {
     /// Lists specific permissions of users and groups with access to your  Amazon Kendra experience.
     @Sendable
     @inlinable
-    public func listEntityPersonas(_ input: ListEntityPersonasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntityPersonasResponse {
+    public func listEntityPersonas(_ input: ListEntityPersonasRequest, logger: Logger = .current) async throws -> ListEntityPersonasResponse {
         try await self.client.execute(
             operation: "ListEntityPersonas", 
             path: "/", 
@@ -1636,7 +1636,7 @@ public struct Kendra: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntityPersonasResponse {
         let input = ListEntityPersonasRequest(
             id: id, 
@@ -1650,7 +1650,7 @@ public struct Kendra: AWSService {
     /// Lists users or groups in your IAM Identity Center identity source that are  granted access to your Amazon Kendra experience. You can create an Amazon Kendra experience  such as a search application. For more information on creating a search  application experience, see Building  a search experience with no code.
     @Sendable
     @inlinable
-    public func listExperienceEntities(_ input: ListExperienceEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExperienceEntitiesResponse {
+    public func listExperienceEntities(_ input: ListExperienceEntitiesRequest, logger: Logger = .current) async throws -> ListExperienceEntitiesResponse {
         try await self.client.execute(
             operation: "ListExperienceEntities", 
             path: "/", 
@@ -1672,7 +1672,7 @@ public struct Kendra: AWSService {
         id: String,
         indexId: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExperienceEntitiesResponse {
         let input = ListExperienceEntitiesRequest(
             id: id, 
@@ -1685,7 +1685,7 @@ public struct Kendra: AWSService {
     /// Lists one or more Amazon Kendra experiences. You can create an Amazon Kendra experience such  as a search application. For more information on creating a search application  experience, see Building a  search experience with no code.
     @Sendable
     @inlinable
-    public func listExperiences(_ input: ListExperiencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExperiencesResponse {
+    public func listExperiences(_ input: ListExperiencesRequest, logger: Logger = .current) async throws -> ListExperiencesResponse {
         try await self.client.execute(
             operation: "ListExperiences", 
             path: "/", 
@@ -1707,7 +1707,7 @@ public struct Kendra: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExperiencesResponse {
         let input = ListExperiencesRequest(
             indexId: indexId, 
@@ -1720,7 +1720,7 @@ public struct Kendra: AWSService {
     /// Gets a list of FAQs associated with an index.
     @Sendable
     @inlinable
-    public func listFaqs(_ input: ListFaqsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFaqsResponse {
+    public func listFaqs(_ input: ListFaqsRequest, logger: Logger = .current) async throws -> ListFaqsResponse {
         try await self.client.execute(
             operation: "ListFaqs", 
             path: "/", 
@@ -1742,7 +1742,7 @@ public struct Kendra: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFaqsResponse {
         let input = ListFaqsRequest(
             indexId: indexId, 
@@ -1755,7 +1755,7 @@ public struct Kendra: AWSService {
     /// Lists all your sets of featured results for a given index. Features results  are placed above all other results for certain queries. If there's an exact match  of a query, then one or more specific documents are featured in the search results.
     @Sendable
     @inlinable
-    public func listFeaturedResultsSets(_ input: ListFeaturedResultsSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFeaturedResultsSetsResponse {
+    public func listFeaturedResultsSets(_ input: ListFeaturedResultsSetsRequest, logger: Logger = .current) async throws -> ListFeaturedResultsSetsResponse {
         try await self.client.execute(
             operation: "ListFeaturedResultsSets", 
             path: "/", 
@@ -1777,7 +1777,7 @@ public struct Kendra: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFeaturedResultsSetsResponse {
         let input = ListFeaturedResultsSetsRequest(
             indexId: indexId, 
@@ -1790,7 +1790,7 @@ public struct Kendra: AWSService {
     /// Provides a list of groups that are mapped to users before a given ordering or timestamp identifier.  ListGroupsOlderThanOrderingId is currently not supported in the Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func listGroupsOlderThanOrderingId(_ input: ListGroupsOlderThanOrderingIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsOlderThanOrderingIdResponse {
+    public func listGroupsOlderThanOrderingId(_ input: ListGroupsOlderThanOrderingIdRequest, logger: Logger = .current) async throws -> ListGroupsOlderThanOrderingIdResponse {
         try await self.client.execute(
             operation: "ListGroupsOlderThanOrderingId", 
             path: "/", 
@@ -1816,7 +1816,7 @@ public struct Kendra: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         orderingId: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsOlderThanOrderingIdResponse {
         let input = ListGroupsOlderThanOrderingIdRequest(
             dataSourceId: dataSourceId, 
@@ -1831,7 +1831,7 @@ public struct Kendra: AWSService {
     /// Lists the Amazon Kendra indexes that you created.
     @Sendable
     @inlinable
-    public func listIndices(_ input: ListIndicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIndicesResponse {
+    public func listIndices(_ input: ListIndicesRequest, logger: Logger = .current) async throws -> ListIndicesResponse {
         try await self.client.execute(
             operation: "ListIndices", 
             path: "/", 
@@ -1851,7 +1851,7 @@ public struct Kendra: AWSService {
     public func listIndices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIndicesResponse {
         let input = ListIndicesRequest(
             maxResults: maxResults, 
@@ -1863,7 +1863,7 @@ public struct Kendra: AWSService {
     /// Lists the block lists used for query suggestions for an index. For information on the current quota limits for block lists, see  Quotas  for Amazon Kendra.  ListQuerySuggestionsBlockLists is currently not supported in the  Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func listQuerySuggestionsBlockLists(_ input: ListQuerySuggestionsBlockListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQuerySuggestionsBlockListsResponse {
+    public func listQuerySuggestionsBlockLists(_ input: ListQuerySuggestionsBlockListsRequest, logger: Logger = .current) async throws -> ListQuerySuggestionsBlockListsResponse {
         try await self.client.execute(
             operation: "ListQuerySuggestionsBlockLists", 
             path: "/", 
@@ -1885,7 +1885,7 @@ public struct Kendra: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQuerySuggestionsBlockListsResponse {
         let input = ListQuerySuggestionsBlockListsRequest(
             indexId: indexId, 
@@ -1898,7 +1898,7 @@ public struct Kendra: AWSService {
     /// Gets a list of tags associated with a resource. Indexes, FAQs, data sources, and  other resources can have tags associated with them.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1916,7 +1916,7 @@ public struct Kendra: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -1927,7 +1927,7 @@ public struct Kendra: AWSService {
     /// Lists the thesauri for an index.
     @Sendable
     @inlinable
-    public func listThesauri(_ input: ListThesauriRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThesauriResponse {
+    public func listThesauri(_ input: ListThesauriRequest, logger: Logger = .current) async throws -> ListThesauriResponse {
         try await self.client.execute(
             operation: "ListThesauri", 
             path: "/", 
@@ -1949,7 +1949,7 @@ public struct Kendra: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThesauriResponse {
         let input = ListThesauriRequest(
             indexId: indexId, 
@@ -1962,7 +1962,7 @@ public struct Kendra: AWSService {
     /// Maps users to their groups so that you only need to provide the user ID when you issue the query. You can also map sub groups to groups. For example, the group "Company Intellectual Property Teams" includes sub groups "Research" and "Engineering". These sub groups include their own list of users or people who work in these teams. Only users who work in research and engineering, and therefore belong in the intellectual property group, can see top-secret company documents in their search results. This is useful for user context filtering, where search results are filtered based on the user or their group access to documents. For more information, see Filtering on user context. If more than five PUT actions for a group are currently processing, a validation exception is thrown.
     @Sendable
     @inlinable
-    public func putPrincipalMapping(_ input: PutPrincipalMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putPrincipalMapping(_ input: PutPrincipalMappingRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutPrincipalMapping", 
             path: "/", 
@@ -1990,7 +1990,7 @@ public struct Kendra: AWSService {
         indexId: String,
         orderingId: Int64? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutPrincipalMappingRequest(
             dataSourceId: dataSourceId, 
@@ -2006,7 +2006,7 @@ public struct Kendra: AWSService {
     /// Searches an index given an input query.  If you are working with large language models (LLMs) or implementing retrieval augmented generation (RAG) systems, you can use Amazon Kendra's Retrieve API, which can return longer semantically relevant passages. We recommend using the Retrieve API instead of filing a service limit increase to increase the Query API document excerpt length.  You can configure boosting or relevance tuning at the query level to override boosting at the index level, filter based on document fields/attributes and faceted search, and filter based on the user or their group access to documents. You can also include certain fields in the response that might provide useful additional information. A query response contains three types of results.   Relevant suggested answers. The answers can be either a text excerpt or table excerpt. The answer can be highlighted in the excerpt.   Matching FAQs or questions-answer from your FAQ file.   Relevant documents. This result type includes an excerpt of the document with the document title. The searched terms can be highlighted in the excerpt.   You can specify that the query return only one type of result using the QueryResultTypeFilter parameter. Each query returns the 100 most relevant results. If you filter result type to only question-answers, a maximum of four results are returned. If you filter result type to only answers, a maximum of three results are returned.  If you're using an Amazon Kendra Gen AI Enterprise Edition index, you can only use ATTRIBUTE_FILTER to filter search results by user context. If you're using an Amazon Kendra Gen AI Enterprise Edition index and you try to use USER_TOKEN to configure user context policy, Amazon Kendra returns a ValidationException error.
     @Sendable
     @inlinable
-    public func query(_ input: QueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> QueryResult {
+    public func query(_ input: QueryRequest, logger: Logger = .current) async throws -> QueryResult {
         try await self.client.execute(
             operation: "Query", 
             path: "/", 
@@ -2052,7 +2052,7 @@ public struct Kendra: AWSService {
         spellCorrectionConfiguration: SpellCorrectionConfiguration? = nil,
         userContext: UserContext? = nil,
         visitorId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> QueryResult {
         let input = QueryRequest(
             attributeFilter: attributeFilter, 
@@ -2077,7 +2077,7 @@ public struct Kendra: AWSService {
     /// Retrieves relevant passages or text excerpts given an input query. This API is similar to the Query API. However, by default, the Query API only returns excerpt passages of up to 100 token words. With the Retrieve API, you can retrieve longer passages of up to 200 token words and up to 100 semantically relevant passages. This doesn't include question-answer or FAQ type responses from your index. The passages are text excerpts that can be semantically extracted from multiple documents and multiple parts of the same document. If in extreme cases your documents produce zero passages using the Retrieve API, you can alternatively use the Query API and its types of responses. You can also do the following:   Override boosting at the index level   Filter based on document fields or attributes   Filter based on the user or their group access to documents   View the confidence score bucket for a retrieved passage result. The confidence bucket provides a relative ranking that indicates how confident Amazon Kendra is that the response is relevant to the query.  Confidence score buckets are currently available only for English.    You can also include certain fields in the response that might provide useful additional information. The Retrieve API shares the number of query capacity units that you set for your index. For more information on what's included in a single capacity unit and the default base capacity for an index, see Adjusting capacity.  If you're using an Amazon Kendra Gen AI Enterprise Edition index, you can only use ATTRIBUTE_FILTER to filter search results by user context. If you're using an Amazon Kendra Gen AI Enterprise Edition index and you try to use USER_TOKEN to configure user context policy, Amazon Kendra returns a ValidationException error.
     @Sendable
     @inlinable
-    public func retrieve(_ input: RetrieveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveResult {
+    public func retrieve(_ input: RetrieveRequest, logger: Logger = .current) async throws -> RetrieveResult {
         try await self.client.execute(
             operation: "Retrieve", 
             path: "/", 
@@ -2109,7 +2109,7 @@ public struct Kendra: AWSService {
         queryText: String,
         requestedDocumentAttributes: [String]? = nil,
         userContext: UserContext? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetrieveResult {
         let input = RetrieveRequest(
             attributeFilter: attributeFilter, 
@@ -2127,7 +2127,7 @@ public struct Kendra: AWSService {
     /// Starts a synchronization job for a data source connector. If a synchronization job is already in progress, Amazon Kendra returns a ResourceInUseException exception. Re-syncing your data source with your index after modifying, adding, or deleting  documents from your data source respository could take up to an hour or more, depending on  the number of documents to sync.
     @Sendable
     @inlinable
-    public func startDataSourceSyncJob(_ input: StartDataSourceSyncJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataSourceSyncJobResponse {
+    public func startDataSourceSyncJob(_ input: StartDataSourceSyncJobRequest, logger: Logger = .current) async throws -> StartDataSourceSyncJobResponse {
         try await self.client.execute(
             operation: "StartDataSourceSyncJob", 
             path: "/", 
@@ -2147,7 +2147,7 @@ public struct Kendra: AWSService {
     public func startDataSourceSyncJob(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataSourceSyncJobResponse {
         let input = StartDataSourceSyncJobRequest(
             id: id, 
@@ -2159,7 +2159,7 @@ public struct Kendra: AWSService {
     /// Stops a synchronization job that is currently running. You can't stop a scheduled synchronization job.
     @Sendable
     @inlinable
-    public func stopDataSourceSyncJob(_ input: StopDataSourceSyncJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopDataSourceSyncJob(_ input: StopDataSourceSyncJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopDataSourceSyncJob", 
             path: "/", 
@@ -2179,7 +2179,7 @@ public struct Kendra: AWSService {
     public func stopDataSourceSyncJob(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopDataSourceSyncJobRequest(
             id: id, 
@@ -2191,7 +2191,7 @@ public struct Kendra: AWSService {
     /// Enables you to provide feedback to Amazon Kendra to improve the performance of your index.  SubmitFeedback is currently not supported in the  Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func submitFeedback(_ input: SubmitFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func submitFeedback(_ input: SubmitFeedbackRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SubmitFeedback", 
             path: "/", 
@@ -2215,7 +2215,7 @@ public struct Kendra: AWSService {
         indexId: String,
         queryId: String,
         relevanceFeedbackItems: [RelevanceFeedback]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SubmitFeedbackRequest(
             clickFeedbackItems: clickFeedbackItems, 
@@ -2229,7 +2229,7 @@ public struct Kendra: AWSService {
     /// Adds the specified tag to the specified index, FAQ, data source, or other resource. If  the tag already exists, the existing value is replaced with the new value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2249,7 +2249,7 @@ public struct Kendra: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -2261,7 +2261,7 @@ public struct Kendra: AWSService {
     /// Removes a tag from an index, FAQ, data source, or other resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2281,7 +2281,7 @@ public struct Kendra: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -2293,7 +2293,7 @@ public struct Kendra: AWSService {
     /// Updates an access control configuration for your documents in an index. This includes user and group access information for your documents. This is useful for user context filtering, where search results are filtered based on the user or their group access to documents. You can update an access control configuration you created without indexing all of your documents again. For example, your index contains top-secret company documents that only certain employees or users should access. You created an 'allow' access control configuration for one user who recently joined the 'top-secret' team, switching from a team with 'deny' access to top-secret documents. However, the user suddenly returns to their previous team and should no longer have access to top secret documents. You can update the access control configuration to re-configure access control for your documents as circumstances change. You call the BatchPutDocument API to apply the updated access control configuration, with the AccessControlConfigurationId included in the Document object. If you use an S3 bucket as a data source, you synchronize your data source to apply the AccessControlConfigurationId in the .metadata.json file. Amazon Kendra currently only supports access control configuration for S3 data sources and documents indexed using the BatchPutDocument API.  You can't configure access control using CreateAccessControlConfiguration for an Amazon Kendra Gen AI Enterprise Edition index. Amazon Kendra will return a ValidationException error for a Gen_AI_ENTERPRISE_EDITION index.
     @Sendable
     @inlinable
-    public func updateAccessControlConfiguration(_ input: UpdateAccessControlConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessControlConfigurationResponse {
+    public func updateAccessControlConfiguration(_ input: UpdateAccessControlConfigurationRequest, logger: Logger = .current) async throws -> UpdateAccessControlConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateAccessControlConfiguration", 
             path: "/", 
@@ -2321,7 +2321,7 @@ public struct Kendra: AWSService {
         id: String,
         indexId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccessControlConfigurationResponse {
         let input = UpdateAccessControlConfigurationRequest(
             accessControlList: accessControlList, 
@@ -2337,7 +2337,7 @@ public struct Kendra: AWSService {
     /// Updates an Amazon Kendra data source connector.
     @Sendable
     @inlinable
-    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateDataSource", 
             path: "/", 
@@ -2373,7 +2373,7 @@ public struct Kendra: AWSService {
         roleArn: String? = nil,
         schedule: String? = nil,
         vpcConfiguration: DataSourceVpcConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateDataSourceRequest(
             configuration: configuration, 
@@ -2393,7 +2393,7 @@ public struct Kendra: AWSService {
     /// Updates your Amazon Kendra experience such as a search application. For more information on creating a search application experience, see Building a  search experience with no code.
     @Sendable
     @inlinable
-    public func updateExperience(_ input: UpdateExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateExperience(_ input: UpdateExperienceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateExperience", 
             path: "/", 
@@ -2421,7 +2421,7 @@ public struct Kendra: AWSService {
         indexId: String,
         name: String? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateExperienceRequest(
             configuration: configuration, 
@@ -2437,7 +2437,7 @@ public struct Kendra: AWSService {
     /// Updates a set of featured results. Features results are placed above  all other results for certain queries. You map specific queries to specific documents for featuring in the results. If a query contains an exact match of a query, then one  or more specific documents are featured in the search results.
     @Sendable
     @inlinable
-    public func updateFeaturedResultsSet(_ input: UpdateFeaturedResultsSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFeaturedResultsSetResponse {
+    public func updateFeaturedResultsSet(_ input: UpdateFeaturedResultsSetRequest, logger: Logger = .current) async throws -> UpdateFeaturedResultsSetResponse {
         try await self.client.execute(
             operation: "UpdateFeaturedResultsSet", 
             path: "/", 
@@ -2467,7 +2467,7 @@ public struct Kendra: AWSService {
         indexId: String,
         queryTexts: [String]? = nil,
         status: FeaturedResultsSetStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFeaturedResultsSetResponse {
         let input = UpdateFeaturedResultsSetRequest(
             description: description, 
@@ -2484,7 +2484,7 @@ public struct Kendra: AWSService {
     /// Updates an Amazon Kendra index.
     @Sendable
     @inlinable
-    public func updateIndex(_ input: UpdateIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateIndex(_ input: UpdateIndexRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateIndex", 
             path: "/", 
@@ -2518,7 +2518,7 @@ public struct Kendra: AWSService {
         userContextPolicy: UserContextPolicy? = nil,
         userGroupResolutionConfiguration: UserGroupResolutionConfiguration? = nil,
         userTokenConfigurations: [UserTokenConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateIndexRequest(
             capacityUnits: capacityUnits, 
@@ -2537,7 +2537,7 @@ public struct Kendra: AWSService {
     /// Updates a block list used for query suggestions for an index. Updates to a block list might not take effect right away. Amazon Kendra  needs to refresh the entire suggestions list to apply any updates to the  block list. Other changes not related to the block list apply immediately. If a block list is updating, then you need to wait for the first update to  finish before submitting another update. Amazon Kendra supports partial updates, so you only need to provide the fields  you want to update.  UpdateQuerySuggestionsBlockList is currently not supported in the  Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func updateQuerySuggestionsBlockList(_ input: UpdateQuerySuggestionsBlockListRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQuerySuggestionsBlockList(_ input: UpdateQuerySuggestionsBlockListRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQuerySuggestionsBlockList", 
             path: "/", 
@@ -2565,7 +2565,7 @@ public struct Kendra: AWSService {
         name: String? = nil,
         roleArn: String? = nil,
         sourceS3Path: S3Path? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQuerySuggestionsBlockListRequest(
             description: description, 
@@ -2581,7 +2581,7 @@ public struct Kendra: AWSService {
     /// Updates the settings of query suggestions for an index. Amazon Kendra supports partial updates, so you only need to provide  the fields you want to update. If an update is currently processing, you  need to wait for the update to finish before making another update. Updates to query suggestions settings might not take effect right away.  The time for your updated settings to take effect depends on the updates  made and the number of search queries in your index. You can still enable/disable query suggestions at any time.  UpdateQuerySuggestionsConfig is currently not supported in the  Amazon Web Services GovCloud (US-West) region.
     @Sendable
     @inlinable
-    public func updateQuerySuggestionsConfig(_ input: UpdateQuerySuggestionsConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateQuerySuggestionsConfig(_ input: UpdateQuerySuggestionsConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateQuerySuggestionsConfig", 
             path: "/", 
@@ -2611,7 +2611,7 @@ public struct Kendra: AWSService {
         minimumQueryCount: Int? = nil,
         mode: Mode? = nil,
         queryLogLookBackWindowInDays: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateQuerySuggestionsConfigRequest(
             attributeSuggestionsConfig: attributeSuggestionsConfig, 
@@ -2628,7 +2628,7 @@ public struct Kendra: AWSService {
     /// Updates a thesaurus for an index.
     @Sendable
     @inlinable
-    public func updateThesaurus(_ input: UpdateThesaurusRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateThesaurus(_ input: UpdateThesaurusRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateThesaurus", 
             path: "/", 
@@ -2656,7 +2656,7 @@ public struct Kendra: AWSService {
         name: String? = nil,
         roleArn: String? = nil,
         sourceS3Path: S3Path? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateThesaurusRequest(
             description: description, 
@@ -2691,7 +2691,7 @@ extension Kendra {
     @inlinable
     public func getSnapshotsPaginator(
         _ input: GetSnapshotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSnapshotsRequest, GetSnapshotsResponse> {
         return .init(
             input: input,
@@ -2715,7 +2715,7 @@ extension Kendra {
         interval: Interval,
         maxResults: Int? = nil,
         metricType: MetricType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSnapshotsRequest, GetSnapshotsResponse> {
         let input = GetSnapshotsRequest(
             indexId: indexId, 
@@ -2734,7 +2734,7 @@ extension Kendra {
     @inlinable
     public func listAccessControlConfigurationsPaginator(
         _ input: ListAccessControlConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessControlConfigurationsRequest, ListAccessControlConfigurationsResponse> {
         return .init(
             input: input,
@@ -2754,7 +2754,7 @@ extension Kendra {
     public func listAccessControlConfigurationsPaginator(
         indexId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessControlConfigurationsRequest, ListAccessControlConfigurationsResponse> {
         let input = ListAccessControlConfigurationsRequest(
             indexId: indexId, 
@@ -2771,7 +2771,7 @@ extension Kendra {
     @inlinable
     public func listDataSourceSyncJobsPaginator(
         _ input: ListDataSourceSyncJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourceSyncJobsRequest, ListDataSourceSyncJobsResponse> {
         return .init(
             input: input,
@@ -2797,7 +2797,7 @@ extension Kendra {
         maxResults: Int? = nil,
         startTimeFilter: TimeRange? = nil,
         statusFilter: DataSourceSyncJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourceSyncJobsRequest, ListDataSourceSyncJobsResponse> {
         let input = ListDataSourceSyncJobsRequest(
             id: id, 
@@ -2817,7 +2817,7 @@ extension Kendra {
     @inlinable
     public func listDataSourcesPaginator(
         _ input: ListDataSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         return .init(
             input: input,
@@ -2837,7 +2837,7 @@ extension Kendra {
     public func listDataSourcesPaginator(
         indexId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         let input = ListDataSourcesRequest(
             indexId: indexId, 
@@ -2854,7 +2854,7 @@ extension Kendra {
     @inlinable
     public func listEntityPersonasPaginator(
         _ input: ListEntityPersonasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntityPersonasRequest, ListEntityPersonasResponse> {
         return .init(
             input: input,
@@ -2876,7 +2876,7 @@ extension Kendra {
         id: String,
         indexId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntityPersonasRequest, ListEntityPersonasResponse> {
         let input = ListEntityPersonasRequest(
             id: id, 
@@ -2894,7 +2894,7 @@ extension Kendra {
     @inlinable
     public func listExperienceEntitiesPaginator(
         _ input: ListExperienceEntitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExperienceEntitiesRequest, ListExperienceEntitiesResponse> {
         return .init(
             input: input,
@@ -2914,7 +2914,7 @@ extension Kendra {
     public func listExperienceEntitiesPaginator(
         id: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExperienceEntitiesRequest, ListExperienceEntitiesResponse> {
         let input = ListExperienceEntitiesRequest(
             id: id, 
@@ -2931,7 +2931,7 @@ extension Kendra {
     @inlinable
     public func listExperiencesPaginator(
         _ input: ListExperiencesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExperiencesRequest, ListExperiencesResponse> {
         return .init(
             input: input,
@@ -2951,7 +2951,7 @@ extension Kendra {
     public func listExperiencesPaginator(
         indexId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExperiencesRequest, ListExperiencesResponse> {
         let input = ListExperiencesRequest(
             indexId: indexId, 
@@ -2968,7 +2968,7 @@ extension Kendra {
     @inlinable
     public func listFaqsPaginator(
         _ input: ListFaqsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFaqsRequest, ListFaqsResponse> {
         return .init(
             input: input,
@@ -2988,7 +2988,7 @@ extension Kendra {
     public func listFaqsPaginator(
         indexId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFaqsRequest, ListFaqsResponse> {
         let input = ListFaqsRequest(
             indexId: indexId, 
@@ -3005,7 +3005,7 @@ extension Kendra {
     @inlinable
     public func listGroupsOlderThanOrderingIdPaginator(
         _ input: ListGroupsOlderThanOrderingIdRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsOlderThanOrderingIdRequest, ListGroupsOlderThanOrderingIdResponse> {
         return .init(
             input: input,
@@ -3029,7 +3029,7 @@ extension Kendra {
         indexId: String,
         maxResults: Int? = nil,
         orderingId: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsOlderThanOrderingIdRequest, ListGroupsOlderThanOrderingIdResponse> {
         let input = ListGroupsOlderThanOrderingIdRequest(
             dataSourceId: dataSourceId, 
@@ -3048,7 +3048,7 @@ extension Kendra {
     @inlinable
     public func listIndicesPaginator(
         _ input: ListIndicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIndicesRequest, ListIndicesResponse> {
         return .init(
             input: input,
@@ -3066,7 +3066,7 @@ extension Kendra {
     @inlinable
     public func listIndicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIndicesRequest, ListIndicesResponse> {
         let input = ListIndicesRequest(
             maxResults: maxResults
@@ -3082,7 +3082,7 @@ extension Kendra {
     @inlinable
     public func listQuerySuggestionsBlockListsPaginator(
         _ input: ListQuerySuggestionsBlockListsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQuerySuggestionsBlockListsRequest, ListQuerySuggestionsBlockListsResponse> {
         return .init(
             input: input,
@@ -3102,7 +3102,7 @@ extension Kendra {
     public func listQuerySuggestionsBlockListsPaginator(
         indexId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQuerySuggestionsBlockListsRequest, ListQuerySuggestionsBlockListsResponse> {
         let input = ListQuerySuggestionsBlockListsRequest(
             indexId: indexId, 
@@ -3119,7 +3119,7 @@ extension Kendra {
     @inlinable
     public func listThesauriPaginator(
         _ input: ListThesauriRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThesauriRequest, ListThesauriResponse> {
         return .init(
             input: input,
@@ -3139,7 +3139,7 @@ extension Kendra {
     public func listThesauriPaginator(
         indexId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThesauriRequest, ListThesauriResponse> {
         let input = ListThesauriRequest(
             indexId: indexId, 

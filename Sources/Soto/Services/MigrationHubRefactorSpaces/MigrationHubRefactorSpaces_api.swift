@@ -120,7 +120,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Creates an Amazon Web Services Migration Hub Refactor Spaces application. The account that owns the environment also owns the applications created inside the environment, regardless of the account that creates the application. Refactor Spaces provisions an Amazon API Gateway, API Gateway VPC link, and Network Load Balancer for the application proxy inside your account. In environments created with a CreateEnvironment:NetworkFabricType of NONE you need to configure VPC to VPC connectivity between your service VPC and the application proxy VPC to route traffic through the application proxy to a service with a private URL endpoint. For more information, see  Create an application in the Refactor Spaces User Guide.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/environments/{EnvironmentIdentifier}/applications", 
@@ -150,7 +150,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         proxyType: ProxyType,
         tags: [String: String]? = nil,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             apiGatewayProxy: apiGatewayProxy, 
@@ -167,7 +167,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Creates an Amazon Web Services Migration Hub Refactor Spaces environment. The caller owns the environment resource, and all Refactor Spaces applications, services, and routes created within the environment. They are referred to as the environment owner. The environment owner has cross-account visibility and control of Refactor Spaces resources that are added to the environment by other accounts that the environment is shared with. When creating an environment with a CreateEnvironment:NetworkFabricType of TRANSIT_GATEWAY, Refactor Spaces provisions a transit gateway to enable services in VPCs to communicate directly across accounts. If CreateEnvironment:NetworkFabricType is NONE, Refactor Spaces does not create a transit gateway and you must use your network infrastructure to route traffic to services with private URL endpoints.
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentResponse {
+    public func createEnvironment(_ input: CreateEnvironmentRequest, logger: Logger = .current) async throws -> CreateEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/environments", 
@@ -193,7 +193,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         name: String,
         networkFabricType: NetworkFabricType,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentResponse {
         let input = CreateEnvironmentRequest(
             clientToken: clientToken, 
@@ -208,7 +208,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Creates an Amazon Web Services Migration Hub Refactor Spaces route. The account owner of the service resource is always the environment owner, regardless of which account creates the route. Routes target a service in the application. If an application does not have any routes, then the first route must be created as a DEFAULT RouteType. When created, the default route defaults to an active state so state is not a required input. However, like all other state values the state of the default route can be updated after creation, but only when all other routes are also inactive. Conversely, no route can be active without the default route also being active. When you create a route, Refactor Spaces configures the Amazon API Gateway to send traffic to the target service as follows:    URL Endpoints  If the service has a URL endpoint, and the endpoint resolves to a private IP address, Refactor Spaces routes traffic using the API Gateway VPC link. If a service endpoint resolves to a public IP address, Refactor Spaces routes traffic over the public internet. Services can have HTTP or HTTPS URL endpoints. For HTTPS URLs, publicly-signed certificates are supported. Private Certificate Authorities (CAs) are permitted only if the CA's domain is also publicly resolvable.  Refactor Spaces automatically resolves the public Domain Name System (DNS) names that are set in CreateService:UrlEndpoint when you create a service. The DNS names resolve when the DNS time-to-live (TTL) expires, or every 60 seconds for TTLs less than 60 seconds. This periodic DNS resolution ensures that the route configuration remains up-to-date.    One-time health check  A one-time health check is performed on the service when either the route is updated from inactive to active, or when it is created with an active state. If the health check fails, the route transitions the route state to FAILED, an error code of SERVICE_ENDPOINT_HEALTH_CHECK_FAILURE is provided, and no traffic is sent to the service. For private URLs, a target group is created on the Network Load Balancer and the load balancer target group runs default target health checks. By default, the health check is run against the service endpoint URL. Optionally, the health check can be performed against a different protocol, port, and/or path using the CreateService:UrlEndpoint parameter. All other health check settings for the load balancer use the default values described in the Health checks for your target groups in the Elastic Load Balancing guide. The health check is considered successful if at least one target within the target group transitions to a healthy state.     Lambda function endpoints  If the service has an Lambda function endpoint, then Refactor Spaces configures the Lambda function's resource policy to allow the application's API Gateway to invoke the function. The Lambda function state is checked. If the function is not active, the function configuration is updated so that Lambda resources are provisioned. If the Lambda state is Failed, then the route creation fails. For more information, see the GetFunctionConfiguration's State response parameter in the Lambda Developer Guide. A check is performed to determine that a Lambda function with the specified ARN exists. If it does not exist, the health check fails. For public URLs, a connection is opened to the public endpoint. If the URL is not reachable, the health check fails.     Environments without a network bridge  When you create environments without a network bridge (CreateEnvironment:NetworkFabricType is NONE) and you use your own networking infrastructure, you need to configure VPC to VPC connectivity between your network and the application proxy VPC. Route creation from the application proxy to service endpoints will fail if your network is not configured to connect to the application proxy VPC. For more information, see  Create a route in the Refactor Spaces User Guide.
     @Sendable
     @inlinable
-    public func createRoute(_ input: CreateRouteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRouteResponse {
+    public func createRoute(_ input: CreateRouteRequest, logger: Logger = .current) async throws -> CreateRouteResponse {
         try await self.client.execute(
             operation: "CreateRoute", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes", 
@@ -240,7 +240,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         serviceIdentifier: String,
         tags: [String: String]? = nil,
         uriPathRoute: UriPathRouteInput? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRouteResponse {
         let input = CreateRouteRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -258,7 +258,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Creates an Amazon Web Services Migration Hub Refactor Spaces service. The account owner of the service is always the environment owner, regardless of which account in the environment creates the service. Services have either a URL endpoint in a virtual private cloud (VPC), or a Lambda function endpoint.  If an Amazon Web Services resource is launched in a service VPC, and you want it to be accessible to all of an environment’s services with VPCs and routes, apply the RefactorSpacesSecurityGroup to the resource. Alternatively, to add more cross-account constraints, apply your own security group.
     @Sendable
     @inlinable
-    public func createService(_ input: CreateServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceResponse {
+    public func createService(_ input: CreateServiceRequest, logger: Logger = .current) async throws -> CreateServiceResponse {
         try await self.client.execute(
             operation: "CreateService", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services", 
@@ -294,7 +294,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         tags: [String: String]? = nil,
         urlEndpoint: UrlEndpointInput? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceResponse {
         let input = CreateServiceRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -314,7 +314,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Deletes an Amazon Web Services Migration Hub Refactor Spaces application. Before you can delete an application, you must first delete any services or routes within the application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}", 
@@ -334,7 +334,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     public func deleteApplication(
         applicationIdentifier: String,
         environmentIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -346,7 +346,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Deletes an Amazon Web Services Migration Hub Refactor Spaces environment. Before you can delete an environment, you must first delete any applications and services within the environment.
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentResponse {
+    public func deleteEnvironment(_ input: DeleteEnvironmentRequest, logger: Logger = .current) async throws -> DeleteEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/environments/{EnvironmentIdentifier}", 
@@ -364,7 +364,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     @inlinable
     public func deleteEnvironment(
         environmentIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentResponse {
         let input = DeleteEnvironmentRequest(
             environmentIdentifier: environmentIdentifier
@@ -375,7 +375,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Deletes the resource policy set for the environment.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/resourcepolicy/{Identifier}", 
@@ -393,7 +393,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             identifier: identifier
@@ -404,7 +404,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Deletes an Amazon Web Services Migration Hub Refactor Spaces route.
     @Sendable
     @inlinable
-    public func deleteRoute(_ input: DeleteRouteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRouteResponse {
+    public func deleteRoute(_ input: DeleteRouteRequest, logger: Logger = .current) async throws -> DeleteRouteResponse {
         try await self.client.execute(
             operation: "DeleteRoute", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}", 
@@ -426,7 +426,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         applicationIdentifier: String,
         environmentIdentifier: String,
         routeIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRouteResponse {
         let input = DeleteRouteRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -439,7 +439,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Deletes an Amazon Web Services Migration Hub Refactor Spaces service.
     @Sendable
     @inlinable
-    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceResponse {
+    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = .current) async throws -> DeleteServiceResponse {
         try await self.client.execute(
             operation: "DeleteService", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services/{ServiceIdentifier}", 
@@ -461,7 +461,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         applicationIdentifier: String,
         environmentIdentifier: String,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceResponse {
         let input = DeleteServiceRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -474,7 +474,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Gets an Amazon Web Services Migration Hub Refactor Spaces application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}", 
@@ -494,7 +494,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     public func getApplication(
         applicationIdentifier: String,
         environmentIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -506,7 +506,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Gets an Amazon Web Services Migration Hub Refactor Spaces environment.
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentResponse {
+    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = .current) async throws -> GetEnvironmentResponse {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/environments/{EnvironmentIdentifier}", 
@@ -524,7 +524,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     @inlinable
     public func getEnvironment(
         environmentIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentResponse {
         let input = GetEnvironmentRequest(
             environmentIdentifier: environmentIdentifier
@@ -535,7 +535,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Gets the resource-based permission policy that is set for the given environment.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/resourcepolicy/{Identifier}", 
@@ -553,7 +553,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     @inlinable
     public func getResourcePolicy(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             identifier: identifier
@@ -564,7 +564,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Gets an Amazon Web Services Migration Hub Refactor Spaces route.
     @Sendable
     @inlinable
-    public func getRoute(_ input: GetRouteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRouteResponse {
+    public func getRoute(_ input: GetRouteRequest, logger: Logger = .current) async throws -> GetRouteResponse {
         try await self.client.execute(
             operation: "GetRoute", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}", 
@@ -586,7 +586,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         applicationIdentifier: String,
         environmentIdentifier: String,
         routeIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRouteResponse {
         let input = GetRouteRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -599,7 +599,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Gets an Amazon Web Services Migration Hub Refactor Spaces service.
     @Sendable
     @inlinable
-    public func getService(_ input: GetServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceResponse {
+    public func getService(_ input: GetServiceRequest, logger: Logger = .current) async throws -> GetServiceResponse {
         try await self.client.execute(
             operation: "GetService", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services/{ServiceIdentifier}", 
@@ -621,7 +621,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         applicationIdentifier: String,
         environmentIdentifier: String,
         serviceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceResponse {
         let input = GetServiceRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -634,7 +634,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Lists all the Amazon Web Services Migration Hub Refactor Spaces applications within an environment.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/environments/{EnvironmentIdentifier}/applications", 
@@ -656,7 +656,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         environmentIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             environmentIdentifier: environmentIdentifier, 
@@ -669,7 +669,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Lists all Amazon Web Services Migration Hub Refactor Spaces service virtual private clouds (VPCs) that are part of the environment.
     @Sendable
     @inlinable
-    public func listEnvironmentVpcs(_ input: ListEnvironmentVpcsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentVpcsResponse {
+    public func listEnvironmentVpcs(_ input: ListEnvironmentVpcsRequest, logger: Logger = .current) async throws -> ListEnvironmentVpcsResponse {
         try await self.client.execute(
             operation: "ListEnvironmentVpcs", 
             path: "/environments/{EnvironmentIdentifier}/vpcs", 
@@ -691,7 +691,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         environmentIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentVpcsResponse {
         let input = ListEnvironmentVpcsRequest(
             environmentIdentifier: environmentIdentifier, 
@@ -704,7 +704,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Lists Amazon Web Services Migration Hub Refactor Spaces environments owned by a caller account or shared with the caller account.
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsResponse {
+    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = .current) async throws -> ListEnvironmentsResponse {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/environments", 
@@ -724,7 +724,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     public func listEnvironments(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsResponse {
         let input = ListEnvironmentsRequest(
             maxResults: maxResults, 
@@ -736,7 +736,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Lists all the Amazon Web Services Migration Hub Refactor Spaces routes within an application.
     @Sendable
     @inlinable
-    public func listRoutes(_ input: ListRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoutesResponse {
+    public func listRoutes(_ input: ListRoutesRequest, logger: Logger = .current) async throws -> ListRoutesResponse {
         try await self.client.execute(
             operation: "ListRoutes", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes", 
@@ -760,7 +760,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         environmentIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRoutesResponse {
         let input = ListRoutesRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -774,7 +774,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Lists all the Amazon Web Services Migration Hub Refactor Spaces services within an application.
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesResponse {
+    public func listServices(_ input: ListServicesRequest, logger: Logger = .current) async throws -> ListServicesResponse {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services", 
@@ -798,7 +798,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         environmentIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesResponse {
         let input = ListServicesRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -812,7 +812,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Lists the tags of a resource. The caller account must be the same as the resource’s OwnerAccountId. Listing tags in other accounts is not supported.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -830,7 +830,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -841,7 +841,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Attaches a resource-based permission policy to the Amazon Web Services Migration Hub Refactor Spaces environment. The policy must contain the same actions and condition statements as the arn:aws:ram::aws:permission/AWSRAMDefaultPermissionRefactorSpacesEnvironment permission in Resource Access Manager. The policy must not contain new lines or blank lines.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/resourcepolicy", 
@@ -861,7 +861,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -873,7 +873,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Removes the tags of a given resource. Tags are metadata which can be used to manage a resource. To tag a resource, the caller account must be the same as the resource’s OwnerAccountId. Tagging resources in other accounts is not supported.  Amazon Web Services Migration Hub Refactor Spaces does not propagate tags to orchestrated resources, such as an environment’s transit gateway.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -893,7 +893,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -905,7 +905,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     /// Adds to or modifies the tags of the given resource. Tags are metadata which can be used to manage a resource. To untag a resource, the caller account must be the same as the resource’s OwnerAccountId. Untagging resources across accounts is not supported.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -925,7 +925,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -937,7 +937,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
     ///  Updates an Amazon Web Services Migration Hub Refactor Spaces route.
     @Sendable
     @inlinable
-    public func updateRoute(_ input: UpdateRouteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRouteResponse {
+    public func updateRoute(_ input: UpdateRouteRequest, logger: Logger = .current) async throws -> UpdateRouteResponse {
         try await self.client.execute(
             operation: "UpdateRoute", 
             path: "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}", 
@@ -961,7 +961,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
         applicationIdentifier: String,
         environmentIdentifier: String,
         routeIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRouteResponse {
         let input = UpdateRouteRequest(
             activationState: activationState, 
@@ -994,7 +994,7 @@ extension MigrationHubRefactorSpaces {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -1014,7 +1014,7 @@ extension MigrationHubRefactorSpaces {
     public func listApplicationsPaginator(
         environmentIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             environmentIdentifier: environmentIdentifier, 
@@ -1031,7 +1031,7 @@ extension MigrationHubRefactorSpaces {
     @inlinable
     public func listEnvironmentVpcsPaginator(
         _ input: ListEnvironmentVpcsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentVpcsRequest, ListEnvironmentVpcsResponse> {
         return .init(
             input: input,
@@ -1051,7 +1051,7 @@ extension MigrationHubRefactorSpaces {
     public func listEnvironmentVpcsPaginator(
         environmentIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentVpcsRequest, ListEnvironmentVpcsResponse> {
         let input = ListEnvironmentVpcsRequest(
             environmentIdentifier: environmentIdentifier, 
@@ -1068,7 +1068,7 @@ extension MigrationHubRefactorSpaces {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         return .init(
             input: input,
@@ -1086,7 +1086,7 @@ extension MigrationHubRefactorSpaces {
     @inlinable
     public func listEnvironmentsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         let input = ListEnvironmentsRequest(
             maxResults: maxResults
@@ -1102,7 +1102,7 @@ extension MigrationHubRefactorSpaces {
     @inlinable
     public func listRoutesPaginator(
         _ input: ListRoutesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRoutesRequest, ListRoutesResponse> {
         return .init(
             input: input,
@@ -1124,7 +1124,7 @@ extension MigrationHubRefactorSpaces {
         applicationIdentifier: String,
         environmentIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRoutesRequest, ListRoutesResponse> {
         let input = ListRoutesRequest(
             applicationIdentifier: applicationIdentifier, 
@@ -1142,7 +1142,7 @@ extension MigrationHubRefactorSpaces {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         return .init(
             input: input,
@@ -1164,7 +1164,7 @@ extension MigrationHubRefactorSpaces {
         applicationIdentifier: String,
         environmentIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         let input = ListServicesRequest(
             applicationIdentifier: applicationIdentifier, 

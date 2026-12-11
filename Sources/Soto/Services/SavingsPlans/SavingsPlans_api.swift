@@ -128,7 +128,7 @@ public struct SavingsPlans: AWSService {
     /// Creates a Savings Plan.
     @Sendable
     @inlinable
-    public func createSavingsPlan(_ input: CreateSavingsPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSavingsPlanResponse {
+    public func createSavingsPlan(_ input: CreateSavingsPlanRequest, logger: Logger = .current) async throws -> CreateSavingsPlanResponse {
         try await self.client.execute(
             operation: "CreateSavingsPlan", 
             path: "/CreateSavingsPlan", 
@@ -156,7 +156,7 @@ public struct SavingsPlans: AWSService {
         savingsPlanOfferingId: String,
         tags: [String: String]? = nil,
         upfrontPaymentAmount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSavingsPlanResponse {
         let input = CreateSavingsPlanRequest(
             clientToken: clientToken, 
@@ -172,7 +172,7 @@ public struct SavingsPlans: AWSService {
     /// Deletes the queued purchase for the specified Savings Plan.
     @Sendable
     @inlinable
-    public func deleteQueuedSavingsPlan(_ input: DeleteQueuedSavingsPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueuedSavingsPlanResponse {
+    public func deleteQueuedSavingsPlan(_ input: DeleteQueuedSavingsPlanRequest, logger: Logger = .current) async throws -> DeleteQueuedSavingsPlanResponse {
         try await self.client.execute(
             operation: "DeleteQueuedSavingsPlan", 
             path: "/DeleteQueuedSavingsPlan", 
@@ -190,7 +190,7 @@ public struct SavingsPlans: AWSService {
     @inlinable
     public func deleteQueuedSavingsPlan(
         savingsPlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueuedSavingsPlanResponse {
         let input = DeleteQueuedSavingsPlanRequest(
             savingsPlanId: savingsPlanId
@@ -201,7 +201,7 @@ public struct SavingsPlans: AWSService {
     /// Describes the rates for a specific, existing Savings Plan.
     @Sendable
     @inlinable
-    public func describeSavingsPlanRates(_ input: DescribeSavingsPlanRatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSavingsPlanRatesResponse {
+    public func describeSavingsPlanRates(_ input: DescribeSavingsPlanRatesRequest, logger: Logger = .current) async throws -> DescribeSavingsPlanRatesResponse {
         try await self.client.execute(
             operation: "DescribeSavingsPlanRates", 
             path: "/DescribeSavingsPlanRates", 
@@ -225,7 +225,7 @@ public struct SavingsPlans: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         savingsPlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSavingsPlanRatesResponse {
         let input = DescribeSavingsPlanRatesRequest(
             filters: filters, 
@@ -239,7 +239,7 @@ public struct SavingsPlans: AWSService {
     /// Describes the specified Savings Plans.
     @Sendable
     @inlinable
-    public func describeSavingsPlans(_ input: DescribeSavingsPlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSavingsPlansResponse {
+    public func describeSavingsPlans(_ input: DescribeSavingsPlansRequest, logger: Logger = .current) async throws -> DescribeSavingsPlansResponse {
         try await self.client.execute(
             operation: "DescribeSavingsPlans", 
             path: "/DescribeSavingsPlans", 
@@ -267,7 +267,7 @@ public struct SavingsPlans: AWSService {
         savingsPlanArns: [String]? = nil,
         savingsPlanIds: [String]? = nil,
         states: [SavingsPlanState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSavingsPlansResponse {
         let input = DescribeSavingsPlansRequest(
             filters: filters, 
@@ -283,7 +283,7 @@ public struct SavingsPlans: AWSService {
     /// Describes the offering rates for Savings Plans you might want to purchase.
     @Sendable
     @inlinable
-    public func describeSavingsPlansOfferingRates(_ input: DescribeSavingsPlansOfferingRatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSavingsPlansOfferingRatesResponse {
+    public func describeSavingsPlansOfferingRates(_ input: DescribeSavingsPlansOfferingRatesRequest, logger: Logger = .current) async throws -> DescribeSavingsPlansOfferingRatesResponse {
         try await self.client.execute(
             operation: "DescribeSavingsPlansOfferingRates", 
             path: "/DescribeSavingsPlansOfferingRates", 
@@ -319,7 +319,7 @@ public struct SavingsPlans: AWSService {
         savingsPlanTypes: [SavingsPlanType]? = nil,
         serviceCodes: [SavingsPlanRateServiceCode]? = nil,
         usageTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSavingsPlansOfferingRatesResponse {
         let input = DescribeSavingsPlansOfferingRatesRequest(
             filters: filters, 
@@ -339,7 +339,7 @@ public struct SavingsPlans: AWSService {
     /// Describes the offerings for the specified Savings Plans.
     @Sendable
     @inlinable
-    public func describeSavingsPlansOfferings(_ input: DescribeSavingsPlansOfferingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSavingsPlansOfferingsResponse {
+    public func describeSavingsPlansOfferings(_ input: DescribeSavingsPlansOfferingsRequest, logger: Logger = .current) async throws -> DescribeSavingsPlansOfferingsResponse {
         try await self.client.execute(
             operation: "DescribeSavingsPlansOfferings", 
             path: "/DescribeSavingsPlansOfferings", 
@@ -381,7 +381,7 @@ public struct SavingsPlans: AWSService {
         productType: SavingsPlanProductType? = nil,
         serviceCodes: [String]? = nil,
         usageTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSavingsPlansOfferingsResponse {
         let input = DescribeSavingsPlansOfferingsRequest(
             currencies: currencies, 
@@ -404,7 +404,7 @@ public struct SavingsPlans: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/ListTagsForResource", 
@@ -422,7 +422,7 @@ public struct SavingsPlans: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -433,7 +433,7 @@ public struct SavingsPlans: AWSService {
     /// Returns the specified Savings Plan.
     @Sendable
     @inlinable
-    public func returnSavingsPlan(_ input: ReturnSavingsPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReturnSavingsPlanResponse {
+    public func returnSavingsPlan(_ input: ReturnSavingsPlanRequest, logger: Logger = .current) async throws -> ReturnSavingsPlanResponse {
         try await self.client.execute(
             operation: "ReturnSavingsPlan", 
             path: "/ReturnSavingsPlan", 
@@ -453,7 +453,7 @@ public struct SavingsPlans: AWSService {
     public func returnSavingsPlan(
         clientToken: String? = ReturnSavingsPlanRequest.idempotencyToken(),
         savingsPlanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReturnSavingsPlanResponse {
         let input = ReturnSavingsPlanRequest(
             clientToken: clientToken, 
@@ -465,7 +465,7 @@ public struct SavingsPlans: AWSService {
     /// Adds the specified tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/TagResource", 
@@ -485,7 +485,7 @@ public struct SavingsPlans: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -497,7 +497,7 @@ public struct SavingsPlans: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/UntagResource", 
@@ -517,7 +517,7 @@ public struct SavingsPlans: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 

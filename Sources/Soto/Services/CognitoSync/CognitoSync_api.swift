@@ -121,7 +121,7 @@ public struct CognitoSync: AWSService {
     /// Initiates a bulk publish of all existing datasets for an Identity Pool to the configured stream. Customers are limited to one successful bulk publish per 24 hours. Bulk publish is an asynchronous request, customers can see the status of the request via the GetBulkPublishDetails operation.This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.
     @Sendable
     @inlinable
-    public func bulkPublish(_ input: BulkPublishRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BulkPublishResponse {
+    public func bulkPublish(_ input: BulkPublishRequest, logger: Logger = .current) async throws -> BulkPublishResponse {
         try await self.client.execute(
             operation: "BulkPublish", 
             path: "/identitypools/{IdentityPoolId}/bulkpublish", 
@@ -139,7 +139,7 @@ public struct CognitoSync: AWSService {
     @inlinable
     public func bulkPublish(
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BulkPublishResponse {
         let input = BulkPublishRequest(
             identityPoolId: identityPoolId
@@ -150,7 +150,7 @@ public struct CognitoSync: AWSService {
     /// Deletes the specific dataset. The dataset will be deleted permanently, and the action can't be undone. Datasets that this dataset was merged with will no longer report the merge. Any subsequent operation on this dataset will result in a ResourceNotFoundException. This API can be called with temporary user credentials provided by Cognito Identity or with developer credentials.
     @Sendable
     @inlinable
-    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatasetResponse {
+    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = .current) async throws -> DeleteDatasetResponse {
         try await self.client.execute(
             operation: "DeleteDataset", 
             path: "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}", 
@@ -172,7 +172,7 @@ public struct CognitoSync: AWSService {
         datasetName: String,
         identityId: String,
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDatasetResponse {
         let input = DeleteDatasetRequest(
             datasetName: datasetName, 
@@ -185,7 +185,7 @@ public struct CognitoSync: AWSService {
     /// Gets meta data about a dataset by identity and dataset name. With Amazon Cognito Sync, each identity has access only to its own data. Thus, the credentials used to make this API call need to have access to the identity data. This API can be called with temporary user credentials provided by Cognito Identity or with developer credentials. You should use Cognito Identity credentials to make this API call.
     @Sendable
     @inlinable
-    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetResponse {
+    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = .current) async throws -> DescribeDatasetResponse {
         try await self.client.execute(
             operation: "DescribeDataset", 
             path: "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}", 
@@ -207,7 +207,7 @@ public struct CognitoSync: AWSService {
         datasetName: String,
         identityId: String,
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetResponse {
         let input = DescribeDatasetRequest(
             datasetName: datasetName, 
@@ -237,7 +237,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func describeIdentityPoolUsage(_ input: DescribeIdentityPoolUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIdentityPoolUsageResponse {
+    public func describeIdentityPoolUsage(_ input: DescribeIdentityPoolUsageRequest, logger: Logger = .current) async throws -> DescribeIdentityPoolUsageResponse {
         try await self.client.execute(
             operation: "DescribeIdentityPoolUsage", 
             path: "/identitypools/{IdentityPoolId}", 
@@ -272,7 +272,7 @@ public struct CognitoSync: AWSService {
     @inlinable
     public func describeIdentityPoolUsage(
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIdentityPoolUsageResponse {
         let input = DescribeIdentityPoolUsageRequest(
             identityPoolId: identityPoolId
@@ -298,7 +298,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func describeIdentityUsage(_ input: DescribeIdentityUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIdentityUsageResponse {
+    public func describeIdentityUsage(_ input: DescribeIdentityUsageRequest, logger: Logger = .current) async throws -> DescribeIdentityUsageResponse {
         try await self.client.execute(
             operation: "DescribeIdentityUsage", 
             path: "/identitypools/{IdentityPoolId}/identities/{IdentityId}", 
@@ -333,7 +333,7 @@ public struct CognitoSync: AWSService {
     public func describeIdentityUsage(
         identityId: String,
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIdentityUsageResponse {
         let input = DescribeIdentityUsageRequest(
             identityId: identityId, 
@@ -345,7 +345,7 @@ public struct CognitoSync: AWSService {
     /// Get the status of the last BulkPublish operation for an identity pool.This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.
     @Sendable
     @inlinable
-    public func getBulkPublishDetails(_ input: GetBulkPublishDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBulkPublishDetailsResponse {
+    public func getBulkPublishDetails(_ input: GetBulkPublishDetailsRequest, logger: Logger = .current) async throws -> GetBulkPublishDetailsResponse {
         try await self.client.execute(
             operation: "GetBulkPublishDetails", 
             path: "/identitypools/{IdentityPoolId}/getBulkPublishDetails", 
@@ -363,7 +363,7 @@ public struct CognitoSync: AWSService {
     @inlinable
     public func getBulkPublishDetails(
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBulkPublishDetailsResponse {
         let input = GetBulkPublishDetailsRequest(
             identityPoolId: identityPoolId
@@ -374,7 +374,7 @@ public struct CognitoSync: AWSService {
     /// Gets the events and the corresponding Lambda functions associated with an identity pool.This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.
     @Sendable
     @inlinable
-    public func getCognitoEvents(_ input: GetCognitoEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCognitoEventsResponse {
+    public func getCognitoEvents(_ input: GetCognitoEventsRequest, logger: Logger = .current) async throws -> GetCognitoEventsResponse {
         try await self.client.execute(
             operation: "GetCognitoEvents", 
             path: "/identitypools/{IdentityPoolId}/events", 
@@ -392,7 +392,7 @@ public struct CognitoSync: AWSService {
     @inlinable
     public func getCognitoEvents(
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCognitoEventsResponse {
         let input = GetCognitoEventsRequest(
             identityPoolId: identityPoolId
@@ -419,7 +419,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func getIdentityPoolConfiguration(_ input: GetIdentityPoolConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityPoolConfigurationResponse {
+    public func getIdentityPoolConfiguration(_ input: GetIdentityPoolConfigurationRequest, logger: Logger = .current) async throws -> GetIdentityPoolConfigurationResponse {
         try await self.client.execute(
             operation: "GetIdentityPoolConfiguration", 
             path: "/identitypools/{IdentityPoolId}/configuration", 
@@ -453,7 +453,7 @@ public struct CognitoSync: AWSService {
     @inlinable
     public func getIdentityPoolConfiguration(
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityPoolConfigurationResponse {
         let input = GetIdentityPoolConfigurationRequest(
             identityPoolId: identityPoolId
@@ -480,7 +480,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetsResponse {
+    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = .current) async throws -> ListDatasetsResponse {
         try await self.client.execute(
             operation: "ListDatasets", 
             path: "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets", 
@@ -520,7 +520,7 @@ public struct CognitoSync: AWSService {
         identityPoolId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetsResponse {
         let input = ListDatasetsRequest(
             identityId: identityId, 
@@ -550,7 +550,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func listIdentityPoolUsage(_ input: ListIdentityPoolUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentityPoolUsageResponse {
+    public func listIdentityPoolUsage(_ input: ListIdentityPoolUsageRequest, logger: Logger = .current) async throws -> ListIdentityPoolUsageResponse {
         try await self.client.execute(
             operation: "ListIdentityPoolUsage", 
             path: "/identitypools", 
@@ -586,7 +586,7 @@ public struct CognitoSync: AWSService {
     public func listIdentityPoolUsage(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentityPoolUsageResponse {
         let input = ListIdentityPoolUsageRequest(
             maxResults: maxResults, 
@@ -614,7 +614,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func listRecords(_ input: ListRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecordsResponse {
+    public func listRecords(_ input: ListRecordsRequest, logger: Logger = .current) async throws -> ListRecordsResponse {
         try await self.client.execute(
             operation: "ListRecords", 
             path: "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/records", 
@@ -660,7 +660,7 @@ public struct CognitoSync: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         syncSessionToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecordsResponse {
         let input = ListRecordsRequest(
             datasetName: datasetName, 
@@ -694,7 +694,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func registerDevice(_ input: RegisterDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterDeviceResponse {
+    public func registerDevice(_ input: RegisterDeviceRequest, logger: Logger = .current) async throws -> RegisterDeviceResponse {
         try await self.client.execute(
             operation: "RegisterDevice", 
             path: "/identitypools/{IdentityPoolId}/identity/{IdentityId}/device", 
@@ -735,7 +735,7 @@ public struct CognitoSync: AWSService {
         identityPoolId: String,
         platform: Platform,
         token: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterDeviceResponse {
         let input = RegisterDeviceRequest(
             identityId: identityId, 
@@ -749,7 +749,7 @@ public struct CognitoSync: AWSService {
     /// Sets the AWS Lambda function for a given event type for an identity pool. This request only updates the key/value pair specified. Other key/values pairs are not updated. To remove a key value pair, pass a empty value for the particular key.This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.
     @Sendable
     @inlinable
-    public func setCognitoEvents(_ input: SetCognitoEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func setCognitoEvents(_ input: SetCognitoEventsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SetCognitoEvents", 
             path: "/identitypools/{IdentityPoolId}/events", 
@@ -769,7 +769,7 @@ public struct CognitoSync: AWSService {
     public func setCognitoEvents(
         events: [String: String],
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SetCognitoEventsRequest(
             events: events, 
@@ -797,7 +797,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func setIdentityPoolConfiguration(_ input: SetIdentityPoolConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetIdentityPoolConfigurationResponse {
+    public func setIdentityPoolConfiguration(_ input: SetIdentityPoolConfigurationRequest, logger: Logger = .current) async throws -> SetIdentityPoolConfigurationResponse {
         try await self.client.execute(
             operation: "SetIdentityPoolConfiguration", 
             path: "/identitypools/{IdentityPoolId}/configuration", 
@@ -835,7 +835,7 @@ public struct CognitoSync: AWSService {
         cognitoStreams: CognitoStreams? = nil,
         identityPoolId: String,
         pushSync: PushSync? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetIdentityPoolConfigurationResponse {
         let input = SetIdentityPoolConfigurationRequest(
             cognitoStreams: cognitoStreams, 
@@ -865,7 +865,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func subscribeToDataset(_ input: SubscribeToDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubscribeToDatasetResponse {
+    public func subscribeToDataset(_ input: SubscribeToDatasetRequest, logger: Logger = .current) async throws -> SubscribeToDatasetResponse {
         try await self.client.execute(
             operation: "SubscribeToDataset", 
             path: "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/subscriptions/{DeviceId}", 
@@ -906,7 +906,7 @@ public struct CognitoSync: AWSService {
         deviceId: String,
         identityId: String,
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubscribeToDatasetResponse {
         let input = SubscribeToDatasetRequest(
             datasetName: datasetName, 
@@ -938,7 +938,7 @@ public struct CognitoSync: AWSService {
     /// }
     @Sendable
     @inlinable
-    public func unsubscribeFromDataset(_ input: UnsubscribeFromDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UnsubscribeFromDatasetResponse {
+    public func unsubscribeFromDataset(_ input: UnsubscribeFromDatasetRequest, logger: Logger = .current) async throws -> UnsubscribeFromDatasetResponse {
         try await self.client.execute(
             operation: "UnsubscribeFromDataset", 
             path: "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/subscriptions/{DeviceId}", 
@@ -980,7 +980,7 @@ public struct CognitoSync: AWSService {
         deviceId: String,
         identityId: String,
         identityPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UnsubscribeFromDatasetResponse {
         let input = UnsubscribeFromDatasetRequest(
             datasetName: datasetName, 
@@ -994,7 +994,7 @@ public struct CognitoSync: AWSService {
     /// Posts updates to records and adds and deletes records for a dataset and user. The sync count in the record patch is your last known sync count for that record. The server will reject an UpdateRecords request with a ResourceConflictException if you try to patch a record with a new value but a stale sync count.For example, if the sync count on the server is 5 for a key called highScore and you try and submit a new highScore with sync count of 4, the request will be rejected. To obtain the current sync count for a record, call ListRecords. On a successful update of the record, the response returns the new sync count for that record. You should present that sync count the next time you try to update that same record. When the record does not exist, specify the sync count as 0. This API can be called with temporary user credentials provided by Cognito Identity or with developer credentials.
     @Sendable
     @inlinable
-    public func updateRecords(_ input: UpdateRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecordsResponse {
+    public func updateRecords(_ input: UpdateRecordsRequest, logger: Logger = .current) async throws -> UpdateRecordsResponse {
         try await self.client.execute(
             operation: "UpdateRecords", 
             path: "/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}", 
@@ -1024,7 +1024,7 @@ public struct CognitoSync: AWSService {
         identityPoolId: String,
         recordPatches: [RecordPatch]? = nil,
         syncSessionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecordsResponse {
         let input = UpdateRecordsRequest(
             clientContext: clientContext, 

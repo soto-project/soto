@@ -122,7 +122,7 @@ public struct BedrockAgentRuntime: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func agenticRetrieveStream(_ input: AgenticRetrieveStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AgenticRetrieveStreamResponse {
+    public func agenticRetrieveStream(_ input: AgenticRetrieveStreamRequest, logger: Logger = .current) async throws -> AgenticRetrieveStreamResponse {
         try await self.client.execute(
             operation: "AgenticRetrieveStream", 
             path: "/agenticRetrieveStream", 
@@ -155,7 +155,7 @@ public struct BedrockAgentRuntime: AWSService {
         policyConfiguration: AgenticRetrievePolicyConfiguration? = nil,
         retrievers: [AgenticRetriever],
         userContext: UserContext? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AgenticRetrieveStreamResponse {
         let input = AgenticRetrieveStreamRequest(
             agenticRetrieveConfiguration: agenticRetrieveConfiguration, 
@@ -173,7 +173,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Checks whether a user has access to a specific document by verifying against the ingested access control list (ACL) in a knowledge base. Use this operation to validate that document-level access control is working as expected after ingestion. To use this operation, you must have the bedrock:CheckIngestedDocumentAcl permission.
     @Sendable
     @inlinable
-    public func checkIngestedDocumentAcl(_ input: CheckIngestedDocumentAclRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckIngestedDocumentAclResponse {
+    public func checkIngestedDocumentAcl(_ input: CheckIngestedDocumentAclRequest, logger: Logger = .current) async throws -> CheckIngestedDocumentAclResponse {
         try await self.client.execute(
             operation: "CheckIngestedDocumentAcl", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/check-ingested-document-acl", 
@@ -197,7 +197,7 @@ public struct BedrockAgentRuntime: AWSService {
         documentId: String,
         knowledgeBaseId: String,
         userContext: UserContext,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckIngestedDocumentAclResponse {
         let input = CheckIngestedDocumentAclRequest(
             dataSourceId: dataSourceId, 
@@ -211,7 +211,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Creates a new invocation within a session. An invocation groups the related invocation steps that store the content from a conversation. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions. Related APIs    ListInvocations     ListSessions     GetSession
     @Sendable
     @inlinable
-    public func createInvocation(_ input: CreateInvocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInvocationResponse {
+    public func createInvocation(_ input: CreateInvocationRequest, logger: Logger = .current) async throws -> CreateInvocationResponse {
         try await self.client.execute(
             operation: "CreateInvocation", 
             path: "/sessions/{sessionIdentifier}/invocations/", 
@@ -233,7 +233,7 @@ public struct BedrockAgentRuntime: AWSService {
         description: String? = nil,
         invocationId: String? = nil,
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInvocationResponse {
         let input = CreateInvocationRequest(
             description: description, 
@@ -246,7 +246,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Creates a session to temporarily store conversations for generative AI (GenAI) applications built with open-source frameworks such as LangGraph and LlamaIndex. Sessions enable you to save the state of conversations at checkpoints, with the added security and infrastructure of Amazon Web Services. For more information, see Store and retrieve conversation history and context with Amazon Bedrock sessions. By default, Amazon Bedrock uses Amazon Web Services-managed keys for session encryption, including session metadata, or you can use your own KMS key. For more information, see Amazon Bedrock session encryption.   You use a session to store state and conversation history for generative AI applications built with open-source frameworks. For Amazon Bedrock Agents, the service automatically manages conversation context and associates them with the agent-specific sessionId you specify in the InvokeAgent API operation.   Related APIs:    ListSessions     GetSession     EndSession     DeleteSession
     @Sendable
     @inlinable
-    public func createSession(_ input: CreateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSessionResponse {
+    public func createSession(_ input: CreateSessionRequest, logger: Logger = .current) async throws -> CreateSessionResponse {
         try await self.client.execute(
             operation: "CreateSession", 
             path: "/sessions/", 
@@ -268,7 +268,7 @@ public struct BedrockAgentRuntime: AWSService {
         encryptionKeyArn: String? = nil,
         sessionMetadata: [String: String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSessionResponse {
         let input = CreateSessionRequest(
             encryptionKeyArn: encryptionKeyArn, 
@@ -281,7 +281,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Deletes memory from the specified memory identifier.
     @Sendable
     @inlinable
-    public func deleteAgentMemory(_ input: DeleteAgentMemoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentMemoryResponse {
+    public func deleteAgentMemory(_ input: DeleteAgentMemoryRequest, logger: Logger = .current) async throws -> DeleteAgentMemoryResponse {
         try await self.client.execute(
             operation: "DeleteAgentMemory", 
             path: "/agents/{agentId}/agentAliases/{agentAliasId}/memories", 
@@ -305,7 +305,7 @@ public struct BedrockAgentRuntime: AWSService {
         agentId: String,
         memoryId: String? = nil,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentMemoryResponse {
         let input = DeleteAgentMemoryRequest(
             agentAliasId: agentAliasId, 
@@ -319,7 +319,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Deletes a session that you ended. You can't delete a session with an ACTIVE status. To delete an active session, you must first end it with the EndSession API operation. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.
     @Sendable
     @inlinable
-    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSessionResponse {
+    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = .current) async throws -> DeleteSessionResponse {
         try await self.client.execute(
             operation: "DeleteSession", 
             path: "/sessions/{sessionIdentifier}/", 
@@ -337,7 +337,7 @@ public struct BedrockAgentRuntime: AWSService {
     @inlinable
     public func deleteSession(
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSessionResponse {
         let input = DeleteSessionRequest(
             sessionIdentifier: sessionIdentifier
@@ -348,7 +348,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Ends the session. After you end a session, you can still access its content but you can’t add to it. To delete the session and it's content, you use the DeleteSession API operation. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.
     @Sendable
     @inlinable
-    public func endSession(_ input: EndSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EndSessionResponse {
+    public func endSession(_ input: EndSessionRequest, logger: Logger = .current) async throws -> EndSessionResponse {
         try await self.client.execute(
             operation: "EndSession", 
             path: "/sessions/{sessionIdentifier}", 
@@ -366,7 +366,7 @@ public struct BedrockAgentRuntime: AWSService {
     @inlinable
     public func endSession(
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EndSessionResponse {
         let input = EndSessionRequest(
             sessionIdentifier: sessionIdentifier
@@ -377,7 +377,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Generates an SQL query from a natural language query. For more information, see Generate a query for structured data in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func generateQuery(_ input: GenerateQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateQueryResponse {
+    public func generateQuery(_ input: GenerateQueryRequest, logger: Logger = .current) async throws -> GenerateQueryResponse {
         try await self.client.execute(
             operation: "GenerateQuery", 
             path: "/generateQuery", 
@@ -397,7 +397,7 @@ public struct BedrockAgentRuntime: AWSService {
     public func generateQuery(
         queryGenerationInput: QueryGenerationInput,
         transformationConfiguration: TransformationConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateQueryResponse {
         let input = GenerateQueryRequest(
             queryGenerationInput: queryGenerationInput, 
@@ -409,7 +409,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Gets the sessions stored in the memory of the agent.
     @Sendable
     @inlinable
-    public func getAgentMemory(_ input: GetAgentMemoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentMemoryResponse {
+    public func getAgentMemory(_ input: GetAgentMemoryRequest, logger: Logger = .current) async throws -> GetAgentMemoryResponse {
         try await self.client.execute(
             operation: "GetAgentMemory", 
             path: "/agents/{agentId}/agentAliases/{agentAliasId}/memories", 
@@ -437,7 +437,7 @@ public struct BedrockAgentRuntime: AWSService {
         memoryId: String,
         memoryType: MemoryType,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentMemoryResponse {
         let input = GetAgentMemoryRequest(
             agentAliasId: agentAliasId, 
@@ -453,7 +453,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Retrieves the content of an ingested document from a knowledge base. Returns a pre-signed URL for secure document access.
     @Sendable
     @inlinable
-    public func getDocumentContent(_ input: GetDocumentContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDocumentContentResponse {
+    public func getDocumentContent(_ input: GetDocumentContentRequest, logger: Logger = .current) async throws -> GetDocumentContentResponse {
         try await self.client.execute(
             operation: "GetDocumentContent", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents/{documentId}/content", 
@@ -479,7 +479,7 @@ public struct BedrockAgentRuntime: AWSService {
         knowledgeBaseId: String,
         outputFormat: DocumentOutputFormat? = nil,
         userContext: UserContext? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDocumentContentResponse {
         let input = GetDocumentContentRequest(
             dataSourceId: dataSourceId, 
@@ -494,7 +494,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Retrieves the flow definition snapshot used for a flow execution. The snapshot represents the flow metadata and definition as it existed at the time the execution was started. Note that even if the flow is edited after an execution starts, the snapshot connected to the execution remains unchanged.  Flow executions is in preview release for Amazon Bedrock and is subject to change.
     @Sendable
     @inlinable
-    public func getExecutionFlowSnapshot(_ input: GetExecutionFlowSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExecutionFlowSnapshotResponse {
+    public func getExecutionFlowSnapshot(_ input: GetExecutionFlowSnapshotRequest, logger: Logger = .current) async throws -> GetExecutionFlowSnapshotResponse {
         try await self.client.execute(
             operation: "GetExecutionFlowSnapshot", 
             path: "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/flowsnapshot", 
@@ -516,7 +516,7 @@ public struct BedrockAgentRuntime: AWSService {
         executionIdentifier: String,
         flowAliasIdentifier: String,
         flowIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExecutionFlowSnapshotResponse {
         let input = GetExecutionFlowSnapshotRequest(
             executionIdentifier: executionIdentifier, 
@@ -529,7 +529,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Retrieves details about a specific flow execution, including its status, start and end times, and any errors that occurred during execution.
     @Sendable
     @inlinable
-    public func getFlowExecution(_ input: GetFlowExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowExecutionResponse {
+    public func getFlowExecution(_ input: GetFlowExecutionRequest, logger: Logger = .current) async throws -> GetFlowExecutionResponse {
         try await self.client.execute(
             operation: "GetFlowExecution", 
             path: "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}", 
@@ -551,7 +551,7 @@ public struct BedrockAgentRuntime: AWSService {
         executionIdentifier: String,
         flowAliasIdentifier: String,
         flowIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFlowExecutionResponse {
         let input = GetFlowExecutionRequest(
             executionIdentifier: executionIdentifier, 
@@ -564,7 +564,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Retrieves the ingested access control list (ACL) for a specific document in a knowledge base. Use this operation to inspect the allow and deny lists that were ingested for a document to troubleshoot access control issues. To use this operation, you must have the bedrock:GetIngestedDocumentAcl permission.
     @Sendable
     @inlinable
-    public func getIngestedDocumentAcl(_ input: GetIngestedDocumentAclRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIngestedDocumentAclResponse {
+    public func getIngestedDocumentAcl(_ input: GetIngestedDocumentAclRequest, logger: Logger = .current) async throws -> GetIngestedDocumentAclResponse {
         try await self.client.execute(
             operation: "GetIngestedDocumentAcl", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/get-ingested-document-acl", 
@@ -586,7 +586,7 @@ public struct BedrockAgentRuntime: AWSService {
         dataSourceId: String,
         documentId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIngestedDocumentAclResponse {
         let input = GetIngestedDocumentAclRequest(
             dataSourceId: dataSourceId, 
@@ -599,7 +599,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Retrieves the details of a specific invocation step within an invocation in a session. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.
     @Sendable
     @inlinable
-    public func getInvocationStep(_ input: GetInvocationStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvocationStepResponse {
+    public func getInvocationStep(_ input: GetInvocationStepRequest, logger: Logger = .current) async throws -> GetInvocationStepResponse {
         try await self.client.execute(
             operation: "GetInvocationStep", 
             path: "/sessions/{sessionIdentifier}/invocationSteps/{invocationStepId}", 
@@ -621,7 +621,7 @@ public struct BedrockAgentRuntime: AWSService {
         invocationIdentifier: String,
         invocationStepId: String,
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInvocationStepResponse {
         let input = GetInvocationStepRequest(
             invocationIdentifier: invocationIdentifier, 
@@ -634,7 +634,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Retrieves details about a specific session. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/sessions/{sessionIdentifier}/", 
@@ -652,7 +652,7 @@ public struct BedrockAgentRuntime: AWSService {
     @inlinable
     public func getSession(
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             sessionIdentifier: sessionIdentifier
@@ -664,7 +664,7 @@ public struct BedrockAgentRuntime: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func invokeAgent(_ input: InvokeAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeAgentResponse {
+    public func invokeAgent(_ input: InvokeAgentRequest, logger: Logger = .current) async throws -> InvokeAgentResponse {
         try await self.client.execute(
             operation: "InvokeAgent", 
             path: "/agents/{agentId}/agentAliases/{agentAliasId}/sessions/{sessionId}/text", 
@@ -705,7 +705,7 @@ public struct BedrockAgentRuntime: AWSService {
         sessionState: SessionState? = nil,
         sourceArn: String? = nil,
         streamingConfigurations: StreamingConfigurations? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeAgentResponse {
         let input = InvokeAgentRequest(
             agentAliasId: agentAliasId, 
@@ -728,7 +728,7 @@ public struct BedrockAgentRuntime: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func invokeFlow(_ input: InvokeFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeFlowResponse {
+    public func invokeFlow(_ input: InvokeFlowRequest, logger: Logger = .current) async throws -> InvokeFlowResponse {
         try await self.client.execute(
             operation: "InvokeFlow", 
             path: "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}", 
@@ -757,7 +757,7 @@ public struct BedrockAgentRuntime: AWSService {
         flowIdentifier: String,
         inputs: [FlowInput],
         modelPerformanceConfiguration: ModelPerformanceConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeFlowResponse {
         let input = InvokeFlowRequest(
             enableTrace: enableTrace, 
@@ -774,7 +774,7 @@ public struct BedrockAgentRuntime: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func invokeInlineAgent(_ input: InvokeInlineAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeInlineAgentResponse {
+    public func invokeInlineAgent(_ input: InvokeInlineAgentRequest, logger: Logger = .current) async throws -> InvokeInlineAgentResponse {
         try await self.client.execute(
             operation: "InvokeInlineAgent", 
             path: "/agents/{sessionId}", 
@@ -835,7 +835,7 @@ public struct BedrockAgentRuntime: AWSService {
         promptOverrideConfiguration: PromptOverrideConfiguration? = nil,
         sessionId: String,
         streamingConfigurations: StreamingConfigurations? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeInlineAgentResponse {
         let input = InvokeInlineAgentRequest(
             actionGroups: actionGroups, 
@@ -867,7 +867,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Lists events that occurred during a flow execution. Events provide detailed information about the execution progress, including node inputs and outputs, flow inputs and outputs, condition results, and failure events.  Flow executions is in preview release for Amazon Bedrock and is subject to change.
     @Sendable
     @inlinable
-    public func listFlowExecutionEvents(_ input: ListFlowExecutionEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowExecutionEventsResponse {
+    public func listFlowExecutionEvents(_ input: ListFlowExecutionEventsRequest, logger: Logger = .current) async throws -> ListFlowExecutionEventsResponse {
         try await self.client.execute(
             operation: "ListFlowExecutionEvents", 
             path: "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/events", 
@@ -895,7 +895,7 @@ public struct BedrockAgentRuntime: AWSService {
         flowIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowExecutionEventsResponse {
         let input = ListFlowExecutionEventsRequest(
             eventType: eventType, 
@@ -911,7 +911,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Lists all executions of a flow. Results can be paginated and include summary information about each execution, such as status, start and end times, and the execution's Amazon Resource Name (ARN).  Flow executions is in preview release for Amazon Bedrock and is subject to change.
     @Sendable
     @inlinable
-    public func listFlowExecutions(_ input: ListFlowExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowExecutionsResponse {
+    public func listFlowExecutions(_ input: ListFlowExecutionsRequest, logger: Logger = .current) async throws -> ListFlowExecutionsResponse {
         try await self.client.execute(
             operation: "ListFlowExecutions", 
             path: "/flows/{flowIdentifier}/executions", 
@@ -935,7 +935,7 @@ public struct BedrockAgentRuntime: AWSService {
         flowIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowExecutionsResponse {
         let input = ListFlowExecutionsRequest(
             flowAliasIdentifier: flowAliasIdentifier, 
@@ -949,7 +949,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Lists all invocation steps associated with a session and optionally, an invocation within the session. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.
     @Sendable
     @inlinable
-    public func listInvocationSteps(_ input: ListInvocationStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvocationStepsResponse {
+    public func listInvocationSteps(_ input: ListInvocationStepsRequest, logger: Logger = .current) async throws -> ListInvocationStepsResponse {
         try await self.client.execute(
             operation: "ListInvocationSteps", 
             path: "/sessions/{sessionIdentifier}/invocationSteps/", 
@@ -973,7 +973,7 @@ public struct BedrockAgentRuntime: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvocationStepsResponse {
         let input = ListInvocationStepsRequest(
             invocationIdentifier: invocationIdentifier, 
@@ -987,7 +987,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Lists all invocations associated with a specific session. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.
     @Sendable
     @inlinable
-    public func listInvocations(_ input: ListInvocationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvocationsResponse {
+    public func listInvocations(_ input: ListInvocationsRequest, logger: Logger = .current) async throws -> ListInvocationsResponse {
         try await self.client.execute(
             operation: "ListInvocations", 
             path: "/sessions/{sessionIdentifier}/invocations/", 
@@ -1009,7 +1009,7 @@ public struct BedrockAgentRuntime: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvocationsResponse {
         let input = ListInvocationsRequest(
             maxResults: maxResults, 
@@ -1022,7 +1022,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Lists all sessions in your Amazon Web Services account. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsResponse {
+    public func listSessions(_ input: ListSessionsRequest, logger: Logger = .current) async throws -> ListSessionsResponse {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/sessions/", 
@@ -1042,7 +1042,7 @@ public struct BedrockAgentRuntime: AWSService {
     public func listSessions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsResponse {
         let input = ListSessionsRequest(
             maxResults: maxResults, 
@@ -1054,7 +1054,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// List all the tags for the resource you specify.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1072,7 +1072,7 @@ public struct BedrockAgentRuntime: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1084,7 +1084,7 @@ public struct BedrockAgentRuntime: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func optimizePrompt(_ input: OptimizePromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> OptimizePromptResponse {
+    public func optimizePrompt(_ input: OptimizePromptRequest, logger: Logger = .current) async throws -> OptimizePromptResponse {
         try await self.client.execute(
             operation: "OptimizePrompt", 
             path: "/optimize-prompt", 
@@ -1105,7 +1105,7 @@ public struct BedrockAgentRuntime: AWSService {
     public func optimizePrompt(
         input: InputPrompt,
         targetModelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> OptimizePromptResponse {
         let input = OptimizePromptRequest(
             input: input, 
@@ -1117,7 +1117,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Add an invocation step to an invocation in a session. An invocation step stores fine-grained state checkpoints, including text and images, for each interaction. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions. Related APIs:    GetInvocationStep     ListInvocationSteps     ListInvocations     ListSessions
     @Sendable
     @inlinable
-    public func putInvocationStep(_ input: PutInvocationStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutInvocationStepResponse {
+    public func putInvocationStep(_ input: PutInvocationStepRequest, logger: Logger = .current) async throws -> PutInvocationStepResponse {
         try await self.client.execute(
             operation: "PutInvocationStep", 
             path: "/sessions/{sessionIdentifier}/invocationSteps/", 
@@ -1143,7 +1143,7 @@ public struct BedrockAgentRuntime: AWSService {
         invocationStepTime: Date,
         payload: InvocationStepPayload,
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutInvocationStepResponse {
         let input = PutInvocationStepRequest(
             invocationIdentifier: invocationIdentifier, 
@@ -1158,7 +1158,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Reranks the relevance of sources based on queries. For more information, see Improve the relevance of query responses with a reranker model.
     @Sendable
     @inlinable
-    public func rerank(_ input: RerankRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RerankResponse {
+    public func rerank(_ input: RerankRequest, logger: Logger = .current) async throws -> RerankResponse {
         try await self.client.execute(
             operation: "Rerank", 
             path: "/rerank", 
@@ -1182,7 +1182,7 @@ public struct BedrockAgentRuntime: AWSService {
         queries: [RerankQuery],
         rerankingConfiguration: RerankingConfiguration,
         sources: [RerankSource],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RerankResponse {
         let input = RerankRequest(
             nextToken: nextToken, 
@@ -1196,7 +1196,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Queries a knowledge base and retrieves information from it.
     @Sendable
     @inlinable
-    public func retrieve(_ input: RetrieveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveResponse {
+    public func retrieve(_ input: RetrieveRequest, logger: Logger = .current) async throws -> RetrieveResponse {
         try await self.client.execute(
             operation: "Retrieve", 
             path: "/knowledgebases/{knowledgeBaseId}/retrieve", 
@@ -1224,7 +1224,7 @@ public struct BedrockAgentRuntime: AWSService {
         retrievalConfiguration: KnowledgeBaseRetrievalConfiguration? = nil,
         retrievalQuery: KnowledgeBaseQuery,
         userContext: UserContext? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetrieveResponse {
         let input = RetrieveRequest(
             guardrailConfiguration: guardrailConfiguration, 
@@ -1240,7 +1240,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Queries a knowledge base and generates responses based on the retrieved results and using the specified foundation model or inference profile. The response only cites sources that are relevant to the query.  This API cannot be used with managed knowledge bases. Use AgenticRetrieveStream or Retrieve with managed knowledge bases.
     @Sendable
     @inlinable
-    public func retrieveAndGenerate(_ input: RetrieveAndGenerateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveAndGenerateResponse {
+    public func retrieveAndGenerate(_ input: RetrieveAndGenerateRequest, logger: Logger = .current) async throws -> RetrieveAndGenerateResponse {
         try await self.client.execute(
             operation: "RetrieveAndGenerate", 
             path: "/retrieveAndGenerate", 
@@ -1266,7 +1266,7 @@ public struct BedrockAgentRuntime: AWSService {
         sessionConfiguration: RetrieveAndGenerateSessionConfiguration? = nil,
         sessionId: String? = nil,
         userContext: UserContext? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetrieveAndGenerateResponse {
         let input = RetrieveAndGenerateRequest(
             input: input, 
@@ -1282,7 +1282,7 @@ public struct BedrockAgentRuntime: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func retrieveAndGenerateStream(_ input: RetrieveAndGenerateStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveAndGenerateStreamResponse {
+    public func retrieveAndGenerateStream(_ input: RetrieveAndGenerateStreamRequest, logger: Logger = .current) async throws -> RetrieveAndGenerateStreamResponse {
         try await self.client.execute(
             operation: "RetrieveAndGenerateStream", 
             path: "/retrieveAndGenerateStream", 
@@ -1309,7 +1309,7 @@ public struct BedrockAgentRuntime: AWSService {
         sessionConfiguration: RetrieveAndGenerateSessionConfiguration? = nil,
         sessionId: String? = nil,
         userContext: UserContext? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetrieveAndGenerateStreamResponse {
         let input = RetrieveAndGenerateStreamRequest(
             input: input, 
@@ -1324,7 +1324,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Starts an execution of an Amazon Bedrock flow. Unlike flows that run until completion or time out after five minutes, flow executions let you run flows asynchronously for longer durations. Flow executions also yield control so that your application can perform other tasks. This operation returns an Amazon Resource Name (ARN) that you can use to track and manage your flow execution.  Flow executions is in preview release for Amazon Bedrock and is subject to change.
     @Sendable
     @inlinable
-    public func startFlowExecution(_ input: StartFlowExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFlowExecutionResponse {
+    public func startFlowExecution(_ input: StartFlowExecutionRequest, logger: Logger = .current) async throws -> StartFlowExecutionResponse {
         try await self.client.execute(
             operation: "StartFlowExecution", 
             path: "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions", 
@@ -1350,7 +1350,7 @@ public struct BedrockAgentRuntime: AWSService {
         flowIdentifier: String,
         inputs: [FlowInput],
         modelPerformanceConfiguration: ModelPerformanceConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFlowExecutionResponse {
         let input = StartFlowExecutionRequest(
             flowAliasIdentifier: flowAliasIdentifier, 
@@ -1365,7 +1365,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Stops an Amazon Bedrock flow's execution. This operation prevents further processing of the flow and changes the execution status to Aborted.
     @Sendable
     @inlinable
-    public func stopFlowExecution(_ input: StopFlowExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopFlowExecutionResponse {
+    public func stopFlowExecution(_ input: StopFlowExecutionRequest, logger: Logger = .current) async throws -> StopFlowExecutionResponse {
         try await self.client.execute(
             operation: "StopFlowExecution", 
             path: "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/stop", 
@@ -1387,7 +1387,7 @@ public struct BedrockAgentRuntime: AWSService {
         executionIdentifier: String,
         flowAliasIdentifier: String,
         flowIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopFlowExecutionResponse {
         let input = StopFlowExecutionRequest(
             executionIdentifier: executionIdentifier, 
@@ -1400,7 +1400,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Associate tags with a resource. For more information, see Tagging resources in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1420,7 +1420,7 @@ public struct BedrockAgentRuntime: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1432,7 +1432,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Remove tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1452,7 +1452,7 @@ public struct BedrockAgentRuntime: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1464,7 +1464,7 @@ public struct BedrockAgentRuntime: AWSService {
     /// Updates the metadata or encryption settings of a session. For more information about sessions, see Store and retrieve conversation history and context with Amazon Bedrock sessions.
     @Sendable
     @inlinable
-    public func updateSession(_ input: UpdateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSessionResponse {
+    public func updateSession(_ input: UpdateSessionRequest, logger: Logger = .current) async throws -> UpdateSessionResponse {
         try await self.client.execute(
             operation: "UpdateSession", 
             path: "/sessions/{sessionIdentifier}/", 
@@ -1484,7 +1484,7 @@ public struct BedrockAgentRuntime: AWSService {
     public func updateSession(
         sessionIdentifier: String,
         sessionMetadata: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSessionResponse {
         let input = UpdateSessionRequest(
             sessionIdentifier: sessionIdentifier, 
@@ -1515,7 +1515,7 @@ extension BedrockAgentRuntime {
     @inlinable
     public func getAgentMemoryPaginator(
         _ input: GetAgentMemoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAgentMemoryRequest, GetAgentMemoryResponse> {
         return .init(
             input: input,
@@ -1541,7 +1541,7 @@ extension BedrockAgentRuntime {
         maxItems: Int? = nil,
         memoryId: String,
         memoryType: MemoryType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAgentMemoryRequest, GetAgentMemoryResponse> {
         let input = GetAgentMemoryRequest(
             agentAliasId: agentAliasId, 
@@ -1561,7 +1561,7 @@ extension BedrockAgentRuntime {
     @inlinable
     public func listFlowExecutionEventsPaginator(
         _ input: ListFlowExecutionEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowExecutionEventsRequest, ListFlowExecutionEventsResponse> {
         return .init(
             input: input,
@@ -1587,7 +1587,7 @@ extension BedrockAgentRuntime {
         flowAliasIdentifier: String,
         flowIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowExecutionEventsRequest, ListFlowExecutionEventsResponse> {
         let input = ListFlowExecutionEventsRequest(
             eventType: eventType, 
@@ -1607,7 +1607,7 @@ extension BedrockAgentRuntime {
     @inlinable
     public func listFlowExecutionsPaginator(
         _ input: ListFlowExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowExecutionsRequest, ListFlowExecutionsResponse> {
         return .init(
             input: input,
@@ -1629,7 +1629,7 @@ extension BedrockAgentRuntime {
         flowAliasIdentifier: String? = nil,
         flowIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowExecutionsRequest, ListFlowExecutionsResponse> {
         let input = ListFlowExecutionsRequest(
             flowAliasIdentifier: flowAliasIdentifier, 
@@ -1647,7 +1647,7 @@ extension BedrockAgentRuntime {
     @inlinable
     public func listInvocationStepsPaginator(
         _ input: ListInvocationStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvocationStepsRequest, ListInvocationStepsResponse> {
         return .init(
             input: input,
@@ -1669,7 +1669,7 @@ extension BedrockAgentRuntime {
         invocationIdentifier: String? = nil,
         maxResults: Int? = nil,
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvocationStepsRequest, ListInvocationStepsResponse> {
         let input = ListInvocationStepsRequest(
             invocationIdentifier: invocationIdentifier, 
@@ -1687,7 +1687,7 @@ extension BedrockAgentRuntime {
     @inlinable
     public func listInvocationsPaginator(
         _ input: ListInvocationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvocationsRequest, ListInvocationsResponse> {
         return .init(
             input: input,
@@ -1707,7 +1707,7 @@ extension BedrockAgentRuntime {
     public func listInvocationsPaginator(
         maxResults: Int? = nil,
         sessionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvocationsRequest, ListInvocationsResponse> {
         let input = ListInvocationsRequest(
             maxResults: maxResults, 
@@ -1724,7 +1724,7 @@ extension BedrockAgentRuntime {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         return .init(
             input: input,
@@ -1742,7 +1742,7 @@ extension BedrockAgentRuntime {
     @inlinable
     public func listSessionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         let input = ListSessionsRequest(
             maxResults: maxResults
@@ -1758,7 +1758,7 @@ extension BedrockAgentRuntime {
     @inlinable
     public func rerankPaginator(
         _ input: RerankRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<RerankRequest, RerankResponse> {
         return .init(
             input: input,
@@ -1780,7 +1780,7 @@ extension BedrockAgentRuntime {
         queries: [RerankQuery],
         rerankingConfiguration: RerankingConfiguration,
         sources: [RerankSource],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<RerankRequest, RerankResponse> {
         let input = RerankRequest(
             queries: queries, 
@@ -1798,7 +1798,7 @@ extension BedrockAgentRuntime {
     @inlinable
     public func retrievePaginator(
         _ input: RetrieveRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<RetrieveRequest, RetrieveResponse> {
         return .init(
             input: input,
@@ -1824,7 +1824,7 @@ extension BedrockAgentRuntime {
         retrievalConfiguration: KnowledgeBaseRetrievalConfiguration? = nil,
         retrievalQuery: KnowledgeBaseQuery,
         userContext: UserContext? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<RetrieveRequest, RetrieveResponse> {
         let input = RetrieveRequest(
             guardrailConfiguration: guardrailConfiguration, 

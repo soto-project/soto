@@ -138,7 +138,7 @@ public struct ACM: AWSService {
     /// Adds one or more tags to an ACM certificate. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a key and an optional value. You specify the certificate on input by its Amazon Resource Name (ARN). You specify the tag by using a key-value pair.   This action applies only to the certificate resource type. For all other ACM resource types, use TagResource instead.  You can apply a tag to just one certificate if you want to identify a specific characteristic of that certificate, or you can apply the same tag to multiple certificates if you want to filter for a common relationship among those certificates. Similarly, you can apply the same tag to multiple resources if you want to specify a relationship among those resources. For example, you can add the same tag to an ACM certificate and an Elastic Load Balancing load balancer to indicate that they are both used by the same website. For more information, see Tagging ACM certificates.  To remove one or more tags, use the RemoveTagsFromCertificate action. To view all of the tags that have been applied to the certificate, use the ListTagsForCertificate action.
     @Sendable
     @inlinable
-    public func addTagsToCertificate(_ input: AddTagsToCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func addTagsToCertificate(_ input: AddTagsToCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AddTagsToCertificate", 
             path: "/", 
@@ -158,7 +158,7 @@ public struct ACM: AWSService {
     public func addTagsToCertificate(
         certificateArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AddTagsToCertificateRequest(
             certificateArn: certificateArn, 
@@ -170,7 +170,7 @@ public struct ACM: AWSService {
     /// Creates a domain validation for an ACME endpoint. Domain validations authorize the endpoint to issue certificates for specified domain names. You configure prevalidation to prove domain ownership.
     @Sendable
     @inlinable
-    public func createAcmeDomainValidation(_ input: CreateAcmeDomainValidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAcmeDomainValidationResponse {
+    public func createAcmeDomainValidation(_ input: CreateAcmeDomainValidationRequest, logger: Logger = .current) async throws -> CreateAcmeDomainValidationResponse {
         try await self.client.execute(
             operation: "CreateAcmeDomainValidation", 
             path: "/", 
@@ -196,7 +196,7 @@ public struct ACM: AWSService {
         idempotencyToken: String? = CreateAcmeDomainValidationRequest.idempotencyToken(),
         prevalidationOptions: PrevalidationOptions,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAcmeDomainValidationResponse {
         let input = CreateAcmeDomainValidationRequest(
             acmeEndpointArn: acmeEndpointArn, 
@@ -211,7 +211,7 @@ public struct ACM: AWSService {
     /// Creates an ACME endpoint, which is a managed ACME server with a unique endpoint URL. After creation, ACME clients can use the endpoint URL to automate certificate issuance using the ACME protocol.
     @Sendable
     @inlinable
-    public func createAcmeEndpoint(_ input: CreateAcmeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAcmeEndpointResponse {
+    public func createAcmeEndpoint(_ input: CreateAcmeEndpointRequest, logger: Logger = .current) async throws -> CreateAcmeEndpointResponse {
         try await self.client.execute(
             operation: "CreateAcmeEndpoint", 
             path: "/", 
@@ -239,7 +239,7 @@ public struct ACM: AWSService {
         contact: AcmeContact? = nil,
         idempotencyToken: String? = CreateAcmeEndpointRequest.idempotencyToken(),
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAcmeEndpointResponse {
         let input = CreateAcmeEndpointRequest(
             authorizationBehavior: authorizationBehavior, 
@@ -255,7 +255,7 @@ public struct ACM: AWSService {
     /// Creates an external account binding (EAB) for an ACME endpoint. An EAB provides credentials that authorize an ACME client to register an account with the endpoint. Each EAB is associated with an IAM role that controls what certificate operations the ACME client can perform.
     @Sendable
     @inlinable
-    public func createAcmeExternalAccountBinding(_ input: CreateAcmeExternalAccountBindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAcmeExternalAccountBindingResponse {
+    public func createAcmeExternalAccountBinding(_ input: CreateAcmeExternalAccountBindingRequest, logger: Logger = .current) async throws -> CreateAcmeExternalAccountBindingResponse {
         try await self.client.execute(
             operation: "CreateAcmeExternalAccountBinding", 
             path: "/", 
@@ -281,7 +281,7 @@ public struct ACM: AWSService {
         idempotencyToken: String? = CreateAcmeExternalAccountBindingRequest.idempotencyToken(),
         roleArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAcmeExternalAccountBindingResponse {
         let input = CreateAcmeExternalAccountBindingRequest(
             acmeEndpointArn: acmeEndpointArn, 
@@ -296,7 +296,7 @@ public struct ACM: AWSService {
     /// Deletes a domain validation. After deletion, the ACME endpoint can no longer issue certificates for the associated domain.
     @Sendable
     @inlinable
-    public func deleteAcmeDomainValidation(_ input: DeleteAcmeDomainValidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAcmeDomainValidation(_ input: DeleteAcmeDomainValidationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAcmeDomainValidation", 
             path: "/", 
@@ -314,7 +314,7 @@ public struct ACM: AWSService {
     @inlinable
     public func deleteAcmeDomainValidation(
         acmeDomainValidationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAcmeDomainValidationRequest(
             acmeDomainValidationArn: acmeDomainValidationArn
@@ -325,7 +325,7 @@ public struct ACM: AWSService {
     /// Deletes an ACME endpoint. After deletion, the endpoint URL is no longer accessible and ACME clients cannot issue certificates through it. Any existing external account bindings and domain validations associated with the endpoint are also deleted.
     @Sendable
     @inlinable
-    public func deleteAcmeEndpoint(_ input: DeleteAcmeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAcmeEndpoint(_ input: DeleteAcmeEndpointRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAcmeEndpoint", 
             path: "/", 
@@ -343,7 +343,7 @@ public struct ACM: AWSService {
     @inlinable
     public func deleteAcmeEndpoint(
         acmeEndpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAcmeEndpointRequest(
             acmeEndpointArn: acmeEndpointArn
@@ -354,7 +354,7 @@ public struct ACM: AWSService {
     /// Deletes an external account binding. Previously fetched credentials for this binding will no longer be usable for account registration. A deleted binding cannot be recovered.
     @Sendable
     @inlinable
-    public func deleteAcmeExternalAccountBinding(_ input: DeleteAcmeExternalAccountBindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAcmeExternalAccountBinding(_ input: DeleteAcmeExternalAccountBindingRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAcmeExternalAccountBinding", 
             path: "/", 
@@ -372,7 +372,7 @@ public struct ACM: AWSService {
     @inlinable
     public func deleteAcmeExternalAccountBinding(
         acmeExternalAccountBindingArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAcmeExternalAccountBindingRequest(
             acmeExternalAccountBindingArn: acmeExternalAccountBindingArn
@@ -383,7 +383,7 @@ public struct ACM: AWSService {
     /// Deletes a certificate and its associated private key. If this action succeeds, the certificate is not available for use by Amazon Web Services services integrated with ACM. Deleting a certificate is eventually consistent. The may be a short delay before the certificate no longer appears in the list that can be displayed by calling the ListCertificates action or be retrieved by calling the GetCertificate action.  You cannot delete an ACM certificate that is being used by another Amazon Web Services service. To delete a certificate that is in use, you must first remove the certificate association using the console or the CLI for the associated service. Deleting a certificate issued by a private certificate authority (CA) has no effect on the CA. You will continue to be charged for the CA until it is deleted. For more information, see  Deleting Your Private CA in the Private Certificate Authority User Guide. You cannot delete a certificate with a CertificateKeyPairOrigin of ACME. ACM automatically deletes these certificates 1 year after they expire.  Deleting a certificate issued by a private certificate authority (CA) has no effect on the CA. You will continue to be charged for the CA until it is deleted. For more information, see Deleting your private CA in the Amazon Web Services Private Certificate Authority User Guide.
     @Sendable
     @inlinable
-    public func deleteCertificate(_ input: DeleteCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCertificate(_ input: DeleteCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCertificate", 
             path: "/", 
@@ -401,7 +401,7 @@ public struct ACM: AWSService {
     @inlinable
     public func deleteCertificate(
         certificateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCertificateRequest(
             certificateArn: certificateArn
@@ -412,7 +412,7 @@ public struct ACM: AWSService {
     /// Returns detailed metadata about the specified ACME account, including its status, public key thumbprint, and associated external account binding.
     @Sendable
     @inlinable
-    public func describeAcmeAccount(_ input: DescribeAcmeAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAcmeAccountResponse {
+    public func describeAcmeAccount(_ input: DescribeAcmeAccountRequest, logger: Logger = .current) async throws -> DescribeAcmeAccountResponse {
         try await self.client.execute(
             operation: "DescribeAcmeAccount", 
             path: "/", 
@@ -432,7 +432,7 @@ public struct ACM: AWSService {
     public func describeAcmeAccount(
         accountUrl: String,
         acmeEndpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAcmeAccountResponse {
         let input = DescribeAcmeAccountRequest(
             accountUrl: accountUrl, 
@@ -444,7 +444,7 @@ public struct ACM: AWSService {
     /// Returns detailed metadata about the specified domain validation, including its status, domain scope, and DNS resource records required for validation.
     @Sendable
     @inlinable
-    public func describeAcmeDomainValidation(_ input: DescribeAcmeDomainValidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAcmeDomainValidationResponse {
+    public func describeAcmeDomainValidation(_ input: DescribeAcmeDomainValidationRequest, logger: Logger = .current) async throws -> DescribeAcmeDomainValidationResponse {
         try await self.client.execute(
             operation: "DescribeAcmeDomainValidation", 
             path: "/", 
@@ -462,7 +462,7 @@ public struct ACM: AWSService {
     @inlinable
     public func describeAcmeDomainValidation(
         acmeDomainValidationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAcmeDomainValidationResponse {
         let input = DescribeAcmeDomainValidationRequest(
             acmeDomainValidationArn: acmeDomainValidationArn
@@ -473,7 +473,7 @@ public struct ACM: AWSService {
     /// Returns detailed metadata about the specified ACME endpoint, including its status, URL, authorization behavior, and certificate authority configuration.
     @Sendable
     @inlinable
-    public func describeAcmeEndpoint(_ input: DescribeAcmeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAcmeEndpointResponse {
+    public func describeAcmeEndpoint(_ input: DescribeAcmeEndpointRequest, logger: Logger = .current) async throws -> DescribeAcmeEndpointResponse {
         try await self.client.execute(
             operation: "DescribeAcmeEndpoint", 
             path: "/", 
@@ -491,7 +491,7 @@ public struct ACM: AWSService {
     @inlinable
     public func describeAcmeEndpoint(
         acmeEndpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAcmeEndpointResponse {
         let input = DescribeAcmeEndpointRequest(
             acmeEndpointArn: acmeEndpointArn
@@ -502,7 +502,7 @@ public struct ACM: AWSService {
     /// Returns detailed metadata about the specified external account binding, including the associated IAM role, expiration time, and usage history.
     @Sendable
     @inlinable
-    public func describeAcmeExternalAccountBinding(_ input: DescribeAcmeExternalAccountBindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAcmeExternalAccountBindingResponse {
+    public func describeAcmeExternalAccountBinding(_ input: DescribeAcmeExternalAccountBindingRequest, logger: Logger = .current) async throws -> DescribeAcmeExternalAccountBindingResponse {
         try await self.client.execute(
             operation: "DescribeAcmeExternalAccountBinding", 
             path: "/", 
@@ -520,7 +520,7 @@ public struct ACM: AWSService {
     @inlinable
     public func describeAcmeExternalAccountBinding(
         acmeExternalAccountBindingArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAcmeExternalAccountBindingResponse {
         let input = DescribeAcmeExternalAccountBindingRequest(
             acmeExternalAccountBindingArn: acmeExternalAccountBindingArn
@@ -531,7 +531,7 @@ public struct ACM: AWSService {
     /// Returns detailed metadata about the specified ACM certificate. If you have just created a certificate using the RequestCertificate action, there is a delay of several seconds before you can retrieve information about it.
     @Sendable
     @inlinable
-    public func describeCertificate(_ input: DescribeCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCertificateResponse {
+    public func describeCertificate(_ input: DescribeCertificateRequest, logger: Logger = .current) async throws -> DescribeCertificateResponse {
         try await self.client.execute(
             operation: "DescribeCertificate", 
             path: "/", 
@@ -549,7 +549,7 @@ public struct ACM: AWSService {
     @inlinable
     public func describeCertificate(
         certificateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCertificateResponse {
         let input = DescribeCertificateRequest(
             certificateArn: certificateArn
@@ -560,7 +560,7 @@ public struct ACM: AWSService {
     /// Exports a private certificate issued by a private certificate authority (CA) or a public certificate for use anywhere. The exported file contains the certificate, the certificate chain, and the encrypted private key associated with the public key that is embedded in the certificate. For security, you must assign a passphrase for the private key when exporting it.  For information about exporting and formatting a certificate using the ACM console or CLI, see Export a private certificate and Export a public certificate.  ACM public certificates created prior to June 17, 2025 cannot be exported.
     @Sendable
     @inlinable
-    public func exportCertificate(_ input: ExportCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportCertificateResponse {
+    public func exportCertificate(_ input: ExportCertificateRequest, logger: Logger = .current) async throws -> ExportCertificateResponse {
         try await self.client.execute(
             operation: "ExportCertificate", 
             path: "/", 
@@ -580,7 +580,7 @@ public struct ACM: AWSService {
     public func exportCertificate(
         certificateArn: String,
         passphrase: AWSBase64Data,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportCertificateResponse {
         let input = ExportCertificateRequest(
             certificateArn: certificateArn, 
@@ -592,7 +592,7 @@ public struct ACM: AWSService {
     /// Returns the account configuration options associated with an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getAccountConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountConfigurationResponse {
+    public func getAccountConfiguration(logger: Logger = .current) async throws -> GetAccountConfigurationResponse {
         try await self.client.execute(
             operation: "GetAccountConfiguration", 
             path: "/", 
@@ -605,7 +605,7 @@ public struct ACM: AWSService {
     /// Retrieves the key ID and MAC key credentials for an external account binding. These credentials are used by ACME clients during account registration to bind to the endpoint.
     @Sendable
     @inlinable
-    public func getAcmeExternalAccountBindingCredentials(_ input: GetAcmeExternalAccountBindingCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAcmeExternalAccountBindingCredentialsResponse {
+    public func getAcmeExternalAccountBindingCredentials(_ input: GetAcmeExternalAccountBindingCredentialsRequest, logger: Logger = .current) async throws -> GetAcmeExternalAccountBindingCredentialsResponse {
         try await self.client.execute(
             operation: "GetAcmeExternalAccountBindingCredentials", 
             path: "/", 
@@ -623,7 +623,7 @@ public struct ACM: AWSService {
     @inlinable
     public func getAcmeExternalAccountBindingCredentials(
         acmeExternalAccountBindingArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAcmeExternalAccountBindingCredentialsResponse {
         let input = GetAcmeExternalAccountBindingCredentialsRequest(
             acmeExternalAccountBindingArn: acmeExternalAccountBindingArn
@@ -634,7 +634,7 @@ public struct ACM: AWSService {
     /// Retrieves a certificate and its certificate chain. The certificate may be either a public or private certificate issued using the ACM RequestCertificate action, or a certificate imported into ACM using the ImportCertificate action. The chain consists of the certificate of the issuing CA and the intermediate certificates of any other subordinate CAs. All of the certificates are base64 encoded. You can use OpenSSL to decode the certificates and inspect individual fields.
     @Sendable
     @inlinable
-    public func getCertificate(_ input: GetCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCertificateResponse {
+    public func getCertificate(_ input: GetCertificateRequest, logger: Logger = .current) async throws -> GetCertificateResponse {
         try await self.client.execute(
             operation: "GetCertificate", 
             path: "/", 
@@ -652,7 +652,7 @@ public struct ACM: AWSService {
     @inlinable
     public func getCertificate(
         certificateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCertificateResponse {
         let input = GetCertificateRequest(
             certificateArn: certificateArn
@@ -663,7 +663,7 @@ public struct ACM: AWSService {
     /// Imports a certificate into Certificate Manager (ACM) to use with services that are integrated with ACM. Note that integrated services allow only certificate types and keys they support to be associated with their resources. Further, their support differs depending on whether the certificate is imported into IAM or into ACM. For more information, see the documentation for each service. For more information about importing certificates into ACM, see Importing Certificates in the Certificate Manager User Guide.   ACM does not provide managed renewal for certificates that you import.  Note the following guidelines when importing third party certificates:   You must enter the private key that matches the certificate you are importing.   The private key must be unencrypted. You cannot import a private key that is protected by a password or a passphrase.   The private key must be no larger than 5 KB (5,120 bytes).   The certificate, private key, and certificate chain must be PEM-encoded.   The current time must be between the Not Before and Not After certificate fields.   The Issuer field must not be empty.   The OCSP authority URL, if present, must not exceed 1000 characters.   To import a new certificate, omit the CertificateArn argument. Include this argument only when you want to replace a previously imported certificate.   When you import a certificate by using the CLI, you must specify the certificate, the certificate chain, and the private key by their file names preceded by fileb://. For example, you can specify a certificate saved in the C:\temp folder as fileb://C:\temp\certificate_to_import.pem. If you are making an HTTP or HTTPS Query request, include these arguments as BLOBs.    When you import a certificate by using an SDK, you must specify the certificate, the certificate chain, and the private key files in the manner required by the programming language you're using.    The cryptographic algorithm of an imported certificate must match the algorithm of the signing CA. For example, if the signing CA key type is RSA, then the certificate key type must also be RSA.   This operation returns the Amazon Resource Name (ARN) of the imported certificate.
     @Sendable
     @inlinable
-    public func importCertificate(_ input: ImportCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportCertificateResponse {
+    public func importCertificate(_ input: ImportCertificateRequest, logger: Logger = .current) async throws -> ImportCertificateResponse {
         try await self.client.execute(
             operation: "ImportCertificate", 
             path: "/", 
@@ -689,7 +689,7 @@ public struct ACM: AWSService {
         certificateChain: AWSBase64Data? = nil,
         privateKey: AWSBase64Data,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportCertificateResponse {
         let input = ImportCertificateRequest(
             certificate: certificate, 
@@ -704,7 +704,7 @@ public struct ACM: AWSService {
     /// Retrieves a list of ACME accounts registered with the specified ACME endpoint. ACME accounts are created when clients use external account binding credentials to register.
     @Sendable
     @inlinable
-    public func listAcmeAccounts(_ input: ListAcmeAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAcmeAccountsResponse {
+    public func listAcmeAccounts(_ input: ListAcmeAccountsRequest, logger: Logger = .current) async throws -> ListAcmeAccountsResponse {
         try await self.client.execute(
             operation: "ListAcmeAccounts", 
             path: "/", 
@@ -726,7 +726,7 @@ public struct ACM: AWSService {
         acmeEndpointArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAcmeAccountsResponse {
         let input = ListAcmeAccountsRequest(
             acmeEndpointArn: acmeEndpointArn, 
@@ -739,7 +739,7 @@ public struct ACM: AWSService {
     /// Retrieves a list of domain validations for the specified ACME endpoint.
     @Sendable
     @inlinable
-    public func listAcmeDomainValidations(_ input: ListAcmeDomainValidationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAcmeDomainValidationsResponse {
+    public func listAcmeDomainValidations(_ input: ListAcmeDomainValidationsRequest, logger: Logger = .current) async throws -> ListAcmeDomainValidationsResponse {
         try await self.client.execute(
             operation: "ListAcmeDomainValidations", 
             path: "/", 
@@ -761,7 +761,7 @@ public struct ACM: AWSService {
         acmeEndpointArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAcmeDomainValidationsResponse {
         let input = ListAcmeDomainValidationsRequest(
             acmeEndpointArn: acmeEndpointArn, 
@@ -774,7 +774,7 @@ public struct ACM: AWSService {
     /// Retrieves a list of ACME endpoints in your account. Use this operation to view all configured ACME endpoints and their current status.
     @Sendable
     @inlinable
-    public func listAcmeEndpoints(_ input: ListAcmeEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAcmeEndpointsResponse {
+    public func listAcmeEndpoints(_ input: ListAcmeEndpointsRequest, logger: Logger = .current) async throws -> ListAcmeEndpointsResponse {
         try await self.client.execute(
             operation: "ListAcmeEndpoints", 
             path: "/", 
@@ -794,7 +794,7 @@ public struct ACM: AWSService {
     public func listAcmeEndpoints(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAcmeEndpointsResponse {
         let input = ListAcmeEndpointsRequest(
             maxResults: maxResults, 
@@ -806,7 +806,7 @@ public struct ACM: AWSService {
     /// Retrieves a list of external account bindings for the specified ACME endpoint.
     @Sendable
     @inlinable
-    public func listAcmeExternalAccountBindings(_ input: ListAcmeExternalAccountBindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAcmeExternalAccountBindingsResponse {
+    public func listAcmeExternalAccountBindings(_ input: ListAcmeExternalAccountBindingsRequest, logger: Logger = .current) async throws -> ListAcmeExternalAccountBindingsResponse {
         try await self.client.execute(
             operation: "ListAcmeExternalAccountBindings", 
             path: "/", 
@@ -828,7 +828,7 @@ public struct ACM: AWSService {
         acmeEndpointArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAcmeExternalAccountBindingsResponse {
         let input = ListAcmeExternalAccountBindingsRequest(
             acmeEndpointArn: acmeEndpointArn, 
@@ -841,7 +841,7 @@ public struct ACM: AWSService {
     /// Returns per-domain validation summaries for an ACM certificate. Each summary includes the domain name, the active validation configuration, and the requested validation configuration when a validation method migration is in progress. You can use the results to monitor the progress of an email-to-DNS validation migration and to retrieve the CNAME records required for DNS validation.
     @Sendable
     @inlinable
-    public func listCertificateDomainValidations(_ input: ListCertificateDomainValidationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificateDomainValidationsResponse {
+    public func listCertificateDomainValidations(_ input: ListCertificateDomainValidationsRequest, logger: Logger = .current) async throws -> ListCertificateDomainValidationsResponse {
         try await self.client.execute(
             operation: "ListCertificateDomainValidations", 
             path: "/", 
@@ -863,7 +863,7 @@ public struct ACM: AWSService {
         certificateArn: String,
         maxItems: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificateDomainValidationsResponse {
         let input = ListCertificateDomainValidationsRequest(
             certificateArn: certificateArn, 
@@ -876,7 +876,7 @@ public struct ACM: AWSService {
     /// Retrieves a list of certificate ARNs and domain names. You can request that only certificates that match a specific status be listed. You can also filter by specific attributes of the certificate. Default filtering returns only RSA_2048 certificates. For more information, see Filters.  By default, this action does not return certificates with a CertificateKeyPairOrigin of ACME. To include ACME certificates, specify ACME in the CertificateKeyPairOrigins filter.
     @Sendable
     @inlinable
-    public func listCertificates(_ input: ListCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificatesResponse {
+    public func listCertificates(_ input: ListCertificatesRequest, logger: Logger = .current) async throws -> ListCertificatesResponse {
         try await self.client.execute(
             operation: "ListCertificates", 
             path: "/", 
@@ -906,7 +906,7 @@ public struct ACM: AWSService {
         nextToken: String? = nil,
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificatesResponse {
         let input = ListCertificatesRequest(
             certificateKeyPairOrigins: certificateKeyPairOrigins, 
@@ -923,7 +923,7 @@ public struct ACM: AWSService {
     /// Lists the tags that have been applied to the ACM certificate. Use the certificate's Amazon Resource Name (ARN) to specify the certificate. To add a tag to an ACM certificate, use the AddTagsToCertificate action. To delete a tag, use the RemoveTagsFromCertificate action.   This action applies only to the certificate resource type. For all other ACM resource types, use ListTagsForResource instead.
     @Sendable
     @inlinable
-    public func listTagsForCertificate(_ input: ListTagsForCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForCertificateResponse {
+    public func listTagsForCertificate(_ input: ListTagsForCertificateRequest, logger: Logger = .current) async throws -> ListTagsForCertificateResponse {
         try await self.client.execute(
             operation: "ListTagsForCertificate", 
             path: "/", 
@@ -941,7 +941,7 @@ public struct ACM: AWSService {
     @inlinable
     public func listTagsForCertificate(
         certificateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForCertificateResponse {
         let input = ListTagsForCertificateRequest(
             certificateArn: certificateArn
@@ -952,7 +952,7 @@ public struct ACM: AWSService {
     /// Lists the tags associated with an ACM resource.  Use this action for all ACM resource types except the certificate resource type. For certificate resources, use ListTagsForCertificate instead.  To add one or more tags, use the TagResource action. To remove one or more tags, use the UntagResource action.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -970,7 +970,7 @@ public struct ACM: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -981,7 +981,7 @@ public struct ACM: AWSService {
     /// Adds or modifies account-level configurations in ACM.  The supported configuration option is DaysBeforeExpiry. This option specifies the number of days prior to certificate expiration when ACM starts generating EventBridge events. ACM sends one event per day per certificate until the certificate expires. By default, accounts receive events starting 45 days before certificate expiration.
     @Sendable
     @inlinable
-    public func putAccountConfiguration(_ input: PutAccountConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putAccountConfiguration(_ input: PutAccountConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutAccountConfiguration", 
             path: "/", 
@@ -1001,7 +1001,7 @@ public struct ACM: AWSService {
     public func putAccountConfiguration(
         expiryEvents: ExpiryEventsConfiguration? = nil,
         idempotencyToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutAccountConfigurationRequest(
             expiryEvents: expiryEvents, 
@@ -1013,7 +1013,7 @@ public struct ACM: AWSService {
     /// Remove one or more tags from an ACM certificate. A tag consists of a key-value pair. If you do not specify the value portion of the tag when calling this function, the tag will be removed regardless of value. If you specify a value, the tag is removed only if it is associated with the specified value.   This action applies only to the certificate resource type. For all other ACM resource types, use UntagResource instead.  To add tags to a certificate, use the AddTagsToCertificate action. To view all of the tags that have been applied to a specific ACM certificate, use the ListTagsForCertificate action.
     @Sendable
     @inlinable
-    public func removeTagsFromCertificate(_ input: RemoveTagsFromCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeTagsFromCertificate(_ input: RemoveTagsFromCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveTagsFromCertificate", 
             path: "/", 
@@ -1033,7 +1033,7 @@ public struct ACM: AWSService {
     public func removeTagsFromCertificate(
         certificateArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveTagsFromCertificateRequest(
             certificateArn: certificateArn, 
@@ -1045,7 +1045,7 @@ public struct ACM: AWSService {
     /// Renews an eligible ACM certificate. In order to renew your Amazon Web Services Private CA certificates with ACM, you must first grant the ACM service principal permission to do so. For more information, see Testing Managed Renewal in the ACM User Guide.
     @Sendable
     @inlinable
-    public func renewCertificate(_ input: RenewCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func renewCertificate(_ input: RenewCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RenewCertificate", 
             path: "/", 
@@ -1063,7 +1063,7 @@ public struct ACM: AWSService {
     @inlinable
     public func renewCertificate(
         certificateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RenewCertificateRequest(
             certificateArn: certificateArn
@@ -1074,7 +1074,7 @@ public struct ACM: AWSService {
     /// Requests an ACM certificate for use with other Amazon Web Services services. To request an ACM certificate, you must specify a fully qualified domain name (FQDN) in the DomainName parameter. You can also specify additional FQDNs in the SubjectAlternativeNames parameter.  If you are requesting a private certificate, domain validation is not required. If you are requesting a public certificate, each domain name that you specify must be validated to verify that you own or control the domain. You can use DNS validation or email validation. We recommend that you use DNS validation.  ACM behavior differs from the RFC 6125 specification of the certificate validation process. ACM first checks for a Subject Alternative Name, and, if it finds one, ignores the common name (CN).  After successful completion of the RequestCertificate action, there is a delay of several seconds before you can retrieve information about the new certificate.
     @Sendable
     @inlinable
-    public func requestCertificate(_ input: RequestCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RequestCertificateResponse {
+    public func requestCertificate(_ input: RequestCertificateRequest, logger: Logger = .current) async throws -> RequestCertificateResponse {
         try await self.client.execute(
             operation: "RequestCertificate", 
             path: "/", 
@@ -1110,7 +1110,7 @@ public struct ACM: AWSService {
         subjectAlternativeNames: [String]? = nil,
         tags: [Tag]? = nil,
         validationMethod: ValidationMethod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RequestCertificateResponse {
         let input = RequestCertificateRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -1130,7 +1130,7 @@ public struct ACM: AWSService {
     /// Resends the email that requests domain ownership validation. The domain owner or an authorized representative must approve the ACM certificate before it can be issued. The certificate can be approved by clicking a link in the mail to navigate to the Amazon certificate approval website and then clicking I Approve. However, the validation email can be blocked by spam filters. Therefore, if you do not receive the original mail, you can request that the mail be resent within 72 hours of requesting the ACM certificate. If more than 72 hours have elapsed since your original request or since your last attempt to resend validation mail, you must request a new certificate. For more information about setting up your contact email addresses, see Configure Email for your Domain.
     @Sendable
     @inlinable
-    public func resendValidationEmail(_ input: ResendValidationEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func resendValidationEmail(_ input: ResendValidationEmailRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ResendValidationEmail", 
             path: "/", 
@@ -1152,7 +1152,7 @@ public struct ACM: AWSService {
         certificateArn: String,
         domain: String,
         validationDomain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ResendValidationEmailRequest(
             certificateArn: certificateArn, 
@@ -1165,7 +1165,7 @@ public struct ACM: AWSService {
     /// Revokes an ACME account, preventing it from requesting or revoking certificates. This operation is irreversible.
     @Sendable
     @inlinable
-    public func revokeAcmeAccount(_ input: RevokeAcmeAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func revokeAcmeAccount(_ input: RevokeAcmeAccountRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RevokeAcmeAccount", 
             path: "/", 
@@ -1185,7 +1185,7 @@ public struct ACM: AWSService {
     public func revokeAcmeAccount(
         accountUrl: String,
         acmeEndpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RevokeAcmeAccountRequest(
             accountUrl: accountUrl, 
@@ -1197,7 +1197,7 @@ public struct ACM: AWSService {
     /// Revokes an external account binding, preventing new ACME accounts from being registered using this binding. Existing ACME accounts that were previously registered using the binding are not affected and must be revoked separately.
     @Sendable
     @inlinable
-    public func revokeAcmeExternalAccountBinding(_ input: RevokeAcmeExternalAccountBindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func revokeAcmeExternalAccountBinding(_ input: RevokeAcmeExternalAccountBindingRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RevokeAcmeExternalAccountBinding", 
             path: "/", 
@@ -1215,7 +1215,7 @@ public struct ACM: AWSService {
     @inlinable
     public func revokeAcmeExternalAccountBinding(
         acmeExternalAccountBindingArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RevokeAcmeExternalAccountBindingRequest(
             acmeExternalAccountBindingArn: acmeExternalAccountBindingArn
@@ -1226,7 +1226,7 @@ public struct ACM: AWSService {
     /// Revokes a public ACM certificate. You can only revoke certificates that have been previously exported.  Once a certificate is revoked, you cannot reuse the certificate. Revoking a certificate is permanent.
     @Sendable
     @inlinable
-    public func revokeCertificate(_ input: RevokeCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeCertificateResponse {
+    public func revokeCertificate(_ input: RevokeCertificateRequest, logger: Logger = .current) async throws -> RevokeCertificateResponse {
         try await self.client.execute(
             operation: "RevokeCertificate", 
             path: "/", 
@@ -1246,7 +1246,7 @@ public struct ACM: AWSService {
     public func revokeCertificate(
         certificateArn: String,
         revocationReason: RevocationReason,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeCertificateResponse {
         let input = RevokeCertificateRequest(
             certificateArn: certificateArn, 
@@ -1258,7 +1258,7 @@ public struct ACM: AWSService {
     /// Retrieves a list of certificates matching search criteria. You can filter certificates by X.509 attributes and ACM specific properties like certificate status, type and renewal eligibility. This operation provides more flexible filtering than ListCertificates by supporting complex filter statements.
     @Sendable
     @inlinable
-    public func searchCertificates(_ input: SearchCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchCertificatesResponse {
+    public func searchCertificates(_ input: SearchCertificatesRequest, logger: Logger = .current) async throws -> SearchCertificatesResponse {
         try await self.client.execute(
             operation: "SearchCertificates", 
             path: "/", 
@@ -1284,7 +1284,7 @@ public struct ACM: AWSService {
         nextToken: String? = nil,
         sortBy: SearchCertificatesSortBy? = nil,
         sortOrder: SearchCertificatesSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchCertificatesResponse {
         let input = SearchCertificatesRequest(
             filterStatement: filterStatement, 
@@ -1299,7 +1299,7 @@ public struct ACM: AWSService {
     /// Adds one or more tags to an ACM resource. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a key and an optional value.  Use this action for all ACM resource types except the certificate resource type. For certificate resources, use AddTagsToCertificate instead.  To remove one or more tags, use the UntagResource action. To view all of the tags that have been applied to a resource, use the ListTagsForResource action.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1319,7 +1319,7 @@ public struct ACM: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1331,7 +1331,7 @@ public struct ACM: AWSService {
     /// Removes one or more tags from an ACM resource.  Use this action for all ACM resource types except the certificate resource type. For certificate resources, use RemoveTagsFromCertificate instead.  To add one or more tags, use the TagResource action. To view all of the tags that have been applied to a resource, use the ListTagsForResource action.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1351,7 +1351,7 @@ public struct ACM: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1363,7 +1363,7 @@ public struct ACM: AWSService {
     /// Updates the prevalidation configuration of an existing domain validation.
     @Sendable
     @inlinable
-    public func updateAcmeDomainValidation(_ input: UpdateAcmeDomainValidationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateAcmeDomainValidation(_ input: UpdateAcmeDomainValidationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateAcmeDomainValidation", 
             path: "/", 
@@ -1383,7 +1383,7 @@ public struct ACM: AWSService {
     public func updateAcmeDomainValidation(
         acmeDomainValidationArn: String,
         prevalidationOptions: PrevalidationOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateAcmeDomainValidationRequest(
             acmeDomainValidationArn: acmeDomainValidationArn, 
@@ -1395,7 +1395,7 @@ public struct ACM: AWSService {
     /// Updates the configuration of an existing ACME endpoint. You can change the authorization behavior, contact requirement, or certificate authority settings.
     @Sendable
     @inlinable
-    public func updateAcmeEndpoint(_ input: UpdateAcmeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateAcmeEndpoint(_ input: UpdateAcmeEndpointRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateAcmeEndpoint", 
             path: "/", 
@@ -1419,7 +1419,7 @@ public struct ACM: AWSService {
         authorizationBehavior: AcmeAuthorizationBehavior? = nil,
         certificateAuthority: CertificateAuthority? = nil,
         contact: AcmeContact? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateAcmeEndpointRequest(
             acmeEndpointArn: acmeEndpointArn, 
@@ -1433,7 +1433,7 @@ public struct ACM: AWSService {
     /// Updates certificate options. You can use this operation to change the domain validation method or specify whether to export your certificate. For more information, see Migrate from email to DNS validation and Certificate Manager Exportable Managed Certificates.
     @Sendable
     @inlinable
-    public func updateCertificateOptions(_ input: UpdateCertificateOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateCertificateOptions(_ input: UpdateCertificateOptionsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateCertificateOptions", 
             path: "/", 
@@ -1453,7 +1453,7 @@ public struct ACM: AWSService {
     public func updateCertificateOptions(
         certificateArn: String,
         options: CertificateOptions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateCertificateOptionsRequest(
             certificateArn: certificateArn, 
@@ -1484,7 +1484,7 @@ extension ACM {
     @inlinable
     public func listAcmeAccountsPaginator(
         _ input: ListAcmeAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAcmeAccountsRequest, ListAcmeAccountsResponse> {
         return .init(
             input: input,
@@ -1504,7 +1504,7 @@ extension ACM {
     public func listAcmeAccountsPaginator(
         acmeEndpointArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAcmeAccountsRequest, ListAcmeAccountsResponse> {
         let input = ListAcmeAccountsRequest(
             acmeEndpointArn: acmeEndpointArn, 
@@ -1521,7 +1521,7 @@ extension ACM {
     @inlinable
     public func listAcmeDomainValidationsPaginator(
         _ input: ListAcmeDomainValidationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAcmeDomainValidationsRequest, ListAcmeDomainValidationsResponse> {
         return .init(
             input: input,
@@ -1541,7 +1541,7 @@ extension ACM {
     public func listAcmeDomainValidationsPaginator(
         acmeEndpointArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAcmeDomainValidationsRequest, ListAcmeDomainValidationsResponse> {
         let input = ListAcmeDomainValidationsRequest(
             acmeEndpointArn: acmeEndpointArn, 
@@ -1558,7 +1558,7 @@ extension ACM {
     @inlinable
     public func listAcmeEndpointsPaginator(
         _ input: ListAcmeEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAcmeEndpointsRequest, ListAcmeEndpointsResponse> {
         return .init(
             input: input,
@@ -1576,7 +1576,7 @@ extension ACM {
     @inlinable
     public func listAcmeEndpointsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAcmeEndpointsRequest, ListAcmeEndpointsResponse> {
         let input = ListAcmeEndpointsRequest(
             maxResults: maxResults
@@ -1592,7 +1592,7 @@ extension ACM {
     @inlinable
     public func listAcmeExternalAccountBindingsPaginator(
         _ input: ListAcmeExternalAccountBindingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAcmeExternalAccountBindingsRequest, ListAcmeExternalAccountBindingsResponse> {
         return .init(
             input: input,
@@ -1612,7 +1612,7 @@ extension ACM {
     public func listAcmeExternalAccountBindingsPaginator(
         acmeEndpointArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAcmeExternalAccountBindingsRequest, ListAcmeExternalAccountBindingsResponse> {
         let input = ListAcmeExternalAccountBindingsRequest(
             acmeEndpointArn: acmeEndpointArn, 
@@ -1629,7 +1629,7 @@ extension ACM {
     @inlinable
     public func listCertificateDomainValidationsPaginator(
         _ input: ListCertificateDomainValidationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCertificateDomainValidationsRequest, ListCertificateDomainValidationsResponse> {
         return .init(
             input: input,
@@ -1649,7 +1649,7 @@ extension ACM {
     public func listCertificateDomainValidationsPaginator(
         certificateArn: String,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCertificateDomainValidationsRequest, ListCertificateDomainValidationsResponse> {
         let input = ListCertificateDomainValidationsRequest(
             certificateArn: certificateArn, 
@@ -1666,7 +1666,7 @@ extension ACM {
     @inlinable
     public func listCertificatesPaginator(
         _ input: ListCertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCertificatesRequest, ListCertificatesResponse> {
         return .init(
             input: input,
@@ -1694,7 +1694,7 @@ extension ACM {
         maxItems: Int? = nil,
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCertificatesRequest, ListCertificatesResponse> {
         let input = ListCertificatesRequest(
             certificateKeyPairOrigins: certificateKeyPairOrigins, 
@@ -1715,7 +1715,7 @@ extension ACM {
     @inlinable
     public func searchCertificatesPaginator(
         _ input: SearchCertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchCertificatesRequest, SearchCertificatesResponse> {
         return .init(
             input: input,
@@ -1739,7 +1739,7 @@ extension ACM {
         maxResults: Int? = nil,
         sortBy: SearchCertificatesSortBy? = nil,
         sortOrder: SearchCertificatesSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchCertificatesRequest, SearchCertificatesResponse> {
         let input = SearchCertificatesRequest(
             filterStatement: filterStatement, 
@@ -1846,7 +1846,7 @@ extension ACM {
     public func waitUntilAcmeDomainValidationDeleted(
         _ input: DescribeAcmeDomainValidationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAcmeDomainValidationRequest, _>(
             acceptors: [
@@ -1867,7 +1867,7 @@ extension ACM {
     @inlinable
     public func waitUntilAcmeDomainValidationDeleted(
         acmeDomainValidationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAcmeDomainValidationRequest(
             acmeDomainValidationArn: acmeDomainValidationArn
@@ -1884,7 +1884,7 @@ extension ACM {
     public func waitUntilAcmeDomainValidationValidated(
         _ input: DescribeAcmeDomainValidationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAcmeDomainValidationRequest, _>(
             acceptors: [
@@ -1906,7 +1906,7 @@ extension ACM {
     @inlinable
     public func waitUntilAcmeDomainValidationValidated(
         acmeDomainValidationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAcmeDomainValidationRequest(
             acmeDomainValidationArn: acmeDomainValidationArn
@@ -1923,7 +1923,7 @@ extension ACM {
     public func waitUntilAcmeEndpointActive(
         _ input: DescribeAcmeEndpointRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAcmeEndpointRequest, _>(
             acceptors: [
@@ -1945,7 +1945,7 @@ extension ACM {
     @inlinable
     public func waitUntilAcmeEndpointActive(
         acmeEndpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAcmeEndpointRequest(
             acmeEndpointArn: acmeEndpointArn
@@ -1962,7 +1962,7 @@ extension ACM {
     public func waitUntilAcmeEndpointDeleted(
         _ input: DescribeAcmeEndpointRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeAcmeEndpointRequest, _>(
             acceptors: [
@@ -1983,7 +1983,7 @@ extension ACM {
     @inlinable
     public func waitUntilAcmeEndpointDeleted(
         acmeEndpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeAcmeEndpointRequest(
             acmeEndpointArn: acmeEndpointArn
@@ -2000,7 +2000,7 @@ extension ACM {
     public func waitUntilCertificateValidated(
         _ input: DescribeCertificateRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeCertificateRequest, _>(
             acceptors: [
@@ -2022,7 +2022,7 @@ extension ACM {
     @inlinable
     public func waitUntilCertificateValidated(
         certificateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeCertificateRequest(
             certificateArn: certificateArn

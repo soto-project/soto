@@ -177,7 +177,7 @@ public struct LakeFormation: AWSService {
     /// Attaches one or more LF-tags to an existing resource.
     @Sendable
     @inlinable
-    public func addLFTagsToResource(_ input: AddLFTagsToResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddLFTagsToResourceResponse {
+    public func addLFTagsToResource(_ input: AddLFTagsToResourceRequest, logger: Logger = .current) async throws -> AddLFTagsToResourceResponse {
         try await self.client.execute(
             operation: "AddLFTagsToResource", 
             path: "/AddLFTagsToResource", 
@@ -199,7 +199,7 @@ public struct LakeFormation: AWSService {
         catalogId: String? = nil,
         lfTags: [LFTagPair],
         resource: Resource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddLFTagsToResourceResponse {
         let input = AddLFTagsToResourceRequest(
             catalogId: catalogId, 
@@ -212,7 +212,7 @@ public struct LakeFormation: AWSService {
     /// Allows a caller to assume an IAM role decorated as the SAML user specified in the SAML assertion included in the request. This decoration allows Lake Formation to enforce access policies against the SAML users and groups.  This API operation requires SAML federation setup in the caller’s account as it can only be called with valid SAML assertions. Lake Formation does not scope down the permission of the assumed role.  All permissions attached to the role via the SAML federation setup will be included in the role session.   This decorated role is expected to access data in Amazon S3 by getting temporary access from Lake Formation which is authorized via the virtual API GetDataAccess. Therefore, all SAML roles that can be assumed via AssumeDecoratedRoleWithSAML must at a minimum include lakeformation:GetDataAccess in their role policies. A typical IAM policy attached to such a role would include the following actions:    glue:*Database*   glue:*Table*   glue:*Partition*   glue:*UserDefinedFunction*   lakeformation:GetDataAccess
     @Sendable
     @inlinable
-    public func assumeDecoratedRoleWithSAML(_ input: AssumeDecoratedRoleWithSAMLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssumeDecoratedRoleWithSAMLResponse {
+    public func assumeDecoratedRoleWithSAML(_ input: AssumeDecoratedRoleWithSAMLRequest, logger: Logger = .current) async throws -> AssumeDecoratedRoleWithSAMLResponse {
         try await self.client.execute(
             operation: "AssumeDecoratedRoleWithSAML", 
             path: "/AssumeDecoratedRoleWithSAML", 
@@ -236,7 +236,7 @@ public struct LakeFormation: AWSService {
         principalArn: String,
         roleArn: String,
         samlAssertion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssumeDecoratedRoleWithSAMLResponse {
         let input = AssumeDecoratedRoleWithSAMLRequest(
             durationSeconds: durationSeconds, 
@@ -250,7 +250,7 @@ public struct LakeFormation: AWSService {
     /// Batch operation to grant permissions to the principal.
     @Sendable
     @inlinable
-    public func batchGrantPermissions(_ input: BatchGrantPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGrantPermissionsResponse {
+    public func batchGrantPermissions(_ input: BatchGrantPermissionsRequest, logger: Logger = .current) async throws -> BatchGrantPermissionsResponse {
         try await self.client.execute(
             operation: "BatchGrantPermissions", 
             path: "/BatchGrantPermissions", 
@@ -270,7 +270,7 @@ public struct LakeFormation: AWSService {
     public func batchGrantPermissions(
         catalogId: String? = nil,
         entries: [BatchPermissionsRequestEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGrantPermissionsResponse {
         let input = BatchGrantPermissionsRequest(
             catalogId: catalogId, 
@@ -282,7 +282,7 @@ public struct LakeFormation: AWSService {
     /// Batch operation to revoke permissions from the principal.
     @Sendable
     @inlinable
-    public func batchRevokePermissions(_ input: BatchRevokePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchRevokePermissionsResponse {
+    public func batchRevokePermissions(_ input: BatchRevokePermissionsRequest, logger: Logger = .current) async throws -> BatchRevokePermissionsResponse {
         try await self.client.execute(
             operation: "BatchRevokePermissions", 
             path: "/BatchRevokePermissions", 
@@ -302,7 +302,7 @@ public struct LakeFormation: AWSService {
     public func batchRevokePermissions(
         catalogId: String? = nil,
         entries: [BatchPermissionsRequestEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchRevokePermissionsResponse {
         let input = BatchRevokePermissionsRequest(
             catalogId: catalogId, 
@@ -314,7 +314,7 @@ public struct LakeFormation: AWSService {
     /// Attempts to cancel the specified transaction. Returns an exception if the transaction was previously committed.
     @Sendable
     @inlinable
-    public func cancelTransaction(_ input: CancelTransactionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelTransactionResponse {
+    public func cancelTransaction(_ input: CancelTransactionRequest, logger: Logger = .current) async throws -> CancelTransactionResponse {
         try await self.client.execute(
             operation: "CancelTransaction", 
             path: "/CancelTransaction", 
@@ -332,7 +332,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func cancelTransaction(
         transactionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelTransactionResponse {
         let input = CancelTransactionRequest(
             transactionId: transactionId
@@ -343,7 +343,7 @@ public struct LakeFormation: AWSService {
     /// Attempts to commit the specified transaction. Returns an exception if the transaction was previously aborted. This API action is idempotent if called multiple times for the same transaction.
     @Sendable
     @inlinable
-    public func commitTransaction(_ input: CommitTransactionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CommitTransactionResponse {
+    public func commitTransaction(_ input: CommitTransactionRequest, logger: Logger = .current) async throws -> CommitTransactionResponse {
         try await self.client.execute(
             operation: "CommitTransaction", 
             path: "/CommitTransaction", 
@@ -361,7 +361,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func commitTransaction(
         transactionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CommitTransactionResponse {
         let input = CommitTransactionRequest(
             transactionId: transactionId
@@ -372,7 +372,7 @@ public struct LakeFormation: AWSService {
     /// Creates a data cell filter to allow one to grant access to certain columns on certain rows.
     @Sendable
     @inlinable
-    public func createDataCellsFilter(_ input: CreateDataCellsFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataCellsFilterResponse {
+    public func createDataCellsFilter(_ input: CreateDataCellsFilterRequest, logger: Logger = .current) async throws -> CreateDataCellsFilterResponse {
         try await self.client.execute(
             operation: "CreateDataCellsFilter", 
             path: "/CreateDataCellsFilter", 
@@ -390,7 +390,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func createDataCellsFilter(
         tableData: DataCellsFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataCellsFilterResponse {
         let input = CreateDataCellsFilterRequest(
             tableData: tableData
@@ -401,7 +401,7 @@ public struct LakeFormation: AWSService {
     /// Creates an LF-tag with the specified name and values.
     @Sendable
     @inlinable
-    public func createLFTag(_ input: CreateLFTagRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLFTagResponse {
+    public func createLFTag(_ input: CreateLFTagRequest, logger: Logger = .current) async throws -> CreateLFTagResponse {
         try await self.client.execute(
             operation: "CreateLFTag", 
             path: "/CreateLFTag", 
@@ -423,7 +423,7 @@ public struct LakeFormation: AWSService {
         catalogId: String? = nil,
         tagKey: String,
         tagValues: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLFTagResponse {
         let input = CreateLFTagRequest(
             catalogId: catalogId, 
@@ -436,7 +436,7 @@ public struct LakeFormation: AWSService {
     /// Creates a new LF-Tag expression with the provided name, description, catalog ID, and expression body. This call fails if a LF-Tag expression with the same name already exists in the caller’s account or if the underlying LF-Tags don't exist. To call this API operation, caller needs the following Lake Formation permissions:  CREATE_LF_TAG_EXPRESSION on the root catalog resource.  GRANT_WITH_LF_TAG_EXPRESSION on all underlying LF-Tag key:value pairs included in the expression.
     @Sendable
     @inlinable
-    public func createLFTagExpression(_ input: CreateLFTagExpressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLFTagExpressionResponse {
+    public func createLFTagExpression(_ input: CreateLFTagExpressionRequest, logger: Logger = .current) async throws -> CreateLFTagExpressionResponse {
         try await self.client.execute(
             operation: "CreateLFTagExpression", 
             path: "/CreateLFTagExpression", 
@@ -460,7 +460,7 @@ public struct LakeFormation: AWSService {
         description: String? = nil,
         expression: [LFTag],
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLFTagExpressionResponse {
         let input = CreateLFTagExpressionRequest(
             catalogId: catalogId, 
@@ -474,7 +474,7 @@ public struct LakeFormation: AWSService {
     /// Creates an IAM Identity Center connection with Lake Formation to allow IAM Identity Center users and groups to access Data Catalog resources.
     @Sendable
     @inlinable
-    public func createLakeFormationIdentityCenterConfiguration(_ input: CreateLakeFormationIdentityCenterConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLakeFormationIdentityCenterConfigurationResponse {
+    public func createLakeFormationIdentityCenterConfiguration(_ input: CreateLakeFormationIdentityCenterConfigurationRequest, logger: Logger = .current) async throws -> CreateLakeFormationIdentityCenterConfigurationResponse {
         try await self.client.execute(
             operation: "CreateLakeFormationIdentityCenterConfiguration", 
             path: "/CreateLakeFormationIdentityCenterConfiguration", 
@@ -500,7 +500,7 @@ public struct LakeFormation: AWSService {
         instanceArn: String? = nil,
         serviceIntegrations: [ServiceIntegrationUnion]? = nil,
         shareRecipients: [DataLakePrincipal]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLakeFormationIdentityCenterConfigurationResponse {
         let input = CreateLakeFormationIdentityCenterConfigurationRequest(
             catalogId: catalogId, 
@@ -515,7 +515,7 @@ public struct LakeFormation: AWSService {
     /// Enforce Lake Formation permissions for the given databases, tables, and principals.
     @Sendable
     @inlinable
-    public func createLakeFormationOptIn(_ input: CreateLakeFormationOptInRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLakeFormationOptInResponse {
+    public func createLakeFormationOptIn(_ input: CreateLakeFormationOptInRequest, logger: Logger = .current) async throws -> CreateLakeFormationOptInResponse {
         try await self.client.execute(
             operation: "CreateLakeFormationOptIn", 
             path: "/CreateLakeFormationOptIn", 
@@ -537,7 +537,7 @@ public struct LakeFormation: AWSService {
         condition: Condition? = nil,
         principal: DataLakePrincipal,
         resource: Resource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLakeFormationOptInResponse {
         let input = CreateLakeFormationOptInRequest(
             condition: condition, 
@@ -550,7 +550,7 @@ public struct LakeFormation: AWSService {
     /// Deletes a data cell filter.
     @Sendable
     @inlinable
-    public func deleteDataCellsFilter(_ input: DeleteDataCellsFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataCellsFilterResponse {
+    public func deleteDataCellsFilter(_ input: DeleteDataCellsFilterRequest, logger: Logger = .current) async throws -> DeleteDataCellsFilterResponse {
         try await self.client.execute(
             operation: "DeleteDataCellsFilter", 
             path: "/DeleteDataCellsFilter", 
@@ -574,7 +574,7 @@ public struct LakeFormation: AWSService {
         name: String? = nil,
         tableCatalogId: String? = nil,
         tableName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataCellsFilterResponse {
         let input = DeleteDataCellsFilterRequest(
             databaseName: databaseName, 
@@ -588,7 +588,7 @@ public struct LakeFormation: AWSService {
     ///  Deletes an LF-tag by its key name. The operation fails if the specified tag key doesn't exist. When you delete an LF-Tag:    The associated LF-Tag policy becomes invalid.    Resources that had this tag assigned will no longer have the tag policy applied to them.
     @Sendable
     @inlinable
-    public func deleteLFTag(_ input: DeleteLFTagRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLFTagResponse {
+    public func deleteLFTag(_ input: DeleteLFTagRequest, logger: Logger = .current) async throws -> DeleteLFTagResponse {
         try await self.client.execute(
             operation: "DeleteLFTag", 
             path: "/DeleteLFTag", 
@@ -608,7 +608,7 @@ public struct LakeFormation: AWSService {
     public func deleteLFTag(
         catalogId: String? = nil,
         tagKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLFTagResponse {
         let input = DeleteLFTagRequest(
             catalogId: catalogId, 
@@ -620,7 +620,7 @@ public struct LakeFormation: AWSService {
     /// Deletes the LF-Tag expression. The caller must be a data lake admin or have DROP permissions on the LF-Tag expression. Deleting a LF-Tag expression will also delete all LFTagPolicy permissions referencing the LF-Tag expression.
     @Sendable
     @inlinable
-    public func deleteLFTagExpression(_ input: DeleteLFTagExpressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLFTagExpressionResponse {
+    public func deleteLFTagExpression(_ input: DeleteLFTagExpressionRequest, logger: Logger = .current) async throws -> DeleteLFTagExpressionResponse {
         try await self.client.execute(
             operation: "DeleteLFTagExpression", 
             path: "/DeleteLFTagExpression", 
@@ -640,7 +640,7 @@ public struct LakeFormation: AWSService {
     public func deleteLFTagExpression(
         catalogId: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLFTagExpressionResponse {
         let input = DeleteLFTagExpressionRequest(
             catalogId: catalogId, 
@@ -652,7 +652,7 @@ public struct LakeFormation: AWSService {
     /// Deletes an IAM Identity Center connection with Lake Formation.
     @Sendable
     @inlinable
-    public func deleteLakeFormationIdentityCenterConfiguration(_ input: DeleteLakeFormationIdentityCenterConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLakeFormationIdentityCenterConfigurationResponse {
+    public func deleteLakeFormationIdentityCenterConfiguration(_ input: DeleteLakeFormationIdentityCenterConfigurationRequest, logger: Logger = .current) async throws -> DeleteLakeFormationIdentityCenterConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteLakeFormationIdentityCenterConfiguration", 
             path: "/DeleteLakeFormationIdentityCenterConfiguration", 
@@ -670,7 +670,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func deleteLakeFormationIdentityCenterConfiguration(
         catalogId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLakeFormationIdentityCenterConfigurationResponse {
         let input = DeleteLakeFormationIdentityCenterConfigurationRequest(
             catalogId: catalogId
@@ -681,7 +681,7 @@ public struct LakeFormation: AWSService {
     /// Remove the Lake Formation permissions enforcement of the given databases, tables, and principals.
     @Sendable
     @inlinable
-    public func deleteLakeFormationOptIn(_ input: DeleteLakeFormationOptInRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLakeFormationOptInResponse {
+    public func deleteLakeFormationOptIn(_ input: DeleteLakeFormationOptInRequest, logger: Logger = .current) async throws -> DeleteLakeFormationOptInResponse {
         try await self.client.execute(
             operation: "DeleteLakeFormationOptIn", 
             path: "/DeleteLakeFormationOptIn", 
@@ -703,7 +703,7 @@ public struct LakeFormation: AWSService {
         condition: Condition? = nil,
         principal: DataLakePrincipal,
         resource: Resource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLakeFormationOptInResponse {
         let input = DeleteLakeFormationOptInRequest(
             condition: condition, 
@@ -716,7 +716,7 @@ public struct LakeFormation: AWSService {
     /// For a specific governed table, provides a list of Amazon S3 objects that will be written during the current transaction and that can be automatically deleted if the transaction is canceled. Without this call, no Amazon S3 objects are automatically deleted when a transaction cancels.   The Glue ETL library function write_dynamic_frame.from_catalog() includes an option to automatically  call DeleteObjectsOnCancel before writes. For more information, see  Rolling Back Amazon S3 Writes.
     @Sendable
     @inlinable
-    public func deleteObjectsOnCancel(_ input: DeleteObjectsOnCancelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteObjectsOnCancelResponse {
+    public func deleteObjectsOnCancel(_ input: DeleteObjectsOnCancelRequest, logger: Logger = .current) async throws -> DeleteObjectsOnCancelResponse {
         try await self.client.execute(
             operation: "DeleteObjectsOnCancel", 
             path: "/DeleteObjectsOnCancel", 
@@ -742,7 +742,7 @@ public struct LakeFormation: AWSService {
         objects: [VirtualObject],
         tableName: String,
         transactionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteObjectsOnCancelResponse {
         let input = DeleteObjectsOnCancelRequest(
             catalogId: catalogId, 
@@ -757,7 +757,7 @@ public struct LakeFormation: AWSService {
     /// Deregisters the resource as managed by the Data Catalog. When you deregister a path, Lake Formation removes the path from the inline policy attached to your service-linked role.
     @Sendable
     @inlinable
-    public func deregisterResource(_ input: DeregisterResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterResourceResponse {
+    public func deregisterResource(_ input: DeregisterResourceRequest, logger: Logger = .current) async throws -> DeregisterResourceResponse {
         try await self.client.execute(
             operation: "DeregisterResource", 
             path: "/DeregisterResource", 
@@ -775,7 +775,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func deregisterResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterResourceResponse {
         let input = DeregisterResourceRequest(
             resourceArn: resourceArn
@@ -786,7 +786,7 @@ public struct LakeFormation: AWSService {
     /// Retrieves the instance ARN and application ARN for the connection.
     @Sendable
     @inlinable
-    public func describeLakeFormationIdentityCenterConfiguration(_ input: DescribeLakeFormationIdentityCenterConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLakeFormationIdentityCenterConfigurationResponse {
+    public func describeLakeFormationIdentityCenterConfiguration(_ input: DescribeLakeFormationIdentityCenterConfigurationRequest, logger: Logger = .current) async throws -> DescribeLakeFormationIdentityCenterConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeLakeFormationIdentityCenterConfiguration", 
             path: "/DescribeLakeFormationIdentityCenterConfiguration", 
@@ -804,7 +804,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func describeLakeFormationIdentityCenterConfiguration(
         catalogId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLakeFormationIdentityCenterConfigurationResponse {
         let input = DescribeLakeFormationIdentityCenterConfigurationRequest(
             catalogId: catalogId
@@ -815,7 +815,7 @@ public struct LakeFormation: AWSService {
     /// Retrieves the current data access role for the given resource registered in Lake Formation.
     @Sendable
     @inlinable
-    public func describeResource(_ input: DescribeResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourceResponse {
+    public func describeResource(_ input: DescribeResourceRequest, logger: Logger = .current) async throws -> DescribeResourceResponse {
         try await self.client.execute(
             operation: "DescribeResource", 
             path: "/DescribeResource", 
@@ -833,7 +833,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func describeResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourceResponse {
         let input = DescribeResourceRequest(
             resourceArn: resourceArn
@@ -844,7 +844,7 @@ public struct LakeFormation: AWSService {
     /// Returns the details of a single transaction.
     @Sendable
     @inlinable
-    public func describeTransaction(_ input: DescribeTransactionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTransactionResponse {
+    public func describeTransaction(_ input: DescribeTransactionRequest, logger: Logger = .current) async throws -> DescribeTransactionResponse {
         try await self.client.execute(
             operation: "DescribeTransaction", 
             path: "/DescribeTransaction", 
@@ -862,7 +862,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func describeTransaction(
         transactionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTransactionResponse {
         let input = DescribeTransactionRequest(
             transactionId: transactionId
@@ -873,7 +873,7 @@ public struct LakeFormation: AWSService {
     /// Indicates to the service that the specified transaction is still active and should not be treated as idle and aborted. Write transactions that remain idle for a long period are automatically aborted unless explicitly extended.
     @Sendable
     @inlinable
-    public func extendTransaction(_ input: ExtendTransactionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExtendTransactionResponse {
+    public func extendTransaction(_ input: ExtendTransactionRequest, logger: Logger = .current) async throws -> ExtendTransactionResponse {
         try await self.client.execute(
             operation: "ExtendTransaction", 
             path: "/ExtendTransaction", 
@@ -891,7 +891,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func extendTransaction(
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExtendTransactionResponse {
         let input = ExtendTransactionRequest(
             transactionId: transactionId
@@ -902,7 +902,7 @@ public struct LakeFormation: AWSService {
     /// Returns a data cells filter.
     @Sendable
     @inlinable
-    public func getDataCellsFilter(_ input: GetDataCellsFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataCellsFilterResponse {
+    public func getDataCellsFilter(_ input: GetDataCellsFilterRequest, logger: Logger = .current) async throws -> GetDataCellsFilterResponse {
         try await self.client.execute(
             operation: "GetDataCellsFilter", 
             path: "/GetDataCellsFilter", 
@@ -926,7 +926,7 @@ public struct LakeFormation: AWSService {
         name: String,
         tableCatalogId: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataCellsFilterResponse {
         let input = GetDataCellsFilterRequest(
             databaseName: databaseName, 
@@ -940,7 +940,7 @@ public struct LakeFormation: AWSService {
     /// Returns the identity of the invoking principal.
     @Sendable
     @inlinable
-    public func getDataLakePrincipal(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataLakePrincipalResponse {
+    public func getDataLakePrincipal(logger: Logger = .current) async throws -> GetDataLakePrincipalResponse {
         try await self.client.execute(
             operation: "GetDataLakePrincipal", 
             path: "/GetDataLakePrincipal", 
@@ -953,7 +953,7 @@ public struct LakeFormation: AWSService {
     /// Retrieves the list of the data lake administrators of a Lake Formation-managed data lake.
     @Sendable
     @inlinable
-    public func getDataLakeSettings(_ input: GetDataLakeSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataLakeSettingsResponse {
+    public func getDataLakeSettings(_ input: GetDataLakeSettingsRequest, logger: Logger = .current) async throws -> GetDataLakeSettingsResponse {
         try await self.client.execute(
             operation: "GetDataLakeSettings", 
             path: "/GetDataLakeSettings", 
@@ -971,7 +971,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func getDataLakeSettings(
         catalogId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataLakeSettingsResponse {
         let input = GetDataLakeSettingsRequest(
             catalogId: catalogId
@@ -982,7 +982,7 @@ public struct LakeFormation: AWSService {
     /// Returns the Lake Formation permissions for a specified table or database resource located at a path in Amazon S3. GetEffectivePermissionsForPath will not return databases and tables if the catalog is encrypted.
     @Sendable
     @inlinable
-    public func getEffectivePermissionsForPath(_ input: GetEffectivePermissionsForPathRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEffectivePermissionsForPathResponse {
+    public func getEffectivePermissionsForPath(_ input: GetEffectivePermissionsForPathRequest, logger: Logger = .current) async throws -> GetEffectivePermissionsForPathResponse {
         try await self.client.execute(
             operation: "GetEffectivePermissionsForPath", 
             path: "/GetEffectivePermissionsForPath", 
@@ -1006,7 +1006,7 @@ public struct LakeFormation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEffectivePermissionsForPathResponse {
         let input = GetEffectivePermissionsForPathRequest(
             catalogId: catalogId, 
@@ -1020,7 +1020,7 @@ public struct LakeFormation: AWSService {
     /// Returns an LF-tag definition.
     @Sendable
     @inlinable
-    public func getLFTag(_ input: GetLFTagRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLFTagResponse {
+    public func getLFTag(_ input: GetLFTagRequest, logger: Logger = .current) async throws -> GetLFTagResponse {
         try await self.client.execute(
             operation: "GetLFTag", 
             path: "/GetLFTag", 
@@ -1040,7 +1040,7 @@ public struct LakeFormation: AWSService {
     public func getLFTag(
         catalogId: String? = nil,
         tagKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLFTagResponse {
         let input = GetLFTagRequest(
             catalogId: catalogId, 
@@ -1052,7 +1052,7 @@ public struct LakeFormation: AWSService {
     /// Returns the details about the LF-Tag expression. The caller must be a data lake admin or must have DESCRIBE permission on the LF-Tag expression resource.
     @Sendable
     @inlinable
-    public func getLFTagExpression(_ input: GetLFTagExpressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLFTagExpressionResponse {
+    public func getLFTagExpression(_ input: GetLFTagExpressionRequest, logger: Logger = .current) async throws -> GetLFTagExpressionResponse {
         try await self.client.execute(
             operation: "GetLFTagExpression", 
             path: "/GetLFTagExpression", 
@@ -1072,7 +1072,7 @@ public struct LakeFormation: AWSService {
     public func getLFTagExpression(
         catalogId: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLFTagExpressionResponse {
         let input = GetLFTagExpressionRequest(
             catalogId: catalogId, 
@@ -1084,7 +1084,7 @@ public struct LakeFormation: AWSService {
     /// Returns the state of a query previously submitted. Clients are expected to poll GetQueryState to monitor the current state of the planning before retrieving the work units. A query state is only visible to the principal that made the initial call to StartQueryPlanning.
     @Sendable
     @inlinable
-    public func getQueryState(_ input: GetQueryStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryStateResponse {
+    public func getQueryState(_ input: GetQueryStateRequest, logger: Logger = .current) async throws -> GetQueryStateResponse {
         try await self.client.execute(
             operation: "GetQueryState", 
             path: "/GetQueryState", 
@@ -1103,7 +1103,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func getQueryState(
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryStateResponse {
         let input = GetQueryStateRequest(
             queryId: queryId
@@ -1114,7 +1114,7 @@ public struct LakeFormation: AWSService {
     /// Retrieves statistics on the planning and execution of a query.
     @Sendable
     @inlinable
-    public func getQueryStatistics(_ input: GetQueryStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryStatisticsResponse {
+    public func getQueryStatistics(_ input: GetQueryStatisticsRequest, logger: Logger = .current) async throws -> GetQueryStatisticsResponse {
         try await self.client.execute(
             operation: "GetQueryStatistics", 
             path: "/GetQueryStatistics", 
@@ -1133,7 +1133,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func getQueryStatistics(
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryStatisticsResponse {
         let input = GetQueryStatisticsRequest(
             queryId: queryId
@@ -1144,7 +1144,7 @@ public struct LakeFormation: AWSService {
     /// Returns the LF-tags applied to a resource.
     @Sendable
     @inlinable
-    public func getResourceLFTags(_ input: GetResourceLFTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceLFTagsResponse {
+    public func getResourceLFTags(_ input: GetResourceLFTagsRequest, logger: Logger = .current) async throws -> GetResourceLFTagsResponse {
         try await self.client.execute(
             operation: "GetResourceLFTags", 
             path: "/GetResourceLFTags", 
@@ -1166,7 +1166,7 @@ public struct LakeFormation: AWSService {
         catalogId: String? = nil,
         resource: Resource,
         showAssignedLFTags: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceLFTagsResponse {
         let input = GetResourceLFTagsRequest(
             catalogId: catalogId, 
@@ -1179,7 +1179,7 @@ public struct LakeFormation: AWSService {
     /// Returns the set of Amazon S3 objects that make up the specified governed table. A transaction ID or timestamp can be specified for time-travel queries.
     @Sendable
     @inlinable
-    public func getTableObjects(_ input: GetTableObjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableObjectsResponse {
+    public func getTableObjects(_ input: GetTableObjectsRequest, logger: Logger = .current) async throws -> GetTableObjectsResponse {
         try await self.client.execute(
             operation: "GetTableObjects", 
             path: "/GetTableObjects", 
@@ -1211,7 +1211,7 @@ public struct LakeFormation: AWSService {
         queryAsOfTime: Date? = nil,
         tableName: String,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableObjectsResponse {
         let input = GetTableObjectsRequest(
             catalogId: catalogId, 
@@ -1229,7 +1229,7 @@ public struct LakeFormation: AWSService {
     /// Allows a user or application in a secure environment to access data in a specific Amazon S3 location registered with Lake Formation by providing temporary scoped credentials that are limited to the requested data location and the caller's authorized access level.  GetDataAccess is logged in CloudTrail whenever a principal requests temporary data location credentials to access data in a data lake location that is registered with Lake Formation. The API operation returns an error in the following scenarios:   The data location is not registered with Lake Formation.    No Glue table is associated with the data location.   The caller doesn't have required permissions on the associated table. The caller must have SELECT or SUPER permissions on the associated table, and credential vending for full table access must be enabled in the data lake settings.  For more information, see Application integration for full table access.   The data location is in a different Amazon Web Services Region. Lake Formation doesn't support cross-Region access when vending credentials for a data location. Lake Formation only supports Amazon S3 paths registered within the same Region as the API call.
     @Sendable
     @inlinable
-    public func getTemporaryDataLocationCredentials(_ input: GetTemporaryDataLocationCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemporaryDataLocationCredentialsResponse {
+    public func getTemporaryDataLocationCredentials(_ input: GetTemporaryDataLocationCredentialsRequest, logger: Logger = .current) async throws -> GetTemporaryDataLocationCredentialsResponse {
         try await self.client.execute(
             operation: "GetTemporaryDataLocationCredentials", 
             path: "/GetTemporaryDataLocationCredentials", 
@@ -1253,7 +1253,7 @@ public struct LakeFormation: AWSService {
         credentialsScope: CredentialsScope? = nil,
         dataLocations: [String]? = nil,
         durationSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemporaryDataLocationCredentialsResponse {
         let input = GetTemporaryDataLocationCredentialsRequest(
             auditContext: auditContext, 
@@ -1267,7 +1267,7 @@ public struct LakeFormation: AWSService {
     /// This API is identical to GetTemporaryTableCredentials except that this is used when the target Data Catalog resource is of type Partition.  Lake Formation restricts the permission of the vended credentials with the same scope down policy which restricts access to a single Amazon S3 prefix.
     @Sendable
     @inlinable
-    public func getTemporaryGluePartitionCredentials(_ input: GetTemporaryGluePartitionCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemporaryGluePartitionCredentialsResponse {
+    public func getTemporaryGluePartitionCredentials(_ input: GetTemporaryGluePartitionCredentialsRequest, logger: Logger = .current) async throws -> GetTemporaryGluePartitionCredentialsResponse {
         try await self.client.execute(
             operation: "GetTemporaryGluePartitionCredentials", 
             path: "/GetTemporaryGluePartitionCredentials", 
@@ -1295,7 +1295,7 @@ public struct LakeFormation: AWSService {
         permissions: [Permission]? = nil,
         supportedPermissionTypes: [PermissionType]? = nil,
         tableArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemporaryGluePartitionCredentialsResponse {
         let input = GetTemporaryGluePartitionCredentialsRequest(
             auditContext: auditContext, 
@@ -1311,7 +1311,7 @@ public struct LakeFormation: AWSService {
     /// Allows a caller in a secure environment to assume a role with permission to access Amazon S3. In order to vend such credentials, Lake Formation assumes the role associated with a registered location, for example an Amazon S3 bucket, with a scope down policy which restricts the access to a single prefix. To call this API, the role that the service assumes must have lakeformation:GetDataAccess permission on the resource.
     @Sendable
     @inlinable
-    public func getTemporaryGlueTableCredentials(_ input: GetTemporaryGlueTableCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemporaryGlueTableCredentialsResponse {
+    public func getTemporaryGlueTableCredentials(_ input: GetTemporaryGlueTableCredentialsRequest, logger: Logger = .current) async throws -> GetTemporaryGlueTableCredentialsResponse {
         try await self.client.execute(
             operation: "GetTemporaryGlueTableCredentials", 
             path: "/GetTemporaryGlueTableCredentials", 
@@ -1341,7 +1341,7 @@ public struct LakeFormation: AWSService {
         s3Path: String? = nil,
         supportedPermissionTypes: [PermissionType]? = nil,
         tableArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemporaryGlueTableCredentialsResponse {
         let input = GetTemporaryGlueTableCredentialsRequest(
             auditContext: auditContext, 
@@ -1358,7 +1358,7 @@ public struct LakeFormation: AWSService {
     /// Returns the work units resulting from the query. Work units can be executed in any order and in parallel.
     @Sendable
     @inlinable
-    public func getWorkUnitResults(_ input: GetWorkUnitResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkUnitResultsResponse {
+    public func getWorkUnitResults(_ input: GetWorkUnitResultsRequest, logger: Logger = .current) async throws -> GetWorkUnitResultsResponse {
         try await self.client.execute(
             operation: "GetWorkUnitResults", 
             path: "/GetWorkUnitResults", 
@@ -1381,7 +1381,7 @@ public struct LakeFormation: AWSService {
         queryId: String,
         workUnitId: Int64 = 0,
         workUnitToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkUnitResultsResponse {
         let input = GetWorkUnitResultsRequest(
             queryId: queryId, 
@@ -1394,7 +1394,7 @@ public struct LakeFormation: AWSService {
     /// Retrieves the work units generated by the StartQueryPlanning operation.
     @Sendable
     @inlinable
-    public func getWorkUnits(_ input: GetWorkUnitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkUnitsResponse {
+    public func getWorkUnits(_ input: GetWorkUnitsRequest, logger: Logger = .current) async throws -> GetWorkUnitsResponse {
         try await self.client.execute(
             operation: "GetWorkUnits", 
             path: "/GetWorkUnits", 
@@ -1417,7 +1417,7 @@ public struct LakeFormation: AWSService {
         nextToken: String? = nil,
         pageSize: Int? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkUnitsResponse {
         let input = GetWorkUnitsRequest(
             nextToken: nextToken, 
@@ -1430,7 +1430,7 @@ public struct LakeFormation: AWSService {
     /// Grants permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. For information about permissions, see Security and Access Control to Metadata and Data.
     @Sendable
     @inlinable
-    public func grantPermissions(_ input: GrantPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GrantPermissionsResponse {
+    public func grantPermissions(_ input: GrantPermissionsRequest, logger: Logger = .current) async throws -> GrantPermissionsResponse {
         try await self.client.execute(
             operation: "GrantPermissions", 
             path: "/GrantPermissions", 
@@ -1458,7 +1458,7 @@ public struct LakeFormation: AWSService {
         permissionsWithGrantOption: [Permission]? = nil,
         principal: DataLakePrincipal,
         resource: Resource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GrantPermissionsResponse {
         let input = GrantPermissionsRequest(
             catalogId: catalogId, 
@@ -1474,7 +1474,7 @@ public struct LakeFormation: AWSService {
     /// Lists all the data cell filters on a table.
     @Sendable
     @inlinable
-    public func listDataCellsFilter(_ input: ListDataCellsFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataCellsFilterResponse {
+    public func listDataCellsFilter(_ input: ListDataCellsFilterRequest, logger: Logger = .current) async throws -> ListDataCellsFilterResponse {
         try await self.client.execute(
             operation: "ListDataCellsFilter", 
             path: "/ListDataCellsFilter", 
@@ -1496,7 +1496,7 @@ public struct LakeFormation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         table: TableResource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataCellsFilterResponse {
         let input = ListDataCellsFilterRequest(
             maxResults: maxResults, 
@@ -1509,7 +1509,7 @@ public struct LakeFormation: AWSService {
     /// Returns the LF-Tag expressions in caller’s account filtered based on caller's permissions. Data Lake and read only admins implicitly can see all tag expressions in their account, else caller needs DESCRIBE permissions on tag expression.
     @Sendable
     @inlinable
-    public func listLFTagExpressions(_ input: ListLFTagExpressionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLFTagExpressionsResponse {
+    public func listLFTagExpressions(_ input: ListLFTagExpressionsRequest, logger: Logger = .current) async throws -> ListLFTagExpressionsResponse {
         try await self.client.execute(
             operation: "ListLFTagExpressions", 
             path: "/ListLFTagExpressions", 
@@ -1531,7 +1531,7 @@ public struct LakeFormation: AWSService {
         catalogId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLFTagExpressionsResponse {
         let input = ListLFTagExpressionsRequest(
             catalogId: catalogId, 
@@ -1544,7 +1544,7 @@ public struct LakeFormation: AWSService {
     /// Lists LF-tags that the requester has permission to view.
     @Sendable
     @inlinable
-    public func listLFTags(_ input: ListLFTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLFTagsResponse {
+    public func listLFTags(_ input: ListLFTagsRequest, logger: Logger = .current) async throws -> ListLFTagsResponse {
         try await self.client.execute(
             operation: "ListLFTags", 
             path: "/ListLFTags", 
@@ -1568,7 +1568,7 @@ public struct LakeFormation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceShareType: ResourceShareType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLFTagsResponse {
         let input = ListLFTagsRequest(
             catalogId: catalogId, 
@@ -1582,7 +1582,7 @@ public struct LakeFormation: AWSService {
     /// Retrieve the current list of resources and principals that are opt in to enforce Lake Formation permissions.
     @Sendable
     @inlinable
-    public func listLakeFormationOptIns(_ input: ListLakeFormationOptInsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLakeFormationOptInsResponse {
+    public func listLakeFormationOptIns(_ input: ListLakeFormationOptInsRequest, logger: Logger = .current) async throws -> ListLakeFormationOptInsResponse {
         try await self.client.execute(
             operation: "ListLakeFormationOptIns", 
             path: "/ListLakeFormationOptIns", 
@@ -1606,7 +1606,7 @@ public struct LakeFormation: AWSService {
         nextToken: String? = nil,
         principal: DataLakePrincipal? = nil,
         resource: Resource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLakeFormationOptInsResponse {
         let input = ListLakeFormationOptInsRequest(
             maxResults: maxResults, 
@@ -1620,7 +1620,7 @@ public struct LakeFormation: AWSService {
     /// Returns a list of the principal permissions on the resource, filtered by the permissions of the caller. For example, if you are granted an ALTER permission, you are able to see only the principal permissions for ALTER. This operation returns only those permissions that have been explicitly granted. If both Principal and Resource parameters are provided, the response returns effective permissions rather than the explicitly granted permissions. For information about permissions, see Security and Access Control to Metadata and Data.
     @Sendable
     @inlinable
-    public func listPermissions(_ input: ListPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPermissionsResponse {
+    public func listPermissions(_ input: ListPermissionsRequest, logger: Logger = .current) async throws -> ListPermissionsResponse {
         try await self.client.execute(
             operation: "ListPermissions", 
             path: "/ListPermissions", 
@@ -1650,7 +1650,7 @@ public struct LakeFormation: AWSService {
         principal: DataLakePrincipal? = nil,
         resource: Resource? = nil,
         resourceType: DataLakeResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPermissionsResponse {
         let input = ListPermissionsRequest(
             catalogId: catalogId, 
@@ -1667,7 +1667,7 @@ public struct LakeFormation: AWSService {
     /// Lists the resources registered to be managed by the Data Catalog.
     @Sendable
     @inlinable
-    public func listResources(_ input: ListResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesResponse {
+    public func listResources(_ input: ListResourcesRequest, logger: Logger = .current) async throws -> ListResourcesResponse {
         try await self.client.execute(
             operation: "ListResources", 
             path: "/ListResources", 
@@ -1689,7 +1689,7 @@ public struct LakeFormation: AWSService {
         filterConditionList: [FilterCondition]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcesResponse {
         let input = ListResourcesRequest(
             filterConditionList: filterConditionList, 
@@ -1702,7 +1702,7 @@ public struct LakeFormation: AWSService {
     /// Returns the configuration of all storage optimizers associated with a specified table.
     @Sendable
     @inlinable
-    public func listTableStorageOptimizers(_ input: ListTableStorageOptimizersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTableStorageOptimizersResponse {
+    public func listTableStorageOptimizers(_ input: ListTableStorageOptimizersRequest, logger: Logger = .current) async throws -> ListTableStorageOptimizersResponse {
         try await self.client.execute(
             operation: "ListTableStorageOptimizers", 
             path: "/ListTableStorageOptimizers", 
@@ -1730,7 +1730,7 @@ public struct LakeFormation: AWSService {
         nextToken: String? = nil,
         storageOptimizerType: OptimizerType? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTableStorageOptimizersResponse {
         let input = ListTableStorageOptimizersRequest(
             catalogId: catalogId, 
@@ -1746,7 +1746,7 @@ public struct LakeFormation: AWSService {
     /// Returns metadata about transactions and their status. To prevent the response from growing indefinitely, only uncommitted transactions and those available for time-travel queries are returned. This operation can help you identify uncommitted transactions or to get information about transactions.
     @Sendable
     @inlinable
-    public func listTransactions(_ input: ListTransactionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTransactionsResponse {
+    public func listTransactions(_ input: ListTransactionsRequest, logger: Logger = .current) async throws -> ListTransactionsResponse {
         try await self.client.execute(
             operation: "ListTransactions", 
             path: "/ListTransactions", 
@@ -1770,7 +1770,7 @@ public struct LakeFormation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         statusFilter: TransactionStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTransactionsResponse {
         let input = ListTransactionsRequest(
             catalogId: catalogId, 
@@ -1784,7 +1784,7 @@ public struct LakeFormation: AWSService {
     /// Sets the list of data lake administrators who have admin privileges on all resources managed by Lake Formation. For more information on admin privileges, see Granting Lake Formation Permissions. This API replaces the current list of data lake admins with the new list being passed. To add an admin, fetch the current list and add the new admin to that list and pass that list in this API.
     @Sendable
     @inlinable
-    public func putDataLakeSettings(_ input: PutDataLakeSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDataLakeSettingsResponse {
+    public func putDataLakeSettings(_ input: PutDataLakeSettingsRequest, logger: Logger = .current) async throws -> PutDataLakeSettingsResponse {
         try await self.client.execute(
             operation: "PutDataLakeSettings", 
             path: "/PutDataLakeSettings", 
@@ -1804,7 +1804,7 @@ public struct LakeFormation: AWSService {
     public func putDataLakeSettings(
         catalogId: String? = nil,
         dataLakeSettings: DataLakeSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDataLakeSettingsResponse {
         let input = PutDataLakeSettingsRequest(
             catalogId: catalogId, 
@@ -1817,7 +1817,7 @@ public struct LakeFormation: AWSService {
     /// UseServiceLinkedRole = true  If UseServiceLinkedRole is not set to true, you must provide or set the RoleArn:  arn:aws:iam::12345:role/my-data-access-role
     @Sendable
     @inlinable
-    public func registerResource(_ input: RegisterResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterResourceResponse {
+    public func registerResource(_ input: RegisterResourceRequest, logger: Logger = .current) async throws -> RegisterResourceResponse {
         try await self.client.execute(
             operation: "RegisterResource", 
             path: "/RegisterResource", 
@@ -1848,7 +1848,7 @@ public struct LakeFormation: AWSService {
         useServiceLinkedRole: Bool? = nil,
         withFederation: Bool? = nil,
         withPrivilegedAccess: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterResourceResponse {
         let input = RegisterResourceRequest(
             expectedResourceOwnerAccount: expectedResourceOwnerAccount, 
@@ -1865,7 +1865,7 @@ public struct LakeFormation: AWSService {
     /// Removes an LF-tag from the resource. Only database, table, or tableWithColumns resource are allowed. To tag columns, use the column inclusion list in tableWithColumns to specify column input.
     @Sendable
     @inlinable
-    public func removeLFTagsFromResource(_ input: RemoveLFTagsFromResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveLFTagsFromResourceResponse {
+    public func removeLFTagsFromResource(_ input: RemoveLFTagsFromResourceRequest, logger: Logger = .current) async throws -> RemoveLFTagsFromResourceResponse {
         try await self.client.execute(
             operation: "RemoveLFTagsFromResource", 
             path: "/RemoveLFTagsFromResource", 
@@ -1887,7 +1887,7 @@ public struct LakeFormation: AWSService {
         catalogId: String? = nil,
         lfTags: [LFTagPair],
         resource: Resource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveLFTagsFromResourceResponse {
         let input = RemoveLFTagsFromResourceRequest(
             catalogId: catalogId, 
@@ -1900,7 +1900,7 @@ public struct LakeFormation: AWSService {
     /// Revokes permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3.
     @Sendable
     @inlinable
-    public func revokePermissions(_ input: RevokePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokePermissionsResponse {
+    public func revokePermissions(_ input: RevokePermissionsRequest, logger: Logger = .current) async throws -> RevokePermissionsResponse {
         try await self.client.execute(
             operation: "RevokePermissions", 
             path: "/RevokePermissions", 
@@ -1928,7 +1928,7 @@ public struct LakeFormation: AWSService {
         permissionsWithGrantOption: [Permission]? = nil,
         principal: DataLakePrincipal,
         resource: Resource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokePermissionsResponse {
         let input = RevokePermissionsRequest(
             catalogId: catalogId, 
@@ -1944,7 +1944,7 @@ public struct LakeFormation: AWSService {
     /// This operation allows a search on DATABASE resources by TagCondition. This operation is used by admins who want to grant user permissions on certain TagConditions. Before making a grant, the admin can use SearchDatabasesByTags to find all resources where the given TagConditions are valid to verify whether the returned resources can be shared.
     @Sendable
     @inlinable
-    public func searchDatabasesByLFTags(_ input: SearchDatabasesByLFTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchDatabasesByLFTagsResponse {
+    public func searchDatabasesByLFTags(_ input: SearchDatabasesByLFTagsRequest, logger: Logger = .current) async throws -> SearchDatabasesByLFTagsResponse {
         try await self.client.execute(
             operation: "SearchDatabasesByLFTags", 
             path: "/SearchDatabasesByLFTags", 
@@ -1968,7 +1968,7 @@ public struct LakeFormation: AWSService {
         expression: [LFTag],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchDatabasesByLFTagsResponse {
         let input = SearchDatabasesByLFTagsRequest(
             catalogId: catalogId, 
@@ -1982,7 +1982,7 @@ public struct LakeFormation: AWSService {
     /// This operation allows a search on TABLE resources by LFTags. This will be used by admins who want to grant user permissions on certain LF-tags. Before making a grant, the admin can use SearchTablesByLFTags to find all resources where the given LFTags are valid to verify whether the returned resources can be shared.
     @Sendable
     @inlinable
-    public func searchTablesByLFTags(_ input: SearchTablesByLFTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchTablesByLFTagsResponse {
+    public func searchTablesByLFTags(_ input: SearchTablesByLFTagsRequest, logger: Logger = .current) async throws -> SearchTablesByLFTagsResponse {
         try await self.client.execute(
             operation: "SearchTablesByLFTags", 
             path: "/SearchTablesByLFTags", 
@@ -2006,7 +2006,7 @@ public struct LakeFormation: AWSService {
         expression: [LFTag],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchTablesByLFTagsResponse {
         let input = SearchTablesByLFTagsRequest(
             catalogId: catalogId, 
@@ -2020,7 +2020,7 @@ public struct LakeFormation: AWSService {
     /// Submits a request to process a query statement. This operation generates work units that can be retrieved with the GetWorkUnits operation as soon as the query state is WORKUNITS_AVAILABLE or FINISHED.
     @Sendable
     @inlinable
-    public func startQueryPlanning(_ input: StartQueryPlanningRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQueryPlanningResponse {
+    public func startQueryPlanning(_ input: StartQueryPlanningRequest, logger: Logger = .current) async throws -> StartQueryPlanningResponse {
         try await self.client.execute(
             operation: "StartQueryPlanning", 
             path: "/StartQueryPlanning", 
@@ -2041,7 +2041,7 @@ public struct LakeFormation: AWSService {
     public func startQueryPlanning(
         queryPlanningContext: QueryPlanningContext,
         queryString: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQueryPlanningResponse {
         let input = StartQueryPlanningRequest(
             queryPlanningContext: queryPlanningContext, 
@@ -2053,7 +2053,7 @@ public struct LakeFormation: AWSService {
     /// Starts a new transaction and returns its transaction ID. Transaction IDs are opaque objects that you can use to identify a transaction.
     @Sendable
     @inlinable
-    public func startTransaction(_ input: StartTransactionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTransactionResponse {
+    public func startTransaction(_ input: StartTransactionRequest, logger: Logger = .current) async throws -> StartTransactionResponse {
         try await self.client.execute(
             operation: "StartTransaction", 
             path: "/StartTransaction", 
@@ -2071,7 +2071,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func startTransaction(
         transactionType: TransactionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTransactionResponse {
         let input = StartTransactionRequest(
             transactionType: transactionType
@@ -2082,7 +2082,7 @@ public struct LakeFormation: AWSService {
     /// Updates a data cell filter.
     @Sendable
     @inlinable
-    public func updateDataCellsFilter(_ input: UpdateDataCellsFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataCellsFilterResponse {
+    public func updateDataCellsFilter(_ input: UpdateDataCellsFilterRequest, logger: Logger = .current) async throws -> UpdateDataCellsFilterResponse {
         try await self.client.execute(
             operation: "UpdateDataCellsFilter", 
             path: "/UpdateDataCellsFilter", 
@@ -2100,7 +2100,7 @@ public struct LakeFormation: AWSService {
     @inlinable
     public func updateDataCellsFilter(
         tableData: DataCellsFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataCellsFilterResponse {
         let input = UpdateDataCellsFilterRequest(
             tableData: tableData
@@ -2111,7 +2111,7 @@ public struct LakeFormation: AWSService {
     /// Updates the list of possible values for the specified LF-tag key. If the LF-tag does not exist, the operation throws an EntityNotFoundException. The values in the delete key values will be deleted from list of possible values. If any value in the delete key values is attached to a resource, then API errors out with a 400 Exception - "Update not allowed". Untag the attribute before deleting the LF-tag key's value.
     @Sendable
     @inlinable
-    public func updateLFTag(_ input: UpdateLFTagRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLFTagResponse {
+    public func updateLFTag(_ input: UpdateLFTagRequest, logger: Logger = .current) async throws -> UpdateLFTagResponse {
         try await self.client.execute(
             operation: "UpdateLFTag", 
             path: "/UpdateLFTag", 
@@ -2135,7 +2135,7 @@ public struct LakeFormation: AWSService {
         tagKey: String,
         tagValuesToAdd: [String]? = nil,
         tagValuesToDelete: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLFTagResponse {
         let input = UpdateLFTagRequest(
             catalogId: catalogId, 
@@ -2149,7 +2149,7 @@ public struct LakeFormation: AWSService {
     /// Updates the name of the LF-Tag expression to the new description and expression body provided. Updating a LF-Tag expression immediately changes the permission boundaries of all existing LFTagPolicy permission grants that reference the given LF-Tag expression.
     @Sendable
     @inlinable
-    public func updateLFTagExpression(_ input: UpdateLFTagExpressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLFTagExpressionResponse {
+    public func updateLFTagExpression(_ input: UpdateLFTagExpressionRequest, logger: Logger = .current) async throws -> UpdateLFTagExpressionResponse {
         try await self.client.execute(
             operation: "UpdateLFTagExpression", 
             path: "/UpdateLFTagExpression", 
@@ -2173,7 +2173,7 @@ public struct LakeFormation: AWSService {
         description: String? = nil,
         expression: [LFTag],
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLFTagExpressionResponse {
         let input = UpdateLFTagExpressionRequest(
             catalogId: catalogId, 
@@ -2187,7 +2187,7 @@ public struct LakeFormation: AWSService {
     /// Updates the IAM Identity Center connection parameters.
     @Sendable
     @inlinable
-    public func updateLakeFormationIdentityCenterConfiguration(_ input: UpdateLakeFormationIdentityCenterConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLakeFormationIdentityCenterConfigurationResponse {
+    public func updateLakeFormationIdentityCenterConfiguration(_ input: UpdateLakeFormationIdentityCenterConfigurationRequest, logger: Logger = .current) async throws -> UpdateLakeFormationIdentityCenterConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateLakeFormationIdentityCenterConfiguration", 
             path: "/UpdateLakeFormationIdentityCenterConfiguration", 
@@ -2213,7 +2213,7 @@ public struct LakeFormation: AWSService {
         externalFiltering: ExternalFilteringConfiguration? = nil,
         serviceIntegrations: [ServiceIntegrationUnion]? = nil,
         shareRecipients: [DataLakePrincipal]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLakeFormationIdentityCenterConfigurationResponse {
         let input = UpdateLakeFormationIdentityCenterConfigurationRequest(
             applicationStatus: applicationStatus, 
@@ -2228,7 +2228,7 @@ public struct LakeFormation: AWSService {
     /// Updates the data access role used for vending access to the given (registered) resource in Lake Formation.
     @Sendable
     @inlinable
-    public func updateResource(_ input: UpdateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceResponse {
+    public func updateResource(_ input: UpdateResourceRequest, logger: Logger = .current) async throws -> UpdateResourceResponse {
         try await self.client.execute(
             operation: "UpdateResource", 
             path: "/UpdateResource", 
@@ -2254,7 +2254,7 @@ public struct LakeFormation: AWSService {
         resourceArn: String,
         roleArn: String,
         withFederation: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceResponse {
         let input = UpdateResourceRequest(
             expectedResourceOwnerAccount: expectedResourceOwnerAccount, 
@@ -2269,7 +2269,7 @@ public struct LakeFormation: AWSService {
     /// Updates the manifest of Amazon S3 objects that make up the specified governed table.
     @Sendable
     @inlinable
-    public func updateTableObjects(_ input: UpdateTableObjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTableObjectsResponse {
+    public func updateTableObjects(_ input: UpdateTableObjectsRequest, logger: Logger = .current) async throws -> UpdateTableObjectsResponse {
         try await self.client.execute(
             operation: "UpdateTableObjects", 
             path: "/UpdateTableObjects", 
@@ -2295,7 +2295,7 @@ public struct LakeFormation: AWSService {
         tableName: String,
         transactionId: String? = nil,
         writeOperations: [WriteOperation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTableObjectsResponse {
         let input = UpdateTableObjectsRequest(
             catalogId: catalogId, 
@@ -2310,7 +2310,7 @@ public struct LakeFormation: AWSService {
     /// Updates the configuration of the storage optimizers for a table.
     @Sendable
     @inlinable
-    public func updateTableStorageOptimizer(_ input: UpdateTableStorageOptimizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTableStorageOptimizerResponse {
+    public func updateTableStorageOptimizer(_ input: UpdateTableStorageOptimizerRequest, logger: Logger = .current) async throws -> UpdateTableStorageOptimizerResponse {
         try await self.client.execute(
             operation: "UpdateTableStorageOptimizer", 
             path: "/UpdateTableStorageOptimizer", 
@@ -2334,7 +2334,7 @@ public struct LakeFormation: AWSService {
         databaseName: String,
         storageOptimizerConfig: [OptimizerType: [String: String]],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTableStorageOptimizerResponse {
         let input = UpdateTableStorageOptimizerRequest(
             catalogId: catalogId, 
@@ -2367,7 +2367,7 @@ extension LakeFormation {
     @inlinable
     public func getEffectivePermissionsForPathPaginator(
         _ input: GetEffectivePermissionsForPathRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEffectivePermissionsForPathRequest, GetEffectivePermissionsForPathResponse> {
         return .init(
             input: input,
@@ -2389,7 +2389,7 @@ extension LakeFormation {
         catalogId: String? = nil,
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEffectivePermissionsForPathRequest, GetEffectivePermissionsForPathResponse> {
         let input = GetEffectivePermissionsForPathRequest(
             catalogId: catalogId, 
@@ -2407,7 +2407,7 @@ extension LakeFormation {
     @inlinable
     public func getTableObjectsPaginator(
         _ input: GetTableObjectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTableObjectsRequest, GetTableObjectsResponse> {
         return .init(
             input: input,
@@ -2437,7 +2437,7 @@ extension LakeFormation {
         queryAsOfTime: Date? = nil,
         tableName: String,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTableObjectsRequest, GetTableObjectsResponse> {
         let input = GetTableObjectsRequest(
             catalogId: catalogId, 
@@ -2459,7 +2459,7 @@ extension LakeFormation {
     @inlinable
     public func getWorkUnitsPaginator(
         _ input: GetWorkUnitsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetWorkUnitsRequest, GetWorkUnitsResponse> {
         return .init(
             input: input,
@@ -2479,7 +2479,7 @@ extension LakeFormation {
     public func getWorkUnitsPaginator(
         pageSize: Int? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetWorkUnitsRequest, GetWorkUnitsResponse> {
         let input = GetWorkUnitsRequest(
             pageSize: pageSize, 
@@ -2496,7 +2496,7 @@ extension LakeFormation {
     @inlinable
     public func listDataCellsFilterPaginator(
         _ input: ListDataCellsFilterRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataCellsFilterRequest, ListDataCellsFilterResponse> {
         return .init(
             input: input,
@@ -2516,7 +2516,7 @@ extension LakeFormation {
     public func listDataCellsFilterPaginator(
         maxResults: Int? = nil,
         table: TableResource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataCellsFilterRequest, ListDataCellsFilterResponse> {
         let input = ListDataCellsFilterRequest(
             maxResults: maxResults, 
@@ -2533,7 +2533,7 @@ extension LakeFormation {
     @inlinable
     public func listLFTagExpressionsPaginator(
         _ input: ListLFTagExpressionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLFTagExpressionsRequest, ListLFTagExpressionsResponse> {
         return .init(
             input: input,
@@ -2553,7 +2553,7 @@ extension LakeFormation {
     public func listLFTagExpressionsPaginator(
         catalogId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLFTagExpressionsRequest, ListLFTagExpressionsResponse> {
         let input = ListLFTagExpressionsRequest(
             catalogId: catalogId, 
@@ -2570,7 +2570,7 @@ extension LakeFormation {
     @inlinable
     public func listLFTagsPaginator(
         _ input: ListLFTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLFTagsRequest, ListLFTagsResponse> {
         return .init(
             input: input,
@@ -2592,7 +2592,7 @@ extension LakeFormation {
         catalogId: String? = nil,
         maxResults: Int? = nil,
         resourceShareType: ResourceShareType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLFTagsRequest, ListLFTagsResponse> {
         let input = ListLFTagsRequest(
             catalogId: catalogId, 
@@ -2610,7 +2610,7 @@ extension LakeFormation {
     @inlinable
     public func listLakeFormationOptInsPaginator(
         _ input: ListLakeFormationOptInsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLakeFormationOptInsRequest, ListLakeFormationOptInsResponse> {
         return .init(
             input: input,
@@ -2632,7 +2632,7 @@ extension LakeFormation {
         maxResults: Int? = nil,
         principal: DataLakePrincipal? = nil,
         resource: Resource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLakeFormationOptInsRequest, ListLakeFormationOptInsResponse> {
         let input = ListLakeFormationOptInsRequest(
             maxResults: maxResults, 
@@ -2650,7 +2650,7 @@ extension LakeFormation {
     @inlinable
     public func listPermissionsPaginator(
         _ input: ListPermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPermissionsRequest, ListPermissionsResponse> {
         return .init(
             input: input,
@@ -2678,7 +2678,7 @@ extension LakeFormation {
         principal: DataLakePrincipal? = nil,
         resource: Resource? = nil,
         resourceType: DataLakeResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPermissionsRequest, ListPermissionsResponse> {
         let input = ListPermissionsRequest(
             catalogId: catalogId, 
@@ -2699,7 +2699,7 @@ extension LakeFormation {
     @inlinable
     public func listResourcesPaginator(
         _ input: ListResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcesRequest, ListResourcesResponse> {
         return .init(
             input: input,
@@ -2719,7 +2719,7 @@ extension LakeFormation {
     public func listResourcesPaginator(
         filterConditionList: [FilterCondition]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcesRequest, ListResourcesResponse> {
         let input = ListResourcesRequest(
             filterConditionList: filterConditionList, 
@@ -2736,7 +2736,7 @@ extension LakeFormation {
     @inlinable
     public func listTableStorageOptimizersPaginator(
         _ input: ListTableStorageOptimizersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTableStorageOptimizersRequest, ListTableStorageOptimizersResponse> {
         return .init(
             input: input,
@@ -2762,7 +2762,7 @@ extension LakeFormation {
         maxResults: Int? = nil,
         storageOptimizerType: OptimizerType? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTableStorageOptimizersRequest, ListTableStorageOptimizersResponse> {
         let input = ListTableStorageOptimizersRequest(
             catalogId: catalogId, 
@@ -2782,7 +2782,7 @@ extension LakeFormation {
     @inlinable
     public func listTransactionsPaginator(
         _ input: ListTransactionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTransactionsRequest, ListTransactionsResponse> {
         return .init(
             input: input,
@@ -2804,7 +2804,7 @@ extension LakeFormation {
         catalogId: String? = nil,
         maxResults: Int? = nil,
         statusFilter: TransactionStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTransactionsRequest, ListTransactionsResponse> {
         let input = ListTransactionsRequest(
             catalogId: catalogId, 
@@ -2822,7 +2822,7 @@ extension LakeFormation {
     @inlinable
     public func searchDatabasesByLFTagsPaginator(
         _ input: SearchDatabasesByLFTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchDatabasesByLFTagsRequest, SearchDatabasesByLFTagsResponse> {
         return .init(
             input: input,
@@ -2844,7 +2844,7 @@ extension LakeFormation {
         catalogId: String? = nil,
         expression: [LFTag],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchDatabasesByLFTagsRequest, SearchDatabasesByLFTagsResponse> {
         let input = SearchDatabasesByLFTagsRequest(
             catalogId: catalogId, 
@@ -2862,7 +2862,7 @@ extension LakeFormation {
     @inlinable
     public func searchTablesByLFTagsPaginator(
         _ input: SearchTablesByLFTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchTablesByLFTagsRequest, SearchTablesByLFTagsResponse> {
         return .init(
             input: input,
@@ -2884,7 +2884,7 @@ extension LakeFormation {
         catalogId: String? = nil,
         expression: [LFTag],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchTablesByLFTagsRequest, SearchTablesByLFTagsResponse> {
         let input = SearchTablesByLFTagsRequest(
             catalogId: catalogId, 

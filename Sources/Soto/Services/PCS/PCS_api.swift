@@ -121,7 +121,7 @@ public struct PCS: AWSService {
     /// Creates a cluster in your account. PCS creates the cluster controller in a service-owned account. The cluster controller communicates with the cluster resources in your account. The subnets and security groups for the cluster must already exist before you use this API action.  It takes time for PCS to create the cluster. The cluster is in a Creating state until it is ready to use. There can only be 1 cluster in a Creating state per Amazon Web Services Region per Amazon Web Services account. CreateCluster fails with a ServiceQuotaExceededException if there is already a cluster in a Creating state.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResponse {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResponse {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/", 
@@ -151,7 +151,7 @@ public struct PCS: AWSService {
         size: Size,
         slurmConfiguration: ClusterSlurmConfigurationRequest? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResponse {
         let input = CreateClusterRequest(
             clientToken: clientToken, 
@@ -168,7 +168,7 @@ public struct PCS: AWSService {
     /// Creates a managed set of compute nodes. You associate a compute node group with a cluster through 1 or more PCS queues or as part of the login fleet. A compute node group includes the definition of the compute properties and lifecycle management. PCS uses the information you provide to this API action to launch compute nodes in your account. You can only specify subnets in the same Amazon VPC as your cluster. You receive billing charges for the compute nodes that PCS launches in your account. You must already have a launch template before you call this API. For more information, see Launch an instance from a launch template in the Amazon Elastic Compute Cloud User Guide for Linux Instances.
     @Sendable
     @inlinable
-    public func createComputeNodeGroup(_ input: CreateComputeNodeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComputeNodeGroupResponse {
+    public func createComputeNodeGroup(_ input: CreateComputeNodeGroupRequest, logger: Logger = .current) async throws -> CreateComputeNodeGroupResponse {
         try await self.client.execute(
             operation: "CreateComputeNodeGroup", 
             path: "/", 
@@ -212,7 +212,7 @@ public struct PCS: AWSService {
         spotOptions: SpotOptions? = nil,
         subnetIds: [String],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComputeNodeGroupResponse {
         let input = CreateComputeNodeGroupRequest(
             amiId: amiId, 
@@ -236,7 +236,7 @@ public struct PCS: AWSService {
     /// Creates a job queue. You must associate 1 or more compute node groups with the queue. You can associate 1 compute node group with multiple queues.
     @Sendable
     @inlinable
-    public func createQueue(_ input: CreateQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueueResponse {
+    public func createQueue(_ input: CreateQueueRequest, logger: Logger = .current) async throws -> CreateQueueResponse {
         try await self.client.execute(
             operation: "CreateQueue", 
             path: "/", 
@@ -264,7 +264,7 @@ public struct PCS: AWSService {
         queueName: String,
         slurmConfiguration: QueueSlurmConfigurationRequest? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueueResponse {
         let input = CreateQueueRequest(
             clientToken: clientToken, 
@@ -280,7 +280,7 @@ public struct PCS: AWSService {
     /// Deletes a cluster and all its linked resources. You must delete all queues and compute node groups associated with the cluster before you can delete the cluster.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResponse {
+    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = .current) async throws -> DeleteClusterResponse {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/", 
@@ -300,7 +300,7 @@ public struct PCS: AWSService {
     public func deleteCluster(
         clientToken: String? = DeleteClusterRequest.idempotencyToken(),
         clusterIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResponse {
         let input = DeleteClusterRequest(
             clientToken: clientToken, 
@@ -312,7 +312,7 @@ public struct PCS: AWSService {
     /// Deletes a compute node group. You must delete all queues associated with the compute node group first.
     @Sendable
     @inlinable
-    public func deleteComputeNodeGroup(_ input: DeleteComputeNodeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteComputeNodeGroupResponse {
+    public func deleteComputeNodeGroup(_ input: DeleteComputeNodeGroupRequest, logger: Logger = .current) async throws -> DeleteComputeNodeGroupResponse {
         try await self.client.execute(
             operation: "DeleteComputeNodeGroup", 
             path: "/", 
@@ -334,7 +334,7 @@ public struct PCS: AWSService {
         clientToken: String? = DeleteComputeNodeGroupRequest.idempotencyToken(),
         clusterIdentifier: String,
         computeNodeGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteComputeNodeGroupResponse {
         let input = DeleteComputeNodeGroupRequest(
             clientToken: clientToken, 
@@ -347,7 +347,7 @@ public struct PCS: AWSService {
     /// Deletes a job queue. If the compute node group associated with this queue isn't associated with any other queues, PCS terminates all the compute nodes for this queue.
     @Sendable
     @inlinable
-    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueueResponse {
+    public func deleteQueue(_ input: DeleteQueueRequest, logger: Logger = .current) async throws -> DeleteQueueResponse {
         try await self.client.execute(
             operation: "DeleteQueue", 
             path: "/", 
@@ -369,7 +369,7 @@ public struct PCS: AWSService {
         clientToken: String? = DeleteQueueRequest.idempotencyToken(),
         clusterIdentifier: String,
         queueIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueueResponse {
         let input = DeleteQueueRequest(
             clientToken: clientToken, 
@@ -382,7 +382,7 @@ public struct PCS: AWSService {
     /// Returns detailed information about a running cluster in your account. This API action provides networking information, endpoint information for communication with the scheduler, and provisioning status.
     @Sendable
     @inlinable
-    public func getCluster(_ input: GetClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClusterResponse {
+    public func getCluster(_ input: GetClusterRequest, logger: Logger = .current) async throws -> GetClusterResponse {
         try await self.client.execute(
             operation: "GetCluster", 
             path: "/", 
@@ -400,7 +400,7 @@ public struct PCS: AWSService {
     @inlinable
     public func getCluster(
         clusterIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClusterResponse {
         let input = GetClusterRequest(
             clusterIdentifier: clusterIdentifier
@@ -411,7 +411,7 @@ public struct PCS: AWSService {
     /// Returns detailed information about a compute node group. This API action provides networking information, EC2 instance type, compute node group status, and scheduler (such as Slurm) configuration.
     @Sendable
     @inlinable
-    public func getComputeNodeGroup(_ input: GetComputeNodeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComputeNodeGroupResponse {
+    public func getComputeNodeGroup(_ input: GetComputeNodeGroupRequest, logger: Logger = .current) async throws -> GetComputeNodeGroupResponse {
         try await self.client.execute(
             operation: "GetComputeNodeGroup", 
             path: "/", 
@@ -431,7 +431,7 @@ public struct PCS: AWSService {
     public func getComputeNodeGroup(
         clusterIdentifier: String,
         computeNodeGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComputeNodeGroupResponse {
         let input = GetComputeNodeGroupRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -443,7 +443,7 @@ public struct PCS: AWSService {
     /// Returns detailed information about a queue. The information includes the compute node groups that the queue uses to schedule jobs.
     @Sendable
     @inlinable
-    public func getQueue(_ input: GetQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueueResponse {
+    public func getQueue(_ input: GetQueueRequest, logger: Logger = .current) async throws -> GetQueueResponse {
         try await self.client.execute(
             operation: "GetQueue", 
             path: "/", 
@@ -463,7 +463,7 @@ public struct PCS: AWSService {
     public func getQueue(
         clusterIdentifier: String,
         queueIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueueResponse {
         let input = GetQueueRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -475,7 +475,7 @@ public struct PCS: AWSService {
     /// Returns a list of running clusters in your account.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersResponse {
+    public func listClusters(_ input: ListClustersRequest, logger: Logger = .current) async throws -> ListClustersResponse {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/", 
@@ -495,7 +495,7 @@ public struct PCS: AWSService {
     public func listClusters(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersResponse {
         let input = ListClustersRequest(
             maxResults: maxResults, 
@@ -507,7 +507,7 @@ public struct PCS: AWSService {
     /// Returns a list of all compute node groups associated with a cluster.
     @Sendable
     @inlinable
-    public func listComputeNodeGroups(_ input: ListComputeNodeGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComputeNodeGroupsResponse {
+    public func listComputeNodeGroups(_ input: ListComputeNodeGroupsRequest, logger: Logger = .current) async throws -> ListComputeNodeGroupsResponse {
         try await self.client.execute(
             operation: "ListComputeNodeGroups", 
             path: "/", 
@@ -529,7 +529,7 @@ public struct PCS: AWSService {
         clusterIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComputeNodeGroupsResponse {
         let input = ListComputeNodeGroupsRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -542,7 +542,7 @@ public struct PCS: AWSService {
     /// Returns a list of all queues associated with a cluster.
     @Sendable
     @inlinable
-    public func listQueues(_ input: ListQueuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueuesResponse {
+    public func listQueues(_ input: ListQueuesRequest, logger: Logger = .current) async throws -> ListQueuesResponse {
         try await self.client.execute(
             operation: "ListQueues", 
             path: "/", 
@@ -564,7 +564,7 @@ public struct PCS: AWSService {
         clusterIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueuesResponse {
         let input = ListQueuesRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -577,7 +577,7 @@ public struct PCS: AWSService {
     /// Returns a list of all tags on an PCS resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -595,7 +595,7 @@ public struct PCS: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -606,7 +606,7 @@ public struct PCS: AWSService {
     ///  This API action isn't intended for you to use.  PCS uses this API action to register the compute nodes it launches in your account.
     @Sendable
     @inlinable
-    public func registerComputeNodeGroupInstance(_ input: RegisterComputeNodeGroupInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterComputeNodeGroupInstanceResponse {
+    public func registerComputeNodeGroupInstance(_ input: RegisterComputeNodeGroupInstanceRequest, logger: Logger = .current) async throws -> RegisterComputeNodeGroupInstanceResponse {
         try await self.client.execute(
             operation: "RegisterComputeNodeGroupInstance", 
             path: "/", 
@@ -626,7 +626,7 @@ public struct PCS: AWSService {
     public func registerComputeNodeGroupInstance(
         bootstrapId: String,
         clusterIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterComputeNodeGroupInstanceResponse {
         let input = RegisterComputeNodeGroupInstanceRequest(
             bootstrapId: bootstrapId, 
@@ -638,7 +638,7 @@ public struct PCS: AWSService {
     /// Adds or edits tags on an PCS resource. Each tag consists of a tag key and a tag value. The tag key and tag value are case-sensitive strings. The tag value can be an empty (null) string. To add a tag, specify a new tag key and a tag value. To edit a tag, specify an existing tag key and a new tag value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -658,7 +658,7 @@ public struct PCS: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -670,7 +670,7 @@ public struct PCS: AWSService {
     /// Deletes tags from an PCS resource. To delete a tag, specify the tag key and the Amazon Resource Name (ARN) of the PCS resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -690,7 +690,7 @@ public struct PCS: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -702,7 +702,7 @@ public struct PCS: AWSService {
     /// Updates a cluster configuration. You can update the scheduler version, modify scheduler settings, and update accounting configuration for an existing cluster. For more information about updating the scheduler version, see Updating the scheduler version on a cluster in the PCS User Guide.   You can only update clusters that are in ACTIVE, UPDATE_FAILED, or SUSPENDED state. All associated resources (queues and compute node groups) must be in ACTIVE state before you can update the cluster.
     @Sendable
     @inlinable
-    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterResponse {
+    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = .current) async throws -> UpdateClusterResponse {
         try await self.client.execute(
             operation: "UpdateCluster", 
             path: "/", 
@@ -726,7 +726,7 @@ public struct PCS: AWSService {
         clusterIdentifier: String,
         scheduler: UpdateSchedulerRequest? = nil,
         slurmConfiguration: UpdateClusterSlurmConfigurationRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterResponse {
         let input = UpdateClusterRequest(
             clientToken: clientToken, 
@@ -740,7 +740,7 @@ public struct PCS: AWSService {
     /// Updates a compute node group. You can update many of the fields related to your compute node group including the configurations for networking, compute nodes, and settings specific to your scheduler (such as Slurm).
     @Sendable
     @inlinable
-    public func updateComputeNodeGroup(_ input: UpdateComputeNodeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateComputeNodeGroupResponse {
+    public func updateComputeNodeGroup(_ input: UpdateComputeNodeGroupRequest, logger: Logger = .current) async throws -> UpdateComputeNodeGroupResponse {
         try await self.client.execute(
             operation: "UpdateComputeNodeGroup", 
             path: "/", 
@@ -780,7 +780,7 @@ public struct PCS: AWSService {
         slurmConfiguration: UpdateComputeNodeGroupSlurmConfigurationRequest? = nil,
         spotOptions: SpotOptions? = nil,
         subnetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateComputeNodeGroupResponse {
         let input = UpdateComputeNodeGroupRequest(
             amiId: amiId, 
@@ -802,7 +802,7 @@ public struct PCS: AWSService {
     /// Updates the compute node group configuration of a queue. Use this API to change the compute node groups that the queue can send jobs to.
     @Sendable
     @inlinable
-    public func updateQueue(_ input: UpdateQueueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQueueResponse {
+    public func updateQueue(_ input: UpdateQueueRequest, logger: Logger = .current) async throws -> UpdateQueueResponse {
         try await self.client.execute(
             operation: "UpdateQueue", 
             path: "/", 
@@ -828,7 +828,7 @@ public struct PCS: AWSService {
         computeNodeGroupConfigurations: [ComputeNodeGroupConfiguration]? = nil,
         queueIdentifier: String,
         slurmConfiguration: UpdateQueueSlurmConfigurationRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQueueResponse {
         let input = UpdateQueueRequest(
             clientToken: clientToken, 
@@ -862,7 +862,7 @@ extension PCS {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         return .init(
             input: input,
@@ -880,7 +880,7 @@ extension PCS {
     @inlinable
     public func listClustersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         let input = ListClustersRequest(
             maxResults: maxResults
@@ -896,7 +896,7 @@ extension PCS {
     @inlinable
     public func listComputeNodeGroupsPaginator(
         _ input: ListComputeNodeGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComputeNodeGroupsRequest, ListComputeNodeGroupsResponse> {
         return .init(
             input: input,
@@ -916,7 +916,7 @@ extension PCS {
     public func listComputeNodeGroupsPaginator(
         clusterIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComputeNodeGroupsRequest, ListComputeNodeGroupsResponse> {
         let input = ListComputeNodeGroupsRequest(
             clusterIdentifier: clusterIdentifier, 
@@ -933,7 +933,7 @@ extension PCS {
     @inlinable
     public func listQueuesPaginator(
         _ input: ListQueuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResponse> {
         return .init(
             input: input,
@@ -953,7 +953,7 @@ extension PCS {
     public func listQueuesPaginator(
         clusterIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueuesRequest, ListQueuesResponse> {
         let input = ListQueuesRequest(
             clusterIdentifier: clusterIdentifier, 

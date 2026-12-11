@@ -159,7 +159,7 @@ public struct GlobalAccelerator: AWSService {
     /// 				AllowCustomRoutingTraffic operation.
     @Sendable
     @inlinable
-    public func addCustomRoutingEndpoints(_ input: AddCustomRoutingEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddCustomRoutingEndpointsResponse {
+    public func addCustomRoutingEndpoints(_ input: AddCustomRoutingEndpointsRequest, logger: Logger = .current) async throws -> AddCustomRoutingEndpointsResponse {
         try await self.client.execute(
             operation: "AddCustomRoutingEndpoints", 
             path: "/", 
@@ -186,7 +186,7 @@ public struct GlobalAccelerator: AWSService {
     public func addCustomRoutingEndpoints(
         endpointConfigurations: [CustomRoutingEndpointConfiguration],
         endpointGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddCustomRoutingEndpointsResponse {
         let input = AddCustomRoutingEndpointsRequest(
             endpointConfigurations: endpointConfigurations, 
@@ -207,7 +207,7 @@ public struct GlobalAccelerator: AWSService {
     /// 				Endpoints for standard accelerators in the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func addEndpoints(_ input: AddEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddEndpointsResponse {
+    public func addEndpoints(_ input: AddEndpointsRequest, logger: Logger = .current) async throws -> AddEndpointsResponse {
         try await self.client.execute(
             operation: "AddEndpoints", 
             path: "/", 
@@ -236,7 +236,7 @@ public struct GlobalAccelerator: AWSService {
     public func addEndpoints(
         endpointConfigurations: [EndpointConfiguration],
         endpointGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddEndpointsResponse {
         let input = AddEndpointsRequest(
             endpointConfigurations: endpointConfigurations, 
@@ -252,7 +252,7 @@ public struct GlobalAccelerator: AWSService {
     /// 		    IP addresses (BYOIP) in the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func advertiseByoipCidr(_ input: AdvertiseByoipCidrRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdvertiseByoipCidrResponse {
+    public func advertiseByoipCidr(_ input: AdvertiseByoipCidrRequest, logger: Logger = .current) async throws -> AdvertiseByoipCidrResponse {
         try await self.client.execute(
             operation: "AdvertiseByoipCidr", 
             path: "/", 
@@ -274,7 +274,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func advertiseByoipCidr(
         cidr: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdvertiseByoipCidrResponse {
         let input = AdvertiseByoipCidrRequest(
             cidr: cidr
@@ -289,7 +289,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			accelerator: the status changes from IN_PROGRESS to DEPLOYED.
     @Sendable
     @inlinable
-    public func allowCustomRoutingTraffic(_ input: AllowCustomRoutingTrafficRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func allowCustomRoutingTraffic(_ input: AllowCustomRoutingTrafficRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AllowCustomRoutingTraffic", 
             path: "/", 
@@ -319,7 +319,7 @@ public struct GlobalAccelerator: AWSService {
         destinationPorts: [Int]? = nil,
         endpointGroupArn: String,
         endpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AllowCustomRoutingTrafficRequest(
             allowAllTrafficToEndpoint: allowAllTrafficToEndpoint, 
@@ -337,7 +337,7 @@ public struct GlobalAccelerator: AWSService {
     /// 				on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func createAccelerator(_ input: CreateAcceleratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAcceleratorResponse {
+    public func createAccelerator(_ input: CreateAcceleratorRequest, logger: Logger = .current) async throws -> CreateAcceleratorResponse {
         try await self.client.execute(
             operation: "CreateAccelerator", 
             path: "/", 
@@ -368,7 +368,7 @@ public struct GlobalAccelerator: AWSService {
         ipAddressType: IpAddressType? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAcceleratorResponse {
         let input = CreateAcceleratorRequest(
             enabled: enabled, 
@@ -395,7 +395,7 @@ public struct GlobalAccelerator: AWSService {
     /// 				Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func createCrossAccountAttachment(_ input: CreateCrossAccountAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCrossAccountAttachmentResponse {
+    public func createCrossAccountAttachment(_ input: CreateCrossAccountAttachmentRequest, logger: Logger = .current) async throws -> CreateCrossAccountAttachmentResponse {
         try await self.client.execute(
             operation: "CreateCrossAccountAttachment", 
             path: "/", 
@@ -432,7 +432,7 @@ public struct GlobalAccelerator: AWSService {
         principals: [String]? = nil,
         resources: [Resource]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCrossAccountAttachmentResponse {
         let input = CreateCrossAccountAttachmentRequest(
             idempotencyToken: idempotencyToken, 
@@ -453,7 +453,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func createCustomRoutingAccelerator(_ input: CreateCustomRoutingAcceleratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomRoutingAcceleratorResponse {
+    public func createCustomRoutingAccelerator(_ input: CreateCustomRoutingAcceleratorRequest, logger: Logger = .current) async throws -> CreateCustomRoutingAcceleratorResponse {
         try await self.client.execute(
             operation: "CreateCustomRoutingAccelerator", 
             path: "/", 
@@ -487,7 +487,7 @@ public struct GlobalAccelerator: AWSService {
         ipAddressType: IpAddressType? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomRoutingAcceleratorResponse {
         let input = CreateCustomRoutingAcceleratorRequest(
             enabled: enabled, 
@@ -505,7 +505,7 @@ public struct GlobalAccelerator: AWSService {
     /// 		Region.
     @Sendable
     @inlinable
-    public func createCustomRoutingEndpointGroup(_ input: CreateCustomRoutingEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomRoutingEndpointGroupResponse {
+    public func createCustomRoutingEndpointGroup(_ input: CreateCustomRoutingEndpointGroupRequest, logger: Logger = .current) async throws -> CreateCustomRoutingEndpointGroupResponse {
         try await self.client.execute(
             operation: "CreateCustomRoutingEndpointGroup", 
             path: "/", 
@@ -531,7 +531,7 @@ public struct GlobalAccelerator: AWSService {
         endpointGroupRegion: String,
         idempotencyToken: String = CreateCustomRoutingEndpointGroupRequest.idempotencyToken(),
         listenerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomRoutingEndpointGroupResponse {
         let input = CreateCustomRoutingEndpointGroupRequest(
             destinationConfigurations: destinationConfigurations, 
@@ -546,7 +546,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			Connections arrive to assigned static IP addresses on the port range that you specify.
     @Sendable
     @inlinable
-    public func createCustomRoutingListener(_ input: CreateCustomRoutingListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomRoutingListenerResponse {
+    public func createCustomRoutingListener(_ input: CreateCustomRoutingListenerRequest, logger: Logger = .current) async throws -> CreateCustomRoutingListenerResponse {
         try await self.client.execute(
             operation: "CreateCustomRoutingListener", 
             path: "/", 
@@ -569,7 +569,7 @@ public struct GlobalAccelerator: AWSService {
         acceleratorArn: String,
         idempotencyToken: String = CreateCustomRoutingListenerRequest.idempotencyToken(),
         portRanges: [PortRange],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomRoutingListenerResponse {
         let input = CreateCustomRoutingListenerRequest(
             acceleratorArn: acceleratorArn, 
@@ -585,7 +585,7 @@ public struct GlobalAccelerator: AWSService {
     /// 					Endpoints for standard accelerators in the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func createEndpointGroup(_ input: CreateEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEndpointGroupResponse {
+    public func createEndpointGroup(_ input: CreateEndpointGroupRequest, logger: Logger = .current) async throws -> CreateEndpointGroupResponse {
         try await self.client.execute(
             operation: "CreateEndpointGroup", 
             path: "/", 
@@ -626,7 +626,7 @@ public struct GlobalAccelerator: AWSService {
         portOverrides: [PortOverride]? = nil,
         thresholdCount: Int? = nil,
         trafficDialPercentage: Float? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEndpointGroupResponse {
         let input = CreateEndpointGroupRequest(
             endpointConfigurations: endpointConfigurations, 
@@ -648,7 +648,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			IP addresses on a port, port range, or list of port ranges that you specify.
     @Sendable
     @inlinable
-    public func createListener(_ input: CreateListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateListenerResponse {
+    public func createListener(_ input: CreateListenerRequest, logger: Logger = .current) async throws -> CreateListenerResponse {
         try await self.client.execute(
             operation: "CreateListener", 
             path: "/", 
@@ -675,7 +675,7 @@ public struct GlobalAccelerator: AWSService {
         idempotencyToken: String = CreateListenerRequest.idempotencyToken(),
         portRanges: [PortRange],
         protocol: `Protocol`,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateListenerResponse {
         let input = CreateListenerRequest(
             acceleratorArn: acceleratorArn, 
@@ -699,7 +699,7 @@ public struct GlobalAccelerator: AWSService {
     /// 		    the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func deleteAccelerator(_ input: DeleteAcceleratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAccelerator(_ input: DeleteAcceleratorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAccelerator", 
             path: "/", 
@@ -726,7 +726,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func deleteAccelerator(
         acceleratorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAcceleratorRequest(
             acceleratorArn: acceleratorArn
@@ -741,7 +741,7 @@ public struct GlobalAccelerator: AWSService {
     /// 				Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func deleteCrossAccountAttachment(_ input: DeleteCrossAccountAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCrossAccountAttachment(_ input: DeleteCrossAccountAttachmentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCrossAccountAttachment", 
             path: "/", 
@@ -763,7 +763,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func deleteCrossAccountAttachment(
         attachmentArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCrossAccountAttachmentRequest(
             attachmentArn: attachmentArn
@@ -783,7 +783,7 @@ public struct GlobalAccelerator: AWSService {
     /// 		    the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func deleteCustomRoutingAccelerator(_ input: DeleteCustomRoutingAcceleratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCustomRoutingAccelerator(_ input: DeleteCustomRoutingAcceleratorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCustomRoutingAccelerator", 
             path: "/", 
@@ -810,7 +810,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func deleteCustomRoutingAccelerator(
         acceleratorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCustomRoutingAcceleratorRequest(
             acceleratorArn: acceleratorArn
@@ -821,7 +821,7 @@ public struct GlobalAccelerator: AWSService {
     /// Delete an endpoint group from a listener for a custom routing accelerator.
     @Sendable
     @inlinable
-    public func deleteCustomRoutingEndpointGroup(_ input: DeleteCustomRoutingEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCustomRoutingEndpointGroup(_ input: DeleteCustomRoutingEndpointGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCustomRoutingEndpointGroup", 
             path: "/", 
@@ -839,7 +839,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func deleteCustomRoutingEndpointGroup(
         endpointGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCustomRoutingEndpointGroupRequest(
             endpointGroupArn: endpointGroupArn
@@ -850,7 +850,7 @@ public struct GlobalAccelerator: AWSService {
     /// Delete a listener for a custom routing accelerator.
     @Sendable
     @inlinable
-    public func deleteCustomRoutingListener(_ input: DeleteCustomRoutingListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCustomRoutingListener(_ input: DeleteCustomRoutingListenerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCustomRoutingListener", 
             path: "/", 
@@ -868,7 +868,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func deleteCustomRoutingListener(
         listenerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCustomRoutingListenerRequest(
             listenerArn: listenerArn
@@ -879,7 +879,7 @@ public struct GlobalAccelerator: AWSService {
     /// Delete an endpoint group from a listener.
     @Sendable
     @inlinable
-    public func deleteEndpointGroup(_ input: DeleteEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEndpointGroup(_ input: DeleteEndpointGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEndpointGroup", 
             path: "/", 
@@ -897,7 +897,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func deleteEndpointGroup(
         endpointGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEndpointGroupRequest(
             endpointGroupArn: endpointGroupArn
@@ -908,7 +908,7 @@ public struct GlobalAccelerator: AWSService {
     /// Delete a listener from an accelerator.
     @Sendable
     @inlinable
-    public func deleteListener(_ input: DeleteListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteListener(_ input: DeleteListenerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteListener", 
             path: "/", 
@@ -926,7 +926,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func deleteListener(
         listenerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteListenerRequest(
             listenerArn: listenerArn
@@ -941,7 +941,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			accelerator: the status changes from IN_PROGRESS to DEPLOYED.
     @Sendable
     @inlinable
-    public func denyCustomRoutingTraffic(_ input: DenyCustomRoutingTrafficRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func denyCustomRoutingTraffic(_ input: DenyCustomRoutingTrafficRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DenyCustomRoutingTraffic", 
             path: "/", 
@@ -971,7 +971,7 @@ public struct GlobalAccelerator: AWSService {
         destinationPorts: [Int]? = nil,
         endpointGroupArn: String,
         endpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DenyCustomRoutingTrafficRequest(
             denyAllTrafficToEndpoint: denyAllTrafficToEndpoint, 
@@ -990,7 +990,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			your own IP addresses (BYOIP) in the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func deprovisionByoipCidr(_ input: DeprovisionByoipCidrRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeprovisionByoipCidrResponse {
+    public func deprovisionByoipCidr(_ input: DeprovisionByoipCidrRequest, logger: Logger = .current) async throws -> DeprovisionByoipCidrResponse {
         try await self.client.execute(
             operation: "DeprovisionByoipCidr", 
             path: "/", 
@@ -1012,7 +1012,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func deprovisionByoipCidr(
         cidr: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeprovisionByoipCidrResponse {
         let input = DeprovisionByoipCidrRequest(
             cidr: cidr
@@ -1023,7 +1023,7 @@ public struct GlobalAccelerator: AWSService {
     /// Describe an accelerator.
     @Sendable
     @inlinable
-    public func describeAccelerator(_ input: DescribeAcceleratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAcceleratorResponse {
+    public func describeAccelerator(_ input: DescribeAcceleratorRequest, logger: Logger = .current) async throws -> DescribeAcceleratorResponse {
         try await self.client.execute(
             operation: "DescribeAccelerator", 
             path: "/", 
@@ -1041,7 +1041,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func describeAccelerator(
         acceleratorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAcceleratorResponse {
         let input = DescribeAcceleratorRequest(
             acceleratorArn: acceleratorArn
@@ -1053,7 +1053,7 @@ public struct GlobalAccelerator: AWSService {
     ///
     @Sendable
     @inlinable
-    public func describeAcceleratorAttributes(_ input: DescribeAcceleratorAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAcceleratorAttributesResponse {
+    public func describeAcceleratorAttributes(_ input: DescribeAcceleratorAttributesRequest, logger: Logger = .current) async throws -> DescribeAcceleratorAttributesResponse {
         try await self.client.execute(
             operation: "DescribeAcceleratorAttributes", 
             path: "/", 
@@ -1072,7 +1072,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func describeAcceleratorAttributes(
         acceleratorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAcceleratorAttributesResponse {
         let input = DescribeAcceleratorAttributesRequest(
             acceleratorArn: acceleratorArn
@@ -1083,7 +1083,7 @@ public struct GlobalAccelerator: AWSService {
     /// Gets configuration information about a cross-account attachment.
     @Sendable
     @inlinable
-    public func describeCrossAccountAttachment(_ input: DescribeCrossAccountAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCrossAccountAttachmentResponse {
+    public func describeCrossAccountAttachment(_ input: DescribeCrossAccountAttachmentRequest, logger: Logger = .current) async throws -> DescribeCrossAccountAttachmentResponse {
         try await self.client.execute(
             operation: "DescribeCrossAccountAttachment", 
             path: "/", 
@@ -1101,7 +1101,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func describeCrossAccountAttachment(
         attachmentArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCrossAccountAttachmentResponse {
         let input = DescribeCrossAccountAttachmentRequest(
             attachmentArn: attachmentArn
@@ -1112,7 +1112,7 @@ public struct GlobalAccelerator: AWSService {
     /// Describe a custom routing accelerator.
     @Sendable
     @inlinable
-    public func describeCustomRoutingAccelerator(_ input: DescribeCustomRoutingAcceleratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomRoutingAcceleratorResponse {
+    public func describeCustomRoutingAccelerator(_ input: DescribeCustomRoutingAcceleratorRequest, logger: Logger = .current) async throws -> DescribeCustomRoutingAcceleratorResponse {
         try await self.client.execute(
             operation: "DescribeCustomRoutingAccelerator", 
             path: "/", 
@@ -1130,7 +1130,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func describeCustomRoutingAccelerator(
         acceleratorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomRoutingAcceleratorResponse {
         let input = DescribeCustomRoutingAcceleratorRequest(
             acceleratorArn: acceleratorArn
@@ -1141,7 +1141,7 @@ public struct GlobalAccelerator: AWSService {
     /// Describe the attributes of a custom routing accelerator.
     @Sendable
     @inlinable
-    public func describeCustomRoutingAcceleratorAttributes(_ input: DescribeCustomRoutingAcceleratorAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomRoutingAcceleratorAttributesResponse {
+    public func describeCustomRoutingAcceleratorAttributes(_ input: DescribeCustomRoutingAcceleratorAttributesRequest, logger: Logger = .current) async throws -> DescribeCustomRoutingAcceleratorAttributesResponse {
         try await self.client.execute(
             operation: "DescribeCustomRoutingAcceleratorAttributes", 
             path: "/", 
@@ -1159,7 +1159,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func describeCustomRoutingAcceleratorAttributes(
         acceleratorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomRoutingAcceleratorAttributesResponse {
         let input = DescribeCustomRoutingAcceleratorAttributesRequest(
             acceleratorArn: acceleratorArn
@@ -1170,7 +1170,7 @@ public struct GlobalAccelerator: AWSService {
     /// Describe an endpoint group for a custom routing accelerator.
     @Sendable
     @inlinable
-    public func describeCustomRoutingEndpointGroup(_ input: DescribeCustomRoutingEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomRoutingEndpointGroupResponse {
+    public func describeCustomRoutingEndpointGroup(_ input: DescribeCustomRoutingEndpointGroupRequest, logger: Logger = .current) async throws -> DescribeCustomRoutingEndpointGroupResponse {
         try await self.client.execute(
             operation: "DescribeCustomRoutingEndpointGroup", 
             path: "/", 
@@ -1188,7 +1188,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func describeCustomRoutingEndpointGroup(
         endpointGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomRoutingEndpointGroupResponse {
         let input = DescribeCustomRoutingEndpointGroupRequest(
             endpointGroupArn: endpointGroupArn
@@ -1199,7 +1199,7 @@ public struct GlobalAccelerator: AWSService {
     /// The description of a listener for a custom routing accelerator.
     @Sendable
     @inlinable
-    public func describeCustomRoutingListener(_ input: DescribeCustomRoutingListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomRoutingListenerResponse {
+    public func describeCustomRoutingListener(_ input: DescribeCustomRoutingListenerRequest, logger: Logger = .current) async throws -> DescribeCustomRoutingListenerResponse {
         try await self.client.execute(
             operation: "DescribeCustomRoutingListener", 
             path: "/", 
@@ -1217,7 +1217,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func describeCustomRoutingListener(
         listenerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomRoutingListenerResponse {
         let input = DescribeCustomRoutingListenerRequest(
             listenerArn: listenerArn
@@ -1228,7 +1228,7 @@ public struct GlobalAccelerator: AWSService {
     /// Describe an endpoint group.
     @Sendable
     @inlinable
-    public func describeEndpointGroup(_ input: DescribeEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointGroupResponse {
+    public func describeEndpointGroup(_ input: DescribeEndpointGroupRequest, logger: Logger = .current) async throws -> DescribeEndpointGroupResponse {
         try await self.client.execute(
             operation: "DescribeEndpointGroup", 
             path: "/", 
@@ -1246,7 +1246,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func describeEndpointGroup(
         endpointGroupArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEndpointGroupResponse {
         let input = DescribeEndpointGroupRequest(
             endpointGroupArn: endpointGroupArn
@@ -1257,7 +1257,7 @@ public struct GlobalAccelerator: AWSService {
     /// Describe a listener.
     @Sendable
     @inlinable
-    public func describeListener(_ input: DescribeListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeListenerResponse {
+    public func describeListener(_ input: DescribeListenerRequest, logger: Logger = .current) async throws -> DescribeListenerResponse {
         try await self.client.execute(
             operation: "DescribeListener", 
             path: "/", 
@@ -1275,7 +1275,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func describeListener(
         listenerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeListenerResponse {
         let input = DescribeListenerRequest(
             listenerArn: listenerArn
@@ -1286,7 +1286,7 @@ public struct GlobalAccelerator: AWSService {
     /// List the accelerators for an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listAccelerators(_ input: ListAcceleratorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAcceleratorsResponse {
+    public func listAccelerators(_ input: ListAcceleratorsRequest, logger: Logger = .current) async throws -> ListAcceleratorsResponse {
         try await self.client.execute(
             operation: "ListAccelerators", 
             path: "/", 
@@ -1306,7 +1306,7 @@ public struct GlobalAccelerator: AWSService {
     public func listAccelerators(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAcceleratorsResponse {
         let input = ListAcceleratorsRequest(
             maxResults: maxResults, 
@@ -1319,7 +1319,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			the current state and a history of state changes.
     @Sendable
     @inlinable
-    public func listByoipCidrs(_ input: ListByoipCidrsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListByoipCidrsResponse {
+    public func listByoipCidrs(_ input: ListByoipCidrsRequest, logger: Logger = .current) async throws -> ListByoipCidrsResponse {
         try await self.client.execute(
             operation: "ListByoipCidrs", 
             path: "/", 
@@ -1340,7 +1340,7 @@ public struct GlobalAccelerator: AWSService {
     public func listByoipCidrs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListByoipCidrsResponse {
         let input = ListByoipCidrsRequest(
             maxResults: maxResults, 
@@ -1352,7 +1352,7 @@ public struct GlobalAccelerator: AWSService {
     /// List the cross-account attachments that have been created in Global Accelerator.
     @Sendable
     @inlinable
-    public func listCrossAccountAttachments(_ input: ListCrossAccountAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCrossAccountAttachmentsResponse {
+    public func listCrossAccountAttachments(_ input: ListCrossAccountAttachmentsRequest, logger: Logger = .current) async throws -> ListCrossAccountAttachmentsResponse {
         try await self.client.execute(
             operation: "ListCrossAccountAttachments", 
             path: "/", 
@@ -1372,7 +1372,7 @@ public struct GlobalAccelerator: AWSService {
     public func listCrossAccountAttachments(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCrossAccountAttachmentsResponse {
         let input = ListCrossAccountAttachmentsRequest(
             maxResults: maxResults, 
@@ -1386,7 +1386,7 @@ public struct GlobalAccelerator: AWSService {
     /// 				Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func listCrossAccountResourceAccounts(logger: Logger = AWSClient.loggingDisabled) async throws -> ListCrossAccountResourceAccountsResponse {
+    public func listCrossAccountResourceAccounts(logger: Logger = .current) async throws -> ListCrossAccountResourceAccountsResponse {
         try await self.client.execute(
             operation: "ListCrossAccountResourceAccounts", 
             path: "/", 
@@ -1399,7 +1399,7 @@ public struct GlobalAccelerator: AWSService {
     /// List the cross-account resources available to work with.
     @Sendable
     @inlinable
-    public func listCrossAccountResources(_ input: ListCrossAccountResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCrossAccountResourcesResponse {
+    public func listCrossAccountResources(_ input: ListCrossAccountResourcesRequest, logger: Logger = .current) async throws -> ListCrossAccountResourcesResponse {
         try await self.client.execute(
             operation: "ListCrossAccountResources", 
             path: "/", 
@@ -1423,7 +1423,7 @@ public struct GlobalAccelerator: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceOwnerAwsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCrossAccountResourcesResponse {
         let input = ListCrossAccountResourcesRequest(
             acceleratorArn: acceleratorArn, 
@@ -1437,7 +1437,7 @@ public struct GlobalAccelerator: AWSService {
     /// List the custom routing accelerators for an Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listCustomRoutingAccelerators(_ input: ListCustomRoutingAcceleratorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomRoutingAcceleratorsResponse {
+    public func listCustomRoutingAccelerators(_ input: ListCustomRoutingAcceleratorsRequest, logger: Logger = .current) async throws -> ListCustomRoutingAcceleratorsResponse {
         try await self.client.execute(
             operation: "ListCustomRoutingAccelerators", 
             path: "/", 
@@ -1457,7 +1457,7 @@ public struct GlobalAccelerator: AWSService {
     public func listCustomRoutingAccelerators(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomRoutingAcceleratorsResponse {
         let input = ListCustomRoutingAcceleratorsRequest(
             maxResults: maxResults, 
@@ -1469,7 +1469,7 @@ public struct GlobalAccelerator: AWSService {
     /// List the endpoint groups that are associated with a listener for a custom routing accelerator.
     @Sendable
     @inlinable
-    public func listCustomRoutingEndpointGroups(_ input: ListCustomRoutingEndpointGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomRoutingEndpointGroupsResponse {
+    public func listCustomRoutingEndpointGroups(_ input: ListCustomRoutingEndpointGroupsRequest, logger: Logger = .current) async throws -> ListCustomRoutingEndpointGroupsResponse {
         try await self.client.execute(
             operation: "ListCustomRoutingEndpointGroups", 
             path: "/", 
@@ -1491,7 +1491,7 @@ public struct GlobalAccelerator: AWSService {
         listenerArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomRoutingEndpointGroupsResponse {
         let input = ListCustomRoutingEndpointGroupsRequest(
             listenerArn: listenerArn, 
@@ -1504,7 +1504,7 @@ public struct GlobalAccelerator: AWSService {
     /// List the listeners for a custom routing accelerator.
     @Sendable
     @inlinable
-    public func listCustomRoutingListeners(_ input: ListCustomRoutingListenersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomRoutingListenersResponse {
+    public func listCustomRoutingListeners(_ input: ListCustomRoutingListenersRequest, logger: Logger = .current) async throws -> ListCustomRoutingListenersResponse {
         try await self.client.execute(
             operation: "ListCustomRoutingListeners", 
             path: "/", 
@@ -1526,7 +1526,7 @@ public struct GlobalAccelerator: AWSService {
         acceleratorArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomRoutingListenersResponse {
         let input = ListCustomRoutingListenersRequest(
             acceleratorArn: acceleratorArn, 
@@ -1543,7 +1543,7 @@ public struct GlobalAccelerator: AWSService {
     /// 		ports are allowed or denied traffic.
     @Sendable
     @inlinable
-    public func listCustomRoutingPortMappings(_ input: ListCustomRoutingPortMappingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomRoutingPortMappingsResponse {
+    public func listCustomRoutingPortMappings(_ input: ListCustomRoutingPortMappingsRequest, logger: Logger = .current) async throws -> ListCustomRoutingPortMappingsResponse {
         try await self.client.execute(
             operation: "ListCustomRoutingPortMappings", 
             path: "/", 
@@ -1571,7 +1571,7 @@ public struct GlobalAccelerator: AWSService {
         endpointGroupArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomRoutingPortMappingsResponse {
         let input = ListCustomRoutingPortMappingsRequest(
             acceleratorArn: acceleratorArn, 
@@ -1588,7 +1588,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			list the port mappings for a specific destination instance.
     @Sendable
     @inlinable
-    public func listCustomRoutingPortMappingsByDestination(_ input: ListCustomRoutingPortMappingsByDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomRoutingPortMappingsByDestinationResponse {
+    public func listCustomRoutingPortMappingsByDestination(_ input: ListCustomRoutingPortMappingsByDestinationRequest, logger: Logger = .current) async throws -> ListCustomRoutingPortMappingsByDestinationResponse {
         try await self.client.execute(
             operation: "ListCustomRoutingPortMappingsByDestination", 
             path: "/", 
@@ -1615,7 +1615,7 @@ public struct GlobalAccelerator: AWSService {
         endpointId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomRoutingPortMappingsByDestinationResponse {
         let input = ListCustomRoutingPortMappingsByDestinationRequest(
             destinationAddress: destinationAddress, 
@@ -1629,7 +1629,7 @@ public struct GlobalAccelerator: AWSService {
     /// List the endpoint groups that are associated with a listener.
     @Sendable
     @inlinable
-    public func listEndpointGroups(_ input: ListEndpointGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEndpointGroupsResponse {
+    public func listEndpointGroups(_ input: ListEndpointGroupsRequest, logger: Logger = .current) async throws -> ListEndpointGroupsResponse {
         try await self.client.execute(
             operation: "ListEndpointGroups", 
             path: "/", 
@@ -1651,7 +1651,7 @@ public struct GlobalAccelerator: AWSService {
         listenerArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEndpointGroupsResponse {
         let input = ListEndpointGroupsRequest(
             listenerArn: listenerArn, 
@@ -1664,7 +1664,7 @@ public struct GlobalAccelerator: AWSService {
     /// List the listeners for an accelerator.
     @Sendable
     @inlinable
-    public func listListeners(_ input: ListListenersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListListenersResponse {
+    public func listListeners(_ input: ListListenersRequest, logger: Logger = .current) async throws -> ListListenersResponse {
         try await self.client.execute(
             operation: "ListListeners", 
             path: "/", 
@@ -1686,7 +1686,7 @@ public struct GlobalAccelerator: AWSService {
         acceleratorArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListListenersResponse {
         let input = ListListenersRequest(
             acceleratorArn: acceleratorArn, 
@@ -1700,7 +1700,7 @@ public struct GlobalAccelerator: AWSService {
     /// 		    in Global Accelerator in the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1719,7 +1719,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1734,7 +1734,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			IP addresses (BYOIP) in the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func provisionByoipCidr(_ input: ProvisionByoipCidrRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProvisionByoipCidrResponse {
+    public func provisionByoipCidr(_ input: ProvisionByoipCidrRequest, logger: Logger = .current) async throws -> ProvisionByoipCidrResponse {
         try await self.client.execute(
             operation: "ProvisionByoipCidr", 
             path: "/", 
@@ -1758,7 +1758,7 @@ public struct GlobalAccelerator: AWSService {
     public func provisionByoipCidr(
         cidr: String,
         cidrAuthorizationContext: CidrAuthorizationContext,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProvisionByoipCidrResponse {
         let input = ProvisionByoipCidrRequest(
             cidr: cidr, 
@@ -1770,7 +1770,7 @@ public struct GlobalAccelerator: AWSService {
     /// Remove endpoints from a custom routing accelerator.
     @Sendable
     @inlinable
-    public func removeCustomRoutingEndpoints(_ input: RemoveCustomRoutingEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeCustomRoutingEndpoints(_ input: RemoveCustomRoutingEndpointsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveCustomRoutingEndpoints", 
             path: "/", 
@@ -1790,7 +1790,7 @@ public struct GlobalAccelerator: AWSService {
     public func removeCustomRoutingEndpoints(
         endpointGroupArn: String,
         endpointIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveCustomRoutingEndpointsRequest(
             endpointGroupArn: endpointGroupArn, 
@@ -1809,7 +1809,7 @@ public struct GlobalAccelerator: AWSService {
     /// 				remain in the group.
     @Sendable
     @inlinable
-    public func removeEndpoints(_ input: RemoveEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeEndpoints(_ input: RemoveEndpointsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveEndpoints", 
             path: "/", 
@@ -1836,7 +1836,7 @@ public struct GlobalAccelerator: AWSService {
     public func removeEndpoints(
         endpointGroupArn: String,
         endpointIdentifiers: [EndpointIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveEndpointsRequest(
             endpointGroupArn: endpointGroupArn, 
@@ -1849,7 +1849,7 @@ public struct GlobalAccelerator: AWSService {
     /// 		    in Global Accelerator in the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1870,7 +1870,7 @@ public struct GlobalAccelerator: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1884,7 +1884,7 @@ public struct GlobalAccelerator: AWSService {
     /// 		    in Global Accelerator in the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1906,7 +1906,7 @@ public struct GlobalAccelerator: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1922,7 +1922,7 @@ public struct GlobalAccelerator: AWSService {
     /// 				on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func updateAccelerator(_ input: UpdateAcceleratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAcceleratorResponse {
+    public func updateAccelerator(_ input: UpdateAcceleratorRequest, logger: Logger = .current) async throws -> UpdateAcceleratorResponse {
         try await self.client.execute(
             operation: "UpdateAccelerator", 
             path: "/", 
@@ -1952,7 +1952,7 @@ public struct GlobalAccelerator: AWSService {
         ipAddresses: [String]? = nil,
         ipAddressType: IpAddressType? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAcceleratorResponse {
         let input = UpdateAcceleratorRequest(
             acceleratorArn: acceleratorArn, 
@@ -1967,7 +1967,7 @@ public struct GlobalAccelerator: AWSService {
     /// Update the attributes for an accelerator.
     @Sendable
     @inlinable
-    public func updateAcceleratorAttributes(_ input: UpdateAcceleratorAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAcceleratorAttributesResponse {
+    public func updateAcceleratorAttributes(_ input: UpdateAcceleratorAttributesRequest, logger: Logger = .current) async throws -> UpdateAcceleratorAttributesResponse {
         try await self.client.execute(
             operation: "UpdateAcceleratorAttributes", 
             path: "/", 
@@ -1991,7 +1991,7 @@ public struct GlobalAccelerator: AWSService {
         flowLogsEnabled: Bool? = nil,
         flowLogsS3Bucket: String? = nil,
         flowLogsS3Prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAcceleratorAttributesResponse {
         let input = UpdateAcceleratorAttributesRequest(
             acceleratorArn: acceleratorArn, 
@@ -2009,7 +2009,7 @@ public struct GlobalAccelerator: AWSService {
     /// 				Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func updateCrossAccountAttachment(_ input: UpdateCrossAccountAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCrossAccountAttachmentResponse {
+    public func updateCrossAccountAttachment(_ input: UpdateCrossAccountAttachmentRequest, logger: Logger = .current) async throws -> UpdateCrossAccountAttachmentResponse {
         try await self.client.execute(
             operation: "UpdateCrossAccountAttachment", 
             path: "/", 
@@ -2041,7 +2041,7 @@ public struct GlobalAccelerator: AWSService {
         name: String? = nil,
         removePrincipals: [String]? = nil,
         removeResources: [Resource]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCrossAccountAttachmentResponse {
         let input = UpdateCrossAccountAttachmentRequest(
             addPrincipals: addPrincipals, 
@@ -2057,7 +2057,7 @@ public struct GlobalAccelerator: AWSService {
     /// Update a custom routing accelerator.
     @Sendable
     @inlinable
-    public func updateCustomRoutingAccelerator(_ input: UpdateCustomRoutingAcceleratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomRoutingAcceleratorResponse {
+    public func updateCustomRoutingAccelerator(_ input: UpdateCustomRoutingAcceleratorRequest, logger: Logger = .current) async throws -> UpdateCustomRoutingAcceleratorResponse {
         try await self.client.execute(
             operation: "UpdateCustomRoutingAccelerator", 
             path: "/", 
@@ -2083,7 +2083,7 @@ public struct GlobalAccelerator: AWSService {
         ipAddresses: [String]? = nil,
         ipAddressType: IpAddressType? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomRoutingAcceleratorResponse {
         let input = UpdateCustomRoutingAcceleratorRequest(
             acceleratorArn: acceleratorArn, 
@@ -2098,7 +2098,7 @@ public struct GlobalAccelerator: AWSService {
     /// Update the attributes for a custom routing accelerator.
     @Sendable
     @inlinable
-    public func updateCustomRoutingAcceleratorAttributes(_ input: UpdateCustomRoutingAcceleratorAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomRoutingAcceleratorAttributesResponse {
+    public func updateCustomRoutingAcceleratorAttributes(_ input: UpdateCustomRoutingAcceleratorAttributesRequest, logger: Logger = .current) async throws -> UpdateCustomRoutingAcceleratorAttributesResponse {
         try await self.client.execute(
             operation: "UpdateCustomRoutingAcceleratorAttributes", 
             path: "/", 
@@ -2122,7 +2122,7 @@ public struct GlobalAccelerator: AWSService {
         flowLogsEnabled: Bool? = nil,
         flowLogsS3Bucket: String? = nil,
         flowLogsS3Prefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomRoutingAcceleratorAttributesResponse {
         let input = UpdateCustomRoutingAcceleratorAttributesRequest(
             acceleratorArn: acceleratorArn, 
@@ -2136,7 +2136,7 @@ public struct GlobalAccelerator: AWSService {
     /// Update a listener for a custom routing accelerator.
     @Sendable
     @inlinable
-    public func updateCustomRoutingListener(_ input: UpdateCustomRoutingListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomRoutingListenerResponse {
+    public func updateCustomRoutingListener(_ input: UpdateCustomRoutingListenerRequest, logger: Logger = .current) async throws -> UpdateCustomRoutingListenerResponse {
         try await self.client.execute(
             operation: "UpdateCustomRoutingListener", 
             path: "/", 
@@ -2156,7 +2156,7 @@ public struct GlobalAccelerator: AWSService {
     public func updateCustomRoutingListener(
         listenerArn: String,
         portRanges: [PortRange],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomRoutingListenerResponse {
         let input = UpdateCustomRoutingListenerRequest(
             listenerArn: listenerArn, 
@@ -2168,7 +2168,7 @@ public struct GlobalAccelerator: AWSService {
     /// Update an endpoint group. A resource must be valid and active when you add it as an endpoint.
     @Sendable
     @inlinable
-    public func updateEndpointGroup(_ input: UpdateEndpointGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEndpointGroupResponse {
+    public func updateEndpointGroup(_ input: UpdateEndpointGroupRequest, logger: Logger = .current) async throws -> UpdateEndpointGroupResponse {
         try await self.client.execute(
             operation: "UpdateEndpointGroup", 
             path: "/", 
@@ -2202,7 +2202,7 @@ public struct GlobalAccelerator: AWSService {
         portOverrides: [PortOverride]? = nil,
         thresholdCount: Int? = nil,
         trafficDialPercentage: Float? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEndpointGroupResponse {
         let input = UpdateEndpointGroupRequest(
             endpointConfigurations: endpointConfigurations, 
@@ -2221,7 +2221,7 @@ public struct GlobalAccelerator: AWSService {
     /// Update a listener.
     @Sendable
     @inlinable
-    public func updateListener(_ input: UpdateListenerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateListenerResponse {
+    public func updateListener(_ input: UpdateListenerRequest, logger: Logger = .current) async throws -> UpdateListenerResponse {
         try await self.client.execute(
             operation: "UpdateListener", 
             path: "/", 
@@ -2245,7 +2245,7 @@ public struct GlobalAccelerator: AWSService {
         listenerArn: String,
         portRanges: [PortRange]? = nil,
         protocol: `Protocol`? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateListenerResponse {
         let input = UpdateListenerRequest(
             clientAffinity: clientAffinity, 
@@ -2263,7 +2263,7 @@ public struct GlobalAccelerator: AWSService {
     /// 			IP addresses (BYOIP) in the Global Accelerator Developer Guide.
     @Sendable
     @inlinable
-    public func withdrawByoipCidr(_ input: WithdrawByoipCidrRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> WithdrawByoipCidrResponse {
+    public func withdrawByoipCidr(_ input: WithdrawByoipCidrRequest, logger: Logger = .current) async throws -> WithdrawByoipCidrResponse {
         try await self.client.execute(
             operation: "WithdrawByoipCidr", 
             path: "/", 
@@ -2285,7 +2285,7 @@ public struct GlobalAccelerator: AWSService {
     @inlinable
     public func withdrawByoipCidr(
         cidr: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> WithdrawByoipCidrResponse {
         let input = WithdrawByoipCidrRequest(
             cidr: cidr
@@ -2315,7 +2315,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listAcceleratorsPaginator(
         _ input: ListAcceleratorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAcceleratorsRequest, ListAcceleratorsResponse> {
         return .init(
             input: input,
@@ -2333,7 +2333,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listAcceleratorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAcceleratorsRequest, ListAcceleratorsResponse> {
         let input = ListAcceleratorsRequest(
             maxResults: maxResults
@@ -2349,7 +2349,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listByoipCidrsPaginator(
         _ input: ListByoipCidrsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListByoipCidrsRequest, ListByoipCidrsResponse> {
         return .init(
             input: input,
@@ -2367,7 +2367,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listByoipCidrsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListByoipCidrsRequest, ListByoipCidrsResponse> {
         let input = ListByoipCidrsRequest(
             maxResults: maxResults
@@ -2383,7 +2383,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listCrossAccountAttachmentsPaginator(
         _ input: ListCrossAccountAttachmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCrossAccountAttachmentsRequest, ListCrossAccountAttachmentsResponse> {
         return .init(
             input: input,
@@ -2401,7 +2401,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listCrossAccountAttachmentsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCrossAccountAttachmentsRequest, ListCrossAccountAttachmentsResponse> {
         let input = ListCrossAccountAttachmentsRequest(
             maxResults: maxResults
@@ -2417,7 +2417,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listCrossAccountResourcesPaginator(
         _ input: ListCrossAccountResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCrossAccountResourcesRequest, ListCrossAccountResourcesResponse> {
         return .init(
             input: input,
@@ -2439,7 +2439,7 @@ extension GlobalAccelerator {
         acceleratorArn: String? = nil,
         maxResults: Int? = nil,
         resourceOwnerAwsAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCrossAccountResourcesRequest, ListCrossAccountResourcesResponse> {
         let input = ListCrossAccountResourcesRequest(
             acceleratorArn: acceleratorArn, 
@@ -2457,7 +2457,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listCustomRoutingAcceleratorsPaginator(
         _ input: ListCustomRoutingAcceleratorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingAcceleratorsRequest, ListCustomRoutingAcceleratorsResponse> {
         return .init(
             input: input,
@@ -2475,7 +2475,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listCustomRoutingAcceleratorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingAcceleratorsRequest, ListCustomRoutingAcceleratorsResponse> {
         let input = ListCustomRoutingAcceleratorsRequest(
             maxResults: maxResults
@@ -2491,7 +2491,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listCustomRoutingEndpointGroupsPaginator(
         _ input: ListCustomRoutingEndpointGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingEndpointGroupsRequest, ListCustomRoutingEndpointGroupsResponse> {
         return .init(
             input: input,
@@ -2511,7 +2511,7 @@ extension GlobalAccelerator {
     public func listCustomRoutingEndpointGroupsPaginator(
         listenerArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingEndpointGroupsRequest, ListCustomRoutingEndpointGroupsResponse> {
         let input = ListCustomRoutingEndpointGroupsRequest(
             listenerArn: listenerArn, 
@@ -2528,7 +2528,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listCustomRoutingListenersPaginator(
         _ input: ListCustomRoutingListenersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingListenersRequest, ListCustomRoutingListenersResponse> {
         return .init(
             input: input,
@@ -2548,7 +2548,7 @@ extension GlobalAccelerator {
     public func listCustomRoutingListenersPaginator(
         acceleratorArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingListenersRequest, ListCustomRoutingListenersResponse> {
         let input = ListCustomRoutingListenersRequest(
             acceleratorArn: acceleratorArn, 
@@ -2565,7 +2565,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listCustomRoutingPortMappingsPaginator(
         _ input: ListCustomRoutingPortMappingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingPortMappingsRequest, ListCustomRoutingPortMappingsResponse> {
         return .init(
             input: input,
@@ -2587,7 +2587,7 @@ extension GlobalAccelerator {
         acceleratorArn: String,
         endpointGroupArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingPortMappingsRequest, ListCustomRoutingPortMappingsResponse> {
         let input = ListCustomRoutingPortMappingsRequest(
             acceleratorArn: acceleratorArn, 
@@ -2605,7 +2605,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listCustomRoutingPortMappingsByDestinationPaginator(
         _ input: ListCustomRoutingPortMappingsByDestinationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingPortMappingsByDestinationRequest, ListCustomRoutingPortMappingsByDestinationResponse> {
         return .init(
             input: input,
@@ -2627,7 +2627,7 @@ extension GlobalAccelerator {
         destinationAddress: String,
         endpointId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomRoutingPortMappingsByDestinationRequest, ListCustomRoutingPortMappingsByDestinationResponse> {
         let input = ListCustomRoutingPortMappingsByDestinationRequest(
             destinationAddress: destinationAddress, 
@@ -2645,7 +2645,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listEndpointGroupsPaginator(
         _ input: ListEndpointGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEndpointGroupsRequest, ListEndpointGroupsResponse> {
         return .init(
             input: input,
@@ -2665,7 +2665,7 @@ extension GlobalAccelerator {
     public func listEndpointGroupsPaginator(
         listenerArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEndpointGroupsRequest, ListEndpointGroupsResponse> {
         let input = ListEndpointGroupsRequest(
             listenerArn: listenerArn, 
@@ -2682,7 +2682,7 @@ extension GlobalAccelerator {
     @inlinable
     public func listListenersPaginator(
         _ input: ListListenersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListListenersRequest, ListListenersResponse> {
         return .init(
             input: input,
@@ -2702,7 +2702,7 @@ extension GlobalAccelerator {
     public func listListenersPaginator(
         acceleratorArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListListenersRequest, ListListenersResponse> {
         let input = ListListenersRequest(
             acceleratorArn: acceleratorArn, 

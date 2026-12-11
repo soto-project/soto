@@ -120,7 +120,7 @@ public struct MedicalImaging: AWSService {
     /// Copy an image set.
     @Sendable
     @inlinable
-    public func copyImageSet(_ input: CopyImageSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyImageSetResponse {
+    public func copyImageSet(_ input: CopyImageSetRequest, logger: Logger = .current) async throws -> CopyImageSetResponse {
         try await self.client.execute(
             operation: "CopyImageSet", 
             path: "/datastore/{datastoreId}/imageSet/{sourceImageSetId}/copyImageSet", 
@@ -147,7 +147,7 @@ public struct MedicalImaging: AWSService {
         force: Bool? = nil,
         promoteToPrimary: Bool? = nil,
         sourceImageSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyImageSetResponse {
         let input = CopyImageSetRequest(
             copyImageSetInformation: copyImageSetInformation, 
@@ -162,7 +162,7 @@ public struct MedicalImaging: AWSService {
     /// Create a data store.
     @Sendable
     @inlinable
-    public func createDatastore(_ input: CreateDatastoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatastoreResponse {
+    public func createDatastore(_ input: CreateDatastoreRequest, logger: Logger = .current) async throws -> CreateDatastoreResponse {
         try await self.client.execute(
             operation: "CreateDatastore", 
             path: "/datastore", 
@@ -190,7 +190,7 @@ public struct MedicalImaging: AWSService {
         lambdaAuthorizerArn: String? = nil,
         losslessStorageFormat: LosslessStorageFormat? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatastoreResponse {
         let input = CreateDatastoreRequest(
             clientToken: clientToken, 
@@ -206,7 +206,7 @@ public struct MedicalImaging: AWSService {
     /// Delete a data store.  Before a data store can be deleted, you must first delete all image sets within it.
     @Sendable
     @inlinable
-    public func deleteDatastore(_ input: DeleteDatastoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatastoreResponse {
+    public func deleteDatastore(_ input: DeleteDatastoreRequest, logger: Logger = .current) async throws -> DeleteDatastoreResponse {
         try await self.client.execute(
             operation: "DeleteDatastore", 
             path: "/datastore/{datastoreId}", 
@@ -224,7 +224,7 @@ public struct MedicalImaging: AWSService {
     @inlinable
     public func deleteDatastore(
         datastoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDatastoreResponse {
         let input = DeleteDatastoreRequest(
             datastoreId: datastoreId
@@ -235,7 +235,7 @@ public struct MedicalImaging: AWSService {
     /// Delete an image set.
     @Sendable
     @inlinable
-    public func deleteImageSet(_ input: DeleteImageSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImageSetResponse {
+    public func deleteImageSet(_ input: DeleteImageSetRequest, logger: Logger = .current) async throws -> DeleteImageSetResponse {
         try await self.client.execute(
             operation: "DeleteImageSet", 
             path: "/datastore/{datastoreId}/imageSet/{imageSetId}/deleteImageSet", 
@@ -256,7 +256,7 @@ public struct MedicalImaging: AWSService {
     public func deleteImageSet(
         datastoreId: String,
         imageSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImageSetResponse {
         let input = DeleteImageSetRequest(
             datastoreId: datastoreId, 
@@ -268,7 +268,7 @@ public struct MedicalImaging: AWSService {
     /// Get the import job properties to learn more about the job or job progress.  The jobStatus refers to the execution of the import job. Therefore, an import job can return a jobStatus as COMPLETED even if validation issues are discovered during the import process. If a jobStatus returns as COMPLETED, we still recommend you review the output manifests written to S3, as they provide details on the success or failure of individual P10 object imports.
     @Sendable
     @inlinable
-    public func getDICOMImportJob(_ input: GetDICOMImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDICOMImportJobResponse {
+    public func getDICOMImportJob(_ input: GetDICOMImportJobRequest, logger: Logger = .current) async throws -> GetDICOMImportJobResponse {
         try await self.client.execute(
             operation: "GetDICOMImportJob", 
             path: "/getDICOMImportJob/datastore/{datastoreId}/job/{jobId}", 
@@ -288,7 +288,7 @@ public struct MedicalImaging: AWSService {
     public func getDICOMImportJob(
         datastoreId: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDICOMImportJobResponse {
         let input = GetDICOMImportJobRequest(
             datastoreId: datastoreId, 
@@ -300,7 +300,7 @@ public struct MedicalImaging: AWSService {
     /// Get data store properties.
     @Sendable
     @inlinable
-    public func getDatastore(_ input: GetDatastoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatastoreResponse {
+    public func getDatastore(_ input: GetDatastoreRequest, logger: Logger = .current) async throws -> GetDatastoreResponse {
         try await self.client.execute(
             operation: "GetDatastore", 
             path: "/datastore/{datastoreId}", 
@@ -318,7 +318,7 @@ public struct MedicalImaging: AWSService {
     @inlinable
     public func getDatastore(
         datastoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDatastoreResponse {
         let input = GetDatastoreRequest(
             datastoreId: datastoreId
@@ -329,7 +329,7 @@ public struct MedicalImaging: AWSService {
     /// Get an image frame (pixel data) for an image set.
     @Sendable
     @inlinable
-    public func getImageFrame(_ input: GetImageFrameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImageFrameResponse {
+    public func getImageFrame(_ input: GetImageFrameRequest, logger: Logger = .current) async throws -> GetImageFrameResponse {
         try await self.client.execute(
             operation: "GetImageFrame", 
             path: "/datastore/{datastoreId}/imageSet/{imageSetId}/getImageFrame", 
@@ -352,7 +352,7 @@ public struct MedicalImaging: AWSService {
         datastoreId: String,
         imageFrameInformation: ImageFrameInformation,
         imageSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImageFrameResponse {
         let input = GetImageFrameRequest(
             datastoreId: datastoreId, 
@@ -365,7 +365,7 @@ public struct MedicalImaging: AWSService {
     /// Get image set properties.
     @Sendable
     @inlinable
-    public func getImageSet(_ input: GetImageSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImageSetResponse {
+    public func getImageSet(_ input: GetImageSetRequest, logger: Logger = .current) async throws -> GetImageSetResponse {
         try await self.client.execute(
             operation: "GetImageSet", 
             path: "/datastore/{datastoreId}/imageSet/{imageSetId}/getImageSet", 
@@ -388,7 +388,7 @@ public struct MedicalImaging: AWSService {
         datastoreId: String,
         imageSetId: String,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImageSetResponse {
         let input = GetImageSetRequest(
             datastoreId: datastoreId, 
@@ -401,7 +401,7 @@ public struct MedicalImaging: AWSService {
     /// Get metadata attributes for an image set.
     @Sendable
     @inlinable
-    public func getImageSetMetadata(_ input: GetImageSetMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImageSetMetadataResponse {
+    public func getImageSetMetadata(_ input: GetImageSetMetadataRequest, logger: Logger = .current) async throws -> GetImageSetMetadataResponse {
         try await self.client.execute(
             operation: "GetImageSetMetadata", 
             path: "/datastore/{datastoreId}/imageSet/{imageSetId}/getImageSetMetadata", 
@@ -424,7 +424,7 @@ public struct MedicalImaging: AWSService {
         datastoreId: String,
         imageSetId: String,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImageSetMetadataResponse {
         let input = GetImageSetMetadataRequest(
             datastoreId: datastoreId, 
@@ -437,7 +437,7 @@ public struct MedicalImaging: AWSService {
     /// List import jobs created for a specific data store.
     @Sendable
     @inlinable
-    public func listDICOMImportJobs(_ input: ListDICOMImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDICOMImportJobsResponse {
+    public func listDICOMImportJobs(_ input: ListDICOMImportJobsRequest, logger: Logger = .current) async throws -> ListDICOMImportJobsResponse {
         try await self.client.execute(
             operation: "ListDICOMImportJobs", 
             path: "/listDICOMImportJobs/datastore/{datastoreId}", 
@@ -461,7 +461,7 @@ public struct MedicalImaging: AWSService {
         jobStatus: JobStatus? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDICOMImportJobsResponse {
         let input = ListDICOMImportJobsRequest(
             datastoreId: datastoreId, 
@@ -475,7 +475,7 @@ public struct MedicalImaging: AWSService {
     /// List data stores.
     @Sendable
     @inlinable
-    public func listDatastores(_ input: ListDatastoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatastoresResponse {
+    public func listDatastores(_ input: ListDatastoresRequest, logger: Logger = .current) async throws -> ListDatastoresResponse {
         try await self.client.execute(
             operation: "ListDatastores", 
             path: "/datastore", 
@@ -497,7 +497,7 @@ public struct MedicalImaging: AWSService {
         datastoreStatus: DatastoreStatus? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatastoresResponse {
         let input = ListDatastoresRequest(
             datastoreStatus: datastoreStatus, 
@@ -510,7 +510,7 @@ public struct MedicalImaging: AWSService {
     /// List image set versions.
     @Sendable
     @inlinable
-    public func listImageSetVersions(_ input: ListImageSetVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImageSetVersionsResponse {
+    public func listImageSetVersions(_ input: ListImageSetVersionsRequest, logger: Logger = .current) async throws -> ListImageSetVersionsResponse {
         try await self.client.execute(
             operation: "ListImageSetVersions", 
             path: "/datastore/{datastoreId}/imageSet/{imageSetId}/listImageSetVersions", 
@@ -535,7 +535,7 @@ public struct MedicalImaging: AWSService {
         imageSetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImageSetVersionsResponse {
         let input = ListImageSetVersionsRequest(
             datastoreId: datastoreId, 
@@ -549,7 +549,7 @@ public struct MedicalImaging: AWSService {
     /// Lists all tags associated with a medical imaging resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -567,7 +567,7 @@ public struct MedicalImaging: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -578,7 +578,7 @@ public struct MedicalImaging: AWSService {
     /// Search image sets based on defined input attributes.   SearchImageSets accepts a single search query parameter and returns a paginated response of all image sets that have the matching criteria. All date range queries must be input as (lowerBound, upperBound). By default, SearchImageSets uses the updatedAt field for sorting in descending order from newest to oldest.
     @Sendable
     @inlinable
-    public func searchImageSets(_ input: SearchImageSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchImageSetsResponse {
+    public func searchImageSets(_ input: SearchImageSetsRequest, logger: Logger = .current) async throws -> SearchImageSetsResponse {
         try await self.client.execute(
             operation: "SearchImageSets", 
             path: "/datastore/{datastoreId}/searchImageSets", 
@@ -603,7 +603,7 @@ public struct MedicalImaging: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchCriteria: SearchCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchImageSetsResponse {
         let input = SearchImageSetsRequest(
             datastoreId: datastoreId, 
@@ -617,7 +617,7 @@ public struct MedicalImaging: AWSService {
     /// Start importing bulk data into an ACTIVE data store. The import job imports DICOM P10 files or enhances existing DICOM files with JSON metadata. The importConfiguration parameter specifies the import type. The data is found in the S3 prefix specified by the inputS3Uri parameter. The import job stores processing results in the file specified by the outputS3Uri parameter.
     @Sendable
     @inlinable
-    public func startDICOMImportJob(_ input: StartDICOMImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDICOMImportJobResponse {
+    public func startDICOMImportJob(_ input: StartDICOMImportJobRequest, logger: Logger = .current) async throws -> StartDICOMImportJobResponse {
         try await self.client.execute(
             operation: "StartDICOMImportJob", 
             path: "/startDICOMImportJob/datastore/{datastoreId}", 
@@ -649,7 +649,7 @@ public struct MedicalImaging: AWSService {
         inputS3Uri: String,
         jobName: String? = nil,
         outputS3Uri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDICOMImportJobResponse {
         let input = StartDICOMImportJobRequest(
             clientToken: clientToken, 
@@ -667,7 +667,7 @@ public struct MedicalImaging: AWSService {
     /// Adds a user-specifed key and value tag to a medical imaging resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -687,7 +687,7 @@ public struct MedicalImaging: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -699,7 +699,7 @@ public struct MedicalImaging: AWSService {
     /// Removes tags from a medical imaging resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -719,7 +719,7 @@ public struct MedicalImaging: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -731,7 +731,7 @@ public struct MedicalImaging: AWSService {
     /// Update image set metadata attributes.
     @Sendable
     @inlinable
-    public func updateImageSetMetadata(_ input: UpdateImageSetMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateImageSetMetadataResponse {
+    public func updateImageSetMetadata(_ input: UpdateImageSetMetadataRequest, logger: Logger = .current) async throws -> UpdateImageSetMetadataResponse {
         try await self.client.execute(
             operation: "UpdateImageSetMetadata", 
             path: "/datastore/{datastoreId}/imageSet/{imageSetId}/updateImageSetMetadata", 
@@ -760,7 +760,7 @@ public struct MedicalImaging: AWSService {
         includeStudyImageSets: Bool? = nil,
         latestVersionId: String,
         updateImageSetMetadataUpdates: MetadataUpdates,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateImageSetMetadataResponse {
         let input = UpdateImageSetMetadataRequest(
             datastoreId: datastoreId, 
@@ -795,7 +795,7 @@ extension MedicalImaging {
     @inlinable
     public func listDICOMImportJobsPaginator(
         _ input: ListDICOMImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDICOMImportJobsRequest, ListDICOMImportJobsResponse> {
         return .init(
             input: input,
@@ -817,7 +817,7 @@ extension MedicalImaging {
         datastoreId: String,
         jobStatus: JobStatus? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDICOMImportJobsRequest, ListDICOMImportJobsResponse> {
         let input = ListDICOMImportJobsRequest(
             datastoreId: datastoreId, 
@@ -835,7 +835,7 @@ extension MedicalImaging {
     @inlinable
     public func listDatastoresPaginator(
         _ input: ListDatastoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatastoresRequest, ListDatastoresResponse> {
         return .init(
             input: input,
@@ -855,7 +855,7 @@ extension MedicalImaging {
     public func listDatastoresPaginator(
         datastoreStatus: DatastoreStatus? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatastoresRequest, ListDatastoresResponse> {
         let input = ListDatastoresRequest(
             datastoreStatus: datastoreStatus, 
@@ -872,7 +872,7 @@ extension MedicalImaging {
     @inlinable
     public func listImageSetVersionsPaginator(
         _ input: ListImageSetVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImageSetVersionsRequest, ListImageSetVersionsResponse> {
         return .init(
             input: input,
@@ -894,7 +894,7 @@ extension MedicalImaging {
         datastoreId: String,
         imageSetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImageSetVersionsRequest, ListImageSetVersionsResponse> {
         let input = ListImageSetVersionsRequest(
             datastoreId: datastoreId, 
@@ -912,7 +912,7 @@ extension MedicalImaging {
     @inlinable
     public func searchImageSetsPaginator(
         _ input: SearchImageSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchImageSetsRequest, SearchImageSetsResponse> {
         return .init(
             input: input,
@@ -934,7 +934,7 @@ extension MedicalImaging {
         datastoreId: String,
         maxResults: Int? = nil,
         searchCriteria: SearchCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchImageSetsRequest, SearchImageSetsResponse> {
         let input = SearchImageSetsRequest(
             datastoreId: datastoreId, 

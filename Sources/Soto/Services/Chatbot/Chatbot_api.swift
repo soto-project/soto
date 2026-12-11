@@ -121,7 +121,7 @@ public struct Chatbot: AWSService {
     /// Links a resource (for example, a custom action) to a channel configuration.
     @Sendable
     @inlinable
-    public func associateToConfiguration(_ input: AssociateToConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateToConfigurationResult {
+    public func associateToConfiguration(_ input: AssociateToConfigurationRequest, logger: Logger = .current) async throws -> AssociateToConfigurationResult {
         try await self.client.execute(
             operation: "AssociateToConfiguration", 
             path: "/associate-to-configuration", 
@@ -141,7 +141,7 @@ public struct Chatbot: AWSService {
     public func associateToConfiguration(
         chatConfiguration: String,
         resource: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateToConfigurationResult {
         let input = AssociateToConfigurationRequest(
             chatConfiguration: chatConfiguration, 
@@ -153,7 +153,7 @@ public struct Chatbot: AWSService {
     /// Creates an AWS Chatbot configuration for Amazon Chime.
     @Sendable
     @inlinable
-    public func createChimeWebhookConfiguration(_ input: CreateChimeWebhookConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChimeWebhookConfigurationResult {
+    public func createChimeWebhookConfiguration(_ input: CreateChimeWebhookConfigurationRequest, logger: Logger = .current) async throws -> CreateChimeWebhookConfigurationResult {
         try await self.client.execute(
             operation: "CreateChimeWebhookConfiguration", 
             path: "/create-chime-webhook-configuration", 
@@ -183,7 +183,7 @@ public struct Chatbot: AWSService {
         tags: [Tag]? = nil,
         webhookDescription: String,
         webhookUrl: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChimeWebhookConfigurationResult {
         let input = CreateChimeWebhookConfigurationRequest(
             configurationName: configurationName, 
@@ -200,7 +200,7 @@ public struct Chatbot: AWSService {
     /// Creates a custom action that can be invoked as an alias or as a button on a notification.
     @Sendable
     @inlinable
-    public func createCustomAction(_ input: CreateCustomActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomActionResult {
+    public func createCustomAction(_ input: CreateCustomActionRequest, logger: Logger = .current) async throws -> CreateCustomActionResult {
         try await self.client.execute(
             operation: "CreateCustomAction", 
             path: "/create-custom-action", 
@@ -228,7 +228,7 @@ public struct Chatbot: AWSService {
         clientToken: String? = CreateCustomActionRequest.idempotencyToken(),
         definition: CustomActionDefinition,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomActionResult {
         let input = CreateCustomActionRequest(
             actionName: actionName, 
@@ -244,7 +244,7 @@ public struct Chatbot: AWSService {
     /// Creates an AWS Chatbot configuration for Microsoft Teams.
     @Sendable
     @inlinable
-    public func createMicrosoftTeamsChannelConfiguration(_ input: CreateTeamsChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTeamsChannelConfigurationResult {
+    public func createMicrosoftTeamsChannelConfiguration(_ input: CreateTeamsChannelConfigurationRequest, logger: Logger = .current) async throws -> CreateTeamsChannelConfigurationResult {
         try await self.client.execute(
             operation: "CreateMicrosoftTeamsChannelConfiguration", 
             path: "/create-ms-teams-channel-configuration", 
@@ -284,7 +284,7 @@ public struct Chatbot: AWSService {
         teamName: String? = nil,
         tenantId: String,
         userAuthorizationRequired: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTeamsChannelConfigurationResult {
         let input = CreateTeamsChannelConfigurationRequest(
             channelId: channelId, 
@@ -306,7 +306,7 @@ public struct Chatbot: AWSService {
     /// Creates an AWS Chatbot confugration for Slack.
     @Sendable
     @inlinable
-    public func createSlackChannelConfiguration(_ input: CreateSlackChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSlackChannelConfigurationResult {
+    public func createSlackChannelConfiguration(_ input: CreateSlackChannelConfigurationRequest, logger: Logger = .current) async throws -> CreateSlackChannelConfigurationResult {
         try await self.client.execute(
             operation: "CreateSlackChannelConfiguration", 
             path: "/create-slack-channel-configuration", 
@@ -342,7 +342,7 @@ public struct Chatbot: AWSService {
         snsTopicArns: [String]? = nil,
         tags: [Tag]? = nil,
         userAuthorizationRequired: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSlackChannelConfigurationResult {
         let input = CreateSlackChannelConfigurationRequest(
             configurationName: configurationName, 
@@ -362,7 +362,7 @@ public struct Chatbot: AWSService {
     /// Deletes a Amazon Chime webhook configuration for AWS Chatbot.
     @Sendable
     @inlinable
-    public func deleteChimeWebhookConfiguration(_ input: DeleteChimeWebhookConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChimeWebhookConfigurationResult {
+    public func deleteChimeWebhookConfiguration(_ input: DeleteChimeWebhookConfigurationRequest, logger: Logger = .current) async throws -> DeleteChimeWebhookConfigurationResult {
         try await self.client.execute(
             operation: "DeleteChimeWebhookConfiguration", 
             path: "/delete-chime-webhook-configuration", 
@@ -380,7 +380,7 @@ public struct Chatbot: AWSService {
     @inlinable
     public func deleteChimeWebhookConfiguration(
         chatConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChimeWebhookConfigurationResult {
         let input = DeleteChimeWebhookConfigurationRequest(
             chatConfigurationArn: chatConfigurationArn
@@ -391,7 +391,7 @@ public struct Chatbot: AWSService {
     /// Deletes a custom action.
     @Sendable
     @inlinable
-    public func deleteCustomAction(_ input: DeleteCustomActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomActionResult {
+    public func deleteCustomAction(_ input: DeleteCustomActionRequest, logger: Logger = .current) async throws -> DeleteCustomActionResult {
         try await self.client.execute(
             operation: "DeleteCustomAction", 
             path: "/delete-custom-action", 
@@ -409,7 +409,7 @@ public struct Chatbot: AWSService {
     @inlinable
     public func deleteCustomAction(
         customActionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomActionResult {
         let input = DeleteCustomActionRequest(
             customActionArn: customActionArn
@@ -420,7 +420,7 @@ public struct Chatbot: AWSService {
     /// Deletes a Microsoft Teams channel configuration for AWS Chatbot
     @Sendable
     @inlinable
-    public func deleteMicrosoftTeamsChannelConfiguration(_ input: DeleteTeamsChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTeamsChannelConfigurationResult {
+    public func deleteMicrosoftTeamsChannelConfiguration(_ input: DeleteTeamsChannelConfigurationRequest, logger: Logger = .current) async throws -> DeleteTeamsChannelConfigurationResult {
         try await self.client.execute(
             operation: "DeleteMicrosoftTeamsChannelConfiguration", 
             path: "/delete-ms-teams-channel-configuration", 
@@ -438,7 +438,7 @@ public struct Chatbot: AWSService {
     @inlinable
     public func deleteMicrosoftTeamsChannelConfiguration(
         chatConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTeamsChannelConfigurationResult {
         let input = DeleteTeamsChannelConfigurationRequest(
             chatConfigurationArn: chatConfigurationArn
@@ -449,7 +449,7 @@ public struct Chatbot: AWSService {
     /// Deletes the Microsoft Teams team authorization allowing for channels to be configured in that Microsoft Teams team. Note that the Microsoft Teams team must have no channels configured to remove it.
     @Sendable
     @inlinable
-    public func deleteMicrosoftTeamsConfiguredTeam(_ input: DeleteTeamsConfiguredTeamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTeamsConfiguredTeamResult {
+    public func deleteMicrosoftTeamsConfiguredTeam(_ input: DeleteTeamsConfiguredTeamRequest, logger: Logger = .current) async throws -> DeleteTeamsConfiguredTeamResult {
         try await self.client.execute(
             operation: "DeleteMicrosoftTeamsConfiguredTeam", 
             path: "/delete-ms-teams-configured-teams", 
@@ -467,7 +467,7 @@ public struct Chatbot: AWSService {
     @inlinable
     public func deleteMicrosoftTeamsConfiguredTeam(
         teamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTeamsConfiguredTeamResult {
         let input = DeleteTeamsConfiguredTeamRequest(
             teamId: teamId
@@ -478,7 +478,7 @@ public struct Chatbot: AWSService {
     /// Identifes a user level permission for a channel configuration.
     @Sendable
     @inlinable
-    public func deleteMicrosoftTeamsUserIdentity(_ input: DeleteMicrosoftTeamsUserIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMicrosoftTeamsUserIdentityResult {
+    public func deleteMicrosoftTeamsUserIdentity(_ input: DeleteMicrosoftTeamsUserIdentityRequest, logger: Logger = .current) async throws -> DeleteMicrosoftTeamsUserIdentityResult {
         try await self.client.execute(
             operation: "DeleteMicrosoftTeamsUserIdentity", 
             path: "/delete-ms-teams-user-identity", 
@@ -498,7 +498,7 @@ public struct Chatbot: AWSService {
     public func deleteMicrosoftTeamsUserIdentity(
         chatConfigurationArn: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMicrosoftTeamsUserIdentityResult {
         let input = DeleteMicrosoftTeamsUserIdentityRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -510,7 +510,7 @@ public struct Chatbot: AWSService {
     /// Deletes a Slack channel configuration for AWS Chatbot
     @Sendable
     @inlinable
-    public func deleteSlackChannelConfiguration(_ input: DeleteSlackChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSlackChannelConfigurationResult {
+    public func deleteSlackChannelConfiguration(_ input: DeleteSlackChannelConfigurationRequest, logger: Logger = .current) async throws -> DeleteSlackChannelConfigurationResult {
         try await self.client.execute(
             operation: "DeleteSlackChannelConfiguration", 
             path: "/delete-slack-channel-configuration", 
@@ -528,7 +528,7 @@ public struct Chatbot: AWSService {
     @inlinable
     public func deleteSlackChannelConfiguration(
         chatConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSlackChannelConfigurationResult {
         let input = DeleteSlackChannelConfigurationRequest(
             chatConfigurationArn: chatConfigurationArn
@@ -539,7 +539,7 @@ public struct Chatbot: AWSService {
     /// Deletes a user level permission for a Slack channel configuration.
     @Sendable
     @inlinable
-    public func deleteSlackUserIdentity(_ input: DeleteSlackUserIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSlackUserIdentityResult {
+    public func deleteSlackUserIdentity(_ input: DeleteSlackUserIdentityRequest, logger: Logger = .current) async throws -> DeleteSlackUserIdentityResult {
         try await self.client.execute(
             operation: "DeleteSlackUserIdentity", 
             path: "/delete-slack-user-identity", 
@@ -561,7 +561,7 @@ public struct Chatbot: AWSService {
         chatConfigurationArn: String,
         slackTeamId: String,
         slackUserId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSlackUserIdentityResult {
         let input = DeleteSlackUserIdentityRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -574,7 +574,7 @@ public struct Chatbot: AWSService {
     /// Deletes the Slack workspace authorization that allows channels to be configured in that workspace. This requires all configured channels in the workspace to be deleted.
     @Sendable
     @inlinable
-    public func deleteSlackWorkspaceAuthorization(_ input: DeleteSlackWorkspaceAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSlackWorkspaceAuthorizationResult {
+    public func deleteSlackWorkspaceAuthorization(_ input: DeleteSlackWorkspaceAuthorizationRequest, logger: Logger = .current) async throws -> DeleteSlackWorkspaceAuthorizationResult {
         try await self.client.execute(
             operation: "DeleteSlackWorkspaceAuthorization", 
             path: "/delete-slack-workspace-authorization", 
@@ -592,7 +592,7 @@ public struct Chatbot: AWSService {
     @inlinable
     public func deleteSlackWorkspaceAuthorization(
         slackTeamId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSlackWorkspaceAuthorizationResult {
         let input = DeleteSlackWorkspaceAuthorizationRequest(
             slackTeamId: slackTeamId
@@ -603,7 +603,7 @@ public struct Chatbot: AWSService {
     /// Lists Amazon Chime webhook configurations optionally filtered by ChatConfigurationArn
     @Sendable
     @inlinable
-    public func describeChimeWebhookConfigurations(_ input: DescribeChimeWebhookConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChimeWebhookConfigurationsResult {
+    public func describeChimeWebhookConfigurations(_ input: DescribeChimeWebhookConfigurationsRequest, logger: Logger = .current) async throws -> DescribeChimeWebhookConfigurationsResult {
         try await self.client.execute(
             operation: "DescribeChimeWebhookConfigurations", 
             path: "/describe-chime-webhook-configurations", 
@@ -625,7 +625,7 @@ public struct Chatbot: AWSService {
         chatConfigurationArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChimeWebhookConfigurationsResult {
         let input = DescribeChimeWebhookConfigurationsRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -638,7 +638,7 @@ public struct Chatbot: AWSService {
     /// Lists Slack channel configurations optionally filtered by ChatConfigurationArn
     @Sendable
     @inlinable
-    public func describeSlackChannelConfigurations(_ input: DescribeSlackChannelConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSlackChannelConfigurationsResult {
+    public func describeSlackChannelConfigurations(_ input: DescribeSlackChannelConfigurationsRequest, logger: Logger = .current) async throws -> DescribeSlackChannelConfigurationsResult {
         try await self.client.execute(
             operation: "DescribeSlackChannelConfigurations", 
             path: "/describe-slack-channel-configurations", 
@@ -660,7 +660,7 @@ public struct Chatbot: AWSService {
         chatConfigurationArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSlackChannelConfigurationsResult {
         let input = DescribeSlackChannelConfigurationsRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -673,7 +673,7 @@ public struct Chatbot: AWSService {
     /// Lists all Slack user identities with a mapped role.
     @Sendable
     @inlinable
-    public func describeSlackUserIdentities(_ input: DescribeSlackUserIdentitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSlackUserIdentitiesResult {
+    public func describeSlackUserIdentities(_ input: DescribeSlackUserIdentitiesRequest, logger: Logger = .current) async throws -> DescribeSlackUserIdentitiesResult {
         try await self.client.execute(
             operation: "DescribeSlackUserIdentities", 
             path: "/describe-slack-user-identities", 
@@ -695,7 +695,7 @@ public struct Chatbot: AWSService {
         chatConfigurationArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSlackUserIdentitiesResult {
         let input = DescribeSlackUserIdentitiesRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -708,7 +708,7 @@ public struct Chatbot: AWSService {
     /// List all authorized Slack workspaces connected to the AWS Account onboarded with AWS Chatbot.
     @Sendable
     @inlinable
-    public func describeSlackWorkspaces(_ input: DescribeSlackWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSlackWorkspacesResult {
+    public func describeSlackWorkspaces(_ input: DescribeSlackWorkspacesRequest, logger: Logger = .current) async throws -> DescribeSlackWorkspacesResult {
         try await self.client.execute(
             operation: "DescribeSlackWorkspaces", 
             path: "/describe-slack-workspaces", 
@@ -728,7 +728,7 @@ public struct Chatbot: AWSService {
     public func describeSlackWorkspaces(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSlackWorkspacesResult {
         let input = DescribeSlackWorkspacesRequest(
             maxResults: maxResults, 
@@ -740,7 +740,7 @@ public struct Chatbot: AWSService {
     /// Unlink a resource, for example a custom action, from a channel configuration.
     @Sendable
     @inlinable
-    public func disassociateFromConfiguration(_ input: DisassociateFromConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFromConfigurationResult {
+    public func disassociateFromConfiguration(_ input: DisassociateFromConfigurationRequest, logger: Logger = .current) async throws -> DisassociateFromConfigurationResult {
         try await self.client.execute(
             operation: "DisassociateFromConfiguration", 
             path: "/disassociate-from-configuration", 
@@ -760,7 +760,7 @@ public struct Chatbot: AWSService {
     public func disassociateFromConfiguration(
         chatConfiguration: String,
         resource: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFromConfigurationResult {
         let input = DisassociateFromConfigurationRequest(
             chatConfiguration: chatConfiguration, 
@@ -772,7 +772,7 @@ public struct Chatbot: AWSService {
     /// Returns AWS Chatbot account preferences.
     @Sendable
     @inlinable
-    public func getAccountPreferences(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountPreferencesResult {
+    public func getAccountPreferences(logger: Logger = .current) async throws -> GetAccountPreferencesResult {
         try await self.client.execute(
             operation: "GetAccountPreferences", 
             path: "/get-account-preferences", 
@@ -785,7 +785,7 @@ public struct Chatbot: AWSService {
     /// Returns a custom action.
     @Sendable
     @inlinable
-    public func getCustomAction(_ input: GetCustomActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomActionResult {
+    public func getCustomAction(_ input: GetCustomActionRequest, logger: Logger = .current) async throws -> GetCustomActionResult {
         try await self.client.execute(
             operation: "GetCustomAction", 
             path: "/get-custom-action", 
@@ -803,7 +803,7 @@ public struct Chatbot: AWSService {
     @inlinable
     public func getCustomAction(
         customActionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomActionResult {
         let input = GetCustomActionRequest(
             customActionArn: customActionArn
@@ -814,7 +814,7 @@ public struct Chatbot: AWSService {
     /// Returns a Microsoft Teams channel configuration in an AWS account.
     @Sendable
     @inlinable
-    public func getMicrosoftTeamsChannelConfiguration(_ input: GetTeamsChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTeamsChannelConfigurationResult {
+    public func getMicrosoftTeamsChannelConfiguration(_ input: GetTeamsChannelConfigurationRequest, logger: Logger = .current) async throws -> GetTeamsChannelConfigurationResult {
         try await self.client.execute(
             operation: "GetMicrosoftTeamsChannelConfiguration", 
             path: "/get-ms-teams-channel-configuration", 
@@ -832,7 +832,7 @@ public struct Chatbot: AWSService {
     @inlinable
     public func getMicrosoftTeamsChannelConfiguration(
         chatConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTeamsChannelConfigurationResult {
         let input = GetTeamsChannelConfigurationRequest(
             chatConfigurationArn: chatConfigurationArn
@@ -843,7 +843,7 @@ public struct Chatbot: AWSService {
     /// Lists resources associated with a channel configuration.
     @Sendable
     @inlinable
-    public func listAssociations(_ input: ListAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociationsResult {
+    public func listAssociations(_ input: ListAssociationsRequest, logger: Logger = .current) async throws -> ListAssociationsResult {
         try await self.client.execute(
             operation: "ListAssociations", 
             path: "/list-associations", 
@@ -865,7 +865,7 @@ public struct Chatbot: AWSService {
         chatConfiguration: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociationsResult {
         let input = ListAssociationsRequest(
             chatConfiguration: chatConfiguration, 
@@ -878,7 +878,7 @@ public struct Chatbot: AWSService {
     /// Lists custom actions defined in this account.
     @Sendable
     @inlinable
-    public func listCustomActions(_ input: ListCustomActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomActionsResult {
+    public func listCustomActions(_ input: ListCustomActionsRequest, logger: Logger = .current) async throws -> ListCustomActionsResult {
         try await self.client.execute(
             operation: "ListCustomActions", 
             path: "/list-custom-actions", 
@@ -898,7 +898,7 @@ public struct Chatbot: AWSService {
     public func listCustomActions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomActionsResult {
         let input = ListCustomActionsRequest(
             maxResults: maxResults, 
@@ -910,7 +910,7 @@ public struct Chatbot: AWSService {
     /// Lists all AWS Chatbot Microsoft Teams channel configurations in an AWS account.
     @Sendable
     @inlinable
-    public func listMicrosoftTeamsChannelConfigurations(_ input: ListTeamsChannelConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTeamsChannelConfigurationsResult {
+    public func listMicrosoftTeamsChannelConfigurations(_ input: ListTeamsChannelConfigurationsRequest, logger: Logger = .current) async throws -> ListTeamsChannelConfigurationsResult {
         try await self.client.execute(
             operation: "ListMicrosoftTeamsChannelConfigurations", 
             path: "/list-ms-teams-channel-configurations", 
@@ -932,7 +932,7 @@ public struct Chatbot: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         teamId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTeamsChannelConfigurationsResult {
         let input = ListTeamsChannelConfigurationsRequest(
             maxResults: maxResults, 
@@ -945,7 +945,7 @@ public struct Chatbot: AWSService {
     /// Lists all authorized Microsoft Teams for an AWS Account
     @Sendable
     @inlinable
-    public func listMicrosoftTeamsConfiguredTeams(_ input: ListMicrosoftTeamsConfiguredTeamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMicrosoftTeamsConfiguredTeamsResult {
+    public func listMicrosoftTeamsConfiguredTeams(_ input: ListMicrosoftTeamsConfiguredTeamsRequest, logger: Logger = .current) async throws -> ListMicrosoftTeamsConfiguredTeamsResult {
         try await self.client.execute(
             operation: "ListMicrosoftTeamsConfiguredTeams", 
             path: "/list-ms-teams-configured-teams", 
@@ -965,7 +965,7 @@ public struct Chatbot: AWSService {
     public func listMicrosoftTeamsConfiguredTeams(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMicrosoftTeamsConfiguredTeamsResult {
         let input = ListMicrosoftTeamsConfiguredTeamsRequest(
             maxResults: maxResults, 
@@ -977,7 +977,7 @@ public struct Chatbot: AWSService {
     /// A list all Microsoft Teams user identities with a mapped role.
     @Sendable
     @inlinable
-    public func listMicrosoftTeamsUserIdentities(_ input: ListMicrosoftTeamsUserIdentitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMicrosoftTeamsUserIdentitiesResult {
+    public func listMicrosoftTeamsUserIdentities(_ input: ListMicrosoftTeamsUserIdentitiesRequest, logger: Logger = .current) async throws -> ListMicrosoftTeamsUserIdentitiesResult {
         try await self.client.execute(
             operation: "ListMicrosoftTeamsUserIdentities", 
             path: "/list-ms-teams-user-identities", 
@@ -999,7 +999,7 @@ public struct Chatbot: AWSService {
         chatConfigurationArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMicrosoftTeamsUserIdentitiesResult {
         let input = ListMicrosoftTeamsUserIdentitiesRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -1012,7 +1012,7 @@ public struct Chatbot: AWSService {
     /// Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a user, server, or role.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/list-tags-for-resource", 
@@ -1030,7 +1030,7 @@ public struct Chatbot: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -1041,7 +1041,7 @@ public struct Chatbot: AWSService {
     /// Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Resources are users, servers, roles, and other entities.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tag-resource", 
@@ -1061,7 +1061,7 @@ public struct Chatbot: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1073,7 +1073,7 @@ public struct Chatbot: AWSService {
     /// Detaches a key-value pair from a resource, as identified by its Amazon Resource Name (ARN). Resources are users, servers, roles, and other entities.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/untag-resource", 
@@ -1093,7 +1093,7 @@ public struct Chatbot: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1105,7 +1105,7 @@ public struct Chatbot: AWSService {
     /// Updates AWS Chatbot account preferences.
     @Sendable
     @inlinable
-    public func updateAccountPreferences(_ input: UpdateAccountPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountPreferencesResult {
+    public func updateAccountPreferences(_ input: UpdateAccountPreferencesRequest, logger: Logger = .current) async throws -> UpdateAccountPreferencesResult {
         try await self.client.execute(
             operation: "UpdateAccountPreferences", 
             path: "/update-account-preferences", 
@@ -1125,7 +1125,7 @@ public struct Chatbot: AWSService {
     public func updateAccountPreferences(
         trainingDataCollectionEnabled: Bool? = nil,
         userAuthorizationRequired: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountPreferencesResult {
         let input = UpdateAccountPreferencesRequest(
             trainingDataCollectionEnabled: trainingDataCollectionEnabled, 
@@ -1137,7 +1137,7 @@ public struct Chatbot: AWSService {
     /// Updates a Amazon Chime webhook configuration.
     @Sendable
     @inlinable
-    public func updateChimeWebhookConfiguration(_ input: UpdateChimeWebhookConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChimeWebhookConfigurationResult {
+    public func updateChimeWebhookConfiguration(_ input: UpdateChimeWebhookConfigurationRequest, logger: Logger = .current) async throws -> UpdateChimeWebhookConfigurationResult {
         try await self.client.execute(
             operation: "UpdateChimeWebhookConfiguration", 
             path: "/update-chime-webhook-configuration", 
@@ -1165,7 +1165,7 @@ public struct Chatbot: AWSService {
         snsTopicArns: [String]? = nil,
         webhookDescription: String? = nil,
         webhookUrl: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChimeWebhookConfigurationResult {
         let input = UpdateChimeWebhookConfigurationRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -1181,7 +1181,7 @@ public struct Chatbot: AWSService {
     /// Updates a custom action.
     @Sendable
     @inlinable
-    public func updateCustomAction(_ input: UpdateCustomActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomActionResult {
+    public func updateCustomAction(_ input: UpdateCustomActionRequest, logger: Logger = .current) async throws -> UpdateCustomActionResult {
         try await self.client.execute(
             operation: "UpdateCustomAction", 
             path: "/update-custom-action", 
@@ -1205,7 +1205,7 @@ public struct Chatbot: AWSService {
         attachments: [CustomActionAttachment]? = nil,
         customActionArn: String,
         definition: CustomActionDefinition,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomActionResult {
         let input = UpdateCustomActionRequest(
             aliasName: aliasName, 
@@ -1219,7 +1219,7 @@ public struct Chatbot: AWSService {
     /// Updates an Microsoft Teams channel configuration.
     @Sendable
     @inlinable
-    public func updateMicrosoftTeamsChannelConfiguration(_ input: UpdateTeamsChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTeamsChannelConfigurationResult {
+    public func updateMicrosoftTeamsChannelConfiguration(_ input: UpdateTeamsChannelConfigurationRequest, logger: Logger = .current) async throws -> UpdateTeamsChannelConfigurationResult {
         try await self.client.execute(
             operation: "UpdateMicrosoftTeamsChannelConfiguration", 
             path: "/update-ms-teams-channel-configuration", 
@@ -1251,7 +1251,7 @@ public struct Chatbot: AWSService {
         loggingLevel: String? = nil,
         snsTopicArns: [String]? = nil,
         userAuthorizationRequired: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTeamsChannelConfigurationResult {
         let input = UpdateTeamsChannelConfigurationRequest(
             channelId: channelId, 
@@ -1269,7 +1269,7 @@ public struct Chatbot: AWSService {
     /// Updates a Slack channel configuration.
     @Sendable
     @inlinable
-    public func updateSlackChannelConfiguration(_ input: UpdateSlackChannelConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSlackChannelConfigurationResult {
+    public func updateSlackChannelConfiguration(_ input: UpdateSlackChannelConfigurationRequest, logger: Logger = .current) async throws -> UpdateSlackChannelConfigurationResult {
         try await self.client.execute(
             operation: "UpdateSlackChannelConfiguration", 
             path: "/update-slack-channel-configuration", 
@@ -1301,7 +1301,7 @@ public struct Chatbot: AWSService {
         slackChannelName: String? = nil,
         snsTopicArns: [String]? = nil,
         userAuthorizationRequired: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSlackChannelConfigurationResult {
         let input = UpdateSlackChannelConfigurationRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -1338,7 +1338,7 @@ extension Chatbot {
     @inlinable
     public func describeChimeWebhookConfigurationsPaginator(
         _ input: DescribeChimeWebhookConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeChimeWebhookConfigurationsRequest, DescribeChimeWebhookConfigurationsResult> {
         return .init(
             input: input,
@@ -1358,7 +1358,7 @@ extension Chatbot {
     public func describeChimeWebhookConfigurationsPaginator(
         chatConfigurationArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeChimeWebhookConfigurationsRequest, DescribeChimeWebhookConfigurationsResult> {
         let input = DescribeChimeWebhookConfigurationsRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -1375,7 +1375,7 @@ extension Chatbot {
     @inlinable
     public func describeSlackChannelConfigurationsPaginator(
         _ input: DescribeSlackChannelConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSlackChannelConfigurationsRequest, DescribeSlackChannelConfigurationsResult> {
         return .init(
             input: input,
@@ -1395,7 +1395,7 @@ extension Chatbot {
     public func describeSlackChannelConfigurationsPaginator(
         chatConfigurationArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSlackChannelConfigurationsRequest, DescribeSlackChannelConfigurationsResult> {
         let input = DescribeSlackChannelConfigurationsRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -1412,7 +1412,7 @@ extension Chatbot {
     @inlinable
     public func describeSlackUserIdentitiesPaginator(
         _ input: DescribeSlackUserIdentitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSlackUserIdentitiesRequest, DescribeSlackUserIdentitiesResult> {
         return .init(
             input: input,
@@ -1432,7 +1432,7 @@ extension Chatbot {
     public func describeSlackUserIdentitiesPaginator(
         chatConfigurationArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSlackUserIdentitiesRequest, DescribeSlackUserIdentitiesResult> {
         let input = DescribeSlackUserIdentitiesRequest(
             chatConfigurationArn: chatConfigurationArn, 
@@ -1449,7 +1449,7 @@ extension Chatbot {
     @inlinable
     public func describeSlackWorkspacesPaginator(
         _ input: DescribeSlackWorkspacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSlackWorkspacesRequest, DescribeSlackWorkspacesResult> {
         return .init(
             input: input,
@@ -1467,7 +1467,7 @@ extension Chatbot {
     @inlinable
     public func describeSlackWorkspacesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSlackWorkspacesRequest, DescribeSlackWorkspacesResult> {
         let input = DescribeSlackWorkspacesRequest(
             maxResults: maxResults
@@ -1483,7 +1483,7 @@ extension Chatbot {
     @inlinable
     public func listAssociationsPaginator(
         _ input: ListAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociationsRequest, ListAssociationsResult> {
         return .init(
             input: input,
@@ -1503,7 +1503,7 @@ extension Chatbot {
     public func listAssociationsPaginator(
         chatConfiguration: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociationsRequest, ListAssociationsResult> {
         let input = ListAssociationsRequest(
             chatConfiguration: chatConfiguration, 
@@ -1520,7 +1520,7 @@ extension Chatbot {
     @inlinable
     public func listCustomActionsPaginator(
         _ input: ListCustomActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomActionsRequest, ListCustomActionsResult> {
         return .init(
             input: input,
@@ -1538,7 +1538,7 @@ extension Chatbot {
     @inlinable
     public func listCustomActionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomActionsRequest, ListCustomActionsResult> {
         let input = ListCustomActionsRequest(
             maxResults: maxResults
@@ -1554,7 +1554,7 @@ extension Chatbot {
     @inlinable
     public func listMicrosoftTeamsChannelConfigurationsPaginator(
         _ input: ListTeamsChannelConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTeamsChannelConfigurationsRequest, ListTeamsChannelConfigurationsResult> {
         return .init(
             input: input,
@@ -1574,7 +1574,7 @@ extension Chatbot {
     public func listMicrosoftTeamsChannelConfigurationsPaginator(
         maxResults: Int? = nil,
         teamId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTeamsChannelConfigurationsRequest, ListTeamsChannelConfigurationsResult> {
         let input = ListTeamsChannelConfigurationsRequest(
             maxResults: maxResults, 
@@ -1591,7 +1591,7 @@ extension Chatbot {
     @inlinable
     public func listMicrosoftTeamsConfiguredTeamsPaginator(
         _ input: ListMicrosoftTeamsConfiguredTeamsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMicrosoftTeamsConfiguredTeamsRequest, ListMicrosoftTeamsConfiguredTeamsResult> {
         return .init(
             input: input,
@@ -1609,7 +1609,7 @@ extension Chatbot {
     @inlinable
     public func listMicrosoftTeamsConfiguredTeamsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMicrosoftTeamsConfiguredTeamsRequest, ListMicrosoftTeamsConfiguredTeamsResult> {
         let input = ListMicrosoftTeamsConfiguredTeamsRequest(
             maxResults: maxResults
@@ -1625,7 +1625,7 @@ extension Chatbot {
     @inlinable
     public func listMicrosoftTeamsUserIdentitiesPaginator(
         _ input: ListMicrosoftTeamsUserIdentitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMicrosoftTeamsUserIdentitiesRequest, ListMicrosoftTeamsUserIdentitiesResult> {
         return .init(
             input: input,
@@ -1645,7 +1645,7 @@ extension Chatbot {
     public func listMicrosoftTeamsUserIdentitiesPaginator(
         chatConfigurationArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMicrosoftTeamsUserIdentitiesRequest, ListMicrosoftTeamsUserIdentitiesResult> {
         let input = ListMicrosoftTeamsUserIdentitiesRequest(
             chatConfigurationArn: chatConfigurationArn, 

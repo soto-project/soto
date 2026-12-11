@@ -136,7 +136,7 @@ public struct Omics: AWSService {
     /// Stops a multipart read set upload into a sequence store and returns a response with no body if the operation is successful. To confirm that a multipart read set upload has been stopped, use the ListMultipartReadSetUploads API operation to view all active multipart read set uploads.
     @Sendable
     @inlinable
-    public func abortMultipartReadSetUpload(_ input: AbortMultipartReadSetUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AbortMultipartReadSetUploadResponse {
+    public func abortMultipartReadSetUpload(_ input: AbortMultipartReadSetUploadRequest, logger: Logger = .current) async throws -> AbortMultipartReadSetUploadResponse {
         try await self.client.execute(
             operation: "AbortMultipartReadSetUpload", 
             path: "/sequencestore/{sequenceStoreId}/upload/{uploadId}/abort", 
@@ -157,7 +157,7 @@ public struct Omics: AWSService {
     public func abortMultipartReadSetUpload(
         sequenceStoreId: String,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AbortMultipartReadSetUploadResponse {
         let input = AbortMultipartReadSetUploadRequest(
             sequenceStoreId: sequenceStoreId, 
@@ -169,7 +169,7 @@ public struct Omics: AWSService {
     /// Accept a resource share request.
     @Sendable
     @inlinable
-    public func acceptShare(_ input: AcceptShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptShareResponse {
+    public func acceptShare(_ input: AcceptShareRequest, logger: Logger = .current) async throws -> AcceptShareResponse {
         try await self.client.execute(
             operation: "AcceptShare", 
             path: "/share/{shareId}", 
@@ -188,7 +188,7 @@ public struct Omics: AWSService {
     @inlinable
     public func acceptShare(
         shareId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptShareResponse {
         let input = AcceptShareRequest(
             shareId: shareId
@@ -199,7 +199,7 @@ public struct Omics: AWSService {
     /// Deletes one or more read sets. If the operation is successful, it returns a response with no body. If there is an error with deleting one of the read sets, the operation returns an error list. If the operation successfully deletes only a subset of files, it will return an error list for the remaining files that fail to be deleted. There is a limit of 100 read sets that can be deleted in each BatchDeleteReadSet API call.
     @Sendable
     @inlinable
-    public func batchDeleteReadSet(_ input: BatchDeleteReadSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteReadSetResponse {
+    public func batchDeleteReadSet(_ input: BatchDeleteReadSetRequest, logger: Logger = .current) async throws -> BatchDeleteReadSetResponse {
         try await self.client.execute(
             operation: "BatchDeleteReadSet", 
             path: "/sequencestore/{sequenceStoreId}/readset/batch/delete", 
@@ -220,7 +220,7 @@ public struct Omics: AWSService {
     public func batchDeleteReadSet(
         ids: [String],
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteReadSetResponse {
         let input = BatchDeleteReadSetRequest(
             ids: ids, 
@@ -232,7 +232,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Cancels an annotation import job.
     @Sendable
     @inlinable
-    public func cancelAnnotationImportJob(_ input: CancelAnnotationImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelAnnotationImportResponse {
+    public func cancelAnnotationImportJob(_ input: CancelAnnotationImportRequest, logger: Logger = .current) async throws -> CancelAnnotationImportResponse {
         try await self.client.execute(
             operation: "CancelAnnotationImportJob", 
             path: "/import/annotation/{jobId}", 
@@ -251,7 +251,7 @@ public struct Omics: AWSService {
     @inlinable
     public func cancelAnnotationImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelAnnotationImportResponse {
         let input = CancelAnnotationImportRequest(
             jobId: jobId
@@ -262,7 +262,7 @@ public struct Omics: AWSService {
     /// Cancels a run using its ID and returns a response with no body if the operation is successful. To confirm that the run has been cancelled, use the ListRuns API operation to check that it is no longer listed.
     @Sendable
     @inlinable
-    public func cancelRun(_ input: CancelRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelRun(_ input: CancelRunRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelRun", 
             path: "/run/{id}/cancel", 
@@ -281,7 +281,7 @@ public struct Omics: AWSService {
     @inlinable
     public func cancelRun(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelRunRequest(
             id: id
@@ -292,7 +292,7 @@ public struct Omics: AWSService {
     /// Cancels all runs within a specified batch. This operation prevents not-yet-submitted runs from starting and submits CancelRun requests for runs that have already started. Cancel is only allowed on batches in PENDING, SUBMITTING, or INPROGRESS state. Cancel operations are non-atomic and may be partially successful. Use GetBatch to review successfulCancelSubmissionCount and failedCancelSubmissionCount in the submissionSummary. Only one cancel or delete operation per batch is allowed at a time.
     @Sendable
     @inlinable
-    public func cancelRunBatch(_ input: CancelRunBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelRunBatchResponse {
+    public func cancelRunBatch(_ input: CancelRunBatchRequest, logger: Logger = .current) async throws -> CancelRunBatchResponse {
         try await self.client.execute(
             operation: "CancelRunBatch", 
             path: "/runBatch/cancel", 
@@ -311,7 +311,7 @@ public struct Omics: AWSService {
     @inlinable
     public func cancelRunBatch(
         batchId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelRunBatchResponse {
         let input = CancelRunBatchRequest(
             batchId: batchId
@@ -322,7 +322,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Cancels a variant import job.
     @Sendable
     @inlinable
-    public func cancelVariantImportJob(_ input: CancelVariantImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelVariantImportResponse {
+    public func cancelVariantImportJob(_ input: CancelVariantImportRequest, logger: Logger = .current) async throws -> CancelVariantImportResponse {
         try await self.client.execute(
             operation: "CancelVariantImportJob", 
             path: "/import/variant/{jobId}", 
@@ -341,7 +341,7 @@ public struct Omics: AWSService {
     @inlinable
     public func cancelVariantImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelVariantImportResponse {
         let input = CancelVariantImportRequest(
             jobId: jobId
@@ -352,7 +352,7 @@ public struct Omics: AWSService {
     /// Completes a multipart read set upload into a sequence store after you have initiated the upload process with CreateMultipartReadSetUpload and uploaded all read set parts using UploadReadSetPart. You must specify the parts you uploaded using the parts parameter. If the operation is successful, it returns the read set ID(s) of the uploaded read set(s). For more information, see Direct upload to a sequence store in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func completeMultipartReadSetUpload(_ input: CompleteMultipartReadSetUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteMultipartReadSetUploadResponse {
+    public func completeMultipartReadSetUpload(_ input: CompleteMultipartReadSetUploadRequest, logger: Logger = .current) async throws -> CompleteMultipartReadSetUploadResponse {
         try await self.client.execute(
             operation: "CompleteMultipartReadSetUpload", 
             path: "/sequencestore/{sequenceStoreId}/upload/{uploadId}/complete", 
@@ -375,7 +375,7 @@ public struct Omics: AWSService {
         parts: [CompleteReadSetUploadPartListItem],
         sequenceStoreId: String,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteMultipartReadSetUploadResponse {
         let input = CompleteMultipartReadSetUploadRequest(
             parts: parts, 
@@ -388,7 +388,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Creates an annotation store.
     @Sendable
     @inlinable
-    public func createAnnotationStore(_ input: CreateAnnotationStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnnotationStoreResponse {
+    public func createAnnotationStore(_ input: CreateAnnotationStoreRequest, logger: Logger = .current) async throws -> CreateAnnotationStoreResponse {
         try await self.client.execute(
             operation: "CreateAnnotationStore", 
             path: "/annotationStore", 
@@ -421,7 +421,7 @@ public struct Omics: AWSService {
         storeOptions: StoreOptions? = nil,
         tags: [String: String]? = nil,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnnotationStoreResponse {
         let input = CreateAnnotationStoreRequest(
             description: description, 
@@ -439,7 +439,7 @@ public struct Omics: AWSService {
     ///  Creates a new version of an annotation store.
     @Sendable
     @inlinable
-    public func createAnnotationStoreVersion(_ input: CreateAnnotationStoreVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnnotationStoreVersionResponse {
+    public func createAnnotationStoreVersion(_ input: CreateAnnotationStoreVersionRequest, logger: Logger = .current) async throws -> CreateAnnotationStoreVersionResponse {
         try await self.client.execute(
             operation: "CreateAnnotationStoreVersion", 
             path: "/annotationStore/{name}/version", 
@@ -466,7 +466,7 @@ public struct Omics: AWSService {
         tags: [String: String]? = nil,
         versionName: String,
         versionOptions: VersionOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnnotationStoreVersionResponse {
         let input = CreateAnnotationStoreVersionRequest(
             description: description, 
@@ -481,7 +481,7 @@ public struct Omics: AWSService {
     /// Create a new configuration.
     @Sendable
     @inlinable
-    public func createConfiguration(_ input: CreateConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationResponse {
+    public func createConfiguration(_ input: CreateConfigurationRequest, logger: Logger = .current) async throws -> CreateConfigurationResponse {
         try await self.client.execute(
             operation: "CreateConfiguration", 
             path: "/configuration", 
@@ -508,7 +508,7 @@ public struct Omics: AWSService {
         requestId: String = CreateConfigurationRequest.idempotencyToken(),
         runConfigurations: RunConfigurations,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationResponse {
         let input = CreateConfigurationRequest(
             description: description, 
@@ -523,7 +523,7 @@ public struct Omics: AWSService {
     /// Initiates a multipart read set upload for uploading partitioned source files into a sequence store. You can directly import source files from an EC2 instance and other local compute, or from an S3 bucket. To separate these source files into parts, use the split operation. Each part cannot be larger than 100 MB. If the operation is successful, it provides an uploadId which is required by the UploadReadSetPart API operation to upload parts into a sequence store. To continue uploading a multipart read set into your sequence store, you must use the UploadReadSetPart API operation to upload each part individually following the steps below:   Specify the uploadId obtained from the previous call to CreateMultipartReadSetUpload.   Upload parts for that uploadId.   When you have finished uploading parts, use the CompleteMultipartReadSetUpload API to complete the multipart read set upload and to retrieve the final read set IDs in the response. To learn more about creating parts and the split operation, see Direct upload to a sequence store in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func createMultipartReadSetUpload(_ input: CreateMultipartReadSetUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMultipartReadSetUploadResponse {
+    public func createMultipartReadSetUpload(_ input: CreateMultipartReadSetUploadRequest, logger: Logger = .current) async throws -> CreateMultipartReadSetUploadResponse {
         try await self.client.execute(
             operation: "CreateMultipartReadSetUpload", 
             path: "/sequencestore/{sequenceStoreId}/upload", 
@@ -560,7 +560,7 @@ public struct Omics: AWSService {
         sourceFileType: FileType,
         subjectId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMultipartReadSetUploadResponse {
         let input = CreateMultipartReadSetUploadRequest(
             clientToken: clientToken, 
@@ -580,7 +580,7 @@ public struct Omics: AWSService {
     /// Creates a reference store and returns metadata in JSON format. Reference stores are used to store reference genomes in FASTA format. A reference store is created when the first reference genome is imported. To import additional reference genomes from an Amazon S3 bucket, use the StartReferenceImportJob API operation.  For more information, see Creating a HealthOmics reference store in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func createReferenceStore(_ input: CreateReferenceStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReferenceStoreResponse {
+    public func createReferenceStore(_ input: CreateReferenceStoreRequest, logger: Logger = .current) async throws -> CreateReferenceStoreResponse {
         try await self.client.execute(
             operation: "CreateReferenceStore", 
             path: "/referencestore", 
@@ -607,7 +607,7 @@ public struct Omics: AWSService {
         name: String,
         sseConfig: SseConfig? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReferenceStoreResponse {
         let input = CreateReferenceStoreRequest(
             clientToken: clientToken, 
@@ -622,7 +622,7 @@ public struct Omics: AWSService {
     /// Creates a run cache to store and reference task outputs from completed private runs. Specify an Amazon S3 location where Amazon Web Services HealthOmics saves the cached data. This data must be immediately accessible and not in an archived state. You can save intermediate task files to a run cache if they are declared as task outputs in the workflow definition file. For more information, see Call caching and Creating a run cache in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func createRunCache(_ input: CreateRunCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRunCacheResponse {
+    public func createRunCache(_ input: CreateRunCacheRequest, logger: Logger = .current) async throws -> CreateRunCacheResponse {
         try await self.client.execute(
             operation: "CreateRunCache", 
             path: "/runCache", 
@@ -653,7 +653,7 @@ public struct Omics: AWSService {
         name: String? = nil,
         requestId: String = CreateRunCacheRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRunCacheResponse {
         let input = CreateRunCacheRequest(
             cacheBehavior: cacheBehavior, 
@@ -670,7 +670,7 @@ public struct Omics: AWSService {
     /// Creates a run group to limit the compute resources for the runs that are added to the group. Returns an ARN, ID, and tags for the run group.
     @Sendable
     @inlinable
-    public func createRunGroup(_ input: CreateRunGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRunGroupResponse {
+    public func createRunGroup(_ input: CreateRunGroupRequest, logger: Logger = .current) async throws -> CreateRunGroupResponse {
         try await self.client.execute(
             operation: "CreateRunGroup", 
             path: "/runGroup", 
@@ -701,7 +701,7 @@ public struct Omics: AWSService {
         name: String? = nil,
         requestId: String = CreateRunGroupRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRunGroupResponse {
         let input = CreateRunGroupRequest(
             maxCpus: maxCpus, 
@@ -718,7 +718,7 @@ public struct Omics: AWSService {
     /// Creates a sequence store and returns its metadata. Sequence stores are used to store sequence data files called read sets that are saved in FASTQ, BAM, uBAM, or CRAM formats. For aligned formats (BAM and CRAM), a sequence store can only use one reference genome. For unaligned formats (FASTQ and uBAM), a reference genome is not required. You can create multiple sequence stores per region per account.  The following are optional parameters you can specify for your sequence store:   Use s3AccessConfig to configure your sequence store with S3 access logs (recommended).   Use sseConfig to define your own KMS key for encryption.   Use eTagAlgorithmFamily to define which algorithm to use for the HealthOmics eTag on objects.   Use fallbackLocation to define a backup location for storing files that have failed a direct upload.   Use propagatedSetLevelTags to configure tags that propagate to all objects in your store.   For more information, see Creating a HealthOmics sequence store in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func createSequenceStore(_ input: CreateSequenceStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSequenceStoreResponse {
+    public func createSequenceStore(_ input: CreateSequenceStoreRequest, logger: Logger = .current) async throws -> CreateSequenceStoreResponse {
         try await self.client.execute(
             operation: "CreateSequenceStore", 
             path: "/sequencestore", 
@@ -753,7 +753,7 @@ public struct Omics: AWSService {
         s3AccessConfig: S3AccessConfig? = nil,
         sseConfig: SseConfig? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSequenceStoreResponse {
         let input = CreateSequenceStoreRequest(
             clientToken: clientToken, 
@@ -772,7 +772,7 @@ public struct Omics: AWSService {
     /// Creates a cross-account shared resource. The resource owner makes an offer to share the resource with the principal subscriber (an Amazon Web Services user with a different account than the resource owner). The following resources support cross-account sharing:   HealthOmics variant stores   HealthOmics annotation stores   Private workflows
     @Sendable
     @inlinable
-    public func createShare(_ input: CreateShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateShareResponse {
+    public func createShare(_ input: CreateShareRequest, logger: Logger = .current) async throws -> CreateShareResponse {
         try await self.client.execute(
             operation: "CreateShare", 
             path: "/share", 
@@ -795,7 +795,7 @@ public struct Omics: AWSService {
         principalSubscriber: String,
         resourceArn: String,
         shareName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateShareResponse {
         let input = CreateShareRequest(
             principalSubscriber: principalSubscriber, 
@@ -808,7 +808,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Creates a variant store.
     @Sendable
     @inlinable
-    public func createVariantStore(_ input: CreateVariantStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVariantStoreResponse {
+    public func createVariantStore(_ input: CreateVariantStoreRequest, logger: Logger = .current) async throws -> CreateVariantStoreResponse {
         try await self.client.execute(
             operation: "CreateVariantStore", 
             path: "/variantStore", 
@@ -835,7 +835,7 @@ public struct Omics: AWSService {
         reference: ReferenceItem,
         sseConfig: SseConfig? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVariantStoreResponse {
         let input = CreateVariantStoreRequest(
             description: description, 
@@ -850,7 +850,7 @@ public struct Omics: AWSService {
     /// Creates a private workflow. Before you create a private workflow, you must create and configure these required resources:    Workflow definition file: A workflow definition file written in WDL, Nextflow, or CWL. The workflow definition specifies the inputs and outputs for runs that use the workflow. It also includes specifications for the runs and run tasks for your workflow, including compute and memory requirements. The workflow definition file must be in .zip format. For more information, see Workflow definition files in Amazon Web Services HealthOmics.   You can use Amazon Q CLI to build and validate your workflow definition files in WDL, Nextflow, and CWL. For more information, see Example prompts for Amazon Q CLI and the Amazon Web Services HealthOmics Agentic generative AI tutorial on GitHub.      (Optional) Parameter template file: A parameter template file written in JSON. Create the file to define the run parameters, or Amazon Web Services HealthOmics generates the parameter template for you. For more information, see Parameter template files for HealthOmics workflows.     ECR container images: Create container images for the workflow in a private ECR repository, or synchronize images from a supported upstream registry with your Amazon ECR private repository.    (Optional) Sentieon licenses: Request a Sentieon license to use the Sentieon software in private workflows.   For more information, see Creating or updating a private workflow in Amazon Web Services HealthOmics in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowResponse {
+    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = .current) async throws -> CreateWorkflowResponse {
         try await self.client.execute(
             operation: "CreateWorkflow", 
             path: "/workflow", 
@@ -907,7 +907,7 @@ public struct Omics: AWSService {
         storageType: StorageType? = nil,
         tags: [String: String]? = nil,
         workflowBucketOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowResponse {
         let input = CreateWorkflowRequest(
             accelerators: accelerators, 
@@ -937,7 +937,7 @@ public struct Omics: AWSService {
     /// Creates a new workflow version for the workflow that you specify with the workflowId parameter. When you create a new version of a workflow, you need to specify the configuration for the new version. It doesn't inherit any configuration values from the workflow. Provide a version name that is unique for this workflow. You cannot change the name after HealthOmics creates the version.  Don't include any personally identifiable information (PII) in the version name. Version names appear in the workflow version ARN.  For more information, see Workflow versioning in Amazon Web Services HealthOmics in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func createWorkflowVersion(_ input: CreateWorkflowVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowVersionResponse {
+    public func createWorkflowVersion(_ input: CreateWorkflowVersionRequest, logger: Logger = .current) async throws -> CreateWorkflowVersionResponse {
         try await self.client.execute(
             operation: "CreateWorkflowVersion", 
             path: "/workflow/{workflowId}/version", 
@@ -996,7 +996,7 @@ public struct Omics: AWSService {
         versionName: String,
         workflowBucketOwnerId: String? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowVersionResponse {
         let input = CreateWorkflowVersionRequest(
             accelerators: accelerators, 
@@ -1027,7 +1027,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Deletes an annotation store.
     @Sendable
     @inlinable
-    public func deleteAnnotationStore(_ input: DeleteAnnotationStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAnnotationStoreResponse {
+    public func deleteAnnotationStore(_ input: DeleteAnnotationStoreRequest, logger: Logger = .current) async throws -> DeleteAnnotationStoreResponse {
         try await self.client.execute(
             operation: "DeleteAnnotationStore", 
             path: "/annotationStore/{name}", 
@@ -1048,7 +1048,7 @@ public struct Omics: AWSService {
     public func deleteAnnotationStore(
         force: Bool? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAnnotationStoreResponse {
         let input = DeleteAnnotationStoreRequest(
             force: force, 
@@ -1060,7 +1060,7 @@ public struct Omics: AWSService {
     ///  Deletes one or multiple versions of an annotation store.
     @Sendable
     @inlinable
-    public func deleteAnnotationStoreVersions(_ input: DeleteAnnotationStoreVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAnnotationStoreVersionsResponse {
+    public func deleteAnnotationStoreVersions(_ input: DeleteAnnotationStoreVersionsRequest, logger: Logger = .current) async throws -> DeleteAnnotationStoreVersionsResponse {
         try await self.client.execute(
             operation: "DeleteAnnotationStoreVersions", 
             path: "/annotationStore/{name}/versions/delete", 
@@ -1083,7 +1083,7 @@ public struct Omics: AWSService {
         force: Bool? = nil,
         name: String,
         versions: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAnnotationStoreVersionsResponse {
         let input = DeleteAnnotationStoreVersionsRequest(
             force: force, 
@@ -1096,7 +1096,7 @@ public struct Omics: AWSService {
     /// Deletes a run batch resource and its associated metadata. This operation does not delete the individual workflow runs. To delete the runs, call DeleteRunBatch before calling DeleteBatch.  DeleteBatch requires the batch to be in a terminal state: PROCESSED, FAILED, CANCELLED, RUNS_DELETE_FAILED, or RUNS_DELETED. After DeleteBatch completes, the batch metadata is no longer accessible. You cannot call GetBatch, ListRunsInBatch, DeleteRunBatch, or CancelRunBatch on a deleted batch.
     @Sendable
     @inlinable
-    public func deleteBatch(_ input: DeleteBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteBatch(_ input: DeleteBatchRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteBatch", 
             path: "/runBatch/{batchId}", 
@@ -1115,7 +1115,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteBatch(
         batchId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteBatchRequest(
             batchId: batchId
@@ -1126,7 +1126,7 @@ public struct Omics: AWSService {
     /// Delete an existing configuration.
     @Sendable
     @inlinable
-    public func deleteConfiguration(_ input: DeleteConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfiguration(_ input: DeleteConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfiguration", 
             path: "/configuration/{name}", 
@@ -1145,7 +1145,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteConfiguration(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfigurationRequest(
             name: name
@@ -1156,7 +1156,7 @@ public struct Omics: AWSService {
     /// Deletes a reference genome and returns a response with no body if the operation is successful. The read set associated with the reference genome must first be deleted before deleting the reference genome. After the reference genome is deleted, you can delete the reference store using the DeleteReferenceStore API operation. For more information, see Deleting HealthOmics reference and sequence stores in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func deleteReference(_ input: DeleteReferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReferenceResponse {
+    public func deleteReference(_ input: DeleteReferenceRequest, logger: Logger = .current) async throws -> DeleteReferenceResponse {
         try await self.client.execute(
             operation: "DeleteReference", 
             path: "/referencestore/{referenceStoreId}/reference/{id}", 
@@ -1177,7 +1177,7 @@ public struct Omics: AWSService {
     public func deleteReference(
         id: String,
         referenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReferenceResponse {
         let input = DeleteReferenceRequest(
             id: id, 
@@ -1189,7 +1189,7 @@ public struct Omics: AWSService {
     /// Deletes a reference store and returns a response with no body if the operation is successful. You can only delete a reference store when it does not contain any reference genomes. To empty a reference store, use DeleteReference. For more information about your workflow status, see Deleting HealthOmics reference and sequence stores in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func deleteReferenceStore(_ input: DeleteReferenceStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReferenceStoreResponse {
+    public func deleteReferenceStore(_ input: DeleteReferenceStoreRequest, logger: Logger = .current) async throws -> DeleteReferenceStoreResponse {
         try await self.client.execute(
             operation: "DeleteReferenceStore", 
             path: "/referencestore/{id}", 
@@ -1208,7 +1208,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteReferenceStore(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReferenceStoreResponse {
         let input = DeleteReferenceStoreRequest(
             id: id
@@ -1219,7 +1219,7 @@ public struct Omics: AWSService {
     /// Deletes a run and returns a response with no body if the operation is successful. You can only delete a run that has reached a COMPLETED, FAILED, or CANCELLED stage. A completed run has delivered an output, or was cancelled and resulted in no output. When you delete a run, only the metadata associated with the run is deleted. The run outputs remain in Amazon S3 and logs remain in CloudWatch. To verify that the workflow is deleted:   Use ListRuns to confirm the workflow no longer appears in the list.   Use GetRun to verify the workflow cannot be found.
     @Sendable
     @inlinable
-    public func deleteRun(_ input: DeleteRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRun(_ input: DeleteRunRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRun", 
             path: "/run/{id}", 
@@ -1238,7 +1238,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteRun(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRunRequest(
             id: id
@@ -1249,7 +1249,7 @@ public struct Omics: AWSService {
     /// Deletes the individual workflow runs within a batch. This operation is separate from DeleteBatch, which removes the batch metadata. Delete is only allowed on batches in PROCESSED or CANCELLED state. Delete operations are non-atomic and may be partially successful. Use GetBatch to review successfulDeleteSubmissionCount and failedDeleteSubmissionCount in the submissionSummary. Only one cancel or delete operation per batch is allowed at a time.
     @Sendable
     @inlinable
-    public func deleteRunBatch(_ input: DeleteRunBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRunBatchResponse {
+    public func deleteRunBatch(_ input: DeleteRunBatchRequest, logger: Logger = .current) async throws -> DeleteRunBatchResponse {
         try await self.client.execute(
             operation: "DeleteRunBatch", 
             path: "/runBatch/delete", 
@@ -1268,7 +1268,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteRunBatch(
         batchId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRunBatchResponse {
         let input = DeleteRunBatchRequest(
             batchId: batchId
@@ -1279,7 +1279,7 @@ public struct Omics: AWSService {
     /// Deletes a run cache and returns a response with no body if the operation is successful. This action removes the cache metadata stored in the service account, but does not delete the data in Amazon S3. You can access the cache data in Amazon S3, for inspection or to troubleshoot issues. You can remove old cache data using standard S3 Delete operations.  For more information, see Deleting a run cache in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func deleteRunCache(_ input: DeleteRunCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRunCache(_ input: DeleteRunCacheRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRunCache", 
             path: "/runCache/{id}", 
@@ -1298,7 +1298,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteRunCache(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRunCacheRequest(
             id: id
@@ -1309,7 +1309,7 @@ public struct Omics: AWSService {
     /// Deletes a run group and returns a response with no body if the operation is successful. To verify that the run group is deleted:   Use ListRunGroups to confirm the workflow no longer appears in the list.   Use GetRunGroup to verify the workflow cannot be found.
     @Sendable
     @inlinable
-    public func deleteRunGroup(_ input: DeleteRunGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRunGroup(_ input: DeleteRunGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRunGroup", 
             path: "/runGroup/{id}", 
@@ -1328,7 +1328,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteRunGroup(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRunGroupRequest(
             id: id
@@ -1339,7 +1339,7 @@ public struct Omics: AWSService {
     /// Deletes an access policy for the specified store.
     @Sendable
     @inlinable
-    public func deleteS3AccessPolicy(_ input: DeleteS3AccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteS3AccessPolicyResponse {
+    public func deleteS3AccessPolicy(_ input: DeleteS3AccessPolicyRequest, logger: Logger = .current) async throws -> DeleteS3AccessPolicyResponse {
         try await self.client.execute(
             operation: "DeleteS3AccessPolicy", 
             path: "/s3accesspolicy/{s3AccessPointArn}", 
@@ -1358,7 +1358,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteS3AccessPolicy(
         s3AccessPointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteS3AccessPolicyResponse {
         let input = DeleteS3AccessPolicyRequest(
             s3AccessPointArn: s3AccessPointArn
@@ -1369,7 +1369,7 @@ public struct Omics: AWSService {
     /// Deletes a sequence store and returns a response with no body if the operation is successful. You can only delete a sequence store when it does not contain any read sets. Use the BatchDeleteReadSet API operation to ensure that all read sets in the sequence store are deleted. When a sequence store is deleted, all tags associated with the store are also deleted. For more information, see Deleting HealthOmics reference and sequence stores in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func deleteSequenceStore(_ input: DeleteSequenceStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSequenceStoreResponse {
+    public func deleteSequenceStore(_ input: DeleteSequenceStoreRequest, logger: Logger = .current) async throws -> DeleteSequenceStoreResponse {
         try await self.client.execute(
             operation: "DeleteSequenceStore", 
             path: "/sequencestore/{id}", 
@@ -1388,7 +1388,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteSequenceStore(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSequenceStoreResponse {
         let input = DeleteSequenceStoreRequest(
             id: id
@@ -1399,7 +1399,7 @@ public struct Omics: AWSService {
     /// Deletes a resource share. If you are the resource owner, the subscriber will no longer have access to the shared resource. If you are the subscriber, this operation deletes your access to the share.
     @Sendable
     @inlinable
-    public func deleteShare(_ input: DeleteShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteShareResponse {
+    public func deleteShare(_ input: DeleteShareRequest, logger: Logger = .current) async throws -> DeleteShareResponse {
         try await self.client.execute(
             operation: "DeleteShare", 
             path: "/share/{shareId}", 
@@ -1418,7 +1418,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteShare(
         shareId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteShareResponse {
         let input = DeleteShareRequest(
             shareId: shareId
@@ -1429,7 +1429,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Deletes a variant store.
     @Sendable
     @inlinable
-    public func deleteVariantStore(_ input: DeleteVariantStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVariantStoreResponse {
+    public func deleteVariantStore(_ input: DeleteVariantStoreRequest, logger: Logger = .current) async throws -> DeleteVariantStoreResponse {
         try await self.client.execute(
             operation: "DeleteVariantStore", 
             path: "/variantStore/{name}", 
@@ -1450,7 +1450,7 @@ public struct Omics: AWSService {
     public func deleteVariantStore(
         force: Bool? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVariantStoreResponse {
         let input = DeleteVariantStoreRequest(
             force: force, 
@@ -1462,7 +1462,7 @@ public struct Omics: AWSService {
     /// Deletes a workflow by specifying its ID. This operation returns a response with no body if the deletion is successful. To verify that the workflow is deleted:   Use ListWorkflows to confirm the workflow no longer appears in the list.   Use GetWorkflow to verify the workflow cannot be found.
     @Sendable
     @inlinable
-    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWorkflow", 
             path: "/workflow/{id}", 
@@ -1481,7 +1481,7 @@ public struct Omics: AWSService {
     @inlinable
     public func deleteWorkflow(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWorkflowRequest(
             id: id
@@ -1492,7 +1492,7 @@ public struct Omics: AWSService {
     /// Deletes a workflow version. Deleting a workflow version doesn't affect any ongoing runs that are using the workflow version. For more information, see Workflow versioning in Amazon Web Services HealthOmics in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func deleteWorkflowVersion(_ input: DeleteWorkflowVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWorkflowVersion(_ input: DeleteWorkflowVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWorkflowVersion", 
             path: "/workflow/{workflowId}/version/{versionName}", 
@@ -1513,7 +1513,7 @@ public struct Omics: AWSService {
     public func deleteWorkflowVersion(
         versionName: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWorkflowVersionRequest(
             versionName: versionName, 
@@ -1525,7 +1525,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Gets information about an annotation import job.
     @Sendable
     @inlinable
-    public func getAnnotationImportJob(_ input: GetAnnotationImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnnotationImportResponse {
+    public func getAnnotationImportJob(_ input: GetAnnotationImportRequest, logger: Logger = .current) async throws -> GetAnnotationImportResponse {
         try await self.client.execute(
             operation: "GetAnnotationImportJob", 
             path: "/import/annotation/{jobId}", 
@@ -1544,7 +1544,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getAnnotationImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnnotationImportResponse {
         let input = GetAnnotationImportRequest(
             jobId: jobId
@@ -1555,7 +1555,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Gets information about an annotation store.
     @Sendable
     @inlinable
-    public func getAnnotationStore(_ input: GetAnnotationStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnnotationStoreResponse {
+    public func getAnnotationStore(_ input: GetAnnotationStoreRequest, logger: Logger = .current) async throws -> GetAnnotationStoreResponse {
         try await self.client.execute(
             operation: "GetAnnotationStore", 
             path: "/annotationStore/{name}", 
@@ -1574,7 +1574,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getAnnotationStore(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnnotationStoreResponse {
         let input = GetAnnotationStoreRequest(
             name: name
@@ -1585,7 +1585,7 @@ public struct Omics: AWSService {
     ///  Retrieves the metadata for an annotation store version.
     @Sendable
     @inlinable
-    public func getAnnotationStoreVersion(_ input: GetAnnotationStoreVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnnotationStoreVersionResponse {
+    public func getAnnotationStoreVersion(_ input: GetAnnotationStoreVersionRequest, logger: Logger = .current) async throws -> GetAnnotationStoreVersionResponse {
         try await self.client.execute(
             operation: "GetAnnotationStoreVersion", 
             path: "/annotationStore/{name}/version/{versionName}", 
@@ -1606,7 +1606,7 @@ public struct Omics: AWSService {
     public func getAnnotationStoreVersion(
         name: String,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnnotationStoreVersionResponse {
         let input = GetAnnotationStoreVersionRequest(
             name: name, 
@@ -1618,7 +1618,7 @@ public struct Omics: AWSService {
     /// Retrieves details and current status for a specific run batch, including submission progress and run execution counts.
     @Sendable
     @inlinable
-    public func getBatch(_ input: GetBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBatchResponse {
+    public func getBatch(_ input: GetBatchRequest, logger: Logger = .current) async throws -> GetBatchResponse {
         try await self.client.execute(
             operation: "GetBatch", 
             path: "/runBatch/{batchId}", 
@@ -1637,7 +1637,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getBatch(
         batchId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBatchResponse {
         let input = GetBatchRequest(
             batchId: batchId
@@ -1648,7 +1648,7 @@ public struct Omics: AWSService {
     /// Retrieve configuration details for specified name.
     @Sendable
     @inlinable
-    public func getConfiguration(_ input: GetConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationResponse {
+    public func getConfiguration(_ input: GetConfigurationRequest, logger: Logger = .current) async throws -> GetConfigurationResponse {
         try await self.client.execute(
             operation: "GetConfiguration", 
             path: "/configuration/{name}", 
@@ -1667,7 +1667,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getConfiguration(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationResponse {
         let input = GetConfigurationRequest(
             name: name
@@ -1678,7 +1678,7 @@ public struct Omics: AWSService {
     /// Retrieves detailed information from parts of a read set and returns the read set in the same format that it was uploaded. You must have read sets uploaded to your sequence store in order to run this operation.
     @Sendable
     @inlinable
-    public func getReadSet(_ input: GetReadSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReadSetResponse {
+    public func getReadSet(_ input: GetReadSetRequest, logger: Logger = .current) async throws -> GetReadSetResponse {
         try await self.client.execute(
             operation: "GetReadSet", 
             path: "/sequencestore/{sequenceStoreId}/readset/{id}", 
@@ -1703,7 +1703,7 @@ public struct Omics: AWSService {
         id: String,
         partNumber: Int,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReadSetResponse {
         let input = GetReadSetRequest(
             file: file, 
@@ -1717,7 +1717,7 @@ public struct Omics: AWSService {
     /// Returns detailed information about the status of a read set activation job in JSON format.
     @Sendable
     @inlinable
-    public func getReadSetActivationJob(_ input: GetReadSetActivationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReadSetActivationJobResponse {
+    public func getReadSetActivationJob(_ input: GetReadSetActivationJobRequest, logger: Logger = .current) async throws -> GetReadSetActivationJobResponse {
         try await self.client.execute(
             operation: "GetReadSetActivationJob", 
             path: "/sequencestore/{sequenceStoreId}/activationjob/{id}", 
@@ -1738,7 +1738,7 @@ public struct Omics: AWSService {
     public func getReadSetActivationJob(
         id: String,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReadSetActivationJobResponse {
         let input = GetReadSetActivationJobRequest(
             id: id, 
@@ -1750,7 +1750,7 @@ public struct Omics: AWSService {
     /// Retrieves status information about a read set export job and returns the data in JSON format. Use this operation to actively monitor the progress of an export job.
     @Sendable
     @inlinable
-    public func getReadSetExportJob(_ input: GetReadSetExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReadSetExportJobResponse {
+    public func getReadSetExportJob(_ input: GetReadSetExportJobRequest, logger: Logger = .current) async throws -> GetReadSetExportJobResponse {
         try await self.client.execute(
             operation: "GetReadSetExportJob", 
             path: "/sequencestore/{sequenceStoreId}/exportjob/{id}", 
@@ -1771,7 +1771,7 @@ public struct Omics: AWSService {
     public func getReadSetExportJob(
         id: String,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReadSetExportJobResponse {
         let input = GetReadSetExportJobRequest(
             id: id, 
@@ -1783,7 +1783,7 @@ public struct Omics: AWSService {
     /// Gets detailed and status information about a read set import job and returns the data in JSON format.
     @Sendable
     @inlinable
-    public func getReadSetImportJob(_ input: GetReadSetImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReadSetImportJobResponse {
+    public func getReadSetImportJob(_ input: GetReadSetImportJobRequest, logger: Logger = .current) async throws -> GetReadSetImportJobResponse {
         try await self.client.execute(
             operation: "GetReadSetImportJob", 
             path: "/sequencestore/{sequenceStoreId}/importjob/{id}", 
@@ -1804,7 +1804,7 @@ public struct Omics: AWSService {
     public func getReadSetImportJob(
         id: String,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReadSetImportJobResponse {
         let input = GetReadSetImportJobRequest(
             id: id, 
@@ -1816,7 +1816,7 @@ public struct Omics: AWSService {
     /// Retrieves the metadata for a read set from a sequence store in JSON format. This operation does not return tags. To retrieve the list of tags for a read set, use the ListTagsForResource API operation.
     @Sendable
     @inlinable
-    public func getReadSetMetadata(_ input: GetReadSetMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReadSetMetadataResponse {
+    public func getReadSetMetadata(_ input: GetReadSetMetadataRequest, logger: Logger = .current) async throws -> GetReadSetMetadataResponse {
         try await self.client.execute(
             operation: "GetReadSetMetadata", 
             path: "/sequencestore/{sequenceStoreId}/readset/{id}/metadata", 
@@ -1837,7 +1837,7 @@ public struct Omics: AWSService {
     public func getReadSetMetadata(
         id: String,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReadSetMetadataResponse {
         let input = GetReadSetMetadataRequest(
             id: id, 
@@ -1849,7 +1849,7 @@ public struct Omics: AWSService {
     /// Downloads parts of data from a reference genome and returns the reference file in the same format that it was uploaded. For more information, see Creating a HealthOmics reference store in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func getReference(_ input: GetReferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReferenceResponse {
+    public func getReference(_ input: GetReferenceRequest, logger: Logger = .current) async throws -> GetReferenceResponse {
         try await self.client.execute(
             operation: "GetReference", 
             path: "/referencestore/{referenceStoreId}/reference/{id}", 
@@ -1876,7 +1876,7 @@ public struct Omics: AWSService {
         partNumber: Int,
         range: String? = nil,
         referenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReferenceResponse {
         let input = GetReferenceRequest(
             file: file, 
@@ -1891,7 +1891,7 @@ public struct Omics: AWSService {
     /// Monitors the status of a reference import job. This operation can be called after calling the StartReferenceImportJob operation.
     @Sendable
     @inlinable
-    public func getReferenceImportJob(_ input: GetReferenceImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReferenceImportJobResponse {
+    public func getReferenceImportJob(_ input: GetReferenceImportJobRequest, logger: Logger = .current) async throws -> GetReferenceImportJobResponse {
         try await self.client.execute(
             operation: "GetReferenceImportJob", 
             path: "/referencestore/{referenceStoreId}/importjob/{id}", 
@@ -1912,7 +1912,7 @@ public struct Omics: AWSService {
     public func getReferenceImportJob(
         id: String,
         referenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReferenceImportJobResponse {
         let input = GetReferenceImportJobRequest(
             id: id, 
@@ -1924,7 +1924,7 @@ public struct Omics: AWSService {
     /// Retrieves metadata for a reference genome. This operation returns the number of parts, part size, and MD5 of an entire file. This operation does not return tags. To retrieve the list of tags for a read set, use the ListTagsForResource API operation.
     @Sendable
     @inlinable
-    public func getReferenceMetadata(_ input: GetReferenceMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReferenceMetadataResponse {
+    public func getReferenceMetadata(_ input: GetReferenceMetadataRequest, logger: Logger = .current) async throws -> GetReferenceMetadataResponse {
         try await self.client.execute(
             operation: "GetReferenceMetadata", 
             path: "/referencestore/{referenceStoreId}/reference/{id}/metadata", 
@@ -1945,7 +1945,7 @@ public struct Omics: AWSService {
     public func getReferenceMetadata(
         id: String,
         referenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReferenceMetadataResponse {
         let input = GetReferenceMetadataRequest(
             id: id, 
@@ -1957,7 +1957,7 @@ public struct Omics: AWSService {
     /// Gets information about a reference store.
     @Sendable
     @inlinable
-    public func getReferenceStore(_ input: GetReferenceStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReferenceStoreResponse {
+    public func getReferenceStore(_ input: GetReferenceStoreRequest, logger: Logger = .current) async throws -> GetReferenceStoreResponse {
         try await self.client.execute(
             operation: "GetReferenceStore", 
             path: "/referencestore/{id}", 
@@ -1976,7 +1976,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getReferenceStore(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReferenceStoreResponse {
         let input = GetReferenceStoreRequest(
             id: id
@@ -1987,7 +1987,7 @@ public struct Omics: AWSService {
     /// Gets detailed information about a specific run using its ID. Amazon Web Services HealthOmics stores a configurable number of runs, as determined by service limits, that are available to the console and API. If GetRun does not return the requested run, you can find all run logs in the CloudWatch logs. For more information about viewing the run logs, see CloudWatch logs in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func getRun(_ input: GetRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRunResponse {
+    public func getRun(_ input: GetRunRequest, logger: Logger = .current) async throws -> GetRunResponse {
         try await self.client.execute(
             operation: "GetRun", 
             path: "/run/{id}", 
@@ -2008,7 +2008,7 @@ public struct Omics: AWSService {
     public func getRun(
         export: [RunExport]? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRunResponse {
         let input = GetRunRequest(
             export: export, 
@@ -2020,7 +2020,7 @@ public struct Omics: AWSService {
     /// Retrieves detailed information about the specified run cache using its ID. For more information, see Call caching for Amazon Web Services HealthOmics runs in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func getRunCache(_ input: GetRunCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRunCacheResponse {
+    public func getRunCache(_ input: GetRunCacheRequest, logger: Logger = .current) async throws -> GetRunCacheResponse {
         try await self.client.execute(
             operation: "GetRunCache", 
             path: "/runCache/{id}", 
@@ -2039,7 +2039,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getRunCache(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRunCacheResponse {
         let input = GetRunCacheRequest(
             id: id
@@ -2050,7 +2050,7 @@ public struct Omics: AWSService {
     /// Gets information about a run group and returns its metadata.
     @Sendable
     @inlinable
-    public func getRunGroup(_ input: GetRunGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRunGroupResponse {
+    public func getRunGroup(_ input: GetRunGroupRequest, logger: Logger = .current) async throws -> GetRunGroupResponse {
         try await self.client.execute(
             operation: "GetRunGroup", 
             path: "/runGroup/{id}", 
@@ -2069,7 +2069,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getRunGroup(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRunGroupResponse {
         let input = GetRunGroupRequest(
             id: id
@@ -2080,7 +2080,7 @@ public struct Omics: AWSService {
     /// Gets detailed information about a run task using its ID.
     @Sendable
     @inlinable
-    public func getRunTask(_ input: GetRunTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRunTaskResponse {
+    public func getRunTask(_ input: GetRunTaskRequest, logger: Logger = .current) async throws -> GetRunTaskResponse {
         try await self.client.execute(
             operation: "GetRunTask", 
             path: "/run/{id}/task/{taskId}", 
@@ -2101,7 +2101,7 @@ public struct Omics: AWSService {
     public func getRunTask(
         id: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRunTaskResponse {
         let input = GetRunTaskRequest(
             id: id, 
@@ -2113,7 +2113,7 @@ public struct Omics: AWSService {
     /// Retrieves details about an access policy on a given store.
     @Sendable
     @inlinable
-    public func getS3AccessPolicy(_ input: GetS3AccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetS3AccessPolicyResponse {
+    public func getS3AccessPolicy(_ input: GetS3AccessPolicyRequest, logger: Logger = .current) async throws -> GetS3AccessPolicyResponse {
         try await self.client.execute(
             operation: "GetS3AccessPolicy", 
             path: "/s3accesspolicy/{s3AccessPointArn}", 
@@ -2132,7 +2132,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getS3AccessPolicy(
         s3AccessPointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetS3AccessPolicyResponse {
         let input = GetS3AccessPolicyRequest(
             s3AccessPointArn: s3AccessPointArn
@@ -2143,7 +2143,7 @@ public struct Omics: AWSService {
     /// Retrieves metadata for a sequence store using its ID and returns it in JSON format.
     @Sendable
     @inlinable
-    public func getSequenceStore(_ input: GetSequenceStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSequenceStoreResponse {
+    public func getSequenceStore(_ input: GetSequenceStoreRequest, logger: Logger = .current) async throws -> GetSequenceStoreResponse {
         try await self.client.execute(
             operation: "GetSequenceStore", 
             path: "/sequencestore/{id}", 
@@ -2162,7 +2162,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getSequenceStore(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSequenceStoreResponse {
         let input = GetSequenceStoreRequest(
             id: id
@@ -2173,7 +2173,7 @@ public struct Omics: AWSService {
     /// Retrieves the metadata for the specified resource share.
     @Sendable
     @inlinable
-    public func getShare(_ input: GetShareRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetShareResponse {
+    public func getShare(_ input: GetShareRequest, logger: Logger = .current) async throws -> GetShareResponse {
         try await self.client.execute(
             operation: "GetShare", 
             path: "/share/{shareId}", 
@@ -2192,7 +2192,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getShare(
         shareId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetShareResponse {
         let input = GetShareRequest(
             shareId: shareId
@@ -2203,7 +2203,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Gets information about a variant import job.
     @Sendable
     @inlinable
-    public func getVariantImportJob(_ input: GetVariantImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVariantImportResponse {
+    public func getVariantImportJob(_ input: GetVariantImportRequest, logger: Logger = .current) async throws -> GetVariantImportResponse {
         try await self.client.execute(
             operation: "GetVariantImportJob", 
             path: "/import/variant/{jobId}", 
@@ -2222,7 +2222,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getVariantImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVariantImportResponse {
         let input = GetVariantImportRequest(
             jobId: jobId
@@ -2233,7 +2233,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Gets information about a variant store.
     @Sendable
     @inlinable
-    public func getVariantStore(_ input: GetVariantStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVariantStoreResponse {
+    public func getVariantStore(_ input: GetVariantStoreRequest, logger: Logger = .current) async throws -> GetVariantStoreResponse {
         try await self.client.execute(
             operation: "GetVariantStore", 
             path: "/variantStore/{name}", 
@@ -2252,7 +2252,7 @@ public struct Omics: AWSService {
     @inlinable
     public func getVariantStore(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVariantStoreResponse {
         let input = GetVariantStoreRequest(
             name: name
@@ -2263,7 +2263,7 @@ public struct Omics: AWSService {
     /// Gets all information about a workflow using its ID. If a workflow is shared with you, you cannot export the workflow. For more information about your workflow status, see Verify the workflow status in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowResponse {
+    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = .current) async throws -> GetWorkflowResponse {
         try await self.client.execute(
             operation: "GetWorkflow", 
             path: "/workflow/{id}", 
@@ -2288,7 +2288,7 @@ public struct Omics: AWSService {
         id: String,
         type: WorkflowType? = nil,
         workflowOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowResponse {
         let input = GetWorkflowRequest(
             export: export, 
@@ -2302,7 +2302,7 @@ public struct Omics: AWSService {
     /// Gets information about a workflow version. For more information, see Workflow versioning in Amazon Web Services HealthOmics in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func getWorkflowVersion(_ input: GetWorkflowVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowVersionResponse {
+    public func getWorkflowVersion(_ input: GetWorkflowVersionRequest, logger: Logger = .current) async throws -> GetWorkflowVersionResponse {
         try await self.client.execute(
             operation: "GetWorkflowVersion", 
             path: "/workflow/{workflowId}/version/{versionName}", 
@@ -2329,7 +2329,7 @@ public struct Omics: AWSService {
         versionName: String,
         workflowId: String,
         workflowOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowVersionResponse {
         let input = GetWorkflowVersionRequest(
             export: export, 
@@ -2344,7 +2344,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Retrieves a list of annotation import jobs.
     @Sendable
     @inlinable
-    public func listAnnotationImportJobs(_ input: ListAnnotationImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnnotationImportJobsResponse {
+    public func listAnnotationImportJobs(_ input: ListAnnotationImportJobsRequest, logger: Logger = .current) async throws -> ListAnnotationImportJobsResponse {
         try await self.client.execute(
             operation: "ListAnnotationImportJobs", 
             path: "/import/annotations", 
@@ -2369,7 +2369,7 @@ public struct Omics: AWSService {
         ids: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnnotationImportJobsResponse {
         let input = ListAnnotationImportJobsRequest(
             filter: filter, 
@@ -2383,7 +2383,7 @@ public struct Omics: AWSService {
     ///  Lists the versions of an annotation store.
     @Sendable
     @inlinable
-    public func listAnnotationStoreVersions(_ input: ListAnnotationStoreVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnnotationStoreVersionsResponse {
+    public func listAnnotationStoreVersions(_ input: ListAnnotationStoreVersionsRequest, logger: Logger = .current) async throws -> ListAnnotationStoreVersionsResponse {
         try await self.client.execute(
             operation: "ListAnnotationStoreVersions", 
             path: "/annotationStore/{name}/versions", 
@@ -2408,7 +2408,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnnotationStoreVersionsResponse {
         let input = ListAnnotationStoreVersionsRequest(
             filter: filter, 
@@ -2422,7 +2422,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Retrieves a list of annotation stores.
     @Sendable
     @inlinable
-    public func listAnnotationStores(_ input: ListAnnotationStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnnotationStoresResponse {
+    public func listAnnotationStores(_ input: ListAnnotationStoresRequest, logger: Logger = .current) async throws -> ListAnnotationStoresResponse {
         try await self.client.execute(
             operation: "ListAnnotationStores", 
             path: "/annotationStores", 
@@ -2447,7 +2447,7 @@ public struct Omics: AWSService {
         ids: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnnotationStoresResponse {
         let input = ListAnnotationStoresRequest(
             filter: filter, 
@@ -2461,7 +2461,7 @@ public struct Omics: AWSService {
     /// Returns a list of run batches in your account, with optional filtering by status, name, or run group. Results are paginated. Only one filter per call is supported.
     @Sendable
     @inlinable
-    public func listBatch(_ input: ListBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBatchResponse {
+    public func listBatch(_ input: ListBatchRequest, logger: Logger = .current) async throws -> ListBatchResponse {
         try await self.client.execute(
             operation: "ListBatch", 
             path: "/runBatch", 
@@ -2488,7 +2488,7 @@ public struct Omics: AWSService {
         runGroupId: String? = nil,
         startingToken: String? = nil,
         status: BatchStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBatchResponse {
         let input = ListBatchRequest(
             maxItems: maxItems, 
@@ -2503,7 +2503,7 @@ public struct Omics: AWSService {
     /// List all configurations for the account.
     @Sendable
     @inlinable
-    public func listConfigurations(_ input: ListConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationsResponse {
+    public func listConfigurations(_ input: ListConfigurationsRequest, logger: Logger = .current) async throws -> ListConfigurationsResponse {
         try await self.client.execute(
             operation: "ListConfigurations", 
             path: "/configuration", 
@@ -2524,7 +2524,7 @@ public struct Omics: AWSService {
     public func listConfigurations(
         maxResults: Int? = nil,
         startingToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationsResponse {
         let input = ListConfigurationsRequest(
             maxResults: maxResults, 
@@ -2536,7 +2536,7 @@ public struct Omics: AWSService {
     /// Lists in-progress multipart read set uploads for a sequence store and returns it in a JSON formatted output. Multipart read set uploads are initiated by the CreateMultipartReadSetUploads API operation. This operation returns a response with no body when the upload is complete.
     @Sendable
     @inlinable
-    public func listMultipartReadSetUploads(_ input: ListMultipartReadSetUploadsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMultipartReadSetUploadsResponse {
+    public func listMultipartReadSetUploads(_ input: ListMultipartReadSetUploadsRequest, logger: Logger = .current) async throws -> ListMultipartReadSetUploadsResponse {
         try await self.client.execute(
             operation: "ListMultipartReadSetUploads", 
             path: "/sequencestore/{sequenceStoreId}/uploads", 
@@ -2559,7 +2559,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMultipartReadSetUploadsResponse {
         let input = ListMultipartReadSetUploadsRequest(
             maxResults: maxResults, 
@@ -2572,7 +2572,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of read set activation jobs and returns the metadata in a JSON formatted output. To extract metadata from a read set activation job, use the GetReadSetActivationJob API operation.
     @Sendable
     @inlinable
-    public func listReadSetActivationJobs(_ input: ListReadSetActivationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReadSetActivationJobsResponse {
+    public func listReadSetActivationJobs(_ input: ListReadSetActivationJobsRequest, logger: Logger = .current) async throws -> ListReadSetActivationJobsResponse {
         try await self.client.execute(
             operation: "ListReadSetActivationJobs", 
             path: "/sequencestore/{sequenceStoreId}/activationjobs", 
@@ -2597,7 +2597,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReadSetActivationJobsResponse {
         let input = ListReadSetActivationJobsRequest(
             filter: filter, 
@@ -2611,7 +2611,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of read set export jobs in a JSON formatted response. This API operation is used to check the status of a read set export job initiated by the StartReadSetExportJob API operation.
     @Sendable
     @inlinable
-    public func listReadSetExportJobs(_ input: ListReadSetExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReadSetExportJobsResponse {
+    public func listReadSetExportJobs(_ input: ListReadSetExportJobsRequest, logger: Logger = .current) async throws -> ListReadSetExportJobsResponse {
         try await self.client.execute(
             operation: "ListReadSetExportJobs", 
             path: "/sequencestore/{sequenceStoreId}/exportjobs", 
@@ -2636,7 +2636,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReadSetExportJobsResponse {
         let input = ListReadSetExportJobsRequest(
             filter: filter, 
@@ -2650,7 +2650,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of read set import jobs and returns the data in JSON format.
     @Sendable
     @inlinable
-    public func listReadSetImportJobs(_ input: ListReadSetImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReadSetImportJobsResponse {
+    public func listReadSetImportJobs(_ input: ListReadSetImportJobsRequest, logger: Logger = .current) async throws -> ListReadSetImportJobsResponse {
         try await self.client.execute(
             operation: "ListReadSetImportJobs", 
             path: "/sequencestore/{sequenceStoreId}/importjobs", 
@@ -2675,7 +2675,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReadSetImportJobsResponse {
         let input = ListReadSetImportJobsRequest(
             filter: filter, 
@@ -2689,7 +2689,7 @@ public struct Omics: AWSService {
     /// Lists all parts in a multipart read set upload for a sequence store and returns the metadata in a JSON formatted output.
     @Sendable
     @inlinable
-    public func listReadSetUploadParts(_ input: ListReadSetUploadPartsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReadSetUploadPartsResponse {
+    public func listReadSetUploadParts(_ input: ListReadSetUploadPartsRequest, logger: Logger = .current) async throws -> ListReadSetUploadPartsResponse {
         try await self.client.execute(
             operation: "ListReadSetUploadParts", 
             path: "/sequencestore/{sequenceStoreId}/upload/{uploadId}/parts", 
@@ -2718,7 +2718,7 @@ public struct Omics: AWSService {
         partSource: ReadSetPartSource,
         sequenceStoreId: String,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReadSetUploadPartsResponse {
         let input = ListReadSetUploadPartsRequest(
             filter: filter, 
@@ -2734,7 +2734,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of read sets from a sequence store ID and returns the metadata in JSON format.
     @Sendable
     @inlinable
-    public func listReadSets(_ input: ListReadSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReadSetsResponse {
+    public func listReadSets(_ input: ListReadSetsRequest, logger: Logger = .current) async throws -> ListReadSetsResponse {
         try await self.client.execute(
             operation: "ListReadSets", 
             path: "/sequencestore/{sequenceStoreId}/readsets", 
@@ -2759,7 +2759,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReadSetsResponse {
         let input = ListReadSetsRequest(
             filter: filter, 
@@ -2773,7 +2773,7 @@ public struct Omics: AWSService {
     /// Retrieves the metadata of one or more reference import jobs for a reference store.
     @Sendable
     @inlinable
-    public func listReferenceImportJobs(_ input: ListReferenceImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReferenceImportJobsResponse {
+    public func listReferenceImportJobs(_ input: ListReferenceImportJobsRequest, logger: Logger = .current) async throws -> ListReferenceImportJobsResponse {
         try await self.client.execute(
             operation: "ListReferenceImportJobs", 
             path: "/referencestore/{referenceStoreId}/importjobs", 
@@ -2798,7 +2798,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         referenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReferenceImportJobsResponse {
         let input = ListReferenceImportJobsRequest(
             filter: filter, 
@@ -2812,7 +2812,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of reference stores linked to your account and returns their metadata in JSON format. For more information, see Creating a reference store in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func listReferenceStores(_ input: ListReferenceStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReferenceStoresResponse {
+    public func listReferenceStores(_ input: ListReferenceStoresRequest, logger: Logger = .current) async throws -> ListReferenceStoresResponse {
         try await self.client.execute(
             operation: "ListReferenceStores", 
             path: "/referencestores", 
@@ -2835,7 +2835,7 @@ public struct Omics: AWSService {
         filter: ReferenceStoreFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReferenceStoresResponse {
         let input = ListReferenceStoresRequest(
             filter: filter, 
@@ -2848,7 +2848,7 @@ public struct Omics: AWSService {
     /// Retrieves the metadata of one or more reference genomes in a reference store. For more information, see Creating a reference store in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func listReferences(_ input: ListReferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReferencesResponse {
+    public func listReferences(_ input: ListReferencesRequest, logger: Logger = .current) async throws -> ListReferencesResponse {
         try await self.client.execute(
             operation: "ListReferences", 
             path: "/referencestore/{referenceStoreId}/references", 
@@ -2873,7 +2873,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         referenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReferencesResponse {
         let input = ListReferencesRequest(
             filter: filter, 
@@ -2887,7 +2887,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of your run caches and the metadata for each cache.
     @Sendable
     @inlinable
-    public func listRunCaches(_ input: ListRunCachesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRunCachesResponse {
+    public func listRunCaches(_ input: ListRunCachesRequest, logger: Logger = .current) async throws -> ListRunCachesResponse {
         try await self.client.execute(
             operation: "ListRunCaches", 
             path: "/runCache", 
@@ -2908,7 +2908,7 @@ public struct Omics: AWSService {
     public func listRunCaches(
         maxResults: Int? = nil,
         startingToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRunCachesResponse {
         let input = ListRunCachesRequest(
             maxResults: maxResults, 
@@ -2920,7 +2920,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of all run groups and returns the metadata for each run group.
     @Sendable
     @inlinable
-    public func listRunGroups(_ input: ListRunGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRunGroupsResponse {
+    public func listRunGroups(_ input: ListRunGroupsRequest, logger: Logger = .current) async throws -> ListRunGroupsResponse {
         try await self.client.execute(
             operation: "ListRunGroups", 
             path: "/runGroup", 
@@ -2943,7 +2943,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         startingToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRunGroupsResponse {
         let input = ListRunGroupsRequest(
             maxResults: maxResults, 
@@ -2956,7 +2956,7 @@ public struct Omics: AWSService {
     /// Returns a list of tasks and status information within their specified run. Use this operation to monitor runs and to identify which specific tasks have failed.
     @Sendable
     @inlinable
-    public func listRunTasks(_ input: ListRunTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRunTasksResponse {
+    public func listRunTasks(_ input: ListRunTasksRequest, logger: Logger = .current) async throws -> ListRunTasksResponse {
         try await self.client.execute(
             operation: "ListRunTasks", 
             path: "/run/{id}/task", 
@@ -2981,7 +2981,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         startingToken: String? = nil,
         status: TaskStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRunTasksResponse {
         let input = ListRunTasksRequest(
             id: id, 
@@ -2995,7 +2995,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of runs and returns each run's metadata and status. Amazon Web Services HealthOmics stores a configurable number of runs, as determined by service limits, that are available to the console and API. If the ListRuns response doesn't include specific runs that you expected, you can find all run logs in the CloudWatch logs. For more information about viewing the run logs, see CloudWatch logs in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func listRuns(_ input: ListRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRunsResponse {
+    public func listRuns(_ input: ListRunsRequest, logger: Logger = .current) async throws -> ListRunsResponse {
         try await self.client.execute(
             operation: "ListRuns", 
             path: "/run", 
@@ -3024,7 +3024,7 @@ public struct Omics: AWSService {
         runGroupId: String? = nil,
         startingToken: String? = nil,
         status: RunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRunsResponse {
         let input = ListRunsRequest(
             batchId: batchId, 
@@ -3040,7 +3040,7 @@ public struct Omics: AWSService {
     /// Returns a paginated list of individual workflow runs within a specific batch. Use this operation to map each runSettingId to its HealthOmics-generated runId, and to check the submission status of each run. Only one filter per call is supported.
     @Sendable
     @inlinable
-    public func listRunsInBatch(_ input: ListRunsInBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRunsInBatchResponse {
+    public func listRunsInBatch(_ input: ListRunsInBatchRequest, logger: Logger = .current) async throws -> ListRunsInBatchResponse {
         try await self.client.execute(
             operation: "ListRunsInBatch", 
             path: "/runBatch/{batchId}/run", 
@@ -3069,7 +3069,7 @@ public struct Omics: AWSService {
         runSettingId: String? = nil,
         startingToken: String? = nil,
         submissionStatus: SubmissionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRunsInBatchResponse {
         let input = ListRunsInBatchRequest(
             batchId: batchId, 
@@ -3085,7 +3085,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of sequence stores and returns each sequence store's metadata. For more information, see Creating a HealthOmics sequence store in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func listSequenceStores(_ input: ListSequenceStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSequenceStoresResponse {
+    public func listSequenceStores(_ input: ListSequenceStoresRequest, logger: Logger = .current) async throws -> ListSequenceStoresResponse {
         try await self.client.execute(
             operation: "ListSequenceStores", 
             path: "/sequencestores", 
@@ -3108,7 +3108,7 @@ public struct Omics: AWSService {
         filter: SequenceStoreFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSequenceStoresResponse {
         let input = ListSequenceStoresRequest(
             filter: filter, 
@@ -3121,7 +3121,7 @@ public struct Omics: AWSService {
     /// Retrieves the resource shares associated with an account. Use the filter parameter to retrieve a specific subset of the shares.
     @Sendable
     @inlinable
-    public func listShares(_ input: ListSharesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSharesResponse {
+    public func listShares(_ input: ListSharesRequest, logger: Logger = .current) async throws -> ListSharesResponse {
         try await self.client.execute(
             operation: "ListShares", 
             path: "/shares", 
@@ -3146,7 +3146,7 @@ public struct Omics: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceOwner: ResourceOwner,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSharesResponse {
         let input = ListSharesRequest(
             filter: filter, 
@@ -3160,7 +3160,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -3179,7 +3179,7 @@ public struct Omics: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -3190,7 +3190,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Retrieves a list of variant import jobs.
     @Sendable
     @inlinable
-    public func listVariantImportJobs(_ input: ListVariantImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVariantImportJobsResponse {
+    public func listVariantImportJobs(_ input: ListVariantImportJobsRequest, logger: Logger = .current) async throws -> ListVariantImportJobsResponse {
         try await self.client.execute(
             operation: "ListVariantImportJobs", 
             path: "/import/variants", 
@@ -3215,7 +3215,7 @@ public struct Omics: AWSService {
         ids: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVariantImportJobsResponse {
         let input = ListVariantImportJobsRequest(
             filter: filter, 
@@ -3229,7 +3229,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Retrieves a list of variant stores.
     @Sendable
     @inlinable
-    public func listVariantStores(_ input: ListVariantStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVariantStoresResponse {
+    public func listVariantStores(_ input: ListVariantStoresRequest, logger: Logger = .current) async throws -> ListVariantStoresResponse {
         try await self.client.execute(
             operation: "ListVariantStores", 
             path: "/variantStores", 
@@ -3254,7 +3254,7 @@ public struct Omics: AWSService {
         ids: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVariantStoresResponse {
         let input = ListVariantStoresRequest(
             filter: filter, 
@@ -3268,7 +3268,7 @@ public struct Omics: AWSService {
     /// Lists the workflow versions for the specified workflow. For more information, see Workflow versioning in Amazon Web Services HealthOmics in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func listWorkflowVersions(_ input: ListWorkflowVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowVersionsResponse {
+    public func listWorkflowVersions(_ input: ListWorkflowVersionsRequest, logger: Logger = .current) async throws -> ListWorkflowVersionsResponse {
         try await self.client.execute(
             operation: "ListWorkflowVersions", 
             path: "/workflow/{workflowId}/version", 
@@ -3295,7 +3295,7 @@ public struct Omics: AWSService {
         type: WorkflowType? = nil,
         workflowId: String,
         workflowOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowVersionsResponse {
         let input = ListWorkflowVersionsRequest(
             maxResults: maxResults, 
@@ -3310,7 +3310,7 @@ public struct Omics: AWSService {
     /// Retrieves a list of existing workflows. You can filter for specific workflows by their name and type. Using the type parameter, specify PRIVATE to retrieve a list of private workflows or specify READY2RUN for a list of all Ready2Run workflows. If you do not specify the type of workflow, this operation returns a list of existing workflows.
     @Sendable
     @inlinable
-    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowsResponse {
+    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = .current) async throws -> ListWorkflowsResponse {
         try await self.client.execute(
             operation: "ListWorkflows", 
             path: "/workflow", 
@@ -3335,7 +3335,7 @@ public struct Omics: AWSService {
         name: String? = nil,
         startingToken: String? = nil,
         type: WorkflowType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowsResponse {
         let input = ListWorkflowsRequest(
             maxResults: maxResults, 
@@ -3349,7 +3349,7 @@ public struct Omics: AWSService {
     /// Adds an access policy to the specified store.
     @Sendable
     @inlinable
-    public func putS3AccessPolicy(_ input: PutS3AccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutS3AccessPolicyResponse {
+    public func putS3AccessPolicy(_ input: PutS3AccessPolicyRequest, logger: Logger = .current) async throws -> PutS3AccessPolicyResponse {
         try await self.client.execute(
             operation: "PutS3AccessPolicy", 
             path: "/s3accesspolicy/{s3AccessPointArn}", 
@@ -3370,7 +3370,7 @@ public struct Omics: AWSService {
     public func putS3AccessPolicy(
         s3AccessPointArn: String,
         s3AccessPolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutS3AccessPolicyResponse {
         let input = PutS3AccessPolicyRequest(
             s3AccessPointArn: s3AccessPointArn, 
@@ -3382,7 +3382,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Starts an annotation import job.
     @Sendable
     @inlinable
-    public func startAnnotationImportJob(_ input: StartAnnotationImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAnnotationImportResponse {
+    public func startAnnotationImportJob(_ input: StartAnnotationImportRequest, logger: Logger = .current) async throws -> StartAnnotationImportResponse {
         try await self.client.execute(
             operation: "StartAnnotationImportJob", 
             path: "/import/annotation", 
@@ -3413,7 +3413,7 @@ public struct Omics: AWSService {
         roleArn: String,
         runLeftNormalization: Bool? = nil,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAnnotationImportResponse {
         let input = StartAnnotationImportRequest(
             annotationFields: annotationFields, 
@@ -3430,7 +3430,7 @@ public struct Omics: AWSService {
     /// Activates an archived read set and returns its metadata in a JSON formatted output. Amazon Web Services HealthOmics automatically archives unused read sets after 30 days. To monitor the status of your read set activation job, use the GetReadSetActivationJob operation. To learn more, see Activating read sets in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func startReadSetActivationJob(_ input: StartReadSetActivationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReadSetActivationJobResponse {
+    public func startReadSetActivationJob(_ input: StartReadSetActivationJobRequest, logger: Logger = .current) async throws -> StartReadSetActivationJobResponse {
         try await self.client.execute(
             operation: "StartReadSetActivationJob", 
             path: "/sequencestore/{sequenceStoreId}/activationjob", 
@@ -3453,7 +3453,7 @@ public struct Omics: AWSService {
         clientToken: String? = nil,
         sequenceStoreId: String,
         sources: [StartReadSetActivationJobSourceItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReadSetActivationJobResponse {
         let input = StartReadSetActivationJobRequest(
             clientToken: clientToken, 
@@ -3466,7 +3466,7 @@ public struct Omics: AWSService {
     /// Starts a read set export job. When the export job is finished, the read set is exported to an Amazon S3 bucket which can be retrieved using the GetReadSetExportJob API operation. To monitor the status of the export job, use the ListReadSetExportJobs API operation.
     @Sendable
     @inlinable
-    public func startReadSetExportJob(_ input: StartReadSetExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReadSetExportJobResponse {
+    public func startReadSetExportJob(_ input: StartReadSetExportJobRequest, logger: Logger = .current) async throws -> StartReadSetExportJobResponse {
         try await self.client.execute(
             operation: "StartReadSetExportJob", 
             path: "/sequencestore/{sequenceStoreId}/exportjob", 
@@ -3493,7 +3493,7 @@ public struct Omics: AWSService {
         roleArn: String,
         sequenceStoreId: String,
         sources: [ExportReadSet],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReadSetExportJobResponse {
         let input = StartReadSetExportJobRequest(
             clientToken: clientToken, 
@@ -3508,7 +3508,7 @@ public struct Omics: AWSService {
     /// Imports a read set from the sequence store. Read set import jobs support a maximum of 100 read sets of different types. Monitor the progress of your read set import job by calling the GetReadSetImportJob API operation.
     @Sendable
     @inlinable
-    public func startReadSetImportJob(_ input: StartReadSetImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReadSetImportJobResponse {
+    public func startReadSetImportJob(_ input: StartReadSetImportJobRequest, logger: Logger = .current) async throws -> StartReadSetImportJobResponse {
         try await self.client.execute(
             operation: "StartReadSetImportJob", 
             path: "/sequencestore/{sequenceStoreId}/importjob", 
@@ -3533,7 +3533,7 @@ public struct Omics: AWSService {
         roleArn: String,
         sequenceStoreId: String,
         sources: [StartReadSetImportJobSourceItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReadSetImportJobResponse {
         let input = StartReadSetImportJobRequest(
             clientToken: clientToken, 
@@ -3547,7 +3547,7 @@ public struct Omics: AWSService {
     /// Imports a reference genome from Amazon S3 into a specified reference store. You can have multiple reference genomes in a reference store. You can only import reference genomes one at a time into each reference store. Monitor the status of your reference import job by using the GetReferenceImportJob API operation.
     @Sendable
     @inlinable
-    public func startReferenceImportJob(_ input: StartReferenceImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReferenceImportJobResponse {
+    public func startReferenceImportJob(_ input: StartReferenceImportJobRequest, logger: Logger = .current) async throws -> StartReferenceImportJobResponse {
         try await self.client.execute(
             operation: "StartReferenceImportJob", 
             path: "/referencestore/{referenceStoreId}/importjob", 
@@ -3572,7 +3572,7 @@ public struct Omics: AWSService {
         referenceStoreId: String,
         roleArn: String,
         sources: [StartReferenceImportJobSourceItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReferenceImportJobResponse {
         let input = StartReferenceImportJobRequest(
             clientToken: clientToken, 
@@ -3586,7 +3586,7 @@ public struct Omics: AWSService {
     /// Starts a new run and returns details about the run, or duplicates an existing run. A run is a single invocation of a workflow. If you provide request IDs, Amazon Web Services HealthOmics identifies duplicate requests and starts the run only once. Monitor the progress of the run by calling the GetRun API operation. To start a new run, the following inputs are required:   A service role ARN (roleArn).   The run's workflow ID (workflowId, not the uuid or runId).   An Amazon S3 location (outputUri) where the run outputs will be saved.   All required workflow parameters (parameter), which can include optional parameters from the parameter template. The run cannot include any parameters that are not defined in the parameter template. To see all possible parameters, use the GetRun API operation.    For runs with a STATIC (default) storage type, specify the required storage capacity (in gibibytes). A storage capacity value is not required for runs that use DYNAMIC storage.    StartRun can also duplicate an existing run using the run's default values. You can modify these default values and/or add other optional inputs. To duplicate a run, the following inputs are required:   A service role ARN (roleArn).   The ID of the run to duplicate (runId).   An Amazon S3 location where the run outputs will be saved (outputUri).   To learn more about the optional parameters for StartRun, see Starting a run in the Amazon Web Services HealthOmics User Guide. Use the retentionMode input to control how long the metadata for each run is stored in CloudWatch. There are two retention modes:   Specify REMOVE to automatically remove the oldest runs when you reach the maximum service retention limit for runs. It is recommended that you use the REMOVE mode to initiate major run requests so that your runs do not fail when you reach the limit.   The retentionMode is set to the RETAIN mode by default, which allows you to manually remove runs after reaching the maximum service retention limit. Under this setting, you cannot create additional runs until you remove the excess runs.   To learn more about the retention modes, see Run retention mode in the Amazon Web Services HealthOmics User Guide. You can use Amazon Q CLI to analyze run logs and make performance optimization recommendations. To get started, see the Amazon Web Services HealthOmics MCP server on GitHub.
     @Sendable
     @inlinable
-    public func startRun(_ input: StartRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRunResponse {
+    public func startRun(_ input: StartRunRequest, logger: Logger = .current) async throws -> StartRunResponse {
         try await self.client.execute(
             operation: "StartRun", 
             path: "/run", 
@@ -3651,7 +3651,7 @@ public struct Omics: AWSService {
         workflowOwnerId: String? = nil,
         workflowType: WorkflowType? = nil,
         workflowVersionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRunResponse {
         let input = StartRunRequest(
             cacheBehavior: cacheBehavior, 
@@ -3685,7 +3685,7 @@ public struct Omics: AWSService {
     /// Starts a batch of workflow runs. You can group up to 100,000 runs into a single batch that share a common configuration defined in defaultRunSetting. Per-run overrides can be provided either inline via inlineSettings (up to 100 runs) or via a JSON file stored in Amazon S3 via s3UriSettings (up to 100,000 runs).  StartRunBatch validates common fields synchronously and returns immediately with a batch ID and status CREATING. The batch transitions to PENDING once initial setup completes. Runs are then submitted gradually and asynchronously at a rate governed by your StartRun throughput quota.
     @Sendable
     @inlinable
-    public func startRunBatch(_ input: StartRunBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRunBatchResponse {
+    public func startRunBatch(_ input: StartRunBatchRequest, logger: Logger = .current) async throws -> StartRunBatchResponse {
         try await self.client.execute(
             operation: "StartRunBatch", 
             path: "/runBatch", 
@@ -3712,7 +3712,7 @@ public struct Omics: AWSService {
         defaultRunSetting: DefaultRunSetting,
         requestId: String = StartRunBatchRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRunBatchResponse {
         let input = StartRunBatchRequest(
             batchName: batchName, 
@@ -3727,7 +3727,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Starts a variant import job.
     @Sendable
     @inlinable
-    public func startVariantImportJob(_ input: StartVariantImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartVariantImportResponse {
+    public func startVariantImportJob(_ input: StartVariantImportRequest, logger: Logger = .current) async throws -> StartVariantImportResponse {
         try await self.client.execute(
             operation: "StartVariantImportJob", 
             path: "/import/variant", 
@@ -3754,7 +3754,7 @@ public struct Omics: AWSService {
         items: [VariantImportItemSource],
         roleArn: String,
         runLeftNormalization: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartVariantImportResponse {
         let input = StartVariantImportRequest(
             annotationFields: annotationFields, 
@@ -3769,7 +3769,7 @@ public struct Omics: AWSService {
     /// Tags a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -3790,7 +3790,7 @@ public struct Omics: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3802,7 +3802,7 @@ public struct Omics: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -3823,7 +3823,7 @@ public struct Omics: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3835,7 +3835,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Updates an annotation store.
     @Sendable
     @inlinable
-    public func updateAnnotationStore(_ input: UpdateAnnotationStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnnotationStoreResponse {
+    public func updateAnnotationStore(_ input: UpdateAnnotationStoreRequest, logger: Logger = .current) async throws -> UpdateAnnotationStoreResponse {
         try await self.client.execute(
             operation: "UpdateAnnotationStore", 
             path: "/annotationStore/{name}", 
@@ -3856,7 +3856,7 @@ public struct Omics: AWSService {
     public func updateAnnotationStore(
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnnotationStoreResponse {
         let input = UpdateAnnotationStoreRequest(
             description: description, 
@@ -3868,7 +3868,7 @@ public struct Omics: AWSService {
     ///  Updates the description of an annotation store version.
     @Sendable
     @inlinable
-    public func updateAnnotationStoreVersion(_ input: UpdateAnnotationStoreVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnnotationStoreVersionResponse {
+    public func updateAnnotationStoreVersion(_ input: UpdateAnnotationStoreVersionRequest, logger: Logger = .current) async throws -> UpdateAnnotationStoreVersionResponse {
         try await self.client.execute(
             operation: "UpdateAnnotationStoreVersion", 
             path: "/annotationStore/{name}/version/{versionName}", 
@@ -3891,7 +3891,7 @@ public struct Omics: AWSService {
         description: String? = nil,
         name: String,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnnotationStoreVersionResponse {
         let input = UpdateAnnotationStoreVersionRequest(
             description: description, 
@@ -3904,7 +3904,7 @@ public struct Omics: AWSService {
     /// Updates a run cache using its ID and returns a response with no body if the operation is successful. You can update the run cache description, name, or the default run cache behavior with CACHE_ON_FAILURE or CACHE_ALWAYS. To confirm that your run cache settings have been properly updated, use the GetRunCache API operation. For more information, see How call caching works in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func updateRunCache(_ input: UpdateRunCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRunCache(_ input: UpdateRunCacheRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRunCache", 
             path: "/runCache/{id}", 
@@ -3929,7 +3929,7 @@ public struct Omics: AWSService {
         description: String? = nil,
         id: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRunCacheRequest(
             cacheBehavior: cacheBehavior, 
@@ -3943,7 +3943,7 @@ public struct Omics: AWSService {
     /// Updates the settings of a run group and returns a response with no body if the operation is successful. You can update the following settings with UpdateRunGroup:   Maximum number of CPUs   Run time (measured in minutes)   Number of GPUs   Number of concurrent runs   Group name   To confirm that the settings have been successfully updated, use the ListRunGroups or GetRunGroup API operations to verify that the desired changes have been made.
     @Sendable
     @inlinable
-    public func updateRunGroup(_ input: UpdateRunGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateRunGroup(_ input: UpdateRunGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateRunGroup", 
             path: "/runGroup/{id}", 
@@ -3972,7 +3972,7 @@ public struct Omics: AWSService {
         maxGpus: Int? = nil,
         maxRuns: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateRunGroupRequest(
             id: id, 
@@ -3988,7 +3988,7 @@ public struct Omics: AWSService {
     /// Update one or more parameters for the sequence store.
     @Sendable
     @inlinable
-    public func updateSequenceStore(_ input: UpdateSequenceStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSequenceStoreResponse {
+    public func updateSequenceStore(_ input: UpdateSequenceStoreRequest, logger: Logger = .current) async throws -> UpdateSequenceStoreResponse {
         try await self.client.execute(
             operation: "UpdateSequenceStore", 
             path: "/sequencestore/{id}", 
@@ -4019,7 +4019,7 @@ public struct Omics: AWSService {
         name: String? = nil,
         propagatedSetLevelTags: [String]? = nil,
         s3AccessConfig: S3AccessConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSequenceStoreResponse {
         let input = UpdateSequenceStoreRequest(
             clientToken: clientToken, 
@@ -4036,7 +4036,7 @@ public struct Omics: AWSService {
     ///  Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see  Amazon Web Services HealthOmics variant store and annotation store availability change.  Updates a variant store.
     @Sendable
     @inlinable
-    public func updateVariantStore(_ input: UpdateVariantStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVariantStoreResponse {
+    public func updateVariantStore(_ input: UpdateVariantStoreRequest, logger: Logger = .current) async throws -> UpdateVariantStoreResponse {
         try await self.client.execute(
             operation: "UpdateVariantStore", 
             path: "/variantStore/{name}", 
@@ -4057,7 +4057,7 @@ public struct Omics: AWSService {
     public func updateVariantStore(
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVariantStoreResponse {
         let input = UpdateVariantStoreRequest(
             description: description, 
@@ -4069,7 +4069,7 @@ public struct Omics: AWSService {
     /// Updates information about a workflow. You can update the following workflow information:   Name   Description   Default storage type   Default storage capacity (with workflow ID)   This operation returns a response with no body if the operation is successful. You can check the workflow updates by calling the GetWorkflow API operation. For more information, see Update a private workflow in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func updateWorkflow(_ input: UpdateWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateWorkflow(_ input: UpdateWorkflowRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateWorkflow", 
             path: "/workflow/{id}", 
@@ -4098,7 +4098,7 @@ public struct Omics: AWSService {
         readmeMarkdown: String? = nil,
         storageCapacity: Int? = nil,
         storageType: StorageType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateWorkflowRequest(
             description: description, 
@@ -4114,7 +4114,7 @@ public struct Omics: AWSService {
     /// Updates information about the workflow version. For more information, see Workflow versioning in Amazon Web Services HealthOmics in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func updateWorkflowVersion(_ input: UpdateWorkflowVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateWorkflowVersion(_ input: UpdateWorkflowVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateWorkflowVersion", 
             path: "/workflow/{workflowId}/version/{versionName}", 
@@ -4143,7 +4143,7 @@ public struct Omics: AWSService {
         storageType: StorageType? = nil,
         versionName: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateWorkflowVersionRequest(
             description: description, 
@@ -4159,7 +4159,7 @@ public struct Omics: AWSService {
     /// Uploads a specific part of a read set into a sequence store. When you a upload a read set part with a part number that already exists, the new part replaces the existing one. This operation returns a JSON formatted response containing a string identifier that is used to confirm that parts are being added to the intended upload. For more information, see Direct upload to a sequence store in the Amazon Web Services HealthOmics User Guide.
     @Sendable
     @inlinable
-    public func uploadReadSetPart(_ input: UploadReadSetPartRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UploadReadSetPartResponse {
+    public func uploadReadSetPart(_ input: UploadReadSetPartRequest, logger: Logger = .current) async throws -> UploadReadSetPartResponse {
         try await self.client.execute(
             operation: "UploadReadSetPart", 
             path: "/sequencestore/{sequenceStoreId}/upload/{uploadId}/part", 
@@ -4186,7 +4186,7 @@ public struct Omics: AWSService {
         payload: AWSHTTPBody,
         sequenceStoreId: String,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UploadReadSetPartResponse {
         let input = UploadReadSetPartRequest(
             partNumber: partNumber, 
@@ -4220,7 +4220,7 @@ extension Omics {
     @inlinable
     public func listAnnotationImportJobsPaginator(
         _ input: ListAnnotationImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnnotationImportJobsRequest, ListAnnotationImportJobsResponse> {
         return .init(
             input: input,
@@ -4242,7 +4242,7 @@ extension Omics {
         filter: ListAnnotationImportJobsFilter? = nil,
         ids: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnnotationImportJobsRequest, ListAnnotationImportJobsResponse> {
         let input = ListAnnotationImportJobsRequest(
             filter: filter, 
@@ -4260,7 +4260,7 @@ extension Omics {
     @inlinable
     public func listAnnotationStoreVersionsPaginator(
         _ input: ListAnnotationStoreVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnnotationStoreVersionsRequest, ListAnnotationStoreVersionsResponse> {
         return .init(
             input: input,
@@ -4282,7 +4282,7 @@ extension Omics {
         filter: ListAnnotationStoreVersionsFilter? = nil,
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnnotationStoreVersionsRequest, ListAnnotationStoreVersionsResponse> {
         let input = ListAnnotationStoreVersionsRequest(
             filter: filter, 
@@ -4300,7 +4300,7 @@ extension Omics {
     @inlinable
     public func listAnnotationStoresPaginator(
         _ input: ListAnnotationStoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnnotationStoresRequest, ListAnnotationStoresResponse> {
         return .init(
             input: input,
@@ -4322,7 +4322,7 @@ extension Omics {
         filter: ListAnnotationStoresFilter? = nil,
         ids: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnnotationStoresRequest, ListAnnotationStoresResponse> {
         let input = ListAnnotationStoresRequest(
             filter: filter, 
@@ -4340,7 +4340,7 @@ extension Omics {
     @inlinable
     public func listBatchPaginator(
         _ input: ListBatchRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBatchRequest, ListBatchResponse> {
         return .init(
             input: input,
@@ -4364,7 +4364,7 @@ extension Omics {
         name: String? = nil,
         runGroupId: String? = nil,
         status: BatchStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBatchRequest, ListBatchResponse> {
         let input = ListBatchRequest(
             maxItems: maxItems, 
@@ -4383,7 +4383,7 @@ extension Omics {
     @inlinable
     public func listConfigurationsPaginator(
         _ input: ListConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationsRequest, ListConfigurationsResponse> {
         return .init(
             input: input,
@@ -4401,7 +4401,7 @@ extension Omics {
     @inlinable
     public func listConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationsRequest, ListConfigurationsResponse> {
         let input = ListConfigurationsRequest(
             maxResults: maxResults
@@ -4417,7 +4417,7 @@ extension Omics {
     @inlinable
     public func listMultipartReadSetUploadsPaginator(
         _ input: ListMultipartReadSetUploadsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMultipartReadSetUploadsRequest, ListMultipartReadSetUploadsResponse> {
         return .init(
             input: input,
@@ -4437,7 +4437,7 @@ extension Omics {
     public func listMultipartReadSetUploadsPaginator(
         maxResults: Int? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMultipartReadSetUploadsRequest, ListMultipartReadSetUploadsResponse> {
         let input = ListMultipartReadSetUploadsRequest(
             maxResults: maxResults, 
@@ -4454,7 +4454,7 @@ extension Omics {
     @inlinable
     public func listReadSetActivationJobsPaginator(
         _ input: ListReadSetActivationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReadSetActivationJobsRequest, ListReadSetActivationJobsResponse> {
         return .init(
             input: input,
@@ -4476,7 +4476,7 @@ extension Omics {
         filter: ActivateReadSetFilter? = nil,
         maxResults: Int? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReadSetActivationJobsRequest, ListReadSetActivationJobsResponse> {
         let input = ListReadSetActivationJobsRequest(
             filter: filter, 
@@ -4494,7 +4494,7 @@ extension Omics {
     @inlinable
     public func listReadSetExportJobsPaginator(
         _ input: ListReadSetExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReadSetExportJobsRequest, ListReadSetExportJobsResponse> {
         return .init(
             input: input,
@@ -4516,7 +4516,7 @@ extension Omics {
         filter: ExportReadSetFilter? = nil,
         maxResults: Int? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReadSetExportJobsRequest, ListReadSetExportJobsResponse> {
         let input = ListReadSetExportJobsRequest(
             filter: filter, 
@@ -4534,7 +4534,7 @@ extension Omics {
     @inlinable
     public func listReadSetImportJobsPaginator(
         _ input: ListReadSetImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReadSetImportJobsRequest, ListReadSetImportJobsResponse> {
         return .init(
             input: input,
@@ -4556,7 +4556,7 @@ extension Omics {
         filter: ImportReadSetFilter? = nil,
         maxResults: Int? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReadSetImportJobsRequest, ListReadSetImportJobsResponse> {
         let input = ListReadSetImportJobsRequest(
             filter: filter, 
@@ -4574,7 +4574,7 @@ extension Omics {
     @inlinable
     public func listReadSetUploadPartsPaginator(
         _ input: ListReadSetUploadPartsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReadSetUploadPartsRequest, ListReadSetUploadPartsResponse> {
         return .init(
             input: input,
@@ -4600,7 +4600,7 @@ extension Omics {
         partSource: ReadSetPartSource,
         sequenceStoreId: String,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReadSetUploadPartsRequest, ListReadSetUploadPartsResponse> {
         let input = ListReadSetUploadPartsRequest(
             filter: filter, 
@@ -4620,7 +4620,7 @@ extension Omics {
     @inlinable
     public func listReadSetsPaginator(
         _ input: ListReadSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReadSetsRequest, ListReadSetsResponse> {
         return .init(
             input: input,
@@ -4642,7 +4642,7 @@ extension Omics {
         filter: ReadSetFilter? = nil,
         maxResults: Int? = nil,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReadSetsRequest, ListReadSetsResponse> {
         let input = ListReadSetsRequest(
             filter: filter, 
@@ -4660,7 +4660,7 @@ extension Omics {
     @inlinable
     public func listReferenceImportJobsPaginator(
         _ input: ListReferenceImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReferenceImportJobsRequest, ListReferenceImportJobsResponse> {
         return .init(
             input: input,
@@ -4682,7 +4682,7 @@ extension Omics {
         filter: ImportReferenceFilter? = nil,
         maxResults: Int? = nil,
         referenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReferenceImportJobsRequest, ListReferenceImportJobsResponse> {
         let input = ListReferenceImportJobsRequest(
             filter: filter, 
@@ -4700,7 +4700,7 @@ extension Omics {
     @inlinable
     public func listReferenceStoresPaginator(
         _ input: ListReferenceStoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReferenceStoresRequest, ListReferenceStoresResponse> {
         return .init(
             input: input,
@@ -4720,7 +4720,7 @@ extension Omics {
     public func listReferenceStoresPaginator(
         filter: ReferenceStoreFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReferenceStoresRequest, ListReferenceStoresResponse> {
         let input = ListReferenceStoresRequest(
             filter: filter, 
@@ -4737,7 +4737,7 @@ extension Omics {
     @inlinable
     public func listReferencesPaginator(
         _ input: ListReferencesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReferencesRequest, ListReferencesResponse> {
         return .init(
             input: input,
@@ -4759,7 +4759,7 @@ extension Omics {
         filter: ReferenceFilter? = nil,
         maxResults: Int? = nil,
         referenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReferencesRequest, ListReferencesResponse> {
         let input = ListReferencesRequest(
             filter: filter, 
@@ -4777,7 +4777,7 @@ extension Omics {
     @inlinable
     public func listRunCachesPaginator(
         _ input: ListRunCachesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRunCachesRequest, ListRunCachesResponse> {
         return .init(
             input: input,
@@ -4795,7 +4795,7 @@ extension Omics {
     @inlinable
     public func listRunCachesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRunCachesRequest, ListRunCachesResponse> {
         let input = ListRunCachesRequest(
             maxResults: maxResults
@@ -4811,7 +4811,7 @@ extension Omics {
     @inlinable
     public func listRunGroupsPaginator(
         _ input: ListRunGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRunGroupsRequest, ListRunGroupsResponse> {
         return .init(
             input: input,
@@ -4831,7 +4831,7 @@ extension Omics {
     public func listRunGroupsPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRunGroupsRequest, ListRunGroupsResponse> {
         let input = ListRunGroupsRequest(
             maxResults: maxResults, 
@@ -4848,7 +4848,7 @@ extension Omics {
     @inlinable
     public func listRunTasksPaginator(
         _ input: ListRunTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRunTasksRequest, ListRunTasksResponse> {
         return .init(
             input: input,
@@ -4870,7 +4870,7 @@ extension Omics {
         id: String,
         maxResults: Int? = nil,
         status: TaskStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRunTasksRequest, ListRunTasksResponse> {
         let input = ListRunTasksRequest(
             id: id, 
@@ -4888,7 +4888,7 @@ extension Omics {
     @inlinable
     public func listRunsPaginator(
         _ input: ListRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRunsRequest, ListRunsResponse> {
         return .init(
             input: input,
@@ -4914,7 +4914,7 @@ extension Omics {
         name: String? = nil,
         runGroupId: String? = nil,
         status: RunStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRunsRequest, ListRunsResponse> {
         let input = ListRunsRequest(
             batchId: batchId, 
@@ -4934,7 +4934,7 @@ extension Omics {
     @inlinable
     public func listRunsInBatchPaginator(
         _ input: ListRunsInBatchRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRunsInBatchRequest, ListRunsInBatchResponse> {
         return .init(
             input: input,
@@ -4960,7 +4960,7 @@ extension Omics {
         runId: String? = nil,
         runSettingId: String? = nil,
         submissionStatus: SubmissionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRunsInBatchRequest, ListRunsInBatchResponse> {
         let input = ListRunsInBatchRequest(
             batchId: batchId, 
@@ -4980,7 +4980,7 @@ extension Omics {
     @inlinable
     public func listSequenceStoresPaginator(
         _ input: ListSequenceStoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSequenceStoresRequest, ListSequenceStoresResponse> {
         return .init(
             input: input,
@@ -5000,7 +5000,7 @@ extension Omics {
     public func listSequenceStoresPaginator(
         filter: SequenceStoreFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSequenceStoresRequest, ListSequenceStoresResponse> {
         let input = ListSequenceStoresRequest(
             filter: filter, 
@@ -5017,7 +5017,7 @@ extension Omics {
     @inlinable
     public func listSharesPaginator(
         _ input: ListSharesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSharesRequest, ListSharesResponse> {
         return .init(
             input: input,
@@ -5039,7 +5039,7 @@ extension Omics {
         filter: Filter? = nil,
         maxResults: Int? = nil,
         resourceOwner: ResourceOwner,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSharesRequest, ListSharesResponse> {
         let input = ListSharesRequest(
             filter: filter, 
@@ -5057,7 +5057,7 @@ extension Omics {
     @inlinable
     public func listVariantImportJobsPaginator(
         _ input: ListVariantImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVariantImportJobsRequest, ListVariantImportJobsResponse> {
         return .init(
             input: input,
@@ -5079,7 +5079,7 @@ extension Omics {
         filter: ListVariantImportJobsFilter? = nil,
         ids: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVariantImportJobsRequest, ListVariantImportJobsResponse> {
         let input = ListVariantImportJobsRequest(
             filter: filter, 
@@ -5097,7 +5097,7 @@ extension Omics {
     @inlinable
     public func listVariantStoresPaginator(
         _ input: ListVariantStoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVariantStoresRequest, ListVariantStoresResponse> {
         return .init(
             input: input,
@@ -5119,7 +5119,7 @@ extension Omics {
         filter: ListVariantStoresFilter? = nil,
         ids: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVariantStoresRequest, ListVariantStoresResponse> {
         let input = ListVariantStoresRequest(
             filter: filter, 
@@ -5137,7 +5137,7 @@ extension Omics {
     @inlinable
     public func listWorkflowVersionsPaginator(
         _ input: ListWorkflowVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowVersionsRequest, ListWorkflowVersionsResponse> {
         return .init(
             input: input,
@@ -5161,7 +5161,7 @@ extension Omics {
         type: WorkflowType? = nil,
         workflowId: String,
         workflowOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowVersionsRequest, ListWorkflowVersionsResponse> {
         let input = ListWorkflowVersionsRequest(
             maxResults: maxResults, 
@@ -5180,7 +5180,7 @@ extension Omics {
     @inlinable
     public func listWorkflowsPaginator(
         _ input: ListWorkflowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         return .init(
             input: input,
@@ -5202,7 +5202,7 @@ extension Omics {
         maxResults: Int? = nil,
         name: String? = nil,
         type: WorkflowType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         let input = ListWorkflowsRequest(
             maxResults: maxResults, 
@@ -5526,7 +5526,7 @@ extension Omics {
     public func waitUntilAnnotationImportJobCreated(
         _ input: GetAnnotationImportRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetAnnotationImportRequest, _>(
             acceptors: [
@@ -5550,7 +5550,7 @@ extension Omics {
     @inlinable
     public func waitUntilAnnotationImportJobCreated(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetAnnotationImportRequest(
             jobId: jobId
@@ -5567,7 +5567,7 @@ extension Omics {
     public func waitUntilAnnotationStoreCreated(
         _ input: GetAnnotationStoreRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetAnnotationStoreRequest, _>(
             acceptors: [
@@ -5590,7 +5590,7 @@ extension Omics {
     @inlinable
     public func waitUntilAnnotationStoreCreated(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetAnnotationStoreRequest(
             name: name
@@ -5607,7 +5607,7 @@ extension Omics {
     public func waitUntilAnnotationStoreDeleted(
         _ input: GetAnnotationStoreRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetAnnotationStoreRequest, _>(
             acceptors: [
@@ -5629,7 +5629,7 @@ extension Omics {
     @inlinable
     public func waitUntilAnnotationStoreDeleted(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetAnnotationStoreRequest(
             name: name
@@ -5646,7 +5646,7 @@ extension Omics {
     public func waitUntilAnnotationStoreVersionCreated(
         _ input: GetAnnotationStoreVersionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetAnnotationStoreVersionRequest, _>(
             acceptors: [
@@ -5671,7 +5671,7 @@ extension Omics {
     public func waitUntilAnnotationStoreVersionCreated(
         name: String,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetAnnotationStoreVersionRequest(
             name: name, 
@@ -5689,7 +5689,7 @@ extension Omics {
     public func waitUntilAnnotationStoreVersionDeleted(
         _ input: GetAnnotationStoreVersionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetAnnotationStoreVersionRequest, _>(
             acceptors: [
@@ -5713,7 +5713,7 @@ extension Omics {
     public func waitUntilAnnotationStoreVersionDeleted(
         name: String,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetAnnotationStoreVersionRequest(
             name: name, 
@@ -5731,7 +5731,7 @@ extension Omics {
     public func waitUntilReadSetActivationJobCompleted(
         _ input: GetReadSetActivationJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetReadSetActivationJobRequest, _>(
             acceptors: [
@@ -5759,7 +5759,7 @@ extension Omics {
     public func waitUntilReadSetActivationJobCompleted(
         id: String,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetReadSetActivationJobRequest(
             id: id, 
@@ -5777,7 +5777,7 @@ extension Omics {
     public func waitUntilReadSetExportJobCompleted(
         _ input: GetReadSetExportJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetReadSetExportJobRequest, _>(
             acceptors: [
@@ -5805,7 +5805,7 @@ extension Omics {
     public func waitUntilReadSetExportJobCompleted(
         id: String,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetReadSetExportJobRequest(
             id: id, 
@@ -5823,7 +5823,7 @@ extension Omics {
     public func waitUntilReadSetImportJobCompleted(
         _ input: GetReadSetImportJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetReadSetImportJobRequest, _>(
             acceptors: [
@@ -5851,7 +5851,7 @@ extension Omics {
     public func waitUntilReadSetImportJobCompleted(
         id: String,
         sequenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetReadSetImportJobRequest(
             id: id, 
@@ -5869,7 +5869,7 @@ extension Omics {
     public func waitUntilReferenceImportJobCompleted(
         _ input: GetReferenceImportJobRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetReferenceImportJobRequest, _>(
             acceptors: [
@@ -5897,7 +5897,7 @@ extension Omics {
     public func waitUntilReferenceImportJobCompleted(
         id: String,
         referenceStoreId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetReferenceImportJobRequest(
             id: id, 
@@ -5915,7 +5915,7 @@ extension Omics {
     public func waitUntilRunCompleted(
         _ input: GetRunRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRunRequest, _>(
             acceptors: [
@@ -5942,7 +5942,7 @@ extension Omics {
     public func waitUntilRunCompleted(
         export: [RunExport]? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRunRequest(
             export: export, 
@@ -5960,7 +5960,7 @@ extension Omics {
     public func waitUntilRunRunning(
         _ input: GetRunRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRunRequest, _>(
             acceptors: [
@@ -5986,7 +5986,7 @@ extension Omics {
     public func waitUntilRunRunning(
         export: [RunExport]? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRunRequest(
             export: export, 
@@ -6004,7 +6004,7 @@ extension Omics {
     public func waitUntilTaskCompleted(
         _ input: GetRunTaskRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRunTaskRequest, _>(
             acceptors: [
@@ -6031,7 +6031,7 @@ extension Omics {
     public func waitUntilTaskCompleted(
         id: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRunTaskRequest(
             id: id, 
@@ -6049,7 +6049,7 @@ extension Omics {
     public func waitUntilTaskRunning(
         _ input: GetRunTaskRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRunTaskRequest, _>(
             acceptors: [
@@ -6075,7 +6075,7 @@ extension Omics {
     public func waitUntilTaskRunning(
         id: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRunTaskRequest(
             id: id, 
@@ -6093,7 +6093,7 @@ extension Omics {
     public func waitUntilVariantImportJobCreated(
         _ input: GetVariantImportRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetVariantImportRequest, _>(
             acceptors: [
@@ -6117,7 +6117,7 @@ extension Omics {
     @inlinable
     public func waitUntilVariantImportJobCreated(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetVariantImportRequest(
             jobId: jobId
@@ -6134,7 +6134,7 @@ extension Omics {
     public func waitUntilVariantStoreCreated(
         _ input: GetVariantStoreRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetVariantStoreRequest, _>(
             acceptors: [
@@ -6157,7 +6157,7 @@ extension Omics {
     @inlinable
     public func waitUntilVariantStoreCreated(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetVariantStoreRequest(
             name: name
@@ -6174,7 +6174,7 @@ extension Omics {
     public func waitUntilVariantStoreDeleted(
         _ input: GetVariantStoreRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetVariantStoreRequest, _>(
             acceptors: [
@@ -6196,7 +6196,7 @@ extension Omics {
     @inlinable
     public func waitUntilVariantStoreDeleted(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetVariantStoreRequest(
             name: name
@@ -6213,7 +6213,7 @@ extension Omics {
     public func waitUntilWorkflowActive(
         _ input: GetWorkflowRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetWorkflowRequest, _>(
             acceptors: [
@@ -6242,7 +6242,7 @@ extension Omics {
         id: String,
         type: WorkflowType? = nil,
         workflowOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetWorkflowRequest(
             export: export, 
@@ -6262,7 +6262,7 @@ extension Omics {
     public func waitUntilWorkflowVersionActive(
         _ input: GetWorkflowVersionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetWorkflowVersionRequest, _>(
             acceptors: [
@@ -6293,7 +6293,7 @@ extension Omics {
         versionName: String,
         workflowId: String,
         workflowOwnerId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetWorkflowVersionRequest(
             export: export, 

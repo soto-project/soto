@@ -121,7 +121,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Accepts a connection invitation from another partner, establishing a formal partnership connection between the two parties.
     @Sendable
     @inlinable
-    public func acceptConnectionInvitation(_ input: AcceptConnectionInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptConnectionInvitationResponse {
+    public func acceptConnectionInvitation(_ input: AcceptConnectionInvitationRequest, logger: Logger = .current) async throws -> AcceptConnectionInvitationResponse {
         try await self.client.execute(
             operation: "AcceptConnectionInvitation", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct PartnerCentralAccount: AWSService {
         catalog: String,
         clientToken: String = AcceptConnectionInvitationRequest.idempotencyToken(),
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptConnectionInvitationResponse {
         let input = AcceptConnectionInvitationRequest(
             catalog: catalog, 
@@ -156,7 +156,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Associates an email domain with AWS training and certification for the partner account, enabling automatic verification of employee certifications.
     @Sendable
     @inlinable
-    public func associateAwsTrainingCertificationEmailDomain(_ input: AssociateAwsTrainingCertificationEmailDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAwsTrainingCertificationEmailDomainResponse {
+    public func associateAwsTrainingCertificationEmailDomain(_ input: AssociateAwsTrainingCertificationEmailDomainRequest, logger: Logger = .current) async throws -> AssociateAwsTrainingCertificationEmailDomainResponse {
         try await self.client.execute(
             operation: "AssociateAwsTrainingCertificationEmailDomain", 
             path: "/", 
@@ -182,7 +182,7 @@ public struct PartnerCentralAccount: AWSService {
         email: String,
         emailVerificationCode: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAwsTrainingCertificationEmailDomainResponse {
         let input = AssociateAwsTrainingCertificationEmailDomainRequest(
             catalog: catalog, 
@@ -197,7 +197,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Cancels an existing connection between partners, terminating the partnership relationship.
     @Sendable
     @inlinable
-    public func cancelConnection(_ input: CancelConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelConnectionResponse {
+    public func cancelConnection(_ input: CancelConnectionRequest, logger: Logger = .current) async throws -> CancelConnectionResponse {
         try await self.client.execute(
             operation: "CancelConnection", 
             path: "/", 
@@ -223,7 +223,7 @@ public struct PartnerCentralAccount: AWSService {
         connectionType: ConnectionType,
         identifier: String,
         reason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelConnectionResponse {
         let input = CancelConnectionRequest(
             catalog: catalog, 
@@ -238,7 +238,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Cancels a pending connection invitation before it has been accepted or rejected.
     @Sendable
     @inlinable
-    public func cancelConnectionInvitation(_ input: CancelConnectionInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelConnectionInvitationResponse {
+    public func cancelConnectionInvitation(_ input: CancelConnectionInvitationRequest, logger: Logger = .current) async throws -> CancelConnectionInvitationResponse {
         try await self.client.execute(
             operation: "CancelConnectionInvitation", 
             path: "/", 
@@ -260,7 +260,7 @@ public struct PartnerCentralAccount: AWSService {
         catalog: String,
         clientToken: String = CancelConnectionInvitationRequest.idempotencyToken(),
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelConnectionInvitationResponse {
         let input = CancelConnectionInvitationRequest(
             catalog: catalog, 
@@ -273,7 +273,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Cancels an in-progress profile update task, stopping any pending changes to the partner profile.
     @Sendable
     @inlinable
-    public func cancelProfileUpdateTask(_ input: CancelProfileUpdateTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelProfileUpdateTaskResponse {
+    public func cancelProfileUpdateTask(_ input: CancelProfileUpdateTaskRequest, logger: Logger = .current) async throws -> CancelProfileUpdateTaskResponse {
         try await self.client.execute(
             operation: "CancelProfileUpdateTask", 
             path: "/", 
@@ -297,7 +297,7 @@ public struct PartnerCentralAccount: AWSService {
         clientToken: String? = CancelProfileUpdateTaskRequest.idempotencyToken(),
         identifier: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelProfileUpdateTaskResponse {
         let input = CancelProfileUpdateTaskRequest(
             catalog: catalog, 
@@ -311,7 +311,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Creates a new connection invitation to establish a partnership with another organization.
     @Sendable
     @inlinable
-    public func createConnectionInvitation(_ input: CreateConnectionInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionInvitationResponse {
+    public func createConnectionInvitation(_ input: CreateConnectionInvitationRequest, logger: Logger = .current) async throws -> CreateConnectionInvitationResponse {
         try await self.client.execute(
             operation: "CreateConnectionInvitation", 
             path: "/", 
@@ -341,7 +341,7 @@ public struct PartnerCentralAccount: AWSService {
         message: String,
         name: String,
         receiverIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionInvitationResponse {
         let input = CreateConnectionInvitationRequest(
             catalog: catalog, 
@@ -358,7 +358,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Creates a new partner account in the AWS Partner Network with the specified details and configuration.
     @Sendable
     @inlinable
-    public func createPartner(_ input: CreatePartnerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePartnerResponse {
+    public func createPartner(_ input: CreatePartnerRequest, logger: Logger = .current) async throws -> CreatePartnerResponse {
         try await self.client.execute(
             operation: "CreatePartner", 
             path: "/", 
@@ -388,7 +388,7 @@ public struct PartnerCentralAccount: AWSService {
         legalName: String,
         primarySolutionType: PrimarySolutionType,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePartnerResponse {
         let input = CreatePartnerRequest(
             allianceLeadContact: allianceLeadContact, 
@@ -405,7 +405,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Removes the association between an email domain and AWS training and certification for the partner account.
     @Sendable
     @inlinable
-    public func disassociateAwsTrainingCertificationEmailDomain(_ input: DisassociateAwsTrainingCertificationEmailDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAwsTrainingCertificationEmailDomainResponse {
+    public func disassociateAwsTrainingCertificationEmailDomain(_ input: DisassociateAwsTrainingCertificationEmailDomainRequest, logger: Logger = .current) async throws -> DisassociateAwsTrainingCertificationEmailDomainResponse {
         try await self.client.execute(
             operation: "DisassociateAwsTrainingCertificationEmailDomain", 
             path: "/", 
@@ -429,7 +429,7 @@ public struct PartnerCentralAccount: AWSService {
         clientToken: String? = DisassociateAwsTrainingCertificationEmailDomainRequest.idempotencyToken(),
         domainName: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAwsTrainingCertificationEmailDomainResponse {
         let input = DisassociateAwsTrainingCertificationEmailDomainRequest(
             catalog: catalog, 
@@ -443,7 +443,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves the alliance lead contact information for a partner account.
     @Sendable
     @inlinable
-    public func getAllianceLeadContact(_ input: GetAllianceLeadContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAllianceLeadContactResponse {
+    public func getAllianceLeadContact(_ input: GetAllianceLeadContactRequest, logger: Logger = .current) async throws -> GetAllianceLeadContactResponse {
         try await self.client.execute(
             operation: "GetAllianceLeadContact", 
             path: "/", 
@@ -463,7 +463,7 @@ public struct PartnerCentralAccount: AWSService {
     public func getAllianceLeadContact(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAllianceLeadContactResponse {
         let input = GetAllianceLeadContactRequest(
             catalog: catalog, 
@@ -475,7 +475,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves detailed information about a specific connection between partners.
     @Sendable
     @inlinable
-    public func getConnection(_ input: GetConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionResponse {
+    public func getConnection(_ input: GetConnectionRequest, logger: Logger = .current) async throws -> GetConnectionResponse {
         try await self.client.execute(
             operation: "GetConnection", 
             path: "/", 
@@ -495,7 +495,7 @@ public struct PartnerCentralAccount: AWSService {
     public func getConnection(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionResponse {
         let input = GetConnectionRequest(
             catalog: catalog, 
@@ -507,7 +507,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves detailed information about a specific connection invitation.
     @Sendable
     @inlinable
-    public func getConnectionInvitation(_ input: GetConnectionInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionInvitationResponse {
+    public func getConnectionInvitation(_ input: GetConnectionInvitationRequest, logger: Logger = .current) async throws -> GetConnectionInvitationResponse {
         try await self.client.execute(
             operation: "GetConnectionInvitation", 
             path: "/", 
@@ -527,7 +527,7 @@ public struct PartnerCentralAccount: AWSService {
     public func getConnectionInvitation(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionInvitationResponse {
         let input = GetConnectionInvitationRequest(
             catalog: catalog, 
@@ -539,7 +539,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves the connection preferences for a partner account, including access settings and exclusions.
     @Sendable
     @inlinable
-    public func getConnectionPreferences(_ input: GetConnectionPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionPreferencesResponse {
+    public func getConnectionPreferences(_ input: GetConnectionPreferencesRequest, logger: Logger = .current) async throws -> GetConnectionPreferencesResponse {
         try await self.client.execute(
             operation: "GetConnectionPreferences", 
             path: "/", 
@@ -557,7 +557,7 @@ public struct PartnerCentralAccount: AWSService {
     @inlinable
     public func getConnectionPreferences(
         catalog: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionPreferencesResponse {
         let input = GetConnectionPreferencesRequest(
             catalog: catalog
@@ -568,7 +568,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves detailed information about a specific partner account.
     @Sendable
     @inlinable
-    public func getPartner(_ input: GetPartnerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPartnerResponse {
+    public func getPartner(_ input: GetPartnerRequest, logger: Logger = .current) async throws -> GetPartnerResponse {
         try await self.client.execute(
             operation: "GetPartner", 
             path: "/", 
@@ -588,7 +588,7 @@ public struct PartnerCentralAccount: AWSService {
     public func getPartner(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPartnerResponse {
         let input = GetPartnerRequest(
             catalog: catalog, 
@@ -600,7 +600,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves information about a specific profile update task.
     @Sendable
     @inlinable
-    public func getProfileUpdateTask(_ input: GetProfileUpdateTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileUpdateTaskResponse {
+    public func getProfileUpdateTask(_ input: GetProfileUpdateTaskRequest, logger: Logger = .current) async throws -> GetProfileUpdateTaskResponse {
         try await self.client.execute(
             operation: "GetProfileUpdateTask", 
             path: "/", 
@@ -620,7 +620,7 @@ public struct PartnerCentralAccount: AWSService {
     public func getProfileUpdateTask(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileUpdateTaskResponse {
         let input = GetProfileUpdateTaskRequest(
             catalog: catalog, 
@@ -632,7 +632,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves the visibility settings for a partner profile, determining who can see the profile information.
     @Sendable
     @inlinable
-    public func getProfileVisibility(_ input: GetProfileVisibilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileVisibilityResponse {
+    public func getProfileVisibility(_ input: GetProfileVisibilityRequest, logger: Logger = .current) async throws -> GetProfileVisibilityResponse {
         try await self.client.execute(
             operation: "GetProfileVisibility", 
             path: "/", 
@@ -652,7 +652,7 @@ public struct PartnerCentralAccount: AWSService {
     public func getProfileVisibility(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileVisibilityResponse {
         let input = GetProfileVisibilityRequest(
             catalog: catalog, 
@@ -664,7 +664,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Returns your current qualifications association status, the primary partner, and the full list of partners associated under the primary partner.
     @Sendable
     @inlinable
-    public func getQualificationsAssociationDetails(_ input: GetQualificationsAssociationDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQualificationsAssociationDetailsResponse {
+    public func getQualificationsAssociationDetails(_ input: GetQualificationsAssociationDetailsRequest, logger: Logger = .current) async throws -> GetQualificationsAssociationDetailsResponse {
         try await self.client.execute(
             operation: "GetQualificationsAssociationDetails", 
             path: "/", 
@@ -684,7 +684,7 @@ public struct PartnerCentralAccount: AWSService {
     public func getQualificationsAssociationDetails(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQualificationsAssociationDetailsResponse {
         let input = GetQualificationsAssociationDetailsRequest(
             catalog: catalog, 
@@ -696,7 +696,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves the status and details of the most recent qualifications association task for your partner account. Use this operation to poll the progress of an association task initiated by StartQualificationsAssociationTask.
     @Sendable
     @inlinable
-    public func getQualificationsAssociationTask(_ input: GetQualificationsAssociationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQualificationsAssociationTaskResponse {
+    public func getQualificationsAssociationTask(_ input: GetQualificationsAssociationTaskRequest, logger: Logger = .current) async throws -> GetQualificationsAssociationTaskResponse {
         try await self.client.execute(
             operation: "GetQualificationsAssociationTask", 
             path: "/", 
@@ -716,7 +716,7 @@ public struct PartnerCentralAccount: AWSService {
     public func getQualificationsAssociationTask(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQualificationsAssociationTaskResponse {
         let input = GetQualificationsAssociationTaskRequest(
             catalog: catalog, 
@@ -728,7 +728,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves the status and details of the most recent qualifications disassociation task for your partner account. Use this operation to poll the progress of a disassociation task initiated by StartQualificationsDisassociationTask.
     @Sendable
     @inlinable
-    public func getQualificationsDisassociationTask(_ input: GetQualificationsDisassociationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQualificationsDisassociationTaskResponse {
+    public func getQualificationsDisassociationTask(_ input: GetQualificationsDisassociationTaskRequest, logger: Logger = .current) async throws -> GetQualificationsDisassociationTaskResponse {
         try await self.client.execute(
             operation: "GetQualificationsDisassociationTask", 
             path: "/", 
@@ -748,7 +748,7 @@ public struct PartnerCentralAccount: AWSService {
     public func getQualificationsDisassociationTask(
         catalog: String,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQualificationsDisassociationTaskResponse {
         let input = GetQualificationsDisassociationTaskRequest(
             catalog: catalog, 
@@ -760,7 +760,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Retrieves the current status and details of a verification process for a partner account. This operation allows partners to check the progress and results of business or registrant verification processes.
     @Sendable
     @inlinable
-    public func getVerification(_ input: GetVerificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVerificationResponse {
+    public func getVerification(_ input: GetVerificationRequest, logger: Logger = .current) async throws -> GetVerificationResponse {
         try await self.client.execute(
             operation: "GetVerification", 
             path: "/", 
@@ -778,7 +778,7 @@ public struct PartnerCentralAccount: AWSService {
     @inlinable
     public func getVerification(
         verificationType: VerificationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVerificationResponse {
         let input = GetVerificationRequest(
             verificationType: verificationType
@@ -789,7 +789,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Lists connection invitations for the partner account, with optional filtering by status, type, and other criteria.
     @Sendable
     @inlinable
-    public func listConnectionInvitations(_ input: ListConnectionInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectionInvitationsResponse {
+    public func listConnectionInvitations(_ input: ListConnectionInvitationsRequest, logger: Logger = .current) async throws -> ListConnectionInvitationsResponse {
         try await self.client.execute(
             operation: "ListConnectionInvitations", 
             path: "/", 
@@ -819,7 +819,7 @@ public struct PartnerCentralAccount: AWSService {
         otherParticipantIdentifiers: [String]? = nil,
         participantType: ParticipantType? = nil,
         status: InvitationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectionInvitationsResponse {
         let input = ListConnectionInvitationsRequest(
             catalog: catalog, 
@@ -836,7 +836,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Lists active connections for the partner account, with optional filtering by connection type and participant.
     @Sendable
     @inlinable
-    public func listConnections(_ input: ListConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectionsResponse {
+    public func listConnections(_ input: ListConnectionsRequest, logger: Logger = .current) async throws -> ListConnectionsResponse {
         try await self.client.execute(
             operation: "ListConnections", 
             path: "/", 
@@ -862,7 +862,7 @@ public struct PartnerCentralAccount: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         otherParticipantIdentifiers: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectionsResponse {
         let input = ListConnectionsRequest(
             catalog: catalog, 
@@ -877,7 +877,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Lists partner accounts in the catalog, providing a summary view of all partners.
     @Sendable
     @inlinable
-    public func listPartners(_ input: ListPartnersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPartnersResponse {
+    public func listPartners(_ input: ListPartnersRequest, logger: Logger = .current) async throws -> ListPartnersResponse {
         try await self.client.execute(
             operation: "ListPartners", 
             path: "/", 
@@ -897,7 +897,7 @@ public struct PartnerCentralAccount: AWSService {
     public func listPartners(
         catalog: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPartnersResponse {
         let input = ListPartnersRequest(
             catalog: catalog, 
@@ -909,7 +909,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Lists all tags associated with a specific AWS Partner Central Account resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -927,7 +927,7 @@ public struct PartnerCentralAccount: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -938,7 +938,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Creates or updates the alliance lead contact information for a partner account.
     @Sendable
     @inlinable
-    public func putAllianceLeadContact(_ input: PutAllianceLeadContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAllianceLeadContactResponse {
+    public func putAllianceLeadContact(_ input: PutAllianceLeadContactRequest, logger: Logger = .current) async throws -> PutAllianceLeadContactResponse {
         try await self.client.execute(
             operation: "PutAllianceLeadContact", 
             path: "/", 
@@ -962,7 +962,7 @@ public struct PartnerCentralAccount: AWSService {
         catalog: String,
         emailVerificationCode: String? = nil,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAllianceLeadContactResponse {
         let input = PutAllianceLeadContactRequest(
             allianceLeadContact: allianceLeadContact, 
@@ -976,7 +976,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Sets the visibility level for a partner profile, controlling who can view the profile information.
     @Sendable
     @inlinable
-    public func putProfileVisibility(_ input: PutProfileVisibilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutProfileVisibilityResponse {
+    public func putProfileVisibility(_ input: PutProfileVisibilityRequest, logger: Logger = .current) async throws -> PutProfileVisibilityResponse {
         try await self.client.execute(
             operation: "PutProfileVisibility", 
             path: "/", 
@@ -998,7 +998,7 @@ public struct PartnerCentralAccount: AWSService {
         catalog: String,
         identifier: String,
         visibility: ProfileVisibility,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutProfileVisibilityResponse {
         let input = PutProfileVisibilityRequest(
             catalog: catalog, 
@@ -1011,7 +1011,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Rejects a connection invitation from another partner, declining the partnership request.
     @Sendable
     @inlinable
-    public func rejectConnectionInvitation(_ input: RejectConnectionInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectConnectionInvitationResponse {
+    public func rejectConnectionInvitation(_ input: RejectConnectionInvitationRequest, logger: Logger = .current) async throws -> RejectConnectionInvitationResponse {
         try await self.client.execute(
             operation: "RejectConnectionInvitation", 
             path: "/", 
@@ -1035,7 +1035,7 @@ public struct PartnerCentralAccount: AWSService {
         clientToken: String = RejectConnectionInvitationRequest.idempotencyToken(),
         identifier: String,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectConnectionInvitationResponse {
         let input = RejectConnectionInvitationRequest(
             catalog: catalog, 
@@ -1049,7 +1049,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Sends an email verification code to the specified email address for account verification purposes.
     @Sendable
     @inlinable
-    public func sendEmailVerificationCode(_ input: SendEmailVerificationCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendEmailVerificationCodeResponse {
+    public func sendEmailVerificationCode(_ input: SendEmailVerificationCodeRequest, logger: Logger = .current) async throws -> SendEmailVerificationCodeResponse {
         try await self.client.execute(
             operation: "SendEmailVerificationCode", 
             path: "/", 
@@ -1069,7 +1069,7 @@ public struct PartnerCentralAccount: AWSService {
     public func sendEmailVerificationCode(
         catalog: String,
         email: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendEmailVerificationCodeResponse {
         let input = SendEmailVerificationCodeRequest(
             catalog: catalog, 
@@ -1081,7 +1081,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Initiates a profile update task to modify partner profile information asynchronously.
     @Sendable
     @inlinable
-    public func startProfileUpdateTask(_ input: StartProfileUpdateTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartProfileUpdateTaskResponse {
+    public func startProfileUpdateTask(_ input: StartProfileUpdateTaskRequest, logger: Logger = .current) async throws -> StartProfileUpdateTaskResponse {
         try await self.client.execute(
             operation: "StartProfileUpdateTask", 
             path: "/", 
@@ -1105,7 +1105,7 @@ public struct PartnerCentralAccount: AWSService {
         clientToken: String? = StartProfileUpdateTaskRequest.idempotencyToken(),
         identifier: String,
         taskDetails: TaskDetails,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartProfileUpdateTaskResponse {
         let input = StartProfileUpdateTaskRequest(
             catalog: catalog, 
@@ -1119,7 +1119,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Initiates an asynchronous task to associate your partner qualifications with a primary account. You must be a subsidiary of the primary account with an active subsidiary connection. Use GetQualificationsAssociationTask to monitor task progress.
     @Sendable
     @inlinable
-    public func startQualificationsAssociationTask(_ input: StartQualificationsAssociationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQualificationsAssociationTaskResponse {
+    public func startQualificationsAssociationTask(_ input: StartQualificationsAssociationTaskRequest, logger: Logger = .current) async throws -> StartQualificationsAssociationTaskResponse {
         try await self.client.execute(
             operation: "StartQualificationsAssociationTask", 
             path: "/", 
@@ -1143,7 +1143,7 @@ public struct PartnerCentralAccount: AWSService {
         clientToken: String? = StartQualificationsAssociationTaskRequest.idempotencyToken(),
         identifier: String,
         primaryPartner: QualificationsAssociationPartner,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQualificationsAssociationTaskResponse {
         let input = StartQualificationsAssociationTaskRequest(
             catalog: catalog, 
@@ -1157,7 +1157,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Initiates an asynchronous task to disassociate your partner qualifications from a primary account. You must currently be associated and cannot disassociate if you are the primary partner. Use GetQualificationsDisassociationTask to monitor task progress.
     @Sendable
     @inlinable
-    public func startQualificationsDisassociationTask(_ input: StartQualificationsDisassociationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQualificationsDisassociationTaskResponse {
+    public func startQualificationsDisassociationTask(_ input: StartQualificationsDisassociationTaskRequest, logger: Logger = .current) async throws -> StartQualificationsDisassociationTaskResponse {
         try await self.client.execute(
             operation: "StartQualificationsDisassociationTask", 
             path: "/", 
@@ -1181,7 +1181,7 @@ public struct PartnerCentralAccount: AWSService {
         catalog: String,
         clientToken: String? = StartQualificationsDisassociationTaskRequest.idempotencyToken(),
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQualificationsDisassociationTaskResponse {
         let input = StartQualificationsDisassociationTaskRequest(
             associatedPartner: associatedPartner, 
@@ -1195,7 +1195,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Initiates a new verification process for a partner account. This operation begins the verification workflow for either business registration or individual registrant identity verification as required by AWS Partner Central.
     @Sendable
     @inlinable
-    public func startVerification(_ input: StartVerificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartVerificationResponse {
+    public func startVerification(_ input: StartVerificationRequest, logger: Logger = .current) async throws -> StartVerificationResponse {
         try await self.client.execute(
             operation: "StartVerification", 
             path: "/", 
@@ -1215,7 +1215,7 @@ public struct PartnerCentralAccount: AWSService {
     public func startVerification(
         clientToken: String? = StartVerificationRequest.idempotencyToken(),
         verificationDetails: VerificationDetails? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartVerificationResponse {
         let input = StartVerificationRequest(
             clientToken: clientToken, 
@@ -1227,7 +1227,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Adds or updates tags for a specified AWS Partner Central Account resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1247,7 +1247,7 @@ public struct PartnerCentralAccount: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1259,7 +1259,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Removes specified tags from an AWS Partner Central Account resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1279,7 +1279,7 @@ public struct PartnerCentralAccount: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1291,7 +1291,7 @@ public struct PartnerCentralAccount: AWSService {
     /// Updates the connection preferences for a partner account, modifying access settings and exclusions.
     @Sendable
     @inlinable
-    public func updateConnectionPreferences(_ input: UpdateConnectionPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionPreferencesResponse {
+    public func updateConnectionPreferences(_ input: UpdateConnectionPreferencesRequest, logger: Logger = .current) async throws -> UpdateConnectionPreferencesResponse {
         try await self.client.execute(
             operation: "UpdateConnectionPreferences", 
             path: "/", 
@@ -1315,7 +1315,7 @@ public struct PartnerCentralAccount: AWSService {
         catalog: String,
         excludedParticipantIdentifiers: [String]? = nil,
         revision: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionPreferencesResponse {
         let input = UpdateConnectionPreferencesRequest(
             accessType: accessType, 
@@ -1348,7 +1348,7 @@ extension PartnerCentralAccount {
     @inlinable
     public func listConnectionInvitationsPaginator(
         _ input: ListConnectionInvitationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectionInvitationsRequest, ListConnectionInvitationsResponse> {
         return .init(
             input: input,
@@ -1376,7 +1376,7 @@ extension PartnerCentralAccount {
         otherParticipantIdentifiers: [String]? = nil,
         participantType: ParticipantType? = nil,
         status: InvitationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectionInvitationsRequest, ListConnectionInvitationsResponse> {
         let input = ListConnectionInvitationsRequest(
             catalog: catalog, 
@@ -1397,7 +1397,7 @@ extension PartnerCentralAccount {
     @inlinable
     public func listConnectionsPaginator(
         _ input: ListConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectionsRequest, ListConnectionsResponse> {
         return .init(
             input: input,
@@ -1421,7 +1421,7 @@ extension PartnerCentralAccount {
         connectionType: String? = nil,
         maxResults: Int? = nil,
         otherParticipantIdentifiers: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectionsRequest, ListConnectionsResponse> {
         let input = ListConnectionsRequest(
             catalog: catalog, 
@@ -1440,7 +1440,7 @@ extension PartnerCentralAccount {
     @inlinable
     public func listPartnersPaginator(
         _ input: ListPartnersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPartnersRequest, ListPartnersResponse> {
         return .init(
             input: input,
@@ -1458,7 +1458,7 @@ extension PartnerCentralAccount {
     @inlinable
     public func listPartnersPaginator(
         catalog: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPartnersRequest, ListPartnersResponse> {
         let input = ListPartnersRequest(
             catalog: catalog

@@ -121,7 +121,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns attributes for one or more collections, including the collection endpoint, the OpenSearch Dashboards endpoint, and FIPS-compliant endpoints. For more information, see Creating and managing Amazon OpenSearch Serverless collections.
     @Sendable
     @inlinable
-    public func batchGetCollection(_ input: BatchGetCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCollectionResponse {
+    public func batchGetCollection(_ input: BatchGetCollectionRequest, logger: Logger = .current) async throws -> BatchGetCollectionResponse {
         try await self.client.execute(
             operation: "BatchGetCollection", 
             path: "/", 
@@ -141,7 +141,7 @@ public struct OpenSearchServerless: AWSService {
     public func batchGetCollection(
         ids: [String]? = nil,
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCollectionResponse {
         let input = BatchGetCollectionRequest(
             ids: ids, 
@@ -153,7 +153,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns attributes for one or more collection groups, including capacity limits and the number of collections in each group. For more information, see Creating and managing Amazon OpenSearch Serverless collections.
     @Sendable
     @inlinable
-    public func batchGetCollectionGroup(_ input: BatchGetCollectionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCollectionGroupResponse {
+    public func batchGetCollectionGroup(_ input: BatchGetCollectionGroupRequest, logger: Logger = .current) async throws -> BatchGetCollectionGroupResponse {
         try await self.client.execute(
             operation: "BatchGetCollectionGroup", 
             path: "/", 
@@ -173,7 +173,7 @@ public struct OpenSearchServerless: AWSService {
     public func batchGetCollectionGroup(
         ids: [String]? = nil,
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCollectionGroupResponse {
         let input = BatchGetCollectionGroupRequest(
             ids: ids, 
@@ -185,7 +185,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns a list of successful and failed retrievals for the OpenSearch Serverless indexes. For more information, see Viewing data lifecycle policies.
     @Sendable
     @inlinable
-    public func batchGetEffectiveLifecyclePolicy(_ input: BatchGetEffectiveLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetEffectiveLifecyclePolicyResponse {
+    public func batchGetEffectiveLifecyclePolicy(_ input: BatchGetEffectiveLifecyclePolicyRequest, logger: Logger = .current) async throws -> BatchGetEffectiveLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "BatchGetEffectiveLifecyclePolicy", 
             path: "/", 
@@ -203,7 +203,7 @@ public struct OpenSearchServerless: AWSService {
     @inlinable
     public func batchGetEffectiveLifecyclePolicy(
         resourceIdentifiers: [LifecyclePolicyResourceIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetEffectiveLifecyclePolicyResponse {
         let input = BatchGetEffectiveLifecyclePolicyRequest(
             resourceIdentifiers: resourceIdentifiers
@@ -214,7 +214,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns one or more configured OpenSearch Serverless lifecycle policies. For more information, see Viewing data lifecycle policies.
     @Sendable
     @inlinable
-    public func batchGetLifecyclePolicy(_ input: BatchGetLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetLifecyclePolicyResponse {
+    public func batchGetLifecyclePolicy(_ input: BatchGetLifecyclePolicyRequest, logger: Logger = .current) async throws -> BatchGetLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "BatchGetLifecyclePolicy", 
             path: "/", 
@@ -232,7 +232,7 @@ public struct OpenSearchServerless: AWSService {
     @inlinable
     public func batchGetLifecyclePolicy(
         identifiers: [LifecyclePolicyIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetLifecyclePolicyResponse {
         let input = BatchGetLifecyclePolicyRequest(
             identifiers: identifiers
@@ -243,7 +243,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns attributes for one or more VPC endpoints associated with the current account. For more information, see Access Amazon OpenSearch Serverless using an interface endpoint.
     @Sendable
     @inlinable
-    public func batchGetVpcEndpoint(_ input: BatchGetVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetVpcEndpointResponse {
+    public func batchGetVpcEndpoint(_ input: BatchGetVpcEndpointRequest, logger: Logger = .current) async throws -> BatchGetVpcEndpointResponse {
         try await self.client.execute(
             operation: "BatchGetVpcEndpoint", 
             path: "/", 
@@ -261,7 +261,7 @@ public struct OpenSearchServerless: AWSService {
     @inlinable
     public func batchGetVpcEndpoint(
         ids: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetVpcEndpointResponse {
         let input = BatchGetVpcEndpointRequest(
             ids: ids
@@ -272,7 +272,7 @@ public struct OpenSearchServerless: AWSService {
     /// Creates a data access policy for OpenSearch Serverless. Access policies limit access to collections and the resources within them, and allow a user to access that data irrespective of the access mechanism or network source. For more information, see Data access control for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func createAccessPolicy(_ input: CreateAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessPolicyResponse {
+    public func createAccessPolicy(_ input: CreateAccessPolicyRequest, logger: Logger = .current) async throws -> CreateAccessPolicyResponse {
         try await self.client.execute(
             operation: "CreateAccessPolicy", 
             path: "/", 
@@ -298,7 +298,7 @@ public struct OpenSearchServerless: AWSService {
         name: String,
         policy: String,
         type: AccessPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessPolicyResponse {
         let input = CreateAccessPolicyRequest(
             clientToken: clientToken, 
@@ -313,7 +313,7 @@ public struct OpenSearchServerless: AWSService {
     /// Creates a new OpenSearch Serverless collection. For more information, see Creating and managing Amazon OpenSearch Serverless collections.
     @Sendable
     @inlinable
-    public func createCollection(_ input: CreateCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCollectionResponse {
+    public func createCollection(_ input: CreateCollectionRequest, logger: Logger = .current) async throws -> CreateCollectionResponse {
         try await self.client.execute(
             operation: "CreateCollection", 
             path: "/", 
@@ -349,7 +349,7 @@ public struct OpenSearchServerless: AWSService {
         tags: [Tag]? = nil,
         type: CollectionType? = nil,
         vectorOptions: VectorOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCollectionResponse {
         let input = CreateCollectionRequest(
             clientToken: clientToken, 
@@ -369,7 +369,7 @@ public struct OpenSearchServerless: AWSService {
     /// Creates a collection group within OpenSearch Serverless. Collection groups let you manage OpenSearch Compute Units (OCUs) at a group level, with multiple collections sharing the group's capacity limits. For more information, see Managing collection groups.
     @Sendable
     @inlinable
-    public func createCollectionGroup(_ input: CreateCollectionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCollectionGroupResponse {
+    public func createCollectionGroup(_ input: CreateCollectionGroupRequest, logger: Logger = .current) async throws -> CreateCollectionGroupResponse {
         try await self.client.execute(
             operation: "CreateCollectionGroup", 
             path: "/", 
@@ -399,7 +399,7 @@ public struct OpenSearchServerless: AWSService {
         name: String,
         standbyReplicas: StandbyReplicas,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCollectionGroupResponse {
         let input = CreateCollectionGroupRequest(
             capacityLimits: capacityLimits, 
@@ -416,7 +416,7 @@ public struct OpenSearchServerless: AWSService {
     /// Creates an index within an OpenSearch Serverless collection. Unlike other OpenSearch indexes, indexes created by this API are automatically configured to conduct automatic semantic enrichment ingestion and search. For more information, see About automatic semantic enrichment in the OpenSearch User Guide.
     @Sendable
     @inlinable
-    public func createIndex(_ input: CreateIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIndexResponse {
+    public func createIndex(_ input: CreateIndexRequest, logger: Logger = .current) async throws -> CreateIndexResponse {
         try await self.client.execute(
             operation: "CreateIndex", 
             path: "/", 
@@ -438,7 +438,7 @@ public struct OpenSearchServerless: AWSService {
         id: String,
         indexName: String,
         indexSchema: AWSDocument? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIndexResponse {
         let input = CreateIndexRequest(
             id: id, 
@@ -451,7 +451,7 @@ public struct OpenSearchServerless: AWSService {
     /// Creates a lifecyle policy to be applied to OpenSearch Serverless indexes. Lifecycle policies define the number of days or hours to retain the data on an OpenSearch Serverless index. For more information, see Creating data lifecycle policies.
     @Sendable
     @inlinable
-    public func createLifecyclePolicy(_ input: CreateLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLifecyclePolicyResponse {
+    public func createLifecyclePolicy(_ input: CreateLifecyclePolicyRequest, logger: Logger = .current) async throws -> CreateLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "CreateLifecyclePolicy", 
             path: "/", 
@@ -477,7 +477,7 @@ public struct OpenSearchServerless: AWSService {
         name: String,
         policy: String,
         type: LifecyclePolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLifecyclePolicyResponse {
         let input = CreateLifecyclePolicyRequest(
             clientToken: clientToken, 
@@ -492,7 +492,7 @@ public struct OpenSearchServerless: AWSService {
     /// Specifies a security configuration for OpenSearch Serverless. For more information, see SAML authentication for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func createSecurityConfig(_ input: CreateSecurityConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecurityConfigResponse {
+    public func createSecurityConfig(_ input: CreateSecurityConfigRequest, logger: Logger = .current) async throws -> CreateSecurityConfigResponse {
         try await self.client.execute(
             operation: "CreateSecurityConfig", 
             path: "/", 
@@ -522,7 +522,7 @@ public struct OpenSearchServerless: AWSService {
         name: String,
         samlOptions: SamlConfigOptions? = nil,
         type: SecurityConfigType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSecurityConfigResponse {
         let input = CreateSecurityConfigRequest(
             clientToken: clientToken, 
@@ -539,7 +539,7 @@ public struct OpenSearchServerless: AWSService {
     /// Creates a security policy to be used by one or more OpenSearch Serverless collections. Security policies provide access to a collection and its OpenSearch Dashboards endpoint from public networks or specific VPC endpoints. They also allow you to secure a collection with a KMS encryption key. For more information, see Network access for Amazon OpenSearch Serverless and Encryption at rest for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func createSecurityPolicy(_ input: CreateSecurityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecurityPolicyResponse {
+    public func createSecurityPolicy(_ input: CreateSecurityPolicyRequest, logger: Logger = .current) async throws -> CreateSecurityPolicyResponse {
         try await self.client.execute(
             operation: "CreateSecurityPolicy", 
             path: "/", 
@@ -565,7 +565,7 @@ public struct OpenSearchServerless: AWSService {
         name: String,
         policy: String,
         type: SecurityPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSecurityPolicyResponse {
         let input = CreateSecurityPolicyRequest(
             clientToken: clientToken, 
@@ -580,7 +580,7 @@ public struct OpenSearchServerless: AWSService {
     /// Creates an OpenSearch Serverless-managed interface VPC endpoint. For more information, see Access Amazon OpenSearch Serverless using an interface endpoint.
     @Sendable
     @inlinable
-    public func createVpcEndpoint(_ input: CreateVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcEndpointResponse {
+    public func createVpcEndpoint(_ input: CreateVpcEndpointRequest, logger: Logger = .current) async throws -> CreateVpcEndpointResponse {
         try await self.client.execute(
             operation: "CreateVpcEndpoint", 
             path: "/", 
@@ -606,7 +606,7 @@ public struct OpenSearchServerless: AWSService {
         securityGroupIds: [String]? = nil,
         subnetIds: [String],
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcEndpointResponse {
         let input = CreateVpcEndpointRequest(
             clientToken: clientToken, 
@@ -621,7 +621,7 @@ public struct OpenSearchServerless: AWSService {
     /// Deletes an OpenSearch Serverless access policy. For more information, see Data access control for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func deleteAccessPolicy(_ input: DeleteAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessPolicyResponse {
+    public func deleteAccessPolicy(_ input: DeleteAccessPolicyRequest, logger: Logger = .current) async throws -> DeleteAccessPolicyResponse {
         try await self.client.execute(
             operation: "DeleteAccessPolicy", 
             path: "/", 
@@ -643,7 +643,7 @@ public struct OpenSearchServerless: AWSService {
         clientToken: String? = DeleteAccessPolicyRequest.idempotencyToken(),
         name: String,
         type: AccessPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessPolicyResponse {
         let input = DeleteAccessPolicyRequest(
             clientToken: clientToken, 
@@ -656,7 +656,7 @@ public struct OpenSearchServerless: AWSService {
     /// Deletes an OpenSearch Serverless collection. For more information, see Creating and managing Amazon OpenSearch Serverless collections.
     @Sendable
     @inlinable
-    public func deleteCollection(_ input: DeleteCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCollectionResponse {
+    public func deleteCollection(_ input: DeleteCollectionRequest, logger: Logger = .current) async throws -> DeleteCollectionResponse {
         try await self.client.execute(
             operation: "DeleteCollection", 
             path: "/", 
@@ -676,7 +676,7 @@ public struct OpenSearchServerless: AWSService {
     public func deleteCollection(
         clientToken: String? = DeleteCollectionRequest.idempotencyToken(),
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCollectionResponse {
         let input = DeleteCollectionRequest(
             clientToken: clientToken, 
@@ -688,7 +688,7 @@ public struct OpenSearchServerless: AWSService {
     /// Deletes a collection group. You can only delete empty collection groups that contain no collections. For more information, see Creating and managing Amazon OpenSearch Serverless collections.
     @Sendable
     @inlinable
-    public func deleteCollectionGroup(_ input: DeleteCollectionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCollectionGroupResponse {
+    public func deleteCollectionGroup(_ input: DeleteCollectionGroupRequest, logger: Logger = .current) async throws -> DeleteCollectionGroupResponse {
         try await self.client.execute(
             operation: "DeleteCollectionGroup", 
             path: "/", 
@@ -708,7 +708,7 @@ public struct OpenSearchServerless: AWSService {
     public func deleteCollectionGroup(
         clientToken: String? = DeleteCollectionGroupRequest.idempotencyToken(),
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCollectionGroupResponse {
         let input = DeleteCollectionGroupRequest(
             clientToken: clientToken, 
@@ -720,7 +720,7 @@ public struct OpenSearchServerless: AWSService {
     /// Deletes an index from an OpenSearch Serverless collection. Be aware that the index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see About automatic semantic enrichment.
     @Sendable
     @inlinable
-    public func deleteIndex(_ input: DeleteIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIndexResponse {
+    public func deleteIndex(_ input: DeleteIndexRequest, logger: Logger = .current) async throws -> DeleteIndexResponse {
         try await self.client.execute(
             operation: "DeleteIndex", 
             path: "/", 
@@ -740,7 +740,7 @@ public struct OpenSearchServerless: AWSService {
     public func deleteIndex(
         id: String,
         indexName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIndexResponse {
         let input = DeleteIndexRequest(
             id: id, 
@@ -752,7 +752,7 @@ public struct OpenSearchServerless: AWSService {
     /// Deletes an OpenSearch Serverless lifecycle policy. For more information, see Deleting data lifecycle policies.
     @Sendable
     @inlinable
-    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLifecyclePolicyResponse {
+    public func deleteLifecyclePolicy(_ input: DeleteLifecyclePolicyRequest, logger: Logger = .current) async throws -> DeleteLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "DeleteLifecyclePolicy", 
             path: "/", 
@@ -774,7 +774,7 @@ public struct OpenSearchServerless: AWSService {
         clientToken: String? = DeleteLifecyclePolicyRequest.idempotencyToken(),
         name: String,
         type: LifecyclePolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLifecyclePolicyResponse {
         let input = DeleteLifecyclePolicyRequest(
             clientToken: clientToken, 
@@ -787,7 +787,7 @@ public struct OpenSearchServerless: AWSService {
     /// Deletes a security configuration for OpenSearch Serverless. For more information, see SAML authentication for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func deleteSecurityConfig(_ input: DeleteSecurityConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecurityConfigResponse {
+    public func deleteSecurityConfig(_ input: DeleteSecurityConfigRequest, logger: Logger = .current) async throws -> DeleteSecurityConfigResponse {
         try await self.client.execute(
             operation: "DeleteSecurityConfig", 
             path: "/", 
@@ -807,7 +807,7 @@ public struct OpenSearchServerless: AWSService {
     public func deleteSecurityConfig(
         clientToken: String? = DeleteSecurityConfigRequest.idempotencyToken(),
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSecurityConfigResponse {
         let input = DeleteSecurityConfigRequest(
             clientToken: clientToken, 
@@ -819,7 +819,7 @@ public struct OpenSearchServerless: AWSService {
     /// Deletes an OpenSearch Serverless security policy.
     @Sendable
     @inlinable
-    public func deleteSecurityPolicy(_ input: DeleteSecurityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecurityPolicyResponse {
+    public func deleteSecurityPolicy(_ input: DeleteSecurityPolicyRequest, logger: Logger = .current) async throws -> DeleteSecurityPolicyResponse {
         try await self.client.execute(
             operation: "DeleteSecurityPolicy", 
             path: "/", 
@@ -841,7 +841,7 @@ public struct OpenSearchServerless: AWSService {
         clientToken: String? = DeleteSecurityPolicyRequest.idempotencyToken(),
         name: String,
         type: SecurityPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSecurityPolicyResponse {
         let input = DeleteSecurityPolicyRequest(
             clientToken: clientToken, 
@@ -854,7 +854,7 @@ public struct OpenSearchServerless: AWSService {
     /// Deletes an OpenSearch Serverless-managed interface endpoint. For more information, see Access Amazon OpenSearch Serverless using an interface endpoint.
     @Sendable
     @inlinable
-    public func deleteVpcEndpoint(_ input: DeleteVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVpcEndpointResponse {
+    public func deleteVpcEndpoint(_ input: DeleteVpcEndpointRequest, logger: Logger = .current) async throws -> DeleteVpcEndpointResponse {
         try await self.client.execute(
             operation: "DeleteVpcEndpoint", 
             path: "/", 
@@ -874,7 +874,7 @@ public struct OpenSearchServerless: AWSService {
     public func deleteVpcEndpoint(
         clientToken: String? = DeleteVpcEndpointRequest.idempotencyToken(),
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVpcEndpointResponse {
         let input = DeleteVpcEndpointRequest(
             clientToken: clientToken, 
@@ -886,7 +886,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns an OpenSearch Serverless access policy. For more information, see Data access control for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func getAccessPolicy(_ input: GetAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessPolicyResponse {
+    public func getAccessPolicy(_ input: GetAccessPolicyRequest, logger: Logger = .current) async throws -> GetAccessPolicyResponse {
         try await self.client.execute(
             operation: "GetAccessPolicy", 
             path: "/", 
@@ -906,7 +906,7 @@ public struct OpenSearchServerless: AWSService {
     public func getAccessPolicy(
         name: String,
         type: AccessPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessPolicyResponse {
         let input = GetAccessPolicyRequest(
             name: name, 
@@ -918,7 +918,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns account-level settings related to OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func getAccountSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSettingsResponse {
+    public func getAccountSettings(logger: Logger = .current) async throws -> GetAccountSettingsResponse {
         try await self.client.execute(
             operation: "GetAccountSettings", 
             path: "/", 
@@ -931,7 +931,7 @@ public struct OpenSearchServerless: AWSService {
     /// Retrieves information about an index in an OpenSearch Serverless collection, including its schema definition. The index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see About automatic semantic enrichment.
     @Sendable
     @inlinable
-    public func getIndex(_ input: GetIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIndexResponse {
+    public func getIndex(_ input: GetIndexRequest, logger: Logger = .current) async throws -> GetIndexResponse {
         try await self.client.execute(
             operation: "GetIndex", 
             path: "/", 
@@ -951,7 +951,7 @@ public struct OpenSearchServerless: AWSService {
     public func getIndex(
         id: String,
         indexName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIndexResponse {
         let input = GetIndexRequest(
             id: id, 
@@ -963,7 +963,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns statistical information about your OpenSearch Serverless access policies, security configurations, and security policies.
     @Sendable
     @inlinable
-    public func getPoliciesStats(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPoliciesStatsResponse {
+    public func getPoliciesStats(logger: Logger = .current) async throws -> GetPoliciesStatsResponse {
         try await self.client.execute(
             operation: "GetPoliciesStats", 
             path: "/", 
@@ -976,7 +976,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns information about an OpenSearch Serverless security configuration. For more information, see SAML authentication for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func getSecurityConfig(_ input: GetSecurityConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSecurityConfigResponse {
+    public func getSecurityConfig(_ input: GetSecurityConfigRequest, logger: Logger = .current) async throws -> GetSecurityConfigResponse {
         try await self.client.execute(
             operation: "GetSecurityConfig", 
             path: "/", 
@@ -994,7 +994,7 @@ public struct OpenSearchServerless: AWSService {
     @inlinable
     public func getSecurityConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSecurityConfigResponse {
         let input = GetSecurityConfigRequest(
             id: id
@@ -1005,7 +1005,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns information about a configured OpenSearch Serverless security policy. For more information, see Network access for Amazon OpenSearch Serverless and Encryption at rest for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func getSecurityPolicy(_ input: GetSecurityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSecurityPolicyResponse {
+    public func getSecurityPolicy(_ input: GetSecurityPolicyRequest, logger: Logger = .current) async throws -> GetSecurityPolicyResponse {
         try await self.client.execute(
             operation: "GetSecurityPolicy", 
             path: "/", 
@@ -1025,7 +1025,7 @@ public struct OpenSearchServerless: AWSService {
     public func getSecurityPolicy(
         name: String,
         type: SecurityPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSecurityPolicyResponse {
         let input = GetSecurityPolicyRequest(
             name: name, 
@@ -1037,7 +1037,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns information about a list of OpenSearch Serverless access policies.
     @Sendable
     @inlinable
-    public func listAccessPolicies(_ input: ListAccessPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessPoliciesResponse {
+    public func listAccessPolicies(_ input: ListAccessPoliciesRequest, logger: Logger = .current) async throws -> ListAccessPoliciesResponse {
         try await self.client.execute(
             operation: "ListAccessPolicies", 
             path: "/", 
@@ -1061,7 +1061,7 @@ public struct OpenSearchServerless: AWSService {
         nextToken: String? = nil,
         resource: [String]? = nil,
         type: AccessPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessPoliciesResponse {
         let input = ListAccessPoliciesRequest(
             maxResults: maxResults, 
@@ -1075,7 +1075,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns a list of collection groups. For more information, see Creating and managing Amazon OpenSearch Serverless collections.
     @Sendable
     @inlinable
-    public func listCollectionGroups(_ input: ListCollectionGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollectionGroupsResponse {
+    public func listCollectionGroups(_ input: ListCollectionGroupsRequest, logger: Logger = .current) async throws -> ListCollectionGroupsResponse {
         try await self.client.execute(
             operation: "ListCollectionGroups", 
             path: "/", 
@@ -1095,7 +1095,7 @@ public struct OpenSearchServerless: AWSService {
     public func listCollectionGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollectionGroupsResponse {
         let input = ListCollectionGroupsRequest(
             maxResults: maxResults, 
@@ -1107,7 +1107,7 @@ public struct OpenSearchServerless: AWSService {
     /// Lists all OpenSearch Serverless collections. For more information, see Creating and managing Amazon OpenSearch Serverless collections.  Make sure to include an empty request body {} if you don't include any collection filters in the request.
     @Sendable
     @inlinable
-    public func listCollections(_ input: ListCollectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollectionsResponse {
+    public func listCollections(_ input: ListCollectionsRequest, logger: Logger = .current) async throws -> ListCollectionsResponse {
         try await self.client.execute(
             operation: "ListCollections", 
             path: "/", 
@@ -1129,7 +1129,7 @@ public struct OpenSearchServerless: AWSService {
         collectionFilters: CollectionFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollectionsResponse {
         let input = ListCollectionsRequest(
             collectionFilters: collectionFilters, 
@@ -1142,7 +1142,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns a list of OpenSearch Serverless lifecycle policies. For more information, see Viewing data lifecycle policies.
     @Sendable
     @inlinable
-    public func listLifecyclePolicies(_ input: ListLifecyclePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLifecyclePoliciesResponse {
+    public func listLifecyclePolicies(_ input: ListLifecyclePoliciesRequest, logger: Logger = .current) async throws -> ListLifecyclePoliciesResponse {
         try await self.client.execute(
             operation: "ListLifecyclePolicies", 
             path: "/", 
@@ -1166,7 +1166,7 @@ public struct OpenSearchServerless: AWSService {
         nextToken: String? = nil,
         resources: [String]? = nil,
         type: LifecyclePolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLifecyclePoliciesResponse {
         let input = ListLifecyclePoliciesRequest(
             maxResults: maxResults, 
@@ -1180,7 +1180,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns information about configured OpenSearch Serverless security configurations. For more information, see SAML authentication for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func listSecurityConfigs(_ input: ListSecurityConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityConfigsResponse {
+    public func listSecurityConfigs(_ input: ListSecurityConfigsRequest, logger: Logger = .current) async throws -> ListSecurityConfigsResponse {
         try await self.client.execute(
             operation: "ListSecurityConfigs", 
             path: "/", 
@@ -1202,7 +1202,7 @@ public struct OpenSearchServerless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: SecurityConfigType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityConfigsResponse {
         let input = ListSecurityConfigsRequest(
             maxResults: maxResults, 
@@ -1215,7 +1215,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns information about configured OpenSearch Serverless security policies.
     @Sendable
     @inlinable
-    public func listSecurityPolicies(_ input: ListSecurityPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityPoliciesResponse {
+    public func listSecurityPolicies(_ input: ListSecurityPoliciesRequest, logger: Logger = .current) async throws -> ListSecurityPoliciesResponse {
         try await self.client.execute(
             operation: "ListSecurityPolicies", 
             path: "/", 
@@ -1239,7 +1239,7 @@ public struct OpenSearchServerless: AWSService {
         nextToken: String? = nil,
         resource: [String]? = nil,
         type: SecurityPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityPoliciesResponse {
         let input = ListSecurityPoliciesRequest(
             maxResults: maxResults, 
@@ -1253,7 +1253,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns the tags for an OpenSearch Serverless resource. For more information, see Tagging Amazon OpenSearch Serverless collections.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1271,7 +1271,7 @@ public struct OpenSearchServerless: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1282,7 +1282,7 @@ public struct OpenSearchServerless: AWSService {
     /// Returns the OpenSearch Serverless-managed interface VPC endpoints associated with the current account. For more information, see Access Amazon OpenSearch Serverless using an interface endpoint.
     @Sendable
     @inlinable
-    public func listVpcEndpoints(_ input: ListVpcEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcEndpointsResponse {
+    public func listVpcEndpoints(_ input: ListVpcEndpointsRequest, logger: Logger = .current) async throws -> ListVpcEndpointsResponse {
         try await self.client.execute(
             operation: "ListVpcEndpoints", 
             path: "/", 
@@ -1304,7 +1304,7 @@ public struct OpenSearchServerless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         vpcEndpointFilters: VpcEndpointFilters? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcEndpointsResponse {
         let input = ListVpcEndpointsRequest(
             maxResults: maxResults, 
@@ -1317,7 +1317,7 @@ public struct OpenSearchServerless: AWSService {
     /// Associates tags with an OpenSearch Serverless resource. For more information, see Tagging Amazon OpenSearch Serverless collections.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1337,7 +1337,7 @@ public struct OpenSearchServerless: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1349,7 +1349,7 @@ public struct OpenSearchServerless: AWSService {
     /// Removes a tag or set of tags from an OpenSearch Serverless resource. For more information, see Tagging Amazon OpenSearch Serverless collections.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1369,7 +1369,7 @@ public struct OpenSearchServerless: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1381,7 +1381,7 @@ public struct OpenSearchServerless: AWSService {
     /// Updates an OpenSearch Serverless access policy. For more information, see Data access control for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func updateAccessPolicy(_ input: UpdateAccessPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessPolicyResponse {
+    public func updateAccessPolicy(_ input: UpdateAccessPolicyRequest, logger: Logger = .current) async throws -> UpdateAccessPolicyResponse {
         try await self.client.execute(
             operation: "UpdateAccessPolicy", 
             path: "/", 
@@ -1409,7 +1409,7 @@ public struct OpenSearchServerless: AWSService {
         policy: String? = nil,
         policyVersion: String,
         type: AccessPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccessPolicyResponse {
         let input = UpdateAccessPolicyRequest(
             clientToken: clientToken, 
@@ -1425,7 +1425,7 @@ public struct OpenSearchServerless: AWSService {
     /// Update the OpenSearch Serverless settings for the current Amazon Web Services account. For more information, see Managing capacity limits for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountSettingsResponse {
+    public func updateAccountSettings(_ input: UpdateAccountSettingsRequest, logger: Logger = .current) async throws -> UpdateAccountSettingsResponse {
         try await self.client.execute(
             operation: "UpdateAccountSettings", 
             path: "/", 
@@ -1443,7 +1443,7 @@ public struct OpenSearchServerless: AWSService {
     @inlinable
     public func updateAccountSettings(
         capacityLimits: CapacityLimits? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountSettingsResponse {
         let input = UpdateAccountSettingsRequest(
             capacityLimits: capacityLimits
@@ -1454,7 +1454,7 @@ public struct OpenSearchServerless: AWSService {
     /// Updates an OpenSearch Serverless collection.
     @Sendable
     @inlinable
-    public func updateCollection(_ input: UpdateCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCollectionResponse {
+    public func updateCollection(_ input: UpdateCollectionRequest, logger: Logger = .current) async throws -> UpdateCollectionResponse {
         try await self.client.execute(
             operation: "UpdateCollection", 
             path: "/", 
@@ -1480,7 +1480,7 @@ public struct OpenSearchServerless: AWSService {
         description: String? = nil,
         id: String,
         vectorOptions: VectorOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCollectionResponse {
         let input = UpdateCollectionRequest(
             clientToken: clientToken, 
@@ -1495,7 +1495,7 @@ public struct OpenSearchServerless: AWSService {
     /// Updates the description and capacity limits of a collection group.
     @Sendable
     @inlinable
-    public func updateCollectionGroup(_ input: UpdateCollectionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCollectionGroupResponse {
+    public func updateCollectionGroup(_ input: UpdateCollectionGroupRequest, logger: Logger = .current) async throws -> UpdateCollectionGroupResponse {
         try await self.client.execute(
             operation: "UpdateCollectionGroup", 
             path: "/", 
@@ -1519,7 +1519,7 @@ public struct OpenSearchServerless: AWSService {
         clientToken: String? = UpdateCollectionGroupRequest.idempotencyToken(),
         description: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCollectionGroupResponse {
         let input = UpdateCollectionGroupRequest(
             capacityLimits: capacityLimits, 
@@ -1533,7 +1533,7 @@ public struct OpenSearchServerless: AWSService {
     /// Updates an existing index in an OpenSearch Serverless collection. This operation allows you to modify the index schema, including adding new fields or changing field mappings. You can also enable automatic semantic enrichment ingestion and search. For more information, see About automatic semantic enrichment.
     @Sendable
     @inlinable
-    public func updateIndex(_ input: UpdateIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIndexResponse {
+    public func updateIndex(_ input: UpdateIndexRequest, logger: Logger = .current) async throws -> UpdateIndexResponse {
         try await self.client.execute(
             operation: "UpdateIndex", 
             path: "/", 
@@ -1555,7 +1555,7 @@ public struct OpenSearchServerless: AWSService {
         id: String,
         indexName: String,
         indexSchema: AWSDocument? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIndexResponse {
         let input = UpdateIndexRequest(
             id: id, 
@@ -1568,7 +1568,7 @@ public struct OpenSearchServerless: AWSService {
     /// Updates an OpenSearch Serverless access policy. For more information, see Updating data lifecycle policies.
     @Sendable
     @inlinable
-    public func updateLifecyclePolicy(_ input: UpdateLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLifecyclePolicyResponse {
+    public func updateLifecyclePolicy(_ input: UpdateLifecyclePolicyRequest, logger: Logger = .current) async throws -> UpdateLifecyclePolicyResponse {
         try await self.client.execute(
             operation: "UpdateLifecyclePolicy", 
             path: "/", 
@@ -1596,7 +1596,7 @@ public struct OpenSearchServerless: AWSService {
         policy: String? = nil,
         policyVersion: String,
         type: LifecyclePolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLifecyclePolicyResponse {
         let input = UpdateLifecyclePolicyRequest(
             clientToken: clientToken, 
@@ -1612,7 +1612,7 @@ public struct OpenSearchServerless: AWSService {
     /// Updates a security configuration for OpenSearch Serverless. For more information, see SAML authentication for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func updateSecurityConfig(_ input: UpdateSecurityConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSecurityConfigResponse {
+    public func updateSecurityConfig(_ input: UpdateSecurityConfigRequest, logger: Logger = .current) async throws -> UpdateSecurityConfigResponse {
         try await self.client.execute(
             operation: "UpdateSecurityConfig", 
             path: "/", 
@@ -1642,7 +1642,7 @@ public struct OpenSearchServerless: AWSService {
         iamIdentityCenterOptionsUpdates: UpdateIamIdentityCenterConfigOptions? = nil,
         id: String,
         samlOptions: SamlConfigOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSecurityConfigResponse {
         let input = UpdateSecurityConfigRequest(
             clientToken: clientToken, 
@@ -1659,7 +1659,7 @@ public struct OpenSearchServerless: AWSService {
     /// Updates an OpenSearch Serverless security policy. For more information, see Network access for Amazon OpenSearch Serverless and Encryption at rest for Amazon OpenSearch Serverless.
     @Sendable
     @inlinable
-    public func updateSecurityPolicy(_ input: UpdateSecurityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSecurityPolicyResponse {
+    public func updateSecurityPolicy(_ input: UpdateSecurityPolicyRequest, logger: Logger = .current) async throws -> UpdateSecurityPolicyResponse {
         try await self.client.execute(
             operation: "UpdateSecurityPolicy", 
             path: "/", 
@@ -1687,7 +1687,7 @@ public struct OpenSearchServerless: AWSService {
         policy: String? = nil,
         policyVersion: String,
         type: SecurityPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSecurityPolicyResponse {
         let input = UpdateSecurityPolicyRequest(
             clientToken: clientToken, 
@@ -1703,7 +1703,7 @@ public struct OpenSearchServerless: AWSService {
     /// Updates an OpenSearch Serverless-managed interface endpoint. For more information, see Access Amazon OpenSearch Serverless using an interface endpoint.
     @Sendable
     @inlinable
-    public func updateVpcEndpoint(_ input: UpdateVpcEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVpcEndpointResponse {
+    public func updateVpcEndpoint(_ input: UpdateVpcEndpointRequest, logger: Logger = .current) async throws -> UpdateVpcEndpointResponse {
         try await self.client.execute(
             operation: "UpdateVpcEndpoint", 
             path: "/", 
@@ -1731,7 +1731,7 @@ public struct OpenSearchServerless: AWSService {
         id: String,
         removeSecurityGroupIds: [String]? = nil,
         removeSubnetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVpcEndpointResponse {
         let input = UpdateVpcEndpointRequest(
             addSecurityGroupIds: addSecurityGroupIds, 
@@ -1766,7 +1766,7 @@ extension OpenSearchServerless {
     @inlinable
     public func listAccessPoliciesPaginator(
         _ input: ListAccessPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessPoliciesRequest, ListAccessPoliciesResponse> {
         return .init(
             input: input,
@@ -1788,7 +1788,7 @@ extension OpenSearchServerless {
         maxResults: Int? = nil,
         resource: [String]? = nil,
         type: AccessPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessPoliciesRequest, ListAccessPoliciesResponse> {
         let input = ListAccessPoliciesRequest(
             maxResults: maxResults, 
@@ -1806,7 +1806,7 @@ extension OpenSearchServerless {
     @inlinable
     public func listCollectionGroupsPaginator(
         _ input: ListCollectionGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollectionGroupsRequest, ListCollectionGroupsResponse> {
         return .init(
             input: input,
@@ -1824,7 +1824,7 @@ extension OpenSearchServerless {
     @inlinable
     public func listCollectionGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollectionGroupsRequest, ListCollectionGroupsResponse> {
         let input = ListCollectionGroupsRequest(
             maxResults: maxResults
@@ -1840,7 +1840,7 @@ extension OpenSearchServerless {
     @inlinable
     public func listCollectionsPaginator(
         _ input: ListCollectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollectionsRequest, ListCollectionsResponse> {
         return .init(
             input: input,
@@ -1860,7 +1860,7 @@ extension OpenSearchServerless {
     public func listCollectionsPaginator(
         collectionFilters: CollectionFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollectionsRequest, ListCollectionsResponse> {
         let input = ListCollectionsRequest(
             collectionFilters: collectionFilters, 
@@ -1877,7 +1877,7 @@ extension OpenSearchServerless {
     @inlinable
     public func listLifecyclePoliciesPaginator(
         _ input: ListLifecyclePoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLifecyclePoliciesRequest, ListLifecyclePoliciesResponse> {
         return .init(
             input: input,
@@ -1899,7 +1899,7 @@ extension OpenSearchServerless {
         maxResults: Int? = nil,
         resources: [String]? = nil,
         type: LifecyclePolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLifecyclePoliciesRequest, ListLifecyclePoliciesResponse> {
         let input = ListLifecyclePoliciesRequest(
             maxResults: maxResults, 
@@ -1917,7 +1917,7 @@ extension OpenSearchServerless {
     @inlinable
     public func listSecurityConfigsPaginator(
         _ input: ListSecurityConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityConfigsRequest, ListSecurityConfigsResponse> {
         return .init(
             input: input,
@@ -1937,7 +1937,7 @@ extension OpenSearchServerless {
     public func listSecurityConfigsPaginator(
         maxResults: Int? = nil,
         type: SecurityConfigType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityConfigsRequest, ListSecurityConfigsResponse> {
         let input = ListSecurityConfigsRequest(
             maxResults: maxResults, 
@@ -1954,7 +1954,7 @@ extension OpenSearchServerless {
     @inlinable
     public func listSecurityPoliciesPaginator(
         _ input: ListSecurityPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityPoliciesRequest, ListSecurityPoliciesResponse> {
         return .init(
             input: input,
@@ -1976,7 +1976,7 @@ extension OpenSearchServerless {
         maxResults: Int? = nil,
         resource: [String]? = nil,
         type: SecurityPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityPoliciesRequest, ListSecurityPoliciesResponse> {
         let input = ListSecurityPoliciesRequest(
             maxResults: maxResults, 
@@ -1994,7 +1994,7 @@ extension OpenSearchServerless {
     @inlinable
     public func listVpcEndpointsPaginator(
         _ input: ListVpcEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVpcEndpointsRequest, ListVpcEndpointsResponse> {
         return .init(
             input: input,
@@ -2014,7 +2014,7 @@ extension OpenSearchServerless {
     public func listVpcEndpointsPaginator(
         maxResults: Int? = nil,
         vpcEndpointFilters: VpcEndpointFilters? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVpcEndpointsRequest, ListVpcEndpointsResponse> {
         let input = ListVpcEndpointsRequest(
             maxResults: maxResults, 

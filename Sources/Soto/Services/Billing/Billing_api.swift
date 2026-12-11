@@ -129,7 +129,7 @@ public struct Billing: AWSService {
     ///  Associates one or more source billing views with an existing billing view. This allows creating aggregate billing views that combine data from multiple sources.
     @Sendable
     @inlinable
-    public func associateSourceViews(_ input: AssociateSourceViewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSourceViewsResponse {
+    public func associateSourceViews(_ input: AssociateSourceViewsRequest, logger: Logger = .current) async throws -> AssociateSourceViewsResponse {
         try await self.client.execute(
             operation: "AssociateSourceViews", 
             path: "/", 
@@ -149,7 +149,7 @@ public struct Billing: AWSService {
     public func associateSourceViews(
         arn: String,
         sourceViews: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSourceViewsResponse {
         let input = AssociateSourceViewsRequest(
             arn: arn, 
@@ -161,7 +161,7 @@ public struct Billing: AWSService {
     ///  Creates a billing view with the specified billing view attributes.
     @Sendable
     @inlinable
-    public func createBillingView(_ input: CreateBillingViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBillingViewResponse {
+    public func createBillingView(_ input: CreateBillingViewRequest, logger: Logger = .current) async throws -> CreateBillingViewResponse {
         try await self.client.execute(
             operation: "CreateBillingView", 
             path: "/", 
@@ -189,7 +189,7 @@ public struct Billing: AWSService {
         name: String,
         resourceTags: [ResourceTag]? = nil,
         sourceViews: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBillingViewResponse {
         let input = CreateBillingViewRequest(
             clientToken: clientToken, 
@@ -205,7 +205,7 @@ public struct Billing: AWSService {
     /// Deletes the specified billing view.
     @Sendable
     @inlinable
-    public func deleteBillingView(_ input: DeleteBillingViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBillingViewResponse {
+    public func deleteBillingView(_ input: DeleteBillingViewRequest, logger: Logger = .current) async throws -> DeleteBillingViewResponse {
         try await self.client.execute(
             operation: "DeleteBillingView", 
             path: "/", 
@@ -225,7 +225,7 @@ public struct Billing: AWSService {
     public func deleteBillingView(
         arn: String,
         force: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBillingViewResponse {
         let input = DeleteBillingViewRequest(
             arn: arn, 
@@ -237,7 +237,7 @@ public struct Billing: AWSService {
     ///  Removes the association between one or more source billing views and an existing billing view. This allows modifying the composition of aggregate billing views.
     @Sendable
     @inlinable
-    public func disassociateSourceViews(_ input: DisassociateSourceViewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSourceViewsResponse {
+    public func disassociateSourceViews(_ input: DisassociateSourceViewsRequest, logger: Logger = .current) async throws -> DisassociateSourceViewsResponse {
         try await self.client.execute(
             operation: "DisassociateSourceViews", 
             path: "/", 
@@ -257,7 +257,7 @@ public struct Billing: AWSService {
     public func disassociateSourceViews(
         arn: String,
         sourceViews: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSourceViewsResponse {
         let input = DisassociateSourceViewsRequest(
             arn: arn, 
@@ -269,7 +269,7 @@ public struct Billing: AWSService {
     /// Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, and per-credit options.
     @Sendable
     @inlinable
-    public func getBillingPreferences(_ input: GetBillingPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBillingPreferencesResponse {
+    public func getBillingPreferences(_ input: GetBillingPreferencesRequest, logger: Logger = .current) async throws -> GetBillingPreferencesResponse {
         try await self.client.execute(
             operation: "GetBillingPreferences", 
             path: "/", 
@@ -293,7 +293,7 @@ public struct Billing: AWSService {
         filters: [BillingFeatureFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBillingPreferencesResponse {
         let input = GetBillingPreferencesRequest(
             features: features, 
@@ -307,7 +307,7 @@ public struct Billing: AWSService {
     /// Returns the metadata associated to the specified billing view ARN.
     @Sendable
     @inlinable
-    public func getBillingView(_ input: GetBillingViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBillingViewResponse {
+    public func getBillingView(_ input: GetBillingViewRequest, logger: Logger = .current) async throws -> GetBillingViewResponse {
         try await self.client.execute(
             operation: "GetBillingView", 
             path: "/", 
@@ -325,7 +325,7 @@ public struct Billing: AWSService {
     @inlinable
     public func getBillingView(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBillingViewResponse {
         let input = GetBillingViewRequest(
             arn: arn
@@ -336,7 +336,7 @@ public struct Billing: AWSService {
     /// Returns the per-billing-month allocation history for credits applied to an Amazon Web Services account's bills. Traverses the consolidated billing family to capture cross-account credit applications. Supports pagination and optional filtering to a single credit.
     @Sendable
     @inlinable
-    public func getCreditAllocationHistory(_ input: GetCreditAllocationHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCreditAllocationHistoryResponse {
+    public func getCreditAllocationHistory(_ input: GetCreditAllocationHistoryRequest, logger: Logger = .current) async throws -> GetCreditAllocationHistoryResponse {
         try await self.client.execute(
             operation: "GetCreditAllocationHistory", 
             path: "/", 
@@ -364,7 +364,7 @@ public struct Billing: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startDate: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCreditAllocationHistoryResponse {
         let input = GetCreditAllocationHistoryRequest(
             accountId: accountId, 
@@ -380,7 +380,7 @@ public struct Billing: AWSService {
     /// Returns the list of Amazon Web Services account credits for the specified account. Each credit includes its identifier, type, monetary amounts, applicable products, expiration, sharing configuration, and current enabled status. When the caller is the management account of a consolidated billing family and payerAccountFlag is true, the response aggregates credits across the entire family. Otherwise, the response includes only credits owned by the account specified in accountId.
     @Sendable
     @inlinable
-    public func getCredits(_ input: GetCreditsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCreditsResponse {
+    public func getCredits(_ input: GetCreditsRequest, logger: Logger = .current) async throws -> GetCreditsResponse {
         try await self.client.execute(
             operation: "GetCredits", 
             path: "/", 
@@ -404,7 +404,7 @@ public struct Billing: AWSService {
         endDate: Date? = nil,
         payerAccountFlag: Bool? = nil,
         startDate: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCreditsResponse {
         let input = GetCreditsRequest(
             accountId: accountId, 
@@ -418,7 +418,7 @@ public struct Billing: AWSService {
     /// Returns a summary of Enterprise Support data aggregated across all accounts in the Enterprise Support profile.
     @Sendable
     @inlinable
-    public func getEnterpriseSupportChargeSummary(_ input: GetEnterpriseSupportChargeSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnterpriseSupportChargeSummaryResponse {
+    public func getEnterpriseSupportChargeSummary(_ input: GetEnterpriseSupportChargeSummaryRequest, logger: Logger = .current) async throws -> GetEnterpriseSupportChargeSummaryResponse {
         try await self.client.execute(
             operation: "GetEnterpriseSupportChargeSummary", 
             path: "/", 
@@ -436,7 +436,7 @@ public struct Billing: AWSService {
     @inlinable
     public func getEnterpriseSupportChargeSummary(
         billingMonth: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnterpriseSupportChargeSummaryResponse {
         let input = GetEnterpriseSupportChargeSummaryRequest(
             billingMonth: billingMonth
@@ -447,7 +447,7 @@ public struct Billing: AWSService {
     /// Returns Enterprise Support contract details.
     @Sendable
     @inlinable
-    public func getEnterpriseSupportContractDetails(_ input: GetEnterpriseSupportContractDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnterpriseSupportContractDetailsResponse {
+    public func getEnterpriseSupportContractDetails(_ input: GetEnterpriseSupportContractDetailsRequest, logger: Logger = .current) async throws -> GetEnterpriseSupportContractDetailsResponse {
         try await self.client.execute(
             operation: "GetEnterpriseSupportContractDetails", 
             path: "/", 
@@ -465,7 +465,7 @@ public struct Billing: AWSService {
     @inlinable
     public func getEnterpriseSupportContractDetails(
         billingMonth: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnterpriseSupportContractDetailsResponse {
         let input = GetEnterpriseSupportContractDetailsRequest(
             billingMonth: billingMonth
@@ -476,7 +476,7 @@ public struct Billing: AWSService {
     /// Returns the resource-based policy document attached to the resource in JSON format.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -494,7 +494,7 @@ public struct Billing: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -505,7 +505,7 @@ public struct Billing: AWSService {
     /// Lists the segments of a billing view over a given time period. Each segment identifies the billing domain (PRO_FORMA or BILLABLE) and the account relationships that apply during its time range. If you don't provide an arn, the response includes segments for the caller's PRIMARY billing view. If a mid-period change occurs, the response includes multiple segments, each with its own time range. The response omits hidden segments, so the segments it returns might not cover the entire requested time period.
     @Sendable
     @inlinable
-    public func listBillingViewSegments(_ input: ListBillingViewSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillingViewSegmentsResponse {
+    public func listBillingViewSegments(_ input: ListBillingViewSegmentsRequest, logger: Logger = .current) async throws -> ListBillingViewSegmentsResponse {
         try await self.client.execute(
             operation: "ListBillingViewSegments", 
             path: "/", 
@@ -529,7 +529,7 @@ public struct Billing: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         timeRange: BillingViewSegmentTimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillingViewSegmentsResponse {
         let input = ListBillingViewSegmentsRequest(
             arn: arn, 
@@ -543,7 +543,7 @@ public struct Billing: AWSService {
     /// Lists the billing views available for a given time period.  Every Amazon Web Services account has a unique PRIMARY billing view that represents the billing data available by default. Accounts that use Billing Conductor also have BILLING_GROUP billing views representing pro forma costs associated with each created billing group.
     @Sendable
     @inlinable
-    public func listBillingViews(_ input: ListBillingViewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillingViewsResponse {
+    public func listBillingViews(_ input: ListBillingViewsRequest, logger: Logger = .current) async throws -> ListBillingViewsResponse {
         try await self.client.execute(
             operation: "ListBillingViews", 
             path: "/", 
@@ -575,7 +575,7 @@ public struct Billing: AWSService {
         nextToken: String? = nil,
         ownerAccountId: String? = nil,
         sourceAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillingViewsResponse {
         let input = ListBillingViewsRequest(
             activeTimeRange: activeTimeRange, 
@@ -593,7 +593,7 @@ public struct Billing: AWSService {
     /// Returns Business Support charges broken down at the linked account level for a given billing month.
     @Sendable
     @inlinable
-    public func listBusinessSupportAccountCharges(_ input: ListBusinessSupportAccountChargesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBusinessSupportAccountChargesResponse {
+    public func listBusinessSupportAccountCharges(_ input: ListBusinessSupportAccountChargesRequest, logger: Logger = .current) async throws -> ListBusinessSupportAccountChargesResponse {
         try await self.client.execute(
             operation: "ListBusinessSupportAccountCharges", 
             path: "/", 
@@ -617,7 +617,7 @@ public struct Billing: AWSService {
         billingMonth: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBusinessSupportAccountChargesResponse {
         let input = ListBusinessSupportAccountChargesRequest(
             accountId: accountId, 
@@ -631,7 +631,7 @@ public struct Billing: AWSService {
     /// Returns the history of Business Support subscription contracts across accounts.
     @Sendable
     @inlinable
-    public func listBusinessSupportSubscriptionHistory(_ input: ListBusinessSupportSubscriptionHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBusinessSupportSubscriptionHistoryResponse {
+    public func listBusinessSupportSubscriptionHistory(_ input: ListBusinessSupportSubscriptionHistoryRequest, logger: Logger = .current) async throws -> ListBusinessSupportSubscriptionHistoryResponse {
         try await self.client.execute(
             operation: "ListBusinessSupportSubscriptionHistory", 
             path: "/", 
@@ -659,7 +659,7 @@ public struct Billing: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startDate: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBusinessSupportSubscriptionHistoryResponse {
         let input = ListBusinessSupportSubscriptionHistoryRequest(
             accountId: accountId, 
@@ -675,7 +675,7 @@ public struct Billing: AWSService {
     /// Returns Support-eligible spend broken down at linked account level.
     @Sendable
     @inlinable
-    public func listEnterpriseSupportLinkedAccountCharges(_ input: ListEnterpriseSupportLinkedAccountChargesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnterpriseSupportLinkedAccountChargesResponse {
+    public func listEnterpriseSupportLinkedAccountCharges(_ input: ListEnterpriseSupportLinkedAccountChargesRequest, logger: Logger = .current) async throws -> ListEnterpriseSupportLinkedAccountChargesResponse {
         try await self.client.execute(
             operation: "ListEnterpriseSupportLinkedAccountCharges", 
             path: "/", 
@@ -699,7 +699,7 @@ public struct Billing: AWSService {
         billingMonth: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnterpriseSupportLinkedAccountChargesResponse {
         let input = ListEnterpriseSupportLinkedAccountChargesRequest(
             accountId: accountId, 
@@ -713,7 +713,7 @@ public struct Billing: AWSService {
     /// Lists the source views (managed Amazon Web Services billing views) associated with the billing view.
     @Sendable
     @inlinable
-    public func listSourceViewsForBillingView(_ input: ListSourceViewsForBillingViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSourceViewsForBillingViewResponse {
+    public func listSourceViewsForBillingView(_ input: ListSourceViewsForBillingViewRequest, logger: Logger = .current) async throws -> ListSourceViewsForBillingViewResponse {
         try await self.client.execute(
             operation: "ListSourceViewsForBillingView", 
             path: "/", 
@@ -735,7 +735,7 @@ public struct Billing: AWSService {
         arn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSourceViewsForBillingViewResponse {
         let input = ListSourceViewsForBillingViewRequest(
             arn: arn, 
@@ -748,7 +748,7 @@ public struct Billing: AWSService {
     /// Lists tags associated with the billing view resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -766,7 +766,7 @@ public struct Billing: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -777,7 +777,7 @@ public struct Billing: AWSService {
     /// Redeems an Amazon Web Services promotional credit code on behalf of the calling account. On success, a new credit is added to the account's credit ledger with the amount, validity period, and applicable products defined by the promotion. The credit is then automatically applied to subsequent bills according to the standard credit application order.
     @Sendable
     @inlinable
-    public func redeemCredits(_ input: RedeemCreditsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RedeemCreditsResponse {
+    public func redeemCredits(_ input: RedeemCreditsRequest, logger: Logger = .current) async throws -> RedeemCreditsResponse {
         try await self.client.execute(
             operation: "RedeemCredits", 
             path: "/", 
@@ -795,7 +795,7 @@ public struct Billing: AWSService {
     @inlinable
     public func redeemCredits(
         promoCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RedeemCreditsResponse {
         let input = RedeemCreditsRequest(
             promoCode: promoCode
@@ -806,7 +806,7 @@ public struct Billing: AWSService {
     ///  An API operation for adding one or more tags (key-value pairs) to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -826,7 +826,7 @@ public struct Billing: AWSService {
     public func tagResource(
         resourceArn: String,
         resourceTags: [ResourceTag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -838,7 +838,7 @@ public struct Billing: AWSService {
     ///  Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -858,7 +858,7 @@ public struct Billing: AWSService {
     public func untagResource(
         resourceArn: String,
         resourceTagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -870,7 +870,7 @@ public struct Billing: AWSService {
     /// Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged. Sharing keys (RI_SHARING, CREDIT_SHARING, CREDIT_LEVEL_SHARING, and sharing keys under CREDIT_PREFERENCE_OPTIONS) may only be set by the management account of a consolidated billing family. The credit/{creditId}/status key may be set by member accounts for credits they own, or by the management account for any credit in the family.
     @Sendable
     @inlinable
-    public func updateBillingPreferences(_ input: UpdateBillingPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBillingPreferencesResponse {
+    public func updateBillingPreferences(_ input: UpdateBillingPreferencesRequest, logger: Logger = .current) async throws -> UpdateBillingPreferencesResponse {
         try await self.client.execute(
             operation: "UpdateBillingPreferences", 
             path: "/", 
@@ -890,7 +890,7 @@ public struct Billing: AWSService {
     public func updateBillingPreferences(
         billingPreferencesPerKey: [BillingPreferenceForKey],
         feature: BillingFeature,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBillingPreferencesResponse {
         let input = UpdateBillingPreferencesRequest(
             billingPreferencesPerKey: billingPreferencesPerKey, 
@@ -902,7 +902,7 @@ public struct Billing: AWSService {
     /// An API to update the attributes of the billing view.
     @Sendable
     @inlinable
-    public func updateBillingView(_ input: UpdateBillingViewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBillingViewResponse {
+    public func updateBillingView(_ input: UpdateBillingViewRequest, logger: Logger = .current) async throws -> UpdateBillingViewResponse {
         try await self.client.execute(
             operation: "UpdateBillingView", 
             path: "/", 
@@ -926,7 +926,7 @@ public struct Billing: AWSService {
         dataFilterExpression: Expression? = nil,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBillingViewResponse {
         let input = UpdateBillingViewRequest(
             arn: arn, 
@@ -959,7 +959,7 @@ extension Billing {
     @inlinable
     public func getCreditAllocationHistoryPaginator(
         _ input: GetCreditAllocationHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCreditAllocationHistoryRequest, GetCreditAllocationHistoryResponse> {
         return .init(
             input: input,
@@ -985,7 +985,7 @@ extension Billing {
         endDate: Date,
         maxResults: Int? = nil,
         startDate: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCreditAllocationHistoryRequest, GetCreditAllocationHistoryResponse> {
         let input = GetCreditAllocationHistoryRequest(
             accountId: accountId, 
@@ -1005,7 +1005,7 @@ extension Billing {
     @inlinable
     public func listBillingViewSegmentsPaginator(
         _ input: ListBillingViewSegmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillingViewSegmentsRequest, ListBillingViewSegmentsResponse> {
         return .init(
             input: input,
@@ -1027,7 +1027,7 @@ extension Billing {
         arn: String? = nil,
         maxResults: Int? = nil,
         timeRange: BillingViewSegmentTimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillingViewSegmentsRequest, ListBillingViewSegmentsResponse> {
         let input = ListBillingViewSegmentsRequest(
             arn: arn, 
@@ -1045,7 +1045,7 @@ extension Billing {
     @inlinable
     public func listBillingViewsPaginator(
         _ input: ListBillingViewsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillingViewsRequest, ListBillingViewsResponse> {
         return .init(
             input: input,
@@ -1075,7 +1075,7 @@ extension Billing {
         names: [StringSearch]? = nil,
         ownerAccountId: String? = nil,
         sourceAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillingViewsRequest, ListBillingViewsResponse> {
         let input = ListBillingViewsRequest(
             activeTimeRange: activeTimeRange, 
@@ -1097,7 +1097,7 @@ extension Billing {
     @inlinable
     public func listBusinessSupportAccountChargesPaginator(
         _ input: ListBusinessSupportAccountChargesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBusinessSupportAccountChargesRequest, ListBusinessSupportAccountChargesResponse> {
         return .init(
             input: input,
@@ -1119,7 +1119,7 @@ extension Billing {
         accountId: String? = nil,
         billingMonth: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBusinessSupportAccountChargesRequest, ListBusinessSupportAccountChargesResponse> {
         let input = ListBusinessSupportAccountChargesRequest(
             accountId: accountId, 
@@ -1137,7 +1137,7 @@ extension Billing {
     @inlinable
     public func listBusinessSupportSubscriptionHistoryPaginator(
         _ input: ListBusinessSupportSubscriptionHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBusinessSupportSubscriptionHistoryRequest, ListBusinessSupportSubscriptionHistoryResponse> {
         return .init(
             input: input,
@@ -1163,7 +1163,7 @@ extension Billing {
         endDate: Date? = nil,
         maxResults: Int? = nil,
         startDate: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBusinessSupportSubscriptionHistoryRequest, ListBusinessSupportSubscriptionHistoryResponse> {
         let input = ListBusinessSupportSubscriptionHistoryRequest(
             accountId: accountId, 
@@ -1183,7 +1183,7 @@ extension Billing {
     @inlinable
     public func listEnterpriseSupportLinkedAccountChargesPaginator(
         _ input: ListEnterpriseSupportLinkedAccountChargesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnterpriseSupportLinkedAccountChargesRequest, ListEnterpriseSupportLinkedAccountChargesResponse> {
         return .init(
             input: input,
@@ -1205,7 +1205,7 @@ extension Billing {
         accountId: String? = nil,
         billingMonth: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnterpriseSupportLinkedAccountChargesRequest, ListEnterpriseSupportLinkedAccountChargesResponse> {
         let input = ListEnterpriseSupportLinkedAccountChargesRequest(
             accountId: accountId, 
@@ -1223,7 +1223,7 @@ extension Billing {
     @inlinable
     public func listSourceViewsForBillingViewPaginator(
         _ input: ListSourceViewsForBillingViewRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSourceViewsForBillingViewRequest, ListSourceViewsForBillingViewResponse> {
         return .init(
             input: input,
@@ -1243,7 +1243,7 @@ extension Billing {
     public func listSourceViewsForBillingViewPaginator(
         arn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSourceViewsForBillingViewRequest, ListSourceViewsForBillingViewResponse> {
         let input = ListSourceViewsForBillingViewRequest(
             arn: arn, 

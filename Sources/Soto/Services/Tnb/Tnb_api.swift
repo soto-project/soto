@@ -120,7 +120,7 @@ public struct Tnb: AWSService {
     /// Cancels a network operation. A network operation is any operation that is done to your network, such as network instance instantiation or termination.
     @Sendable
     @inlinable
-    public func cancelSolNetworkOperation(_ input: CancelSolNetworkOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelSolNetworkOperation(_ input: CancelSolNetworkOperationInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelSolNetworkOperation", 
             path: "/sol/nslcm/v1/ns_lcm_op_occs/{nsLcmOpOccId}/cancel", 
@@ -138,7 +138,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func cancelSolNetworkOperation(
         nsLcmOpOccId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelSolNetworkOperationInput(
             nsLcmOpOccId: nsLcmOpOccId
@@ -149,7 +149,7 @@ public struct Tnb: AWSService {
     /// Creates a function package. A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network. For more information, see Function packages in the Amazon Web Services Telco Network Builder User Guide.  Creating a function package is the first step for creating a network in AWS TNB. This request creates an empty container with an ID. The next step is to upload the actual CSAR zip file into that empty container. To upload function package content, see PutSolFunctionPackageContent.
     @Sendable
     @inlinable
-    public func createSolFunctionPackage(_ input: CreateSolFunctionPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSolFunctionPackageOutput {
+    public func createSolFunctionPackage(_ input: CreateSolFunctionPackageInput, logger: Logger = .current) async throws -> CreateSolFunctionPackageOutput {
         try await self.client.execute(
             operation: "CreateSolFunctionPackage", 
             path: "/sol/vnfpkgm/v1/vnf_packages", 
@@ -167,7 +167,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func createSolFunctionPackage(
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSolFunctionPackageOutput {
         let input = CreateSolFunctionPackageInput(
             tags: tags
@@ -178,7 +178,7 @@ public struct Tnb: AWSService {
     /// Creates a network instance. A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed. Creating a network instance is the third step after creating a network package. For more information about network instances, Network instances in the Amazon Web Services Telco Network Builder User Guide. Once you create a network instance, you can instantiate it. To instantiate a network, see InstantiateSolNetworkInstance.
     @Sendable
     @inlinable
-    public func createSolNetworkInstance(_ input: CreateSolNetworkInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSolNetworkInstanceOutput {
+    public func createSolNetworkInstance(_ input: CreateSolNetworkInstanceInput, logger: Logger = .current) async throws -> CreateSolNetworkInstanceOutput {
         try await self.client.execute(
             operation: "CreateSolNetworkInstance", 
             path: "/sol/nslcm/v1/ns_instances", 
@@ -202,7 +202,7 @@ public struct Tnb: AWSService {
         nsdInfoId: String,
         nsName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSolNetworkInstanceOutput {
         let input = CreateSolNetworkInstanceInput(
             nsDescription: nsDescription, 
@@ -216,7 +216,7 @@ public struct Tnb: AWSService {
     /// Creates a network package. A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on. For more information, see Network instances in the Amazon Web Services Telco Network Builder User Guide.  A network package consists of a network service descriptor (NSD) file (required) and any additional files (optional), such as scripts specific to your needs. For example, if you have multiple function packages in your network package, you can use the NSD to define which network functions should run in certain VPCs, subnets, or EKS clusters. This request creates an empty network package container with an ID. Once you create a network package, you can upload the network package content using PutSolNetworkPackageContent.
     @Sendable
     @inlinable
-    public func createSolNetworkPackage(_ input: CreateSolNetworkPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSolNetworkPackageOutput {
+    public func createSolNetworkPackage(_ input: CreateSolNetworkPackageInput, logger: Logger = .current) async throws -> CreateSolNetworkPackageOutput {
         try await self.client.execute(
             operation: "CreateSolNetworkPackage", 
             path: "/sol/nsd/v1/ns_descriptors", 
@@ -234,7 +234,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func createSolNetworkPackage(
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSolNetworkPackageOutput {
         let input = CreateSolNetworkPackageInput(
             tags: tags
@@ -245,7 +245,7 @@ public struct Tnb: AWSService {
     /// Deletes a function package. A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network. To delete a function package, the package must be in a disabled state. To disable a function package, see UpdateSolFunctionPackage.
     @Sendable
     @inlinable
-    public func deleteSolFunctionPackage(_ input: DeleteSolFunctionPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSolFunctionPackage(_ input: DeleteSolFunctionPackageInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSolFunctionPackage", 
             path: "/sol/vnfpkgm/v1/vnf_packages/{vnfPkgId}", 
@@ -263,7 +263,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func deleteSolFunctionPackage(
         vnfPkgId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSolFunctionPackageInput(
             vnfPkgId: vnfPkgId
@@ -274,7 +274,7 @@ public struct Tnb: AWSService {
     /// Deletes a network instance. A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed. To delete a network instance, the instance must be in a stopped or terminated state. To terminate a network instance, see TerminateSolNetworkInstance.
     @Sendable
     @inlinable
-    public func deleteSolNetworkInstance(_ input: DeleteSolNetworkInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSolNetworkInstance(_ input: DeleteSolNetworkInstanceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSolNetworkInstance", 
             path: "/sol/nslcm/v1/ns_instances/{nsInstanceId}", 
@@ -292,7 +292,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func deleteSolNetworkInstance(
         nsInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSolNetworkInstanceInput(
             nsInstanceId: nsInstanceId
@@ -303,7 +303,7 @@ public struct Tnb: AWSService {
     /// Deletes network package. A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on. To delete a network package, the package must be in a disable state. To disable a network package, see UpdateSolNetworkPackage.
     @Sendable
     @inlinable
-    public func deleteSolNetworkPackage(_ input: DeleteSolNetworkPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSolNetworkPackage(_ input: DeleteSolNetworkPackageInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSolNetworkPackage", 
             path: "/sol/nsd/v1/ns_descriptors/{nsdInfoId}", 
@@ -321,7 +321,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func deleteSolNetworkPackage(
         nsdInfoId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSolNetworkPackageInput(
             nsdInfoId: nsdInfoId
@@ -332,7 +332,7 @@ public struct Tnb: AWSService {
     /// Gets the details of a network function instance, including the instantiation state and metadata from the function package descriptor in the network function package. A network function instance is a function in a function package .
     @Sendable
     @inlinable
-    public func getSolFunctionInstance(_ input: GetSolFunctionInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSolFunctionInstanceOutput {
+    public func getSolFunctionInstance(_ input: GetSolFunctionInstanceInput, logger: Logger = .current) async throws -> GetSolFunctionInstanceOutput {
         try await self.client.execute(
             operation: "GetSolFunctionInstance", 
             path: "/sol/vnflcm/v1/vnf_instances/{vnfInstanceId}", 
@@ -350,7 +350,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func getSolFunctionInstance(
         vnfInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSolFunctionInstanceOutput {
         let input = GetSolFunctionInstanceInput(
             vnfInstanceId: vnfInstanceId
@@ -361,7 +361,7 @@ public struct Tnb: AWSService {
     /// Gets the details of an individual function package, such as the operational state and whether the package is in use. A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network..
     @Sendable
     @inlinable
-    public func getSolFunctionPackage(_ input: GetSolFunctionPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSolFunctionPackageOutput {
+    public func getSolFunctionPackage(_ input: GetSolFunctionPackageInput, logger: Logger = .current) async throws -> GetSolFunctionPackageOutput {
         try await self.client.execute(
             operation: "GetSolFunctionPackage", 
             path: "/sol/vnfpkgm/v1/vnf_packages/{vnfPkgId}", 
@@ -379,7 +379,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func getSolFunctionPackage(
         vnfPkgId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSolFunctionPackageOutput {
         let input = GetSolFunctionPackageInput(
             vnfPkgId: vnfPkgId
@@ -390,7 +390,7 @@ public struct Tnb: AWSService {
     /// Gets the contents of a function package. A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.
     @Sendable
     @inlinable
-    public func getSolFunctionPackageContent(_ input: GetSolFunctionPackageContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSolFunctionPackageContentOutput {
+    public func getSolFunctionPackageContent(_ input: GetSolFunctionPackageContentInput, logger: Logger = .current) async throws -> GetSolFunctionPackageContentOutput {
         try await self.client.execute(
             operation: "GetSolFunctionPackageContent", 
             path: "/sol/vnfpkgm/v1/vnf_packages/{vnfPkgId}/package_content", 
@@ -410,7 +410,7 @@ public struct Tnb: AWSService {
     public func getSolFunctionPackageContent(
         accept: PackageContentType,
         vnfPkgId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSolFunctionPackageContentOutput {
         let input = GetSolFunctionPackageContentInput(
             accept: accept, 
@@ -422,7 +422,7 @@ public struct Tnb: AWSService {
     /// Gets a function package descriptor in a function package. A function package descriptor is a .yaml file in a function package that uses the TOSCA standard to describe how the network function in the function package should run on your network. A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.
     @Sendable
     @inlinable
-    public func getSolFunctionPackageDescriptor(_ input: GetSolFunctionPackageDescriptorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSolFunctionPackageDescriptorOutput {
+    public func getSolFunctionPackageDescriptor(_ input: GetSolFunctionPackageDescriptorInput, logger: Logger = .current) async throws -> GetSolFunctionPackageDescriptorOutput {
         try await self.client.execute(
             operation: "GetSolFunctionPackageDescriptor", 
             path: "/sol/vnfpkgm/v1/vnf_packages/{vnfPkgId}/vnfd", 
@@ -442,7 +442,7 @@ public struct Tnb: AWSService {
     public func getSolFunctionPackageDescriptor(
         accept: DescriptorContentType,
         vnfPkgId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSolFunctionPackageDescriptorOutput {
         let input = GetSolFunctionPackageDescriptorInput(
             accept: accept, 
@@ -454,7 +454,7 @@ public struct Tnb: AWSService {
     /// Gets the details of the network instance. A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed.
     @Sendable
     @inlinable
-    public func getSolNetworkInstance(_ input: GetSolNetworkInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSolNetworkInstanceOutput {
+    public func getSolNetworkInstance(_ input: GetSolNetworkInstanceInput, logger: Logger = .current) async throws -> GetSolNetworkInstanceOutput {
         try await self.client.execute(
             operation: "GetSolNetworkInstance", 
             path: "/sol/nslcm/v1/ns_instances/{nsInstanceId}", 
@@ -472,7 +472,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func getSolNetworkInstance(
         nsInstanceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSolNetworkInstanceOutput {
         let input = GetSolNetworkInstanceInput(
             nsInstanceId: nsInstanceId
@@ -483,7 +483,7 @@ public struct Tnb: AWSService {
     /// Gets the details of a network operation, including the tasks involved in the network operation and the status of the tasks. A network operation is any operation that is done to your network, such as network instance instantiation or termination.
     @Sendable
     @inlinable
-    public func getSolNetworkOperation(_ input: GetSolNetworkOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSolNetworkOperationOutput {
+    public func getSolNetworkOperation(_ input: GetSolNetworkOperationInput, logger: Logger = .current) async throws -> GetSolNetworkOperationOutput {
         try await self.client.execute(
             operation: "GetSolNetworkOperation", 
             path: "/sol/nslcm/v1/ns_lcm_op_occs/{nsLcmOpOccId}", 
@@ -501,7 +501,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func getSolNetworkOperation(
         nsLcmOpOccId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSolNetworkOperationOutput {
         let input = GetSolNetworkOperationInput(
             nsLcmOpOccId: nsLcmOpOccId
@@ -512,7 +512,7 @@ public struct Tnb: AWSService {
     /// Gets the details of a network package. A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on.
     @Sendable
     @inlinable
-    public func getSolNetworkPackage(_ input: GetSolNetworkPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSolNetworkPackageOutput {
+    public func getSolNetworkPackage(_ input: GetSolNetworkPackageInput, logger: Logger = .current) async throws -> GetSolNetworkPackageOutput {
         try await self.client.execute(
             operation: "GetSolNetworkPackage", 
             path: "/sol/nsd/v1/ns_descriptors/{nsdInfoId}", 
@@ -530,7 +530,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func getSolNetworkPackage(
         nsdInfoId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSolNetworkPackageOutput {
         let input = GetSolNetworkPackageInput(
             nsdInfoId: nsdInfoId
@@ -541,7 +541,7 @@ public struct Tnb: AWSService {
     /// Gets the contents of a network package. A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on.
     @Sendable
     @inlinable
-    public func getSolNetworkPackageContent(_ input: GetSolNetworkPackageContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSolNetworkPackageContentOutput {
+    public func getSolNetworkPackageContent(_ input: GetSolNetworkPackageContentInput, logger: Logger = .current) async throws -> GetSolNetworkPackageContentOutput {
         try await self.client.execute(
             operation: "GetSolNetworkPackageContent", 
             path: "/sol/nsd/v1/ns_descriptors/{nsdInfoId}/nsd_content", 
@@ -561,7 +561,7 @@ public struct Tnb: AWSService {
     public func getSolNetworkPackageContent(
         accept: PackageContentType,
         nsdInfoId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSolNetworkPackageContentOutput {
         let input = GetSolNetworkPackageContentInput(
             accept: accept, 
@@ -573,7 +573,7 @@ public struct Tnb: AWSService {
     /// Gets the content of the network service descriptor. A network service descriptor is a .yaml file in a network package that uses the TOSCA standard to describe the network functions you want to deploy and the Amazon Web Services infrastructure you want to deploy the network functions on.
     @Sendable
     @inlinable
-    public func getSolNetworkPackageDescriptor(_ input: GetSolNetworkPackageDescriptorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSolNetworkPackageDescriptorOutput {
+    public func getSolNetworkPackageDescriptor(_ input: GetSolNetworkPackageDescriptorInput, logger: Logger = .current) async throws -> GetSolNetworkPackageDescriptorOutput {
         try await self.client.execute(
             operation: "GetSolNetworkPackageDescriptor", 
             path: "/sol/nsd/v1/ns_descriptors/{nsdInfoId}/nsd", 
@@ -591,7 +591,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func getSolNetworkPackageDescriptor(
         nsdInfoId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSolNetworkPackageDescriptorOutput {
         let input = GetSolNetworkPackageDescriptorInput(
             nsdInfoId: nsdInfoId
@@ -602,7 +602,7 @@ public struct Tnb: AWSService {
     /// Instantiates a network instance. A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed. Before you can instantiate a network instance, you have to create a network instance. For more information, see CreateSolNetworkInstance.
     @Sendable
     @inlinable
-    public func instantiateSolNetworkInstance(_ input: InstantiateSolNetworkInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InstantiateSolNetworkInstanceOutput {
+    public func instantiateSolNetworkInstance(_ input: InstantiateSolNetworkInstanceInput, logger: Logger = .current) async throws -> InstantiateSolNetworkInstanceOutput {
         try await self.client.execute(
             operation: "InstantiateSolNetworkInstance", 
             path: "/sol/nslcm/v1/ns_instances/{nsInstanceId}/instantiate", 
@@ -626,7 +626,7 @@ public struct Tnb: AWSService {
         dryRun: Bool? = nil,
         nsInstanceId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InstantiateSolNetworkInstanceOutput {
         let input = InstantiateSolNetworkInstanceInput(
             additionalParamsForNs: additionalParamsForNs, 
@@ -640,7 +640,7 @@ public struct Tnb: AWSService {
     /// Lists network function instances. A network function instance is a function in a function package .
     @Sendable
     @inlinable
-    public func listSolFunctionInstances(_ input: ListSolFunctionInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSolFunctionInstancesOutput {
+    public func listSolFunctionInstances(_ input: ListSolFunctionInstancesInput, logger: Logger = .current) async throws -> ListSolFunctionInstancesOutput {
         try await self.client.execute(
             operation: "ListSolFunctionInstances", 
             path: "/sol/vnflcm/v1/vnf_instances", 
@@ -660,7 +660,7 @@ public struct Tnb: AWSService {
     public func listSolFunctionInstances(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSolFunctionInstancesOutput {
         let input = ListSolFunctionInstancesInput(
             maxResults: maxResults, 
@@ -672,7 +672,7 @@ public struct Tnb: AWSService {
     /// Lists information about function packages. A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.
     @Sendable
     @inlinable
-    public func listSolFunctionPackages(_ input: ListSolFunctionPackagesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSolFunctionPackagesOutput {
+    public func listSolFunctionPackages(_ input: ListSolFunctionPackagesInput, logger: Logger = .current) async throws -> ListSolFunctionPackagesOutput {
         try await self.client.execute(
             operation: "ListSolFunctionPackages", 
             path: "/sol/vnfpkgm/v1/vnf_packages", 
@@ -692,7 +692,7 @@ public struct Tnb: AWSService {
     public func listSolFunctionPackages(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSolFunctionPackagesOutput {
         let input = ListSolFunctionPackagesInput(
             maxResults: maxResults, 
@@ -704,7 +704,7 @@ public struct Tnb: AWSService {
     /// Lists your network instances. A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed.
     @Sendable
     @inlinable
-    public func listSolNetworkInstances(_ input: ListSolNetworkInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSolNetworkInstancesOutput {
+    public func listSolNetworkInstances(_ input: ListSolNetworkInstancesInput, logger: Logger = .current) async throws -> ListSolNetworkInstancesOutput {
         try await self.client.execute(
             operation: "ListSolNetworkInstances", 
             path: "/sol/nslcm/v1/ns_instances", 
@@ -724,7 +724,7 @@ public struct Tnb: AWSService {
     public func listSolNetworkInstances(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSolNetworkInstancesOutput {
         let input = ListSolNetworkInstancesInput(
             maxResults: maxResults, 
@@ -736,7 +736,7 @@ public struct Tnb: AWSService {
     /// Lists details for a network operation, including when the operation started and the status of the operation. A network operation is any operation that is done to your network, such as network instance instantiation or termination.
     @Sendable
     @inlinable
-    public func listSolNetworkOperations(_ input: ListSolNetworkOperationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSolNetworkOperationsOutput {
+    public func listSolNetworkOperations(_ input: ListSolNetworkOperationsInput, logger: Logger = .current) async throws -> ListSolNetworkOperationsOutput {
         try await self.client.execute(
             operation: "ListSolNetworkOperations", 
             path: "/sol/nslcm/v1/ns_lcm_op_occs", 
@@ -758,7 +758,7 @@ public struct Tnb: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         nsInstanceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSolNetworkOperationsOutput {
         let input = ListSolNetworkOperationsInput(
             maxResults: maxResults, 
@@ -771,7 +771,7 @@ public struct Tnb: AWSService {
     /// Lists network packages. A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on.
     @Sendable
     @inlinable
-    public func listSolNetworkPackages(_ input: ListSolNetworkPackagesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSolNetworkPackagesOutput {
+    public func listSolNetworkPackages(_ input: ListSolNetworkPackagesInput, logger: Logger = .current) async throws -> ListSolNetworkPackagesOutput {
         try await self.client.execute(
             operation: "ListSolNetworkPackages", 
             path: "/sol/nsd/v1/ns_descriptors", 
@@ -791,7 +791,7 @@ public struct Tnb: AWSService {
     public func listSolNetworkPackages(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSolNetworkPackagesOutput {
         let input = ListSolNetworkPackagesInput(
             maxResults: maxResults, 
@@ -803,7 +803,7 @@ public struct Tnb: AWSService {
     /// Lists tags for AWS TNB resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -821,7 +821,7 @@ public struct Tnb: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -832,7 +832,7 @@ public struct Tnb: AWSService {
     /// Uploads the contents of a function package. A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.
     @Sendable
     @inlinable
-    public func putSolFunctionPackageContent(_ input: PutSolFunctionPackageContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSolFunctionPackageContentOutput {
+    public func putSolFunctionPackageContent(_ input: PutSolFunctionPackageContentInput, logger: Logger = .current) async throws -> PutSolFunctionPackageContentOutput {
         try await self.client.execute(
             operation: "PutSolFunctionPackageContent", 
             path: "/sol/vnfpkgm/v1/vnf_packages/{vnfPkgId}/package_content", 
@@ -854,7 +854,7 @@ public struct Tnb: AWSService {
         contentType: PackageContentType? = nil,
         file: AWSHTTPBody,
         vnfPkgId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSolFunctionPackageContentOutput {
         let input = PutSolFunctionPackageContentInput(
             contentType: contentType, 
@@ -867,7 +867,7 @@ public struct Tnb: AWSService {
     /// Uploads the contents of a network package. A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on.
     @Sendable
     @inlinable
-    public func putSolNetworkPackageContent(_ input: PutSolNetworkPackageContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSolNetworkPackageContentOutput {
+    public func putSolNetworkPackageContent(_ input: PutSolNetworkPackageContentInput, logger: Logger = .current) async throws -> PutSolNetworkPackageContentOutput {
         try await self.client.execute(
             operation: "PutSolNetworkPackageContent", 
             path: "/sol/nsd/v1/ns_descriptors/{nsdInfoId}/nsd_content", 
@@ -889,7 +889,7 @@ public struct Tnb: AWSService {
         contentType: PackageContentType? = nil,
         file: AWSHTTPBody,
         nsdInfoId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSolNetworkPackageContentOutput {
         let input = PutSolNetworkPackageContentInput(
             contentType: contentType, 
@@ -902,7 +902,7 @@ public struct Tnb: AWSService {
     /// Tags an AWS TNB resource. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value. You can use tags to search and filter your resources or track your Amazon Web Services costs.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -922,7 +922,7 @@ public struct Tnb: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -934,7 +934,7 @@ public struct Tnb: AWSService {
     /// Terminates a network instance. A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed. You must terminate a network instance before you can delete it.
     @Sendable
     @inlinable
-    public func terminateSolNetworkInstance(_ input: TerminateSolNetworkInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateSolNetworkInstanceOutput {
+    public func terminateSolNetworkInstance(_ input: TerminateSolNetworkInstanceInput, logger: Logger = .current) async throws -> TerminateSolNetworkInstanceOutput {
         try await self.client.execute(
             operation: "TerminateSolNetworkInstance", 
             path: "/sol/nslcm/v1/ns_instances/{nsInstanceId}/terminate", 
@@ -954,7 +954,7 @@ public struct Tnb: AWSService {
     public func terminateSolNetworkInstance(
         nsInstanceId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateSolNetworkInstanceOutput {
         let input = TerminateSolNetworkInstanceInput(
             nsInstanceId: nsInstanceId, 
@@ -966,7 +966,7 @@ public struct Tnb: AWSService {
     /// Untags an AWS TNB resource. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value. You can use tags to search and filter your resources or track your Amazon Web Services costs.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -986,7 +986,7 @@ public struct Tnb: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -998,7 +998,7 @@ public struct Tnb: AWSService {
     /// Updates the operational state of function package. A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.
     @Sendable
     @inlinable
-    public func updateSolFunctionPackage(_ input: UpdateSolFunctionPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSolFunctionPackageOutput {
+    public func updateSolFunctionPackage(_ input: UpdateSolFunctionPackageInput, logger: Logger = .current) async throws -> UpdateSolFunctionPackageOutput {
         try await self.client.execute(
             operation: "UpdateSolFunctionPackage", 
             path: "/sol/vnfpkgm/v1/vnf_packages/{vnfPkgId}", 
@@ -1018,7 +1018,7 @@ public struct Tnb: AWSService {
     public func updateSolFunctionPackage(
         operationalState: OperationalState,
         vnfPkgId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSolFunctionPackageOutput {
         let input = UpdateSolFunctionPackageInput(
             operationalState: operationalState, 
@@ -1030,7 +1030,7 @@ public struct Tnb: AWSService {
     /// Update a network instance. A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed. Choose the updateType parameter to target the necessary update of the network instance.
     @Sendable
     @inlinable
-    public func updateSolNetworkInstance(_ input: UpdateSolNetworkInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSolNetworkInstanceOutput {
+    public func updateSolNetworkInstance(_ input: UpdateSolNetworkInstanceInput, logger: Logger = .current) async throws -> UpdateSolNetworkInstanceOutput {
         try await self.client.execute(
             operation: "UpdateSolNetworkInstance", 
             path: "/sol/nslcm/v1/ns_instances/{nsInstanceId}/update", 
@@ -1056,7 +1056,7 @@ public struct Tnb: AWSService {
         tags: [String: String]? = nil,
         updateNs: UpdateSolNetworkServiceData? = nil,
         updateType: UpdateSolNetworkType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSolNetworkInstanceOutput {
         let input = UpdateSolNetworkInstanceInput(
             modifyVnfInfoData: modifyVnfInfoData, 
@@ -1071,7 +1071,7 @@ public struct Tnb: AWSService {
     /// Updates the operational state of a network package. A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on. A network service descriptor is a .yaml file in a network package that uses the TOSCA standard to describe the network functions you want to deploy and the Amazon Web Services infrastructure you want to deploy the network functions on.
     @Sendable
     @inlinable
-    public func updateSolNetworkPackage(_ input: UpdateSolNetworkPackageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSolNetworkPackageOutput {
+    public func updateSolNetworkPackage(_ input: UpdateSolNetworkPackageInput, logger: Logger = .current) async throws -> UpdateSolNetworkPackageOutput {
         try await self.client.execute(
             operation: "UpdateSolNetworkPackage", 
             path: "/sol/nsd/v1/ns_descriptors/{nsdInfoId}", 
@@ -1091,7 +1091,7 @@ public struct Tnb: AWSService {
     public func updateSolNetworkPackage(
         nsdInfoId: String,
         nsdOperationalState: NsdOperationalState,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSolNetworkPackageOutput {
         let input = UpdateSolNetworkPackageInput(
             nsdInfoId: nsdInfoId, 
@@ -1103,7 +1103,7 @@ public struct Tnb: AWSService {
     /// Validates function package content. This can be used as a dry run before uploading function package content with PutSolFunctionPackageContent. A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.
     @Sendable
     @inlinable
-    public func validateSolFunctionPackageContent(_ input: ValidateSolFunctionPackageContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateSolFunctionPackageContentOutput {
+    public func validateSolFunctionPackageContent(_ input: ValidateSolFunctionPackageContentInput, logger: Logger = .current) async throws -> ValidateSolFunctionPackageContentOutput {
         try await self.client.execute(
             operation: "ValidateSolFunctionPackageContent", 
             path: "/sol/vnfpkgm/v1/vnf_packages/{vnfPkgId}/package_content/validate", 
@@ -1125,7 +1125,7 @@ public struct Tnb: AWSService {
         contentType: PackageContentType? = nil,
         file: AWSHTTPBody,
         vnfPkgId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateSolFunctionPackageContentOutput {
         let input = ValidateSolFunctionPackageContentInput(
             contentType: contentType, 
@@ -1138,7 +1138,7 @@ public struct Tnb: AWSService {
     /// Validates network package content. This can be used as a dry run before uploading network package content with PutSolNetworkPackageContent. A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on.
     @Sendable
     @inlinable
-    public func validateSolNetworkPackageContent(_ input: ValidateSolNetworkPackageContentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateSolNetworkPackageContentOutput {
+    public func validateSolNetworkPackageContent(_ input: ValidateSolNetworkPackageContentInput, logger: Logger = .current) async throws -> ValidateSolNetworkPackageContentOutput {
         try await self.client.execute(
             operation: "ValidateSolNetworkPackageContent", 
             path: "/sol/nsd/v1/ns_descriptors/{nsdInfoId}/nsd_content/validate", 
@@ -1160,7 +1160,7 @@ public struct Tnb: AWSService {
         contentType: PackageContentType? = nil,
         file: AWSHTTPBody,
         nsdInfoId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateSolNetworkPackageContentOutput {
         let input = ValidateSolNetworkPackageContentInput(
             contentType: contentType, 
@@ -1192,7 +1192,7 @@ extension Tnb {
     @inlinable
     public func listSolFunctionInstancesPaginator(
         _ input: ListSolFunctionInstancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSolFunctionInstancesInput, ListSolFunctionInstancesOutput> {
         return .init(
             input: input,
@@ -1210,7 +1210,7 @@ extension Tnb {
     @inlinable
     public func listSolFunctionInstancesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSolFunctionInstancesInput, ListSolFunctionInstancesOutput> {
         let input = ListSolFunctionInstancesInput(
             maxResults: maxResults
@@ -1226,7 +1226,7 @@ extension Tnb {
     @inlinable
     public func listSolFunctionPackagesPaginator(
         _ input: ListSolFunctionPackagesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSolFunctionPackagesInput, ListSolFunctionPackagesOutput> {
         return .init(
             input: input,
@@ -1244,7 +1244,7 @@ extension Tnb {
     @inlinable
     public func listSolFunctionPackagesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSolFunctionPackagesInput, ListSolFunctionPackagesOutput> {
         let input = ListSolFunctionPackagesInput(
             maxResults: maxResults
@@ -1260,7 +1260,7 @@ extension Tnb {
     @inlinable
     public func listSolNetworkInstancesPaginator(
         _ input: ListSolNetworkInstancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSolNetworkInstancesInput, ListSolNetworkInstancesOutput> {
         return .init(
             input: input,
@@ -1278,7 +1278,7 @@ extension Tnb {
     @inlinable
     public func listSolNetworkInstancesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSolNetworkInstancesInput, ListSolNetworkInstancesOutput> {
         let input = ListSolNetworkInstancesInput(
             maxResults: maxResults
@@ -1294,7 +1294,7 @@ extension Tnb {
     @inlinable
     public func listSolNetworkOperationsPaginator(
         _ input: ListSolNetworkOperationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSolNetworkOperationsInput, ListSolNetworkOperationsOutput> {
         return .init(
             input: input,
@@ -1314,7 +1314,7 @@ extension Tnb {
     public func listSolNetworkOperationsPaginator(
         maxResults: Int? = nil,
         nsInstanceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSolNetworkOperationsInput, ListSolNetworkOperationsOutput> {
         let input = ListSolNetworkOperationsInput(
             maxResults: maxResults, 
@@ -1331,7 +1331,7 @@ extension Tnb {
     @inlinable
     public func listSolNetworkPackagesPaginator(
         _ input: ListSolNetworkPackagesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSolNetworkPackagesInput, ListSolNetworkPackagesOutput> {
         return .init(
             input: input,
@@ -1349,7 +1349,7 @@ extension Tnb {
     @inlinable
     public func listSolNetworkPackagesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSolNetworkPackagesInput, ListSolNetworkPackagesOutput> {
         let input = ListSolNetworkPackagesInput(
             maxResults: maxResults

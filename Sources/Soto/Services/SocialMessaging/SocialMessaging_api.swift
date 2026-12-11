@@ -120,7 +120,7 @@ public struct SocialMessaging: AWSService {
     /// This is only used through the Amazon Web Services console during sign-up to associate your WhatsApp Business Account to your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func associateWhatsAppBusinessAccount(_ input: AssociateWhatsAppBusinessAccountInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWhatsAppBusinessAccountOutput {
+    public func associateWhatsAppBusinessAccount(_ input: AssociateWhatsAppBusinessAccountInput, logger: Logger = .current) async throws -> AssociateWhatsAppBusinessAccountOutput {
         try await self.client.execute(
             operation: "AssociateWhatsAppBusinessAccount", 
             path: "/v1/whatsapp/signup", 
@@ -140,7 +140,7 @@ public struct SocialMessaging: AWSService {
     public func associateWhatsAppBusinessAccount(
         setupFinalization: WhatsAppSetupFinalization? = nil,
         signupCallback: WhatsAppSignupCallback? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWhatsAppBusinessAccountOutput {
         let input = AssociateWhatsAppBusinessAccountInput(
             setupFinalization: setupFinalization, 
@@ -152,7 +152,7 @@ public struct SocialMessaging: AWSService {
     /// Creates a Meta Conversions API dataset for a WhatsApp Business Account.
     @Sendable
     @inlinable
-    public func createWhatsAppDataset(_ input: CreateWhatsAppDatasetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWhatsAppDatasetOutput {
+    public func createWhatsAppDataset(_ input: CreateWhatsAppDatasetInput, logger: Logger = .current) async throws -> CreateWhatsAppDatasetOutput {
         try await self.client.execute(
             operation: "CreateWhatsAppDataset", 
             path: "/v1/whatsapp/waba/dataset", 
@@ -170,7 +170,7 @@ public struct SocialMessaging: AWSService {
     @inlinable
     public func createWhatsAppDataset(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWhatsAppDatasetOutput {
         let input = CreateWhatsAppDatasetInput(
             id: id
@@ -181,7 +181,7 @@ public struct SocialMessaging: AWSService {
     /// Creates a new WhatsApp Flow. Flows enable businesses to create rich, interactive forms and experiences that users can complete without leaving WhatsApp. The Flow is created in DRAFT status. If publish is set to true and a valid flowJson is provided, the Flow is published immediately.
     @Sendable
     @inlinable
-    public func createWhatsAppFlow(_ input: CreateWhatsAppFlowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWhatsAppFlowOutput {
+    public func createWhatsAppFlow(_ input: CreateWhatsAppFlowInput, logger: Logger = .current) async throws -> CreateWhatsAppFlowOutput {
         try await self.client.execute(
             operation: "CreateWhatsAppFlow", 
             path: "/v1/whatsapp/flow/create", 
@@ -211,7 +211,7 @@ public struct SocialMessaging: AWSService {
         flowName: String,
         id: String,
         publish: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWhatsAppFlowOutput {
         let input = CreateWhatsAppFlowInput(
             categories: categories, 
@@ -228,7 +228,7 @@ public struct SocialMessaging: AWSService {
     /// Creates a new WhatsApp message template from a custom definition.  Amazon Web Services End User Messaging Social does not store any WhatsApp message template content.
     @Sendable
     @inlinable
-    public func createWhatsAppMessageTemplate(_ input: CreateWhatsAppMessageTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWhatsAppMessageTemplateOutput {
+    public func createWhatsAppMessageTemplate(_ input: CreateWhatsAppMessageTemplateInput, logger: Logger = .current) async throws -> CreateWhatsAppMessageTemplateOutput {
         try await self.client.execute(
             operation: "CreateWhatsAppMessageTemplate", 
             path: "/v1/whatsapp/template/put", 
@@ -248,7 +248,7 @@ public struct SocialMessaging: AWSService {
     public func createWhatsAppMessageTemplate(
         id: String,
         templateDefinition: AWSBase64Data,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWhatsAppMessageTemplateOutput {
         let input = CreateWhatsAppMessageTemplateInput(
             id: id, 
@@ -260,7 +260,7 @@ public struct SocialMessaging: AWSService {
     /// Creates a new WhatsApp message template using a template from Meta's template library.
     @Sendable
     @inlinable
-    public func createWhatsAppMessageTemplateFromLibrary(_ input: CreateWhatsAppMessageTemplateFromLibraryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWhatsAppMessageTemplateFromLibraryOutput {
+    public func createWhatsAppMessageTemplateFromLibrary(_ input: CreateWhatsAppMessageTemplateFromLibraryInput, logger: Logger = .current) async throws -> CreateWhatsAppMessageTemplateFromLibraryOutput {
         try await self.client.execute(
             operation: "CreateWhatsAppMessageTemplateFromLibrary", 
             path: "/v1/whatsapp/template/create", 
@@ -280,7 +280,7 @@ public struct SocialMessaging: AWSService {
     public func createWhatsAppMessageTemplateFromLibrary(
         id: String,
         metaLibraryTemplate: MetaLibraryTemplate,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWhatsAppMessageTemplateFromLibraryOutput {
         let input = CreateWhatsAppMessageTemplateFromLibraryInput(
             id: id, 
@@ -292,7 +292,7 @@ public struct SocialMessaging: AWSService {
     /// Uploads media for use in a WhatsApp message template.
     @Sendable
     @inlinable
-    public func createWhatsAppMessageTemplateMedia(_ input: CreateWhatsAppMessageTemplateMediaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWhatsAppMessageTemplateMediaOutput {
+    public func createWhatsAppMessageTemplateMedia(_ input: CreateWhatsAppMessageTemplateMediaInput, logger: Logger = .current) async throws -> CreateWhatsAppMessageTemplateMediaOutput {
         try await self.client.execute(
             operation: "CreateWhatsAppMessageTemplateMedia", 
             path: "/v1/whatsapp/template/media", 
@@ -312,7 +312,7 @@ public struct SocialMessaging: AWSService {
     public func createWhatsAppMessageTemplateMedia(
         id: String,
         sourceS3File: S3File? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWhatsAppMessageTemplateMediaOutput {
         let input = CreateWhatsAppMessageTemplateMediaInput(
             id: id, 
@@ -324,7 +324,7 @@ public struct SocialMessaging: AWSService {
     /// Deletes a WhatsApp Flow permanently. Only Flows in DRAFT status can be deleted. Published or deprecated Flows cannot be deleted.
     @Sendable
     @inlinable
-    public func deleteWhatsAppFlow(_ input: DeleteWhatsAppFlowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWhatsAppFlowOutput {
+    public func deleteWhatsAppFlow(_ input: DeleteWhatsAppFlowInput, logger: Logger = .current) async throws -> DeleteWhatsAppFlowOutput {
         try await self.client.execute(
             operation: "DeleteWhatsAppFlow", 
             path: "/v1/whatsapp/flow", 
@@ -344,7 +344,7 @@ public struct SocialMessaging: AWSService {
     public func deleteWhatsAppFlow(
         flowId: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWhatsAppFlowOutput {
         let input = DeleteWhatsAppFlowInput(
             flowId: flowId, 
@@ -356,7 +356,7 @@ public struct SocialMessaging: AWSService {
     /// Delete a media object from the WhatsApp service. If the object is still in an Amazon S3 bucket you should delete it from there too.
     @Sendable
     @inlinable
-    public func deleteWhatsAppMessageMedia(_ input: DeleteWhatsAppMessageMediaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWhatsAppMessageMediaOutput {
+    public func deleteWhatsAppMessageMedia(_ input: DeleteWhatsAppMessageMediaInput, logger: Logger = .current) async throws -> DeleteWhatsAppMessageMediaOutput {
         try await self.client.execute(
             operation: "DeleteWhatsAppMessageMedia", 
             path: "/v1/whatsapp/media", 
@@ -376,7 +376,7 @@ public struct SocialMessaging: AWSService {
     public func deleteWhatsAppMessageMedia(
         mediaId: String,
         originationPhoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWhatsAppMessageMediaOutput {
         let input = DeleteWhatsAppMessageMediaInput(
             mediaId: mediaId, 
@@ -388,7 +388,7 @@ public struct SocialMessaging: AWSService {
     /// Deletes a WhatsApp message template.
     @Sendable
     @inlinable
-    public func deleteWhatsAppMessageTemplate(_ input: DeleteWhatsAppMessageTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWhatsAppMessageTemplateOutput {
+    public func deleteWhatsAppMessageTemplate(_ input: DeleteWhatsAppMessageTemplateInput, logger: Logger = .current) async throws -> DeleteWhatsAppMessageTemplateOutput {
         try await self.client.execute(
             operation: "DeleteWhatsAppMessageTemplate", 
             path: "/v1/whatsapp/template", 
@@ -412,7 +412,7 @@ public struct SocialMessaging: AWSService {
         id: String,
         metaTemplateId: String? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWhatsAppMessageTemplateOutput {
         let input = DeleteWhatsAppMessageTemplateInput(
             deleteAllLanguages: deleteAllLanguages, 
@@ -426,7 +426,7 @@ public struct SocialMessaging: AWSService {
     /// Deprecates a published WhatsApp Flow, marking it as no longer recommended for use. The Flow must be in PUBLISHED status. This is an irreversible operation.
     @Sendable
     @inlinable
-    public func deprecateWhatsAppFlow(_ input: DeprecateWhatsAppFlowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeprecateWhatsAppFlowOutput {
+    public func deprecateWhatsAppFlow(_ input: DeprecateWhatsAppFlowInput, logger: Logger = .current) async throws -> DeprecateWhatsAppFlowOutput {
         try await self.client.execute(
             operation: "DeprecateWhatsAppFlow", 
             path: "/v1/whatsapp/flow/deprecate", 
@@ -446,7 +446,7 @@ public struct SocialMessaging: AWSService {
     public func deprecateWhatsAppFlow(
         flowId: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeprecateWhatsAppFlowOutput {
         let input = DeprecateWhatsAppFlowInput(
             flowId: flowId, 
@@ -458,7 +458,7 @@ public struct SocialMessaging: AWSService {
     /// Disassociate a WhatsApp Business Account (WABA) from your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func disassociateWhatsAppBusinessAccount(_ input: DisassociateWhatsAppBusinessAccountInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWhatsAppBusinessAccountOutput {
+    public func disassociateWhatsAppBusinessAccount(_ input: DisassociateWhatsAppBusinessAccountInput, logger: Logger = .current) async throws -> DisassociateWhatsAppBusinessAccountOutput {
         try await self.client.execute(
             operation: "DisassociateWhatsAppBusinessAccount", 
             path: "/v1/whatsapp/waba/disassociate", 
@@ -476,7 +476,7 @@ public struct SocialMessaging: AWSService {
     @inlinable
     public func disassociateWhatsAppBusinessAccount(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWhatsAppBusinessAccountOutput {
         let input = DisassociateWhatsAppBusinessAccountInput(
             id: id
@@ -487,7 +487,7 @@ public struct SocialMessaging: AWSService {
     /// Get the details of your linked WhatsApp Business Account.
     @Sendable
     @inlinable
-    public func getLinkedWhatsAppBusinessAccount(_ input: GetLinkedWhatsAppBusinessAccountInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLinkedWhatsAppBusinessAccountOutput {
+    public func getLinkedWhatsAppBusinessAccount(_ input: GetLinkedWhatsAppBusinessAccountInput, logger: Logger = .current) async throws -> GetLinkedWhatsAppBusinessAccountOutput {
         try await self.client.execute(
             operation: "GetLinkedWhatsAppBusinessAccount", 
             path: "/v1/whatsapp/waba/details", 
@@ -505,7 +505,7 @@ public struct SocialMessaging: AWSService {
     @inlinable
     public func getLinkedWhatsAppBusinessAccount(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLinkedWhatsAppBusinessAccountOutput {
         let input = GetLinkedWhatsAppBusinessAccountInput(
             id: id
@@ -516,7 +516,7 @@ public struct SocialMessaging: AWSService {
     /// Retrieve the WABA account id and phone number details of a WhatsApp business account phone number.
     @Sendable
     @inlinable
-    public func getLinkedWhatsAppBusinessAccountPhoneNumber(_ input: GetLinkedWhatsAppBusinessAccountPhoneNumberInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLinkedWhatsAppBusinessAccountPhoneNumberOutput {
+    public func getLinkedWhatsAppBusinessAccountPhoneNumber(_ input: GetLinkedWhatsAppBusinessAccountPhoneNumberInput, logger: Logger = .current) async throws -> GetLinkedWhatsAppBusinessAccountPhoneNumberOutput {
         try await self.client.execute(
             operation: "GetLinkedWhatsAppBusinessAccountPhoneNumber", 
             path: "/v1/whatsapp/waba/phone/details", 
@@ -534,7 +534,7 @@ public struct SocialMessaging: AWSService {
     @inlinable
     public func getLinkedWhatsAppBusinessAccountPhoneNumber(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLinkedWhatsAppBusinessAccountPhoneNumberOutput {
         let input = GetLinkedWhatsAppBusinessAccountPhoneNumberInput(
             id: id
@@ -545,7 +545,7 @@ public struct SocialMessaging: AWSService {
     /// Retrieves the business public key for a phone number and its signature status.
     @Sendable
     @inlinable
-    public func getWhatsAppBusinessPublicKey(_ input: GetWhatsAppBusinessPublicKeyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWhatsAppBusinessPublicKeyOutput {
+    public func getWhatsAppBusinessPublicKey(_ input: GetWhatsAppBusinessPublicKeyInput, logger: Logger = .current) async throws -> GetWhatsAppBusinessPublicKeyOutput {
         try await self.client.execute(
             operation: "GetWhatsAppBusinessPublicKey", 
             path: "/v1/whatsapp/business-public-key", 
@@ -563,7 +563,7 @@ public struct SocialMessaging: AWSService {
     @inlinable
     public func getWhatsAppBusinessPublicKey(
         originationPhoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWhatsAppBusinessPublicKeyOutput {
         let input = GetWhatsAppBusinessPublicKeyInput(
             originationPhoneNumberId: originationPhoneNumberId
@@ -574,7 +574,7 @@ public struct SocialMessaging: AWSService {
     /// Retrieves the current calling permission for a WhatsApp end user, along with the calling actions the business is allowed to take with that user. Provide the destination phone number or the business-scoped user ID to identify the end user.
     @Sendable
     @inlinable
-    public func getWhatsAppCallPermission(_ input: GetWhatsAppCallPermissionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWhatsAppCallPermissionOutput {
+    public func getWhatsAppCallPermission(_ input: GetWhatsAppCallPermissionInput, logger: Logger = .current) async throws -> GetWhatsAppCallPermissionOutput {
         try await self.client.execute(
             operation: "GetWhatsAppCallPermission", 
             path: "/v1/whatsapp/call/permission/get", 
@@ -596,7 +596,7 @@ public struct SocialMessaging: AWSService {
         destinationPhoneNumber: String? = nil,
         endUserBsuid: String? = nil,
         originationPhoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWhatsAppCallPermissionOutput {
         let input = GetWhatsAppCallPermissionInput(
             destinationPhoneNumber: destinationPhoneNumber, 
@@ -609,7 +609,7 @@ public struct SocialMessaging: AWSService {
     /// Retrieves the metadata and status of a WhatsApp Flow, including validation errors, preview information, and health status.
     @Sendable
     @inlinable
-    public func getWhatsAppFlow(_ input: GetWhatsAppFlowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWhatsAppFlowOutput {
+    public func getWhatsAppFlow(_ input: GetWhatsAppFlowInput, logger: Logger = .current) async throws -> GetWhatsAppFlowOutput {
         try await self.client.execute(
             operation: "GetWhatsAppFlow", 
             path: "/v1/whatsapp/flow", 
@@ -629,7 +629,7 @@ public struct SocialMessaging: AWSService {
     public func getWhatsAppFlow(
         flowId: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWhatsAppFlowOutput {
         let input = GetWhatsAppFlowInput(
             flowId: flowId, 
@@ -641,7 +641,7 @@ public struct SocialMessaging: AWSService {
     /// Generates a web preview URL for testing a WhatsApp Flow before publishing. Preview URLs expire in 30 days and can be shared with stakeholders for review.
     @Sendable
     @inlinable
-    public func getWhatsAppFlowPreview(_ input: GetWhatsAppFlowPreviewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWhatsAppFlowPreviewOutput {
+    public func getWhatsAppFlowPreview(_ input: GetWhatsAppFlowPreviewInput, logger: Logger = .current) async throws -> GetWhatsAppFlowPreviewOutput {
         try await self.client.execute(
             operation: "GetWhatsAppFlowPreview", 
             path: "/v1/whatsapp/flow/preview", 
@@ -663,7 +663,7 @@ public struct SocialMessaging: AWSService {
         flowId: String,
         id: String,
         invalidate: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWhatsAppFlowPreviewOutput {
         let input = GetWhatsAppFlowPreviewInput(
             flowId: flowId, 
@@ -676,7 +676,7 @@ public struct SocialMessaging: AWSService {
     /// Get a media file from the WhatsApp service. On successful completion the media file is retrieved from Meta and stored in the specified Amazon S3 bucket. Use either destinationS3File or destinationS3PresignedUrl for the destination. If both are used then an InvalidParameterException is returned.
     @Sendable
     @inlinable
-    public func getWhatsAppMessageMedia(_ input: GetWhatsAppMessageMediaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWhatsAppMessageMediaOutput {
+    public func getWhatsAppMessageMedia(_ input: GetWhatsAppMessageMediaInput, logger: Logger = .current) async throws -> GetWhatsAppMessageMediaOutput {
         try await self.client.execute(
             operation: "GetWhatsAppMessageMedia", 
             path: "/v1/whatsapp/media/get", 
@@ -702,7 +702,7 @@ public struct SocialMessaging: AWSService {
         mediaId: String,
         metadataOnly: Bool? = nil,
         originationPhoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWhatsAppMessageMediaOutput {
         let input = GetWhatsAppMessageMediaInput(
             destinationS3File: destinationS3File, 
@@ -717,7 +717,7 @@ public struct SocialMessaging: AWSService {
     /// Retrieves a specific WhatsApp message template.
     @Sendable
     @inlinable
-    public func getWhatsAppMessageTemplate(_ input: GetWhatsAppMessageTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWhatsAppMessageTemplateOutput {
+    public func getWhatsAppMessageTemplate(_ input: GetWhatsAppMessageTemplateInput, logger: Logger = .current) async throws -> GetWhatsAppMessageTemplateOutput {
         try await self.client.execute(
             operation: "GetWhatsAppMessageTemplate", 
             path: "/v1/whatsapp/template", 
@@ -741,7 +741,7 @@ public struct SocialMessaging: AWSService {
         metaTemplateId: String? = nil,
         templateLanguageCode: String? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWhatsAppMessageTemplateOutput {
         let input = GetWhatsAppMessageTemplateInput(
             id: id, 
@@ -755,7 +755,7 @@ public struct SocialMessaging: AWSService {
     /// List all WhatsApp Business Accounts linked to your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listLinkedWhatsAppBusinessAccounts(_ input: ListLinkedWhatsAppBusinessAccountsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLinkedWhatsAppBusinessAccountsOutput {
+    public func listLinkedWhatsAppBusinessAccounts(_ input: ListLinkedWhatsAppBusinessAccountsInput, logger: Logger = .current) async throws -> ListLinkedWhatsAppBusinessAccountsOutput {
         try await self.client.execute(
             operation: "ListLinkedWhatsAppBusinessAccounts", 
             path: "/v1/whatsapp/waba/list", 
@@ -775,7 +775,7 @@ public struct SocialMessaging: AWSService {
     public func listLinkedWhatsAppBusinessAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLinkedWhatsAppBusinessAccountsOutput {
         let input = ListLinkedWhatsAppBusinessAccountsInput(
             maxResults: maxResults, 
@@ -787,7 +787,7 @@ public struct SocialMessaging: AWSService {
     /// List all tags associated with a resource, such as a phone number or WABA.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags/list", 
@@ -805,7 +805,7 @@ public struct SocialMessaging: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -816,7 +816,7 @@ public struct SocialMessaging: AWSService {
     /// Lists the assets (Flow JSON definition) of a WhatsApp Flow with presigned download URLs. Download URLs are generated by Meta and expire after a short period.
     @Sendable
     @inlinable
-    public func listWhatsAppFlowAssets(_ input: ListWhatsAppFlowAssetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWhatsAppFlowAssetsOutput {
+    public func listWhatsAppFlowAssets(_ input: ListWhatsAppFlowAssetsInput, logger: Logger = .current) async throws -> ListWhatsAppFlowAssetsOutput {
         try await self.client.execute(
             operation: "ListWhatsAppFlowAssets", 
             path: "/v1/whatsapp/flow/assets", 
@@ -840,7 +840,7 @@ public struct SocialMessaging: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWhatsAppFlowAssetsOutput {
         let input = ListWhatsAppFlowAssetsInput(
             flowId: flowId, 
@@ -854,7 +854,7 @@ public struct SocialMessaging: AWSService {
     /// Lists all WhatsApp Flows for a WhatsApp Business Account. Returns summary information including Flow ID, name, status, and categories.
     @Sendable
     @inlinable
-    public func listWhatsAppFlows(_ input: ListWhatsAppFlowsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWhatsAppFlowsOutput {
+    public func listWhatsAppFlows(_ input: ListWhatsAppFlowsInput, logger: Logger = .current) async throws -> ListWhatsAppFlowsOutput {
         try await self.client.execute(
             operation: "ListWhatsAppFlows", 
             path: "/v1/whatsapp/flow/list", 
@@ -876,7 +876,7 @@ public struct SocialMessaging: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWhatsAppFlowsOutput {
         let input = ListWhatsAppFlowsInput(
             id: id, 
@@ -889,7 +889,7 @@ public struct SocialMessaging: AWSService {
     /// Lists WhatsApp message templates for a specific WhatsApp Business Account.
     @Sendable
     @inlinable
-    public func listWhatsAppMessageTemplates(_ input: ListWhatsAppMessageTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWhatsAppMessageTemplatesOutput {
+    public func listWhatsAppMessageTemplates(_ input: ListWhatsAppMessageTemplatesInput, logger: Logger = .current) async throws -> ListWhatsAppMessageTemplatesOutput {
         try await self.client.execute(
             operation: "ListWhatsAppMessageTemplates", 
             path: "/v1/whatsapp/template/list", 
@@ -911,7 +911,7 @@ public struct SocialMessaging: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWhatsAppMessageTemplatesOutput {
         let input = ListWhatsAppMessageTemplatesInput(
             id: id, 
@@ -924,7 +924,7 @@ public struct SocialMessaging: AWSService {
     /// Lists templates available in Meta's template library for WhatsApp messaging.
     @Sendable
     @inlinable
-    public func listWhatsAppTemplateLibrary(_ input: ListWhatsAppTemplateLibraryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWhatsAppTemplateLibraryOutput {
+    public func listWhatsAppTemplateLibrary(_ input: ListWhatsAppTemplateLibraryInput, logger: Logger = .current) async throws -> ListWhatsAppTemplateLibraryOutput {
         try await self.client.execute(
             operation: "ListWhatsAppTemplateLibrary", 
             path: "/v1/whatsapp/template/library", 
@@ -948,7 +948,7 @@ public struct SocialMessaging: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWhatsAppTemplateLibraryOutput {
         let input = ListWhatsAppTemplateLibraryInput(
             filters: filters, 
@@ -962,7 +962,7 @@ public struct SocialMessaging: AWSService {
     /// Upload a media file to the WhatsApp service. Only the specified originationPhoneNumberId has the permissions to send the media file when using SendWhatsAppMessage. You must use either sourceS3File or sourceS3PresignedUrl for the source. If both or neither are specified then an InvalidParameterException is returned.
     @Sendable
     @inlinable
-    public func postWhatsAppMessageMedia(_ input: PostWhatsAppMessageMediaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PostWhatsAppMessageMediaOutput {
+    public func postWhatsAppMessageMedia(_ input: PostWhatsAppMessageMediaInput, logger: Logger = .current) async throws -> PostWhatsAppMessageMediaOutput {
         try await self.client.execute(
             operation: "PostWhatsAppMessageMedia", 
             path: "/v1/whatsapp/media", 
@@ -984,7 +984,7 @@ public struct SocialMessaging: AWSService {
         originationPhoneNumberId: String,
         sourceS3File: S3File? = nil,
         sourceS3PresignedUrl: S3PresignedUrl? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PostWhatsAppMessageMediaOutput {
         let input = PostWhatsAppMessageMediaInput(
             originationPhoneNumberId: originationPhoneNumberId, 
@@ -997,7 +997,7 @@ public struct SocialMessaging: AWSService {
     /// Publishes a WhatsApp Flow, making it available for use in template messages. The Flow must be in DRAFT status with valid Flow JSON that passes Meta's validation. This is an irreversible operation.
     @Sendable
     @inlinable
-    public func publishWhatsAppFlow(_ input: PublishWhatsAppFlowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishWhatsAppFlowOutput {
+    public func publishWhatsAppFlow(_ input: PublishWhatsAppFlowInput, logger: Logger = .current) async throws -> PublishWhatsAppFlowOutput {
         try await self.client.execute(
             operation: "PublishWhatsAppFlow", 
             path: "/v1/whatsapp/flow/publish", 
@@ -1017,7 +1017,7 @@ public struct SocialMessaging: AWSService {
     public func publishWhatsAppFlow(
         flowId: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishWhatsAppFlowOutput {
         let input = PublishWhatsAppFlowInput(
             flowId: flowId, 
@@ -1029,7 +1029,7 @@ public struct SocialMessaging: AWSService {
     /// Add an event destination to log event data from WhatsApp for a WhatsApp Business Account (WABA). A WABA can only have one event destination at a time. All resources associated with the WABA use the same event destination.
     @Sendable
     @inlinable
-    public func putWhatsAppBusinessAccountEventDestinations(_ input: PutWhatsAppBusinessAccountEventDestinationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutWhatsAppBusinessAccountEventDestinationsOutput {
+    public func putWhatsAppBusinessAccountEventDestinations(_ input: PutWhatsAppBusinessAccountEventDestinationsInput, logger: Logger = .current) async throws -> PutWhatsAppBusinessAccountEventDestinationsOutput {
         try await self.client.execute(
             operation: "PutWhatsAppBusinessAccountEventDestinations", 
             path: "/v1/whatsapp/waba/eventdestinations", 
@@ -1049,7 +1049,7 @@ public struct SocialMessaging: AWSService {
     public func putWhatsAppBusinessAccountEventDestinations(
         eventDestinations: [WhatsAppBusinessAccountEventDestination],
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutWhatsAppBusinessAccountEventDestinationsOutput {
         let input = PutWhatsAppBusinessAccountEventDestinationsInput(
             eventDestinations: eventDestinations, 
@@ -1061,7 +1061,7 @@ public struct SocialMessaging: AWSService {
     /// Sets the business public key used to encrypt the data exchanged with the endpoint of a data exchange Flow.
     @Sendable
     @inlinable
-    public func putWhatsAppBusinessPublicKey(_ input: PutWhatsAppBusinessPublicKeyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutWhatsAppBusinessPublicKeyOutput {
+    public func putWhatsAppBusinessPublicKey(_ input: PutWhatsAppBusinessPublicKeyInput, logger: Logger = .current) async throws -> PutWhatsAppBusinessPublicKeyOutput {
         try await self.client.execute(
             operation: "PutWhatsAppBusinessPublicKey", 
             path: "/v1/whatsapp/business-public-key", 
@@ -1083,7 +1083,7 @@ public struct SocialMessaging: AWSService {
         businessPublicKey: String? = nil,
         kmsKeyArn: String? = nil,
         originationPhoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutWhatsAppBusinessPublicKeyOutput {
         let input = PutWhatsAppBusinessPublicKeyInput(
             businessPublicKey: businessPublicKey, 
@@ -1096,7 +1096,7 @@ public struct SocialMessaging: AWSService {
     /// Sends a WhatsApp calling event, such as connecting or terminating a call, for a business phone number. This operation passes the event through to Meta. To use this operation, the origination phone number must belong to a WhatsApp Business Account that is linked to your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func sendWhatsAppCallEvent(_ input: SendWhatsAppCallEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SendWhatsAppCallEventOutput {
+    public func sendWhatsAppCallEvent(_ input: SendWhatsAppCallEventInput, logger: Logger = .current) async throws -> SendWhatsAppCallEventOutput {
         try await self.client.execute(
             operation: "SendWhatsAppCallEvent", 
             path: "/v1/whatsapp/call/event", 
@@ -1118,7 +1118,7 @@ public struct SocialMessaging: AWSService {
         callEvent: AWSBase64Data,
         metaApiVersion: String,
         originationPhoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendWhatsAppCallEventOutput {
         let input = SendWhatsAppCallEventInput(
             callEvent: callEvent, 
@@ -1131,7 +1131,7 @@ public struct SocialMessaging: AWSService {
     /// Sends a conversion event to Meta's Conversions API for the specified WhatsApp Business Account dataset.
     @Sendable
     @inlinable
-    public func sendWhatsAppConversionEvent(_ input: SendWhatsAppConversionEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SendWhatsAppConversionEventOutput {
+    public func sendWhatsAppConversionEvent(_ input: SendWhatsAppConversionEventInput, logger: Logger = .current) async throws -> SendWhatsAppConversionEventOutput {
         try await self.client.execute(
             operation: "SendWhatsAppConversionEvent", 
             path: "/v1/whatsapp/waba/dataset/events", 
@@ -1153,7 +1153,7 @@ public struct SocialMessaging: AWSService {
         datasetId: String,
         eventData: AWSBase64Data,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendWhatsAppConversionEventOutput {
         let input = SendWhatsAppConversionEventInput(
             datasetId: datasetId, 
@@ -1166,7 +1166,7 @@ public struct SocialMessaging: AWSService {
     /// Send a WhatsApp message. For examples of sending a message using the Amazon Web Services CLI, see Sending messages in the  Amazon Web Services End User Messaging Social User Guide .
     @Sendable
     @inlinable
-    public func sendWhatsAppMessage(_ input: SendWhatsAppMessageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SendWhatsAppMessageOutput {
+    public func sendWhatsAppMessage(_ input: SendWhatsAppMessageInput, logger: Logger = .current) async throws -> SendWhatsAppMessageOutput {
         try await self.client.execute(
             operation: "SendWhatsAppMessage", 
             path: "/v1/whatsapp/send", 
@@ -1188,7 +1188,7 @@ public struct SocialMessaging: AWSService {
         message: AWSBase64Data,
         metaApiVersion: String,
         originationPhoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendWhatsAppMessageOutput {
         let input = SendWhatsAppMessageInput(
             message: message, 
@@ -1201,7 +1201,7 @@ public struct SocialMessaging: AWSService {
     /// Adds or overwrites only the specified tags for the specified resource. When you specify an existing tag key, the value is overwritten with the new value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tags/tag-resource", 
@@ -1221,7 +1221,7 @@ public struct SocialMessaging: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -1233,7 +1233,7 @@ public struct SocialMessaging: AWSService {
     /// Removes the specified tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/tags/untag-resource", 
@@ -1253,7 +1253,7 @@ public struct SocialMessaging: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1265,7 +1265,7 @@ public struct SocialMessaging: AWSService {
     /// Updates the calling settings for a linked WhatsApp business phone number, such as whether calling is enabled and the hours during which the business accepts calls.
     @Sendable
     @inlinable
-    public func updateLinkedWhatsAppBusinessAccountPhoneNumber(_ input: UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput {
+    public func updateLinkedWhatsAppBusinessAccountPhoneNumber(_ input: UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput, logger: Logger = .current) async throws -> UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput {
         try await self.client.execute(
             operation: "UpdateLinkedWhatsAppBusinessAccountPhoneNumber", 
             path: "/v1/whatsapp/waba/phone", 
@@ -1285,7 +1285,7 @@ public struct SocialMessaging: AWSService {
     public func updateLinkedWhatsAppBusinessAccountPhoneNumber(
         callSettings: WhatsAppCallSettings,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput {
         let input = UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput(
             callSettings: callSettings, 
@@ -1297,7 +1297,7 @@ public struct SocialMessaging: AWSService {
     /// Updates the metadata of a WhatsApp Flow, such as its name or categories. This does not update the Flow JSON definition. Use UpdateWhatsAppFlowAssets to update the Flow JSON.
     @Sendable
     @inlinable
-    public func updateWhatsAppFlow(_ input: UpdateWhatsAppFlowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWhatsAppFlowOutput {
+    public func updateWhatsAppFlow(_ input: UpdateWhatsAppFlowInput, logger: Logger = .current) async throws -> UpdateWhatsAppFlowOutput {
         try await self.client.execute(
             operation: "UpdateWhatsAppFlow", 
             path: "/v1/whatsapp/flow/update", 
@@ -1325,7 +1325,7 @@ public struct SocialMessaging: AWSService {
         flowName: String? = nil,
         id: String,
         metaAppId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWhatsAppFlowOutput {
         let input = UpdateWhatsAppFlowInput(
             categories: categories, 
@@ -1341,7 +1341,7 @@ public struct SocialMessaging: AWSService {
     /// Updates the Flow JSON definition (assets) of a WhatsApp Flow. Updating a published Flow's assets reverts it to DRAFT status, requiring re-publishing.
     @Sendable
     @inlinable
-    public func updateWhatsAppFlowAssets(_ input: UpdateWhatsAppFlowAssetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWhatsAppFlowAssetsOutput {
+    public func updateWhatsAppFlowAssets(_ input: UpdateWhatsAppFlowAssetsInput, logger: Logger = .current) async throws -> UpdateWhatsAppFlowAssetsOutput {
         try await self.client.execute(
             operation: "UpdateWhatsAppFlowAssets", 
             path: "/v1/whatsapp/flow/assets/update", 
@@ -1363,7 +1363,7 @@ public struct SocialMessaging: AWSService {
         flowId: String,
         flowJson: AWSBase64Data,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWhatsAppFlowAssetsOutput {
         let input = UpdateWhatsAppFlowAssetsInput(
             flowId: flowId, 
@@ -1376,7 +1376,7 @@ public struct SocialMessaging: AWSService {
     /// Updates an existing WhatsApp message template.
     @Sendable
     @inlinable
-    public func updateWhatsAppMessageTemplate(_ input: UpdateWhatsAppMessageTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWhatsAppMessageTemplateOutput {
+    public func updateWhatsAppMessageTemplate(_ input: UpdateWhatsAppMessageTemplateInput, logger: Logger = .current) async throws -> UpdateWhatsAppMessageTemplateOutput {
         try await self.client.execute(
             operation: "UpdateWhatsAppMessageTemplate", 
             path: "/v1/whatsapp/template", 
@@ -1408,7 +1408,7 @@ public struct SocialMessaging: AWSService {
         templateComponents: AWSBase64Data? = nil,
         templateLanguageCode: String? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWhatsAppMessageTemplateOutput {
         let input = UpdateWhatsAppMessageTemplateInput(
             ctaUrlLinkTrackingOptedOut: ctaUrlLinkTrackingOptedOut, 

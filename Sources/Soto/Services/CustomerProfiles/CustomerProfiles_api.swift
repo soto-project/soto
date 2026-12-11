@@ -128,7 +128,7 @@ public struct CustomerProfiles: AWSService {
     /// Associates a new key value with a specific profile, such as a Contact Record ContactId. A profile object can have a single unique key and any number of additional keys that can be used to identify the profile that it belongs to.
     @Sendable
     @inlinable
-    public func addProfileKey(_ input: AddProfileKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddProfileKeyResponse {
+    public func addProfileKey(_ input: AddProfileKeyRequest, logger: Logger = .current) async throws -> AddProfileKeyResponse {
         try await self.client.execute(
             operation: "AddProfileKey", 
             path: "/domains/{DomainName}/profiles/keys", 
@@ -152,7 +152,7 @@ public struct CustomerProfiles: AWSService {
         keyName: String,
         profileId: String,
         values: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddProfileKeyResponse {
         let input = AddProfileKeyRequest(
             domainName: domainName, 
@@ -166,7 +166,7 @@ public struct CustomerProfiles: AWSService {
     /// Associates an Amazon Kinesis data stream to receive segment membership events for a given domain. This is a domain-level configuration that applies to all segment subscriptions within the domain. A domain can have only one associated stream at a time.
     @Sendable
     @inlinable
-    public func associateStreamForSegments(_ input: AssociateStreamForSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateStreamForSegmentsResponse {
+    public func associateStreamForSegments(_ input: AssociateStreamForSegmentsRequest, logger: Logger = .current) async throws -> AssociateStreamForSegmentsResponse {
         try await self.client.execute(
             operation: "AssociateStreamForSegments", 
             path: "/domains/{DomainName}/segment-streams", 
@@ -188,7 +188,7 @@ public struct CustomerProfiles: AWSService {
         destinationArn: String,
         destinationRoleArn: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateStreamForSegmentsResponse {
         let input = AssociateStreamForSegmentsRequest(
             destinationArn: destinationArn, 
@@ -201,7 +201,7 @@ public struct CustomerProfiles: AWSService {
     /// Fetch the possible attribute values given the attribute name.
     @Sendable
     @inlinable
-    public func batchGetCalculatedAttributeForProfile(_ input: BatchGetCalculatedAttributeForProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCalculatedAttributeForProfileResponse {
+    public func batchGetCalculatedAttributeForProfile(_ input: BatchGetCalculatedAttributeForProfileRequest, logger: Logger = .current) async throws -> BatchGetCalculatedAttributeForProfileResponse {
         try await self.client.execute(
             operation: "BatchGetCalculatedAttributeForProfile", 
             path: "/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}/batch-get-for-profiles", 
@@ -225,7 +225,7 @@ public struct CustomerProfiles: AWSService {
         conditionOverrides: ConditionOverrides? = nil,
         domainName: String,
         profileIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCalculatedAttributeForProfileResponse {
         let input = BatchGetCalculatedAttributeForProfileRequest(
             calculatedAttributeName: calculatedAttributeName, 
@@ -239,7 +239,7 @@ public struct CustomerProfiles: AWSService {
     /// Get a batch of profiles.
     @Sendable
     @inlinable
-    public func batchGetProfile(_ input: BatchGetProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetProfileResponse {
+    public func batchGetProfile(_ input: BatchGetProfileRequest, logger: Logger = .current) async throws -> BatchGetProfileResponse {
         try await self.client.execute(
             operation: "BatchGetProfile", 
             path: "/domains/{DomainName}/batch-get-profiles", 
@@ -259,7 +259,7 @@ public struct CustomerProfiles: AWSService {
     public func batchGetProfile(
         domainName: String,
         profileIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetProfileResponse {
         let input = BatchGetProfileRequest(
             domainName: domainName, 
@@ -271,7 +271,7 @@ public struct CustomerProfiles: AWSService {
     /// Adds multiple profile objects to a domain of a given ObjectType in a single API call. When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile. When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition. BatchPutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.
     @Sendable
     @inlinable
-    public func batchPutProfileObject(_ input: BatchPutProfileObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutProfileObjectResponse {
+    public func batchPutProfileObject(_ input: BatchPutProfileObjectRequest, logger: Logger = .current) async throws -> BatchPutProfileObjectResponse {
         try await self.client.execute(
             operation: "BatchPutProfileObject", 
             path: "/domains/{DomainName}/profiles/objects/batch-put-profile-object", 
@@ -293,7 +293,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         items: [BatchPutProfileObjectRequestItem],
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutProfileObjectResponse {
         let input = BatchPutProfileObjectRequest(
             domainName: domainName, 
@@ -306,7 +306,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates a new calculated attribute definition. After creation, new object data ingested into Customer Profiles will be included in the calculated attribute, which can be retrieved for a profile using the GetCalculatedAttributeForProfile API. Defining a calculated attribute makes it available for all profiles within a domain. Each calculated attribute can only reference one ObjectType and at most, two fields from that ObjectType.
     @Sendable
     @inlinable
-    public func createCalculatedAttributeDefinition(_ input: CreateCalculatedAttributeDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCalculatedAttributeDefinitionResponse {
+    public func createCalculatedAttributeDefinition(_ input: CreateCalculatedAttributeDefinitionRequest, logger: Logger = .current) async throws -> CreateCalculatedAttributeDefinitionResponse {
         try await self.client.execute(
             operation: "CreateCalculatedAttributeDefinition", 
             path: "/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}", 
@@ -342,7 +342,7 @@ public struct CustomerProfiles: AWSService {
         statistic: Statistic,
         tags: [String: String]? = nil,
         useHistoricalData: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCalculatedAttributeDefinitionResponse {
         let input = CreateCalculatedAttributeDefinitionRequest(
             attributeDetails: attributeDetails, 
@@ -362,7 +362,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates a domain, which is a container for all customer data, such as customer profile attributes, object types, profile keys, and encryption keys. You can create multiple domains, and each domain can have multiple third-party integrations. Each Connect Customer instance can be associated with only one domain. Multiple Connect Customer instances can be associated with one domain. Use this API or UpdateDomain to enable identity resolution: set Matching to true. To prevent cross-service impersonation when you call this API, see Cross-service confused deputy prevention for sample policies that you should apply.   It is not possible to associate a Customer Profiles domain with an Amazon Connect Instance directly from the API. If you would like to create a domain and associate a Customer Profiles domain, use the Amazon Connect admin website. For more information, see Enable Customer Profiles. Each Amazon Connect instance can be associated with only one domain. Multiple Amazon Connect instances can be associated with one domain.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainResponse {
+    public func createDomain(_ input: CreateDomainRequest, logger: Logger = .current) async throws -> CreateDomainResponse {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/domains/{DomainName}", 
@@ -394,7 +394,7 @@ public struct CustomerProfiles: AWSService {
         matching: MatchingRequest? = nil,
         ruleBasedMatching: RuleBasedMatchingRequest? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainResponse {
         let input = CreateDomainRequest(
             dataStore: dataStore, 
@@ -412,7 +412,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates the layout to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.
     @Sendable
     @inlinable
-    public func createDomainLayout(_ input: CreateDomainLayoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainLayoutResponse {
+    public func createDomainLayout(_ input: CreateDomainLayoutRequest, logger: Logger = .current) async throws -> CreateDomainLayoutResponse {
         try await self.client.execute(
             operation: "CreateDomainLayout", 
             path: "/domains/{DomainName}/layouts/{LayoutDefinitionName}", 
@@ -444,7 +444,7 @@ public struct CustomerProfiles: AWSService {
         layoutDefinitionName: String,
         layoutType: LayoutType,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainLayoutResponse {
         let input = CreateDomainLayoutRequest(
             description: description, 
@@ -462,7 +462,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates an event stream, which is a subscription to real-time events, such as when profiles are created and updated through Connect Customer Customer Profiles. Each event stream can be associated with only one Kinesis Data Stream destination in the same region and Amazon Web Services account as the customer profiles domain
     @Sendable
     @inlinable
-    public func createEventStream(_ input: CreateEventStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventStreamResponse {
+    public func createEventStream(_ input: CreateEventStreamRequest, logger: Logger = .current) async throws -> CreateEventStreamResponse {
         try await self.client.execute(
             operation: "CreateEventStream", 
             path: "/domains/{DomainName}/event-streams/{EventStreamName}", 
@@ -486,7 +486,7 @@ public struct CustomerProfiles: AWSService {
         eventStreamName: String,
         tags: [String: String]? = nil,
         uri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventStreamResponse {
         let input = CreateEventStreamRequest(
             domainName: domainName, 
@@ -500,7 +500,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates an event trigger, which specifies the rules when to perform action based on customer's ingested data. Each event stream can be associated with only one integration in the same region and AWS account as the event stream.
     @Sendable
     @inlinable
-    public func createEventTrigger(_ input: CreateEventTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventTriggerResponse {
+    public func createEventTrigger(_ input: CreateEventTriggerRequest, logger: Logger = .current) async throws -> CreateEventTriggerResponse {
         try await self.client.execute(
             operation: "CreateEventTrigger", 
             path: "/domains/{DomainName}/event-triggers/{EventTriggerName}", 
@@ -532,7 +532,7 @@ public struct CustomerProfiles: AWSService {
         objectTypeName: String,
         segmentFilter: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventTriggerResponse {
         let input = CreateEventTriggerRequest(
             description: description, 
@@ -550,7 +550,7 @@ public struct CustomerProfiles: AWSService {
     ///  Creates an integration workflow. An integration workflow is an async process which ingests historic data and sets up an integration for ongoing updates. The supported Amazon AppFlow sources are Salesforce, ServiceNow, and Marketo.
     @Sendable
     @inlinable
-    public func createIntegrationWorkflow(_ input: CreateIntegrationWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntegrationWorkflowResponse {
+    public func createIntegrationWorkflow(_ input: CreateIntegrationWorkflowRequest, logger: Logger = .current) async throws -> CreateIntegrationWorkflowResponse {
         try await self.client.execute(
             operation: "CreateIntegrationWorkflow", 
             path: "/domains/{DomainName}/workflows/integrations", 
@@ -578,7 +578,7 @@ public struct CustomerProfiles: AWSService {
         roleArn: String,
         tags: [String: String]? = nil,
         workflowType: WorkflowType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntegrationWorkflowResponse {
         let input = CreateIntegrationWorkflowRequest(
             domainName: domainName, 
@@ -594,7 +594,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates a standard profile. A standard profile represents the following attributes for a customer profile in a domain.
     @Sendable
     @inlinable
-    public func createProfile(_ input: CreateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProfileResponse {
+    public func createProfile(_ input: CreateProfileRequest, logger: Logger = .current) async throws -> CreateProfileResponse {
         try await self.client.execute(
             operation: "CreateProfile", 
             path: "/domains/{DomainName}/profiles", 
@@ -662,7 +662,7 @@ public struct CustomerProfiles: AWSService {
         phoneNumber: String? = nil,
         profileType: ProfileType? = nil,
         shippingAddress: Address? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProfileResponse {
         let input = CreateProfileRequest(
             accountNumber: accountNumber, 
@@ -698,7 +698,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates a recommender
     @Sendable
     @inlinable
-    public func createRecommender(_ input: CreateRecommenderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecommenderResponse {
+    public func createRecommender(_ input: CreateRecommenderRequest, logger: Logger = .current) async throws -> CreateRecommenderResponse {
         try await self.client.execute(
             operation: "CreateRecommender", 
             path: "/domains/{DomainName}/recommenders/{RecommenderName}", 
@@ -728,7 +728,7 @@ public struct CustomerProfiles: AWSService {
         recommenderRecipeName: RecommenderRecipeName,
         recommenderSchemaName: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecommenderResponse {
         let input = CreateRecommenderRequest(
             description: description, 
@@ -745,7 +745,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates a recommender filter. A recommender filter specifies which items to include or exclude from recommendations.
     @Sendable
     @inlinable
-    public func createRecommenderFilter(_ input: CreateRecommenderFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecommenderFilterResponse {
+    public func createRecommenderFilter(_ input: CreateRecommenderFilterRequest, logger: Logger = .current) async throws -> CreateRecommenderFilterResponse {
         try await self.client.execute(
             operation: "CreateRecommenderFilter", 
             path: "/domains/{DomainName}/recommender-filters/{RecommenderFilterName}", 
@@ -773,7 +773,7 @@ public struct CustomerProfiles: AWSService {
         recommenderFilterName: String,
         recommenderSchemaName: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecommenderFilterResponse {
         let input = CreateRecommenderFilterRequest(
             description: description, 
@@ -789,7 +789,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates a recommender schema. A recommender schema defines the set of data columns available for training recommenders and filters under a domain.
     @Sendable
     @inlinable
-    public func createRecommenderSchema(_ input: CreateRecommenderSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecommenderSchemaResponse {
+    public func createRecommenderSchema(_ input: CreateRecommenderSchemaRequest, logger: Logger = .current) async throws -> CreateRecommenderSchemaResponse {
         try await self.client.execute(
             operation: "CreateRecommenderSchema", 
             path: "/domains/{DomainName}/recommender-schemas/{RecommenderSchemaName}", 
@@ -813,7 +813,7 @@ public struct CustomerProfiles: AWSService {
         fields: [String: [RecommenderSchemaField]],
         recommenderSchemaName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecommenderSchemaResponse {
         let input = CreateRecommenderSchemaRequest(
             domainName: domainName, 
@@ -827,7 +827,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates a segment definition associated to the given domain.
     @Sendable
     @inlinable
-    public func createSegmentDefinition(_ input: CreateSegmentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSegmentDefinitionResponse {
+    public func createSegmentDefinition(_ input: CreateSegmentDefinitionRequest, logger: Logger = .current) async throws -> CreateSegmentDefinitionResponse {
         try await self.client.execute(
             operation: "CreateSegmentDefinition", 
             path: "/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}", 
@@ -859,7 +859,7 @@ public struct CustomerProfiles: AWSService {
         segmentSort: SegmentSort? = nil,
         segmentSqlQuery: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSegmentDefinitionResponse {
         let input = CreateSegmentDefinitionRequest(
             description: description, 
@@ -877,7 +877,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates a segment estimate query.
     @Sendable
     @inlinable
-    public func createSegmentEstimate(_ input: CreateSegmentEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSegmentEstimateResponse {
+    public func createSegmentEstimate(_ input: CreateSegmentEstimateRequest, logger: Logger = .current) async throws -> CreateSegmentEstimateResponse {
         try await self.client.execute(
             operation: "CreateSegmentEstimate", 
             path: "/domains/{DomainName}/segment-estimates", 
@@ -899,7 +899,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         segmentQuery: SegmentGroupStructure? = nil,
         segmentSqlQuery: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSegmentEstimateResponse {
         let input = CreateSegmentEstimateRequest(
             domainName: domainName, 
@@ -912,7 +912,7 @@ public struct CustomerProfiles: AWSService {
     /// Triggers a job to export a segment to a specified destination.
     @Sendable
     @inlinable
-    public func createSegmentSnapshot(_ input: CreateSegmentSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSegmentSnapshotResponse {
+    public func createSegmentSnapshot(_ input: CreateSegmentSnapshotRequest, logger: Logger = .current) async throws -> CreateSegmentSnapshotResponse {
         try await self.client.execute(
             operation: "CreateSegmentSnapshot", 
             path: "/domains/{DomainName}/segments/{SegmentDefinitionName}/snapshots", 
@@ -940,7 +940,7 @@ public struct CustomerProfiles: AWSService {
         encryptionKey: String? = nil,
         roleArn: String? = nil,
         segmentDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSegmentSnapshotResponse {
         let input = CreateSegmentSnapshotRequest(
             dataFormat: dataFormat, 
@@ -956,7 +956,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates an Upload job to ingest data for segment imports. The metadata is created for the job with the provided field mapping and unique key.
     @Sendable
     @inlinable
-    public func createUploadJob(_ input: CreateUploadJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUploadJobResponse {
+    public func createUploadJob(_ input: CreateUploadJobRequest, logger: Logger = .current) async throws -> CreateUploadJobResponse {
         try await self.client.execute(
             operation: "CreateUploadJob", 
             path: "/domains/{DomainName}/upload-jobs", 
@@ -982,7 +982,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         fields: [String: ObjectTypeField],
         uniqueKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUploadJobResponse {
         let input = CreateUploadJobRequest(
             dataExpiry: dataExpiry, 
@@ -997,7 +997,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes an existing calculated attribute definition. Note that deleting a default calculated attribute is possible, however once deleted, you will be unable to undo that action and will need to recreate it on your own using the CreateCalculatedAttributeDefinition API if you want it back.
     @Sendable
     @inlinable
-    public func deleteCalculatedAttributeDefinition(_ input: DeleteCalculatedAttributeDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCalculatedAttributeDefinitionResponse {
+    public func deleteCalculatedAttributeDefinition(_ input: DeleteCalculatedAttributeDefinitionRequest, logger: Logger = .current) async throws -> DeleteCalculatedAttributeDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteCalculatedAttributeDefinition", 
             path: "/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}", 
@@ -1017,7 +1017,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteCalculatedAttributeDefinition(
         calculatedAttributeName: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCalculatedAttributeDefinitionResponse {
         let input = DeleteCalculatedAttributeDefinitionRequest(
             calculatedAttributeName: calculatedAttributeName, 
@@ -1029,7 +1029,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes a specific domain and all of its customer data, such as customer profile attributes and their related objects.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainResponse {
+    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = .current) async throws -> DeleteDomainResponse {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/domains/{DomainName}", 
@@ -1047,7 +1047,7 @@ public struct CustomerProfiles: AWSService {
     @inlinable
     public func deleteDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainResponse {
         let input = DeleteDomainRequest(
             domainName: domainName
@@ -1058,7 +1058,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes the layout used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.
     @Sendable
     @inlinable
-    public func deleteDomainLayout(_ input: DeleteDomainLayoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainLayoutResponse {
+    public func deleteDomainLayout(_ input: DeleteDomainLayoutRequest, logger: Logger = .current) async throws -> DeleteDomainLayoutResponse {
         try await self.client.execute(
             operation: "DeleteDomainLayout", 
             path: "/domains/{DomainName}/layouts/{LayoutDefinitionName}", 
@@ -1078,7 +1078,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteDomainLayout(
         domainName: String,
         layoutDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainLayoutResponse {
         let input = DeleteDomainLayoutRequest(
             domainName: domainName, 
@@ -1090,7 +1090,7 @@ public struct CustomerProfiles: AWSService {
     /// Delete a DomainObjectType for the given Domain and ObjectType name.
     @Sendable
     @inlinable
-    public func deleteDomainObjectType(_ input: DeleteDomainObjectTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainObjectTypeResponse {
+    public func deleteDomainObjectType(_ input: DeleteDomainObjectTypeRequest, logger: Logger = .current) async throws -> DeleteDomainObjectTypeResponse {
         try await self.client.execute(
             operation: "DeleteDomainObjectType", 
             path: "/domains/{DomainName}/domain-object-types/{ObjectTypeName}", 
@@ -1110,7 +1110,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteDomainObjectType(
         domainName: String,
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainObjectTypeResponse {
         let input = DeleteDomainObjectTypeRequest(
             domainName: domainName, 
@@ -1122,7 +1122,7 @@ public struct CustomerProfiles: AWSService {
     /// Disables and deletes the specified event stream.
     @Sendable
     @inlinable
-    public func deleteEventStream(_ input: DeleteEventStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventStreamResponse {
+    public func deleteEventStream(_ input: DeleteEventStreamRequest, logger: Logger = .current) async throws -> DeleteEventStreamResponse {
         try await self.client.execute(
             operation: "DeleteEventStream", 
             path: "/domains/{DomainName}/event-streams/{EventStreamName}", 
@@ -1142,7 +1142,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteEventStream(
         domainName: String,
         eventStreamName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventStreamResponse {
         let input = DeleteEventStreamRequest(
             domainName: domainName, 
@@ -1154,7 +1154,7 @@ public struct CustomerProfiles: AWSService {
     /// Disable and deletes the Event Trigger.  You cannot delete an Event Trigger with an active Integration associated.
     @Sendable
     @inlinable
-    public func deleteEventTrigger(_ input: DeleteEventTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventTriggerResponse {
+    public func deleteEventTrigger(_ input: DeleteEventTriggerRequest, logger: Logger = .current) async throws -> DeleteEventTriggerResponse {
         try await self.client.execute(
             operation: "DeleteEventTrigger", 
             path: "/domains/{DomainName}/event-triggers/{EventTriggerName}", 
@@ -1174,7 +1174,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteEventTrigger(
         domainName: String,
         eventTriggerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventTriggerResponse {
         let input = DeleteEventTriggerRequest(
             domainName: domainName, 
@@ -1186,7 +1186,7 @@ public struct CustomerProfiles: AWSService {
     /// Removes an integration from a specific domain.
     @Sendable
     @inlinable
-    public func deleteIntegration(_ input: DeleteIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntegrationResponse {
+    public func deleteIntegration(_ input: DeleteIntegrationRequest, logger: Logger = .current) async throws -> DeleteIntegrationResponse {
         try await self.client.execute(
             operation: "DeleteIntegration", 
             path: "/domains/{DomainName}/integrations/delete", 
@@ -1206,7 +1206,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteIntegration(
         domainName: String,
         uri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIntegrationResponse {
         let input = DeleteIntegrationRequest(
             domainName: domainName, 
@@ -1218,7 +1218,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes the standard customer profile and all data pertaining to the profile.
     @Sendable
     @inlinable
-    public func deleteProfile(_ input: DeleteProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProfileResponse {
+    public func deleteProfile(_ input: DeleteProfileRequest, logger: Logger = .current) async throws -> DeleteProfileResponse {
         try await self.client.execute(
             operation: "DeleteProfile", 
             path: "/domains/{DomainName}/profiles/delete", 
@@ -1238,7 +1238,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteProfile(
         domainName: String,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProfileResponse {
         let input = DeleteProfileRequest(
             domainName: domainName, 
@@ -1250,7 +1250,7 @@ public struct CustomerProfiles: AWSService {
     /// Removes a searchable key from a customer profile.
     @Sendable
     @inlinable
-    public func deleteProfileKey(_ input: DeleteProfileKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProfileKeyResponse {
+    public func deleteProfileKey(_ input: DeleteProfileKeyRequest, logger: Logger = .current) async throws -> DeleteProfileKeyResponse {
         try await self.client.execute(
             operation: "DeleteProfileKey", 
             path: "/domains/{DomainName}/profiles/keys/delete", 
@@ -1274,7 +1274,7 @@ public struct CustomerProfiles: AWSService {
         keyName: String,
         profileId: String,
         values: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProfileKeyResponse {
         let input = DeleteProfileKeyRequest(
             domainName: domainName, 
@@ -1288,7 +1288,7 @@ public struct CustomerProfiles: AWSService {
     /// Removes an object associated with a profile of a given ProfileObjectType.
     @Sendable
     @inlinable
-    public func deleteProfileObject(_ input: DeleteProfileObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProfileObjectResponse {
+    public func deleteProfileObject(_ input: DeleteProfileObjectRequest, logger: Logger = .current) async throws -> DeleteProfileObjectResponse {
         try await self.client.execute(
             operation: "DeleteProfileObject", 
             path: "/domains/{DomainName}/profiles/objects/delete", 
@@ -1312,7 +1312,7 @@ public struct CustomerProfiles: AWSService {
         objectTypeName: String,
         profileId: String,
         profileObjectUniqueKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProfileObjectResponse {
         let input = DeleteProfileObjectRequest(
             domainName: domainName, 
@@ -1326,7 +1326,7 @@ public struct CustomerProfiles: AWSService {
     /// Removes a ProfileObjectType from a specific domain as well as removes all the ProfileObjects of that type. It also disables integrations from this specific ProfileObjectType. In addition, it scrubs all of the fields of the standard profile that were populated from this ProfileObjectType.
     @Sendable
     @inlinable
-    public func deleteProfileObjectType(_ input: DeleteProfileObjectTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProfileObjectTypeResponse {
+    public func deleteProfileObjectType(_ input: DeleteProfileObjectTypeRequest, logger: Logger = .current) async throws -> DeleteProfileObjectTypeResponse {
         try await self.client.execute(
             operation: "DeleteProfileObjectType", 
             path: "/domains/{DomainName}/object-types/{ObjectTypeName}", 
@@ -1346,7 +1346,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteProfileObjectType(
         domainName: String,
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProfileObjectTypeResponse {
         let input = DeleteProfileObjectTypeRequest(
             domainName: domainName, 
@@ -1358,7 +1358,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes a recommender.
     @Sendable
     @inlinable
-    public func deleteRecommender(_ input: DeleteRecommenderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecommenderResponse {
+    public func deleteRecommender(_ input: DeleteRecommenderRequest, logger: Logger = .current) async throws -> DeleteRecommenderResponse {
         try await self.client.execute(
             operation: "DeleteRecommender", 
             path: "/domains/{DomainName}/recommenders/{RecommenderName}", 
@@ -1378,7 +1378,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteRecommender(
         domainName: String,
         recommenderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecommenderResponse {
         let input = DeleteRecommenderRequest(
             domainName: domainName, 
@@ -1390,7 +1390,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes a recommender filter from a domain.
     @Sendable
     @inlinable
-    public func deleteRecommenderFilter(_ input: DeleteRecommenderFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecommenderFilterResponse {
+    public func deleteRecommenderFilter(_ input: DeleteRecommenderFilterRequest, logger: Logger = .current) async throws -> DeleteRecommenderFilterResponse {
         try await self.client.execute(
             operation: "DeleteRecommenderFilter", 
             path: "/domains/{DomainName}/recommender-filters/{RecommenderFilterName}", 
@@ -1410,7 +1410,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteRecommenderFilter(
         domainName: String,
         recommenderFilterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecommenderFilterResponse {
         let input = DeleteRecommenderFilterRequest(
             domainName: domainName, 
@@ -1422,7 +1422,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes a recommender schema from a domain.
     @Sendable
     @inlinable
-    public func deleteRecommenderSchema(_ input: DeleteRecommenderSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecommenderSchemaResponse {
+    public func deleteRecommenderSchema(_ input: DeleteRecommenderSchemaRequest, logger: Logger = .current) async throws -> DeleteRecommenderSchemaResponse {
         try await self.client.execute(
             operation: "DeleteRecommenderSchema", 
             path: "/domains/{DomainName}/recommender-schemas/{RecommenderSchemaName}", 
@@ -1442,7 +1442,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteRecommenderSchema(
         domainName: String,
         recommenderSchemaName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecommenderSchemaResponse {
         let input = DeleteRecommenderSchemaRequest(
             domainName: domainName, 
@@ -1454,7 +1454,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes a segment definition from the domain.
     @Sendable
     @inlinable
-    public func deleteSegmentDefinition(_ input: DeleteSegmentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSegmentDefinitionResponse {
+    public func deleteSegmentDefinition(_ input: DeleteSegmentDefinitionRequest, logger: Logger = .current) async throws -> DeleteSegmentDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteSegmentDefinition", 
             path: "/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}", 
@@ -1474,7 +1474,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteSegmentDefinition(
         domainName: String,
         segmentDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSegmentDefinitionResponse {
         let input = DeleteSegmentDefinitionRequest(
             domainName: domainName, 
@@ -1486,7 +1486,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes a segment subscription for membership events. All active event notifications for this segment are stopped.
     @Sendable
     @inlinable
-    public func deleteSegmentSubscription(_ input: DeleteSegmentSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSegmentSubscriptionResponse {
+    public func deleteSegmentSubscription(_ input: DeleteSegmentSubscriptionRequest, logger: Logger = .current) async throws -> DeleteSegmentSubscriptionResponse {
         try await self.client.execute(
             operation: "DeleteSegmentSubscription", 
             path: "/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}/subscriptions", 
@@ -1506,7 +1506,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteSegmentSubscription(
         domainName: String,
         segmentDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSegmentSubscriptionResponse {
         let input = DeleteSegmentSubscriptionRequest(
             domainName: domainName, 
@@ -1518,7 +1518,7 @@ public struct CustomerProfiles: AWSService {
     /// Deletes the specified workflow and all its corresponding resources. This is an async process.
     @Sendable
     @inlinable
-    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkflowResponse {
+    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = .current) async throws -> DeleteWorkflowResponse {
         try await self.client.execute(
             operation: "DeleteWorkflow", 
             path: "/domains/{DomainName}/workflows/{WorkflowId}", 
@@ -1538,7 +1538,7 @@ public struct CustomerProfiles: AWSService {
     public func deleteWorkflow(
         domainName: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkflowResponse {
         let input = DeleteWorkflowRequest(
             domainName: domainName, 
@@ -1550,7 +1550,7 @@ public struct CustomerProfiles: AWSService {
     /// The process of detecting profile object type mapping by using given objects.
     @Sendable
     @inlinable
-    public func detectProfileObjectType(_ input: DetectProfileObjectTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectProfileObjectTypeResponse {
+    public func detectProfileObjectType(_ input: DetectProfileObjectTypeRequest, logger: Logger = .current) async throws -> DetectProfileObjectTypeResponse {
         try await self.client.execute(
             operation: "DetectProfileObjectType", 
             path: "/domains/{DomainName}/detect/object-types", 
@@ -1570,7 +1570,7 @@ public struct CustomerProfiles: AWSService {
     public func detectProfileObjectType(
         domainName: String,
         objects: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectProfileObjectTypeResponse {
         let input = DetectProfileObjectTypeRequest(
             domainName: domainName, 
@@ -1582,7 +1582,7 @@ public struct CustomerProfiles: AWSService {
     /// Disassociates the Amazon Kinesis data stream configured for segment membership events. All active segment subscriptions delivering events to this stream are eventually stopped.
     @Sendable
     @inlinable
-    public func disassociateStreamForSegments(_ input: DisassociateStreamForSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateStreamForSegmentsResponse {
+    public func disassociateStreamForSegments(_ input: DisassociateStreamForSegmentsRequest, logger: Logger = .current) async throws -> DisassociateStreamForSegmentsResponse {
         try await self.client.execute(
             operation: "DisassociateStreamForSegments", 
             path: "/domains/{DomainName}/segment-streams", 
@@ -1600,7 +1600,7 @@ public struct CustomerProfiles: AWSService {
     @inlinable
     public func disassociateStreamForSegments(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateStreamForSegmentsResponse {
         let input = DisassociateStreamForSegmentsRequest(
             domainName: domainName
@@ -1611,7 +1611,7 @@ public struct CustomerProfiles: AWSService {
     /// Tests the auto-merging settings of your Identity Resolution Job without merging your data. It randomly selects a sample of matching groups from the existing matching results, and applies the automerging settings that you provided. You can then view the number of profiles in the sample, the number of matches, and the number of profiles identified to be merged. This enables you to evaluate the accuracy of the attributes in your matching list.  You can't view which profiles are matched and would be merged.  We strongly recommend you use this API to do a dry run of the automerging process before running the Identity Resolution Job. Include at least two matching attributes. If your matching list includes too few attributes (such as only FirstName or only LastName), there may be a large number of matches. This increases the chances of erroneous merges.
     @Sendable
     @inlinable
-    public func getAutoMergingPreview(_ input: GetAutoMergingPreviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutoMergingPreviewResponse {
+    public func getAutoMergingPreview(_ input: GetAutoMergingPreviewRequest, logger: Logger = .current) async throws -> GetAutoMergingPreviewResponse {
         try await self.client.execute(
             operation: "GetAutoMergingPreview", 
             path: "/domains/{DomainName}/identity-resolution-jobs/auto-merging-preview", 
@@ -1635,7 +1635,7 @@ public struct CustomerProfiles: AWSService {
         consolidation: Consolidation,
         domainName: String,
         minAllowedConfidenceScoreForMerging: Double? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutoMergingPreviewResponse {
         let input = GetAutoMergingPreviewRequest(
             conflictResolution: conflictResolution, 
@@ -1649,7 +1649,7 @@ public struct CustomerProfiles: AWSService {
     /// Provides more information on a calculated attribute definition for Customer Profiles.
     @Sendable
     @inlinable
-    public func getCalculatedAttributeDefinition(_ input: GetCalculatedAttributeDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCalculatedAttributeDefinitionResponse {
+    public func getCalculatedAttributeDefinition(_ input: GetCalculatedAttributeDefinitionRequest, logger: Logger = .current) async throws -> GetCalculatedAttributeDefinitionResponse {
         try await self.client.execute(
             operation: "GetCalculatedAttributeDefinition", 
             path: "/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}", 
@@ -1669,7 +1669,7 @@ public struct CustomerProfiles: AWSService {
     public func getCalculatedAttributeDefinition(
         calculatedAttributeName: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCalculatedAttributeDefinitionResponse {
         let input = GetCalculatedAttributeDefinitionRequest(
             calculatedAttributeName: calculatedAttributeName, 
@@ -1681,7 +1681,7 @@ public struct CustomerProfiles: AWSService {
     /// Retrieve a calculated attribute for a customer profile.
     @Sendable
     @inlinable
-    public func getCalculatedAttributeForProfile(_ input: GetCalculatedAttributeForProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCalculatedAttributeForProfileResponse {
+    public func getCalculatedAttributeForProfile(_ input: GetCalculatedAttributeForProfileRequest, logger: Logger = .current) async throws -> GetCalculatedAttributeForProfileResponse {
         try await self.client.execute(
             operation: "GetCalculatedAttributeForProfile", 
             path: "/domains/{DomainName}/profile/{ProfileId}/calculated-attributes/{CalculatedAttributeName}", 
@@ -1703,7 +1703,7 @@ public struct CustomerProfiles: AWSService {
         calculatedAttributeName: String,
         domainName: String,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCalculatedAttributeForProfileResponse {
         let input = GetCalculatedAttributeForProfileRequest(
             calculatedAttributeName: calculatedAttributeName, 
@@ -1716,7 +1716,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns information about a specific domain.
     @Sendable
     @inlinable
-    public func getDomain(_ input: GetDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainResponse {
+    public func getDomain(_ input: GetDomainRequest, logger: Logger = .current) async throws -> GetDomainResponse {
         try await self.client.execute(
             operation: "GetDomain", 
             path: "/domains/{DomainName}", 
@@ -1734,7 +1734,7 @@ public struct CustomerProfiles: AWSService {
     @inlinable
     public func getDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainResponse {
         let input = GetDomainRequest(
             domainName: domainName
@@ -1745,7 +1745,7 @@ public struct CustomerProfiles: AWSService {
     /// Gets the layout to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.
     @Sendable
     @inlinable
-    public func getDomainLayout(_ input: GetDomainLayoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainLayoutResponse {
+    public func getDomainLayout(_ input: GetDomainLayoutRequest, logger: Logger = .current) async throws -> GetDomainLayoutResponse {
         try await self.client.execute(
             operation: "GetDomainLayout", 
             path: "/domains/{DomainName}/layouts/{LayoutDefinitionName}", 
@@ -1765,7 +1765,7 @@ public struct CustomerProfiles: AWSService {
     public func getDomainLayout(
         domainName: String,
         layoutDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainLayoutResponse {
         let input = GetDomainLayoutRequest(
             domainName: domainName, 
@@ -1777,7 +1777,7 @@ public struct CustomerProfiles: AWSService {
     /// Return a DomainObjectType for the input Domain and ObjectType names.
     @Sendable
     @inlinable
-    public func getDomainObjectType(_ input: GetDomainObjectTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainObjectTypeResponse {
+    public func getDomainObjectType(_ input: GetDomainObjectTypeRequest, logger: Logger = .current) async throws -> GetDomainObjectTypeResponse {
         try await self.client.execute(
             operation: "GetDomainObjectType", 
             path: "/domains/{DomainName}/domain-object-types/{ObjectTypeName}", 
@@ -1797,7 +1797,7 @@ public struct CustomerProfiles: AWSService {
     public func getDomainObjectType(
         domainName: String,
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainObjectTypeResponse {
         let input = GetDomainObjectTypeRequest(
             domainName: domainName, 
@@ -1809,7 +1809,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns information about the specified event stream in a specific domain.
     @Sendable
     @inlinable
-    public func getEventStream(_ input: GetEventStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventStreamResponse {
+    public func getEventStream(_ input: GetEventStreamRequest, logger: Logger = .current) async throws -> GetEventStreamResponse {
         try await self.client.execute(
             operation: "GetEventStream", 
             path: "/domains/{DomainName}/event-streams/{EventStreamName}", 
@@ -1829,7 +1829,7 @@ public struct CustomerProfiles: AWSService {
     public func getEventStream(
         domainName: String,
         eventStreamName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventStreamResponse {
         let input = GetEventStreamRequest(
             domainName: domainName, 
@@ -1841,7 +1841,7 @@ public struct CustomerProfiles: AWSService {
     /// Get a specific Event Trigger from the domain.
     @Sendable
     @inlinable
-    public func getEventTrigger(_ input: GetEventTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventTriggerResponse {
+    public func getEventTrigger(_ input: GetEventTriggerRequest, logger: Logger = .current) async throws -> GetEventTriggerResponse {
         try await self.client.execute(
             operation: "GetEventTrigger", 
             path: "/domains/{DomainName}/event-triggers/{EventTriggerName}", 
@@ -1861,7 +1861,7 @@ public struct CustomerProfiles: AWSService {
     public func getEventTrigger(
         domainName: String,
         eventTriggerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventTriggerResponse {
         let input = GetEventTriggerRequest(
             domainName: domainName, 
@@ -1873,7 +1873,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns information about an Identity Resolution Job in a specific domain.  Identity Resolution Jobs are set up using the Amazon Connect admin console. For more information, see Use Identity Resolution to consolidate similar profiles.
     @Sendable
     @inlinable
-    public func getIdentityResolutionJob(_ input: GetIdentityResolutionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityResolutionJobResponse {
+    public func getIdentityResolutionJob(_ input: GetIdentityResolutionJobRequest, logger: Logger = .current) async throws -> GetIdentityResolutionJobResponse {
         try await self.client.execute(
             operation: "GetIdentityResolutionJob", 
             path: "/domains/{DomainName}/identity-resolution-jobs/{JobId}", 
@@ -1893,7 +1893,7 @@ public struct CustomerProfiles: AWSService {
     public func getIdentityResolutionJob(
         domainName: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityResolutionJobResponse {
         let input = GetIdentityResolutionJobRequest(
             domainName: domainName, 
@@ -1905,7 +1905,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns an integration for a domain.
     @Sendable
     @inlinable
-    public func getIntegration(_ input: GetIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntegrationResponse {
+    public func getIntegration(_ input: GetIntegrationRequest, logger: Logger = .current) async throws -> GetIntegrationResponse {
         try await self.client.execute(
             operation: "GetIntegration", 
             path: "/domains/{DomainName}/integrations", 
@@ -1925,7 +1925,7 @@ public struct CustomerProfiles: AWSService {
     public func getIntegration(
         domainName: String,
         uri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntegrationResponse {
         let input = GetIntegrationRequest(
             domainName: domainName, 
@@ -1942,7 +1942,7 @@ public struct CustomerProfiles: AWSService {
     /// S3.  Amazon Connect uses the following profile attributes to identify matches:   PhoneNumber   HomePhoneNumber   BusinessPhoneNumber   MobilePhoneNumber   EmailAddress   PersonalEmailAddress   BusinessEmailAddress   FullName   For example, two or more profiles—with spelling mistakes such as John Doe and Jhn Doe, or different casing email addresses such as JOHN_DOE@ANYCOMPANY.COM and johndoe@anycompany.com, or different phone number formats such as 555-010-0000 and +1-555-010-0000—can be detected as belonging to the same customer John Doe and merged into a unified profile.
     @Sendable
     @inlinable
-    public func getMatches(_ input: GetMatchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMatchesResponse {
+    public func getMatches(_ input: GetMatchesRequest, logger: Logger = .current) async throws -> GetMatchesResponse {
         try await self.client.execute(
             operation: "GetMatches", 
             path: "/domains/{DomainName}/matches", 
@@ -1969,7 +1969,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMatchesResponse {
         let input = GetMatchesRequest(
             domainName: domainName, 
@@ -1982,7 +1982,7 @@ public struct CustomerProfiles: AWSService {
     /// The GetObjectTypeAttributeValues API delivers statistical insights about attributes within a specific object type, but is exclusively available for domains with data store enabled. This API performs daily calculations to provide statistical information about your attribute values, helping you understand patterns and trends in your data. The statistical calculations are performed once per day, providing a consistent snapshot of your attribute data characteristics.  You'll receive null values in two scenarios:  During the first period after enabling data vault (unless a calculation cycle occurs, which happens once daily). For attributes that don't contain numeric values.
     @Sendable
     @inlinable
-    public func getObjectTypeAttributeStatistics(_ input: GetObjectTypeAttributeStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectTypeAttributeStatisticsResponse {
+    public func getObjectTypeAttributeStatistics(_ input: GetObjectTypeAttributeStatisticsRequest, logger: Logger = .current) async throws -> GetObjectTypeAttributeStatisticsResponse {
         try await self.client.execute(
             operation: "GetObjectTypeAttributeStatistics", 
             path: "/domains/{DomainName}/object-types/{ObjectTypeName}/attributes/{AttributeName}/statistics", 
@@ -2004,7 +2004,7 @@ public struct CustomerProfiles: AWSService {
         attributeName: String,
         domainName: String,
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectTypeAttributeStatisticsResponse {
         let input = GetObjectTypeAttributeStatisticsRequest(
             attributeName: attributeName, 
@@ -2017,7 +2017,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a history record for a specific profile, for a specific domain.
     @Sendable
     @inlinable
-    public func getProfileHistoryRecord(_ input: GetProfileHistoryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileHistoryRecordResponse {
+    public func getProfileHistoryRecord(_ input: GetProfileHistoryRecordRequest, logger: Logger = .current) async throws -> GetProfileHistoryRecordResponse {
         try await self.client.execute(
             operation: "GetProfileHistoryRecord", 
             path: "/domains/{DomainName}/profiles/{ProfileId}/history-records/{Id}", 
@@ -2039,7 +2039,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         id: String,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileHistoryRecordResponse {
         let input = GetProfileHistoryRecordRequest(
             domainName: domainName, 
@@ -2052,7 +2052,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns the object types for a specific domain.
     @Sendable
     @inlinable
-    public func getProfileObjectType(_ input: GetProfileObjectTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileObjectTypeResponse {
+    public func getProfileObjectType(_ input: GetProfileObjectTypeRequest, logger: Logger = .current) async throws -> GetProfileObjectTypeResponse {
         try await self.client.execute(
             operation: "GetProfileObjectType", 
             path: "/domains/{DomainName}/object-types/{ObjectTypeName}", 
@@ -2072,7 +2072,7 @@ public struct CustomerProfiles: AWSService {
     public func getProfileObjectType(
         domainName: String,
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileObjectTypeResponse {
         let input = GetProfileObjectTypeRequest(
             domainName: domainName, 
@@ -2084,7 +2084,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns the template information for a specific object type. A template is a predefined ProfileObjectType, such as “Salesforce-Account” or “Salesforce-Contact.” When a user sends a ProfileObject, using the PutProfileObject API, with an ObjectTypeName that matches one of the TemplateIds, it uses the mappings from the template.
     @Sendable
     @inlinable
-    public func getProfileObjectTypeTemplate(_ input: GetProfileObjectTypeTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileObjectTypeTemplateResponse {
+    public func getProfileObjectTypeTemplate(_ input: GetProfileObjectTypeTemplateRequest, logger: Logger = .current) async throws -> GetProfileObjectTypeTemplateResponse {
         try await self.client.execute(
             operation: "GetProfileObjectTypeTemplate", 
             path: "/templates/{TemplateId}", 
@@ -2102,7 +2102,7 @@ public struct CustomerProfiles: AWSService {
     @inlinable
     public func getProfileObjectTypeTemplate(
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileObjectTypeTemplateResponse {
         let input = GetProfileObjectTypeTemplateRequest(
             templateId: templateId
@@ -2113,7 +2113,7 @@ public struct CustomerProfiles: AWSService {
     /// Fetches the recommendations for a profile in the input Customer Profiles domain. Fetches all the profile recommendations
     @Sendable
     @inlinable
-    public func getProfileRecommendations(_ input: GetProfileRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileRecommendationsResponse {
+    public func getProfileRecommendations(_ input: GetProfileRecommendationsRequest, logger: Logger = .current) async throws -> GetProfileRecommendationsResponse {
         try await self.client.execute(
             operation: "GetProfileRecommendations", 
             path: "/domains/{DomainName}/profiles/{ProfileId}/recommendations", 
@@ -2149,7 +2149,7 @@ public struct CustomerProfiles: AWSService {
         recommenderFilters: [RecommenderFilter]? = nil,
         recommenderName: String,
         recommenderPromotionalFilters: [RecommenderPromotionalFilter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProfileRecommendationsResponse {
         let input = GetProfileRecommendationsRequest(
             candidateIds: candidateIds, 
@@ -2169,7 +2169,7 @@ public struct CustomerProfiles: AWSService {
     /// Retrieves a recommender.
     @Sendable
     @inlinable
-    public func getRecommender(_ input: GetRecommenderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommenderResponse {
+    public func getRecommender(_ input: GetRecommenderRequest, logger: Logger = .current) async throws -> GetRecommenderResponse {
         try await self.client.execute(
             operation: "GetRecommender", 
             path: "/domains/{DomainName}/recommenders/{RecommenderName}", 
@@ -2191,7 +2191,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         recommenderName: String,
         trainingMetricsCount: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommenderResponse {
         let input = GetRecommenderRequest(
             domainName: domainName, 
@@ -2204,7 +2204,7 @@ public struct CustomerProfiles: AWSService {
     /// Retrieves information about a specific recommender filter in a domain.
     @Sendable
     @inlinable
-    public func getRecommenderFilter(_ input: GetRecommenderFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommenderFilterResponse {
+    public func getRecommenderFilter(_ input: GetRecommenderFilterRequest, logger: Logger = .current) async throws -> GetRecommenderFilterResponse {
         try await self.client.execute(
             operation: "GetRecommenderFilter", 
             path: "/domains/{DomainName}/recommender-filters/{RecommenderFilterName}", 
@@ -2224,7 +2224,7 @@ public struct CustomerProfiles: AWSService {
     public func getRecommenderFilter(
         domainName: String,
         recommenderFilterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommenderFilterResponse {
         let input = GetRecommenderFilterRequest(
             domainName: domainName, 
@@ -2236,7 +2236,7 @@ public struct CustomerProfiles: AWSService {
     /// Retrieves information about a specific recommender schema in a domain.
     @Sendable
     @inlinable
-    public func getRecommenderSchema(_ input: GetRecommenderSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommenderSchemaResponse {
+    public func getRecommenderSchema(_ input: GetRecommenderSchemaRequest, logger: Logger = .current) async throws -> GetRecommenderSchemaResponse {
         try await self.client.execute(
             operation: "GetRecommenderSchema", 
             path: "/domains/{DomainName}/recommender-schemas/{RecommenderSchemaName}", 
@@ -2256,7 +2256,7 @@ public struct CustomerProfiles: AWSService {
     public func getRecommenderSchema(
         domainName: String,
         recommenderSchemaName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommenderSchemaResponse {
         let input = GetRecommenderSchemaRequest(
             domainName: domainName, 
@@ -2268,7 +2268,7 @@ public struct CustomerProfiles: AWSService {
     /// Gets a segment definition from the domain.
     @Sendable
     @inlinable
-    public func getSegmentDefinition(_ input: GetSegmentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentDefinitionResponse {
+    public func getSegmentDefinition(_ input: GetSegmentDefinitionRequest, logger: Logger = .current) async throws -> GetSegmentDefinitionResponse {
         try await self.client.execute(
             operation: "GetSegmentDefinition", 
             path: "/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}", 
@@ -2288,7 +2288,7 @@ public struct CustomerProfiles: AWSService {
     public func getSegmentDefinition(
         domainName: String,
         segmentDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentDefinitionResponse {
         let input = GetSegmentDefinitionRequest(
             domainName: domainName, 
@@ -2300,7 +2300,7 @@ public struct CustomerProfiles: AWSService {
     /// Gets the result of a segment estimate query.
     @Sendable
     @inlinable
-    public func getSegmentEstimate(_ input: GetSegmentEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentEstimateResponse {
+    public func getSegmentEstimate(_ input: GetSegmentEstimateRequest, logger: Logger = .current) async throws -> GetSegmentEstimateResponse {
         try await self.client.execute(
             operation: "GetSegmentEstimate", 
             path: "/domains/{DomainName}/segment-estimates/{EstimateId}", 
@@ -2320,7 +2320,7 @@ public struct CustomerProfiles: AWSService {
     public func getSegmentEstimate(
         domainName: String,
         estimateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentEstimateResponse {
         let input = GetSegmentEstimateRequest(
             domainName: domainName, 
@@ -2332,7 +2332,7 @@ public struct CustomerProfiles: AWSService {
     /// Determines if the given profiles are within a segment.
     @Sendable
     @inlinable
-    public func getSegmentMembership(_ input: GetSegmentMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentMembershipResponse {
+    public func getSegmentMembership(_ input: GetSegmentMembershipRequest, logger: Logger = .current) async throws -> GetSegmentMembershipResponse {
         try await self.client.execute(
             operation: "GetSegmentMembership", 
             path: "/domains/{DomainName}/segments/{SegmentDefinitionName}/membership", 
@@ -2354,7 +2354,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         profileIds: [String],
         segmentDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentMembershipResponse {
         let input = GetSegmentMembershipRequest(
             domainName: domainName, 
@@ -2367,7 +2367,7 @@ public struct CustomerProfiles: AWSService {
     /// Retrieve the latest status of a segment snapshot.
     @Sendable
     @inlinable
-    public func getSegmentSnapshot(_ input: GetSegmentSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentSnapshotResponse {
+    public func getSegmentSnapshot(_ input: GetSegmentSnapshotRequest, logger: Logger = .current) async throws -> GetSegmentSnapshotResponse {
         try await self.client.execute(
             operation: "GetSegmentSnapshot", 
             path: "/domains/{DomainName}/segments/{SegmentDefinitionName}/snapshots/{SnapshotId}", 
@@ -2389,7 +2389,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         segmentDefinitionName: String,
         snapshotId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentSnapshotResponse {
         let input = GetSegmentSnapshotRequest(
             domainName: domainName, 
@@ -2402,7 +2402,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns the current subscription configuration, execution schedule, and status for segment membership events.
     @Sendable
     @inlinable
-    public func getSegmentSubscription(_ input: GetSegmentSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentSubscriptionResponse {
+    public func getSegmentSubscription(_ input: GetSegmentSubscriptionRequest, logger: Logger = .current) async throws -> GetSegmentSubscriptionResponse {
         try await self.client.execute(
             operation: "GetSegmentSubscription", 
             path: "/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}/subscriptions", 
@@ -2422,7 +2422,7 @@ public struct CustomerProfiles: AWSService {
     public func getSegmentSubscription(
         domainName: String,
         segmentDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentSubscriptionResponse {
         let input = GetSegmentSubscriptionRequest(
             domainName: domainName, 
@@ -2434,7 +2434,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a set of profiles that belong to the same matching group using the matchId or profileId. You can also specify the type of matching that you want for finding similar profiles using either RULE_BASED_MATCHING or ML_BASED_MATCHING.
     @Sendable
     @inlinable
-    public func getSimilarProfiles(_ input: GetSimilarProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSimilarProfilesResponse {
+    public func getSimilarProfiles(_ input: GetSimilarProfilesRequest, logger: Logger = .current) async throws -> GetSimilarProfilesResponse {
         try await self.client.execute(
             operation: "GetSimilarProfiles", 
             path: "/domains/{DomainName}/matches", 
@@ -2462,7 +2462,7 @@ public struct CustomerProfiles: AWSService {
         nextToken: String? = nil,
         searchKey: String,
         searchValue: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSimilarProfilesResponse {
         let input = GetSimilarProfilesRequest(
             domainName: domainName, 
@@ -2478,7 +2478,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns information about the segment membership event stream configured for a specific domain, including the stream state and associated segments.
     @Sendable
     @inlinable
-    public func getStreamForSegments(_ input: GetStreamForSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStreamForSegmentsResponse {
+    public func getStreamForSegments(_ input: GetStreamForSegmentsRequest, logger: Logger = .current) async throws -> GetStreamForSegmentsResponse {
         try await self.client.execute(
             operation: "GetStreamForSegments", 
             path: "/domains/{DomainName}/segment-streams", 
@@ -2496,7 +2496,7 @@ public struct CustomerProfiles: AWSService {
     @inlinable
     public func getStreamForSegments(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStreamForSegmentsResponse {
         let input = GetStreamForSegmentsRequest(
             domainName: domainName
@@ -2507,7 +2507,7 @@ public struct CustomerProfiles: AWSService {
     /// This API retrieves the details of a specific upload job.
     @Sendable
     @inlinable
-    public func getUploadJob(_ input: GetUploadJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUploadJobResponse {
+    public func getUploadJob(_ input: GetUploadJobRequest, logger: Logger = .current) async throws -> GetUploadJobResponse {
         try await self.client.execute(
             operation: "GetUploadJob", 
             path: "/domains/{DomainName}/upload-jobs/{JobId}", 
@@ -2527,7 +2527,7 @@ public struct CustomerProfiles: AWSService {
     public func getUploadJob(
         domainName: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUploadJobResponse {
         let input = GetUploadJobRequest(
             domainName: domainName, 
@@ -2539,7 +2539,7 @@ public struct CustomerProfiles: AWSService {
     /// This API retrieves the pre-signed URL and client token for uploading the file associated with the upload job.
     @Sendable
     @inlinable
-    public func getUploadJobPath(_ input: GetUploadJobPathRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUploadJobPathResponse {
+    public func getUploadJobPath(_ input: GetUploadJobPathRequest, logger: Logger = .current) async throws -> GetUploadJobPathResponse {
         try await self.client.execute(
             operation: "GetUploadJobPath", 
             path: "/domains/{DomainName}/upload-jobs/{JobId}/path", 
@@ -2559,7 +2559,7 @@ public struct CustomerProfiles: AWSService {
     public func getUploadJobPath(
         domainName: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUploadJobPathResponse {
         let input = GetUploadJobPathRequest(
             domainName: domainName, 
@@ -2571,7 +2571,7 @@ public struct CustomerProfiles: AWSService {
     /// Get details of specified workflow.
     @Sendable
     @inlinable
-    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowResponse {
+    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = .current) async throws -> GetWorkflowResponse {
         try await self.client.execute(
             operation: "GetWorkflow", 
             path: "/domains/{DomainName}/workflows/{WorkflowId}", 
@@ -2591,7 +2591,7 @@ public struct CustomerProfiles: AWSService {
     public func getWorkflow(
         domainName: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowResponse {
         let input = GetWorkflowRequest(
             domainName: domainName, 
@@ -2603,7 +2603,7 @@ public struct CustomerProfiles: AWSService {
     /// Get granular list of steps in workflow.
     @Sendable
     @inlinable
-    public func getWorkflowSteps(_ input: GetWorkflowStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowStepsResponse {
+    public func getWorkflowSteps(_ input: GetWorkflowStepsRequest, logger: Logger = .current) async throws -> GetWorkflowStepsResponse {
         try await self.client.execute(
             operation: "GetWorkflowSteps", 
             path: "/domains/{DomainName}/workflows/{WorkflowId}/steps", 
@@ -2627,7 +2627,7 @@ public struct CustomerProfiles: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowStepsResponse {
         let input = GetWorkflowStepsRequest(
             domainName: domainName, 
@@ -2641,7 +2641,7 @@ public struct CustomerProfiles: AWSService {
     /// Lists all of the integrations associated to a specific URI in the AWS account.
     @Sendable
     @inlinable
-    public func listAccountIntegrations(_ input: ListAccountIntegrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountIntegrationsResponse {
+    public func listAccountIntegrations(_ input: ListAccountIntegrationsRequest, logger: Logger = .current) async throws -> ListAccountIntegrationsResponse {
         try await self.client.execute(
             operation: "ListAccountIntegrations", 
             path: "/integrations", 
@@ -2665,7 +2665,7 @@ public struct CustomerProfiles: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         uri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountIntegrationsResponse {
         let input = ListAccountIntegrationsRequest(
             includeHidden: includeHidden, 
@@ -2679,7 +2679,7 @@ public struct CustomerProfiles: AWSService {
     /// Lists calculated attribute definitions for Customer Profiles
     @Sendable
     @inlinable
-    public func listCalculatedAttributeDefinitions(_ input: ListCalculatedAttributeDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCalculatedAttributeDefinitionsResponse {
+    public func listCalculatedAttributeDefinitions(_ input: ListCalculatedAttributeDefinitionsRequest, logger: Logger = .current) async throws -> ListCalculatedAttributeDefinitionsResponse {
         try await self.client.execute(
             operation: "ListCalculatedAttributeDefinitions", 
             path: "/domains/{DomainName}/calculated-attributes", 
@@ -2701,7 +2701,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCalculatedAttributeDefinitionsResponse {
         let input = ListCalculatedAttributeDefinitionsRequest(
             domainName: domainName, 
@@ -2714,7 +2714,7 @@ public struct CustomerProfiles: AWSService {
     /// Retrieve a list of calculated attributes for a customer profile.
     @Sendable
     @inlinable
-    public func listCalculatedAttributesForProfile(_ input: ListCalculatedAttributesForProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCalculatedAttributesForProfileResponse {
+    public func listCalculatedAttributesForProfile(_ input: ListCalculatedAttributesForProfileRequest, logger: Logger = .current) async throws -> ListCalculatedAttributesForProfileResponse {
         try await self.client.execute(
             operation: "ListCalculatedAttributesForProfile", 
             path: "/domains/{DomainName}/profile/{ProfileId}/calculated-attributes", 
@@ -2738,7 +2738,7 @@ public struct CustomerProfiles: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCalculatedAttributesForProfileResponse {
         let input = ListCalculatedAttributesForProfileRequest(
             domainName: domainName, 
@@ -2752,7 +2752,7 @@ public struct CustomerProfiles: AWSService {
     /// Lists the existing layouts that can be used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.
     @Sendable
     @inlinable
-    public func listDomainLayouts(_ input: ListDomainLayoutsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainLayoutsResponse {
+    public func listDomainLayouts(_ input: ListDomainLayoutsRequest, logger: Logger = .current) async throws -> ListDomainLayoutsResponse {
         try await self.client.execute(
             operation: "ListDomainLayouts", 
             path: "/domains/{DomainName}/layouts", 
@@ -2774,7 +2774,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainLayoutsResponse {
         let input = ListDomainLayoutsRequest(
             domainName: domainName, 
@@ -2787,7 +2787,7 @@ public struct CustomerProfiles: AWSService {
     /// List all DomainObjectType(s) in a Customer Profiles domain.
     @Sendable
     @inlinable
-    public func listDomainObjectTypes(_ input: ListDomainObjectTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainObjectTypesResponse {
+    public func listDomainObjectTypes(_ input: ListDomainObjectTypesRequest, logger: Logger = .current) async throws -> ListDomainObjectTypesResponse {
         try await self.client.execute(
             operation: "ListDomainObjectTypes", 
             path: "/domains/{DomainName}/domain-object-types", 
@@ -2809,7 +2809,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainObjectTypesResponse {
         let input = ListDomainObjectTypesRequest(
             domainName: domainName, 
@@ -2822,7 +2822,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a list of all the domains for an AWS account that have been created.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsResponse {
+    public func listDomains(_ input: ListDomainsRequest, logger: Logger = .current) async throws -> ListDomainsResponse {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/domains", 
@@ -2842,7 +2842,7 @@ public struct CustomerProfiles: AWSService {
     public func listDomains(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsResponse {
         let input = ListDomainsRequest(
             maxResults: maxResults, 
@@ -2854,7 +2854,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a list of all the event streams in a specific domain.
     @Sendable
     @inlinable
-    public func listEventStreams(_ input: ListEventStreamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventStreamsResponse {
+    public func listEventStreams(_ input: ListEventStreamsRequest, logger: Logger = .current) async throws -> ListEventStreamsResponse {
         try await self.client.execute(
             operation: "ListEventStreams", 
             path: "/domains/{DomainName}/event-streams", 
@@ -2876,7 +2876,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventStreamsResponse {
         let input = ListEventStreamsRequest(
             domainName: domainName, 
@@ -2889,7 +2889,7 @@ public struct CustomerProfiles: AWSService {
     /// List all Event Triggers under a domain.
     @Sendable
     @inlinable
-    public func listEventTriggers(_ input: ListEventTriggersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventTriggersResponse {
+    public func listEventTriggers(_ input: ListEventTriggersRequest, logger: Logger = .current) async throws -> ListEventTriggersResponse {
         try await self.client.execute(
             operation: "ListEventTriggers", 
             path: "/domains/{DomainName}/event-triggers", 
@@ -2911,7 +2911,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventTriggersResponse {
         let input = ListEventTriggersRequest(
             domainName: domainName, 
@@ -2924,7 +2924,7 @@ public struct CustomerProfiles: AWSService {
     /// Lists all of the Identity Resolution Jobs in your domain. The response sorts the list by JobStartTime.
     @Sendable
     @inlinable
-    public func listIdentityResolutionJobs(_ input: ListIdentityResolutionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentityResolutionJobsResponse {
+    public func listIdentityResolutionJobs(_ input: ListIdentityResolutionJobsRequest, logger: Logger = .current) async throws -> ListIdentityResolutionJobsResponse {
         try await self.client.execute(
             operation: "ListIdentityResolutionJobs", 
             path: "/domains/{DomainName}/identity-resolution-jobs", 
@@ -2946,7 +2946,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentityResolutionJobsResponse {
         let input = ListIdentityResolutionJobsRequest(
             domainName: domainName, 
@@ -2959,7 +2959,7 @@ public struct CustomerProfiles: AWSService {
     /// Lists all of the integrations in your domain.
     @Sendable
     @inlinable
-    public func listIntegrations(_ input: ListIntegrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntegrationsResponse {
+    public func listIntegrations(_ input: ListIntegrationsRequest, logger: Logger = .current) async throws -> ListIntegrationsResponse {
         try await self.client.execute(
             operation: "ListIntegrations", 
             path: "/domains/{DomainName}/integrations", 
@@ -2983,7 +2983,7 @@ public struct CustomerProfiles: AWSService {
         includeHidden: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntegrationsResponse {
         let input = ListIntegrationsRequest(
             domainName: domainName, 
@@ -2997,7 +2997,7 @@ public struct CustomerProfiles: AWSService {
     /// The ListObjectTypeAttributeValues API provides access to the most recent distinct values for any specified attribute, making it valuable for real-time data validation and consistency checks within your object types. This API works across domain, supporting both custom and standard object types. The API accepts the object type name, attribute name, and domain name as input parameters and returns values up to the storage limit of approximately 350KB.
     @Sendable
     @inlinable
-    public func listObjectTypeAttributeValues(_ input: ListObjectTypeAttributeValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectTypeAttributeValuesResponse {
+    public func listObjectTypeAttributeValues(_ input: ListObjectTypeAttributeValuesRequest, logger: Logger = .current) async throws -> ListObjectTypeAttributeValuesResponse {
         try await self.client.execute(
             operation: "ListObjectTypeAttributeValues", 
             path: "/domains/{DomainName}/object-types/{ObjectTypeName}/attributes/{AttributeName}/values", 
@@ -3023,7 +3023,7 @@ public struct CustomerProfiles: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectTypeAttributeValuesResponse {
         let input = ListObjectTypeAttributeValuesRequest(
             attributeName: attributeName, 
@@ -3038,7 +3038,7 @@ public struct CustomerProfiles: AWSService {
     /// Fetch the possible attribute values given the attribute name.
     @Sendable
     @inlinable
-    public func listObjectTypeAttributes(_ input: ListObjectTypeAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObjectTypeAttributesResponse {
+    public func listObjectTypeAttributes(_ input: ListObjectTypeAttributesRequest, logger: Logger = .current) async throws -> ListObjectTypeAttributesResponse {
         try await self.client.execute(
             operation: "ListObjectTypeAttributes", 
             path: "/domains/{DomainName}/object-types/{ObjectTypeName}/attributes", 
@@ -3062,7 +3062,7 @@ public struct CustomerProfiles: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObjectTypeAttributesResponse {
         let input = ListObjectTypeAttributesRequest(
             domainName: domainName, 
@@ -3076,7 +3076,7 @@ public struct CustomerProfiles: AWSService {
     /// Fetch the possible attribute values given the attribute name.
     @Sendable
     @inlinable
-    public func listProfileAttributeValues(_ input: ProfileAttributeValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ProfileAttributeValuesResponse {
+    public func listProfileAttributeValues(_ input: ProfileAttributeValuesRequest, logger: Logger = .current) async throws -> ProfileAttributeValuesResponse {
         try await self.client.execute(
             operation: "ListProfileAttributeValues", 
             path: "/domains/{DomainName}/profile-attributes/{AttributeName}/values", 
@@ -3096,7 +3096,7 @@ public struct CustomerProfiles: AWSService {
     public func listProfileAttributeValues(
         attributeName: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ProfileAttributeValuesResponse {
         let input = ProfileAttributeValuesRequest(
             attributeName: attributeName, 
@@ -3108,7 +3108,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a list of history records for a specific profile, for a specific domain.
     @Sendable
     @inlinable
-    public func listProfileHistoryRecords(_ input: ListProfileHistoryRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfileHistoryRecordsResponse {
+    public func listProfileHistoryRecords(_ input: ListProfileHistoryRecordsRequest, logger: Logger = .current) async throws -> ListProfileHistoryRecordsResponse {
         try await self.client.execute(
             operation: "ListProfileHistoryRecords", 
             path: "/domains/{DomainName}/profiles/history-records", 
@@ -3138,7 +3138,7 @@ public struct CustomerProfiles: AWSService {
         objectTypeName: String? = nil,
         performedBy: String? = nil,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfileHistoryRecordsResponse {
         let input = ListProfileHistoryRecordsRequest(
             actionType: actionType, 
@@ -3155,7 +3155,7 @@ public struct CustomerProfiles: AWSService {
     /// Lists all of the template information for object types.
     @Sendable
     @inlinable
-    public func listProfileObjectTypeTemplates(_ input: ListProfileObjectTypeTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfileObjectTypeTemplatesResponse {
+    public func listProfileObjectTypeTemplates(_ input: ListProfileObjectTypeTemplatesRequest, logger: Logger = .current) async throws -> ListProfileObjectTypeTemplatesResponse {
         try await self.client.execute(
             operation: "ListProfileObjectTypeTemplates", 
             path: "/templates", 
@@ -3175,7 +3175,7 @@ public struct CustomerProfiles: AWSService {
     public func listProfileObjectTypeTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfileObjectTypeTemplatesResponse {
         let input = ListProfileObjectTypeTemplatesRequest(
             maxResults: maxResults, 
@@ -3187,7 +3187,7 @@ public struct CustomerProfiles: AWSService {
     /// Lists all of the templates available within the service.
     @Sendable
     @inlinable
-    public func listProfileObjectTypes(_ input: ListProfileObjectTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfileObjectTypesResponse {
+    public func listProfileObjectTypes(_ input: ListProfileObjectTypesRequest, logger: Logger = .current) async throws -> ListProfileObjectTypesResponse {
         try await self.client.execute(
             operation: "ListProfileObjectTypes", 
             path: "/domains/{DomainName}/object-types", 
@@ -3209,7 +3209,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfileObjectTypesResponse {
         let input = ListProfileObjectTypesRequest(
             domainName: domainName, 
@@ -3222,7 +3222,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a list of objects associated with a profile of a given ProfileObjectType.
     @Sendable
     @inlinable
-    public func listProfileObjects(_ input: ListProfileObjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfileObjectsResponse {
+    public func listProfileObjects(_ input: ListProfileObjectsRequest, logger: Logger = .current) async throws -> ListProfileObjectsResponse {
         try await self.client.execute(
             operation: "ListProfileObjects", 
             path: "/domains/{DomainName}/profiles/objects", 
@@ -3250,7 +3250,7 @@ public struct CustomerProfiles: AWSService {
         objectFilter: ObjectFilter? = nil,
         objectTypeName: String,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfileObjectsResponse {
         let input = ListProfileObjectsRequest(
             domainName: domainName, 
@@ -3266,7 +3266,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a list of recommender filters in the specified domain.
     @Sendable
     @inlinable
-    public func listRecommenderFilters(_ input: ListRecommenderFiltersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommenderFiltersResponse {
+    public func listRecommenderFilters(_ input: ListRecommenderFiltersRequest, logger: Logger = .current) async throws -> ListRecommenderFiltersResponse {
         try await self.client.execute(
             operation: "ListRecommenderFilters", 
             path: "/domains/{DomainName}/recommender-filters", 
@@ -3288,7 +3288,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommenderFiltersResponse {
         let input = ListRecommenderFiltersRequest(
             domainName: domainName, 
@@ -3301,7 +3301,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a list of available recommender recipes that can be used to create recommenders.
     @Sendable
     @inlinable
-    public func listRecommenderRecipes(_ input: ListRecommenderRecipesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommenderRecipesResponse {
+    public func listRecommenderRecipes(_ input: ListRecommenderRecipesRequest, logger: Logger = .current) async throws -> ListRecommenderRecipesResponse {
         try await self.client.execute(
             operation: "ListRecommenderRecipes", 
             path: "/recommender-recipes", 
@@ -3321,7 +3321,7 @@ public struct CustomerProfiles: AWSService {
     public func listRecommenderRecipes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommenderRecipesResponse {
         let input = ListRecommenderRecipesRequest(
             maxResults: maxResults, 
@@ -3333,7 +3333,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a list of recommender schemas in the specified domain.
     @Sendable
     @inlinable
-    public func listRecommenderSchemas(_ input: ListRecommenderSchemasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommenderSchemasResponse {
+    public func listRecommenderSchemas(_ input: ListRecommenderSchemasRequest, logger: Logger = .current) async throws -> ListRecommenderSchemasResponse {
         try await self.client.execute(
             operation: "ListRecommenderSchemas", 
             path: "/domains/{DomainName}/recommender-schemas", 
@@ -3355,7 +3355,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommenderSchemasResponse {
         let input = ListRecommenderSchemasRequest(
             domainName: domainName, 
@@ -3368,7 +3368,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a list of recommenders in the specified domain.
     @Sendable
     @inlinable
-    public func listRecommenders(_ input: ListRecommendersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendersResponse {
+    public func listRecommenders(_ input: ListRecommendersRequest, logger: Logger = .current) async throws -> ListRecommendersResponse {
         try await self.client.execute(
             operation: "ListRecommenders", 
             path: "/domains/{DomainName}/recommenders", 
@@ -3390,7 +3390,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendersResponse {
         let input = ListRecommendersRequest(
             domainName: domainName, 
@@ -3403,7 +3403,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns a set of MatchIds that belong to the given domain.
     @Sendable
     @inlinable
-    public func listRuleBasedMatches(_ input: ListRuleBasedMatchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRuleBasedMatchesResponse {
+    public func listRuleBasedMatches(_ input: ListRuleBasedMatchesRequest, logger: Logger = .current) async throws -> ListRuleBasedMatchesResponse {
         try await self.client.execute(
             operation: "ListRuleBasedMatches", 
             path: "/domains/{DomainName}/profiles/ruleBasedMatches", 
@@ -3425,7 +3425,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRuleBasedMatchesResponse {
         let input = ListRuleBasedMatchesRequest(
             domainName: domainName, 
@@ -3438,7 +3438,7 @@ public struct CustomerProfiles: AWSService {
     /// Lists all segment definitions under a domain.
     @Sendable
     @inlinable
-    public func listSegmentDefinitions(_ input: ListSegmentDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSegmentDefinitionsResponse {
+    public func listSegmentDefinitions(_ input: ListSegmentDefinitionsRequest, logger: Logger = .current) async throws -> ListSegmentDefinitionsResponse {
         try await self.client.execute(
             operation: "ListSegmentDefinitions", 
             path: "/domains/{DomainName}/segment-definitions", 
@@ -3460,7 +3460,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSegmentDefinitionsResponse {
         let input = ListSegmentDefinitionsRequest(
             domainName: domainName, 
@@ -3473,7 +3473,7 @@ public struct CustomerProfiles: AWSService {
     /// Returns the most recent membership events for a segment. Each event represents a profile that entered or exited the segment.  This operation is paginated.
     @Sendable
     @inlinable
-    public func listSegmentSubscriptionEvents(_ input: ListSegmentSubscriptionEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSegmentSubscriptionEventsResponse {
+    public func listSegmentSubscriptionEvents(_ input: ListSegmentSubscriptionEventsRequest, logger: Logger = .current) async throws -> ListSegmentSubscriptionEventsResponse {
         try await self.client.execute(
             operation: "ListSegmentSubscriptionEvents", 
             path: "/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}/subscription-events", 
@@ -3497,7 +3497,7 @@ public struct CustomerProfiles: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         segmentDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSegmentSubscriptionEventsResponse {
         let input = ListSegmentSubscriptionEventsRequest(
             domainName: domainName, 
@@ -3511,7 +3511,7 @@ public struct CustomerProfiles: AWSService {
     /// Displays the tags associated with an Amazon Connect Customer Profiles resource. In Connect Customer Profiles, domains, profile object types, and integrations can be tagged.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -3529,7 +3529,7 @@ public struct CustomerProfiles: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -3540,7 +3540,7 @@ public struct CustomerProfiles: AWSService {
     /// This API retrieves a list of upload jobs for the specified domain.
     @Sendable
     @inlinable
-    public func listUploadJobs(_ input: ListUploadJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUploadJobsResponse {
+    public func listUploadJobs(_ input: ListUploadJobsRequest, logger: Logger = .current) async throws -> ListUploadJobsResponse {
         try await self.client.execute(
             operation: "ListUploadJobs", 
             path: "/domains/{DomainName}/upload-jobs", 
@@ -3562,7 +3562,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUploadJobsResponse {
         let input = ListUploadJobsRequest(
             domainName: domainName, 
@@ -3575,7 +3575,7 @@ public struct CustomerProfiles: AWSService {
     /// Query to list all workflows.
     @Sendable
     @inlinable
-    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowsResponse {
+    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = .current) async throws -> ListWorkflowsResponse {
         try await self.client.execute(
             operation: "ListWorkflows", 
             path: "/domains/{DomainName}/workflows", 
@@ -3605,7 +3605,7 @@ public struct CustomerProfiles: AWSService {
         queryStartDate: Date? = nil,
         status: Status? = nil,
         workflowType: WorkflowType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowsResponse {
         let input = ListWorkflowsRequest(
             domainName: domainName, 
@@ -3622,7 +3622,7 @@ public struct CustomerProfiles: AWSService {
     /// Runs an AWS Lambda job that does the following:   All the profileKeys in the ProfileToBeMerged will be moved to the main profile.   All the objects in the ProfileToBeMerged will be moved to the main profile.   All the ProfileToBeMerged will be deleted at the end.   All the profileKeys in the ProfileIdsToBeMerged will be moved to the main profile.   Standard fields are merged as follows:   Fields are always "union"-ed if there are no conflicts in standard fields or attributeKeys.   When there are conflicting fields:   If no SourceProfileIds entry is specified, the main Profile value is always taken.    If a SourceProfileIds entry is specified, the specified profileId is always taken, even if it is a NULL value.       You can use MergeProfiles together with GetMatches, which returns potentially matching profiles, or use it with the results of another matching system. After profiles have been merged, they cannot be separated (unmerged).
     @Sendable
     @inlinable
-    public func mergeProfiles(_ input: MergeProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> MergeProfilesResponse {
+    public func mergeProfiles(_ input: MergeProfilesRequest, logger: Logger = .current) async throws -> MergeProfilesResponse {
         try await self.client.execute(
             operation: "MergeProfiles", 
             path: "/domains/{DomainName}/profiles/objects/merge", 
@@ -3646,7 +3646,7 @@ public struct CustomerProfiles: AWSService {
         fieldSourceProfileIds: FieldSourceProfileIds? = nil,
         mainProfileId: String,
         profileIdsToBeMerged: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MergeProfilesResponse {
         let input = MergeProfilesRequest(
             domainName: domainName, 
@@ -3660,7 +3660,7 @@ public struct CustomerProfiles: AWSService {
     /// Create/Update a DomainObjectType in a Customer Profiles domain. To create a new DomainObjectType, Data Store needs to be enabled on the Domain.
     @Sendable
     @inlinable
-    public func putDomainObjectType(_ input: PutDomainObjectTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDomainObjectTypeResponse {
+    public func putDomainObjectType(_ input: PutDomainObjectTypeRequest, logger: Logger = .current) async throws -> PutDomainObjectTypeResponse {
         try await self.client.execute(
             operation: "PutDomainObjectType", 
             path: "/domains/{DomainName}/domain-object-types/{ObjectTypeName}", 
@@ -3688,7 +3688,7 @@ public struct CustomerProfiles: AWSService {
         fields: [String: DomainObjectTypeField],
         objectTypeName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDomainObjectTypeResponse {
         let input = PutDomainObjectTypeRequest(
             description: description, 
@@ -3704,7 +3704,7 @@ public struct CustomerProfiles: AWSService {
     /// Adds an integration between the service and a third-party service, which includes Amazon AppFlow and Amazon Connect. An integration can belong to only one domain. To add or remove tags on an existing Integration, see  TagResource / UntagResource.
     @Sendable
     @inlinable
-    public func putIntegration(_ input: PutIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutIntegrationResponse {
+    public func putIntegration(_ input: PutIntegrationRequest, logger: Logger = .current) async throws -> PutIntegrationResponse {
         try await self.client.execute(
             operation: "PutIntegration", 
             path: "/domains/{DomainName}/integrations", 
@@ -3738,7 +3738,7 @@ public struct CustomerProfiles: AWSService {
         scope: Scope? = nil,
         tags: [String: String]? = nil,
         uri: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutIntegrationResponse {
         let input = PutIntegrationRequest(
             domainName: domainName, 
@@ -3757,7 +3757,7 @@ public struct CustomerProfiles: AWSService {
     /// Adds additional objects to customer profiles of a given ObjectType. When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile. When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition. PutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.
     @Sendable
     @inlinable
-    public func putProfileObject(_ input: PutProfileObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutProfileObjectResponse {
+    public func putProfileObject(_ input: PutProfileObjectRequest, logger: Logger = .current) async throws -> PutProfileObjectResponse {
         try await self.client.execute(
             operation: "PutProfileObject", 
             path: "/domains/{DomainName}/profiles/objects", 
@@ -3779,7 +3779,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         object: String,
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutProfileObjectResponse {
         let input = PutProfileObjectRequest(
             domainName: domainName, 
@@ -3792,7 +3792,7 @@ public struct CustomerProfiles: AWSService {
     /// Defines a ProfileObjectType. To add or remove tags on an existing ObjectType, see  TagResource/UntagResource.
     @Sendable
     @inlinable
-    public func putProfileObjectType(_ input: PutProfileObjectTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutProfileObjectTypeResponse {
+    public func putProfileObjectType(_ input: PutProfileObjectTypeRequest, logger: Logger = .current) async throws -> PutProfileObjectTypeResponse {
         try await self.client.execute(
             operation: "PutProfileObjectType", 
             path: "/domains/{DomainName}/object-types/{ObjectTypeName}", 
@@ -3834,7 +3834,7 @@ public struct CustomerProfiles: AWSService {
         sourcePriority: Int? = nil,
         tags: [String: String]? = nil,
         templateId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutProfileObjectTypeResponse {
         let input = PutProfileObjectTypeRequest(
             allowProfileCreation: allowProfileCreation, 
@@ -3857,7 +3857,7 @@ public struct CustomerProfiles: AWSService {
     /// Creates or updates a segment subscription for membership events. When a subscription is created, an initial snapshot is taken and the system begins monitoring for membership changes.  You can optionally set a schedule configuration interval to control how often membership snapshots are run. The interval can be from 1 to 24 hours. If not set, the interval defaults to 24 hours. Scheduled snapshots run on a best-effort basis. If a scheduled snapshot takes longer than the configured interval, the next scheduled run does not start until the in-progress snapshot completes, so a run might be delayed or skipped and is not guaranteed to occur at exactly the requested time.  For Classic segments, membership events are generated from these scheduled snapshots and also in near real-time as profile attribute changes occur. For SQL segments, membership events are generated only from the scheduled snapshots.
     @Sendable
     @inlinable
-    public func putSegmentSubscription(_ input: PutSegmentSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSegmentSubscriptionResponse {
+    public func putSegmentSubscription(_ input: PutSegmentSubscriptionRequest, logger: Logger = .current) async throws -> PutSegmentSubscriptionResponse {
         try await self.client.execute(
             operation: "PutSegmentSubscription", 
             path: "/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}/subscriptions", 
@@ -3879,7 +3879,7 @@ public struct CustomerProfiles: AWSService {
         domainName: String,
         scheduleConfiguration: ScheduleConfiguration? = nil,
         segmentDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSegmentSubscriptionResponse {
         let input = PutSegmentSubscriptionRequest(
             domainName: domainName, 
@@ -3892,7 +3892,7 @@ public struct CustomerProfiles: AWSService {
     /// Searches for profiles within a specific domain using one or more predefined search keys (e.g., _fullName, _phone, _email, _account, etc.) and/or custom-defined search keys. A search key is a data type pair that consists of a KeyName and Values list. This operation supports searching for profiles with a minimum of 1 key-value(s) pair and up to 5 key-value(s) pairs using either AND or OR logic.
     @Sendable
     @inlinable
-    public func searchProfiles(_ input: SearchProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchProfilesResponse {
+    public func searchProfiles(_ input: SearchProfilesRequest, logger: Logger = .current) async throws -> SearchProfilesResponse {
         try await self.client.execute(
             operation: "SearchProfiles", 
             path: "/domains/{DomainName}/profiles/search", 
@@ -3922,7 +3922,7 @@ public struct CustomerProfiles: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         values: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchProfilesResponse {
         let input = SearchProfilesRequest(
             additionalSearchKeys: additionalSearchKeys, 
@@ -3939,7 +3939,7 @@ public struct CustomerProfiles: AWSService {
     /// Retrieves recommendations for a profile in a specific domain. The profile is identified using a search key, which consists of a KeyName and a KeyValues list. The KeyName can be a predefined key (for example, _profileId, _phone, _email) or a custom-defined key. The search key must match exactly one profile. If no profile matches the search key, the operation returns a ResourceNotFoundException. If more than one profile matches the search key, the operation returns a BadRequestException. You can use the SearchProfiles API to review the matching profiles.
     @Sendable
     @inlinable
-    public func searchRecommendations(_ input: SearchRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchRecommendationsResponse {
+    public func searchRecommendations(_ input: SearchRecommendationsRequest, logger: Logger = .current) async throws -> SearchRecommendationsResponse {
         try await self.client.execute(
             operation: "SearchRecommendations", 
             path: "/domains/{DomainName}/recommendations", 
@@ -3973,7 +3973,7 @@ public struct CustomerProfiles: AWSService {
         maxRecommendations: Int? = nil,
         metadata: RecommendationMetadata? = nil,
         recommender: Recommender,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchRecommendationsResponse {
         let input = SearchRecommendationsRequest(
             candidateIds: candidateIds, 
@@ -3992,7 +3992,7 @@ public struct CustomerProfiles: AWSService {
     /// Starts a recommender that was previously stopped. Starting a recommender resumes its ability to generate recommendations.
     @Sendable
     @inlinable
-    public func startRecommender(_ input: StartRecommenderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRecommenderResponse {
+    public func startRecommender(_ input: StartRecommenderRequest, logger: Logger = .current) async throws -> StartRecommenderResponse {
         try await self.client.execute(
             operation: "StartRecommender", 
             path: "/domains/{DomainName}/recommenders/{RecommenderName}/start", 
@@ -4012,7 +4012,7 @@ public struct CustomerProfiles: AWSService {
     public func startRecommender(
         domainName: String,
         recommenderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRecommenderResponse {
         let input = StartRecommenderRequest(
             domainName: domainName, 
@@ -4024,7 +4024,7 @@ public struct CustomerProfiles: AWSService {
     /// This API starts the processing of an upload job to ingest profile data.
     @Sendable
     @inlinable
-    public func startUploadJob(_ input: StartUploadJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartUploadJobResponse {
+    public func startUploadJob(_ input: StartUploadJobRequest, logger: Logger = .current) async throws -> StartUploadJobResponse {
         try await self.client.execute(
             operation: "StartUploadJob", 
             path: "/domains/{DomainName}/upload-jobs/{JobId}", 
@@ -4044,7 +4044,7 @@ public struct CustomerProfiles: AWSService {
     public func startUploadJob(
         domainName: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartUploadJobResponse {
         let input = StartUploadJobRequest(
             domainName: domainName, 
@@ -4056,7 +4056,7 @@ public struct CustomerProfiles: AWSService {
     /// Stops a recommender, suspending its ability to generate recommendations. The recommender can be restarted later using StartRecommender.
     @Sendable
     @inlinable
-    public func stopRecommender(_ input: StopRecommenderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopRecommenderResponse {
+    public func stopRecommender(_ input: StopRecommenderRequest, logger: Logger = .current) async throws -> StopRecommenderResponse {
         try await self.client.execute(
             operation: "StopRecommender", 
             path: "/domains/{DomainName}/recommenders/{RecommenderName}/stop", 
@@ -4076,7 +4076,7 @@ public struct CustomerProfiles: AWSService {
     public func stopRecommender(
         domainName: String,
         recommenderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopRecommenderResponse {
         let input = StopRecommenderRequest(
             domainName: domainName, 
@@ -4088,7 +4088,7 @@ public struct CustomerProfiles: AWSService {
     /// This API stops the processing of an upload job.
     @Sendable
     @inlinable
-    public func stopUploadJob(_ input: StopUploadJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopUploadJobResponse {
+    public func stopUploadJob(_ input: StopUploadJobRequest, logger: Logger = .current) async throws -> StopUploadJobResponse {
         try await self.client.execute(
             operation: "StopUploadJob", 
             path: "/domains/{DomainName}/upload-jobs/{JobId}/stop", 
@@ -4108,7 +4108,7 @@ public struct CustomerProfiles: AWSService {
     public func stopUploadJob(
         domainName: String,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopUploadJobResponse {
         let input = StopUploadJobRequest(
             domainName: domainName, 
@@ -4120,7 +4120,7 @@ public struct CustomerProfiles: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified Amazon Connect Customer Profiles resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In Connect Customer Profiles, domains, profile object types, and integrations can be tagged. Tags don't have any semantic meaning to AWS and are interpreted strictly as strings of characters. You can use the TagResource action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag. You can associate as many as 50 tags with a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -4140,7 +4140,7 @@ public struct CustomerProfiles: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -4152,7 +4152,7 @@ public struct CustomerProfiles: AWSService {
     /// Removes one or more tags from the specified Amazon Connect Customer Profiles resource. In Connect Customer Profiles, domains, profile object types, and integrations can be tagged.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -4172,7 +4172,7 @@ public struct CustomerProfiles: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -4184,7 +4184,7 @@ public struct CustomerProfiles: AWSService {
     /// Updates an existing calculated attribute definition. When updating the Conditions, note that increasing the date range of a calculated attribute will not trigger inclusion of historical data greater than the current date range.
     @Sendable
     @inlinable
-    public func updateCalculatedAttributeDefinition(_ input: UpdateCalculatedAttributeDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCalculatedAttributeDefinitionResponse {
+    public func updateCalculatedAttributeDefinition(_ input: UpdateCalculatedAttributeDefinitionRequest, logger: Logger = .current) async throws -> UpdateCalculatedAttributeDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateCalculatedAttributeDefinition", 
             path: "/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}", 
@@ -4210,7 +4210,7 @@ public struct CustomerProfiles: AWSService {
         description: String? = nil,
         displayName: String? = nil,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCalculatedAttributeDefinitionResponse {
         let input = UpdateCalculatedAttributeDefinitionRequest(
             calculatedAttributeName: calculatedAttributeName, 
@@ -4225,7 +4225,7 @@ public struct CustomerProfiles: AWSService {
     /// Updates the properties of a domain, including creating or selecting a dead letter queue or an encryption key. After a domain is created, the name can’t be changed. Use this API or CreateDomain to enable identity resolution: set Matching to true. To prevent cross-service impersonation when you call this API, see Cross-service confused deputy prevention for sample policies that you should apply.  To add or remove tags on an existing Domain, see TagResource/UntagResource.
     @Sendable
     @inlinable
-    public func updateDomain(_ input: UpdateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainResponse {
+    public func updateDomain(_ input: UpdateDomainRequest, logger: Logger = .current) async throws -> UpdateDomainResponse {
         try await self.client.execute(
             operation: "UpdateDomain", 
             path: "/domains/{DomainName}", 
@@ -4257,7 +4257,7 @@ public struct CustomerProfiles: AWSService {
         matching: MatchingRequest? = nil,
         ruleBasedMatching: RuleBasedMatchingRequest? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainResponse {
         let input = UpdateDomainRequest(
             dataStore: dataStore, 
@@ -4275,7 +4275,7 @@ public struct CustomerProfiles: AWSService {
     /// Updates the layout used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.
     @Sendable
     @inlinable
-    public func updateDomainLayout(_ input: UpdateDomainLayoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainLayoutResponse {
+    public func updateDomainLayout(_ input: UpdateDomainLayoutRequest, logger: Logger = .current) async throws -> UpdateDomainLayoutResponse {
         try await self.client.execute(
             operation: "UpdateDomainLayout", 
             path: "/domains/{DomainName}/layouts/{LayoutDefinitionName}", 
@@ -4305,7 +4305,7 @@ public struct CustomerProfiles: AWSService {
         layout: String? = nil,
         layoutDefinitionName: String,
         layoutType: LayoutType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainLayoutResponse {
         let input = UpdateDomainLayoutRequest(
             description: description, 
@@ -4322,7 +4322,7 @@ public struct CustomerProfiles: AWSService {
     /// Update the properties of an Event Trigger.
     @Sendable
     @inlinable
-    public func updateEventTrigger(_ input: UpdateEventTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventTriggerResponse {
+    public func updateEventTrigger(_ input: UpdateEventTriggerRequest, logger: Logger = .current) async throws -> UpdateEventTriggerResponse {
         try await self.client.execute(
             operation: "UpdateEventTrigger", 
             path: "/domains/{DomainName}/event-triggers/{EventTriggerName}", 
@@ -4352,7 +4352,7 @@ public struct CustomerProfiles: AWSService {
         eventTriggerName: String,
         objectTypeName: String? = nil,
         segmentFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventTriggerResponse {
         let input = UpdateEventTriggerRequest(
             description: description, 
@@ -4369,7 +4369,7 @@ public struct CustomerProfiles: AWSService {
     /// Updates the properties of a profile. The ProfileId is required for updating a customer profile. When calling the UpdateProfile API, specifying an empty string value means that any existing value will be removed. Not specifying a string value means that any value already there will be kept.
     @Sendable
     @inlinable
-    public func updateProfile(_ input: UpdateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProfileResponse {
+    public func updateProfile(_ input: UpdateProfileRequest, logger: Logger = .current) async throws -> UpdateProfileResponse {
         try await self.client.execute(
             operation: "UpdateProfile", 
             path: "/domains/{DomainName}/profiles", 
@@ -4439,7 +4439,7 @@ public struct CustomerProfiles: AWSService {
         profileId: String,
         profileType: ProfileType? = nil,
         shippingAddress: UpdateAddress? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProfileResponse {
         let input = UpdateProfileRequest(
             accountNumber: accountNumber, 
@@ -4476,7 +4476,7 @@ public struct CustomerProfiles: AWSService {
     /// Updates the properties of an existing recommender, allowing you to modify its configuration and description.
     @Sendable
     @inlinable
-    public func updateRecommender(_ input: UpdateRecommenderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecommenderResponse {
+    public func updateRecommender(_ input: UpdateRecommenderRequest, logger: Logger = .current) async throws -> UpdateRecommenderResponse {
         try await self.client.execute(
             operation: "UpdateRecommender", 
             path: "/domains/{DomainName}/recommenders/{RecommenderName}", 
@@ -4502,7 +4502,7 @@ public struct CustomerProfiles: AWSService {
         recommenderConfig: RecommenderConfig? = nil,
         recommenderName: String,
         recommenderVersionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecommenderResponse {
         let input = UpdateRecommenderRequest(
             description: description, 
@@ -4536,7 +4536,7 @@ extension CustomerProfiles {
     @inlinable
     public func getSimilarProfilesPaginator(
         _ input: GetSimilarProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSimilarProfilesRequest, GetSimilarProfilesResponse> {
         return .init(
             input: input,
@@ -4562,7 +4562,7 @@ extension CustomerProfiles {
         maxResults: Int? = nil,
         searchKey: String,
         searchValue: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSimilarProfilesRequest, GetSimilarProfilesResponse> {
         let input = GetSimilarProfilesRequest(
             domainName: domainName, 
@@ -4582,7 +4582,7 @@ extension CustomerProfiles {
     @inlinable
     public func listDomainLayoutsPaginator(
         _ input: ListDomainLayoutsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainLayoutsRequest, ListDomainLayoutsResponse> {
         return .init(
             input: input,
@@ -4602,7 +4602,7 @@ extension CustomerProfiles {
     public func listDomainLayoutsPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainLayoutsRequest, ListDomainLayoutsResponse> {
         let input = ListDomainLayoutsRequest(
             domainName: domainName, 
@@ -4619,7 +4619,7 @@ extension CustomerProfiles {
     @inlinable
     public func listDomainObjectTypesPaginator(
         _ input: ListDomainObjectTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainObjectTypesRequest, ListDomainObjectTypesResponse> {
         return .init(
             input: input,
@@ -4639,7 +4639,7 @@ extension CustomerProfiles {
     public func listDomainObjectTypesPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainObjectTypesRequest, ListDomainObjectTypesResponse> {
         let input = ListDomainObjectTypesRequest(
             domainName: domainName, 
@@ -4656,7 +4656,7 @@ extension CustomerProfiles {
     @inlinable
     public func listEventStreamsPaginator(
         _ input: ListEventStreamsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventStreamsRequest, ListEventStreamsResponse> {
         return .init(
             input: input,
@@ -4676,7 +4676,7 @@ extension CustomerProfiles {
     public func listEventStreamsPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventStreamsRequest, ListEventStreamsResponse> {
         let input = ListEventStreamsRequest(
             domainName: domainName, 
@@ -4693,7 +4693,7 @@ extension CustomerProfiles {
     @inlinable
     public func listEventTriggersPaginator(
         _ input: ListEventTriggersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventTriggersRequest, ListEventTriggersResponse> {
         return .init(
             input: input,
@@ -4713,7 +4713,7 @@ extension CustomerProfiles {
     public func listEventTriggersPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventTriggersRequest, ListEventTriggersResponse> {
         let input = ListEventTriggersRequest(
             domainName: domainName, 
@@ -4730,7 +4730,7 @@ extension CustomerProfiles {
     @inlinable
     public func listObjectTypeAttributesPaginator(
         _ input: ListObjectTypeAttributesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObjectTypeAttributesRequest, ListObjectTypeAttributesResponse> {
         return .init(
             input: input,
@@ -4752,7 +4752,7 @@ extension CustomerProfiles {
         domainName: String,
         maxResults: Int? = nil,
         objectTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObjectTypeAttributesRequest, ListObjectTypeAttributesResponse> {
         let input = ListObjectTypeAttributesRequest(
             domainName: domainName, 
@@ -4770,7 +4770,7 @@ extension CustomerProfiles {
     @inlinable
     public func listRecommenderFiltersPaginator(
         _ input: ListRecommenderFiltersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommenderFiltersRequest, ListRecommenderFiltersResponse> {
         return .init(
             input: input,
@@ -4790,7 +4790,7 @@ extension CustomerProfiles {
     public func listRecommenderFiltersPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommenderFiltersRequest, ListRecommenderFiltersResponse> {
         let input = ListRecommenderFiltersRequest(
             domainName: domainName, 
@@ -4807,7 +4807,7 @@ extension CustomerProfiles {
     @inlinable
     public func listRecommenderRecipesPaginator(
         _ input: ListRecommenderRecipesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommenderRecipesRequest, ListRecommenderRecipesResponse> {
         return .init(
             input: input,
@@ -4825,7 +4825,7 @@ extension CustomerProfiles {
     @inlinable
     public func listRecommenderRecipesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommenderRecipesRequest, ListRecommenderRecipesResponse> {
         let input = ListRecommenderRecipesRequest(
             maxResults: maxResults
@@ -4841,7 +4841,7 @@ extension CustomerProfiles {
     @inlinable
     public func listRecommenderSchemasPaginator(
         _ input: ListRecommenderSchemasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommenderSchemasRequest, ListRecommenderSchemasResponse> {
         return .init(
             input: input,
@@ -4861,7 +4861,7 @@ extension CustomerProfiles {
     public func listRecommenderSchemasPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommenderSchemasRequest, ListRecommenderSchemasResponse> {
         let input = ListRecommenderSchemasRequest(
             domainName: domainName, 
@@ -4878,7 +4878,7 @@ extension CustomerProfiles {
     @inlinable
     public func listRecommendersPaginator(
         _ input: ListRecommendersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendersRequest, ListRecommendersResponse> {
         return .init(
             input: input,
@@ -4898,7 +4898,7 @@ extension CustomerProfiles {
     public func listRecommendersPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendersRequest, ListRecommendersResponse> {
         let input = ListRecommendersRequest(
             domainName: domainName, 
@@ -4915,7 +4915,7 @@ extension CustomerProfiles {
     @inlinable
     public func listRuleBasedMatchesPaginator(
         _ input: ListRuleBasedMatchesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRuleBasedMatchesRequest, ListRuleBasedMatchesResponse> {
         return .init(
             input: input,
@@ -4935,7 +4935,7 @@ extension CustomerProfiles {
     public func listRuleBasedMatchesPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRuleBasedMatchesRequest, ListRuleBasedMatchesResponse> {
         let input = ListRuleBasedMatchesRequest(
             domainName: domainName, 
@@ -4952,7 +4952,7 @@ extension CustomerProfiles {
     @inlinable
     public func listSegmentDefinitionsPaginator(
         _ input: ListSegmentDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSegmentDefinitionsRequest, ListSegmentDefinitionsResponse> {
         return .init(
             input: input,
@@ -4972,7 +4972,7 @@ extension CustomerProfiles {
     public func listSegmentDefinitionsPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSegmentDefinitionsRequest, ListSegmentDefinitionsResponse> {
         let input = ListSegmentDefinitionsRequest(
             domainName: domainName, 
@@ -4989,7 +4989,7 @@ extension CustomerProfiles {
     @inlinable
     public func listSegmentSubscriptionEventsPaginator(
         _ input: ListSegmentSubscriptionEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSegmentSubscriptionEventsRequest, ListSegmentSubscriptionEventsResponse> {
         return .init(
             input: input,
@@ -5011,7 +5011,7 @@ extension CustomerProfiles {
         domainName: String,
         maxResults: Int? = nil,
         segmentDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSegmentSubscriptionEventsRequest, ListSegmentSubscriptionEventsResponse> {
         let input = ListSegmentSubscriptionEventsRequest(
             domainName: domainName, 
@@ -5029,7 +5029,7 @@ extension CustomerProfiles {
     @inlinable
     public func listUploadJobsPaginator(
         _ input: ListUploadJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUploadJobsRequest, ListUploadJobsResponse> {
         return .init(
             input: input,
@@ -5049,7 +5049,7 @@ extension CustomerProfiles {
     public func listUploadJobsPaginator(
         domainName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUploadJobsRequest, ListUploadJobsResponse> {
         let input = ListUploadJobsRequest(
             domainName: domainName, 

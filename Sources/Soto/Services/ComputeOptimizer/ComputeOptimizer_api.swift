@@ -158,7 +158,7 @@ public struct ComputeOptimizer: AWSService {
     /// Deletes a recommendation preference, such as enhanced infrastructure metrics. For more information, see Activating enhanced infrastructure metrics in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func deleteRecommendationPreferences(_ input: DeleteRecommendationPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecommendationPreferencesResponse {
+    public func deleteRecommendationPreferences(_ input: DeleteRecommendationPreferencesRequest, logger: Logger = .current) async throws -> DeleteRecommendationPreferencesResponse {
         try await self.client.execute(
             operation: "DeleteRecommendationPreferences", 
             path: "/", 
@@ -180,7 +180,7 @@ public struct ComputeOptimizer: AWSService {
         recommendationPreferenceNames: [RecommendationPreferenceName],
         resourceType: ResourceType,
         scope: Scope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecommendationPreferencesResponse {
         let input = DeleteRecommendationPreferencesRequest(
             recommendationPreferenceNames: recommendationPreferenceNames, 
@@ -193,7 +193,7 @@ public struct ComputeOptimizer: AWSService {
     /// Describes recommendation export jobs created in the last seven days. Use the ExportAutoScalingGroupRecommendations or ExportEC2InstanceRecommendations actions to request an export of your recommendations. Then use the DescribeRecommendationExportJobs action to view your export jobs.
     @Sendable
     @inlinable
-    public func describeRecommendationExportJobs(_ input: DescribeRecommendationExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRecommendationExportJobsResponse {
+    public func describeRecommendationExportJobs(_ input: DescribeRecommendationExportJobsRequest, logger: Logger = .current) async throws -> DescribeRecommendationExportJobsResponse {
         try await self.client.execute(
             operation: "DescribeRecommendationExportJobs", 
             path: "/", 
@@ -217,7 +217,7 @@ public struct ComputeOptimizer: AWSService {
         jobIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRecommendationExportJobsResponse {
         let input = DescribeRecommendationExportJobsRequest(
             filters: filters, 
@@ -231,7 +231,7 @@ public struct ComputeOptimizer: AWSService {
     /// Exports optimization recommendations for Auto Scaling groups. Recommendations are exported in a comma-separated values (.csv) file, and its metadata in a JavaScript Object Notation (JSON) (.json) file, to an existing Amazon Simple Storage Service (Amazon S3) bucket that you specify. For more information, see Exporting Recommendations in the Compute Optimizer User Guide. You can have only one Auto Scaling group export job in progress per Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func exportAutoScalingGroupRecommendations(_ input: ExportAutoScalingGroupRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportAutoScalingGroupRecommendationsResponse {
+    public func exportAutoScalingGroupRecommendations(_ input: ExportAutoScalingGroupRecommendationsRequest, logger: Logger = .current) async throws -> ExportAutoScalingGroupRecommendationsResponse {
         try await self.client.execute(
             operation: "ExportAutoScalingGroupRecommendations", 
             path: "/", 
@@ -261,7 +261,7 @@ public struct ComputeOptimizer: AWSService {
         includeMemberAccounts: Bool? = nil,
         recommendationPreferences: RecommendationPreferences? = nil,
         s3DestinationConfig: S3DestinationConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportAutoScalingGroupRecommendationsResponse {
         let input = ExportAutoScalingGroupRecommendationsRequest(
             accountIds: accountIds, 
@@ -278,7 +278,7 @@ public struct ComputeOptimizer: AWSService {
     /// Exports optimization recommendations for Amazon EBS volumes. Recommendations are exported in a comma-separated values (.csv) file, and its metadata in a JavaScript Object Notation (JSON) (.json) file, to an existing Amazon Simple Storage Service (Amazon S3) bucket that you specify. For more information, see Exporting Recommendations in the Compute Optimizer User Guide. You can have only one Amazon EBS volume export job in progress per Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func exportEBSVolumeRecommendations(_ input: ExportEBSVolumeRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportEBSVolumeRecommendationsResponse {
+    public func exportEBSVolumeRecommendations(_ input: ExportEBSVolumeRecommendationsRequest, logger: Logger = .current) async throws -> ExportEBSVolumeRecommendationsResponse {
         try await self.client.execute(
             operation: "ExportEBSVolumeRecommendations", 
             path: "/", 
@@ -306,7 +306,7 @@ public struct ComputeOptimizer: AWSService {
         filters: [EBSFilter]? = nil,
         includeMemberAccounts: Bool? = nil,
         s3DestinationConfig: S3DestinationConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportEBSVolumeRecommendationsResponse {
         let input = ExportEBSVolumeRecommendationsRequest(
             accountIds: accountIds, 
@@ -322,7 +322,7 @@ public struct ComputeOptimizer: AWSService {
     /// Exports optimization recommendations for Amazon EC2 instances. Recommendations are exported in a comma-separated values (.csv) file, and its metadata in a JavaScript Object Notation (JSON) (.json) file, to an existing Amazon Simple Storage Service (Amazon S3) bucket that you specify. For more information, see Exporting Recommendations in the Compute Optimizer User Guide. You can have only one Amazon EC2 instance export job in progress per Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func exportEC2InstanceRecommendations(_ input: ExportEC2InstanceRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportEC2InstanceRecommendationsResponse {
+    public func exportEC2InstanceRecommendations(_ input: ExportEC2InstanceRecommendationsRequest, logger: Logger = .current) async throws -> ExportEC2InstanceRecommendationsResponse {
         try await self.client.execute(
             operation: "ExportEC2InstanceRecommendations", 
             path: "/", 
@@ -352,7 +352,7 @@ public struct ComputeOptimizer: AWSService {
         includeMemberAccounts: Bool? = nil,
         recommendationPreferences: RecommendationPreferences? = nil,
         s3DestinationConfig: S3DestinationConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportEC2InstanceRecommendationsResponse {
         let input = ExportEC2InstanceRecommendationsRequest(
             accountIds: accountIds, 
@@ -369,7 +369,7 @@ public struct ComputeOptimizer: AWSService {
     ///  Exports optimization recommendations for Amazon ECS services on Fargate.  Recommendations are exported in a CSV file, and its metadata in a JSON file, to an existing Amazon Simple Storage Service (Amazon S3) bucket that you specify. For more information, see Exporting Recommendations in the Compute Optimizer User Guide. You can only have one Amazon ECS service export job in progress per Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func exportECSServiceRecommendations(_ input: ExportECSServiceRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportECSServiceRecommendationsResponse {
+    public func exportECSServiceRecommendations(_ input: ExportECSServiceRecommendationsRequest, logger: Logger = .current) async throws -> ExportECSServiceRecommendationsResponse {
         try await self.client.execute(
             operation: "ExportECSServiceRecommendations", 
             path: "/", 
@@ -397,7 +397,7 @@ public struct ComputeOptimizer: AWSService {
         filters: [ECSServiceRecommendationFilter]? = nil,
         includeMemberAccounts: Bool? = nil,
         s3DestinationConfig: S3DestinationConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportECSServiceRecommendationsResponse {
         let input = ExportECSServiceRecommendationsRequest(
             accountIds: accountIds, 
@@ -413,7 +413,7 @@ public struct ComputeOptimizer: AWSService {
     ///  Export optimization recommendations for your idle resources.  Recommendations are exported in a comma-separated values (CSV) file, and its metadata in a JavaScript Object Notation (JSON) file, to an existing Amazon Simple Storage Service (Amazon S3) bucket that you specify. For more information, see Exporting Recommendations in the Compute Optimizer User Guide. You can have only one idle resource export job in progress per Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func exportIdleRecommendations(_ input: ExportIdleRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportIdleRecommendationsResponse {
+    public func exportIdleRecommendations(_ input: ExportIdleRecommendationsRequest, logger: Logger = .current) async throws -> ExportIdleRecommendationsResponse {
         try await self.client.execute(
             operation: "ExportIdleRecommendations", 
             path: "/", 
@@ -441,7 +441,7 @@ public struct ComputeOptimizer: AWSService {
         filters: [IdleRecommendationFilter]? = nil,
         includeMemberAccounts: Bool? = nil,
         s3DestinationConfig: S3DestinationConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportIdleRecommendationsResponse {
         let input = ExportIdleRecommendationsRequest(
             accountIds: accountIds, 
@@ -457,7 +457,7 @@ public struct ComputeOptimizer: AWSService {
     /// Exports optimization recommendations for Lambda functions. Recommendations are exported in a comma-separated values (.csv) file, and its metadata in a JavaScript Object Notation (JSON) (.json) file, to an existing Amazon Simple Storage Service (Amazon S3) bucket that you specify. For more information, see Exporting Recommendations in the Compute Optimizer User Guide. You can have only one Lambda function export job in progress per Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func exportLambdaFunctionRecommendations(_ input: ExportLambdaFunctionRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportLambdaFunctionRecommendationsResponse {
+    public func exportLambdaFunctionRecommendations(_ input: ExportLambdaFunctionRecommendationsRequest, logger: Logger = .current) async throws -> ExportLambdaFunctionRecommendationsResponse {
         try await self.client.execute(
             operation: "ExportLambdaFunctionRecommendations", 
             path: "/", 
@@ -485,7 +485,7 @@ public struct ComputeOptimizer: AWSService {
         filters: [LambdaFunctionRecommendationFilter]? = nil,
         includeMemberAccounts: Bool? = nil,
         s3DestinationConfig: S3DestinationConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportLambdaFunctionRecommendationsResponse {
         let input = ExportLambdaFunctionRecommendationsRequest(
             accountIds: accountIds, 
@@ -501,7 +501,7 @@ public struct ComputeOptimizer: AWSService {
     ///  Export optimization recommendations for your licenses.  Recommendations are exported in a comma-separated values (CSV) file, and its metadata in a JavaScript Object Notation (JSON) file, to an existing Amazon Simple Storage Service (Amazon S3) bucket that you specify. For more information, see Exporting Recommendations in the Compute Optimizer User Guide. You can have only one license export job in progress per Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func exportLicenseRecommendations(_ input: ExportLicenseRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportLicenseRecommendationsResponse {
+    public func exportLicenseRecommendations(_ input: ExportLicenseRecommendationsRequest, logger: Logger = .current) async throws -> ExportLicenseRecommendationsResponse {
         try await self.client.execute(
             operation: "ExportLicenseRecommendations", 
             path: "/", 
@@ -529,7 +529,7 @@ public struct ComputeOptimizer: AWSService {
         filters: [LicenseRecommendationFilter]? = nil,
         includeMemberAccounts: Bool? = nil,
         s3DestinationConfig: S3DestinationConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportLicenseRecommendationsResponse {
         let input = ExportLicenseRecommendationsRequest(
             accountIds: accountIds, 
@@ -545,7 +545,7 @@ public struct ComputeOptimizer: AWSService {
     ///  Export optimization recommendations for your Amazon Aurora and Amazon Relational Database Service (Amazon RDS) databases.  Recommendations are exported in a comma-separated values (CSV) file, and its metadata in a JavaScript Object Notation (JSON) file, to an existing Amazon Simple Storage Service (Amazon S3) bucket that you specify. For more information, see Exporting Recommendations in the Compute Optimizer User Guide. You can have only one Amazon Aurora or RDS export job in progress per Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func exportRDSDatabaseRecommendations(_ input: ExportRDSDatabaseRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportRDSDatabaseRecommendationsResponse {
+    public func exportRDSDatabaseRecommendations(_ input: ExportRDSDatabaseRecommendationsRequest, logger: Logger = .current) async throws -> ExportRDSDatabaseRecommendationsResponse {
         try await self.client.execute(
             operation: "ExportRDSDatabaseRecommendations", 
             path: "/", 
@@ -575,7 +575,7 @@ public struct ComputeOptimizer: AWSService {
         includeMemberAccounts: Bool? = nil,
         recommendationPreferences: RecommendationPreferences? = nil,
         s3DestinationConfig: S3DestinationConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportRDSDatabaseRecommendationsResponse {
         let input = ExportRDSDatabaseRecommendationsRequest(
             accountIds: accountIds, 
@@ -592,7 +592,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns Auto Scaling group recommendations. Compute Optimizer generates recommendations for Amazon EC2 Auto Scaling groups that meet a specific set of requirements. For more information, see the Supported resources and requirements in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func getAutoScalingGroupRecommendations(_ input: GetAutoScalingGroupRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutoScalingGroupRecommendationsResponse {
+    public func getAutoScalingGroupRecommendations(_ input: GetAutoScalingGroupRecommendationsRequest, logger: Logger = .current) async throws -> GetAutoScalingGroupRecommendationsResponse {
         try await self.client.execute(
             operation: "GetAutoScalingGroupRecommendations", 
             path: "/", 
@@ -620,7 +620,7 @@ public struct ComputeOptimizer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         recommendationPreferences: RecommendationPreferences? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutoScalingGroupRecommendationsResponse {
         let input = GetAutoScalingGroupRecommendationsRequest(
             accountIds: accountIds, 
@@ -636,7 +636,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns Amazon Elastic Block Store (Amazon EBS) volume recommendations. Compute Optimizer generates recommendations for Amazon EBS volumes that meet a specific set of requirements. For more information, see the Supported resources and requirements in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func getEBSVolumeRecommendations(_ input: GetEBSVolumeRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEBSVolumeRecommendationsResponse {
+    public func getEBSVolumeRecommendations(_ input: GetEBSVolumeRecommendationsRequest, logger: Logger = .current) async throws -> GetEBSVolumeRecommendationsResponse {
         try await self.client.execute(
             operation: "GetEBSVolumeRecommendations", 
             path: "/", 
@@ -662,7 +662,7 @@ public struct ComputeOptimizer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         volumeArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEBSVolumeRecommendationsResponse {
         let input = GetEBSVolumeRecommendationsRequest(
             accountIds: accountIds, 
@@ -677,7 +677,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns Amazon EC2 instance recommendations. Compute Optimizer generates recommendations for Amazon Elastic Compute Cloud (Amazon EC2) instances that meet a specific set of requirements. For more information, see the Supported resources and requirements in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func getEC2InstanceRecommendations(_ input: GetEC2InstanceRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEC2InstanceRecommendationsResponse {
+    public func getEC2InstanceRecommendations(_ input: GetEC2InstanceRecommendationsRequest, logger: Logger = .current) async throws -> GetEC2InstanceRecommendationsResponse {
         try await self.client.execute(
             operation: "GetEC2InstanceRecommendations", 
             path: "/", 
@@ -705,7 +705,7 @@ public struct ComputeOptimizer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         recommendationPreferences: RecommendationPreferences? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEC2InstanceRecommendationsResponse {
         let input = GetEC2InstanceRecommendationsRequest(
             accountIds: accountIds, 
@@ -721,7 +721,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns the projected utilization metrics of Amazon EC2 instance recommendations.  The Cpu and Memory metrics are the only projected utilization metrics returned when you run this action. Additionally, the Memory metric is returned only for resources that have the unified CloudWatch agent installed on them. For more information, see Enabling Memory Utilization with the CloudWatch Agent.
     @Sendable
     @inlinable
-    public func getEC2RecommendationProjectedMetrics(_ input: GetEC2RecommendationProjectedMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEC2RecommendationProjectedMetricsResponse {
+    public func getEC2RecommendationProjectedMetrics(_ input: GetEC2RecommendationProjectedMetricsRequest, logger: Logger = .current) async throws -> GetEC2RecommendationProjectedMetricsResponse {
         try await self.client.execute(
             operation: "GetEC2RecommendationProjectedMetrics", 
             path: "/", 
@@ -749,7 +749,7 @@ public struct ComputeOptimizer: AWSService {
         recommendationPreferences: RecommendationPreferences? = nil,
         startTime: Date,
         stat: MetricStatistic,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEC2RecommendationProjectedMetricsResponse {
         let input = GetEC2RecommendationProjectedMetricsRequest(
             endTime: endTime, 
@@ -765,7 +765,7 @@ public struct ComputeOptimizer: AWSService {
     ///  Returns the projected metrics of Amazon ECS service recommendations.
     @Sendable
     @inlinable
-    public func getECSServiceRecommendationProjectedMetrics(_ input: GetECSServiceRecommendationProjectedMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetECSServiceRecommendationProjectedMetricsResponse {
+    public func getECSServiceRecommendationProjectedMetrics(_ input: GetECSServiceRecommendationProjectedMetricsRequest, logger: Logger = .current) async throws -> GetECSServiceRecommendationProjectedMetricsResponse {
         try await self.client.execute(
             operation: "GetECSServiceRecommendationProjectedMetrics", 
             path: "/", 
@@ -791,7 +791,7 @@ public struct ComputeOptimizer: AWSService {
         serviceArn: String,
         startTime: Date,
         stat: MetricStatistic,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetECSServiceRecommendationProjectedMetricsResponse {
         let input = GetECSServiceRecommendationProjectedMetricsRequest(
             endTime: endTime, 
@@ -806,7 +806,7 @@ public struct ComputeOptimizer: AWSService {
     ///  Returns Amazon ECS service recommendations.   Compute Optimizer generates recommendations for Amazon ECS services on  Fargate that meet a specific set of requirements. For more information, see the Supported resources and requirements in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func getECSServiceRecommendations(_ input: GetECSServiceRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetECSServiceRecommendationsResponse {
+    public func getECSServiceRecommendations(_ input: GetECSServiceRecommendationsRequest, logger: Logger = .current) async throws -> GetECSServiceRecommendationsResponse {
         try await self.client.execute(
             operation: "GetECSServiceRecommendations", 
             path: "/", 
@@ -832,7 +832,7 @@ public struct ComputeOptimizer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetECSServiceRecommendationsResponse {
         let input = GetECSServiceRecommendationsRequest(
             accountIds: accountIds, 
@@ -847,7 +847,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns the recommendation preferences that are in effect for a given resource, such as enhanced infrastructure metrics. Considers all applicable preferences that you might have set at the resource, account, and organization level. When you create a recommendation preference, you can set its status to Active or Inactive. Use this action to view the recommendation preferences that are in effect, or Active.
     @Sendable
     @inlinable
-    public func getEffectiveRecommendationPreferences(_ input: GetEffectiveRecommendationPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEffectiveRecommendationPreferencesResponse {
+    public func getEffectiveRecommendationPreferences(_ input: GetEffectiveRecommendationPreferencesRequest, logger: Logger = .current) async throws -> GetEffectiveRecommendationPreferencesResponse {
         try await self.client.execute(
             operation: "GetEffectiveRecommendationPreferences", 
             path: "/", 
@@ -865,7 +865,7 @@ public struct ComputeOptimizer: AWSService {
     @inlinable
     public func getEffectiveRecommendationPreferences(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEffectiveRecommendationPreferencesResponse {
         let input = GetEffectiveRecommendationPreferencesRequest(
             resourceArn: resourceArn
@@ -876,7 +876,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns the enrollment (opt in) status of an account to the Compute Optimizer service. If the account is the management account of an organization, this action also confirms the enrollment status of member accounts of the organization. Use the GetEnrollmentStatusesForOrganization action to get detailed information about the enrollment status of member accounts of an organization.
     @Sendable
     @inlinable
-    public func getEnrollmentStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnrollmentStatusResponse {
+    public func getEnrollmentStatus(logger: Logger = .current) async throws -> GetEnrollmentStatusResponse {
         try await self.client.execute(
             operation: "GetEnrollmentStatus", 
             path: "/", 
@@ -889,7 +889,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns the Compute Optimizer enrollment (opt-in) status of organization member accounts, if your account is an organization management account. To get the enrollment status of standalone accounts, use the GetEnrollmentStatus action.
     @Sendable
     @inlinable
-    public func getEnrollmentStatusesForOrganization(_ input: GetEnrollmentStatusesForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnrollmentStatusesForOrganizationResponse {
+    public func getEnrollmentStatusesForOrganization(_ input: GetEnrollmentStatusesForOrganizationRequest, logger: Logger = .current) async throws -> GetEnrollmentStatusesForOrganizationResponse {
         try await self.client.execute(
             operation: "GetEnrollmentStatusesForOrganization", 
             path: "/", 
@@ -911,7 +911,7 @@ public struct ComputeOptimizer: AWSService {
         filters: [EnrollmentFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnrollmentStatusesForOrganizationResponse {
         let input = GetEnrollmentStatusesForOrganizationRequest(
             filters: filters, 
@@ -924,7 +924,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns idle resource recommendations. Compute Optimizer generates recommendations for  idle resources that meet a specific set of requirements. For more information, see Resource requirements in the Compute Optimizer User Guide
     @Sendable
     @inlinable
-    public func getIdleRecommendations(_ input: GetIdleRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdleRecommendationsResponse {
+    public func getIdleRecommendations(_ input: GetIdleRecommendationsRequest, logger: Logger = .current) async throws -> GetIdleRecommendationsResponse {
         try await self.client.execute(
             operation: "GetIdleRecommendations", 
             path: "/", 
@@ -952,7 +952,7 @@ public struct ComputeOptimizer: AWSService {
         nextToken: String? = nil,
         orderBy: OrderBy? = nil,
         resourceArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdleRecommendationsResponse {
         let input = GetIdleRecommendationsRequest(
             accountIds: accountIds, 
@@ -968,7 +968,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns Lambda function recommendations. Compute Optimizer generates recommendations for functions that meet a specific set of requirements. For more information, see the Supported resources and requirements in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func getLambdaFunctionRecommendations(_ input: GetLambdaFunctionRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLambdaFunctionRecommendationsResponse {
+    public func getLambdaFunctionRecommendations(_ input: GetLambdaFunctionRecommendationsRequest, logger: Logger = .current) async throws -> GetLambdaFunctionRecommendationsResponse {
         try await self.client.execute(
             operation: "GetLambdaFunctionRecommendations", 
             path: "/", 
@@ -994,7 +994,7 @@ public struct ComputeOptimizer: AWSService {
         functionArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLambdaFunctionRecommendationsResponse {
         let input = GetLambdaFunctionRecommendationsRequest(
             accountIds: accountIds, 
@@ -1009,7 +1009,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns license recommendations for Amazon EC2 instances that run on a specific license. Compute Optimizer generates recommendations for licenses that meet a specific set of requirements. For more information, see the Supported resources and requirements in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func getLicenseRecommendations(_ input: GetLicenseRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLicenseRecommendationsResponse {
+    public func getLicenseRecommendations(_ input: GetLicenseRecommendationsRequest, logger: Logger = .current) async throws -> GetLicenseRecommendationsResponse {
         try await self.client.execute(
             operation: "GetLicenseRecommendations", 
             path: "/", 
@@ -1035,7 +1035,7 @@ public struct ComputeOptimizer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLicenseRecommendationsResponse {
         let input = GetLicenseRecommendationsRequest(
             accountIds: accountIds, 
@@ -1050,7 +1050,7 @@ public struct ComputeOptimizer: AWSService {
     ///  Returns the projected metrics of Aurora and RDS database recommendations.
     @Sendable
     @inlinable
-    public func getRDSDatabaseRecommendationProjectedMetrics(_ input: GetRDSDatabaseRecommendationProjectedMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRDSDatabaseRecommendationProjectedMetricsResponse {
+    public func getRDSDatabaseRecommendationProjectedMetrics(_ input: GetRDSDatabaseRecommendationProjectedMetricsRequest, logger: Logger = .current) async throws -> GetRDSDatabaseRecommendationProjectedMetricsResponse {
         try await self.client.execute(
             operation: "GetRDSDatabaseRecommendationProjectedMetrics", 
             path: "/", 
@@ -1078,7 +1078,7 @@ public struct ComputeOptimizer: AWSService {
         resourceArn: String,
         startTime: Date,
         stat: MetricStatistic,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRDSDatabaseRecommendationProjectedMetricsResponse {
         let input = GetRDSDatabaseRecommendationProjectedMetricsRequest(
             endTime: endTime, 
@@ -1094,7 +1094,7 @@ public struct ComputeOptimizer: AWSService {
     ///  Returns Amazon Aurora and RDS database recommendations.  Compute Optimizer generates recommendations for Amazon Aurora and RDS databases that  meet a specific set of requirements. For more information, see the Supported resources and requirements in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func getRDSDatabaseRecommendations(_ input: GetRDSDatabaseRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRDSDatabaseRecommendationsResponse {
+    public func getRDSDatabaseRecommendations(_ input: GetRDSDatabaseRecommendationsRequest, logger: Logger = .current) async throws -> GetRDSDatabaseRecommendationsResponse {
         try await self.client.execute(
             operation: "GetRDSDatabaseRecommendations", 
             path: "/", 
@@ -1122,7 +1122,7 @@ public struct ComputeOptimizer: AWSService {
         nextToken: String? = nil,
         recommendationPreferences: RecommendationPreferences? = nil,
         resourceArns: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRDSDatabaseRecommendationsResponse {
         let input = GetRDSDatabaseRecommendationsRequest(
             accountIds: accountIds, 
@@ -1138,7 +1138,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns existing recommendation preferences, such as enhanced infrastructure metrics. Use the scope parameter to specify which preferences to return. You can specify to return preferences for an organization, a specific account ID, or a specific EC2 instance or Auto Scaling group Amazon Resource Name (ARN). For more information, see Activating enhanced infrastructure metrics in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func getRecommendationPreferences(_ input: GetRecommendationPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationPreferencesResponse {
+    public func getRecommendationPreferences(_ input: GetRecommendationPreferencesRequest, logger: Logger = .current) async throws -> GetRecommendationPreferencesResponse {
         try await self.client.execute(
             operation: "GetRecommendationPreferences", 
             path: "/", 
@@ -1162,7 +1162,7 @@ public struct ComputeOptimizer: AWSService {
         nextToken: String? = nil,
         resourceType: ResourceType,
         scope: Scope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendationPreferencesResponse {
         let input = GetRecommendationPreferencesRequest(
             maxResults: maxResults, 
@@ -1176,7 +1176,7 @@ public struct ComputeOptimizer: AWSService {
     /// Returns the optimization findings for an account. It returns the number of:   Amazon EC2 instances in an account that are Underprovisioned, Overprovisioned, or Optimized.   EC2Auto Scaling groups in an account that are NotOptimized, or Optimized.   Amazon EBS volumes in an account that are NotOptimized, or Optimized.   Lambda functions in an account that are NotOptimized, or Optimized.   Amazon ECS services in an account that are Underprovisioned,  Overprovisioned, or Optimized.   Commercial software licenses in an account that are InsufficientMetrics,  NotOptimized or Optimized.   Amazon Aurora and Amazon RDS databases in an account that are Underprovisioned,  Overprovisioned, Optimized, or NotOptimized.
     @Sendable
     @inlinable
-    public func getRecommendationSummaries(_ input: GetRecommendationSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationSummariesResponse {
+    public func getRecommendationSummaries(_ input: GetRecommendationSummariesRequest, logger: Logger = .current) async throws -> GetRecommendationSummariesResponse {
         try await self.client.execute(
             operation: "GetRecommendationSummaries", 
             path: "/", 
@@ -1198,7 +1198,7 @@ public struct ComputeOptimizer: AWSService {
         accountIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendationSummariesResponse {
         let input = GetRecommendationSummariesRequest(
             accountIds: accountIds, 
@@ -1211,7 +1211,7 @@ public struct ComputeOptimizer: AWSService {
     /// Creates a new recommendation preference or updates an existing recommendation preference, such as enhanced infrastructure metrics. For more information, see Activating enhanced infrastructure metrics in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func putRecommendationPreferences(_ input: PutRecommendationPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRecommendationPreferencesResponse {
+    public func putRecommendationPreferences(_ input: PutRecommendationPreferencesRequest, logger: Logger = .current) async throws -> PutRecommendationPreferencesResponse {
         try await self.client.execute(
             operation: "PutRecommendationPreferences", 
             path: "/", 
@@ -1245,7 +1245,7 @@ public struct ComputeOptimizer: AWSService {
         savingsEstimationMode: SavingsEstimationMode? = nil,
         scope: Scope? = nil,
         utilizationPreferences: [UtilizationPreference]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRecommendationPreferencesResponse {
         let input = PutRecommendationPreferencesRequest(
             enhancedInfrastructureMetrics: enhancedInfrastructureMetrics, 
@@ -1264,7 +1264,7 @@ public struct ComputeOptimizer: AWSService {
     /// Updates the enrollment (opt in and opt out) status of an account to the Compute Optimizer service. If the account is a management account of an organization, this action can also be used to enroll member accounts of the organization. You must have the appropriate permissions to opt in to Compute Optimizer, to view its recommendations, and to opt out. For more information, see Controlling access with Amazon Web Services Identity and Access Management in the Compute Optimizer User Guide. When you opt in, Compute Optimizer automatically creates a service-linked role in your account to access its data. For more information, see Using Service-Linked Roles for Compute Optimizer in the Compute Optimizer User Guide.
     @Sendable
     @inlinable
-    public func updateEnrollmentStatus(_ input: UpdateEnrollmentStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnrollmentStatusResponse {
+    public func updateEnrollmentStatus(_ input: UpdateEnrollmentStatusRequest, logger: Logger = .current) async throws -> UpdateEnrollmentStatusResponse {
         try await self.client.execute(
             operation: "UpdateEnrollmentStatus", 
             path: "/", 
@@ -1284,7 +1284,7 @@ public struct ComputeOptimizer: AWSService {
     public func updateEnrollmentStatus(
         includeMemberAccounts: Bool? = nil,
         status: Status,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnrollmentStatusResponse {
         let input = UpdateEnrollmentStatusRequest(
             includeMemberAccounts: includeMemberAccounts, 
@@ -1315,7 +1315,7 @@ extension ComputeOptimizer {
     @inlinable
     public func describeRecommendationExportJobsPaginator(
         _ input: DescribeRecommendationExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRecommendationExportJobsRequest, DescribeRecommendationExportJobsResponse> {
         return .init(
             input: input,
@@ -1337,7 +1337,7 @@ extension ComputeOptimizer {
         filters: [JobFilter]? = nil,
         jobIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRecommendationExportJobsRequest, DescribeRecommendationExportJobsResponse> {
         let input = DescribeRecommendationExportJobsRequest(
             filters: filters, 
@@ -1355,7 +1355,7 @@ extension ComputeOptimizer {
     @inlinable
     public func getEnrollmentStatusesForOrganizationPaginator(
         _ input: GetEnrollmentStatusesForOrganizationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEnrollmentStatusesForOrganizationRequest, GetEnrollmentStatusesForOrganizationResponse> {
         return .init(
             input: input,
@@ -1375,7 +1375,7 @@ extension ComputeOptimizer {
     public func getEnrollmentStatusesForOrganizationPaginator(
         filters: [EnrollmentFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEnrollmentStatusesForOrganizationRequest, GetEnrollmentStatusesForOrganizationResponse> {
         let input = GetEnrollmentStatusesForOrganizationRequest(
             filters: filters, 
@@ -1392,7 +1392,7 @@ extension ComputeOptimizer {
     @inlinable
     public func getLambdaFunctionRecommendationsPaginator(
         _ input: GetLambdaFunctionRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetLambdaFunctionRecommendationsRequest, GetLambdaFunctionRecommendationsResponse> {
         return .init(
             input: input,
@@ -1416,7 +1416,7 @@ extension ComputeOptimizer {
         filters: [LambdaFunctionRecommendationFilter]? = nil,
         functionArns: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetLambdaFunctionRecommendationsRequest, GetLambdaFunctionRecommendationsResponse> {
         let input = GetLambdaFunctionRecommendationsRequest(
             accountIds: accountIds, 
@@ -1435,7 +1435,7 @@ extension ComputeOptimizer {
     @inlinable
     public func getRecommendationPreferencesPaginator(
         _ input: GetRecommendationPreferencesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetRecommendationPreferencesRequest, GetRecommendationPreferencesResponse> {
         return .init(
             input: input,
@@ -1457,7 +1457,7 @@ extension ComputeOptimizer {
         maxResults: Int? = nil,
         resourceType: ResourceType,
         scope: Scope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetRecommendationPreferencesRequest, GetRecommendationPreferencesResponse> {
         let input = GetRecommendationPreferencesRequest(
             maxResults: maxResults, 
@@ -1475,7 +1475,7 @@ extension ComputeOptimizer {
     @inlinable
     public func getRecommendationSummariesPaginator(
         _ input: GetRecommendationSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetRecommendationSummariesRequest, GetRecommendationSummariesResponse> {
         return .init(
             input: input,
@@ -1495,7 +1495,7 @@ extension ComputeOptimizer {
     public func getRecommendationSummariesPaginator(
         accountIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetRecommendationSummariesRequest, GetRecommendationSummariesResponse> {
         let input = GetRecommendationSummariesRequest(
             accountIds: accountIds, 

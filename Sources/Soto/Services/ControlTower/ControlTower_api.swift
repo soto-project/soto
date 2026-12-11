@@ -133,7 +133,7 @@ public struct ControlTower: AWSService {
     /// Creates a new landing zone. This API call starts an asynchronous operation that creates and configures a landing zone, based on the parameters specified in the manifest JSON file.
     @Sendable
     @inlinable
-    public func createLandingZone(_ input: CreateLandingZoneInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLandingZoneOutput {
+    public func createLandingZone(_ input: CreateLandingZoneInput, logger: Logger = .current) async throws -> CreateLandingZoneOutput {
         try await self.client.execute(
             operation: "CreateLandingZone", 
             path: "/create-landingzone", 
@@ -157,7 +157,7 @@ public struct ControlTower: AWSService {
         remediationTypes: [RemediationType]? = nil,
         tags: [String: String]? = nil,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLandingZoneOutput {
         let input = CreateLandingZoneInput(
             manifest: manifest, 
@@ -171,7 +171,7 @@ public struct ControlTower: AWSService {
     /// Decommissions a landing zone. This API call starts an asynchronous operation that deletes Amazon Web Services Control Tower resources deployed in accounts managed by Amazon Web Services Control Tower. Decommissioning a landing zone is a process with significant consequences, and it cannot be undone. We strongly recommend that you perform this decommissioning process only if you intend to stop using your landing zone.
     @Sendable
     @inlinable
-    public func deleteLandingZone(_ input: DeleteLandingZoneInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLandingZoneOutput {
+    public func deleteLandingZone(_ input: DeleteLandingZoneInput, logger: Logger = .current) async throws -> DeleteLandingZoneOutput {
         try await self.client.execute(
             operation: "DeleteLandingZone", 
             path: "/delete-landingzone", 
@@ -189,7 +189,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func deleteLandingZone(
         landingZoneIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLandingZoneOutput {
         let input = DeleteLandingZoneInput(
             landingZoneIdentifier: landingZoneIdentifier
@@ -200,7 +200,7 @@ public struct ControlTower: AWSService {
     /// Disable an EnabledBaseline resource on the specified Target. This API starts an asynchronous operation to remove all resources deployed as part of the baseline enablement. The resource will vary depending on the enabled baseline. For usage examples, see  the Amazon Web Services Control Tower User Guide .
     @Sendable
     @inlinable
-    public func disableBaseline(_ input: DisableBaselineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableBaselineOutput {
+    public func disableBaseline(_ input: DisableBaselineInput, logger: Logger = .current) async throws -> DisableBaselineOutput {
         try await self.client.execute(
             operation: "DisableBaseline", 
             path: "/disable-baseline", 
@@ -218,7 +218,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func disableBaseline(
         enabledBaselineIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableBaselineOutput {
         let input = DisableBaselineInput(
             enabledBaselineIdentifier: enabledBaselineIdentifier
@@ -229,7 +229,7 @@ public struct ControlTower: AWSService {
     /// This API call turns off a control. It starts an asynchronous operation that deletes Amazon Web Services resources on the specified organizational unit and the accounts it contains. The resources will vary according to the control that you specify. For usage examples, see the  Controls Reference Guide .
     @Sendable
     @inlinable
-    public func disableControl(_ input: DisableControlInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableControlOutput {
+    public func disableControl(_ input: DisableControlInput, logger: Logger = .current) async throws -> DisableControlOutput {
         try await self.client.execute(
             operation: "DisableControl", 
             path: "/disable-control", 
@@ -251,7 +251,7 @@ public struct ControlTower: AWSService {
         controlIdentifier: String? = nil,
         enabledControlIdentifier: String? = nil,
         targetIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableControlOutput {
         let input = DisableControlInput(
             controlIdentifier: controlIdentifier, 
@@ -264,7 +264,7 @@ public struct ControlTower: AWSService {
     /// Enable (apply) a Baseline to a Target. This API starts an asynchronous operation to deploy resources specified by the Baseline to the specified Target. For usage examples, see  the Amazon Web Services Control Tower User Guide .
     @Sendable
     @inlinable
-    public func enableBaseline(_ input: EnableBaselineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableBaselineOutput {
+    public func enableBaseline(_ input: EnableBaselineInput, logger: Logger = .current) async throws -> EnableBaselineOutput {
         try await self.client.execute(
             operation: "EnableBaseline", 
             path: "/enable-baseline", 
@@ -290,7 +290,7 @@ public struct ControlTower: AWSService {
         parameters: [EnabledBaselineParameter]? = nil,
         tags: [String: String]? = nil,
         targetIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableBaselineOutput {
         let input = EnableBaselineInput(
             baselineIdentifier: baselineIdentifier, 
@@ -305,7 +305,7 @@ public struct ControlTower: AWSService {
     /// This API call activates a control. It starts an asynchronous operation that creates Amazon Web Services resources on the specified organizational unit and the accounts it contains. The resources created will vary according to the control that you specify. For usage examples, see the  Controls Reference Guide .
     @Sendable
     @inlinable
-    public func enableControl(_ input: EnableControlInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableControlOutput {
+    public func enableControl(_ input: EnableControlInput, logger: Logger = .current) async throws -> EnableControlOutput {
         try await self.client.execute(
             operation: "EnableControl", 
             path: "/enable-control", 
@@ -329,7 +329,7 @@ public struct ControlTower: AWSService {
         parameters: [EnabledControlParameter]? = nil,
         tags: [String: String]? = nil,
         targetIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableControlOutput {
         let input = EnableControlInput(
             controlIdentifier: controlIdentifier, 
@@ -343,7 +343,7 @@ public struct ControlTower: AWSService {
     /// Retrieve details about an existing Baseline resource by specifying its identifier. For usage examples, see  the Amazon Web Services Control Tower User Guide .
     @Sendable
     @inlinable
-    public func getBaseline(_ input: GetBaselineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBaselineOutput {
+    public func getBaseline(_ input: GetBaselineInput, logger: Logger = .current) async throws -> GetBaselineOutput {
         try await self.client.execute(
             operation: "GetBaseline", 
             path: "/get-baseline", 
@@ -361,7 +361,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func getBaseline(
         baselineIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBaselineOutput {
         let input = GetBaselineInput(
             baselineIdentifier: baselineIdentifier
@@ -372,7 +372,7 @@ public struct ControlTower: AWSService {
     /// Returns the details of an asynchronous baseline operation, as initiated by any of these APIs: EnableBaseline, DisableBaseline, UpdateEnabledBaseline, ResetEnabledBaseline. A status message is displayed in case of operation failure. For usage examples, see  the Amazon Web Services Control Tower User Guide .
     @Sendable
     @inlinable
-    public func getBaselineOperation(_ input: GetBaselineOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBaselineOperationOutput {
+    public func getBaselineOperation(_ input: GetBaselineOperationInput, logger: Logger = .current) async throws -> GetBaselineOperationOutput {
         try await self.client.execute(
             operation: "GetBaselineOperation", 
             path: "/get-baseline-operation", 
@@ -390,7 +390,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func getBaselineOperation(
         operationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBaselineOperationOutput {
         let input = GetBaselineOperationInput(
             operationIdentifier: operationIdentifier
@@ -401,7 +401,7 @@ public struct ControlTower: AWSService {
     /// Returns the status of a particular EnableControl or DisableControl operation. Displays a message in case of error. Details for an operation are available for 90 days. For usage examples, see the  Controls Reference Guide .
     @Sendable
     @inlinable
-    public func getControlOperation(_ input: GetControlOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetControlOperationOutput {
+    public func getControlOperation(_ input: GetControlOperationInput, logger: Logger = .current) async throws -> GetControlOperationOutput {
         try await self.client.execute(
             operation: "GetControlOperation", 
             path: "/get-control-operation", 
@@ -419,7 +419,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func getControlOperation(
         operationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetControlOperationOutput {
         let input = GetControlOperationInput(
             operationIdentifier: operationIdentifier
@@ -430,7 +430,7 @@ public struct ControlTower: AWSService {
     /// Retrieve details of an EnabledBaseline resource by specifying its identifier.
     @Sendable
     @inlinable
-    public func getEnabledBaseline(_ input: GetEnabledBaselineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnabledBaselineOutput {
+    public func getEnabledBaseline(_ input: GetEnabledBaselineInput, logger: Logger = .current) async throws -> GetEnabledBaselineOutput {
         try await self.client.execute(
             operation: "GetEnabledBaseline", 
             path: "/get-enabled-baseline", 
@@ -448,7 +448,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func getEnabledBaseline(
         enabledBaselineIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnabledBaselineOutput {
         let input = GetEnabledBaselineInput(
             enabledBaselineIdentifier: enabledBaselineIdentifier
@@ -459,7 +459,7 @@ public struct ControlTower: AWSService {
     /// Retrieves details about an enabled control. For usage examples, see the  Controls Reference Guide .
     @Sendable
     @inlinable
-    public func getEnabledControl(_ input: GetEnabledControlInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnabledControlOutput {
+    public func getEnabledControl(_ input: GetEnabledControlInput, logger: Logger = .current) async throws -> GetEnabledControlOutput {
         try await self.client.execute(
             operation: "GetEnabledControl", 
             path: "/get-enabled-control", 
@@ -477,7 +477,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func getEnabledControl(
         enabledControlIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnabledControlOutput {
         let input = GetEnabledControlInput(
             enabledControlIdentifier: enabledControlIdentifier
@@ -488,7 +488,7 @@ public struct ControlTower: AWSService {
     /// Returns details about the landing zone. Displays a message in case of error.
     @Sendable
     @inlinable
-    public func getLandingZone(_ input: GetLandingZoneInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLandingZoneOutput {
+    public func getLandingZone(_ input: GetLandingZoneInput, logger: Logger = .current) async throws -> GetLandingZoneOutput {
         try await self.client.execute(
             operation: "GetLandingZone", 
             path: "/get-landingzone", 
@@ -506,7 +506,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func getLandingZone(
         landingZoneIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLandingZoneOutput {
         let input = GetLandingZoneInput(
             landingZoneIdentifier: landingZoneIdentifier
@@ -517,7 +517,7 @@ public struct ControlTower: AWSService {
     /// Returns the status of the specified landing zone operation. Details for an operation are available for 90 days.
     @Sendable
     @inlinable
-    public func getLandingZoneOperation(_ input: GetLandingZoneOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLandingZoneOperationOutput {
+    public func getLandingZoneOperation(_ input: GetLandingZoneOperationInput, logger: Logger = .current) async throws -> GetLandingZoneOperationOutput {
         try await self.client.execute(
             operation: "GetLandingZoneOperation", 
             path: "/get-landingzone-operation", 
@@ -535,7 +535,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func getLandingZoneOperation(
         operationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLandingZoneOperationOutput {
         let input = GetLandingZoneOperationInput(
             operationIdentifier: operationIdentifier
@@ -546,7 +546,7 @@ public struct ControlTower: AWSService {
     /// Returns a summary list of all available baselines. For usage examples, see  the Amazon Web Services Control Tower User Guide .
     @Sendable
     @inlinable
-    public func listBaselines(_ input: ListBaselinesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBaselinesOutput {
+    public func listBaselines(_ input: ListBaselinesInput, logger: Logger = .current) async throws -> ListBaselinesOutput {
         try await self.client.execute(
             operation: "ListBaselines", 
             path: "/list-baselines", 
@@ -566,7 +566,7 @@ public struct ControlTower: AWSService {
     public func listBaselines(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBaselinesOutput {
         let input = ListBaselinesInput(
             maxResults: maxResults, 
@@ -578,7 +578,7 @@ public struct ControlTower: AWSService {
     /// Provides a list of operations in progress or queued. For usage examples, see ListControlOperation examples.
     @Sendable
     @inlinable
-    public func listControlOperations(_ input: ListControlOperationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListControlOperationsOutput {
+    public func listControlOperations(_ input: ListControlOperationsInput, logger: Logger = .current) async throws -> ListControlOperationsOutput {
         try await self.client.execute(
             operation: "ListControlOperations", 
             path: "/list-control-operations", 
@@ -600,7 +600,7 @@ public struct ControlTower: AWSService {
         filter: ControlOperationFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListControlOperationsOutput {
         let input = ListControlOperationsInput(
             filter: filter, 
@@ -613,7 +613,7 @@ public struct ControlTower: AWSService {
     /// Returns a list of summaries describing EnabledBaseline resources. You can filter the list by the corresponding Baseline or Target of the EnabledBaseline resources. For usage examples, see  the Amazon Web Services Control Tower User Guide .
     @Sendable
     @inlinable
-    public func listEnabledBaselines(_ input: ListEnabledBaselinesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnabledBaselinesOutput {
+    public func listEnabledBaselines(_ input: ListEnabledBaselinesInput, logger: Logger = .current) async throws -> ListEnabledBaselinesOutput {
         try await self.client.execute(
             operation: "ListEnabledBaselines", 
             path: "/list-enabled-baselines", 
@@ -637,7 +637,7 @@ public struct ControlTower: AWSService {
         includeChildren: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnabledBaselinesOutput {
         let input = ListEnabledBaselinesInput(
             filter: filter, 
@@ -651,7 +651,7 @@ public struct ControlTower: AWSService {
     /// Lists the controls enabled by Amazon Web Services Control Tower on the specified organizational unit and the accounts it contains. For usage examples, see the  Controls Reference Guide .
     @Sendable
     @inlinable
-    public func listEnabledControls(_ input: ListEnabledControlsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnabledControlsOutput {
+    public func listEnabledControls(_ input: ListEnabledControlsInput, logger: Logger = .current) async throws -> ListEnabledControlsOutput {
         try await self.client.execute(
             operation: "ListEnabledControls", 
             path: "/list-enabled-controls", 
@@ -677,7 +677,7 @@ public struct ControlTower: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         targetIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnabledControlsOutput {
         let input = ListEnabledControlsInput(
             filter: filter, 
@@ -692,7 +692,7 @@ public struct ControlTower: AWSService {
     /// Lists all landing zone operations from the past 90 days. Results are sorted by time, with the most recent operation first.
     @Sendable
     @inlinable
-    public func listLandingZoneOperations(_ input: ListLandingZoneOperationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLandingZoneOperationsOutput {
+    public func listLandingZoneOperations(_ input: ListLandingZoneOperationsInput, logger: Logger = .current) async throws -> ListLandingZoneOperationsOutput {
         try await self.client.execute(
             operation: "ListLandingZoneOperations", 
             path: "/list-landingzone-operations", 
@@ -714,7 +714,7 @@ public struct ControlTower: AWSService {
         filter: LandingZoneOperationFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLandingZoneOperationsOutput {
         let input = ListLandingZoneOperationsInput(
             filter: filter, 
@@ -727,7 +727,7 @@ public struct ControlTower: AWSService {
     /// Returns the landing zone ARN for the landing zone deployed in your managed account. This API also creates an ARN for existing accounts that do not yet have a landing zone ARN.  Returns one landing zone ARN.
     @Sendable
     @inlinable
-    public func listLandingZones(_ input: ListLandingZonesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLandingZonesOutput {
+    public func listLandingZones(_ input: ListLandingZonesInput, logger: Logger = .current) async throws -> ListLandingZonesOutput {
         try await self.client.execute(
             operation: "ListLandingZones", 
             path: "/list-landingzones", 
@@ -747,7 +747,7 @@ public struct ControlTower: AWSService {
     public func listLandingZones(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLandingZonesOutput {
         let input = ListLandingZonesInput(
             maxResults: maxResults, 
@@ -759,7 +759,7 @@ public struct ControlTower: AWSService {
     /// Returns a list of tags associated with the resource. For usage examples, see the  Controls Reference Guide .
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -777,7 +777,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -788,7 +788,7 @@ public struct ControlTower: AWSService {
     /// Re-enables an EnabledBaseline resource. For example, this API can re-apply the existing Baseline after a new member account is moved to the target OU. For usage examples, see  the Amazon Web Services Control Tower User Guide .
     @Sendable
     @inlinable
-    public func resetEnabledBaseline(_ input: ResetEnabledBaselineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetEnabledBaselineOutput {
+    public func resetEnabledBaseline(_ input: ResetEnabledBaselineInput, logger: Logger = .current) async throws -> ResetEnabledBaselineOutput {
         try await self.client.execute(
             operation: "ResetEnabledBaseline", 
             path: "/reset-enabled-baseline", 
@@ -806,7 +806,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func resetEnabledBaseline(
         enabledBaselineIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetEnabledBaselineOutput {
         let input = ResetEnabledBaselineInput(
             enabledBaselineIdentifier: enabledBaselineIdentifier
@@ -817,7 +817,7 @@ public struct ControlTower: AWSService {
     /// Resets an enabled control. Does not work for controls implemented with SCPs.
     @Sendable
     @inlinable
-    public func resetEnabledControl(_ input: ResetEnabledControlInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetEnabledControlOutput {
+    public func resetEnabledControl(_ input: ResetEnabledControlInput, logger: Logger = .current) async throws -> ResetEnabledControlOutput {
         try await self.client.execute(
             operation: "ResetEnabledControl", 
             path: "/reset-enabled-control", 
@@ -835,7 +835,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func resetEnabledControl(
         enabledControlIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetEnabledControlOutput {
         let input = ResetEnabledControlInput(
             enabledControlIdentifier: enabledControlIdentifier
@@ -846,7 +846,7 @@ public struct ControlTower: AWSService {
     /// This API call resets a landing zone. It starts an asynchronous operation that resets the landing zone to the parameters specified in the original configuration, which you specified in the manifest file. Nothing in the manifest file's original landing zone configuration is changed during the reset process, by default. This API is not the same as a rollback of a landing zone version, which is not a supported operation.
     @Sendable
     @inlinable
-    public func resetLandingZone(_ input: ResetLandingZoneInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetLandingZoneOutput {
+    public func resetLandingZone(_ input: ResetLandingZoneInput, logger: Logger = .current) async throws -> ResetLandingZoneOutput {
         try await self.client.execute(
             operation: "ResetLandingZone", 
             path: "/reset-landingzone", 
@@ -864,7 +864,7 @@ public struct ControlTower: AWSService {
     @inlinable
     public func resetLandingZone(
         landingZoneIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetLandingZoneOutput {
         let input = ResetLandingZoneInput(
             landingZoneIdentifier: landingZoneIdentifier
@@ -875,7 +875,7 @@ public struct ControlTower: AWSService {
     /// Applies tags to a resource. For usage examples, see the  Controls Reference Guide .
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -895,7 +895,7 @@ public struct ControlTower: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -907,7 +907,7 @@ public struct ControlTower: AWSService {
     /// Removes tags from a resource. For usage examples, see the  Controls Reference Guide .
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -927,7 +927,7 @@ public struct ControlTower: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -939,7 +939,7 @@ public struct ControlTower: AWSService {
     /// Updates an EnabledBaseline resource's applied parameters or version. For usage examples, see  the Amazon Web Services Control Tower User Guide .
     @Sendable
     @inlinable
-    public func updateEnabledBaseline(_ input: UpdateEnabledBaselineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnabledBaselineOutput {
+    public func updateEnabledBaseline(_ input: UpdateEnabledBaselineInput, logger: Logger = .current) async throws -> UpdateEnabledBaselineOutput {
         try await self.client.execute(
             operation: "UpdateEnabledBaseline", 
             path: "/update-enabled-baseline", 
@@ -961,7 +961,7 @@ public struct ControlTower: AWSService {
         baselineVersion: String,
         enabledBaselineIdentifier: String,
         parameters: [EnabledBaselineParameter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnabledBaselineOutput {
         let input = UpdateEnabledBaselineInput(
             baselineVersion: baselineVersion, 
@@ -974,7 +974,7 @@ public struct ControlTower: AWSService {
     ///  Updates the configuration of an already enabled control. If the enabled control shows an EnablementStatus of SUCCEEDED, supply parameters that are different from the currently configured parameters. Otherwise, Amazon Web Services Control Tower will not accept the request. If the enabled control shows an EnablementStatus of FAILED, Amazon Web Services Control Tower updates the control to match any valid parameters that you supply. If the DriftSummary status for the control shows as DRIFTED, you cannot call this API. Instead, you can update the control by calling the ResetEnabledControl API. Alternatively, you can call DisableControl and then call EnableControl again. Also, you can run an extending governance operation to repair drift. For usage examples, see the  Controls Reference Guide .
     @Sendable
     @inlinable
-    public func updateEnabledControl(_ input: UpdateEnabledControlInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnabledControlOutput {
+    public func updateEnabledControl(_ input: UpdateEnabledControlInput, logger: Logger = .current) async throws -> UpdateEnabledControlOutput {
         try await self.client.execute(
             operation: "UpdateEnabledControl", 
             path: "/update-enabled-control", 
@@ -994,7 +994,7 @@ public struct ControlTower: AWSService {
     public func updateEnabledControl(
         enabledControlIdentifier: String,
         parameters: [EnabledControlParameter],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnabledControlOutput {
         let input = UpdateEnabledControlInput(
             enabledControlIdentifier: enabledControlIdentifier, 
@@ -1006,7 +1006,7 @@ public struct ControlTower: AWSService {
     /// This API call updates the landing zone. It starts an asynchronous operation that updates the landing zone based on the new landing zone version, or on the changed parameters specified in the updated manifest file.
     @Sendable
     @inlinable
-    public func updateLandingZone(_ input: UpdateLandingZoneInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLandingZoneOutput {
+    public func updateLandingZone(_ input: UpdateLandingZoneInput, logger: Logger = .current) async throws -> UpdateLandingZoneOutput {
         try await self.client.execute(
             operation: "UpdateLandingZone", 
             path: "/update-landingzone", 
@@ -1030,7 +1030,7 @@ public struct ControlTower: AWSService {
         manifest: AWSDocument? = nil,
         remediationTypes: [RemediationType]? = nil,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLandingZoneOutput {
         let input = UpdateLandingZoneInput(
             landingZoneIdentifier: landingZoneIdentifier, 
@@ -1063,7 +1063,7 @@ extension ControlTower {
     @inlinable
     public func listBaselinesPaginator(
         _ input: ListBaselinesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBaselinesInput, ListBaselinesOutput> {
         return .init(
             input: input,
@@ -1081,7 +1081,7 @@ extension ControlTower {
     @inlinable
     public func listBaselinesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBaselinesInput, ListBaselinesOutput> {
         let input = ListBaselinesInput(
             maxResults: maxResults
@@ -1097,7 +1097,7 @@ extension ControlTower {
     @inlinable
     public func listControlOperationsPaginator(
         _ input: ListControlOperationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListControlOperationsInput, ListControlOperationsOutput> {
         return .init(
             input: input,
@@ -1117,7 +1117,7 @@ extension ControlTower {
     public func listControlOperationsPaginator(
         filter: ControlOperationFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListControlOperationsInput, ListControlOperationsOutput> {
         let input = ListControlOperationsInput(
             filter: filter, 
@@ -1134,7 +1134,7 @@ extension ControlTower {
     @inlinable
     public func listEnabledBaselinesPaginator(
         _ input: ListEnabledBaselinesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnabledBaselinesInput, ListEnabledBaselinesOutput> {
         return .init(
             input: input,
@@ -1156,7 +1156,7 @@ extension ControlTower {
         filter: EnabledBaselineFilter? = nil,
         includeChildren: Bool? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnabledBaselinesInput, ListEnabledBaselinesOutput> {
         let input = ListEnabledBaselinesInput(
             filter: filter, 
@@ -1174,7 +1174,7 @@ extension ControlTower {
     @inlinable
     public func listEnabledControlsPaginator(
         _ input: ListEnabledControlsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnabledControlsInput, ListEnabledControlsOutput> {
         return .init(
             input: input,
@@ -1198,7 +1198,7 @@ extension ControlTower {
         includeChildren: Bool? = nil,
         maxResults: Int? = nil,
         targetIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnabledControlsInput, ListEnabledControlsOutput> {
         let input = ListEnabledControlsInput(
             filter: filter, 
@@ -1217,7 +1217,7 @@ extension ControlTower {
     @inlinable
     public func listLandingZoneOperationsPaginator(
         _ input: ListLandingZoneOperationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLandingZoneOperationsInput, ListLandingZoneOperationsOutput> {
         return .init(
             input: input,
@@ -1237,7 +1237,7 @@ extension ControlTower {
     public func listLandingZoneOperationsPaginator(
         filter: LandingZoneOperationFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLandingZoneOperationsInput, ListLandingZoneOperationsOutput> {
         let input = ListLandingZoneOperationsInput(
             filter: filter, 
@@ -1254,7 +1254,7 @@ extension ControlTower {
     @inlinable
     public func listLandingZonesPaginator(
         _ input: ListLandingZonesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLandingZonesInput, ListLandingZonesOutput> {
         return .init(
             input: input,
@@ -1272,7 +1272,7 @@ extension ControlTower {
     @inlinable
     public func listLandingZonesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLandingZonesInput, ListLandingZonesOutput> {
         let input = ListLandingZonesInput(
             maxResults: maxResults

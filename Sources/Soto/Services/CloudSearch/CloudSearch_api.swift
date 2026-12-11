@@ -121,7 +121,7 @@ public struct CloudSearch: AWSService {
     /// Indexes the search suggestions. For more information, see Configuring Suggesters in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func buildSuggesters(_ input: BuildSuggestersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BuildSuggestersResponse {
+    public func buildSuggesters(_ input: BuildSuggestersRequest, logger: Logger = .current) async throws -> BuildSuggestersResponse {
         try await self.client.execute(
             operation: "BuildSuggesters", 
             path: "/", 
@@ -139,7 +139,7 @@ public struct CloudSearch: AWSService {
     @inlinable
     public func buildSuggesters(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BuildSuggestersResponse {
         let input = BuildSuggestersRequest(
             domainName: domainName
@@ -150,7 +150,7 @@ public struct CloudSearch: AWSService {
     /// Creates a new search domain. For more information, see Creating a Search Domain in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainResponse {
+    public func createDomain(_ input: CreateDomainRequest, logger: Logger = .current) async throws -> CreateDomainResponse {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/", 
@@ -168,7 +168,7 @@ public struct CloudSearch: AWSService {
     @inlinable
     public func createDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainResponse {
         let input = CreateDomainRequest(
             domainName: domainName
@@ -179,7 +179,7 @@ public struct CloudSearch: AWSService {
     /// Configures an analysis scheme that can be applied to a text or text-array field to define language-specific text processing options. For more information, see Configuring Analysis Schemes in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func defineAnalysisScheme(_ input: DefineAnalysisSchemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DefineAnalysisSchemeResponse {
+    public func defineAnalysisScheme(_ input: DefineAnalysisSchemeRequest, logger: Logger = .current) async throws -> DefineAnalysisSchemeResponse {
         try await self.client.execute(
             operation: "DefineAnalysisScheme", 
             path: "/", 
@@ -199,7 +199,7 @@ public struct CloudSearch: AWSService {
     public func defineAnalysisScheme(
         analysisScheme: AnalysisScheme,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DefineAnalysisSchemeResponse {
         let input = DefineAnalysisSchemeRequest(
             analysisScheme: analysisScheme, 
@@ -211,7 +211,7 @@ public struct CloudSearch: AWSService {
     /// Configures an Expression for the search domain. Used to create new expressions and modify existing ones.  If the expression exists, the new configuration replaces the old one. For more information, see Configuring Expressions in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func defineExpression(_ input: DefineExpressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DefineExpressionResponse {
+    public func defineExpression(_ input: DefineExpressionRequest, logger: Logger = .current) async throws -> DefineExpressionResponse {
         try await self.client.execute(
             operation: "DefineExpression", 
             path: "/", 
@@ -231,7 +231,7 @@ public struct CloudSearch: AWSService {
     public func defineExpression(
         domainName: String,
         expression: Expression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DefineExpressionResponse {
         let input = DefineExpressionRequest(
             domainName: domainName, 
@@ -243,7 +243,7 @@ public struct CloudSearch: AWSService {
     /// Configures an IndexField for the search domain. Used to create new fields and modify existing ones. You must specify the name of the domain you are configuring and an index field configuration. The index field configuration specifies a unique name, the index field type, and the options you want to configure for the field. The options you can specify depend on the IndexFieldType. If the field exists, the new configuration replaces the old one. For more information, see Configuring Index Fields in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func defineIndexField(_ input: DefineIndexFieldRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DefineIndexFieldResponse {
+    public func defineIndexField(_ input: DefineIndexFieldRequest, logger: Logger = .current) async throws -> DefineIndexFieldResponse {
         try await self.client.execute(
             operation: "DefineIndexField", 
             path: "/", 
@@ -263,7 +263,7 @@ public struct CloudSearch: AWSService {
     public func defineIndexField(
         domainName: String,
         indexField: IndexField,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DefineIndexFieldResponse {
         let input = DefineIndexFieldRequest(
             domainName: domainName, 
@@ -275,7 +275,7 @@ public struct CloudSearch: AWSService {
     /// Configures a suggester for a domain. A suggester enables you to display possible matches before users finish typing their queries. When you configure a suggester, you must specify the name of the text field you want to search for possible matches and a unique name for the suggester. For more information, see Getting Search Suggestions in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func defineSuggester(_ input: DefineSuggesterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DefineSuggesterResponse {
+    public func defineSuggester(_ input: DefineSuggesterRequest, logger: Logger = .current) async throws -> DefineSuggesterResponse {
         try await self.client.execute(
             operation: "DefineSuggester", 
             path: "/", 
@@ -295,7 +295,7 @@ public struct CloudSearch: AWSService {
     public func defineSuggester(
         domainName: String,
         suggester: Suggester,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DefineSuggesterResponse {
         let input = DefineSuggesterRequest(
             domainName: domainName, 
@@ -307,7 +307,7 @@ public struct CloudSearch: AWSService {
     /// Deletes an analysis scheme. For more information, see Configuring Analysis Schemes in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func deleteAnalysisScheme(_ input: DeleteAnalysisSchemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAnalysisSchemeResponse {
+    public func deleteAnalysisScheme(_ input: DeleteAnalysisSchemeRequest, logger: Logger = .current) async throws -> DeleteAnalysisSchemeResponse {
         try await self.client.execute(
             operation: "DeleteAnalysisScheme", 
             path: "/", 
@@ -327,7 +327,7 @@ public struct CloudSearch: AWSService {
     public func deleteAnalysisScheme(
         analysisSchemeName: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAnalysisSchemeResponse {
         let input = DeleteAnalysisSchemeRequest(
             analysisSchemeName: analysisSchemeName, 
@@ -339,7 +339,7 @@ public struct CloudSearch: AWSService {
     /// Permanently deletes a search domain and all of its data. Once a domain has been deleted, it cannot be recovered. For more information, see Deleting a Search  Domain in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainResponse {
+    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = .current) async throws -> DeleteDomainResponse {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/", 
@@ -357,7 +357,7 @@ public struct CloudSearch: AWSService {
     @inlinable
     public func deleteDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainResponse {
         let input = DeleteDomainRequest(
             domainName: domainName
@@ -368,7 +368,7 @@ public struct CloudSearch: AWSService {
     /// Removes an Expression from the search domain. For more information, see Configuring Expressions in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func deleteExpression(_ input: DeleteExpressionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExpressionResponse {
+    public func deleteExpression(_ input: DeleteExpressionRequest, logger: Logger = .current) async throws -> DeleteExpressionResponse {
         try await self.client.execute(
             operation: "DeleteExpression", 
             path: "/", 
@@ -388,7 +388,7 @@ public struct CloudSearch: AWSService {
     public func deleteExpression(
         domainName: String,
         expressionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExpressionResponse {
         let input = DeleteExpressionRequest(
             domainName: domainName, 
@@ -400,7 +400,7 @@ public struct CloudSearch: AWSService {
     /// Removes an IndexField from the search domain. For more information, see Configuring Index Fields in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func deleteIndexField(_ input: DeleteIndexFieldRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIndexFieldResponse {
+    public func deleteIndexField(_ input: DeleteIndexFieldRequest, logger: Logger = .current) async throws -> DeleteIndexFieldResponse {
         try await self.client.execute(
             operation: "DeleteIndexField", 
             path: "/", 
@@ -420,7 +420,7 @@ public struct CloudSearch: AWSService {
     public func deleteIndexField(
         domainName: String,
         indexFieldName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIndexFieldResponse {
         let input = DeleteIndexFieldRequest(
             domainName: domainName, 
@@ -432,7 +432,7 @@ public struct CloudSearch: AWSService {
     /// Deletes a suggester. For more information, see Getting Search Suggestions in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func deleteSuggester(_ input: DeleteSuggesterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSuggesterResponse {
+    public func deleteSuggester(_ input: DeleteSuggesterRequest, logger: Logger = .current) async throws -> DeleteSuggesterResponse {
         try await self.client.execute(
             operation: "DeleteSuggester", 
             path: "/", 
@@ -452,7 +452,7 @@ public struct CloudSearch: AWSService {
     public func deleteSuggester(
         domainName: String,
         suggesterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSuggesterResponse {
         let input = DeleteSuggesterRequest(
             domainName: domainName, 
@@ -464,7 +464,7 @@ public struct CloudSearch: AWSService {
     /// Gets the analysis schemes configured for a domain. An analysis scheme defines language-specific text processing options for a text field. Can be limited to specific analysis schemes by name.  By default, shows all analysis schemes and includes any pending changes to the configuration. Set the Deployed option to true to show the active configuration and exclude pending changes.  For more information, see Configuring Analysis Schemes in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func describeAnalysisSchemes(_ input: DescribeAnalysisSchemesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAnalysisSchemesResponse {
+    public func describeAnalysisSchemes(_ input: DescribeAnalysisSchemesRequest, logger: Logger = .current) async throws -> DescribeAnalysisSchemesResponse {
         try await self.client.execute(
             operation: "DescribeAnalysisSchemes", 
             path: "/", 
@@ -486,7 +486,7 @@ public struct CloudSearch: AWSService {
         analysisSchemeNames: [String]? = nil,
         deployed: Bool? = nil,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAnalysisSchemesResponse {
         let input = DescribeAnalysisSchemesRequest(
             analysisSchemeNames: analysisSchemeNames, 
@@ -499,7 +499,7 @@ public struct CloudSearch: AWSService {
     /// Gets the availability options configured for a domain. By default, shows the configuration with any pending changes. Set the Deployed option to true to show the active configuration and exclude pending changes. For more information, see  Configuring Availability Options in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func describeAvailabilityOptions(_ input: DescribeAvailabilityOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAvailabilityOptionsResponse {
+    public func describeAvailabilityOptions(_ input: DescribeAvailabilityOptionsRequest, logger: Logger = .current) async throws -> DescribeAvailabilityOptionsResponse {
         try await self.client.execute(
             operation: "DescribeAvailabilityOptions", 
             path: "/", 
@@ -519,7 +519,7 @@ public struct CloudSearch: AWSService {
     public func describeAvailabilityOptions(
         deployed: Bool? = nil,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAvailabilityOptionsResponse {
         let input = DescribeAvailabilityOptionsRequest(
             deployed: deployed, 
@@ -531,7 +531,7 @@ public struct CloudSearch: AWSService {
     /// Returns the domain's endpoint options, specifically whether all requests to the domain must arrive over HTTPS. For more information, see  Configuring Domain Endpoint Options in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func describeDomainEndpointOptions(_ input: DescribeDomainEndpointOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainEndpointOptionsResponse {
+    public func describeDomainEndpointOptions(_ input: DescribeDomainEndpointOptionsRequest, logger: Logger = .current) async throws -> DescribeDomainEndpointOptionsResponse {
         try await self.client.execute(
             operation: "DescribeDomainEndpointOptions", 
             path: "/", 
@@ -551,7 +551,7 @@ public struct CloudSearch: AWSService {
     public func describeDomainEndpointOptions(
         deployed: Bool? = nil,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainEndpointOptionsResponse {
         let input = DescribeDomainEndpointOptionsRequest(
             deployed: deployed, 
@@ -563,7 +563,7 @@ public struct CloudSearch: AWSService {
     /// Gets information about the search domains owned by this account. Can be limited to specific domains. Shows all domains by default. To get the number of searchable documents in a domain, use the console or submit a matchall request to your domain's search endpoint: q=matchall&amp;q.parser=structured&amp;size=0. For more information, see Getting Information about a Search Domain in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func describeDomains(_ input: DescribeDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDomainsResponse {
+    public func describeDomains(_ input: DescribeDomainsRequest, logger: Logger = .current) async throws -> DescribeDomainsResponse {
         try await self.client.execute(
             operation: "DescribeDomains", 
             path: "/", 
@@ -581,7 +581,7 @@ public struct CloudSearch: AWSService {
     @inlinable
     public func describeDomains(
         domainNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDomainsResponse {
         let input = DescribeDomainsRequest(
             domainNames: domainNames
@@ -592,7 +592,7 @@ public struct CloudSearch: AWSService {
     /// Gets the expressions configured for the search domain. Can be limited to specific expressions by name. By default, shows all expressions and includes any pending changes to the configuration. Set the Deployed option to true to show the active configuration and exclude pending changes. For more information, see  Configuring Expressions in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func describeExpressions(_ input: DescribeExpressionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExpressionsResponse {
+    public func describeExpressions(_ input: DescribeExpressionsRequest, logger: Logger = .current) async throws -> DescribeExpressionsResponse {
         try await self.client.execute(
             operation: "DescribeExpressions", 
             path: "/", 
@@ -614,7 +614,7 @@ public struct CloudSearch: AWSService {
         deployed: Bool? = nil,
         domainName: String,
         expressionNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExpressionsResponse {
         let input = DescribeExpressionsRequest(
             deployed: deployed, 
@@ -627,7 +627,7 @@ public struct CloudSearch: AWSService {
     /// Gets information about the index fields configured for the search domain. Can be limited to specific fields by name.  By default, shows all fields and includes any pending changes to the configuration. Set the Deployed option to true to show the active configuration and exclude pending changes. For more information, see Getting Domain Information in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func describeIndexFields(_ input: DescribeIndexFieldsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIndexFieldsResponse {
+    public func describeIndexFields(_ input: DescribeIndexFieldsRequest, logger: Logger = .current) async throws -> DescribeIndexFieldsResponse {
         try await self.client.execute(
             operation: "DescribeIndexFields", 
             path: "/", 
@@ -649,7 +649,7 @@ public struct CloudSearch: AWSService {
         deployed: Bool? = nil,
         domainName: String,
         fieldNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIndexFieldsResponse {
         let input = DescribeIndexFieldsRequest(
             deployed: deployed, 
@@ -662,7 +662,7 @@ public struct CloudSearch: AWSService {
     /// Gets the scaling parameters configured for a domain. A domain's scaling parameters specify the desired search instance type and replication count. For more information, see   Configuring Scaling Options in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func describeScalingParameters(_ input: DescribeScalingParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScalingParametersResponse {
+    public func describeScalingParameters(_ input: DescribeScalingParametersRequest, logger: Logger = .current) async throws -> DescribeScalingParametersResponse {
         try await self.client.execute(
             operation: "DescribeScalingParameters", 
             path: "/", 
@@ -680,7 +680,7 @@ public struct CloudSearch: AWSService {
     @inlinable
     public func describeScalingParameters(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScalingParametersResponse {
         let input = DescribeScalingParametersRequest(
             domainName: domainName
@@ -691,7 +691,7 @@ public struct CloudSearch: AWSService {
     /// Gets information about the access policies that control access to the domain's document and search endpoints. By default, shows the configuration with any pending changes. Set the Deployed option to true to show the active configuration and exclude pending changes. For more information, see Configuring Access for a Search Domain in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func describeServiceAccessPolicies(_ input: DescribeServiceAccessPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServiceAccessPoliciesResponse {
+    public func describeServiceAccessPolicies(_ input: DescribeServiceAccessPoliciesRequest, logger: Logger = .current) async throws -> DescribeServiceAccessPoliciesResponse {
         try await self.client.execute(
             operation: "DescribeServiceAccessPolicies", 
             path: "/", 
@@ -711,7 +711,7 @@ public struct CloudSearch: AWSService {
     public func describeServiceAccessPolicies(
         deployed: Bool? = nil,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServiceAccessPoliciesResponse {
         let input = DescribeServiceAccessPoliciesRequest(
             deployed: deployed, 
@@ -723,7 +723,7 @@ public struct CloudSearch: AWSService {
     /// Gets the suggesters configured for a domain. A suggester enables you to display possible matches before users finish typing their queries.  Can be limited to specific suggesters by name.  By default, shows all suggesters and includes any pending changes to the configuration. Set the Deployed option to true to show the active configuration and exclude pending changes.  For more information, see Getting Search Suggestions in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func describeSuggesters(_ input: DescribeSuggestersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSuggestersResponse {
+    public func describeSuggesters(_ input: DescribeSuggestersRequest, logger: Logger = .current) async throws -> DescribeSuggestersResponse {
         try await self.client.execute(
             operation: "DescribeSuggesters", 
             path: "/", 
@@ -745,7 +745,7 @@ public struct CloudSearch: AWSService {
         deployed: Bool? = nil,
         domainName: String,
         suggesterNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSuggestersResponse {
         let input = DescribeSuggestersRequest(
             deployed: deployed, 
@@ -758,7 +758,7 @@ public struct CloudSearch: AWSService {
     /// Tells the search domain to start indexing its documents using the latest indexing options. This operation must be invoked to activate options whose OptionStatus is  RequiresIndexDocuments.
     @Sendable
     @inlinable
-    public func indexDocuments(_ input: IndexDocumentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IndexDocumentsResponse {
+    public func indexDocuments(_ input: IndexDocumentsRequest, logger: Logger = .current) async throws -> IndexDocumentsResponse {
         try await self.client.execute(
             operation: "IndexDocuments", 
             path: "/", 
@@ -776,7 +776,7 @@ public struct CloudSearch: AWSService {
     @inlinable
     public func indexDocuments(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IndexDocumentsResponse {
         let input = IndexDocumentsRequest(
             domainName: domainName
@@ -787,7 +787,7 @@ public struct CloudSearch: AWSService {
     /// Lists all search domains owned by an account.
     @Sendable
     @inlinable
-    public func listDomainNames(logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainNamesResponse {
+    public func listDomainNames(logger: Logger = .current) async throws -> ListDomainNamesResponse {
         try await self.client.execute(
             operation: "ListDomainNames", 
             path: "/", 
@@ -800,7 +800,7 @@ public struct CloudSearch: AWSService {
     /// Configures the availability options for a domain. Enabling the Multi-AZ option expands an Amazon CloudSearch domain to an additional Availability Zone in the same Region to increase fault tolerance in the event of a service disruption. Changes to the Multi-AZ option can take about half an hour to become active. For more information, see Configuring Availability Options in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func updateAvailabilityOptions(_ input: UpdateAvailabilityOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAvailabilityOptionsResponse {
+    public func updateAvailabilityOptions(_ input: UpdateAvailabilityOptionsRequest, logger: Logger = .current) async throws -> UpdateAvailabilityOptionsResponse {
         try await self.client.execute(
             operation: "UpdateAvailabilityOptions", 
             path: "/", 
@@ -820,7 +820,7 @@ public struct CloudSearch: AWSService {
     public func updateAvailabilityOptions(
         domainName: String,
         multiAZ: Bool,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAvailabilityOptionsResponse {
         let input = UpdateAvailabilityOptionsRequest(
             domainName: domainName, 
@@ -832,7 +832,7 @@ public struct CloudSearch: AWSService {
     /// Updates the domain's endpoint options, specifically whether all requests to the domain must arrive over HTTPS. For more information, see Configuring Domain Endpoint Options in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func updateDomainEndpointOptions(_ input: UpdateDomainEndpointOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainEndpointOptionsResponse {
+    public func updateDomainEndpointOptions(_ input: UpdateDomainEndpointOptionsRequest, logger: Logger = .current) async throws -> UpdateDomainEndpointOptionsResponse {
         try await self.client.execute(
             operation: "UpdateDomainEndpointOptions", 
             path: "/", 
@@ -852,7 +852,7 @@ public struct CloudSearch: AWSService {
     public func updateDomainEndpointOptions(
         domainEndpointOptions: DomainEndpointOptions,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainEndpointOptionsResponse {
         let input = UpdateDomainEndpointOptionsRequest(
             domainEndpointOptions: domainEndpointOptions, 
@@ -864,7 +864,7 @@ public struct CloudSearch: AWSService {
     /// Configures scaling parameters for a domain. A domain's scaling parameters specify the desired search instance type and replication count. Amazon CloudSearch will still automatically scale your domain based on the volume of data and traffic, but not below the desired instance type and replication count. If the Multi-AZ option is enabled, these values control the resources used per Availability Zone. For more information, see Configuring Scaling Options in the Amazon CloudSearch Developer Guide.
     @Sendable
     @inlinable
-    public func updateScalingParameters(_ input: UpdateScalingParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScalingParametersResponse {
+    public func updateScalingParameters(_ input: UpdateScalingParametersRequest, logger: Logger = .current) async throws -> UpdateScalingParametersResponse {
         try await self.client.execute(
             operation: "UpdateScalingParameters", 
             path: "/", 
@@ -884,7 +884,7 @@ public struct CloudSearch: AWSService {
     public func updateScalingParameters(
         domainName: String,
         scalingParameters: ScalingParameters,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScalingParametersResponse {
         let input = UpdateScalingParametersRequest(
             domainName: domainName, 
@@ -896,7 +896,7 @@ public struct CloudSearch: AWSService {
     /// Configures the access rules that control access to the domain's document and search endpoints. For more information, see  Configuring Access for an Amazon CloudSearch Domain.
     @Sendable
     @inlinable
-    public func updateServiceAccessPolicies(_ input: UpdateServiceAccessPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceAccessPoliciesResponse {
+    public func updateServiceAccessPolicies(_ input: UpdateServiceAccessPoliciesRequest, logger: Logger = .current) async throws -> UpdateServiceAccessPoliciesResponse {
         try await self.client.execute(
             operation: "UpdateServiceAccessPolicies", 
             path: "/", 
@@ -916,7 +916,7 @@ public struct CloudSearch: AWSService {
     public func updateServiceAccessPolicies(
         accessPolicies: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceAccessPoliciesResponse {
         let input = UpdateServiceAccessPoliciesRequest(
             accessPolicies: accessPolicies, 

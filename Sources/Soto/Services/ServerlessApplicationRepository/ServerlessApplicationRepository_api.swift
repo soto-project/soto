@@ -132,7 +132,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Creates an application, optionally including an AWS SAM file to create the first application version in the same call.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/applications", 
@@ -178,7 +178,7 @@ public struct ServerlessApplicationRepository: AWSService {
         spdxLicenseId: String? = nil,
         templateBody: String? = nil,
         templateUrl: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             author: author, 
@@ -203,7 +203,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Creates an application version.
     @Sendable
     @inlinable
-    public func createApplicationVersion(_ input: CreateApplicationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationVersionResponse {
+    public func createApplicationVersion(_ input: CreateApplicationVersionRequest, logger: Logger = .current) async throws -> CreateApplicationVersionResponse {
         try await self.client.execute(
             operation: "CreateApplicationVersion", 
             path: "/applications/{ApplicationId}/versions/{SemanticVersion}", 
@@ -231,7 +231,7 @@ public struct ServerlessApplicationRepository: AWSService {
         sourceCodeUrl: String? = nil,
         templateBody: String? = nil,
         templateUrl: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationVersionResponse {
         let input = CreateApplicationVersionRequest(
             applicationId: applicationId, 
@@ -247,7 +247,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Creates an AWS CloudFormation change set for the given application.
     @Sendable
     @inlinable
-    public func createCloudFormationChangeSet(_ input: CreateCloudFormationChangeSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudFormationChangeSetResponse {
+    public func createCloudFormationChangeSet(_ input: CreateCloudFormationChangeSetRequest, logger: Logger = .current) async throws -> CreateCloudFormationChangeSetResponse {
         try await self.client.execute(
             operation: "CreateCloudFormationChangeSet", 
             path: "/applications/{ApplicationId}/changesets", 
@@ -289,7 +289,7 @@ public struct ServerlessApplicationRepository: AWSService {
         stackName: String? = nil,
         tags: [Tag]? = nil,
         templateId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudFormationChangeSetResponse {
         let input = CreateCloudFormationChangeSetRequest(
             applicationId: applicationId, 
@@ -312,7 +312,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Creates an AWS CloudFormation template.
     @Sendable
     @inlinable
-    public func createCloudFormationTemplate(_ input: CreateCloudFormationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudFormationTemplateResponse {
+    public func createCloudFormationTemplate(_ input: CreateCloudFormationTemplateRequest, logger: Logger = .current) async throws -> CreateCloudFormationTemplateResponse {
         try await self.client.execute(
             operation: "CreateCloudFormationTemplate", 
             path: "/applications/{ApplicationId}/templates", 
@@ -332,7 +332,7 @@ public struct ServerlessApplicationRepository: AWSService {
     public func createCloudFormationTemplate(
         applicationId: String,
         semanticVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudFormationTemplateResponse {
         let input = CreateCloudFormationTemplateRequest(
             applicationId: applicationId, 
@@ -344,7 +344,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Deletes the specified application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/applications/{ApplicationId}", 
@@ -362,7 +362,7 @@ public struct ServerlessApplicationRepository: AWSService {
     @inlinable
     public func deleteApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApplicationRequest(
             applicationId: applicationId
@@ -373,7 +373,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Gets the specified application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/applications/{ApplicationId}", 
@@ -393,7 +393,7 @@ public struct ServerlessApplicationRepository: AWSService {
     public func getApplication(
         applicationId: String,
         semanticVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             applicationId: applicationId, 
@@ -405,7 +405,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Retrieves the policy for the application.
     @Sendable
     @inlinable
-    public func getApplicationPolicy(_ input: GetApplicationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationPolicyResponse {
+    public func getApplicationPolicy(_ input: GetApplicationPolicyRequest, logger: Logger = .current) async throws -> GetApplicationPolicyResponse {
         try await self.client.execute(
             operation: "GetApplicationPolicy", 
             path: "/applications/{ApplicationId}/policy", 
@@ -423,7 +423,7 @@ public struct ServerlessApplicationRepository: AWSService {
     @inlinable
     public func getApplicationPolicy(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationPolicyResponse {
         let input = GetApplicationPolicyRequest(
             applicationId: applicationId
@@ -434,7 +434,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Gets the specified AWS CloudFormation template.
     @Sendable
     @inlinable
-    public func getCloudFormationTemplate(_ input: GetCloudFormationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudFormationTemplateResponse {
+    public func getCloudFormationTemplate(_ input: GetCloudFormationTemplateRequest, logger: Logger = .current) async throws -> GetCloudFormationTemplateResponse {
         try await self.client.execute(
             operation: "GetCloudFormationTemplate", 
             path: "/applications/{ApplicationId}/templates/{TemplateId}", 
@@ -454,7 +454,7 @@ public struct ServerlessApplicationRepository: AWSService {
     public func getCloudFormationTemplate(
         applicationId: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudFormationTemplateResponse {
         let input = GetCloudFormationTemplateRequest(
             applicationId: applicationId, 
@@ -466,7 +466,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Retrieves the list of applications nested in the containing application.
     @Sendable
     @inlinable
-    public func listApplicationDependencies(_ input: ListApplicationDependenciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationDependenciesResponse {
+    public func listApplicationDependencies(_ input: ListApplicationDependenciesRequest, logger: Logger = .current) async throws -> ListApplicationDependenciesResponse {
         try await self.client.execute(
             operation: "ListApplicationDependencies", 
             path: "/applications/{ApplicationId}/dependencies", 
@@ -490,7 +490,7 @@ public struct ServerlessApplicationRepository: AWSService {
         maxItems: Int? = nil,
         nextToken: String? = nil,
         semanticVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationDependenciesResponse {
         let input = ListApplicationDependenciesRequest(
             applicationId: applicationId, 
@@ -504,7 +504,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Lists versions for the specified application.
     @Sendable
     @inlinable
-    public func listApplicationVersions(_ input: ListApplicationVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationVersionsResponse {
+    public func listApplicationVersions(_ input: ListApplicationVersionsRequest, logger: Logger = .current) async throws -> ListApplicationVersionsResponse {
         try await self.client.execute(
             operation: "ListApplicationVersions", 
             path: "/applications/{ApplicationId}/versions", 
@@ -526,7 +526,7 @@ public struct ServerlessApplicationRepository: AWSService {
         applicationId: String,
         maxItems: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationVersionsResponse {
         let input = ListApplicationVersionsRequest(
             applicationId: applicationId, 
@@ -539,7 +539,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Lists applications owned by the requester.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/applications", 
@@ -559,7 +559,7 @@ public struct ServerlessApplicationRepository: AWSService {
     public func listApplications(
         maxItems: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             maxItems: maxItems, 
@@ -571,7 +571,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Sets the permission policy for an application. For the list of actions supported for this operation, see Application  Permissions .
     @Sendable
     @inlinable
-    public func putApplicationPolicy(_ input: PutApplicationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutApplicationPolicyResponse {
+    public func putApplicationPolicy(_ input: PutApplicationPolicyRequest, logger: Logger = .current) async throws -> PutApplicationPolicyResponse {
         try await self.client.execute(
             operation: "PutApplicationPolicy", 
             path: "/applications/{ApplicationId}/policy", 
@@ -591,7 +591,7 @@ public struct ServerlessApplicationRepository: AWSService {
     public func putApplicationPolicy(
         applicationId: String,
         statements: [ApplicationPolicyStatement]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutApplicationPolicyResponse {
         let input = PutApplicationPolicyRequest(
             applicationId: applicationId, 
@@ -603,7 +603,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Unshares an application from an AWS Organization.This operation can be called only from the organization's master account.
     @Sendable
     @inlinable
-    public func unshareApplication(_ input: UnshareApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func unshareApplication(_ input: UnshareApplicationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UnshareApplication", 
             path: "/applications/{ApplicationId}/unshare", 
@@ -623,7 +623,7 @@ public struct ServerlessApplicationRepository: AWSService {
     public func unshareApplication(
         applicationId: String,
         organizationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UnshareApplicationRequest(
             applicationId: applicationId, 
@@ -635,7 +635,7 @@ public struct ServerlessApplicationRepository: AWSService {
     /// Updates the specified application.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/applications/{ApplicationId}", 
@@ -665,7 +665,7 @@ public struct ServerlessApplicationRepository: AWSService {
         labels: [String]? = nil,
         readmeBody: String? = nil,
         readmeUrl: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             applicationId: applicationId, 
@@ -701,7 +701,7 @@ extension ServerlessApplicationRepository {
     @inlinable
     public func listApplicationDependenciesPaginator(
         _ input: ListApplicationDependenciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationDependenciesRequest, ListApplicationDependenciesResponse> {
         return .init(
             input: input,
@@ -723,7 +723,7 @@ extension ServerlessApplicationRepository {
         applicationId: String,
         maxItems: Int? = nil,
         semanticVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationDependenciesRequest, ListApplicationDependenciesResponse> {
         let input = ListApplicationDependenciesRequest(
             applicationId: applicationId, 
@@ -741,7 +741,7 @@ extension ServerlessApplicationRepository {
     @inlinable
     public func listApplicationVersionsPaginator(
         _ input: ListApplicationVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationVersionsRequest, ListApplicationVersionsResponse> {
         return .init(
             input: input,
@@ -761,7 +761,7 @@ extension ServerlessApplicationRepository {
     public func listApplicationVersionsPaginator(
         applicationId: String,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationVersionsRequest, ListApplicationVersionsResponse> {
         let input = ListApplicationVersionsRequest(
             applicationId: applicationId, 
@@ -778,7 +778,7 @@ extension ServerlessApplicationRepository {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -796,7 +796,7 @@ extension ServerlessApplicationRepository {
     @inlinable
     public func listApplicationsPaginator(
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             maxItems: maxItems

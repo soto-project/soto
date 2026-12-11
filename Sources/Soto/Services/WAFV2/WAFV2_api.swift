@@ -201,7 +201,7 @@ public struct WAFV2: AWSService {
     /// Associates a web ACL with a resource, to protect the resource.  Use this for all resource types except for Amazon CloudFront distributions. For Amazon CloudFront, call UpdateDistribution for the distribution and provide the Amazon Resource Name (ARN) of the web ACL in the web ACL ID. For information, see UpdateDistribution in the Amazon CloudFront Developer Guide.   Required permissions for customer-managed IAM policies  This call requires permissions that are specific to the protected resource type.  For details, see Permissions for AssociateWebACL in the WAF Developer Guide.   Temporary inconsistencies during updates  When you create or change a web ACL or other WAF resources, the changes take a small amount of time to propagate to all areas where the resources are stored. The propagation time can be from a few seconds to a number of minutes.  The following are examples of the temporary inconsistencies that you might notice during change propagation:    After you create a web ACL, if you try to associate it with a resource, you might get an exception indicating that the web ACL is unavailable.    After you add a rule group to a web ACL, the new rule group rules might be in effect in one area where the web ACL is used and not in another.   After you change a rule action setting, you might see the old action in some places and the new action in others.    After you add an IP address to an IP set that is in use in a blocking rule, the new address might be blocked in one area while still allowed in another.
     @Sendable
     @inlinable
-    public func associateWebACL(_ input: AssociateWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWebACLResponse {
+    public func associateWebACL(_ input: AssociateWebACLRequest, logger: Logger = .current) async throws -> AssociateWebACLResponse {
         try await self.client.execute(
             operation: "AssociateWebACL", 
             path: "/", 
@@ -221,7 +221,7 @@ public struct WAFV2: AWSService {
     public func associateWebACL(
         resourceArn: String,
         webACLArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWebACLResponse {
         let input = AssociateWebACLRequest(
             resourceArn: resourceArn, 
@@ -235,7 +235,7 @@ public struct WAFV2: AWSService {
     /// 				Rule group capacity is fixed at creation, which helps users plan their   web ACL WCU usage when they use a rule group. For more information, see WAF web ACL capacity units (WCU)  in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func checkCapacity(_ input: CheckCapacityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckCapacityResponse {
+    public func checkCapacity(_ input: CheckCapacityRequest, logger: Logger = .current) async throws -> CheckCapacityResponse {
         try await self.client.execute(
             operation: "CheckCapacity", 
             path: "/", 
@@ -257,7 +257,7 @@ public struct WAFV2: AWSService {
     public func checkCapacity(
         rules: [Rule],
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckCapacityResponse {
         let input = CheckCapacityRequest(
             rules: rules, 
@@ -269,7 +269,7 @@ public struct WAFV2: AWSService {
     /// Creates an API key that contains a set of token domains. API keys are required for the integration of the CAPTCHA API in your JavaScript client applications.  The API lets you customize the placement and characteristics of the CAPTCHA puzzle for your end users.  For more information about the CAPTCHA JavaScript integration, see WAF client application integration in the WAF Developer Guide. You can use a single key for up to 5 domains. After you generate a key, you can copy it for use in your JavaScript  integration.
     @Sendable
     @inlinable
-    public func createAPIKey(_ input: CreateAPIKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAPIKeyResponse {
+    public func createAPIKey(_ input: CreateAPIKeyRequest, logger: Logger = .current) async throws -> CreateAPIKeyResponse {
         try await self.client.execute(
             operation: "CreateAPIKey", 
             path: "/", 
@@ -289,7 +289,7 @@ public struct WAFV2: AWSService {
     public func createAPIKey(
         scope: Scope,
         tokenDomains: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAPIKeyResponse {
         let input = CreateAPIKeyRequest(
             scope: scope, 
@@ -301,7 +301,7 @@ public struct WAFV2: AWSService {
     /// Creates an IPSet, which you use to identify web requests that originate from specific IP addresses or ranges of IP addresses. For example, if you're receiving a lot of requests from a ranges of IP addresses, you can configure WAF to block them using an IPSet that lists those IP addresses.
     @Sendable
     @inlinable
-    public func createIPSet(_ input: CreateIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIPSetResponse {
+    public func createIPSet(_ input: CreateIPSetRequest, logger: Logger = .current) async throws -> CreateIPSetResponse {
         try await self.client.execute(
             operation: "CreateIPSet", 
             path: "/", 
@@ -329,7 +329,7 @@ public struct WAFV2: AWSService {
         name: String,
         scope: Scope,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIPSetResponse {
         let input = CreateIPSetRequest(
             addresses: addresses, 
@@ -345,7 +345,7 @@ public struct WAFV2: AWSService {
     /// Creates a RegexPatternSet, which you reference in a RegexPatternSetReferenceStatement, to have WAF inspect a web request component for the specified patterns.
     @Sendable
     @inlinable
-    public func createRegexPatternSet(_ input: CreateRegexPatternSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegexPatternSetResponse {
+    public func createRegexPatternSet(_ input: CreateRegexPatternSetRequest, logger: Logger = .current) async throws -> CreateRegexPatternSetResponse {
         try await self.client.execute(
             operation: "CreateRegexPatternSet", 
             path: "/", 
@@ -371,7 +371,7 @@ public struct WAFV2: AWSService {
         regularExpressionList: [Regex],
         scope: Scope,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegexPatternSetResponse {
         let input = CreateRegexPatternSetRequest(
             description: description, 
@@ -386,7 +386,7 @@ public struct WAFV2: AWSService {
     /// Creates a RuleGroup per the specifications provided.  A rule group defines a collection of rules to inspect and control web requests that you can use in a WebACL. When you create a rule group, you define an immutable capacity limit. If you update a rule group, you must stay within the capacity. This allows others to reuse the rule group with confidence in its capacity requirements.
     @Sendable
     @inlinable
-    public func createRuleGroup(_ input: CreateRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleGroupResponse {
+    public func createRuleGroup(_ input: CreateRuleGroupRequest, logger: Logger = .current) async throws -> CreateRuleGroupResponse {
         try await self.client.execute(
             operation: "CreateRuleGroup", 
             path: "/", 
@@ -420,7 +420,7 @@ public struct WAFV2: AWSService {
         scope: Scope,
         tags: [Tag]? = nil,
         visibilityConfig: VisibilityConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleGroupResponse {
         let input = CreateRuleGroupRequest(
             capacity: capacity, 
@@ -439,7 +439,7 @@ public struct WAFV2: AWSService {
     /// Creates a WebACL per the specifications provided. A web ACL defines a collection of rules to use to inspect and control web requests. Each rule has a statement that defines what to look for in web requests and an action that WAF applies to requests that match the statement. In the web ACL, you assign a default action to take (allow, block) for any request that does not match any of the rules. The rules in a web ACL can be a combination of the types Rule, RuleGroup, and managed rule group. You can associate a web ACL with one or more Amazon Web Services resources to protect. The resource types include Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore Gateway.
     @Sendable
     @inlinable
-    public func createWebACL(_ input: CreateWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWebACLResponse {
+    public func createWebACL(_ input: CreateWebACLRequest, logger: Logger = .current) async throws -> CreateWebACLResponse {
         try await self.client.execute(
             operation: "CreateWebACL", 
             path: "/", 
@@ -487,7 +487,7 @@ public struct WAFV2: AWSService {
         tags: [Tag]? = nil,
         tokenDomains: [String]? = nil,
         visibilityConfig: VisibilityConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWebACLResponse {
         let input = CreateWebACLRequest(
             applicationConfig: applicationConfig, 
@@ -513,7 +513,7 @@ public struct WAFV2: AWSService {
     /// Deletes the specified API key.  After you delete a key, it can take up to 24 hours for WAF to disallow use of the key in all regions.
     @Sendable
     @inlinable
-    public func deleteAPIKey(_ input: DeleteAPIKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAPIKeyResponse {
+    public func deleteAPIKey(_ input: DeleteAPIKeyRequest, logger: Logger = .current) async throws -> DeleteAPIKeyResponse {
         try await self.client.execute(
             operation: "DeleteAPIKey", 
             path: "/", 
@@ -533,7 +533,7 @@ public struct WAFV2: AWSService {
     public func deleteAPIKey(
         apiKey: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAPIKeyResponse {
         let input = DeleteAPIKeyRequest(
             apiKey: apiKey, 
@@ -545,7 +545,7 @@ public struct WAFV2: AWSService {
     /// Deletes all rule groups that are managed by Firewall Manager from the specified WebACL.  You can only use this if ManagedByFirewallManager and RetrofittedByFirewallManager are both false in the web ACL.
     @Sendable
     @inlinable
-    public func deleteFirewallManagerRuleGroups(_ input: DeleteFirewallManagerRuleGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFirewallManagerRuleGroupsResponse {
+    public func deleteFirewallManagerRuleGroups(_ input: DeleteFirewallManagerRuleGroupsRequest, logger: Logger = .current) async throws -> DeleteFirewallManagerRuleGroupsResponse {
         try await self.client.execute(
             operation: "DeleteFirewallManagerRuleGroups", 
             path: "/", 
@@ -565,7 +565,7 @@ public struct WAFV2: AWSService {
     public func deleteFirewallManagerRuleGroups(
         webACLArn: String,
         webACLLockToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFirewallManagerRuleGroupsResponse {
         let input = DeleteFirewallManagerRuleGroupsRequest(
             webACLArn: webACLArn, 
@@ -577,7 +577,7 @@ public struct WAFV2: AWSService {
     /// Deletes the specified IPSet.
     @Sendable
     @inlinable
-    public func deleteIPSet(_ input: DeleteIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIPSetResponse {
+    public func deleteIPSet(_ input: DeleteIPSetRequest, logger: Logger = .current) async throws -> DeleteIPSetResponse {
         try await self.client.execute(
             operation: "DeleteIPSet", 
             path: "/", 
@@ -601,7 +601,7 @@ public struct WAFV2: AWSService {
         lockToken: String,
         name: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIPSetResponse {
         let input = DeleteIPSetRequest(
             id: id, 
@@ -615,7 +615,7 @@ public struct WAFV2: AWSService {
     /// Deletes the LoggingConfiguration from the specified web ACL.
     @Sendable
     @inlinable
-    public func deleteLoggingConfiguration(_ input: DeleteLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLoggingConfigurationResponse {
+    public func deleteLoggingConfiguration(_ input: DeleteLoggingConfigurationRequest, logger: Logger = .current) async throws -> DeleteLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteLoggingConfiguration", 
             path: "/", 
@@ -637,7 +637,7 @@ public struct WAFV2: AWSService {
         logScope: LogScope? = nil,
         logType: LogType? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLoggingConfigurationResponse {
         let input = DeleteLoggingConfigurationRequest(
             logScope: logScope, 
@@ -650,7 +650,7 @@ public struct WAFV2: AWSService {
     /// Permanently deletes an IAM policy from the specified rule group. You must be the owner of the rule group to perform this operation.
     @Sendable
     @inlinable
-    public func deletePermissionPolicy(_ input: DeletePermissionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePermissionPolicyResponse {
+    public func deletePermissionPolicy(_ input: DeletePermissionPolicyRequest, logger: Logger = .current) async throws -> DeletePermissionPolicyResponse {
         try await self.client.execute(
             operation: "DeletePermissionPolicy", 
             path: "/", 
@@ -668,7 +668,7 @@ public struct WAFV2: AWSService {
     @inlinable
     public func deletePermissionPolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePermissionPolicyResponse {
         let input = DeletePermissionPolicyRequest(
             resourceArn: resourceArn
@@ -679,7 +679,7 @@ public struct WAFV2: AWSService {
     /// Deletes the specified RegexPatternSet.
     @Sendable
     @inlinable
-    public func deleteRegexPatternSet(_ input: DeleteRegexPatternSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegexPatternSetResponse {
+    public func deleteRegexPatternSet(_ input: DeleteRegexPatternSetRequest, logger: Logger = .current) async throws -> DeleteRegexPatternSetResponse {
         try await self.client.execute(
             operation: "DeleteRegexPatternSet", 
             path: "/", 
@@ -703,7 +703,7 @@ public struct WAFV2: AWSService {
         lockToken: String,
         name: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegexPatternSetResponse {
         let input = DeleteRegexPatternSetRequest(
             id: id, 
@@ -717,7 +717,7 @@ public struct WAFV2: AWSService {
     /// Deletes the specified RuleGroup.
     @Sendable
     @inlinable
-    public func deleteRuleGroup(_ input: DeleteRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleGroupResponse {
+    public func deleteRuleGroup(_ input: DeleteRuleGroupRequest, logger: Logger = .current) async throws -> DeleteRuleGroupResponse {
         try await self.client.execute(
             operation: "DeleteRuleGroup", 
             path: "/", 
@@ -741,7 +741,7 @@ public struct WAFV2: AWSService {
         lockToken: String,
         name: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleGroupResponse {
         let input = DeleteRuleGroupRequest(
             id: id, 
@@ -755,7 +755,7 @@ public struct WAFV2: AWSService {
     /// Deletes the specified WebACL.  You can only use this if ManagedByFirewallManager is false in the web ACL.   Before deleting any web ACL, first disassociate it from all resources.   To retrieve a list of the resources that are associated with a web ACL, use the following calls:   For Amazon CloudFront distributions, use the CloudFront call ListDistributionsByWebACLId. For information, see ListDistributionsByWebACLId  in the Amazon CloudFront API Reference.    For all other resources, call ListResourcesForWebACL.     To disassociate a resource from a web ACL, use the following calls:   For Amazon CloudFront distributions, provide an empty web ACL ID in the CloudFront call UpdateDistribution. For information, see UpdateDistribution in the Amazon CloudFront API Reference.    For all other resources, call DisassociateWebACL.
     @Sendable
     @inlinable
-    public func deleteWebACL(_ input: DeleteWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWebACLResponse {
+    public func deleteWebACL(_ input: DeleteWebACLRequest, logger: Logger = .current) async throws -> DeleteWebACLResponse {
         try await self.client.execute(
             operation: "DeleteWebACL", 
             path: "/", 
@@ -779,7 +779,7 @@ public struct WAFV2: AWSService {
         lockToken: String,
         name: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWebACLResponse {
         let input = DeleteWebACLRequest(
             id: id, 
@@ -793,7 +793,7 @@ public struct WAFV2: AWSService {
     /// Provides high-level information for the Amazon Web Services Managed Rules rule groups and Amazon Web Services Marketplace managed rule groups.
     @Sendable
     @inlinable
-    public func describeAllManagedProducts(_ input: DescribeAllManagedProductsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAllManagedProductsResponse {
+    public func describeAllManagedProducts(_ input: DescribeAllManagedProductsRequest, logger: Logger = .current) async throws -> DescribeAllManagedProductsResponse {
         try await self.client.execute(
             operation: "DescribeAllManagedProducts", 
             path: "/", 
@@ -811,7 +811,7 @@ public struct WAFV2: AWSService {
     @inlinable
     public func describeAllManagedProducts(
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAllManagedProductsResponse {
         let input = DescribeAllManagedProductsRequest(
             scope: scope
@@ -822,7 +822,7 @@ public struct WAFV2: AWSService {
     /// Provides high-level information for the managed rule groups owned by a specific vendor.
     @Sendable
     @inlinable
-    public func describeManagedProductsByVendor(_ input: DescribeManagedProductsByVendorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeManagedProductsByVendorResponse {
+    public func describeManagedProductsByVendor(_ input: DescribeManagedProductsByVendorRequest, logger: Logger = .current) async throws -> DescribeManagedProductsByVendorResponse {
         try await self.client.execute(
             operation: "DescribeManagedProductsByVendor", 
             path: "/", 
@@ -842,7 +842,7 @@ public struct WAFV2: AWSService {
     public func describeManagedProductsByVendor(
         scope: Scope,
         vendorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeManagedProductsByVendorResponse {
         let input = DescribeManagedProductsByVendorRequest(
             scope: scope, 
@@ -854,7 +854,7 @@ public struct WAFV2: AWSService {
     /// Provides high-level information for a managed rule group, including descriptions of the rules.
     @Sendable
     @inlinable
-    public func describeManagedRuleGroup(_ input: DescribeManagedRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeManagedRuleGroupResponse {
+    public func describeManagedRuleGroup(_ input: DescribeManagedRuleGroupRequest, logger: Logger = .current) async throws -> DescribeManagedRuleGroupResponse {
         try await self.client.execute(
             operation: "DescribeManagedRuleGroup", 
             path: "/", 
@@ -878,7 +878,7 @@ public struct WAFV2: AWSService {
         scope: Scope,
         vendorName: String,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeManagedRuleGroupResponse {
         let input = DescribeManagedRuleGroupRequest(
             name: name, 
@@ -892,7 +892,7 @@ public struct WAFV2: AWSService {
     /// Disassociates the specified resource from its web ACL association, if it has one.  Use this for all resource types except for Amazon CloudFront distributions. For Amazon CloudFront, call UpdateDistribution for the distribution and provide an empty web ACL ID. For information, see UpdateDistribution in the Amazon CloudFront API Reference.   Required permissions for customer-managed IAM policies  This call requires permissions that are specific to the protected resource type.  For details, see Permissions for DisassociateWebACL in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func disassociateWebACL(_ input: DisassociateWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWebACLResponse {
+    public func disassociateWebACL(_ input: DisassociateWebACLRequest, logger: Logger = .current) async throws -> DisassociateWebACLResponse {
         try await self.client.execute(
             operation: "DisassociateWebACL", 
             path: "/", 
@@ -910,7 +910,7 @@ public struct WAFV2: AWSService {
     @inlinable
     public func disassociateWebACL(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWebACLResponse {
         let input = DisassociateWebACLRequest(
             resourceArn: resourceArn
@@ -922,7 +922,7 @@ public struct WAFV2: AWSService {
     /// WAF client application integration in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func generateMobileSdkReleaseUrl(_ input: GenerateMobileSdkReleaseUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateMobileSdkReleaseUrlResponse {
+    public func generateMobileSdkReleaseUrl(_ input: GenerateMobileSdkReleaseUrlRequest, logger: Logger = .current) async throws -> GenerateMobileSdkReleaseUrlResponse {
         try await self.client.execute(
             operation: "GenerateMobileSdkReleaseUrl", 
             path: "/", 
@@ -943,7 +943,7 @@ public struct WAFV2: AWSService {
     public func generateMobileSdkReleaseUrl(
         platform: Platform,
         releaseVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateMobileSdkReleaseUrlResponse {
         let input = GenerateMobileSdkReleaseUrlRequest(
             platform: platform, 
@@ -955,7 +955,7 @@ public struct WAFV2: AWSService {
     /// Returns your API key in decrypted form. Use this to check the token domains that you have defined for the key.  API keys are required for the integration of the CAPTCHA API in your JavaScript client applications.  The API lets you customize the placement and characteristics of the CAPTCHA puzzle for your end users.  For more information about the CAPTCHA JavaScript integration, see WAF client application integration in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func getDecryptedAPIKey(_ input: GetDecryptedAPIKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDecryptedAPIKeyResponse {
+    public func getDecryptedAPIKey(_ input: GetDecryptedAPIKeyRequest, logger: Logger = .current) async throws -> GetDecryptedAPIKeyResponse {
         try await self.client.execute(
             operation: "GetDecryptedAPIKey", 
             path: "/", 
@@ -975,7 +975,7 @@ public struct WAFV2: AWSService {
     public func getDecryptedAPIKey(
         apiKey: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDecryptedAPIKeyResponse {
         let input = GetDecryptedAPIKeyRequest(
             apiKey: apiKey, 
@@ -987,7 +987,7 @@ public struct WAFV2: AWSService {
     /// Retrieves the specified IPSet.
     @Sendable
     @inlinable
-    public func getIPSet(_ input: GetIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIPSetResponse {
+    public func getIPSet(_ input: GetIPSetRequest, logger: Logger = .current) async throws -> GetIPSetResponse {
         try await self.client.execute(
             operation: "GetIPSet", 
             path: "/", 
@@ -1009,7 +1009,7 @@ public struct WAFV2: AWSService {
         id: String,
         name: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIPSetResponse {
         let input = GetIPSetRequest(
             id: id, 
@@ -1022,7 +1022,7 @@ public struct WAFV2: AWSService {
     /// Returns the LoggingConfiguration for the specified web ACL.
     @Sendable
     @inlinable
-    public func getLoggingConfiguration(_ input: GetLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoggingConfigurationResponse {
+    public func getLoggingConfiguration(_ input: GetLoggingConfigurationRequest, logger: Logger = .current) async throws -> GetLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "GetLoggingConfiguration", 
             path: "/", 
@@ -1044,7 +1044,7 @@ public struct WAFV2: AWSService {
         logScope: LogScope? = nil,
         logType: LogType? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLoggingConfigurationResponse {
         let input = GetLoggingConfigurationRequest(
             logScope: logScope, 
@@ -1057,7 +1057,7 @@ public struct WAFV2: AWSService {
     /// Retrieves the specified managed rule set.   This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web Services and Amazon Web Services Marketplace sellers.  Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned managed rule group offerings for your customers. The APIs are ListManagedRuleSets, GetManagedRuleSet, PutManagedRuleSetVersions, and UpdateManagedRuleSetVersionExpiryDate.
     @Sendable
     @inlinable
-    public func getManagedRuleSet(_ input: GetManagedRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedRuleSetResponse {
+    public func getManagedRuleSet(_ input: GetManagedRuleSetRequest, logger: Logger = .current) async throws -> GetManagedRuleSetResponse {
         try await self.client.execute(
             operation: "GetManagedRuleSet", 
             path: "/", 
@@ -1079,7 +1079,7 @@ public struct WAFV2: AWSService {
         id: String,
         name: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedRuleSetResponse {
         let input = GetManagedRuleSetRequest(
             id: id, 
@@ -1093,7 +1093,7 @@ public struct WAFV2: AWSService {
     /// WAF client application integration in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func getMobileSdkRelease(_ input: GetMobileSdkReleaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMobileSdkReleaseResponse {
+    public func getMobileSdkRelease(_ input: GetMobileSdkReleaseRequest, logger: Logger = .current) async throws -> GetMobileSdkReleaseResponse {
         try await self.client.execute(
             operation: "GetMobileSdkRelease", 
             path: "/", 
@@ -1114,7 +1114,7 @@ public struct WAFV2: AWSService {
     public func getMobileSdkRelease(
         platform: Platform,
         releaseVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMobileSdkReleaseResponse {
         let input = GetMobileSdkReleaseRequest(
             platform: platform, 
@@ -1126,7 +1126,7 @@ public struct WAFV2: AWSService {
     /// Returns the IAM policy that is attached to the specified rule group. You must be the owner of the rule group to perform this operation.
     @Sendable
     @inlinable
-    public func getPermissionPolicy(_ input: GetPermissionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPermissionPolicyResponse {
+    public func getPermissionPolicy(_ input: GetPermissionPolicyRequest, logger: Logger = .current) async throws -> GetPermissionPolicyResponse {
         try await self.client.execute(
             operation: "GetPermissionPolicy", 
             path: "/", 
@@ -1144,7 +1144,7 @@ public struct WAFV2: AWSService {
     @inlinable
     public func getPermissionPolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPermissionPolicyResponse {
         let input = GetPermissionPolicyRequest(
             resourceArn: resourceArn
@@ -1155,7 +1155,7 @@ public struct WAFV2: AWSService {
     /// Retrieves the IP addresses that are currently blocked by a rate-based rule instance. This is only available for rate-based rules that aggregate solely on the IP address or on the forwarded IP  address.  The maximum number of addresses that can be blocked for a single rate-based rule instance is 10,000. If more than 10,000 addresses exceed the rate limit, those with the highest rates are blocked. For a rate-based rule that you've defined inside a rule group, provide the name of the rule group reference statement in your request, in addition to the rate-based rule name and the web ACL name.  WAF monitors web requests and manages keys independently for each unique combination of web ACL, optional rule group, and rate-based rule. For example, if you define a rate-based rule inside a rule group, and then use the rule group in a web ACL, WAF monitors web requests and manages keys for that web ACL, rule group reference statement, and rate-based rule instance. If you use the same rule group in a second web ACL, WAF monitors web requests and manages keys for this second usage completely independent of your first.
     @Sendable
     @inlinable
-    public func getRateBasedStatementManagedKeys(_ input: GetRateBasedStatementManagedKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRateBasedStatementManagedKeysResponse {
+    public func getRateBasedStatementManagedKeys(_ input: GetRateBasedStatementManagedKeysRequest, logger: Logger = .current) async throws -> GetRateBasedStatementManagedKeysResponse {
         try await self.client.execute(
             operation: "GetRateBasedStatementManagedKeys", 
             path: "/", 
@@ -1181,7 +1181,7 @@ public struct WAFV2: AWSService {
         scope: Scope,
         webACLId: String,
         webACLName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRateBasedStatementManagedKeysResponse {
         let input = GetRateBasedStatementManagedKeysRequest(
             ruleGroupRuleName: ruleGroupRuleName, 
@@ -1196,7 +1196,7 @@ public struct WAFV2: AWSService {
     /// Retrieves the specified RegexPatternSet.
     @Sendable
     @inlinable
-    public func getRegexPatternSet(_ input: GetRegexPatternSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegexPatternSetResponse {
+    public func getRegexPatternSet(_ input: GetRegexPatternSetRequest, logger: Logger = .current) async throws -> GetRegexPatternSetResponse {
         try await self.client.execute(
             operation: "GetRegexPatternSet", 
             path: "/", 
@@ -1218,7 +1218,7 @@ public struct WAFV2: AWSService {
         id: String,
         name: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegexPatternSetResponse {
         let input = GetRegexPatternSetRequest(
             id: id, 
@@ -1231,7 +1231,7 @@ public struct WAFV2: AWSService {
     /// Retrieves ranked monetization statistics. Use the StatisticType parameter to specify the ranking: TOP_SOURCES_BY_REVENUE for top sources by revenue, or TOP_PATHS_BY_REVENUE for top content paths by revenue. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST.
     @Sendable
     @inlinable
-    public func getRevenueStatistics(_ input: GetRevenueStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevenueStatisticsResponse {
+    public func getRevenueStatistics(_ input: GetRevenueStatisticsRequest, logger: Logger = .current) async throws -> GetRevenueStatisticsResponse {
         try await self.client.execute(
             operation: "GetRevenueStatistics", 
             path: "/", 
@@ -1267,7 +1267,7 @@ public struct WAFV2: AWSService {
         sortOrder: SortOrder? = nil,
         statisticType: RankingStatisticType,
         timeWindow: TimeWindow,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRevenueStatisticsResponse {
         let input = GetRevenueStatisticsRequest(
             currency: currency, 
@@ -1287,7 +1287,7 @@ public struct WAFV2: AWSService {
     /// Retrieves a summary of monetization revenue for the specified time window. Returns total revenue, revenue by verification tier, total settlements, and total HTTP 402 responses served. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST.
     @Sendable
     @inlinable
-    public func getRevenueStatisticsSummary(_ input: GetRevenueStatisticsSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevenueStatisticsSummaryResponse {
+    public func getRevenueStatisticsSummary(_ input: GetRevenueStatisticsSummaryRequest, logger: Logger = .current) async throws -> GetRevenueStatisticsSummaryResponse {
         try await self.client.execute(
             operation: "GetRevenueStatisticsSummary", 
             path: "/", 
@@ -1311,7 +1311,7 @@ public struct WAFV2: AWSService {
         filters: [MonetizationFilter]? = nil,
         scope: Scope,
         timeWindow: TimeWindow,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRevenueStatisticsSummaryResponse {
         let input = GetRevenueStatisticsSummaryRequest(
             currency: currency, 
@@ -1325,7 +1325,7 @@ public struct WAFV2: AWSService {
     /// Retrieves time series data for monetization revenue. Returns data points aggregated at the specified interval for the given time window. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST.
     @Sendable
     @inlinable
-    public func getRevenueStatisticsTimeSeries(_ input: GetRevenueStatisticsTimeSeriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevenueStatisticsTimeSeriesResponse {
+    public func getRevenueStatisticsTimeSeries(_ input: GetRevenueStatisticsTimeSeriesRequest, logger: Logger = .current) async throws -> GetRevenueStatisticsTimeSeriesResponse {
         try await self.client.execute(
             operation: "GetRevenueStatisticsTimeSeries", 
             path: "/", 
@@ -1359,7 +1359,7 @@ public struct WAFV2: AWSService {
         scope: Scope,
         statisticType: TimeSeriesStatisticType,
         timeWindow: TimeWindow,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRevenueStatisticsTimeSeriesResponse {
         let input = GetRevenueStatisticsTimeSeriesRequest(
             currency: currency, 
@@ -1378,7 +1378,7 @@ public struct WAFV2: AWSService {
     /// Retrieves the specified RuleGroup.
     @Sendable
     @inlinable
-    public func getRuleGroup(_ input: GetRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuleGroupResponse {
+    public func getRuleGroup(_ input: GetRuleGroupRequest, logger: Logger = .current) async throws -> GetRuleGroupResponse {
         try await self.client.execute(
             operation: "GetRuleGroup", 
             path: "/", 
@@ -1402,7 +1402,7 @@ public struct WAFV2: AWSService {
         id: String? = nil,
         name: String? = nil,
         scope: Scope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuleGroupResponse {
         let input = GetRuleGroupRequest(
             arn: arn, 
@@ -1416,7 +1416,7 @@ public struct WAFV2: AWSService {
     /// Gets detailed information about a specified number of requests--a sample--that WAF randomly selects from among the first 5,000 requests that your Amazon Web Services resource received during a time range that you choose. You can specify a sample size of up to 500 requests, and you can specify any time range in the previous three hours.  GetSampledRequests returns a time range, which is usually the time range that you specified. However, if your resource (such as a CloudFront distribution) received 5,000 requests before the specified time range elapsed, GetSampledRequests returns an updated time range. This new time range indicates the actual period during which WAF selected the requests in the sample.
     @Sendable
     @inlinable
-    public func getSampledRequests(_ input: GetSampledRequestsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSampledRequestsResponse {
+    public func getSampledRequests(_ input: GetSampledRequestsRequest, logger: Logger = .current) async throws -> GetSampledRequestsResponse {
         try await self.client.execute(
             operation: "GetSampledRequests", 
             path: "/", 
@@ -1442,7 +1442,7 @@ public struct WAFV2: AWSService {
         scope: Scope,
         timeWindow: TimeWindow,
         webAclArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSampledRequestsResponse {
         let input = GetSampledRequestsRequest(
             maxItems: maxItems, 
@@ -1457,7 +1457,7 @@ public struct WAFV2: AWSService {
     /// Retrieves aggregated statistics about the top URI paths accessed by bot traffic for a specified web ACL and time window.  You can use this operation to analyze which paths on your web application receive the most bot traffic and identify the specific bots accessing those paths.  The operation supports filtering by bot category, organization, or name, and allows you to drill down into specific path prefixes to view detailed URI-level statistics.
     @Sendable
     @inlinable
-    public func getTopPathStatisticsByTraffic(_ input: GetTopPathStatisticsByTrafficRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTopPathStatisticsByTrafficResponse {
+    public func getTopPathStatisticsByTraffic(_ input: GetTopPathStatisticsByTrafficRequest, logger: Logger = .current) async throws -> GetTopPathStatisticsByTrafficResponse {
         try await self.client.execute(
             operation: "GetTopPathStatisticsByTraffic", 
             path: "/", 
@@ -1493,7 +1493,7 @@ public struct WAFV2: AWSService {
         timeWindow: TimeWindow,
         uriPathPrefix: String? = nil,
         webAclArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTopPathStatisticsByTrafficResponse {
         let input = GetTopPathStatisticsByTrafficRequest(
             botCategory: botCategory, 
@@ -1513,7 +1513,7 @@ public struct WAFV2: AWSService {
     /// Retrieves the specified WebACL.
     @Sendable
     @inlinable
-    public func getWebACL(_ input: GetWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWebACLResponse {
+    public func getWebACL(_ input: GetWebACLRequest, logger: Logger = .current) async throws -> GetWebACLResponse {
         try await self.client.execute(
             operation: "GetWebACL", 
             path: "/", 
@@ -1537,7 +1537,7 @@ public struct WAFV2: AWSService {
         id: String? = nil,
         name: String? = nil,
         scope: Scope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWebACLResponse {
         let input = GetWebACLRequest(
             arn: arn, 
@@ -1551,7 +1551,7 @@ public struct WAFV2: AWSService {
     /// Retrieves the WebACL for the specified resource.  This call uses GetWebACL, to verify that your account has permission to access the retrieved web ACL.  If you get an error that indicates that your account isn't authorized to perform wafv2:GetWebACL on the resource,  that error won't be included in your CloudTrail event history.  For Amazon CloudFront, don't use this call. Instead, call the CloudFront action GetDistributionConfig. For information, see GetDistributionConfig in the Amazon CloudFront API Reference.   Required permissions for customer-managed IAM policies  This call requires permissions that are specific to the protected resource type.  For details, see Permissions for GetWebACLForResource in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func getWebACLForResource(_ input: GetWebACLForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWebACLForResourceResponse {
+    public func getWebACLForResource(_ input: GetWebACLForResourceRequest, logger: Logger = .current) async throws -> GetWebACLForResourceResponse {
         try await self.client.execute(
             operation: "GetWebACLForResource", 
             path: "/", 
@@ -1569,7 +1569,7 @@ public struct WAFV2: AWSService {
     @inlinable
     public func getWebACLForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWebACLForResourceResponse {
         let input = GetWebACLForResourceRequest(
             resourceArn: resourceArn
@@ -1580,7 +1580,7 @@ public struct WAFV2: AWSService {
     /// Retrieves a list of the API keys that you've defined for the specified scope.  API keys are required for the integration of the CAPTCHA API in your JavaScript client applications.  The API lets you customize the placement and characteristics of the CAPTCHA puzzle for your end users.  For more information about the CAPTCHA JavaScript integration, see WAF client application integration in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func listAPIKeys(_ input: ListAPIKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAPIKeysResponse {
+    public func listAPIKeys(_ input: ListAPIKeysRequest, logger: Logger = .current) async throws -> ListAPIKeysResponse {
         try await self.client.execute(
             operation: "ListAPIKeys", 
             path: "/", 
@@ -1602,7 +1602,7 @@ public struct WAFV2: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAPIKeysResponse {
         let input = ListAPIKeysRequest(
             limit: limit, 
@@ -1615,7 +1615,7 @@ public struct WAFV2: AWSService {
     /// Returns a list of the available versions for the specified managed rule group.
     @Sendable
     @inlinable
-    public func listAvailableManagedRuleGroupVersions(_ input: ListAvailableManagedRuleGroupVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableManagedRuleGroupVersionsResponse {
+    public func listAvailableManagedRuleGroupVersions(_ input: ListAvailableManagedRuleGroupVersionsRequest, logger: Logger = .current) async throws -> ListAvailableManagedRuleGroupVersionsResponse {
         try await self.client.execute(
             operation: "ListAvailableManagedRuleGroupVersions", 
             path: "/", 
@@ -1641,7 +1641,7 @@ public struct WAFV2: AWSService {
         nextMarker: String? = nil,
         scope: Scope,
         vendorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAvailableManagedRuleGroupVersionsResponse {
         let input = ListAvailableManagedRuleGroupVersionsRequest(
             limit: limit, 
@@ -1656,7 +1656,7 @@ public struct WAFV2: AWSService {
     /// Retrieves an array of managed rule groups that are available for you to use. This list includes all Amazon Web Services Managed Rules rule groups and all of the Amazon Web Services Marketplace managed rule groups that you're subscribed to.
     @Sendable
     @inlinable
-    public func listAvailableManagedRuleGroups(_ input: ListAvailableManagedRuleGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableManagedRuleGroupsResponse {
+    public func listAvailableManagedRuleGroups(_ input: ListAvailableManagedRuleGroupsRequest, logger: Logger = .current) async throws -> ListAvailableManagedRuleGroupsResponse {
         try await self.client.execute(
             operation: "ListAvailableManagedRuleGroups", 
             path: "/", 
@@ -1678,7 +1678,7 @@ public struct WAFV2: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAvailableManagedRuleGroupsResponse {
         let input = ListAvailableManagedRuleGroupsRequest(
             limit: limit, 
@@ -1691,7 +1691,7 @@ public struct WAFV2: AWSService {
     /// Retrieves an array of IPSetSummary objects for the IP sets that you manage.
     @Sendable
     @inlinable
-    public func listIPSets(_ input: ListIPSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIPSetsResponse {
+    public func listIPSets(_ input: ListIPSetsRequest, logger: Logger = .current) async throws -> ListIPSetsResponse {
         try await self.client.execute(
             operation: "ListIPSets", 
             path: "/", 
@@ -1713,7 +1713,7 @@ public struct WAFV2: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIPSetsResponse {
         let input = ListIPSetsRequest(
             limit: limit, 
@@ -1726,7 +1726,7 @@ public struct WAFV2: AWSService {
     /// Retrieves an array of your LoggingConfiguration objects.
     @Sendable
     @inlinable
-    public func listLoggingConfigurations(_ input: ListLoggingConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLoggingConfigurationsResponse {
+    public func listLoggingConfigurations(_ input: ListLoggingConfigurationsRequest, logger: Logger = .current) async throws -> ListLoggingConfigurationsResponse {
         try await self.client.execute(
             operation: "ListLoggingConfigurations", 
             path: "/", 
@@ -1750,7 +1750,7 @@ public struct WAFV2: AWSService {
         logScope: LogScope? = nil,
         nextMarker: String? = nil,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLoggingConfigurationsResponse {
         let input = ListLoggingConfigurationsRequest(
             limit: limit, 
@@ -1764,7 +1764,7 @@ public struct WAFV2: AWSService {
     /// Retrieves the managed rule sets that you own.   This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web Services and Amazon Web Services Marketplace sellers.  Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned managed rule group offerings for your customers. The APIs are ListManagedRuleSets, GetManagedRuleSet, PutManagedRuleSetVersions, and UpdateManagedRuleSetVersionExpiryDate.
     @Sendable
     @inlinable
-    public func listManagedRuleSets(_ input: ListManagedRuleSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedRuleSetsResponse {
+    public func listManagedRuleSets(_ input: ListManagedRuleSetsRequest, logger: Logger = .current) async throws -> ListManagedRuleSetsResponse {
         try await self.client.execute(
             operation: "ListManagedRuleSets", 
             path: "/", 
@@ -1786,7 +1786,7 @@ public struct WAFV2: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedRuleSetsResponse {
         let input = ListManagedRuleSetsRequest(
             limit: limit, 
@@ -1800,7 +1800,7 @@ public struct WAFV2: AWSService {
     /// WAF client application integration in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func listMobileSdkReleases(_ input: ListMobileSdkReleasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMobileSdkReleasesResponse {
+    public func listMobileSdkReleases(_ input: ListMobileSdkReleasesRequest, logger: Logger = .current) async throws -> ListMobileSdkReleasesResponse {
         try await self.client.execute(
             operation: "ListMobileSdkReleases", 
             path: "/", 
@@ -1823,7 +1823,7 @@ public struct WAFV2: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         platform: Platform,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMobileSdkReleasesResponse {
         let input = ListMobileSdkReleasesRequest(
             limit: limit, 
@@ -1836,7 +1836,7 @@ public struct WAFV2: AWSService {
     /// Retrieves an array of RegexPatternSetSummary objects for the regex pattern sets that you manage.
     @Sendable
     @inlinable
-    public func listRegexPatternSets(_ input: ListRegexPatternSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegexPatternSetsResponse {
+    public func listRegexPatternSets(_ input: ListRegexPatternSetsRequest, logger: Logger = .current) async throws -> ListRegexPatternSetsResponse {
         try await self.client.execute(
             operation: "ListRegexPatternSets", 
             path: "/", 
@@ -1858,7 +1858,7 @@ public struct WAFV2: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegexPatternSetsResponse {
         let input = ListRegexPatternSetsRequest(
             limit: limit, 
@@ -1871,7 +1871,7 @@ public struct WAFV2: AWSService {
     /// Retrieves an array of the Amazon Resource Names (ARNs) for the resources that are associated with the specified web ACL.  For Amazon CloudFront, don't use this call. Instead, use the CloudFront call ListDistributionsByWebACLId. For information, see ListDistributionsByWebACLId in the Amazon CloudFront API Reference.   Required permissions for customer-managed IAM policies  This call requires permissions that are specific to the protected resource type.  For details, see Permissions for ListResourcesForWebACL in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func listResourcesForWebACL(_ input: ListResourcesForWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesForWebACLResponse {
+    public func listResourcesForWebACL(_ input: ListResourcesForWebACLRequest, logger: Logger = .current) async throws -> ListResourcesForWebACLResponse {
         try await self.client.execute(
             operation: "ListResourcesForWebACL", 
             path: "/", 
@@ -1891,7 +1891,7 @@ public struct WAFV2: AWSService {
     public func listResourcesForWebACL(
         resourceType: ResourceType? = nil,
         webACLArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcesForWebACLResponse {
         let input = ListResourcesForWebACLRequest(
             resourceType: resourceType, 
@@ -1903,7 +1903,7 @@ public struct WAFV2: AWSService {
     /// Retrieves an array of RuleGroupSummary objects for the rule groups that you manage.
     @Sendable
     @inlinable
-    public func listRuleGroups(_ input: ListRuleGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRuleGroupsResponse {
+    public func listRuleGroups(_ input: ListRuleGroupsRequest, logger: Logger = .current) async throws -> ListRuleGroupsResponse {
         try await self.client.execute(
             operation: "ListRuleGroups", 
             path: "/", 
@@ -1925,7 +1925,7 @@ public struct WAFV2: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRuleGroupsResponse {
         let input = ListRuleGroupsRequest(
             limit: limit, 
@@ -1938,7 +1938,7 @@ public struct WAFV2: AWSService {
     /// Retrieves individual settlement transaction records for monetization. Each record represents a single payment transaction between a client and your protected resource. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST.
     @Sendable
     @inlinable
-    public func listSettlementRecords(_ input: ListSettlementRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSettlementRecordsResponse {
+    public func listSettlementRecords(_ input: ListSettlementRecordsRequest, logger: Logger = .current) async throws -> ListSettlementRecordsResponse {
         try await self.client.execute(
             operation: "ListSettlementRecords", 
             path: "/", 
@@ -1970,7 +1970,7 @@ public struct WAFV2: AWSService {
         sortBy: SettlementSortBy? = nil,
         sortOrder: SortOrder? = nil,
         timeWindow: TimeWindow,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSettlementRecordsResponse {
         let input = ListSettlementRecordsRequest(
             currency: currency, 
@@ -1988,7 +1988,7 @@ public struct WAFV2: AWSService {
     /// Retrieves the TagInfoForResource for the specified resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. You can tag the Amazon Web Services resources that you manage through WAF: web ACLs, rule groups, IP sets, and regex pattern sets. You can't manage or view tags through the WAF console.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2010,7 +2010,7 @@ public struct WAFV2: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             limit: limit, 
@@ -2023,7 +2023,7 @@ public struct WAFV2: AWSService {
     /// Retrieves an array of WebACLSummary objects for the web ACLs that you manage.
     @Sendable
     @inlinable
-    public func listWebACLs(_ input: ListWebACLsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWebACLsResponse {
+    public func listWebACLs(_ input: ListWebACLsRequest, logger: Logger = .current) async throws -> ListWebACLsResponse {
         try await self.client.execute(
             operation: "ListWebACLs", 
             path: "/", 
@@ -2045,7 +2045,7 @@ public struct WAFV2: AWSService {
         limit: Int? = nil,
         nextMarker: String? = nil,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWebACLsResponse {
         let input = ListWebACLsRequest(
             limit: limit, 
@@ -2058,7 +2058,7 @@ public struct WAFV2: AWSService {
     /// Enables the specified LoggingConfiguration, to start logging from a web ACL, according to the configuration provided.  If you configure data protection for the web ACL, the protection applies to the data that WAF sends to the logs.   This operation completely replaces any mutable specifications that you already have for a logging configuration with the ones that you provide to this call.  To modify an existing logging configuration, do the following:    Retrieve it by calling GetLoggingConfiguration    Update its settings as needed   Provide the complete logging configuration specification to this call     You can define one logging destination per web ACL.  You can access information about the traffic that WAF inspects using the following steps:   Create your logging destination. You can use an Amazon CloudWatch Logs log group, an Amazon Simple Storage Service (Amazon S3) bucket, or an Amazon Kinesis Data Firehose.  The name that you give the destination must start with aws-waf-logs-. Depending on the type of destination, you might need to configure additional settings or permissions.  For configuration requirements and pricing information for each destination type, see  Logging web ACL traffic  in the WAF Developer Guide.   Associate your logging destination to your web ACL using a PutLoggingConfiguration request.   When you successfully enable logging using a PutLoggingConfiguration request, WAF creates an additional role or policy that is required to write logs to the logging destination. For an Amazon CloudWatch Logs log group, WAF creates a resource policy on the log group. For an Amazon S3 bucket, WAF creates a bucket policy. For an Amazon Kinesis Data Firehose, WAF creates a service-linked role. For additional information about web ACL logging, see  Logging web ACL traffic information  in the WAF Developer Guide.
     @Sendable
     @inlinable
-    public func putLoggingConfiguration(_ input: PutLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLoggingConfigurationResponse {
+    public func putLoggingConfiguration(_ input: PutLoggingConfigurationRequest, logger: Logger = .current) async throws -> PutLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "PutLoggingConfiguration", 
             path: "/", 
@@ -2076,7 +2076,7 @@ public struct WAFV2: AWSService {
     @inlinable
     public func putLoggingConfiguration(
         loggingConfiguration: LoggingConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLoggingConfigurationResponse {
         let input = PutLoggingConfigurationRequest(
             loggingConfiguration: loggingConfiguration
@@ -2087,7 +2087,7 @@ public struct WAFV2: AWSService {
     /// Defines the versions of your managed rule set that you are offering to the customers. Customers see your offerings as managed rule groups with versioning.  This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web Services and Amazon Web Services Marketplace sellers.  Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned managed rule group offerings for your customers. The APIs are ListManagedRuleSets, GetManagedRuleSet, PutManagedRuleSetVersions, and UpdateManagedRuleSetVersionExpiryDate.  Customers retrieve their managed rule group list by calling ListAvailableManagedRuleGroups. The name that you provide here for your managed rule set is the name the customer sees for the corresponding managed rule group. Customers can retrieve the available versions for a managed rule group by calling ListAvailableManagedRuleGroupVersions. You provide a rule group specification for each version. For each managed rule set, you must specify a version that you recommend using.  To initiate the expiration of a managed rule group version, use UpdateManagedRuleSetVersionExpiryDate.
     @Sendable
     @inlinable
-    public func putManagedRuleSetVersions(_ input: PutManagedRuleSetVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutManagedRuleSetVersionsResponse {
+    public func putManagedRuleSetVersions(_ input: PutManagedRuleSetVersionsRequest, logger: Logger = .current) async throws -> PutManagedRuleSetVersionsResponse {
         try await self.client.execute(
             operation: "PutManagedRuleSetVersions", 
             path: "/", 
@@ -2115,7 +2115,7 @@ public struct WAFV2: AWSService {
         recommendedVersion: String? = nil,
         scope: Scope,
         versionsToPublish: [String: VersionToPublish]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutManagedRuleSetVersionsResponse {
         let input = PutManagedRuleSetVersionsRequest(
             id: id, 
@@ -2131,7 +2131,7 @@ public struct WAFV2: AWSService {
     /// Use this to share a rule group with other accounts. This action attaches an IAM policy to the specified resource. You must be the owner of the rule group to perform this operation. This action is subject to the following restrictions:   You can attach only one policy with each PutPermissionPolicy request.   The ARN in the request must be a valid WAF RuleGroup ARN and the rule group must exist in the same Region.   The user making the request must be the owner of the rule group.   If a rule group has been shared with your account, you can access it through the call GetRuleGroup,  and you can reference it in CreateWebACL and UpdateWebACL.  Rule groups that are shared with you don't appear in your WAF console rule groups listing.
     @Sendable
     @inlinable
-    public func putPermissionPolicy(_ input: PutPermissionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPermissionPolicyResponse {
+    public func putPermissionPolicy(_ input: PutPermissionPolicyRequest, logger: Logger = .current) async throws -> PutPermissionPolicyResponse {
         try await self.client.execute(
             operation: "PutPermissionPolicy", 
             path: "/", 
@@ -2151,7 +2151,7 @@ public struct WAFV2: AWSService {
     public func putPermissionPolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPermissionPolicyResponse {
         let input = PutPermissionPolicyRequest(
             policy: policy, 
@@ -2163,7 +2163,7 @@ public struct WAFV2: AWSService {
     /// Associates tags with the specified Amazon Web Services resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. You can tag the Amazon Web Services resources that you manage through WAF: web ACLs, rule groups, IP sets, and regex pattern sets. You can't manage or view tags through the WAF console.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2183,7 +2183,7 @@ public struct WAFV2: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -2195,7 +2195,7 @@ public struct WAFV2: AWSService {
     /// Disassociates tags from an Amazon Web Services resource. Tags are key:value pairs that you can associate with Amazon Web Services resources. For example, the tag key might be "customer" and the tag value might be "companyA." You can specify one or more tags to add to each container. You can add up to 50 tags to each Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2215,7 +2215,7 @@ public struct WAFV2: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -2227,7 +2227,7 @@ public struct WAFV2: AWSService {
     /// Updates the specified IPSet.   This operation completely replaces the mutable specifications that you already have for the IP set with the ones that you provide to this call.  To modify an IP set, do the following:    Retrieve it by calling GetIPSet    Update its settings as needed   Provide the complete IP set specification to this call     Temporary inconsistencies during updates  When you create or change a web ACL or other WAF resources, the changes take a small amount of time to propagate to all areas where the resources are stored. The propagation time can be from a few seconds to a number of minutes.  The following are examples of the temporary inconsistencies that you might notice during change propagation:    After you create a web ACL, if you try to associate it with a resource, you might get an exception indicating that the web ACL is unavailable.    After you add a rule group to a web ACL, the new rule group rules might be in effect in one area where the web ACL is used and not in another.   After you change a rule action setting, you might see the old action in some places and the new action in others.    After you add an IP address to an IP set that is in use in a blocking rule, the new address might be blocked in one area while still allowed in another.
     @Sendable
     @inlinable
-    public func updateIPSet(_ input: UpdateIPSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIPSetResponse {
+    public func updateIPSet(_ input: UpdateIPSetRequest, logger: Logger = .current) async throws -> UpdateIPSetResponse {
         try await self.client.execute(
             operation: "UpdateIPSet", 
             path: "/", 
@@ -2255,7 +2255,7 @@ public struct WAFV2: AWSService {
         lockToken: String,
         name: String,
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIPSetResponse {
         let input = UpdateIPSetRequest(
             addresses: addresses, 
@@ -2271,7 +2271,7 @@ public struct WAFV2: AWSService {
     /// Updates the expiration information for your managed rule set. Use this to initiate the expiration of a managed rule group version. After you initiate expiration for a version, WAF excludes it from the response to ListAvailableManagedRuleGroupVersions for the managed rule group.   This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web Services and Amazon Web Services Marketplace sellers.  Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned managed rule group offerings for your customers. The APIs are ListManagedRuleSets, GetManagedRuleSet, PutManagedRuleSetVersions, and UpdateManagedRuleSetVersionExpiryDate.
     @Sendable
     @inlinable
-    public func updateManagedRuleSetVersionExpiryDate(_ input: UpdateManagedRuleSetVersionExpiryDateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateManagedRuleSetVersionExpiryDateResponse {
+    public func updateManagedRuleSetVersionExpiryDate(_ input: UpdateManagedRuleSetVersionExpiryDateRequest, logger: Logger = .current) async throws -> UpdateManagedRuleSetVersionExpiryDateResponse {
         try await self.client.execute(
             operation: "UpdateManagedRuleSetVersionExpiryDate", 
             path: "/", 
@@ -2299,7 +2299,7 @@ public struct WAFV2: AWSService {
         name: String,
         scope: Scope,
         versionToExpire: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateManagedRuleSetVersionExpiryDateResponse {
         let input = UpdateManagedRuleSetVersionExpiryDateRequest(
             expiryTimestamp: expiryTimestamp, 
@@ -2315,7 +2315,7 @@ public struct WAFV2: AWSService {
     /// Updates the specified RegexPatternSet.  This operation completely replaces the mutable specifications that you already have for the regex pattern set with the ones that you provide to this call.  To modify a regex pattern set, do the following:    Retrieve it by calling GetRegexPatternSet    Update its settings as needed   Provide the complete regex pattern set specification to this call     Temporary inconsistencies during updates  When you create or change a web ACL or other WAF resources, the changes take a small amount of time to propagate to all areas where the resources are stored. The propagation time can be from a few seconds to a number of minutes.  The following are examples of the temporary inconsistencies that you might notice during change propagation:    After you create a web ACL, if you try to associate it with a resource, you might get an exception indicating that the web ACL is unavailable.    After you add a rule group to a web ACL, the new rule group rules might be in effect in one area where the web ACL is used and not in another.   After you change a rule action setting, you might see the old action in some places and the new action in others.    After you add an IP address to an IP set that is in use in a blocking rule, the new address might be blocked in one area while still allowed in another.
     @Sendable
     @inlinable
-    public func updateRegexPatternSet(_ input: UpdateRegexPatternSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegexPatternSetResponse {
+    public func updateRegexPatternSet(_ input: UpdateRegexPatternSetRequest, logger: Logger = .current) async throws -> UpdateRegexPatternSetResponse {
         try await self.client.execute(
             operation: "UpdateRegexPatternSet", 
             path: "/", 
@@ -2343,7 +2343,7 @@ public struct WAFV2: AWSService {
         name: String,
         regularExpressionList: [Regex],
         scope: Scope,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegexPatternSetResponse {
         let input = UpdateRegexPatternSetRequest(
             description: description, 
@@ -2359,7 +2359,7 @@ public struct WAFV2: AWSService {
     /// Updates the specified RuleGroup.  This operation completely replaces the mutable specifications that you already have for the rule group with the ones that you provide to this call.  To modify a rule group, do the following:    Retrieve it by calling GetRuleGroup    Update its settings as needed   Provide the complete rule group specification to this call    A rule group defines a collection of rules to inspect and control web requests that you can use in a WebACL. When you create a rule group, you define an immutable capacity limit. If you update a rule group, you must stay within the capacity. This allows others to reuse the rule group with confidence in its capacity requirements.   Temporary inconsistencies during updates  When you create or change a web ACL or other WAF resources, the changes take a small amount of time to propagate to all areas where the resources are stored. The propagation time can be from a few seconds to a number of minutes.  The following are examples of the temporary inconsistencies that you might notice during change propagation:    After you create a web ACL, if you try to associate it with a resource, you might get an exception indicating that the web ACL is unavailable.    After you add a rule group to a web ACL, the new rule group rules might be in effect in one area where the web ACL is used and not in another.   After you change a rule action setting, you might see the old action in some places and the new action in others.    After you add an IP address to an IP set that is in use in a blocking rule, the new address might be blocked in one area while still allowed in another.
     @Sendable
     @inlinable
-    public func updateRuleGroup(_ input: UpdateRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleGroupResponse {
+    public func updateRuleGroup(_ input: UpdateRuleGroupRequest, logger: Logger = .current) async throws -> UpdateRuleGroupResponse {
         try await self.client.execute(
             operation: "UpdateRuleGroup", 
             path: "/", 
@@ -2393,7 +2393,7 @@ public struct WAFV2: AWSService {
         rules: [Rule]? = nil,
         scope: Scope,
         visibilityConfig: VisibilityConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleGroupResponse {
         let input = UpdateRuleGroupRequest(
             customResponseBodies: customResponseBodies, 
@@ -2412,7 +2412,7 @@ public struct WAFV2: AWSService {
     /// Updates the specified WebACL. While updating a web ACL, WAF provides continuous coverage to the resources that you have associated with the web ACL.   This operation completely replaces the mutable specifications that you already have for the web ACL with the ones that you provide to this call.  To modify a web ACL, do the following:    Retrieve it by calling GetWebACL    Update its settings as needed   Provide the complete web ACL specification to this call    A web ACL defines a collection of rules to use to inspect and control web requests. Each rule has a statement that defines what to look for in web requests and an action that WAF applies to requests that match the statement. In the web ACL, you assign a default action to take (allow, block) for any request that does not match any of the rules. The rules in a web ACL can be a combination of the types Rule, RuleGroup, and managed rule group. You can associate a web ACL with one or more Amazon Web Services resources to protect. The resource types include Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore Gateway.    Temporary inconsistencies during updates  When you create or change a web ACL or other WAF resources, the changes take a small amount of time to propagate to all areas where the resources are stored. The propagation time can be from a few seconds to a number of minutes.  The following are examples of the temporary inconsistencies that you might notice during change propagation:    After you create a web ACL, if you try to associate it with a resource, you might get an exception indicating that the web ACL is unavailable.    After you add a rule group to a web ACL, the new rule group rules might be in effect in one area where the web ACL is used and not in another.   After you change a rule action setting, you might see the old action in some places and the new action in others.    After you add an IP address to an IP set that is in use in a blocking rule, the new address might be blocked in one area while still allowed in another.
     @Sendable
     @inlinable
-    public func updateWebACL(_ input: UpdateWebACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWebACLResponse {
+    public func updateWebACL(_ input: UpdateWebACLRequest, logger: Logger = .current) async throws -> UpdateWebACLResponse {
         try await self.client.execute(
             operation: "UpdateWebACL", 
             path: "/", 
@@ -2462,7 +2462,7 @@ public struct WAFV2: AWSService {
         scope: Scope,
         tokenDomains: [String]? = nil,
         visibilityConfig: VisibilityConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWebACLResponse {
         let input = UpdateWebACLRequest(
             applicationConfig: applicationConfig, 

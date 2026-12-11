@@ -133,7 +133,7 @@ public struct NetworkFirewall: AWSService {
     /// Accepts a transit gateway attachment request for Network Firewall. When you accept the attachment request, Network Firewall creates the necessary routing components to enable traffic flow between the transit gateway and firewall endpoints. You must accept a transit gateway attachment to complete the creation of a transit gateway-attached firewall, unless auto-accept is enabled on the transit gateway. After acceptance, use DescribeFirewall to verify the firewall status. To reject an attachment instead of accepting it, use RejectNetworkFirewallTransitGatewayAttachment.  It can take several minutes for the attachment acceptance to complete and the firewall to become available.
     @Sendable
     @inlinable
-    public func acceptNetworkFirewallTransitGatewayAttachment(_ input: AcceptNetworkFirewallTransitGatewayAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptNetworkFirewallTransitGatewayAttachmentResponse {
+    public func acceptNetworkFirewallTransitGatewayAttachment(_ input: AcceptNetworkFirewallTransitGatewayAttachmentRequest, logger: Logger = .current) async throws -> AcceptNetworkFirewallTransitGatewayAttachmentResponse {
         try await self.client.execute(
             operation: "AcceptNetworkFirewallTransitGatewayAttachment", 
             path: "/", 
@@ -151,7 +151,7 @@ public struct NetworkFirewall: AWSService {
     @inlinable
     public func acceptNetworkFirewallTransitGatewayAttachment(
         transitGatewayAttachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptNetworkFirewallTransitGatewayAttachmentResponse {
         let input = AcceptNetworkFirewallTransitGatewayAttachmentRequest(
             transitGatewayAttachmentId: transitGatewayAttachmentId
@@ -162,7 +162,7 @@ public struct NetworkFirewall: AWSService {
     /// Associates the specified Availability Zones with a transit gateway-attached firewall. For each Availability Zone, Network Firewall creates a firewall endpoint to process traffic. You can specify one or more Availability Zones where you want to deploy the firewall. After adding Availability Zones, you must update your transit gateway route tables to direct traffic through the new firewall endpoints. Use DescribeFirewall to monitor the status of the new endpoints.
     @Sendable
     @inlinable
-    public func associateAvailabilityZones(_ input: AssociateAvailabilityZonesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAvailabilityZonesResponse {
+    public func associateAvailabilityZones(_ input: AssociateAvailabilityZonesRequest, logger: Logger = .current) async throws -> AssociateAvailabilityZonesResponse {
         try await self.client.execute(
             operation: "AssociateAvailabilityZones", 
             path: "/", 
@@ -186,7 +186,7 @@ public struct NetworkFirewall: AWSService {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAvailabilityZonesResponse {
         let input = AssociateAvailabilityZonesRequest(
             availabilityZoneMappings: availabilityZoneMappings, 
@@ -200,7 +200,7 @@ public struct NetworkFirewall: AWSService {
     /// Associates a FirewallPolicy to a Firewall.  A firewall policy defines how to monitor and manage your VPC network traffic, using a collection of inspection rule groups and other settings. Each firewall requires one firewall policy association, and you can use the same firewall policy for multiple firewalls.
     @Sendable
     @inlinable
-    public func associateFirewallPolicy(_ input: AssociateFirewallPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateFirewallPolicyResponse {
+    public func associateFirewallPolicy(_ input: AssociateFirewallPolicyRequest, logger: Logger = .current) async throws -> AssociateFirewallPolicyResponse {
         try await self.client.execute(
             operation: "AssociateFirewallPolicy", 
             path: "/", 
@@ -224,7 +224,7 @@ public struct NetworkFirewall: AWSService {
         firewallName: String? = nil,
         firewallPolicyArn: String,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateFirewallPolicyResponse {
         let input = AssociateFirewallPolicyRequest(
             firewallArn: firewallArn, 
@@ -238,7 +238,7 @@ public struct NetworkFirewall: AWSService {
     /// Associates the specified subnets in the Amazon VPC to the firewall. You can specify one subnet for each of the Availability Zones that the VPC spans.  This request creates an Network Firewall firewall endpoint in each of the subnets. To enable the firewall's protections, you must also modify the VPC's route tables for each subnet's Availability Zone, to redirect the traffic that's coming into and going out of the zone through the firewall endpoint.
     @Sendable
     @inlinable
-    public func associateSubnets(_ input: AssociateSubnetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSubnetsResponse {
+    public func associateSubnets(_ input: AssociateSubnetsRequest, logger: Logger = .current) async throws -> AssociateSubnetsResponse {
         try await self.client.execute(
             operation: "AssociateSubnets", 
             path: "/", 
@@ -262,7 +262,7 @@ public struct NetworkFirewall: AWSService {
         firewallName: String? = nil,
         subnetMappings: [SubnetMapping],
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSubnetsResponse {
         let input = AssociateSubnetsRequest(
             firewallArn: firewallArn, 
@@ -276,7 +276,7 @@ public struct NetworkFirewall: AWSService {
     /// Attaches ProxyRuleGroup resources to a ProxyConfiguration  A Proxy Configuration defines the monitoring and protection behavior for a Proxy. The details of the behavior are defined in the rule groups that you add to your configuration.
     @Sendable
     @inlinable
-    public func attachRuleGroupsToProxyConfiguration(_ input: AttachRuleGroupsToProxyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachRuleGroupsToProxyConfigurationResponse {
+    public func attachRuleGroupsToProxyConfiguration(_ input: AttachRuleGroupsToProxyConfigurationRequest, logger: Logger = .current) async throws -> AttachRuleGroupsToProxyConfigurationResponse {
         try await self.client.execute(
             operation: "AttachRuleGroupsToProxyConfiguration", 
             path: "/", 
@@ -300,7 +300,7 @@ public struct NetworkFirewall: AWSService {
         proxyConfigurationName: String? = nil,
         ruleGroups: [ProxyRuleGroupAttachment],
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachRuleGroupsToProxyConfigurationResponse {
         let input = AttachRuleGroupsToProxyConfigurationRequest(
             proxyConfigurationArn: proxyConfigurationArn, 
@@ -314,7 +314,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates a Network Firewall container association. The association monitors container lifecycle events in your Amazon ECS or Amazon EKS clusters and resolves running container addresses for use in firewall rules.
     @Sendable
     @inlinable
-    public func createContainerAssociation(_ input: CreateContainerAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContainerAssociationResponse {
+    public func createContainerAssociation(_ input: CreateContainerAssociationRequest, logger: Logger = .current) async throws -> CreateContainerAssociationResponse {
         try await self.client.execute(
             operation: "CreateContainerAssociation", 
             path: "/", 
@@ -340,7 +340,7 @@ public struct NetworkFirewall: AWSService {
         description: String? = nil,
         tags: [Tag]? = nil,
         type: ContainerMonitoringType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContainerAssociationResponse {
         let input = CreateContainerAssociationRequest(
             containerAssociationName: containerAssociationName, 
@@ -355,7 +355,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates an Network Firewall Firewall and accompanying FirewallStatus for a VPC.  The firewall defines the configuration settings for an Network Firewall firewall. The settings that you can define at creation include the firewall policy, the subnets in your VPC to use for the firewall endpoints, and any tags that are attached to the firewall Amazon Web Services resource.  After you create a firewall, you can provide additional settings, like the logging configuration.  To update the settings for a firewall, you use the operations that apply to the settings themselves, for example UpdateLoggingConfiguration, AssociateSubnets, and UpdateFirewallDeleteProtection.  To manage a firewall's tags, use the standard Amazon Web Services resource tagging operations, ListTagsForResource, TagResource, and UntagResource. To retrieve information about firewalls, use ListFirewalls and DescribeFirewall. To generate a report on the last 30 days of traffic monitored by a firewall, use StartAnalysisReport.
     @Sendable
     @inlinable
-    public func createFirewall(_ input: CreateFirewallRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFirewallResponse {
+    public func createFirewall(_ input: CreateFirewallRequest, logger: Logger = .current) async throws -> CreateFirewallResponse {
         try await self.client.execute(
             operation: "CreateFirewall", 
             path: "/", 
@@ -407,7 +407,7 @@ public struct NetworkFirewall: AWSService {
         transitGatewayId: String? = nil,
         vpcEndpoint: VpcEndpoint? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFirewallResponse {
         let input = CreateFirewallRequest(
             availabilityZoneChangeProtection: availabilityZoneChangeProtection, 
@@ -435,7 +435,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates the firewall policy for the firewall according to the specifications.  An Network Firewall firewall policy defines the behavior of a firewall, in a collection of stateless and stateful rule groups and other settings. You can use one firewall policy for multiple firewalls.
     @Sendable
     @inlinable
-    public func createFirewallPolicy(_ input: CreateFirewallPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFirewallPolicyResponse {
+    public func createFirewallPolicy(_ input: CreateFirewallPolicyRequest, logger: Logger = .current) async throws -> CreateFirewallPolicyResponse {
         try await self.client.execute(
             operation: "CreateFirewallPolicy", 
             path: "/", 
@@ -463,7 +463,7 @@ public struct NetworkFirewall: AWSService {
         firewallPolicy: FirewallPolicy,
         firewallPolicyName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFirewallPolicyResponse {
         let input = CreateFirewallPolicyRequest(
             description: description, 
@@ -479,7 +479,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates an Network Firewall Proxy  Attaches a Proxy configuration to a NAT Gateway.  To manage a proxy's tags, use the standard Amazon Web Services resource tagging operations, ListTagsForResource, TagResource, and UntagResource. To retrieve information about proxies, use ListProxies and DescribeProxy.
     @Sendable
     @inlinable
-    public func createProxy(_ input: CreateProxyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProxyResponse {
+    public func createProxy(_ input: CreateProxyRequest, logger: Logger = .current) async throws -> CreateProxyResponse {
         try await self.client.execute(
             operation: "CreateProxy", 
             path: "/", 
@@ -509,7 +509,7 @@ public struct NetworkFirewall: AWSService {
         proxyName: String,
         tags: [Tag]? = nil,
         tlsInterceptProperties: TlsInterceptPropertiesRequest,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProxyResponse {
         let input = CreateProxyRequest(
             listenerProperties: listenerProperties, 
@@ -526,7 +526,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates an Network Firewall ProxyConfiguration  A Proxy Configuration defines the monitoring and protection behavior for a Proxy. The details of the behavior are defined in the rule groups that you add to your configuration.  To manage a proxy configuration's tags, use the standard Amazon Web Services resource tagging operations, ListTagsForResource, TagResource, and UntagResource. To retrieve information about proxies, use ListProxyConfigurations and DescribeProxyConfiguration.
     @Sendable
     @inlinable
-    public func createProxyConfiguration(_ input: CreateProxyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProxyConfigurationResponse {
+    public func createProxyConfiguration(_ input: CreateProxyConfigurationRequest, logger: Logger = .current) async throws -> CreateProxyConfigurationResponse {
         try await self.client.execute(
             operation: "CreateProxyConfiguration", 
             path: "/", 
@@ -554,7 +554,7 @@ public struct NetworkFirewall: AWSService {
         ruleGroupArns: [String]? = nil,
         ruleGroupNames: [String]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProxyConfigurationResponse {
         let input = CreateProxyConfigurationRequest(
             defaultRulePhaseActions: defaultRulePhaseActions, 
@@ -570,7 +570,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates an Network Firewall ProxyRuleGroup  Collections of related proxy filtering rules. Rule groups help you manage and reuse sets of rules across multiple proxy configurations.  To manage a proxy rule group's tags, use the standard Amazon Web Services resource tagging operations, ListTagsForResource, TagResource, and UntagResource. To retrieve information about proxy rule groups, use ListProxyRuleGroups and DescribeProxyRuleGroup. To retrieve information about individual proxy rules, use DescribeProxyRuleGroup and DescribeProxyRule.
     @Sendable
     @inlinable
-    public func createProxyRuleGroup(_ input: CreateProxyRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProxyRuleGroupResponse {
+    public func createProxyRuleGroup(_ input: CreateProxyRuleGroupRequest, logger: Logger = .current) async throws -> CreateProxyRuleGroupResponse {
         try await self.client.execute(
             operation: "CreateProxyRuleGroup", 
             path: "/", 
@@ -594,7 +594,7 @@ public struct NetworkFirewall: AWSService {
         proxyRuleGroupName: String,
         rules: ProxyRulesByRequestPhase? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProxyRuleGroupResponse {
         let input = CreateProxyRuleGroupRequest(
             description: description, 
@@ -608,7 +608,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates Network Firewall ProxyRule resources.  Attaches new proxy rule(s) to an existing proxy rule group.  To retrieve information about individual proxy rules, use DescribeProxyRuleGroup and DescribeProxyRule.
     @Sendable
     @inlinable
-    public func createProxyRules(_ input: CreateProxyRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProxyRulesResponse {
+    public func createProxyRules(_ input: CreateProxyRulesRequest, logger: Logger = .current) async throws -> CreateProxyRulesResponse {
         try await self.client.execute(
             operation: "CreateProxyRules", 
             path: "/", 
@@ -630,7 +630,7 @@ public struct NetworkFirewall: AWSService {
         proxyRuleGroupArn: String? = nil,
         proxyRuleGroupName: String? = nil,
         rules: CreateProxyRulesByRequestPhase,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProxyRulesResponse {
         let input = CreateProxyRulesRequest(
             proxyRuleGroupArn: proxyRuleGroupArn, 
@@ -643,7 +643,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates the specified stateless or stateful rule group, which includes the rules for network traffic inspection, a capacity setting, and tags.  You provide your rule group specification in your request using either RuleGroup or Rules.
     @Sendable
     @inlinable
-    public func createRuleGroup(_ input: CreateRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleGroupResponse {
+    public func createRuleGroup(_ input: CreateRuleGroupRequest, logger: Logger = .current) async throws -> CreateRuleGroupResponse {
         try await self.client.execute(
             operation: "CreateRuleGroup", 
             path: "/", 
@@ -683,7 +683,7 @@ public struct NetworkFirewall: AWSService {
         summaryConfiguration: SummaryConfiguration? = nil,
         tags: [Tag]? = nil,
         type: RuleGroupType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleGroupResponse {
         let input = CreateRuleGroupRequest(
             analyzeRuleGroup: analyzeRuleGroup, 
@@ -706,7 +706,7 @@ public struct NetworkFirewall: AWSService {
     /// inspection configurations in the Network Firewall Developer Guide.
     @Sendable
     @inlinable
-    public func createTLSInspectionConfiguration(_ input: CreateTLSInspectionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTLSInspectionConfigurationResponse {
+    public func createTLSInspectionConfiguration(_ input: CreateTLSInspectionConfigurationRequest, logger: Logger = .current) async throws -> CreateTLSInspectionConfigurationResponse {
         try await self.client.execute(
             operation: "CreateTLSInspectionConfiguration", 
             path: "/", 
@@ -733,7 +733,7 @@ public struct NetworkFirewall: AWSService {
         tags: [Tag]? = nil,
         tlsInspectionConfiguration: TLSInspectionConfiguration,
         tlsInspectionConfigurationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTLSInspectionConfigurationResponse {
         let input = CreateTLSInspectionConfigurationRequest(
             description: description, 
@@ -748,7 +748,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates a firewall endpoint for an Network Firewall firewall. This type of firewall endpoint is independent of the firewall endpoints that you specify in the Firewall itself, and you define it in addition to those endpoints after the firewall has been created. You can define a VPC endpoint association using a different VPC than the one you used in the firewall specifications.
     @Sendable
     @inlinable
-    public func createVpcEndpointAssociation(_ input: CreateVpcEndpointAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcEndpointAssociationResponse {
+    public func createVpcEndpointAssociation(_ input: CreateVpcEndpointAssociationRequest, logger: Logger = .current) async throws -> CreateVpcEndpointAssociationResponse {
         try await self.client.execute(
             operation: "CreateVpcEndpointAssociation", 
             path: "/", 
@@ -774,7 +774,7 @@ public struct NetworkFirewall: AWSService {
         subnetMapping: SubnetMapping,
         tags: [Tag]? = nil,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcEndpointAssociationResponse {
         let input = CreateVpcEndpointAssociationRequest(
             description: description, 
@@ -789,7 +789,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes a container association. The resource transitions to a DELETING state. Deletion is asynchronous - Network Firewall returns immediately while cleanup proceeds in the background. You can't delete a container association while a rule group references it.
     @Sendable
     @inlinable
-    public func deleteContainerAssociation(_ input: DeleteContainerAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContainerAssociationResponse {
+    public func deleteContainerAssociation(_ input: DeleteContainerAssociationRequest, logger: Logger = .current) async throws -> DeleteContainerAssociationResponse {
         try await self.client.execute(
             operation: "DeleteContainerAssociation", 
             path: "/", 
@@ -809,7 +809,7 @@ public struct NetworkFirewall: AWSService {
     public func deleteContainerAssociation(
         containerAssociationArn: String? = nil,
         containerAssociationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContainerAssociationResponse {
         let input = DeleteContainerAssociationRequest(
             containerAssociationArn: containerAssociationArn, 
@@ -821,7 +821,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes the specified Firewall and its FirewallStatus. This operation requires the firewall's DeleteProtection flag to be FALSE. You can't revert this operation.  You can check whether a firewall is in use by reviewing the route tables for the Availability Zones where you have firewall subnet mappings. Retrieve the subnet mappings by calling DescribeFirewall. You define and update the route tables through Amazon VPC. As needed, update the route tables for the zones to remove the firewall endpoints. When the route tables no longer use the firewall endpoints, you can remove the firewall safely. To delete a firewall, remove the delete protection if you need to using UpdateFirewallDeleteProtection, then delete the firewall by calling DeleteFirewall.
     @Sendable
     @inlinable
-    public func deleteFirewall(_ input: DeleteFirewallRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFirewallResponse {
+    public func deleteFirewall(_ input: DeleteFirewallRequest, logger: Logger = .current) async throws -> DeleteFirewallResponse {
         try await self.client.execute(
             operation: "DeleteFirewall", 
             path: "/", 
@@ -841,7 +841,7 @@ public struct NetworkFirewall: AWSService {
     public func deleteFirewall(
         firewallArn: String? = nil,
         firewallName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFirewallResponse {
         let input = DeleteFirewallRequest(
             firewallArn: firewallArn, 
@@ -853,7 +853,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes the specified FirewallPolicy.
     @Sendable
     @inlinable
-    public func deleteFirewallPolicy(_ input: DeleteFirewallPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFirewallPolicyResponse {
+    public func deleteFirewallPolicy(_ input: DeleteFirewallPolicyRequest, logger: Logger = .current) async throws -> DeleteFirewallPolicyResponse {
         try await self.client.execute(
             operation: "DeleteFirewallPolicy", 
             path: "/", 
@@ -873,7 +873,7 @@ public struct NetworkFirewall: AWSService {
     public func deleteFirewallPolicy(
         firewallPolicyArn: String? = nil,
         firewallPolicyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFirewallPolicyResponse {
         let input = DeleteFirewallPolicyRequest(
             firewallPolicyArn: firewallPolicyArn, 
@@ -885,7 +885,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes a transit gateway attachment from a Network Firewall. Either the firewall owner or the transit gateway owner can delete the attachment.  After you delete a transit gateway attachment, traffic will no longer flow through the firewall endpoints.  After you initiate the delete operation, use DescribeFirewall to monitor the deletion status.
     @Sendable
     @inlinable
-    public func deleteNetworkFirewallTransitGatewayAttachment(_ input: DeleteNetworkFirewallTransitGatewayAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkFirewallTransitGatewayAttachmentResponse {
+    public func deleteNetworkFirewallTransitGatewayAttachment(_ input: DeleteNetworkFirewallTransitGatewayAttachmentRequest, logger: Logger = .current) async throws -> DeleteNetworkFirewallTransitGatewayAttachmentResponse {
         try await self.client.execute(
             operation: "DeleteNetworkFirewallTransitGatewayAttachment", 
             path: "/", 
@@ -903,7 +903,7 @@ public struct NetworkFirewall: AWSService {
     @inlinable
     public func deleteNetworkFirewallTransitGatewayAttachment(
         transitGatewayAttachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNetworkFirewallTransitGatewayAttachmentResponse {
         let input = DeleteNetworkFirewallTransitGatewayAttachmentRequest(
             transitGatewayAttachmentId: transitGatewayAttachmentId
@@ -914,7 +914,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes the specified Proxy.  Detaches a Proxy configuration from a NAT Gateway.
     @Sendable
     @inlinable
-    public func deleteProxy(_ input: DeleteProxyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProxyResponse {
+    public func deleteProxy(_ input: DeleteProxyRequest, logger: Logger = .current) async throws -> DeleteProxyResponse {
         try await self.client.execute(
             operation: "DeleteProxy", 
             path: "/", 
@@ -936,7 +936,7 @@ public struct NetworkFirewall: AWSService {
         natGatewayId: String,
         proxyArn: String? = nil,
         proxyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProxyResponse {
         let input = DeleteProxyRequest(
             natGatewayId: natGatewayId, 
@@ -949,7 +949,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes the specified ProxyConfiguration.
     @Sendable
     @inlinable
-    public func deleteProxyConfiguration(_ input: DeleteProxyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProxyConfigurationResponse {
+    public func deleteProxyConfiguration(_ input: DeleteProxyConfigurationRequest, logger: Logger = .current) async throws -> DeleteProxyConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteProxyConfiguration", 
             path: "/", 
@@ -969,7 +969,7 @@ public struct NetworkFirewall: AWSService {
     public func deleteProxyConfiguration(
         proxyConfigurationArn: String? = nil,
         proxyConfigurationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProxyConfigurationResponse {
         let input = DeleteProxyConfigurationRequest(
             proxyConfigurationArn: proxyConfigurationArn, 
@@ -981,7 +981,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes the specified ProxyRuleGroup.
     @Sendable
     @inlinable
-    public func deleteProxyRuleGroup(_ input: DeleteProxyRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProxyRuleGroupResponse {
+    public func deleteProxyRuleGroup(_ input: DeleteProxyRuleGroupRequest, logger: Logger = .current) async throws -> DeleteProxyRuleGroupResponse {
         try await self.client.execute(
             operation: "DeleteProxyRuleGroup", 
             path: "/", 
@@ -1001,7 +1001,7 @@ public struct NetworkFirewall: AWSService {
     public func deleteProxyRuleGroup(
         proxyRuleGroupArn: String? = nil,
         proxyRuleGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProxyRuleGroupResponse {
         let input = DeleteProxyRuleGroupRequest(
             proxyRuleGroupArn: proxyRuleGroupArn, 
@@ -1013,7 +1013,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes the specified ProxyRule(s). currently attached to a ProxyRuleGroup
     @Sendable
     @inlinable
-    public func deleteProxyRules(_ input: DeleteProxyRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProxyRulesResponse {
+    public func deleteProxyRules(_ input: DeleteProxyRulesRequest, logger: Logger = .current) async throws -> DeleteProxyRulesResponse {
         try await self.client.execute(
             operation: "DeleteProxyRules", 
             path: "/", 
@@ -1035,7 +1035,7 @@ public struct NetworkFirewall: AWSService {
         proxyRuleGroupArn: String? = nil,
         proxyRuleGroupName: String? = nil,
         rules: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProxyRulesResponse {
         let input = DeleteProxyRulesRequest(
             proxyRuleGroupArn: proxyRuleGroupArn, 
@@ -1048,7 +1048,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes a resource policy that you created in a PutResourcePolicy request.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -1066,7 +1066,7 @@ public struct NetworkFirewall: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1077,7 +1077,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes the specified RuleGroup.
     @Sendable
     @inlinable
-    public func deleteRuleGroup(_ input: DeleteRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleGroupResponse {
+    public func deleteRuleGroup(_ input: DeleteRuleGroupRequest, logger: Logger = .current) async throws -> DeleteRuleGroupResponse {
         try await self.client.execute(
             operation: "DeleteRuleGroup", 
             path: "/", 
@@ -1099,7 +1099,7 @@ public struct NetworkFirewall: AWSService {
         ruleGroupArn: String? = nil,
         ruleGroupName: String? = nil,
         type: RuleGroupType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleGroupResponse {
         let input = DeleteRuleGroupRequest(
             ruleGroupArn: ruleGroupArn, 
@@ -1112,7 +1112,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes the specified TLSInspectionConfiguration.
     @Sendable
     @inlinable
-    public func deleteTLSInspectionConfiguration(_ input: DeleteTLSInspectionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTLSInspectionConfigurationResponse {
+    public func deleteTLSInspectionConfiguration(_ input: DeleteTLSInspectionConfigurationRequest, logger: Logger = .current) async throws -> DeleteTLSInspectionConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteTLSInspectionConfiguration", 
             path: "/", 
@@ -1132,7 +1132,7 @@ public struct NetworkFirewall: AWSService {
     public func deleteTLSInspectionConfiguration(
         tlsInspectionConfigurationArn: String? = nil,
         tlsInspectionConfigurationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTLSInspectionConfigurationResponse {
         let input = DeleteTLSInspectionConfigurationRequest(
             tlsInspectionConfigurationArn: tlsInspectionConfigurationArn, 
@@ -1144,7 +1144,7 @@ public struct NetworkFirewall: AWSService {
     /// Deletes the specified VpcEndpointAssociation. You can check whether an endpoint association is in use by reviewing the route tables for the Availability Zones where you have the endpoint subnet mapping.  You can retrieve the subnet mapping by calling DescribeVpcEndpointAssociation. You define and update the route tables through Amazon VPC. As needed, update the route tables for the Availability Zone to remove the firewall endpoint for the association. When the route tables no longer use the firewall endpoint, you can remove the endpoint association safely.
     @Sendable
     @inlinable
-    public func deleteVpcEndpointAssociation(_ input: DeleteVpcEndpointAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVpcEndpointAssociationResponse {
+    public func deleteVpcEndpointAssociation(_ input: DeleteVpcEndpointAssociationRequest, logger: Logger = .current) async throws -> DeleteVpcEndpointAssociationResponse {
         try await self.client.execute(
             operation: "DeleteVpcEndpointAssociation", 
             path: "/", 
@@ -1162,7 +1162,7 @@ public struct NetworkFirewall: AWSService {
     @inlinable
     public func deleteVpcEndpointAssociation(
         vpcEndpointAssociationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVpcEndpointAssociationResponse {
         let input = DeleteVpcEndpointAssociationRequest(
             vpcEndpointAssociationArn: vpcEndpointAssociationArn
@@ -1173,7 +1173,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the configuration and status of a container association.
     @Sendable
     @inlinable
-    public func describeContainerAssociation(_ input: DescribeContainerAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContainerAssociationResponse {
+    public func describeContainerAssociation(_ input: DescribeContainerAssociationRequest, logger: Logger = .current) async throws -> DescribeContainerAssociationResponse {
         try await self.client.execute(
             operation: "DescribeContainerAssociation", 
             path: "/", 
@@ -1193,7 +1193,7 @@ public struct NetworkFirewall: AWSService {
     public func describeContainerAssociation(
         containerAssociationArn: String? = nil,
         containerAssociationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContainerAssociationResponse {
         let input = DescribeContainerAssociationRequest(
             containerAssociationArn: containerAssociationArn, 
@@ -1205,7 +1205,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the data objects for the specified firewall.
     @Sendable
     @inlinable
-    public func describeFirewall(_ input: DescribeFirewallRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFirewallResponse {
+    public func describeFirewall(_ input: DescribeFirewallRequest, logger: Logger = .current) async throws -> DescribeFirewallResponse {
         try await self.client.execute(
             operation: "DescribeFirewall", 
             path: "/", 
@@ -1225,7 +1225,7 @@ public struct NetworkFirewall: AWSService {
     public func describeFirewall(
         firewallArn: String? = nil,
         firewallName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFirewallResponse {
         let input = DescribeFirewallRequest(
             firewallArn: firewallArn, 
@@ -1237,7 +1237,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the high-level information about a firewall, including the Availability Zones where the Firewall is  currently in use.
     @Sendable
     @inlinable
-    public func describeFirewallMetadata(_ input: DescribeFirewallMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFirewallMetadataResponse {
+    public func describeFirewallMetadata(_ input: DescribeFirewallMetadataRequest, logger: Logger = .current) async throws -> DescribeFirewallMetadataResponse {
         try await self.client.execute(
             operation: "DescribeFirewallMetadata", 
             path: "/", 
@@ -1255,7 +1255,7 @@ public struct NetworkFirewall: AWSService {
     @inlinable
     public func describeFirewallMetadata(
         firewallArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFirewallMetadataResponse {
         let input = DescribeFirewallMetadataRequest(
             firewallArn: firewallArn
@@ -1266,7 +1266,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the data objects for the specified firewall policy.
     @Sendable
     @inlinable
-    public func describeFirewallPolicy(_ input: DescribeFirewallPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFirewallPolicyResponse {
+    public func describeFirewallPolicy(_ input: DescribeFirewallPolicyRequest, logger: Logger = .current) async throws -> DescribeFirewallPolicyResponse {
         try await self.client.execute(
             operation: "DescribeFirewallPolicy", 
             path: "/", 
@@ -1286,7 +1286,7 @@ public struct NetworkFirewall: AWSService {
     public func describeFirewallPolicy(
         firewallPolicyArn: String? = nil,
         firewallPolicyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFirewallPolicyResponse {
         let input = DescribeFirewallPolicyRequest(
             firewallPolicyArn: firewallPolicyArn, 
@@ -1298,7 +1298,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns key information about a specific flow operation.
     @Sendable
     @inlinable
-    public func describeFlowOperation(_ input: DescribeFlowOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlowOperationResponse {
+    public func describeFlowOperation(_ input: DescribeFlowOperationRequest, logger: Logger = .current) async throws -> DescribeFlowOperationResponse {
         try await self.client.execute(
             operation: "DescribeFlowOperation", 
             path: "/", 
@@ -1324,7 +1324,7 @@ public struct NetworkFirewall: AWSService {
         flowOperationId: String,
         vpcEndpointAssociationArn: String? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlowOperationResponse {
         let input = DescribeFlowOperationRequest(
             availabilityZone: availabilityZone, 
@@ -1339,7 +1339,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the logging configuration for the specified firewall.
     @Sendable
     @inlinable
-    public func describeLoggingConfiguration(_ input: DescribeLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLoggingConfigurationResponse {
+    public func describeLoggingConfiguration(_ input: DescribeLoggingConfigurationRequest, logger: Logger = .current) async throws -> DescribeLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeLoggingConfiguration", 
             path: "/", 
@@ -1359,7 +1359,7 @@ public struct NetworkFirewall: AWSService {
     public func describeLoggingConfiguration(
         firewallArn: String? = nil,
         firewallName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLoggingConfigurationResponse {
         let input = DescribeLoggingConfigurationRequest(
             firewallArn: firewallArn, 
@@ -1371,7 +1371,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the data objects for the specified proxy.
     @Sendable
     @inlinable
-    public func describeProxy(_ input: DescribeProxyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProxyResponse {
+    public func describeProxy(_ input: DescribeProxyRequest, logger: Logger = .current) async throws -> DescribeProxyResponse {
         try await self.client.execute(
             operation: "DescribeProxy", 
             path: "/", 
@@ -1391,7 +1391,7 @@ public struct NetworkFirewall: AWSService {
     public func describeProxy(
         proxyArn: String? = nil,
         proxyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProxyResponse {
         let input = DescribeProxyRequest(
             proxyArn: proxyArn, 
@@ -1403,7 +1403,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the data objects for the specified proxy configuration.
     @Sendable
     @inlinable
-    public func describeProxyConfiguration(_ input: DescribeProxyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProxyConfigurationResponse {
+    public func describeProxyConfiguration(_ input: DescribeProxyConfigurationRequest, logger: Logger = .current) async throws -> DescribeProxyConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeProxyConfiguration", 
             path: "/", 
@@ -1423,7 +1423,7 @@ public struct NetworkFirewall: AWSService {
     public func describeProxyConfiguration(
         proxyConfigurationArn: String? = nil,
         proxyConfigurationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProxyConfigurationResponse {
         let input = DescribeProxyConfigurationRequest(
             proxyConfigurationArn: proxyConfigurationArn, 
@@ -1435,7 +1435,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the data objects for the specified proxy configuration for the specified proxy rule group.
     @Sendable
     @inlinable
-    public func describeProxyRule(_ input: DescribeProxyRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProxyRuleResponse {
+    public func describeProxyRule(_ input: DescribeProxyRuleRequest, logger: Logger = .current) async throws -> DescribeProxyRuleResponse {
         try await self.client.execute(
             operation: "DescribeProxyRule", 
             path: "/", 
@@ -1457,7 +1457,7 @@ public struct NetworkFirewall: AWSService {
         proxyRuleGroupArn: String? = nil,
         proxyRuleGroupName: String? = nil,
         proxyRuleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProxyRuleResponse {
         let input = DescribeProxyRuleRequest(
             proxyRuleGroupArn: proxyRuleGroupArn, 
@@ -1470,7 +1470,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the data objects for the specified proxy rule group.
     @Sendable
     @inlinable
-    public func describeProxyRuleGroup(_ input: DescribeProxyRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProxyRuleGroupResponse {
+    public func describeProxyRuleGroup(_ input: DescribeProxyRuleGroupRequest, logger: Logger = .current) async throws -> DescribeProxyRuleGroupResponse {
         try await self.client.execute(
             operation: "DescribeProxyRuleGroup", 
             path: "/", 
@@ -1490,7 +1490,7 @@ public struct NetworkFirewall: AWSService {
     public func describeProxyRuleGroup(
         proxyRuleGroupArn: String? = nil,
         proxyRuleGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProxyRuleGroupResponse {
         let input = DescribeProxyRuleGroupRequest(
             proxyRuleGroupArn: proxyRuleGroupArn, 
@@ -1502,7 +1502,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves a resource policy that you created in a PutResourcePolicy request.
     @Sendable
     @inlinable
-    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourcePolicyResponse {
+    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = .current) async throws -> DescribeResourcePolicyResponse {
         try await self.client.execute(
             operation: "DescribeResourcePolicy", 
             path: "/", 
@@ -1520,7 +1520,7 @@ public struct NetworkFirewall: AWSService {
     @inlinable
     public func describeResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourcePolicyResponse {
         let input = DescribeResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1531,7 +1531,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the data objects for the specified rule group.
     @Sendable
     @inlinable
-    public func describeRuleGroup(_ input: DescribeRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRuleGroupResponse {
+    public func describeRuleGroup(_ input: DescribeRuleGroupRequest, logger: Logger = .current) async throws -> DescribeRuleGroupResponse {
         try await self.client.execute(
             operation: "DescribeRuleGroup", 
             path: "/", 
@@ -1555,7 +1555,7 @@ public struct NetworkFirewall: AWSService {
         ruleGroupArn: String? = nil,
         ruleGroupName: String? = nil,
         type: RuleGroupType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRuleGroupResponse {
         let input = DescribeRuleGroupRequest(
             analyzeRuleGroup: analyzeRuleGroup, 
@@ -1569,7 +1569,7 @@ public struct NetworkFirewall: AWSService {
     /// High-level information about a rule group, returned by operations like create and describe. You can use the information provided in the metadata to retrieve and manage a rule group. You can retrieve all objects for a rule group by calling DescribeRuleGroup.
     @Sendable
     @inlinable
-    public func describeRuleGroupMetadata(_ input: DescribeRuleGroupMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRuleGroupMetadataResponse {
+    public func describeRuleGroupMetadata(_ input: DescribeRuleGroupMetadataRequest, logger: Logger = .current) async throws -> DescribeRuleGroupMetadataResponse {
         try await self.client.execute(
             operation: "DescribeRuleGroupMetadata", 
             path: "/", 
@@ -1591,7 +1591,7 @@ public struct NetworkFirewall: AWSService {
         ruleGroupArn: String? = nil,
         ruleGroupName: String? = nil,
         type: RuleGroupType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRuleGroupMetadataResponse {
         let input = DescribeRuleGroupMetadataRequest(
             ruleGroupArn: ruleGroupArn, 
@@ -1604,7 +1604,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns detailed information for a stateful rule group. For active threat defense Amazon Web Services managed rule groups, this operation provides insight into the protections enabled by the rule group, based on Suricata rule metadata fields. Summaries are available for rule groups you manage and for active threat defense Amazon Web Services managed rule groups. To modify how threat information appears in summaries, use the SummaryConfiguration parameter in UpdateRuleGroup.
     @Sendable
     @inlinable
-    public func describeRuleGroupSummary(_ input: DescribeRuleGroupSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRuleGroupSummaryResponse {
+    public func describeRuleGroupSummary(_ input: DescribeRuleGroupSummaryRequest, logger: Logger = .current) async throws -> DescribeRuleGroupSummaryResponse {
         try await self.client.execute(
             operation: "DescribeRuleGroupSummary", 
             path: "/", 
@@ -1626,7 +1626,7 @@ public struct NetworkFirewall: AWSService {
         ruleGroupArn: String? = nil,
         ruleGroupName: String? = nil,
         type: RuleGroupType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRuleGroupSummaryResponse {
         let input = DescribeRuleGroupSummaryRequest(
             ruleGroupArn: ruleGroupArn, 
@@ -1639,7 +1639,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the data objects for the specified TLS inspection configuration.
     @Sendable
     @inlinable
-    public func describeTLSInspectionConfiguration(_ input: DescribeTLSInspectionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTLSInspectionConfigurationResponse {
+    public func describeTLSInspectionConfiguration(_ input: DescribeTLSInspectionConfigurationRequest, logger: Logger = .current) async throws -> DescribeTLSInspectionConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeTLSInspectionConfiguration", 
             path: "/", 
@@ -1659,7 +1659,7 @@ public struct NetworkFirewall: AWSService {
     public func describeTLSInspectionConfiguration(
         tlsInspectionConfigurationArn: String? = nil,
         tlsInspectionConfigurationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTLSInspectionConfigurationResponse {
         let input = DescribeTLSInspectionConfigurationRequest(
             tlsInspectionConfigurationArn: tlsInspectionConfigurationArn, 
@@ -1671,7 +1671,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns the data object for the specified VPC endpoint association.
     @Sendable
     @inlinable
-    public func describeVpcEndpointAssociation(_ input: DescribeVpcEndpointAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVpcEndpointAssociationResponse {
+    public func describeVpcEndpointAssociation(_ input: DescribeVpcEndpointAssociationRequest, logger: Logger = .current) async throws -> DescribeVpcEndpointAssociationResponse {
         try await self.client.execute(
             operation: "DescribeVpcEndpointAssociation", 
             path: "/", 
@@ -1689,7 +1689,7 @@ public struct NetworkFirewall: AWSService {
     @inlinable
     public func describeVpcEndpointAssociation(
         vpcEndpointAssociationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVpcEndpointAssociationResponse {
         let input = DescribeVpcEndpointAssociationRequest(
             vpcEndpointAssociationArn: vpcEndpointAssociationArn
@@ -1700,7 +1700,7 @@ public struct NetworkFirewall: AWSService {
     /// Detaches ProxyRuleGroup resources from a ProxyConfiguration  A Proxy Configuration defines the monitoring and protection behavior for a Proxy. The details of the behavior are defined in the rule groups that you add to your configuration.
     @Sendable
     @inlinable
-    public func detachRuleGroupsFromProxyConfiguration(_ input: DetachRuleGroupsFromProxyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachRuleGroupsFromProxyConfigurationResponse {
+    public func detachRuleGroupsFromProxyConfiguration(_ input: DetachRuleGroupsFromProxyConfigurationRequest, logger: Logger = .current) async throws -> DetachRuleGroupsFromProxyConfigurationResponse {
         try await self.client.execute(
             operation: "DetachRuleGroupsFromProxyConfiguration", 
             path: "/", 
@@ -1726,7 +1726,7 @@ public struct NetworkFirewall: AWSService {
         ruleGroupArns: [String]? = nil,
         ruleGroupNames: [String]? = nil,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachRuleGroupsFromProxyConfigurationResponse {
         let input = DetachRuleGroupsFromProxyConfigurationRequest(
             proxyConfigurationArn: proxyConfigurationArn, 
@@ -1741,7 +1741,7 @@ public struct NetworkFirewall: AWSService {
     /// Removes the specified Availability Zone associations from a transit gateway-attached firewall. This removes the firewall endpoints from these Availability Zones and stops traffic filtering in those zones. Before removing an Availability Zone, ensure you've updated your transit gateway route tables to redirect traffic appropriately.  If AvailabilityZoneChangeProtection is enabled, you must first disable it using UpdateAvailabilityZoneChangeProtection.  To verify the status of your Availability Zone changes, use DescribeFirewall.
     @Sendable
     @inlinable
-    public func disassociateAvailabilityZones(_ input: DisassociateAvailabilityZonesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAvailabilityZonesResponse {
+    public func disassociateAvailabilityZones(_ input: DisassociateAvailabilityZonesRequest, logger: Logger = .current) async throws -> DisassociateAvailabilityZonesResponse {
         try await self.client.execute(
             operation: "DisassociateAvailabilityZones", 
             path: "/", 
@@ -1765,7 +1765,7 @@ public struct NetworkFirewall: AWSService {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAvailabilityZonesResponse {
         let input = DisassociateAvailabilityZonesRequest(
             availabilityZoneMappings: availabilityZoneMappings, 
@@ -1779,7 +1779,7 @@ public struct NetworkFirewall: AWSService {
     /// Removes the specified subnet associations from the firewall. This removes the firewall endpoints from the subnets and removes any network filtering protections that the endpoints were providing.
     @Sendable
     @inlinable
-    public func disassociateSubnets(_ input: DisassociateSubnetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSubnetsResponse {
+    public func disassociateSubnets(_ input: DisassociateSubnetsRequest, logger: Logger = .current) async throws -> DisassociateSubnetsResponse {
         try await self.client.execute(
             operation: "DisassociateSubnets", 
             path: "/", 
@@ -1803,7 +1803,7 @@ public struct NetworkFirewall: AWSService {
         firewallName: String? = nil,
         subnetIds: [String],
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSubnetsResponse {
         let input = DisassociateSubnetsRequest(
             firewallArn: firewallArn, 
@@ -1817,7 +1817,7 @@ public struct NetworkFirewall: AWSService {
     /// The results of a COMPLETED analysis report generated with StartAnalysisReport. For more information, see AnalysisTypeReportResult.
     @Sendable
     @inlinable
-    public func getAnalysisReportResults(_ input: GetAnalysisReportResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnalysisReportResultsResponse {
+    public func getAnalysisReportResults(_ input: GetAnalysisReportResultsRequest, logger: Logger = .current) async throws -> GetAnalysisReportResultsResponse {
         try await self.client.execute(
             operation: "GetAnalysisReportResults", 
             path: "/", 
@@ -1843,7 +1843,7 @@ public struct NetworkFirewall: AWSService {
         firewallName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnalysisReportResultsResponse {
         let input = GetAnalysisReportResultsRequest(
             analysisReportId: analysisReportId, 
@@ -1858,7 +1858,7 @@ public struct NetworkFirewall: AWSService {
     /// Returns a list of all traffic analysis reports generated within the last 30 days.
     @Sendable
     @inlinable
-    public func listAnalysisReports(_ input: ListAnalysisReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnalysisReportsResponse {
+    public func listAnalysisReports(_ input: ListAnalysisReportsRequest, logger: Logger = .current) async throws -> ListAnalysisReportsResponse {
         try await self.client.execute(
             operation: "ListAnalysisReports", 
             path: "/", 
@@ -1882,7 +1882,7 @@ public struct NetworkFirewall: AWSService {
         firewallName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnalysisReportsResponse {
         let input = ListAnalysisReportsRequest(
             firewallArn: firewallArn, 
@@ -1896,7 +1896,7 @@ public struct NetworkFirewall: AWSService {
     /// Lists the container associations in your account and Region. Use the NextToken parameter in subsequent requests to retrieve additional results.
     @Sendable
     @inlinable
-    public func listContainerAssociations(_ input: ListContainerAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContainerAssociationsResponse {
+    public func listContainerAssociations(_ input: ListContainerAssociationsRequest, logger: Logger = .current) async throws -> ListContainerAssociationsResponse {
         try await self.client.execute(
             operation: "ListContainerAssociations", 
             path: "/", 
@@ -1916,7 +1916,7 @@ public struct NetworkFirewall: AWSService {
     public func listContainerAssociations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContainerAssociationsResponse {
         let input = ListContainerAssociationsRequest(
             maxResults: maxResults, 
@@ -1928,7 +1928,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the metadata for the firewall policies that you have defined. Depending on your setting for max results and the number of firewall policies, a single call might not return the full list.
     @Sendable
     @inlinable
-    public func listFirewallPolicies(_ input: ListFirewallPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallPoliciesResponse {
+    public func listFirewallPolicies(_ input: ListFirewallPoliciesRequest, logger: Logger = .current) async throws -> ListFirewallPoliciesResponse {
         try await self.client.execute(
             operation: "ListFirewallPolicies", 
             path: "/", 
@@ -1948,7 +1948,7 @@ public struct NetworkFirewall: AWSService {
     public func listFirewallPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallPoliciesResponse {
         let input = ListFirewallPoliciesRequest(
             maxResults: maxResults, 
@@ -1960,7 +1960,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the metadata for the firewalls that you have defined. If you provide VPC identifiers in your request, this returns only the firewalls for those VPCs. Depending on your setting for max results and the number of firewalls, a single call might not return the full list.
     @Sendable
     @inlinable
-    public func listFirewalls(_ input: ListFirewallsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallsResponse {
+    public func listFirewalls(_ input: ListFirewallsRequest, logger: Logger = .current) async throws -> ListFirewallsResponse {
         try await self.client.execute(
             operation: "ListFirewalls", 
             path: "/", 
@@ -1982,7 +1982,7 @@ public struct NetworkFirewall: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         vpcIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallsResponse {
         let input = ListFirewallsRequest(
             maxResults: maxResults, 
@@ -1996,7 +1996,7 @@ public struct NetworkFirewall: AWSService {
     /// For traffic to be considered part of a flow, it must share Destination, DestinationPort, Direction, Protocol, Source, and SourcePort.
     @Sendable
     @inlinable
-    public func listFlowOperationResults(_ input: ListFlowOperationResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowOperationResultsResponse {
+    public func listFlowOperationResults(_ input: ListFlowOperationResultsRequest, logger: Logger = .current) async throws -> ListFlowOperationResultsResponse {
         try await self.client.execute(
             operation: "ListFlowOperationResults", 
             path: "/", 
@@ -2027,7 +2027,7 @@ public struct NetworkFirewall: AWSService {
         nextToken: String? = nil,
         vpcEndpointAssociationArn: String? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowOperationResultsResponse {
         let input = ListFlowOperationResultsRequest(
             availabilityZone: availabilityZone, 
@@ -2045,7 +2045,7 @@ public struct NetworkFirewall: AWSService {
     /// For traffic to be considered part of a flow, it must share Destination, DestinationPort, Direction, Protocol, Source, and SourcePort.
     @Sendable
     @inlinable
-    public func listFlowOperations(_ input: ListFlowOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowOperationsResponse {
+    public func listFlowOperations(_ input: ListFlowOperationsRequest, logger: Logger = .current) async throws -> ListFlowOperationsResponse {
         try await self.client.execute(
             operation: "ListFlowOperations", 
             path: "/", 
@@ -2076,7 +2076,7 @@ public struct NetworkFirewall: AWSService {
         nextToken: String? = nil,
         vpcEndpointAssociationArn: String? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowOperationsResponse {
         let input = ListFlowOperationsRequest(
             availabilityZone: availabilityZone, 
@@ -2093,7 +2093,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the metadata for the proxies that you have defined. Depending on your setting for max results and the number of proxies, a single call might not return the full list.
     @Sendable
     @inlinable
-    public func listProxies(_ input: ListProxiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProxiesResponse {
+    public func listProxies(_ input: ListProxiesRequest, logger: Logger = .current) async throws -> ListProxiesResponse {
         try await self.client.execute(
             operation: "ListProxies", 
             path: "/", 
@@ -2113,7 +2113,7 @@ public struct NetworkFirewall: AWSService {
     public func listProxies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProxiesResponse {
         let input = ListProxiesRequest(
             maxResults: maxResults, 
@@ -2125,7 +2125,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the metadata for the proxy configuration that you have defined. Depending on your setting for max results and the number of proxy configurations, a single call might not return the full list.
     @Sendable
     @inlinable
-    public func listProxyConfigurations(_ input: ListProxyConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProxyConfigurationsResponse {
+    public func listProxyConfigurations(_ input: ListProxyConfigurationsRequest, logger: Logger = .current) async throws -> ListProxyConfigurationsResponse {
         try await self.client.execute(
             operation: "ListProxyConfigurations", 
             path: "/", 
@@ -2145,7 +2145,7 @@ public struct NetworkFirewall: AWSService {
     public func listProxyConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProxyConfigurationsResponse {
         let input = ListProxyConfigurationsRequest(
             maxResults: maxResults, 
@@ -2157,7 +2157,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the metadata for the proxy rule groups that you have defined. Depending on your setting for max results and the number of proxy rule groups, a single call might not return the full list.
     @Sendable
     @inlinable
-    public func listProxyRuleGroups(_ input: ListProxyRuleGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProxyRuleGroupsResponse {
+    public func listProxyRuleGroups(_ input: ListProxyRuleGroupsRequest, logger: Logger = .current) async throws -> ListProxyRuleGroupsResponse {
         try await self.client.execute(
             operation: "ListProxyRuleGroups", 
             path: "/", 
@@ -2177,7 +2177,7 @@ public struct NetworkFirewall: AWSService {
     public func listProxyRuleGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProxyRuleGroupsResponse {
         let input = ListProxyRuleGroupsRequest(
             maxResults: maxResults, 
@@ -2189,7 +2189,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the metadata for the rule groups that you have defined. Depending on your setting for max results and the number of rule groups, a single call might not return the full list.
     @Sendable
     @inlinable
-    public func listRuleGroups(_ input: ListRuleGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRuleGroupsResponse {
+    public func listRuleGroups(_ input: ListRuleGroupsRequest, logger: Logger = .current) async throws -> ListRuleGroupsResponse {
         try await self.client.execute(
             operation: "ListRuleGroups", 
             path: "/", 
@@ -2217,7 +2217,7 @@ public struct NetworkFirewall: AWSService {
         scope: ResourceManagedStatus? = nil,
         subscriptionStatus: SubscriptionStatus? = nil,
         type: RuleGroupType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRuleGroupsResponse {
         let input = ListRuleGroupsRequest(
             managedType: managedType, 
@@ -2233,7 +2233,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the metadata for the TLS inspection configurations that you have defined. Depending on your setting for max results and the number of TLS inspection configurations, a single call might not return the full list.
     @Sendable
     @inlinable
-    public func listTLSInspectionConfigurations(_ input: ListTLSInspectionConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTLSInspectionConfigurationsResponse {
+    public func listTLSInspectionConfigurations(_ input: ListTLSInspectionConfigurationsRequest, logger: Logger = .current) async throws -> ListTLSInspectionConfigurationsResponse {
         try await self.client.execute(
             operation: "ListTLSInspectionConfigurations", 
             path: "/", 
@@ -2253,7 +2253,7 @@ public struct NetworkFirewall: AWSService {
     public func listTLSInspectionConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTLSInspectionConfigurationsResponse {
         let input = ListTLSInspectionConfigurationsRequest(
             maxResults: maxResults, 
@@ -2265,7 +2265,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the tags associated with the specified resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. You can tag the Amazon Web Services resources that you manage through Network Firewall: firewalls, firewall policies, and rule groups.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2287,7 +2287,7 @@ public struct NetworkFirewall: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -2300,7 +2300,7 @@ public struct NetworkFirewall: AWSService {
     /// Retrieves the metadata for the VPC endpoint associations that you have defined. If you specify a fireawll, this returns only the endpoint associations for that firewall.  Depending on your setting for max results and the number of associations, a single call might not return the full list.
     @Sendable
     @inlinable
-    public func listVpcEndpointAssociations(_ input: ListVpcEndpointAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcEndpointAssociationsResponse {
+    public func listVpcEndpointAssociations(_ input: ListVpcEndpointAssociationsRequest, logger: Logger = .current) async throws -> ListVpcEndpointAssociationsResponse {
         try await self.client.execute(
             operation: "ListVpcEndpointAssociations", 
             path: "/", 
@@ -2322,7 +2322,7 @@ public struct NetworkFirewall: AWSService {
         firewallArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcEndpointAssociationsResponse {
         let input = ListVpcEndpointAssociationsRequest(
             firewallArn: firewallArn, 
@@ -2335,7 +2335,7 @@ public struct NetworkFirewall: AWSService {
     /// Creates or updates an IAM policy for your rule group, firewall policy, or firewall. Use this to share these resources between accounts. This operation works in conjunction with the Amazon Web Services Resource Access Manager (RAM) service to manage resource sharing for Network Firewall.  For information about using sharing with Network Firewall resources, see  Sharing Network Firewall resources in the Network Firewall Developer Guide. Use this operation to create or update a resource policy for your Network Firewall rule group, firewall policy, or firewall. In the resource policy, you specify the accounts that you want to share the Network Firewall resource with and the operations that you want the accounts to be able to perform.  When you add an account in the resource policy, you then run the following Resource Access Manager (RAM) operations to access and accept the shared resource.     GetResourceShareInvitations - Returns the Amazon Resource Names (ARNs) of the resource share invitations.      AcceptResourceShareInvitation - Accepts the share invitation for a specified resource share.    For additional information about resource sharing using RAM, see Resource Access Manager User Guide.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -2355,7 +2355,7 @@ public struct NetworkFirewall: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -2367,7 +2367,7 @@ public struct NetworkFirewall: AWSService {
     /// Rejects a transit gateway attachment request for Network Firewall. When you reject the attachment request, Network Firewall cancels the creation of routing components between the transit gateway and firewall endpoints. Only the transit gateway owner can reject the attachment. After rejection, no traffic will flow through the firewall endpoints for this attachment. Use DescribeFirewall to monitor the rejection status. To accept the attachment instead of rejecting it, use AcceptNetworkFirewallTransitGatewayAttachment.  Once rejected, you cannot reverse this action. To establish connectivity, you must create a new transit gateway-attached firewall.
     @Sendable
     @inlinable
-    public func rejectNetworkFirewallTransitGatewayAttachment(_ input: RejectNetworkFirewallTransitGatewayAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectNetworkFirewallTransitGatewayAttachmentResponse {
+    public func rejectNetworkFirewallTransitGatewayAttachment(_ input: RejectNetworkFirewallTransitGatewayAttachmentRequest, logger: Logger = .current) async throws -> RejectNetworkFirewallTransitGatewayAttachmentResponse {
         try await self.client.execute(
             operation: "RejectNetworkFirewallTransitGatewayAttachment", 
             path: "/", 
@@ -2385,7 +2385,7 @@ public struct NetworkFirewall: AWSService {
     @inlinable
     public func rejectNetworkFirewallTransitGatewayAttachment(
         transitGatewayAttachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectNetworkFirewallTransitGatewayAttachmentResponse {
         let input = RejectNetworkFirewallTransitGatewayAttachmentRequest(
             transitGatewayAttachmentId: transitGatewayAttachmentId
@@ -2396,7 +2396,7 @@ public struct NetworkFirewall: AWSService {
     /// Generates a traffic analysis report for the timeframe and traffic type you specify. For information on the contents of a traffic analysis report, see AnalysisReport.
     @Sendable
     @inlinable
-    public func startAnalysisReport(_ input: StartAnalysisReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAnalysisReportResponse {
+    public func startAnalysisReport(_ input: StartAnalysisReportRequest, logger: Logger = .current) async throws -> StartAnalysisReportResponse {
         try await self.client.execute(
             operation: "StartAnalysisReport", 
             path: "/", 
@@ -2418,7 +2418,7 @@ public struct NetworkFirewall: AWSService {
         analysisType: EnabledAnalysisType,
         firewallArn: String? = nil,
         firewallName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAnalysisReportResponse {
         let input = StartAnalysisReportRequest(
             analysisType: analysisType, 
@@ -2432,7 +2432,7 @@ public struct NetworkFirewall: AWSService {
     /// For traffic to be considered part of a flow, it must share Destination, DestinationPort, Direction, Protocol, Source, and SourcePort.   To avoid encountering operation limits, you should avoid starting captures with broad filters, like wide IP ranges.  Instead, we recommend you define more specific criteria with FlowFilters, like narrow IP ranges, ports, or protocols.
     @Sendable
     @inlinable
-    public func startFlowCapture(_ input: StartFlowCaptureRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFlowCaptureResponse {
+    public func startFlowCapture(_ input: StartFlowCaptureRequest, logger: Logger = .current) async throws -> StartFlowCaptureResponse {
         try await self.client.execute(
             operation: "StartFlowCapture", 
             path: "/", 
@@ -2461,7 +2461,7 @@ public struct NetworkFirewall: AWSService {
         minimumFlowAgeInSeconds: Int? = nil,
         vpcEndpointAssociationArn: String? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFlowCaptureResponse {
         let input = StartFlowCaptureRequest(
             availabilityZone: availabilityZone, 
@@ -2477,7 +2477,7 @@ public struct NetworkFirewall: AWSService {
     /// Begins the flushing of traffic from the firewall, according to the filters you define.  When the operation starts, impacted flows are temporarily marked as timed out before the Suricata engine prunes,  or flushes, the flows from the firewall table.  While the flush completes, impacted flows are processed as midstream traffic. This may result in a  temporary increase in midstream traffic metrics. We recommend that you double check your stream exception policy  before you perform a flush operation.
     @Sendable
     @inlinable
-    public func startFlowFlush(_ input: StartFlowFlushRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFlowFlushResponse {
+    public func startFlowFlush(_ input: StartFlowFlushRequest, logger: Logger = .current) async throws -> StartFlowFlushResponse {
         try await self.client.execute(
             operation: "StartFlowFlush", 
             path: "/", 
@@ -2505,7 +2505,7 @@ public struct NetworkFirewall: AWSService {
         minimumFlowAgeInSeconds: Int? = nil,
         vpcEndpointAssociationArn: String? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFlowFlushResponse {
         let input = StartFlowFlushRequest(
             availabilityZone: availabilityZone, 
@@ -2521,7 +2521,7 @@ public struct NetworkFirewall: AWSService {
     /// Adds the specified tags to the specified resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. You can tag the Amazon Web Services resources that you manage through Network Firewall: firewalls, firewall policies, and rule groups.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2541,7 +2541,7 @@ public struct NetworkFirewall: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2553,7 +2553,7 @@ public struct NetworkFirewall: AWSService {
     /// Removes the tags with the specified keys from the specified resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. You can manage tags for the Amazon Web Services resources that you manage through Network Firewall: firewalls, firewall policies, and rule groups.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2573,7 +2573,7 @@ public struct NetworkFirewall: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2585,7 +2585,7 @@ public struct NetworkFirewall: AWSService {
     /// Modifies the AvailabilityZoneChangeProtection setting for a transit gateway-attached firewall. When enabled, this setting prevents accidental changes to the firewall's Availability Zone configuration. This helps protect against disrupting traffic flow in production environments. When enabled, you must disable this protection before using AssociateAvailabilityZones or DisassociateAvailabilityZones to modify the firewall's Availability Zone configuration.
     @Sendable
     @inlinable
-    public func updateAvailabilityZoneChangeProtection(_ input: UpdateAvailabilityZoneChangeProtectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAvailabilityZoneChangeProtectionResponse {
+    public func updateAvailabilityZoneChangeProtection(_ input: UpdateAvailabilityZoneChangeProtectionRequest, logger: Logger = .current) async throws -> UpdateAvailabilityZoneChangeProtectionResponse {
         try await self.client.execute(
             operation: "UpdateAvailabilityZoneChangeProtection", 
             path: "/", 
@@ -2609,7 +2609,7 @@ public struct NetworkFirewall: AWSService {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAvailabilityZoneChangeProtectionResponse {
         let input = UpdateAvailabilityZoneChangeProtectionRequest(
             availabilityZoneChangeProtection: availabilityZoneChangeProtection, 
@@ -2623,7 +2623,7 @@ public struct NetworkFirewall: AWSService {
     /// Updates the monitoring configurations and description of a container association. You can't change the container type after creation. Provide an update token to enable optimistic concurrency control.
     @Sendable
     @inlinable
-    public func updateContainerAssociation(_ input: UpdateContainerAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContainerAssociationResponse {
+    public func updateContainerAssociation(_ input: UpdateContainerAssociationRequest, logger: Logger = .current) async throws -> UpdateContainerAssociationResponse {
         try await self.client.execute(
             operation: "UpdateContainerAssociation", 
             path: "/", 
@@ -2653,7 +2653,7 @@ public struct NetworkFirewall: AWSService {
         tags: [Tag]? = nil,
         type: ContainerMonitoringType,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContainerAssociationResponse {
         let input = UpdateContainerAssociationRequest(
             containerAssociationArn: containerAssociationArn, 
@@ -2670,7 +2670,7 @@ public struct NetworkFirewall: AWSService {
     /// Enables specific types of firewall analysis on a specific firewall you define.
     @Sendable
     @inlinable
-    public func updateFirewallAnalysisSettings(_ input: UpdateFirewallAnalysisSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallAnalysisSettingsResponse {
+    public func updateFirewallAnalysisSettings(_ input: UpdateFirewallAnalysisSettingsRequest, logger: Logger = .current) async throws -> UpdateFirewallAnalysisSettingsResponse {
         try await self.client.execute(
             operation: "UpdateFirewallAnalysisSettings", 
             path: "/", 
@@ -2694,7 +2694,7 @@ public struct NetworkFirewall: AWSService {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallAnalysisSettingsResponse {
         let input = UpdateFirewallAnalysisSettingsRequest(
             enabledAnalysisTypes: enabledAnalysisTypes, 
@@ -2708,7 +2708,7 @@ public struct NetworkFirewall: AWSService {
     /// Modifies the flag, DeleteProtection, which indicates whether it is possible to delete the firewall. If the flag is set to TRUE, the firewall is protected against deletion. This setting helps protect against accidentally deleting a firewall that's in use.
     @Sendable
     @inlinable
-    public func updateFirewallDeleteProtection(_ input: UpdateFirewallDeleteProtectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallDeleteProtectionResponse {
+    public func updateFirewallDeleteProtection(_ input: UpdateFirewallDeleteProtectionRequest, logger: Logger = .current) async throws -> UpdateFirewallDeleteProtectionResponse {
         try await self.client.execute(
             operation: "UpdateFirewallDeleteProtection", 
             path: "/", 
@@ -2732,7 +2732,7 @@ public struct NetworkFirewall: AWSService {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallDeleteProtectionResponse {
         let input = UpdateFirewallDeleteProtectionRequest(
             deleteProtection: deleteProtection, 
@@ -2746,7 +2746,7 @@ public struct NetworkFirewall: AWSService {
     /// Modifies the description for the specified firewall. Use the description to help you identify the firewall when you're working with it.
     @Sendable
     @inlinable
-    public func updateFirewallDescription(_ input: UpdateFirewallDescriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallDescriptionResponse {
+    public func updateFirewallDescription(_ input: UpdateFirewallDescriptionRequest, logger: Logger = .current) async throws -> UpdateFirewallDescriptionResponse {
         try await self.client.execute(
             operation: "UpdateFirewallDescription", 
             path: "/", 
@@ -2770,7 +2770,7 @@ public struct NetworkFirewall: AWSService {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallDescriptionResponse {
         let input = UpdateFirewallDescriptionRequest(
             description: description, 
@@ -2784,7 +2784,7 @@ public struct NetworkFirewall: AWSService {
     /// A complex type that contains settings for encryption of your firewall resources.
     @Sendable
     @inlinable
-    public func updateFirewallEncryptionConfiguration(_ input: UpdateFirewallEncryptionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallEncryptionConfigurationResponse {
+    public func updateFirewallEncryptionConfiguration(_ input: UpdateFirewallEncryptionConfigurationRequest, logger: Logger = .current) async throws -> UpdateFirewallEncryptionConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateFirewallEncryptionConfiguration", 
             path: "/", 
@@ -2808,7 +2808,7 @@ public struct NetworkFirewall: AWSService {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallEncryptionConfigurationResponse {
         let input = UpdateFirewallEncryptionConfigurationRequest(
             encryptionConfiguration: encryptionConfiguration, 
@@ -2822,7 +2822,7 @@ public struct NetworkFirewall: AWSService {
     /// Updates the properties of the specified firewall policy.
     @Sendable
     @inlinable
-    public func updateFirewallPolicy(_ input: UpdateFirewallPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallPolicyResponse {
+    public func updateFirewallPolicy(_ input: UpdateFirewallPolicyRequest, logger: Logger = .current) async throws -> UpdateFirewallPolicyResponse {
         try await self.client.execute(
             operation: "UpdateFirewallPolicy", 
             path: "/", 
@@ -2852,7 +2852,7 @@ public struct NetworkFirewall: AWSService {
         firewallPolicyArn: String? = nil,
         firewallPolicyName: String? = nil,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallPolicyResponse {
         let input = UpdateFirewallPolicyRequest(
             description: description, 
@@ -2869,7 +2869,7 @@ public struct NetworkFirewall: AWSService {
     /// Modifies the flag, ChangeProtection, which indicates whether it is possible to change the firewall. If the flag is set to TRUE, the firewall is protected from changes. This setting helps protect against accidentally changing a firewall that's in use.
     @Sendable
     @inlinable
-    public func updateFirewallPolicyChangeProtection(_ input: UpdateFirewallPolicyChangeProtectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallPolicyChangeProtectionResponse {
+    public func updateFirewallPolicyChangeProtection(_ input: UpdateFirewallPolicyChangeProtectionRequest, logger: Logger = .current) async throws -> UpdateFirewallPolicyChangeProtectionResponse {
         try await self.client.execute(
             operation: "UpdateFirewallPolicyChangeProtection", 
             path: "/", 
@@ -2893,7 +2893,7 @@ public struct NetworkFirewall: AWSService {
         firewallName: String? = nil,
         firewallPolicyChangeProtection: Bool = false,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallPolicyChangeProtectionResponse {
         let input = UpdateFirewallPolicyChangeProtectionRequest(
             firewallArn: firewallArn, 
@@ -2907,7 +2907,7 @@ public struct NetworkFirewall: AWSService {
     /// Sets the logging configuration for the specified firewall.  To change the logging configuration, retrieve the LoggingConfiguration by calling DescribeLoggingConfiguration, then change it and provide the modified object to this update call. You must change the logging configuration one LogDestinationConfig at a time inside the retrieved LoggingConfiguration object.  You can perform only one of the following actions in any call to UpdateLoggingConfiguration:    Create a new log destination object by adding a single LogDestinationConfig array element to LogDestinationConfigs.   Delete a log destination object by removing a single LogDestinationConfig array element from LogDestinationConfigs.   Change the LogDestination setting in a single LogDestinationConfig array element.   You can't change the LogDestinationType or LogType in a LogDestinationConfig. To change these settings, delete the existing LogDestinationConfig object and create a new one, using two separate calls to this update operation.
     @Sendable
     @inlinable
-    public func updateLoggingConfiguration(_ input: UpdateLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLoggingConfigurationResponse {
+    public func updateLoggingConfiguration(_ input: UpdateLoggingConfigurationRequest, logger: Logger = .current) async throws -> UpdateLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateLoggingConfiguration", 
             path: "/", 
@@ -2931,7 +2931,7 @@ public struct NetworkFirewall: AWSService {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         loggingConfiguration: LoggingConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLoggingConfigurationResponse {
         let input = UpdateLoggingConfigurationRequest(
             enableMonitoringDashboard: enableMonitoringDashboard, 
@@ -2945,7 +2945,7 @@ public struct NetworkFirewall: AWSService {
     /// Updates the properties of the specified proxy.
     @Sendable
     @inlinable
-    public func updateProxy(_ input: UpdateProxyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProxyResponse {
+    public func updateProxy(_ input: UpdateProxyRequest, logger: Logger = .current) async throws -> UpdateProxyResponse {
         try await self.client.execute(
             operation: "UpdateProxy", 
             path: "/", 
@@ -2975,7 +2975,7 @@ public struct NetworkFirewall: AWSService {
         proxyName: String? = nil,
         tlsInterceptProperties: TlsInterceptPropertiesRequest? = nil,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProxyResponse {
         let input = UpdateProxyRequest(
             listenerPropertiesToAdd: listenerPropertiesToAdd, 
@@ -2992,7 +2992,7 @@ public struct NetworkFirewall: AWSService {
     /// Updates the properties of the specified proxy configuration.
     @Sendable
     @inlinable
-    public func updateProxyConfiguration(_ input: UpdateProxyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProxyConfigurationResponse {
+    public func updateProxyConfiguration(_ input: UpdateProxyConfigurationRequest, logger: Logger = .current) async throws -> UpdateProxyConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateProxyConfiguration", 
             path: "/", 
@@ -3016,7 +3016,7 @@ public struct NetworkFirewall: AWSService {
         proxyConfigurationArn: String? = nil,
         proxyConfigurationName: String? = nil,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProxyConfigurationResponse {
         let input = UpdateProxyConfigurationRequest(
             defaultRulePhaseActions: defaultRulePhaseActions, 
@@ -3030,7 +3030,7 @@ public struct NetworkFirewall: AWSService {
     /// Updates the properties of the specified proxy rule.
     @Sendable
     @inlinable
-    public func updateProxyRule(_ input: UpdateProxyRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProxyRuleResponse {
+    public func updateProxyRule(_ input: UpdateProxyRuleRequest, logger: Logger = .current) async throws -> UpdateProxyRuleResponse {
         try await self.client.execute(
             operation: "UpdateProxyRule", 
             path: "/", 
@@ -3062,7 +3062,7 @@ public struct NetworkFirewall: AWSService {
         proxyRuleName: String,
         removeConditions: [ProxyRuleCondition]? = nil,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProxyRuleResponse {
         let input = UpdateProxyRuleRequest(
             action: action, 
@@ -3080,7 +3080,7 @@ public struct NetworkFirewall: AWSService {
     /// Updates proxy rule group priorities within a proxy configuration.
     @Sendable
     @inlinable
-    public func updateProxyRuleGroupPriorities(_ input: UpdateProxyRuleGroupPrioritiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProxyRuleGroupPrioritiesResponse {
+    public func updateProxyRuleGroupPriorities(_ input: UpdateProxyRuleGroupPrioritiesRequest, logger: Logger = .current) async throws -> UpdateProxyRuleGroupPrioritiesResponse {
         try await self.client.execute(
             operation: "UpdateProxyRuleGroupPriorities", 
             path: "/", 
@@ -3104,7 +3104,7 @@ public struct NetworkFirewall: AWSService {
         proxyConfigurationName: String? = nil,
         ruleGroups: [ProxyRuleGroupPriority],
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProxyRuleGroupPrioritiesResponse {
         let input = UpdateProxyRuleGroupPrioritiesRequest(
             proxyConfigurationArn: proxyConfigurationArn, 
@@ -3118,7 +3118,7 @@ public struct NetworkFirewall: AWSService {
     /// Updates proxy rule priorities within a proxy rule group.
     @Sendable
     @inlinable
-    public func updateProxyRulePriorities(_ input: UpdateProxyRulePrioritiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProxyRulePrioritiesResponse {
+    public func updateProxyRulePriorities(_ input: UpdateProxyRulePrioritiesRequest, logger: Logger = .current) async throws -> UpdateProxyRulePrioritiesResponse {
         try await self.client.execute(
             operation: "UpdateProxyRulePriorities", 
             path: "/", 
@@ -3144,7 +3144,7 @@ public struct NetworkFirewall: AWSService {
         ruleGroupRequestPhase: RuleGroupRequestPhase,
         rules: [ProxyRulePriority],
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProxyRulePrioritiesResponse {
         let input = UpdateProxyRulePrioritiesRequest(
             proxyRuleGroupArn: proxyRuleGroupArn, 
@@ -3159,7 +3159,7 @@ public struct NetworkFirewall: AWSService {
     /// Modifies the proxy listener configuration of a proxy mode firewall. Proxy mode firewalls are created with NoSourcePreservation set to TRUE. Use this operation to change the ports and protocols on which the firewall's proxy listens for traffic.
     @Sendable
     @inlinable
-    public func updateProxySettings(_ input: UpdateProxySettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProxySettingsResponse {
+    public func updateProxySettings(_ input: UpdateProxySettingsRequest, logger: Logger = .current) async throws -> UpdateProxySettingsResponse {
         try await self.client.execute(
             operation: "UpdateProxySettings", 
             path: "/", 
@@ -3183,7 +3183,7 @@ public struct NetworkFirewall: AWSService {
         firewallName: String? = nil,
         proxySettings: ProxySettings? = nil,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProxySettingsResponse {
         let input = UpdateProxySettingsRequest(
             firewallArn: firewallArn, 
@@ -3197,7 +3197,7 @@ public struct NetworkFirewall: AWSService {
     /// Updates the rule settings for the specified rule group. You use a rule group by reference in one or more firewall policies. When you modify a rule group, you modify all firewall policies that use the rule group.  To update a rule group, first call DescribeRuleGroup to retrieve the current RuleGroup object, update the object as needed, and then provide the updated object to this call.
     @Sendable
     @inlinable
-    public func updateRuleGroup(_ input: UpdateRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleGroupResponse {
+    public func updateRuleGroup(_ input: UpdateRuleGroupRequest, logger: Logger = .current) async throws -> UpdateRuleGroupResponse {
         try await self.client.execute(
             operation: "UpdateRuleGroup", 
             path: "/", 
@@ -3237,7 +3237,7 @@ public struct NetworkFirewall: AWSService {
         summaryConfiguration: SummaryConfiguration? = nil,
         type: RuleGroupType? = nil,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleGroupResponse {
         let input = UpdateRuleGroupRequest(
             analyzeRuleGroup: analyzeRuleGroup, 
@@ -3258,7 +3258,7 @@ public struct NetworkFirewall: AWSService {
 
     @Sendable
     @inlinable
-    public func updateSubnetChangeProtection(_ input: UpdateSubnetChangeProtectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubnetChangeProtectionResponse {
+    public func updateSubnetChangeProtection(_ input: UpdateSubnetChangeProtectionRequest, logger: Logger = .current) async throws -> UpdateSubnetChangeProtectionResponse {
         try await self.client.execute(
             operation: "UpdateSubnetChangeProtection", 
             path: "/", 
@@ -3281,7 +3281,7 @@ public struct NetworkFirewall: AWSService {
         firewallName: String? = nil,
         subnetChangeProtection: Bool = false,
         updateToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubnetChangeProtectionResponse {
         let input = UpdateSubnetChangeProtectionRequest(
             firewallArn: firewallArn, 
@@ -3295,7 +3295,7 @@ public struct NetworkFirewall: AWSService {
     /// Updates the TLS inspection configuration settings for the specified TLS inspection configuration. You use a TLS inspection configuration by referencing it in one or more firewall policies. When you modify a TLS inspection configuration, you modify all firewall policies that use the TLS inspection configuration.  To update a TLS inspection configuration, first call DescribeTLSInspectionConfiguration to retrieve the current TLSInspectionConfiguration object, update the object as needed, and then provide the updated object to this call.
     @Sendable
     @inlinable
-    public func updateTLSInspectionConfiguration(_ input: UpdateTLSInspectionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTLSInspectionConfigurationResponse {
+    public func updateTLSInspectionConfiguration(_ input: UpdateTLSInspectionConfigurationRequest, logger: Logger = .current) async throws -> UpdateTLSInspectionConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateTLSInspectionConfiguration", 
             path: "/", 
@@ -3323,7 +3323,7 @@ public struct NetworkFirewall: AWSService {
         tlsInspectionConfigurationArn: String? = nil,
         tlsInspectionConfigurationName: String? = nil,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTLSInspectionConfigurationResponse {
         let input = UpdateTLSInspectionConfigurationRequest(
             description: description, 
@@ -3358,7 +3358,7 @@ extension NetworkFirewall {
     @inlinable
     public func getAnalysisReportResultsPaginator(
         _ input: GetAnalysisReportResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAnalysisReportResultsRequest, GetAnalysisReportResultsResponse> {
         return .init(
             input: input,
@@ -3382,7 +3382,7 @@ extension NetworkFirewall {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAnalysisReportResultsRequest, GetAnalysisReportResultsResponse> {
         let input = GetAnalysisReportResultsRequest(
             analysisReportId: analysisReportId, 
@@ -3401,7 +3401,7 @@ extension NetworkFirewall {
     @inlinable
     public func listAnalysisReportsPaginator(
         _ input: ListAnalysisReportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnalysisReportsRequest, ListAnalysisReportsResponse> {
         return .init(
             input: input,
@@ -3423,7 +3423,7 @@ extension NetworkFirewall {
         firewallArn: String? = nil,
         firewallName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnalysisReportsRequest, ListAnalysisReportsResponse> {
         let input = ListAnalysisReportsRequest(
             firewallArn: firewallArn, 
@@ -3441,7 +3441,7 @@ extension NetworkFirewall {
     @inlinable
     public func listContainerAssociationsPaginator(
         _ input: ListContainerAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContainerAssociationsRequest, ListContainerAssociationsResponse> {
         return .init(
             input: input,
@@ -3459,7 +3459,7 @@ extension NetworkFirewall {
     @inlinable
     public func listContainerAssociationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContainerAssociationsRequest, ListContainerAssociationsResponse> {
         let input = ListContainerAssociationsRequest(
             maxResults: maxResults
@@ -3475,7 +3475,7 @@ extension NetworkFirewall {
     @inlinable
     public func listFirewallPoliciesPaginator(
         _ input: ListFirewallPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallPoliciesRequest, ListFirewallPoliciesResponse> {
         return .init(
             input: input,
@@ -3493,7 +3493,7 @@ extension NetworkFirewall {
     @inlinable
     public func listFirewallPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallPoliciesRequest, ListFirewallPoliciesResponse> {
         let input = ListFirewallPoliciesRequest(
             maxResults: maxResults
@@ -3509,7 +3509,7 @@ extension NetworkFirewall {
     @inlinable
     public func listFirewallsPaginator(
         _ input: ListFirewallsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallsRequest, ListFirewallsResponse> {
         return .init(
             input: input,
@@ -3529,7 +3529,7 @@ extension NetworkFirewall {
     public func listFirewallsPaginator(
         maxResults: Int? = nil,
         vpcIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallsRequest, ListFirewallsResponse> {
         let input = ListFirewallsRequest(
             maxResults: maxResults, 
@@ -3546,7 +3546,7 @@ extension NetworkFirewall {
     @inlinable
     public func listFlowOperationResultsPaginator(
         _ input: ListFlowOperationResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowOperationResultsRequest, ListFlowOperationResultsResponse> {
         return .init(
             input: input,
@@ -3574,7 +3574,7 @@ extension NetworkFirewall {
         maxResults: Int? = nil,
         vpcEndpointAssociationArn: String? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowOperationResultsRequest, ListFlowOperationResultsResponse> {
         let input = ListFlowOperationResultsRequest(
             availabilityZone: availabilityZone, 
@@ -3595,7 +3595,7 @@ extension NetworkFirewall {
     @inlinable
     public func listFlowOperationsPaginator(
         _ input: ListFlowOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowOperationsRequest, ListFlowOperationsResponse> {
         return .init(
             input: input,
@@ -3623,7 +3623,7 @@ extension NetworkFirewall {
         maxResults: Int? = nil,
         vpcEndpointAssociationArn: String? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowOperationsRequest, ListFlowOperationsResponse> {
         let input = ListFlowOperationsRequest(
             availabilityZone: availabilityZone, 
@@ -3644,7 +3644,7 @@ extension NetworkFirewall {
     @inlinable
     public func listProxiesPaginator(
         _ input: ListProxiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProxiesRequest, ListProxiesResponse> {
         return .init(
             input: input,
@@ -3662,7 +3662,7 @@ extension NetworkFirewall {
     @inlinable
     public func listProxiesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProxiesRequest, ListProxiesResponse> {
         let input = ListProxiesRequest(
             maxResults: maxResults
@@ -3678,7 +3678,7 @@ extension NetworkFirewall {
     @inlinable
     public func listProxyConfigurationsPaginator(
         _ input: ListProxyConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProxyConfigurationsRequest, ListProxyConfigurationsResponse> {
         return .init(
             input: input,
@@ -3696,7 +3696,7 @@ extension NetworkFirewall {
     @inlinable
     public func listProxyConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProxyConfigurationsRequest, ListProxyConfigurationsResponse> {
         let input = ListProxyConfigurationsRequest(
             maxResults: maxResults
@@ -3712,7 +3712,7 @@ extension NetworkFirewall {
     @inlinable
     public func listProxyRuleGroupsPaginator(
         _ input: ListProxyRuleGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProxyRuleGroupsRequest, ListProxyRuleGroupsResponse> {
         return .init(
             input: input,
@@ -3730,7 +3730,7 @@ extension NetworkFirewall {
     @inlinable
     public func listProxyRuleGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProxyRuleGroupsRequest, ListProxyRuleGroupsResponse> {
         let input = ListProxyRuleGroupsRequest(
             maxResults: maxResults
@@ -3746,7 +3746,7 @@ extension NetworkFirewall {
     @inlinable
     public func listRuleGroupsPaginator(
         _ input: ListRuleGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRuleGroupsRequest, ListRuleGroupsResponse> {
         return .init(
             input: input,
@@ -3772,7 +3772,7 @@ extension NetworkFirewall {
         scope: ResourceManagedStatus? = nil,
         subscriptionStatus: SubscriptionStatus? = nil,
         type: RuleGroupType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRuleGroupsRequest, ListRuleGroupsResponse> {
         let input = ListRuleGroupsRequest(
             managedType: managedType, 
@@ -3792,7 +3792,7 @@ extension NetworkFirewall {
     @inlinable
     public func listTLSInspectionConfigurationsPaginator(
         _ input: ListTLSInspectionConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTLSInspectionConfigurationsRequest, ListTLSInspectionConfigurationsResponse> {
         return .init(
             input: input,
@@ -3810,7 +3810,7 @@ extension NetworkFirewall {
     @inlinable
     public func listTLSInspectionConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTLSInspectionConfigurationsRequest, ListTLSInspectionConfigurationsResponse> {
         let input = ListTLSInspectionConfigurationsRequest(
             maxResults: maxResults
@@ -3826,7 +3826,7 @@ extension NetworkFirewall {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -3846,7 +3846,7 @@ extension NetworkFirewall {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -3863,7 +3863,7 @@ extension NetworkFirewall {
     @inlinable
     public func listVpcEndpointAssociationsPaginator(
         _ input: ListVpcEndpointAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVpcEndpointAssociationsRequest, ListVpcEndpointAssociationsResponse> {
         return .init(
             input: input,
@@ -3883,7 +3883,7 @@ extension NetworkFirewall {
     public func listVpcEndpointAssociationsPaginator(
         firewallArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVpcEndpointAssociationsRequest, ListVpcEndpointAssociationsResponse> {
         let input = ListVpcEndpointAssociationsRequest(
             firewallArn: firewallArn, 

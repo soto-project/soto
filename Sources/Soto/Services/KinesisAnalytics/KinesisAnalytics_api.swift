@@ -135,7 +135,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Adds a CloudWatch log stream to monitor application configuration errors. For more information about using CloudWatch log streams with Amazon Kinesis Analytics applications, see Working with Amazon CloudWatch Logs.
     @Sendable
     @inlinable
-    public func addApplicationCloudWatchLoggingOption(_ input: AddApplicationCloudWatchLoggingOptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationCloudWatchLoggingOptionResponse {
+    public func addApplicationCloudWatchLoggingOption(_ input: AddApplicationCloudWatchLoggingOptionRequest, logger: Logger = .current) async throws -> AddApplicationCloudWatchLoggingOptionResponse {
         try await self.client.execute(
             operation: "AddApplicationCloudWatchLoggingOption", 
             path: "/", 
@@ -157,7 +157,7 @@ public struct KinesisAnalytics: AWSService {
         applicationName: String,
         cloudWatchLoggingOption: CloudWatchLoggingOption,
         currentApplicationVersionId: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationCloudWatchLoggingOptionResponse {
         let input = AddApplicationCloudWatchLoggingOptionRequest(
             applicationName: applicationName, 
@@ -170,7 +170,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.   Adds a streaming source to your Amazon Kinesis application.  For conceptual information,  see Configuring Application Input.  You can add a streaming source either when you create an application or you can use  this operation to add a streaming source after you create an application. For more information, see  CreateApplication. Any configuration update, including adding a streaming source using this operation,   results in a new version of the application. You can use the DescribeApplication operation   to find the current application version.  This operation requires permissions to perform the  kinesisanalytics:AddApplicationInput action.
     @Sendable
     @inlinable
-    public func addApplicationInput(_ input: AddApplicationInputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationInputResponse {
+    public func addApplicationInput(_ input: AddApplicationInputRequest, logger: Logger = .current) async throws -> AddApplicationInputResponse {
         try await self.client.execute(
             operation: "AddApplicationInput", 
             path: "/", 
@@ -192,7 +192,7 @@ public struct KinesisAnalytics: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         input: Input,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationInputResponse {
         let input = AddApplicationInputRequest(
             applicationName: applicationName, 
@@ -205,7 +205,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Adds an InputProcessingConfiguration to an application. An input processor preprocesses records on the input stream before the application's SQL code executes. Currently, the only input processor available is  AWS Lambda.
     @Sendable
     @inlinable
-    public func addApplicationInputProcessingConfiguration(_ input: AddApplicationInputProcessingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationInputProcessingConfigurationResponse {
+    public func addApplicationInputProcessingConfiguration(_ input: AddApplicationInputProcessingConfigurationRequest, logger: Logger = .current) async throws -> AddApplicationInputProcessingConfigurationResponse {
         try await self.client.execute(
             operation: "AddApplicationInputProcessingConfiguration", 
             path: "/", 
@@ -229,7 +229,7 @@ public struct KinesisAnalytics: AWSService {
         currentApplicationVersionId: Int64,
         inputId: String,
         inputProcessingConfiguration: InputProcessingConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationInputProcessingConfigurationResponse {
         let input = AddApplicationInputProcessingConfigurationRequest(
             applicationName: applicationName, 
@@ -243,7 +243,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Adds an external destination to your Amazon Kinesis Analytics application. If you want Amazon Kinesis Analytics to deliver data from an in-application stream within your application to an external destination (such as an Amazon Kinesis stream, an Amazon Kinesis Firehose delivery stream, or an AWS Lambda function), you add the relevant configuration to your application using this operation. You can configure one or more outputs for your application. Each output configuration maps an in-application stream and an external destination. You can use one of the output configurations to deliver data from your in-application error stream to an external destination so that you can analyze the errors. For more information, see Understanding Application Output (Destination).  Any configuration update, including adding a streaming source using this operation, results in a new version of the application. You can use the DescribeApplication operation to find the current application version. For the limits on the number of application inputs and outputs  you can configure, see Limits. This operation requires permissions to perform the kinesisanalytics:AddApplicationOutput action.
     @Sendable
     @inlinable
-    public func addApplicationOutput(_ input: AddApplicationOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationOutputResponse {
+    public func addApplicationOutput(_ input: AddApplicationOutputRequest, logger: Logger = .current) async throws -> AddApplicationOutputResponse {
         try await self.client.execute(
             operation: "AddApplicationOutput", 
             path: "/", 
@@ -265,7 +265,7 @@ public struct KinesisAnalytics: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         output: Output,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationOutputResponse {
         let input = AddApplicationOutputRequest(
             applicationName: applicationName, 
@@ -278,7 +278,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Adds a reference data source to an existing application.  Amazon Kinesis Analytics reads reference data (that is, an Amazon S3 object) and creates an in-application table within your application. In the request, you provide the source (S3 bucket name and object key name), name of the in-application table to create, and the necessary mapping information that describes how data in Amazon S3 object maps to columns in the resulting in-application table.  For conceptual information,  see Configuring Application Input. For the limits on data sources you can add to your application, see  Limits.   This operation requires permissions to perform the kinesisanalytics:AddApplicationOutput action.
     @Sendable
     @inlinable
-    public func addApplicationReferenceDataSource(_ input: AddApplicationReferenceDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddApplicationReferenceDataSourceResponse {
+    public func addApplicationReferenceDataSource(_ input: AddApplicationReferenceDataSourceRequest, logger: Logger = .current) async throws -> AddApplicationReferenceDataSourceResponse {
         try await self.client.execute(
             operation: "AddApplicationReferenceDataSource", 
             path: "/", 
@@ -300,7 +300,7 @@ public struct KinesisAnalytics: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         referenceDataSource: ReferenceDataSource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddApplicationReferenceDataSourceResponse {
         let input = AddApplicationReferenceDataSourceRequest(
             applicationName: applicationName, 
@@ -313,7 +313,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.    Creates an Amazon Kinesis Analytics application.  You can configure each application with one streaming source as input, application code to process the input, and up to  three destinations where you want Amazon Kinesis Analytics to write the output data from your application. For an overview, see  How it Works.   In the input configuration, you map the streaming source to an in-application stream, which you can think of as a constantly updating table. In the mapping, you must provide a schema for the in-application stream and map each data column in the in-application stream to a  data element in the streaming source.  Your application code is one or more SQL statements that read input data, transform it, and generate output. Your application code can create one or more SQL artifacts like SQL streams or pumps. In the output configuration, you can configure the application to write data from in-application streams created in your applications to up to three destinations.  To read data from your source stream or write data to destination streams, Amazon Kinesis Analytics  needs your permissions. You grant these permissions by creating IAM roles. This operation requires permissions to perform the  kinesisanalytics:CreateApplication action.   For introductory exercises to create an Amazon Kinesis Analytics application, see  Getting Started.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/", 
@@ -343,7 +343,7 @@ public struct KinesisAnalytics: AWSService {
         inputs: [Input]? = nil,
         outputs: [Output]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             applicationCode: applicationCode, 
@@ -360,7 +360,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Deletes the specified application. Amazon Kinesis Analytics halts application execution and deletes the application, including any application artifacts (such as in-application streams, reference table, and application code).  This operation requires permissions to perform the kinesisanalytics:DeleteApplication action.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/", 
@@ -380,7 +380,7 @@ public struct KinesisAnalytics: AWSService {
     public func deleteApplication(
         applicationName: String,
         createTimestamp: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             applicationName: applicationName, 
@@ -392,7 +392,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Deletes a CloudWatch log stream from an application. For more information about using CloudWatch log streams with Amazon Kinesis Analytics applications, see Working with Amazon CloudWatch Logs.
     @Sendable
     @inlinable
-    public func deleteApplicationCloudWatchLoggingOption(_ input: DeleteApplicationCloudWatchLoggingOptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationCloudWatchLoggingOptionResponse {
+    public func deleteApplicationCloudWatchLoggingOption(_ input: DeleteApplicationCloudWatchLoggingOptionRequest, logger: Logger = .current) async throws -> DeleteApplicationCloudWatchLoggingOptionResponse {
         try await self.client.execute(
             operation: "DeleteApplicationCloudWatchLoggingOption", 
             path: "/", 
@@ -414,7 +414,7 @@ public struct KinesisAnalytics: AWSService {
         applicationName: String,
         cloudWatchLoggingOptionId: String,
         currentApplicationVersionId: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationCloudWatchLoggingOptionResponse {
         let input = DeleteApplicationCloudWatchLoggingOptionRequest(
             applicationName: applicationName, 
@@ -427,7 +427,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Deletes an InputProcessingConfiguration from an input.
     @Sendable
     @inlinable
-    public func deleteApplicationInputProcessingConfiguration(_ input: DeleteApplicationInputProcessingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationInputProcessingConfigurationResponse {
+    public func deleteApplicationInputProcessingConfiguration(_ input: DeleteApplicationInputProcessingConfigurationRequest, logger: Logger = .current) async throws -> DeleteApplicationInputProcessingConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteApplicationInputProcessingConfiguration", 
             path: "/", 
@@ -449,7 +449,7 @@ public struct KinesisAnalytics: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         inputId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationInputProcessingConfigurationResponse {
         let input = DeleteApplicationInputProcessingConfigurationRequest(
             applicationName: applicationName, 
@@ -462,7 +462,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Deletes output destination configuration from your application configuration. Amazon Kinesis Analytics will no longer write data from the corresponding in-application stream to the external output destination. This operation requires permissions to perform the  kinesisanalytics:DeleteApplicationOutput action.
     @Sendable
     @inlinable
-    public func deleteApplicationOutput(_ input: DeleteApplicationOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationOutputResponse {
+    public func deleteApplicationOutput(_ input: DeleteApplicationOutputRequest, logger: Logger = .current) async throws -> DeleteApplicationOutputResponse {
         try await self.client.execute(
             operation: "DeleteApplicationOutput", 
             path: "/", 
@@ -484,7 +484,7 @@ public struct KinesisAnalytics: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         outputId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationOutputResponse {
         let input = DeleteApplicationOutputRequest(
             applicationName: applicationName, 
@@ -497,7 +497,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Deletes a reference data source configuration from the specified application configuration. If the application is running, Amazon Kinesis Analytics immediately removes the in-application table  that you created using the AddApplicationReferenceDataSource operation.    This operation requires permissions to perform the kinesisanalytics.DeleteApplicationReferenceDataSource  action.
     @Sendable
     @inlinable
-    public func deleteApplicationReferenceDataSource(_ input: DeleteApplicationReferenceDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationReferenceDataSourceResponse {
+    public func deleteApplicationReferenceDataSource(_ input: DeleteApplicationReferenceDataSourceRequest, logger: Logger = .current) async throws -> DeleteApplicationReferenceDataSourceResponse {
         try await self.client.execute(
             operation: "DeleteApplicationReferenceDataSource", 
             path: "/", 
@@ -519,7 +519,7 @@ public struct KinesisAnalytics: AWSService {
         applicationName: String,
         currentApplicationVersionId: Int64,
         referenceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationReferenceDataSourceResponse {
         let input = DeleteApplicationReferenceDataSourceRequest(
             applicationName: applicationName, 
@@ -532,7 +532,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Returns information about a specific Amazon Kinesis Analytics application. If you want to retrieve a list of all applications in your account, use the ListApplications operation. This operation requires permissions to perform the kinesisanalytics:DescribeApplication  action. You can use DescribeApplication to get the current application versionId, which you need to call other  operations such as Update.
     @Sendable
     @inlinable
-    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationResponse {
+    public func describeApplication(_ input: DescribeApplicationRequest, logger: Logger = .current) async throws -> DescribeApplicationResponse {
         try await self.client.execute(
             operation: "DescribeApplication", 
             path: "/", 
@@ -550,7 +550,7 @@ public struct KinesisAnalytics: AWSService {
     @inlinable
     public func describeApplication(
         applicationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationResponse {
         let input = DescribeApplicationRequest(
             applicationName: applicationName
@@ -561,7 +561,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Infers a schema by evaluating sample records on the specified streaming source (Amazon Kinesis stream or Amazon Kinesis Firehose delivery stream) or S3 object. In the response, the operation returns the inferred schema and also the sample records that the operation used to infer the schema.  You can use the inferred schema when configuring a streaming source for your application. For conceptual information,  see Configuring Application Input. Note that when you create an application using the Amazon Kinesis Analytics console,  the console uses this operation to infer a schema and show it in the console user interface.   This operation requires permissions to perform the kinesisanalytics:DiscoverInputSchema action.
     @Sendable
     @inlinable
-    public func discoverInputSchema(_ input: DiscoverInputSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DiscoverInputSchemaResponse {
+    public func discoverInputSchema(_ input: DiscoverInputSchemaRequest, logger: Logger = .current) async throws -> DiscoverInputSchemaResponse {
         try await self.client.execute(
             operation: "DiscoverInputSchema", 
             path: "/", 
@@ -587,7 +587,7 @@ public struct KinesisAnalytics: AWSService {
         resourceARN: String? = nil,
         roleARN: String? = nil,
         s3Configuration: S3Configuration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DiscoverInputSchemaResponse {
         let input = DiscoverInputSchemaRequest(
             inputProcessingConfiguration: inputProcessingConfiguration, 
@@ -602,7 +602,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Returns a list of Amazon Kinesis Analytics applications in your account. For each application, the response includes the application name,  Amazon Resource Name (ARN), and status.   If the response returns the HasMoreApplications value as true,   you can send another request by adding the  ExclusiveStartApplicationName in the request body, and  set the value of this to the last application name from  the previous response.   If you want detailed information about a specific application, use  DescribeApplication. This operation requires permissions to perform the  kinesisanalytics:ListApplications action.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/", 
@@ -622,7 +622,7 @@ public struct KinesisAnalytics: AWSService {
     public func listApplications(
         exclusiveStartApplicationName: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             exclusiveStartApplicationName: exclusiveStartApplicationName, 
@@ -634,7 +634,7 @@ public struct KinesisAnalytics: AWSService {
     /// Retrieves the list of key-value tags assigned to the application. For more information, see Using Tagging.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -652,7 +652,7 @@ public struct KinesisAnalytics: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -663,7 +663,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Starts the specified Amazon Kinesis Analytics application. After creating an application, you must exclusively call this operation to start your application. After the application starts, it begins consuming the input data, processes it, and writes the output to the configured destination.  The application status must be READY for you to start an application. You can  get the application status in the console or using the DescribeApplication operation. After you start the application, you can stop the application from processing  the input by calling the StopApplication operation. This operation requires permissions to perform the  kinesisanalytics:StartApplication action.
     @Sendable
     @inlinable
-    public func startApplication(_ input: StartApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartApplicationResponse {
+    public func startApplication(_ input: StartApplicationRequest, logger: Logger = .current) async throws -> StartApplicationResponse {
         try await self.client.execute(
             operation: "StartApplication", 
             path: "/", 
@@ -683,7 +683,7 @@ public struct KinesisAnalytics: AWSService {
     public func startApplication(
         applicationName: String,
         inputConfigurations: [InputConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartApplicationResponse {
         let input = StartApplicationRequest(
             applicationName: applicationName, 
@@ -695,7 +695,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Stops the application from processing input data. You can stop an application only if it is in the running state.  You can use the DescribeApplication operation to find the application state. After the application is stopped,  Amazon Kinesis Analytics stops reading data from the input, the  application stops processing data, and there is no output written to the destination.  This operation requires permissions to perform the  kinesisanalytics:StopApplication action.
     @Sendable
     @inlinable
-    public func stopApplication(_ input: StopApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopApplicationResponse {
+    public func stopApplication(_ input: StopApplicationRequest, logger: Logger = .current) async throws -> StopApplicationResponse {
         try await self.client.execute(
             operation: "StopApplication", 
             path: "/", 
@@ -713,7 +713,7 @@ public struct KinesisAnalytics: AWSService {
     @inlinable
     public func stopApplication(
         applicationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopApplicationResponse {
         let input = StopApplicationRequest(
             applicationName: applicationName
@@ -724,7 +724,7 @@ public struct KinesisAnalytics: AWSService {
     /// Adds one or more key-value tags to a Kinesis Analytics application. Note that the maximum number of application tags includes system tags. The maximum number of user-defined application tags is 50. For more information, see Using Tagging.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -744,7 +744,7 @@ public struct KinesisAnalytics: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -756,7 +756,7 @@ public struct KinesisAnalytics: AWSService {
     /// Removes one or more tags from a Kinesis Analytics application. For more information, see Using Tagging.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -776,7 +776,7 @@ public struct KinesisAnalytics: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -788,7 +788,7 @@ public struct KinesisAnalytics: AWSService {
     ///  This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see Amazon Kinesis Data Analytics API V2 Documentation.  Updates an existing Amazon Kinesis Analytics application. Using this API,  you can update application code, input configuration, and  output configuration.  Note that Amazon Kinesis Analytics updates the CurrentApplicationVersionId  each time you update your application.  This operation requires permission for the  kinesisanalytics:UpdateApplication action.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/", 
@@ -810,7 +810,7 @@ public struct KinesisAnalytics: AWSService {
         applicationName: String,
         applicationUpdate: ApplicationUpdate,
         currentApplicationVersionId: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             applicationName: applicationName, 

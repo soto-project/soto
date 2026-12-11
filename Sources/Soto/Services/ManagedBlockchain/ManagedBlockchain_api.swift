@@ -120,7 +120,7 @@ public struct ManagedBlockchain: AWSService {
     /// Creates a new accessor for use with Amazon Managed Blockchain service that supports token based access.  The accessor contains information required for token based access.
     @Sendable
     @inlinable
-    public func createAccessor(_ input: CreateAccessorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessorOutput {
+    public func createAccessor(_ input: CreateAccessorInput, logger: Logger = .current) async throws -> CreateAccessorOutput {
         try await self.client.execute(
             operation: "CreateAccessor", 
             path: "/accessors", 
@@ -144,7 +144,7 @@ public struct ManagedBlockchain: AWSService {
         clientRequestToken: String = CreateAccessorInput.idempotencyToken(),
         networkType: AccessorNetworkType? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessorOutput {
         let input = CreateAccessorInput(
             accessorType: accessorType, 
@@ -158,7 +158,7 @@ public struct ManagedBlockchain: AWSService {
     /// Creates a member within a Managed Blockchain network. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func createMember(_ input: CreateMemberInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMemberOutput {
+    public func createMember(_ input: CreateMemberInput, logger: Logger = .current) async throws -> CreateMemberOutput {
         try await self.client.execute(
             operation: "CreateMember", 
             path: "/networks/{NetworkId}/members", 
@@ -182,7 +182,7 @@ public struct ManagedBlockchain: AWSService {
         invitationId: String,
         memberConfiguration: MemberConfiguration,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMemberOutput {
         let input = CreateMemberInput(
             clientRequestToken: clientRequestToken, 
@@ -196,7 +196,7 @@ public struct ManagedBlockchain: AWSService {
     /// Creates a new blockchain network using Amazon Managed Blockchain. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func createNetwork(_ input: CreateNetworkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNetworkOutput {
+    public func createNetwork(_ input: CreateNetworkInput, logger: Logger = .current) async throws -> CreateNetworkOutput {
         try await self.client.execute(
             operation: "CreateNetwork", 
             path: "/networks", 
@@ -230,7 +230,7 @@ public struct ManagedBlockchain: AWSService {
         name: String,
         tags: [String: String]? = nil,
         votingPolicy: VotingPolicy,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNetworkOutput {
         let input = CreateNetworkInput(
             clientRequestToken: clientRequestToken, 
@@ -249,7 +249,7 @@ public struct ManagedBlockchain: AWSService {
     /// Creates a node on the specified blockchain network. Applies to Hyperledger Fabric and Ethereum.
     @Sendable
     @inlinable
-    public func createNode(_ input: CreateNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNodeOutput {
+    public func createNode(_ input: CreateNodeInput, logger: Logger = .current) async throws -> CreateNodeOutput {
         try await self.client.execute(
             operation: "CreateNode", 
             path: "/networks/{NetworkId}/nodes", 
@@ -275,7 +275,7 @@ public struct ManagedBlockchain: AWSService {
         networkId: String,
         nodeConfiguration: NodeConfiguration,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNodeOutput {
         let input = CreateNodeInput(
             clientRequestToken: clientRequestToken, 
@@ -290,7 +290,7 @@ public struct ManagedBlockchain: AWSService {
     /// Creates a proposal for a change to the network that other members of the network can vote on, for example, a proposal to add a new member to the network. Any member can create a proposal. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func createProposal(_ input: CreateProposalInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProposalOutput {
+    public func createProposal(_ input: CreateProposalInput, logger: Logger = .current) async throws -> CreateProposalOutput {
         try await self.client.execute(
             operation: "CreateProposal", 
             path: "/networks/{NetworkId}/proposals", 
@@ -318,7 +318,7 @@ public struct ManagedBlockchain: AWSService {
         memberId: String,
         networkId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProposalOutput {
         let input = CreateProposalInput(
             actions: actions, 
@@ -334,7 +334,7 @@ public struct ManagedBlockchain: AWSService {
     /// Deletes an accessor that your Amazon Web Services account owns. An accessor object is a container that has the  information required for token based access to your Ethereum nodes including, the  BILLING_TOKEN. After an accessor is deleted, the status of the accessor changes  from AVAILABLE to PENDING_DELETION. An accessor in the  PENDING_DELETION state can’t be used for new WebSocket requests or  HTTP requests. However, WebSocket connections that were initiated while the accessor was in the  AVAILABLE state remain open until they expire (up to 2 hours).
     @Sendable
     @inlinable
-    public func deleteAccessor(_ input: DeleteAccessorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessorOutput {
+    public func deleteAccessor(_ input: DeleteAccessorInput, logger: Logger = .current) async throws -> DeleteAccessorOutput {
         try await self.client.execute(
             operation: "DeleteAccessor", 
             path: "/accessors/{AccessorId}", 
@@ -352,7 +352,7 @@ public struct ManagedBlockchain: AWSService {
     @inlinable
     public func deleteAccessor(
         accessorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessorOutput {
         let input = DeleteAccessorInput(
             accessorId: accessorId
@@ -363,7 +363,7 @@ public struct ManagedBlockchain: AWSService {
     /// Deletes a member. Deleting a member removes the member and all associated resources from the network. DeleteMember can only be called for a specified MemberId if the principal performing the action is associated with the Amazon Web Services account that owns the member. In all other cases, the DeleteMember action is carried out as the result of an approved proposal to remove a member. If MemberId is the last member in a network specified by the last Amazon Web Services account, the network is deleted also. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func deleteMember(_ input: DeleteMemberInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMemberOutput {
+    public func deleteMember(_ input: DeleteMemberInput, logger: Logger = .current) async throws -> DeleteMemberOutput {
         try await self.client.execute(
             operation: "DeleteMember", 
             path: "/networks/{NetworkId}/members/{MemberId}", 
@@ -383,7 +383,7 @@ public struct ManagedBlockchain: AWSService {
     public func deleteMember(
         memberId: String,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMemberOutput {
         let input = DeleteMemberInput(
             memberId: memberId, 
@@ -395,7 +395,7 @@ public struct ManagedBlockchain: AWSService {
     /// Deletes a node that your Amazon Web Services account owns. All data on the node is lost and cannot be recovered. Applies to Hyperledger Fabric and Ethereum.
     @Sendable
     @inlinable
-    public func deleteNode(_ input: DeleteNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNodeOutput {
+    public func deleteNode(_ input: DeleteNodeInput, logger: Logger = .current) async throws -> DeleteNodeOutput {
         try await self.client.execute(
             operation: "DeleteNode", 
             path: "/networks/{NetworkId}/nodes/{NodeId}", 
@@ -417,7 +417,7 @@ public struct ManagedBlockchain: AWSService {
         memberId: String? = nil,
         networkId: String,
         nodeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNodeOutput {
         let input = DeleteNodeInput(
             memberId: memberId, 
@@ -430,7 +430,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns detailed information about an accessor. An accessor object is a container that has the  information required for token based access to your Ethereum nodes.
     @Sendable
     @inlinable
-    public func getAccessor(_ input: GetAccessorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessorOutput {
+    public func getAccessor(_ input: GetAccessorInput, logger: Logger = .current) async throws -> GetAccessorOutput {
         try await self.client.execute(
             operation: "GetAccessor", 
             path: "/accessors/{AccessorId}", 
@@ -448,7 +448,7 @@ public struct ManagedBlockchain: AWSService {
     @inlinable
     public func getAccessor(
         accessorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessorOutput {
         let input = GetAccessorInput(
             accessorId: accessorId
@@ -459,7 +459,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns detailed information about a member. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func getMember(_ input: GetMemberInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMemberOutput {
+    public func getMember(_ input: GetMemberInput, logger: Logger = .current) async throws -> GetMemberOutput {
         try await self.client.execute(
             operation: "GetMember", 
             path: "/networks/{NetworkId}/members/{MemberId}", 
@@ -479,7 +479,7 @@ public struct ManagedBlockchain: AWSService {
     public func getMember(
         memberId: String,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMemberOutput {
         let input = GetMemberInput(
             memberId: memberId, 
@@ -491,7 +491,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns detailed information about a network. Applies to Hyperledger Fabric and Ethereum.
     @Sendable
     @inlinable
-    public func getNetwork(_ input: GetNetworkInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkOutput {
+    public func getNetwork(_ input: GetNetworkInput, logger: Logger = .current) async throws -> GetNetworkOutput {
         try await self.client.execute(
             operation: "GetNetwork", 
             path: "/networks/{NetworkId}", 
@@ -509,7 +509,7 @@ public struct ManagedBlockchain: AWSService {
     @inlinable
     public func getNetwork(
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkOutput {
         let input = GetNetworkInput(
             networkId: networkId
@@ -520,7 +520,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns detailed information about a node. Applies to Hyperledger Fabric and Ethereum.
     @Sendable
     @inlinable
-    public func getNode(_ input: GetNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNodeOutput {
+    public func getNode(_ input: GetNodeInput, logger: Logger = .current) async throws -> GetNodeOutput {
         try await self.client.execute(
             operation: "GetNode", 
             path: "/networks/{NetworkId}/nodes/{NodeId}", 
@@ -542,7 +542,7 @@ public struct ManagedBlockchain: AWSService {
         memberId: String? = nil,
         networkId: String,
         nodeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNodeOutput {
         let input = GetNodeInput(
             memberId: memberId, 
@@ -555,7 +555,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns detailed information about a proposal. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func getProposal(_ input: GetProposalInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProposalOutput {
+    public func getProposal(_ input: GetProposalInput, logger: Logger = .current) async throws -> GetProposalOutput {
         try await self.client.execute(
             operation: "GetProposal", 
             path: "/networks/{NetworkId}/proposals/{ProposalId}", 
@@ -575,7 +575,7 @@ public struct ManagedBlockchain: AWSService {
     public func getProposal(
         networkId: String,
         proposalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProposalOutput {
         let input = GetProposalInput(
             networkId: networkId, 
@@ -587,7 +587,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns a list of the accessors and their properties. Accessor objects are containers that have the  information required for token based access to your Ethereum nodes.
     @Sendable
     @inlinable
-    public func listAccessors(_ input: ListAccessorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessorsOutput {
+    public func listAccessors(_ input: ListAccessorsInput, logger: Logger = .current) async throws -> ListAccessorsOutput {
         try await self.client.execute(
             operation: "ListAccessors", 
             path: "/accessors", 
@@ -609,7 +609,7 @@ public struct ManagedBlockchain: AWSService {
         maxResults: Int? = nil,
         networkType: AccessorNetworkType? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessorsOutput {
         let input = ListAccessorsInput(
             maxResults: maxResults, 
@@ -622,7 +622,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns a list of all invitations for the current Amazon Web Services account. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func listInvitations(_ input: ListInvitationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvitationsOutput {
+    public func listInvitations(_ input: ListInvitationsInput, logger: Logger = .current) async throws -> ListInvitationsOutput {
         try await self.client.execute(
             operation: "ListInvitations", 
             path: "/invitations", 
@@ -642,7 +642,7 @@ public struct ManagedBlockchain: AWSService {
     public func listInvitations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvitationsOutput {
         let input = ListInvitationsInput(
             maxResults: maxResults, 
@@ -654,7 +654,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns a list of the members in a network and properties of their configurations. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func listMembers(_ input: ListMembersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembersOutput {
+    public func listMembers(_ input: ListMembersInput, logger: Logger = .current) async throws -> ListMembersOutput {
         try await self.client.execute(
             operation: "ListMembers", 
             path: "/networks/{NetworkId}/members", 
@@ -682,7 +682,7 @@ public struct ManagedBlockchain: AWSService {
         networkId: String,
         nextToken: String? = nil,
         status: MemberStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembersOutput {
         let input = ListMembersInput(
             isOwned: isOwned, 
@@ -698,7 +698,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns information about the networks in which the current Amazon Web Services account participates. Applies to Hyperledger Fabric and Ethereum.
     @Sendable
     @inlinable
-    public func listNetworks(_ input: ListNetworksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworksOutput {
+    public func listNetworks(_ input: ListNetworksInput, logger: Logger = .current) async throws -> ListNetworksOutput {
         try await self.client.execute(
             operation: "ListNetworks", 
             path: "/networks", 
@@ -724,7 +724,7 @@ public struct ManagedBlockchain: AWSService {
         name: String? = nil,
         nextToken: String? = nil,
         status: NetworkStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworksOutput {
         let input = ListNetworksInput(
             framework: framework, 
@@ -739,7 +739,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns information about the nodes within a network. Applies to Hyperledger Fabric and Ethereum.
     @Sendable
     @inlinable
-    public func listNodes(_ input: ListNodesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNodesOutput {
+    public func listNodes(_ input: ListNodesInput, logger: Logger = .current) async throws -> ListNodesOutput {
         try await self.client.execute(
             operation: "ListNodes", 
             path: "/networks/{NetworkId}/nodes", 
@@ -765,7 +765,7 @@ public struct ManagedBlockchain: AWSService {
         networkId: String,
         nextToken: String? = nil,
         status: NodeStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNodesOutput {
         let input = ListNodesInput(
             maxResults: maxResults, 
@@ -780,7 +780,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns the list of votes for a specified proposal, including the value of each vote and the unique identifier of the member that cast the vote. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func listProposalVotes(_ input: ListProposalVotesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProposalVotesOutput {
+    public func listProposalVotes(_ input: ListProposalVotesInput, logger: Logger = .current) async throws -> ListProposalVotesOutput {
         try await self.client.execute(
             operation: "ListProposalVotes", 
             path: "/networks/{NetworkId}/proposals/{ProposalId}/votes", 
@@ -804,7 +804,7 @@ public struct ManagedBlockchain: AWSService {
         networkId: String,
         nextToken: String? = nil,
         proposalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProposalVotesOutput {
         let input = ListProposalVotesInput(
             maxResults: maxResults, 
@@ -818,7 +818,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns a list of proposals for the network. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func listProposals(_ input: ListProposalsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProposalsOutput {
+    public func listProposals(_ input: ListProposalsInput, logger: Logger = .current) async throws -> ListProposalsOutput {
         try await self.client.execute(
             operation: "ListProposals", 
             path: "/networks/{NetworkId}/proposals", 
@@ -840,7 +840,7 @@ public struct ManagedBlockchain: AWSService {
         maxResults: Int? = nil,
         networkId: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProposalsOutput {
         let input = ListProposalsInput(
             maxResults: maxResults, 
@@ -853,7 +853,7 @@ public struct ManagedBlockchain: AWSService {
     /// Returns a list of tags for the specified resource. Each tag consists of a key and optional value. For more information about tags, see Tagging Resources in the Amazon Managed Blockchain Ethereum Developer Guide, or Tagging Resources in the Amazon Managed Blockchain Hyperledger Fabric Developer Guide.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -871,7 +871,7 @@ public struct ManagedBlockchain: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -882,7 +882,7 @@ public struct ManagedBlockchain: AWSService {
     /// Rejects an invitation to join a network. This action can be called by a principal in an Amazon Web Services account that has received an invitation to create a member and join a network. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func rejectInvitation(_ input: RejectInvitationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectInvitationOutput {
+    public func rejectInvitation(_ input: RejectInvitationInput, logger: Logger = .current) async throws -> RejectInvitationOutput {
         try await self.client.execute(
             operation: "RejectInvitation", 
             path: "/invitations/{InvitationId}", 
@@ -900,7 +900,7 @@ public struct ManagedBlockchain: AWSService {
     @inlinable
     public func rejectInvitation(
         invitationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectInvitationOutput {
         let input = RejectInvitationInput(
             invitationId: invitationId
@@ -911,7 +911,7 @@ public struct ManagedBlockchain: AWSService {
     /// Adds or overwrites the specified tags for the specified Amazon Managed Blockchain resource. Each tag consists of a key and optional value. When you specify a tag key that already exists, the tag value is overwritten with the new value. Use UntagResource to remove tag keys. A resource can have up to 50 tags. If you try to create more than 50 tags for a resource, your request fails and returns an error. For more information about tags, see Tagging Resources in the Amazon Managed Blockchain Ethereum Developer Guide, or Tagging Resources in the Amazon Managed Blockchain Hyperledger Fabric Developer Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -931,7 +931,7 @@ public struct ManagedBlockchain: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -943,7 +943,7 @@ public struct ManagedBlockchain: AWSService {
     /// Removes the specified tags from the Amazon Managed Blockchain resource. For more information about tags, see Tagging Resources in the Amazon Managed Blockchain Ethereum Developer Guide, or Tagging Resources in the Amazon Managed Blockchain Hyperledger Fabric Developer Guide.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -963,7 +963,7 @@ public struct ManagedBlockchain: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -975,7 +975,7 @@ public struct ManagedBlockchain: AWSService {
     /// Updates a member configuration with new parameters. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func updateMember(_ input: UpdateMemberInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMemberOutput {
+    public func updateMember(_ input: UpdateMemberInput, logger: Logger = .current) async throws -> UpdateMemberOutput {
         try await self.client.execute(
             operation: "UpdateMember", 
             path: "/networks/{NetworkId}/members/{MemberId}", 
@@ -997,7 +997,7 @@ public struct ManagedBlockchain: AWSService {
         logPublishingConfiguration: MemberLogPublishingConfiguration? = nil,
         memberId: String,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMemberOutput {
         let input = UpdateMemberInput(
             logPublishingConfiguration: logPublishingConfiguration, 
@@ -1010,7 +1010,7 @@ public struct ManagedBlockchain: AWSService {
     /// Updates a node configuration with new parameters. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func updateNode(_ input: UpdateNodeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNodeOutput {
+    public func updateNode(_ input: UpdateNodeInput, logger: Logger = .current) async throws -> UpdateNodeOutput {
         try await self.client.execute(
             operation: "UpdateNode", 
             path: "/networks/{NetworkId}/nodes/{NodeId}", 
@@ -1034,7 +1034,7 @@ public struct ManagedBlockchain: AWSService {
         memberId: String? = nil,
         networkId: String,
         nodeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNodeOutput {
         let input = UpdateNodeInput(
             logPublishingConfiguration: logPublishingConfiguration, 
@@ -1048,7 +1048,7 @@ public struct ManagedBlockchain: AWSService {
     /// Casts a vote for a specified ProposalId on behalf of a member. The member to vote as, specified by VoterMemberId, must be in the same Amazon Web Services account as the principal that calls the action. Applies only to Hyperledger Fabric.
     @Sendable
     @inlinable
-    public func voteOnProposal(_ input: VoteOnProposalInput, logger: Logger = AWSClient.loggingDisabled) async throws -> VoteOnProposalOutput {
+    public func voteOnProposal(_ input: VoteOnProposalInput, logger: Logger = .current) async throws -> VoteOnProposalOutput {
         try await self.client.execute(
             operation: "VoteOnProposal", 
             path: "/networks/{NetworkId}/proposals/{ProposalId}/votes", 
@@ -1072,7 +1072,7 @@ public struct ManagedBlockchain: AWSService {
         proposalId: String,
         vote: VoteValue,
         voterMemberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VoteOnProposalOutput {
         let input = VoteOnProposalInput(
             networkId: networkId, 
@@ -1105,7 +1105,7 @@ extension ManagedBlockchain {
     @inlinable
     public func listAccessorsPaginator(
         _ input: ListAccessorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessorsInput, ListAccessorsOutput> {
         return .init(
             input: input,
@@ -1125,7 +1125,7 @@ extension ManagedBlockchain {
     public func listAccessorsPaginator(
         maxResults: Int? = nil,
         networkType: AccessorNetworkType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessorsInput, ListAccessorsOutput> {
         let input = ListAccessorsInput(
             maxResults: maxResults, 
@@ -1142,7 +1142,7 @@ extension ManagedBlockchain {
     @inlinable
     public func listInvitationsPaginator(
         _ input: ListInvitationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvitationsInput, ListInvitationsOutput> {
         return .init(
             input: input,
@@ -1160,7 +1160,7 @@ extension ManagedBlockchain {
     @inlinable
     public func listInvitationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvitationsInput, ListInvitationsOutput> {
         let input = ListInvitationsInput(
             maxResults: maxResults
@@ -1176,7 +1176,7 @@ extension ManagedBlockchain {
     @inlinable
     public func listMembersPaginator(
         _ input: ListMembersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMembersInput, ListMembersOutput> {
         return .init(
             input: input,
@@ -1202,7 +1202,7 @@ extension ManagedBlockchain {
         name: String? = nil,
         networkId: String,
         status: MemberStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMembersInput, ListMembersOutput> {
         let input = ListMembersInput(
             isOwned: isOwned, 
@@ -1222,7 +1222,7 @@ extension ManagedBlockchain {
     @inlinable
     public func listNetworksPaginator(
         _ input: ListNetworksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworksInput, ListNetworksOutput> {
         return .init(
             input: input,
@@ -1246,7 +1246,7 @@ extension ManagedBlockchain {
         maxResults: Int? = nil,
         name: String? = nil,
         status: NetworkStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworksInput, ListNetworksOutput> {
         let input = ListNetworksInput(
             framework: framework, 
@@ -1265,7 +1265,7 @@ extension ManagedBlockchain {
     @inlinable
     public func listNodesPaginator(
         _ input: ListNodesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNodesInput, ListNodesOutput> {
         return .init(
             input: input,
@@ -1289,7 +1289,7 @@ extension ManagedBlockchain {
         memberId: String? = nil,
         networkId: String,
         status: NodeStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNodesInput, ListNodesOutput> {
         let input = ListNodesInput(
             maxResults: maxResults, 
@@ -1308,7 +1308,7 @@ extension ManagedBlockchain {
     @inlinable
     public func listProposalVotesPaginator(
         _ input: ListProposalVotesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProposalVotesInput, ListProposalVotesOutput> {
         return .init(
             input: input,
@@ -1330,7 +1330,7 @@ extension ManagedBlockchain {
         maxResults: Int? = nil,
         networkId: String,
         proposalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProposalVotesInput, ListProposalVotesOutput> {
         let input = ListProposalVotesInput(
             maxResults: maxResults, 
@@ -1348,7 +1348,7 @@ extension ManagedBlockchain {
     @inlinable
     public func listProposalsPaginator(
         _ input: ListProposalsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProposalsInput, ListProposalsOutput> {
         return .init(
             input: input,
@@ -1368,7 +1368,7 @@ extension ManagedBlockchain {
     public func listProposalsPaginator(
         maxResults: Int? = nil,
         networkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProposalsInput, ListProposalsOutput> {
         let input = ListProposalsInput(
             maxResults: maxResults, 

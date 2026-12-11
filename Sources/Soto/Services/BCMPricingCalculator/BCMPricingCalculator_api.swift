@@ -121,7 +121,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Create Compute Savings Plans, EC2 Instance Savings Plans, or EC2 Reserved Instances commitments that you want to model in a Bill Scenario.   The BatchCreateBillScenarioCommitmentModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:CreateBillScenarioCommitmentModification in your policies.
     @Sendable
     @inlinable
-    public func batchCreateBillScenarioCommitmentModification(_ input: BatchCreateBillScenarioCommitmentModificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateBillScenarioCommitmentModificationResponse {
+    public func batchCreateBillScenarioCommitmentModification(_ input: BatchCreateBillScenarioCommitmentModificationRequest, logger: Logger = .current) async throws -> BatchCreateBillScenarioCommitmentModificationResponse {
         try await self.client.execute(
             operation: "BatchCreateBillScenarioCommitmentModification", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct BCMPricingCalculator: AWSService {
         billScenarioId: String,
         clientToken: String? = BatchCreateBillScenarioCommitmentModificationRequest.idempotencyToken(),
         commitmentModifications: [BatchCreateBillScenarioCommitmentModificationEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateBillScenarioCommitmentModificationResponse {
         let input = BatchCreateBillScenarioCommitmentModificationRequest(
             billScenarioId: billScenarioId, 
@@ -156,7 +156,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Create Amazon Web Services service usage that you want to model in a Bill Scenario.   The BatchCreateBillScenarioUsageModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:CreateBillScenarioUsageModification in your policies.
     @Sendable
     @inlinable
-    public func batchCreateBillScenarioUsageModification(_ input: BatchCreateBillScenarioUsageModificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateBillScenarioUsageModificationResponse {
+    public func batchCreateBillScenarioUsageModification(_ input: BatchCreateBillScenarioUsageModificationRequest, logger: Logger = .current) async throws -> BatchCreateBillScenarioUsageModificationResponse {
         try await self.client.execute(
             operation: "BatchCreateBillScenarioUsageModification", 
             path: "/", 
@@ -178,7 +178,7 @@ public struct BCMPricingCalculator: AWSService {
         billScenarioId: String,
         clientToken: String? = BatchCreateBillScenarioUsageModificationRequest.idempotencyToken(),
         usageModifications: [BatchCreateBillScenarioUsageModificationEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateBillScenarioUsageModificationResponse {
         let input = BatchCreateBillScenarioUsageModificationRequest(
             billScenarioId: billScenarioId, 
@@ -191,7 +191,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Create Amazon Web Services service usage that you want to model in a Workload Estimate.   The BatchCreateWorkloadEstimateUsage operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:CreateWorkloadEstimateUsage in your policies.
     @Sendable
     @inlinable
-    public func batchCreateWorkloadEstimateUsage(_ input: BatchCreateWorkloadEstimateUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateWorkloadEstimateUsageResponse {
+    public func batchCreateWorkloadEstimateUsage(_ input: BatchCreateWorkloadEstimateUsageRequest, logger: Logger = .current) async throws -> BatchCreateWorkloadEstimateUsageResponse {
         try await self.client.execute(
             operation: "BatchCreateWorkloadEstimateUsage", 
             path: "/", 
@@ -213,7 +213,7 @@ public struct BCMPricingCalculator: AWSService {
         clientToken: String? = BatchCreateWorkloadEstimateUsageRequest.idempotencyToken(),
         usage: [BatchCreateWorkloadEstimateUsageEntry],
         workloadEstimateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateWorkloadEstimateUsageResponse {
         let input = BatchCreateWorkloadEstimateUsageRequest(
             clientToken: clientToken, 
@@ -226,7 +226,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and cannot model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate  BillScenarioCommitmentModificationAction of  BatchCreateBillScenarioCommitmentModification operation.   The BatchDeleteBillScenarioCommitmentModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioCommitmentModification in your policies.
     @Sendable
     @inlinable
-    public func batchDeleteBillScenarioCommitmentModification(_ input: BatchDeleteBillScenarioCommitmentModificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteBillScenarioCommitmentModificationResponse {
+    public func batchDeleteBillScenarioCommitmentModification(_ input: BatchDeleteBillScenarioCommitmentModificationRequest, logger: Logger = .current) async throws -> BatchDeleteBillScenarioCommitmentModificationResponse {
         try await self.client.execute(
             operation: "BatchDeleteBillScenarioCommitmentModification", 
             path: "/", 
@@ -246,7 +246,7 @@ public struct BCMPricingCalculator: AWSService {
     public func batchDeleteBillScenarioCommitmentModification(
         billScenarioId: String,
         ids: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteBillScenarioCommitmentModificationResponse {
         let input = BatchDeleteBillScenarioCommitmentModificationRequest(
             billScenarioId: billScenarioId, 
@@ -258,7 +258,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateBillScenarioUsageModification.   The BatchDeleteBillScenarioUsageModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioUsageModification in your policies.
     @Sendable
     @inlinable
-    public func batchDeleteBillScenarioUsageModification(_ input: BatchDeleteBillScenarioUsageModificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteBillScenarioUsageModificationResponse {
+    public func batchDeleteBillScenarioUsageModification(_ input: BatchDeleteBillScenarioUsageModificationRequest, logger: Logger = .current) async throws -> BatchDeleteBillScenarioUsageModificationResponse {
         try await self.client.execute(
             operation: "BatchDeleteBillScenarioUsageModification", 
             path: "/", 
@@ -278,7 +278,7 @@ public struct BCMPricingCalculator: AWSService {
     public func batchDeleteBillScenarioUsageModification(
         billScenarioId: String,
         ids: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteBillScenarioUsageModificationResponse {
         let input = BatchDeleteBillScenarioUsageModificationRequest(
             billScenarioId: billScenarioId, 
@@ -290,7 +290,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateWorkloadEstimateUsage.   The BatchDeleteWorkloadEstimateUsage operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteWorkloadEstimateUsage in your policies.
     @Sendable
     @inlinable
-    public func batchDeleteWorkloadEstimateUsage(_ input: BatchDeleteWorkloadEstimateUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteWorkloadEstimateUsageResponse {
+    public func batchDeleteWorkloadEstimateUsage(_ input: BatchDeleteWorkloadEstimateUsageRequest, logger: Logger = .current) async throws -> BatchDeleteWorkloadEstimateUsageResponse {
         try await self.client.execute(
             operation: "BatchDeleteWorkloadEstimateUsage", 
             path: "/", 
@@ -310,7 +310,7 @@ public struct BCMPricingCalculator: AWSService {
     public func batchDeleteWorkloadEstimateUsage(
         ids: [String],
         workloadEstimateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteWorkloadEstimateUsageResponse {
         let input = BatchDeleteWorkloadEstimateUsageRequest(
             ids: ids, 
@@ -322,7 +322,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Update a newly added or existing commitment. You can update the commitment group based on a commitment ID and a Bill scenario ID.   The BatchUpdateBillScenarioCommitmentModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:UpdateBillScenarioCommitmentModification in your policies.
     @Sendable
     @inlinable
-    public func batchUpdateBillScenarioCommitmentModification(_ input: BatchUpdateBillScenarioCommitmentModificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateBillScenarioCommitmentModificationResponse {
+    public func batchUpdateBillScenarioCommitmentModification(_ input: BatchUpdateBillScenarioCommitmentModificationRequest, logger: Logger = .current) async throws -> BatchUpdateBillScenarioCommitmentModificationResponse {
         try await self.client.execute(
             operation: "BatchUpdateBillScenarioCommitmentModification", 
             path: "/", 
@@ -342,7 +342,7 @@ public struct BCMPricingCalculator: AWSService {
     public func batchUpdateBillScenarioCommitmentModification(
         billScenarioId: String,
         commitmentModifications: [BatchUpdateBillScenarioCommitmentModificationEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateBillScenarioCommitmentModificationResponse {
         let input = BatchUpdateBillScenarioCommitmentModificationRequest(
             billScenarioId: billScenarioId, 
@@ -354,7 +354,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Update a newly added or existing usage lines. You can update the usage amounts, usage hour, and usage group based on a usage ID and a Bill scenario ID.   The BatchUpdateBillScenarioUsageModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:UpdateBillScenarioUsageModification in your policies.
     @Sendable
     @inlinable
-    public func batchUpdateBillScenarioUsageModification(_ input: BatchUpdateBillScenarioUsageModificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateBillScenarioUsageModificationResponse {
+    public func batchUpdateBillScenarioUsageModification(_ input: BatchUpdateBillScenarioUsageModificationRequest, logger: Logger = .current) async throws -> BatchUpdateBillScenarioUsageModificationResponse {
         try await self.client.execute(
             operation: "BatchUpdateBillScenarioUsageModification", 
             path: "/", 
@@ -374,7 +374,7 @@ public struct BCMPricingCalculator: AWSService {
     public func batchUpdateBillScenarioUsageModification(
         billScenarioId: String,
         usageModifications: [BatchUpdateBillScenarioUsageModificationEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateBillScenarioUsageModificationResponse {
         let input = BatchUpdateBillScenarioUsageModificationRequest(
             billScenarioId: billScenarioId, 
@@ -386,7 +386,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Update a newly added or existing usage lines. You can update the usage amounts and usage group based on a usage ID and a Workload estimate ID.   The BatchUpdateWorkloadEstimateUsage operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:UpdateWorkloadEstimateUsage in your policies.
     @Sendable
     @inlinable
-    public func batchUpdateWorkloadEstimateUsage(_ input: BatchUpdateWorkloadEstimateUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateWorkloadEstimateUsageResponse {
+    public func batchUpdateWorkloadEstimateUsage(_ input: BatchUpdateWorkloadEstimateUsageRequest, logger: Logger = .current) async throws -> BatchUpdateWorkloadEstimateUsageResponse {
         try await self.client.execute(
             operation: "BatchUpdateWorkloadEstimateUsage", 
             path: "/", 
@@ -406,7 +406,7 @@ public struct BCMPricingCalculator: AWSService {
     public func batchUpdateWorkloadEstimateUsage(
         usage: [BatchUpdateWorkloadEstimateUsageEntry],
         workloadEstimateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateWorkloadEstimateUsageResponse {
         let input = BatchUpdateWorkloadEstimateUsageRequest(
             usage: usage, 
@@ -418,7 +418,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Create a Bill estimate from a Bill scenario. In the Bill scenario you can model usage addition, usage changes, and usage removal. You can also model commitment addition and commitment removal. After all changes in a Bill scenario is made satisfactorily, you can call this API with a Bill scenario ID to generate the Bill estimate. Bill estimate calculates the pre-tax cost for your consolidated billing family, incorporating all modeled usage and commitments alongside existing usage and commitments from your most recent completed anniversary bill, with any applicable discounts applied.
     @Sendable
     @inlinable
-    public func createBillEstimate(_ input: CreateBillEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBillEstimateResponse {
+    public func createBillEstimate(_ input: CreateBillEstimateRequest, logger: Logger = .current) async throws -> CreateBillEstimateResponse {
         try await self.client.execute(
             operation: "CreateBillEstimate", 
             path: "/", 
@@ -442,7 +442,7 @@ public struct BCMPricingCalculator: AWSService {
         clientToken: String? = CreateBillEstimateRequest.idempotencyToken(),
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBillEstimateResponse {
         let input = CreateBillEstimateRequest(
             billScenarioId: billScenarioId, 
@@ -456,7 +456,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Creates a new bill scenario to model potential changes to Amazon Web Services usage and costs.
     @Sendable
     @inlinable
-    public func createBillScenario(_ input: CreateBillScenarioRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBillScenarioResponse {
+    public func createBillScenario(_ input: CreateBillScenarioRequest, logger: Logger = .current) async throws -> CreateBillScenarioResponse {
         try await self.client.execute(
             operation: "CreateBillScenario", 
             path: "/", 
@@ -482,7 +482,7 @@ public struct BCMPricingCalculator: AWSService {
         groupSharingPreference: GroupSharingPreferenceEnum? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBillScenarioResponse {
         let input = CreateBillScenarioRequest(
             clientToken: clientToken, 
@@ -497,7 +497,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Creates a new workload estimate to model costs for a specific workload.
     @Sendable
     @inlinable
-    public func createWorkloadEstimate(_ input: CreateWorkloadEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkloadEstimateResponse {
+    public func createWorkloadEstimate(_ input: CreateWorkloadEstimateRequest, logger: Logger = .current) async throws -> CreateWorkloadEstimateResponse {
         try await self.client.execute(
             operation: "CreateWorkloadEstimate", 
             path: "/", 
@@ -521,7 +521,7 @@ public struct BCMPricingCalculator: AWSService {
         name: String,
         rateType: WorkloadEstimateRateType? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkloadEstimateResponse {
         let input = CreateWorkloadEstimateRequest(
             clientToken: clientToken, 
@@ -535,7 +535,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Deletes an existing bill estimate.
     @Sendable
     @inlinable
-    public func deleteBillEstimate(_ input: DeleteBillEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBillEstimateResponse {
+    public func deleteBillEstimate(_ input: DeleteBillEstimateRequest, logger: Logger = .current) async throws -> DeleteBillEstimateResponse {
         try await self.client.execute(
             operation: "DeleteBillEstimate", 
             path: "/", 
@@ -553,7 +553,7 @@ public struct BCMPricingCalculator: AWSService {
     @inlinable
     public func deleteBillEstimate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBillEstimateResponse {
         let input = DeleteBillEstimateRequest(
             identifier: identifier
@@ -564,7 +564,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Deletes an existing bill scenario.
     @Sendable
     @inlinable
-    public func deleteBillScenario(_ input: DeleteBillScenarioRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBillScenarioResponse {
+    public func deleteBillScenario(_ input: DeleteBillScenarioRequest, logger: Logger = .current) async throws -> DeleteBillScenarioResponse {
         try await self.client.execute(
             operation: "DeleteBillScenario", 
             path: "/", 
@@ -582,7 +582,7 @@ public struct BCMPricingCalculator: AWSService {
     @inlinable
     public func deleteBillScenario(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBillScenarioResponse {
         let input = DeleteBillScenarioRequest(
             identifier: identifier
@@ -593,7 +593,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Deletes an existing workload estimate.
     @Sendable
     @inlinable
-    public func deleteWorkloadEstimate(_ input: DeleteWorkloadEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkloadEstimateResponse {
+    public func deleteWorkloadEstimate(_ input: DeleteWorkloadEstimateRequest, logger: Logger = .current) async throws -> DeleteWorkloadEstimateResponse {
         try await self.client.execute(
             operation: "DeleteWorkloadEstimate", 
             path: "/", 
@@ -611,7 +611,7 @@ public struct BCMPricingCalculator: AWSService {
     @inlinable
     public func deleteWorkloadEstimate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkloadEstimateResponse {
         let input = DeleteWorkloadEstimateRequest(
             identifier: identifier
@@ -622,7 +622,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Retrieves details of a specific bill estimate.
     @Sendable
     @inlinable
-    public func getBillEstimate(_ input: GetBillEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBillEstimateResponse {
+    public func getBillEstimate(_ input: GetBillEstimateRequest, logger: Logger = .current) async throws -> GetBillEstimateResponse {
         try await self.client.execute(
             operation: "GetBillEstimate", 
             path: "/", 
@@ -640,7 +640,7 @@ public struct BCMPricingCalculator: AWSService {
     @inlinable
     public func getBillEstimate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBillEstimateResponse {
         let input = GetBillEstimateRequest(
             identifier: identifier
@@ -651,7 +651,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Retrieves details of a specific bill scenario.
     @Sendable
     @inlinable
-    public func getBillScenario(_ input: GetBillScenarioRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBillScenarioResponse {
+    public func getBillScenario(_ input: GetBillScenarioRequest, logger: Logger = .current) async throws -> GetBillScenarioResponse {
         try await self.client.execute(
             operation: "GetBillScenario", 
             path: "/", 
@@ -669,7 +669,7 @@ public struct BCMPricingCalculator: AWSService {
     @inlinable
     public func getBillScenario(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBillScenarioResponse {
         let input = GetBillScenarioRequest(
             identifier: identifier
@@ -680,7 +680,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Retrieves the current preferences for Pricing Calculator.
     @Sendable
     @inlinable
-    public func getPreferences(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPreferencesResponse {
+    public func getPreferences(logger: Logger = .current) async throws -> GetPreferencesResponse {
         try await self.client.execute(
             operation: "GetPreferences", 
             path: "/", 
@@ -693,7 +693,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Retrieves details of a specific workload estimate.
     @Sendable
     @inlinable
-    public func getWorkloadEstimate(_ input: GetWorkloadEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadEstimateResponse {
+    public func getWorkloadEstimate(_ input: GetWorkloadEstimateRequest, logger: Logger = .current) async throws -> GetWorkloadEstimateResponse {
         try await self.client.execute(
             operation: "GetWorkloadEstimate", 
             path: "/", 
@@ -711,7 +711,7 @@ public struct BCMPricingCalculator: AWSService {
     @inlinable
     public func getWorkloadEstimate(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkloadEstimateResponse {
         let input = GetWorkloadEstimateRequest(
             identifier: identifier
@@ -722,7 +722,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists the commitments associated with a bill estimate.
     @Sendable
     @inlinable
-    public func listBillEstimateCommitments(_ input: ListBillEstimateCommitmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillEstimateCommitmentsResponse {
+    public func listBillEstimateCommitments(_ input: ListBillEstimateCommitmentsRequest, logger: Logger = .current) async throws -> ListBillEstimateCommitmentsResponse {
         try await self.client.execute(
             operation: "ListBillEstimateCommitments", 
             path: "/", 
@@ -744,7 +744,7 @@ public struct BCMPricingCalculator: AWSService {
         billEstimateId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillEstimateCommitmentsResponse {
         let input = ListBillEstimateCommitmentsRequest(
             billEstimateId: billEstimateId, 
@@ -757,7 +757,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists the input commitment modifications associated with a bill estimate.
     @Sendable
     @inlinable
-    public func listBillEstimateInputCommitmentModifications(_ input: ListBillEstimateInputCommitmentModificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillEstimateInputCommitmentModificationsResponse {
+    public func listBillEstimateInputCommitmentModifications(_ input: ListBillEstimateInputCommitmentModificationsRequest, logger: Logger = .current) async throws -> ListBillEstimateInputCommitmentModificationsResponse {
         try await self.client.execute(
             operation: "ListBillEstimateInputCommitmentModifications", 
             path: "/", 
@@ -779,7 +779,7 @@ public struct BCMPricingCalculator: AWSService {
         billEstimateId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillEstimateInputCommitmentModificationsResponse {
         let input = ListBillEstimateInputCommitmentModificationsRequest(
             billEstimateId: billEstimateId, 
@@ -792,7 +792,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists the input usage modifications associated with a bill estimate.
     @Sendable
     @inlinable
-    public func listBillEstimateInputUsageModifications(_ input: ListBillEstimateInputUsageModificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillEstimateInputUsageModificationsResponse {
+    public func listBillEstimateInputUsageModifications(_ input: ListBillEstimateInputUsageModificationsRequest, logger: Logger = .current) async throws -> ListBillEstimateInputUsageModificationsResponse {
         try await self.client.execute(
             operation: "ListBillEstimateInputUsageModifications", 
             path: "/", 
@@ -816,7 +816,7 @@ public struct BCMPricingCalculator: AWSService {
         filters: [ListUsageFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillEstimateInputUsageModificationsResponse {
         let input = ListBillEstimateInputUsageModificationsRequest(
             billEstimateId: billEstimateId, 
@@ -830,7 +830,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists the line items associated with a bill estimate.
     @Sendable
     @inlinable
-    public func listBillEstimateLineItems(_ input: ListBillEstimateLineItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillEstimateLineItemsResponse {
+    public func listBillEstimateLineItems(_ input: ListBillEstimateLineItemsRequest, logger: Logger = .current) async throws -> ListBillEstimateLineItemsResponse {
         try await self.client.execute(
             operation: "ListBillEstimateLineItems", 
             path: "/", 
@@ -854,7 +854,7 @@ public struct BCMPricingCalculator: AWSService {
         filters: [ListBillEstimateLineItemsFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillEstimateLineItemsResponse {
         let input = ListBillEstimateLineItemsRequest(
             billEstimateId: billEstimateId, 
@@ -868,7 +868,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists all bill estimates for the account.
     @Sendable
     @inlinable
-    public func listBillEstimates(_ input: ListBillEstimatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillEstimatesResponse {
+    public func listBillEstimates(_ input: ListBillEstimatesRequest, logger: Logger = .current) async throws -> ListBillEstimatesResponse {
         try await self.client.execute(
             operation: "ListBillEstimates", 
             path: "/", 
@@ -894,7 +894,7 @@ public struct BCMPricingCalculator: AWSService {
         filters: [ListBillEstimatesFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillEstimatesResponse {
         let input = ListBillEstimatesRequest(
             createdAtFilter: createdAtFilter, 
@@ -909,7 +909,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists the commitment modifications associated with a bill scenario.
     @Sendable
     @inlinable
-    public func listBillScenarioCommitmentModifications(_ input: ListBillScenarioCommitmentModificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillScenarioCommitmentModificationsResponse {
+    public func listBillScenarioCommitmentModifications(_ input: ListBillScenarioCommitmentModificationsRequest, logger: Logger = .current) async throws -> ListBillScenarioCommitmentModificationsResponse {
         try await self.client.execute(
             operation: "ListBillScenarioCommitmentModifications", 
             path: "/", 
@@ -931,7 +931,7 @@ public struct BCMPricingCalculator: AWSService {
         billScenarioId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillScenarioCommitmentModificationsResponse {
         let input = ListBillScenarioCommitmentModificationsRequest(
             billScenarioId: billScenarioId, 
@@ -944,7 +944,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists the usage modifications associated with a bill scenario.
     @Sendable
     @inlinable
-    public func listBillScenarioUsageModifications(_ input: ListBillScenarioUsageModificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillScenarioUsageModificationsResponse {
+    public func listBillScenarioUsageModifications(_ input: ListBillScenarioUsageModificationsRequest, logger: Logger = .current) async throws -> ListBillScenarioUsageModificationsResponse {
         try await self.client.execute(
             operation: "ListBillScenarioUsageModifications", 
             path: "/", 
@@ -968,7 +968,7 @@ public struct BCMPricingCalculator: AWSService {
         filters: [ListUsageFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillScenarioUsageModificationsResponse {
         let input = ListBillScenarioUsageModificationsRequest(
             billScenarioId: billScenarioId, 
@@ -982,7 +982,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists all bill scenarios for the account.
     @Sendable
     @inlinable
-    public func listBillScenarios(_ input: ListBillScenariosRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBillScenariosResponse {
+    public func listBillScenarios(_ input: ListBillScenariosRequest, logger: Logger = .current) async throws -> ListBillScenariosResponse {
         try await self.client.execute(
             operation: "ListBillScenarios", 
             path: "/", 
@@ -1008,7 +1008,7 @@ public struct BCMPricingCalculator: AWSService {
         filters: [ListBillScenariosFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBillScenariosResponse {
         let input = ListBillScenariosRequest(
             createdAtFilter: createdAtFilter, 
@@ -1023,7 +1023,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists all tags associated with a specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1041,7 +1041,7 @@ public struct BCMPricingCalculator: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -1052,7 +1052,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists the usage associated with a workload estimate.
     @Sendable
     @inlinable
-    public func listWorkloadEstimateUsage(_ input: ListWorkloadEstimateUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadEstimateUsageResponse {
+    public func listWorkloadEstimateUsage(_ input: ListWorkloadEstimateUsageRequest, logger: Logger = .current) async throws -> ListWorkloadEstimateUsageResponse {
         try await self.client.execute(
             operation: "ListWorkloadEstimateUsage", 
             path: "/", 
@@ -1076,7 +1076,7 @@ public struct BCMPricingCalculator: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workloadEstimateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkloadEstimateUsageResponse {
         let input = ListWorkloadEstimateUsageRequest(
             filters: filters, 
@@ -1090,7 +1090,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Lists all workload estimates for the account.
     @Sendable
     @inlinable
-    public func listWorkloadEstimates(_ input: ListWorkloadEstimatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadEstimatesResponse {
+    public func listWorkloadEstimates(_ input: ListWorkloadEstimatesRequest, logger: Logger = .current) async throws -> ListWorkloadEstimatesResponse {
         try await self.client.execute(
             operation: "ListWorkloadEstimates", 
             path: "/", 
@@ -1116,7 +1116,7 @@ public struct BCMPricingCalculator: AWSService {
         filters: [ListWorkloadEstimatesFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkloadEstimatesResponse {
         let input = ListWorkloadEstimatesRequest(
             createdAtFilter: createdAtFilter, 
@@ -1131,7 +1131,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Adds one or more tags to a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1151,7 +1151,7 @@ public struct BCMPricingCalculator: AWSService {
     public func tagResource(
         arn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             arn: arn, 
@@ -1163,7 +1163,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Removes one or more tags from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1183,7 +1183,7 @@ public struct BCMPricingCalculator: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -1195,7 +1195,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Updates an existing bill estimate.
     @Sendable
     @inlinable
-    public func updateBillEstimate(_ input: UpdateBillEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBillEstimateResponse {
+    public func updateBillEstimate(_ input: UpdateBillEstimateRequest, logger: Logger = .current) async throws -> UpdateBillEstimateResponse {
         try await self.client.execute(
             operation: "UpdateBillEstimate", 
             path: "/", 
@@ -1217,7 +1217,7 @@ public struct BCMPricingCalculator: AWSService {
         expiresAt: Date? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBillEstimateResponse {
         let input = UpdateBillEstimateRequest(
             expiresAt: expiresAt, 
@@ -1230,7 +1230,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Updates an existing bill scenario.
     @Sendable
     @inlinable
-    public func updateBillScenario(_ input: UpdateBillScenarioRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBillScenarioResponse {
+    public func updateBillScenario(_ input: UpdateBillScenarioRequest, logger: Logger = .current) async throws -> UpdateBillScenarioResponse {
         try await self.client.execute(
             operation: "UpdateBillScenario", 
             path: "/", 
@@ -1256,7 +1256,7 @@ public struct BCMPricingCalculator: AWSService {
         groupSharingPreference: GroupSharingPreferenceEnum? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBillScenarioResponse {
         let input = UpdateBillScenarioRequest(
             costCategoryGroupSharingPreferenceArn: costCategoryGroupSharingPreferenceArn, 
@@ -1271,7 +1271,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Updates the preferences for Pricing Calculator.
     @Sendable
     @inlinable
-    public func updatePreferences(_ input: UpdatePreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePreferencesResponse {
+    public func updatePreferences(_ input: UpdatePreferencesRequest, logger: Logger = .current) async throws -> UpdatePreferencesResponse {
         try await self.client.execute(
             operation: "UpdatePreferences", 
             path: "/", 
@@ -1293,7 +1293,7 @@ public struct BCMPricingCalculator: AWSService {
         managementAccountRateTypeSelections: [RateType]? = nil,
         memberAccountRateTypeSelections: [RateType]? = nil,
         standaloneAccountRateTypeSelections: [RateType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePreferencesResponse {
         let input = UpdatePreferencesRequest(
             managementAccountRateTypeSelections: managementAccountRateTypeSelections, 
@@ -1306,7 +1306,7 @@ public struct BCMPricingCalculator: AWSService {
     ///  Updates an existing workload estimate.
     @Sendable
     @inlinable
-    public func updateWorkloadEstimate(_ input: UpdateWorkloadEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkloadEstimateResponse {
+    public func updateWorkloadEstimate(_ input: UpdateWorkloadEstimateRequest, logger: Logger = .current) async throws -> UpdateWorkloadEstimateResponse {
         try await self.client.execute(
             operation: "UpdateWorkloadEstimate", 
             path: "/", 
@@ -1328,7 +1328,7 @@ public struct BCMPricingCalculator: AWSService {
         expiresAt: Date? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkloadEstimateResponse {
         let input = UpdateWorkloadEstimateRequest(
             expiresAt: expiresAt, 
@@ -1360,7 +1360,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listBillEstimateCommitmentsPaginator(
         _ input: ListBillEstimateCommitmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillEstimateCommitmentsRequest, ListBillEstimateCommitmentsResponse> {
         return .init(
             input: input,
@@ -1380,7 +1380,7 @@ extension BCMPricingCalculator {
     public func listBillEstimateCommitmentsPaginator(
         billEstimateId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillEstimateCommitmentsRequest, ListBillEstimateCommitmentsResponse> {
         let input = ListBillEstimateCommitmentsRequest(
             billEstimateId: billEstimateId, 
@@ -1397,7 +1397,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listBillEstimateInputCommitmentModificationsPaginator(
         _ input: ListBillEstimateInputCommitmentModificationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillEstimateInputCommitmentModificationsRequest, ListBillEstimateInputCommitmentModificationsResponse> {
         return .init(
             input: input,
@@ -1417,7 +1417,7 @@ extension BCMPricingCalculator {
     public func listBillEstimateInputCommitmentModificationsPaginator(
         billEstimateId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillEstimateInputCommitmentModificationsRequest, ListBillEstimateInputCommitmentModificationsResponse> {
         let input = ListBillEstimateInputCommitmentModificationsRequest(
             billEstimateId: billEstimateId, 
@@ -1434,7 +1434,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listBillEstimateInputUsageModificationsPaginator(
         _ input: ListBillEstimateInputUsageModificationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillEstimateInputUsageModificationsRequest, ListBillEstimateInputUsageModificationsResponse> {
         return .init(
             input: input,
@@ -1456,7 +1456,7 @@ extension BCMPricingCalculator {
         billEstimateId: String,
         filters: [ListUsageFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillEstimateInputUsageModificationsRequest, ListBillEstimateInputUsageModificationsResponse> {
         let input = ListBillEstimateInputUsageModificationsRequest(
             billEstimateId: billEstimateId, 
@@ -1474,7 +1474,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listBillEstimateLineItemsPaginator(
         _ input: ListBillEstimateLineItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillEstimateLineItemsRequest, ListBillEstimateLineItemsResponse> {
         return .init(
             input: input,
@@ -1496,7 +1496,7 @@ extension BCMPricingCalculator {
         billEstimateId: String,
         filters: [ListBillEstimateLineItemsFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillEstimateLineItemsRequest, ListBillEstimateLineItemsResponse> {
         let input = ListBillEstimateLineItemsRequest(
             billEstimateId: billEstimateId, 
@@ -1514,7 +1514,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listBillEstimatesPaginator(
         _ input: ListBillEstimatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillEstimatesRequest, ListBillEstimatesResponse> {
         return .init(
             input: input,
@@ -1538,7 +1538,7 @@ extension BCMPricingCalculator {
         expiresAtFilter: FilterTimestamp? = nil,
         filters: [ListBillEstimatesFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillEstimatesRequest, ListBillEstimatesResponse> {
         let input = ListBillEstimatesRequest(
             createdAtFilter: createdAtFilter, 
@@ -1557,7 +1557,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listBillScenarioCommitmentModificationsPaginator(
         _ input: ListBillScenarioCommitmentModificationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillScenarioCommitmentModificationsRequest, ListBillScenarioCommitmentModificationsResponse> {
         return .init(
             input: input,
@@ -1577,7 +1577,7 @@ extension BCMPricingCalculator {
     public func listBillScenarioCommitmentModificationsPaginator(
         billScenarioId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillScenarioCommitmentModificationsRequest, ListBillScenarioCommitmentModificationsResponse> {
         let input = ListBillScenarioCommitmentModificationsRequest(
             billScenarioId: billScenarioId, 
@@ -1594,7 +1594,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listBillScenarioUsageModificationsPaginator(
         _ input: ListBillScenarioUsageModificationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillScenarioUsageModificationsRequest, ListBillScenarioUsageModificationsResponse> {
         return .init(
             input: input,
@@ -1616,7 +1616,7 @@ extension BCMPricingCalculator {
         billScenarioId: String,
         filters: [ListUsageFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillScenarioUsageModificationsRequest, ListBillScenarioUsageModificationsResponse> {
         let input = ListBillScenarioUsageModificationsRequest(
             billScenarioId: billScenarioId, 
@@ -1634,7 +1634,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listBillScenariosPaginator(
         _ input: ListBillScenariosRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBillScenariosRequest, ListBillScenariosResponse> {
         return .init(
             input: input,
@@ -1658,7 +1658,7 @@ extension BCMPricingCalculator {
         expiresAtFilter: FilterTimestamp? = nil,
         filters: [ListBillScenariosFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBillScenariosRequest, ListBillScenariosResponse> {
         let input = ListBillScenariosRequest(
             createdAtFilter: createdAtFilter, 
@@ -1677,7 +1677,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listWorkloadEstimateUsagePaginator(
         _ input: ListWorkloadEstimateUsageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkloadEstimateUsageRequest, ListWorkloadEstimateUsageResponse> {
         return .init(
             input: input,
@@ -1699,7 +1699,7 @@ extension BCMPricingCalculator {
         filters: [ListUsageFilter]? = nil,
         maxResults: Int? = nil,
         workloadEstimateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkloadEstimateUsageRequest, ListWorkloadEstimateUsageResponse> {
         let input = ListWorkloadEstimateUsageRequest(
             filters: filters, 
@@ -1717,7 +1717,7 @@ extension BCMPricingCalculator {
     @inlinable
     public func listWorkloadEstimatesPaginator(
         _ input: ListWorkloadEstimatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkloadEstimatesRequest, ListWorkloadEstimatesResponse> {
         return .init(
             input: input,
@@ -1741,7 +1741,7 @@ extension BCMPricingCalculator {
         expiresAtFilter: FilterTimestamp? = nil,
         filters: [ListWorkloadEstimatesFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkloadEstimatesRequest, ListWorkloadEstimatesResponse> {
         let input = ListWorkloadEstimatesRequest(
             createdAtFilter: createdAtFilter, 

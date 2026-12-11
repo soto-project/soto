@@ -131,7 +131,7 @@ public struct Inspector2: AWSService {
     /// Associates an Amazon Web Services account with an Amazon Inspector delegated administrator. An HTTP 200 response indicates the association was successfully started, but doesn’t indicate whether it was completed. You can check if the association completed by using ListMembers for multiple accounts or GetMembers for a single account.
     @Sendable
     @inlinable
-    public func associateMember(_ input: AssociateMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateMemberResponse {
+    public func associateMember(_ input: AssociateMemberRequest, logger: Logger = .current) async throws -> AssociateMemberResponse {
         try await self.client.execute(
             operation: "AssociateMember", 
             path: "/members/associate", 
@@ -149,7 +149,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func associateMember(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateMemberResponse {
         let input = AssociateMemberRequest(
             accountId: accountId
@@ -160,7 +160,7 @@ public struct Inspector2: AWSService {
     /// Associates multiple code repositories with an Amazon Inspector code security scan configuration.
     @Sendable
     @inlinable
-    public func batchAssociateCodeSecurityScanConfiguration(_ input: BatchAssociateCodeSecurityScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateCodeSecurityScanConfigurationResponse {
+    public func batchAssociateCodeSecurityScanConfiguration(_ input: BatchAssociateCodeSecurityScanConfigurationRequest, logger: Logger = .current) async throws -> BatchAssociateCodeSecurityScanConfigurationResponse {
         try await self.client.execute(
             operation: "BatchAssociateCodeSecurityScanConfiguration", 
             path: "/codesecurity/scan-configuration/batch/associate", 
@@ -178,7 +178,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func batchAssociateCodeSecurityScanConfiguration(
         associateConfigurationRequests: [AssociateConfigurationRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateCodeSecurityScanConfigurationResponse {
         let input = BatchAssociateCodeSecurityScanConfigurationRequest(
             associateConfigurationRequests: associateConfigurationRequests
@@ -189,7 +189,7 @@ public struct Inspector2: AWSService {
     /// Disassociates multiple code repositories from an Amazon Inspector code security scan configuration.
     @Sendable
     @inlinable
-    public func batchDisassociateCodeSecurityScanConfiguration(_ input: BatchDisassociateCodeSecurityScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateCodeSecurityScanConfigurationResponse {
+    public func batchDisassociateCodeSecurityScanConfiguration(_ input: BatchDisassociateCodeSecurityScanConfigurationRequest, logger: Logger = .current) async throws -> BatchDisassociateCodeSecurityScanConfigurationResponse {
         try await self.client.execute(
             operation: "BatchDisassociateCodeSecurityScanConfiguration", 
             path: "/codesecurity/scan-configuration/batch/disassociate", 
@@ -207,7 +207,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func batchDisassociateCodeSecurityScanConfiguration(
         disassociateConfigurationRequests: [DisassociateConfigurationRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateCodeSecurityScanConfigurationResponse {
         let input = BatchDisassociateCodeSecurityScanConfigurationRequest(
             disassociateConfigurationRequests: disassociateConfigurationRequests
@@ -218,7 +218,7 @@ public struct Inspector2: AWSService {
     /// Retrieves the Amazon Inspector status of multiple Amazon Web Services accounts within your environment.
     @Sendable
     @inlinable
-    public func batchGetAccountStatus(_ input: BatchGetAccountStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAccountStatusResponse {
+    public func batchGetAccountStatus(_ input: BatchGetAccountStatusRequest, logger: Logger = .current) async throws -> BatchGetAccountStatusResponse {
         try await self.client.execute(
             operation: "BatchGetAccountStatus", 
             path: "/status/batch/get", 
@@ -236,7 +236,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func batchGetAccountStatus(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetAccountStatusResponse {
         let input = BatchGetAccountStatusRequest(
             accountIds: accountIds
@@ -247,7 +247,7 @@ public struct Inspector2: AWSService {
     /// Retrieves code snippets from findings that Amazon Inspector detected code vulnerabilities in.
     @Sendable
     @inlinable
-    public func batchGetCodeSnippet(_ input: BatchGetCodeSnippetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCodeSnippetResponse {
+    public func batchGetCodeSnippet(_ input: BatchGetCodeSnippetRequest, logger: Logger = .current) async throws -> BatchGetCodeSnippetResponse {
         try await self.client.execute(
             operation: "BatchGetCodeSnippet", 
             path: "/codesnippet/batchget", 
@@ -265,7 +265,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func batchGetCodeSnippet(
         findingArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCodeSnippetResponse {
         let input = BatchGetCodeSnippetRequest(
             findingArns: findingArns
@@ -276,7 +276,7 @@ public struct Inspector2: AWSService {
     /// Gets vulnerability details for findings.
     @Sendable
     @inlinable
-    public func batchGetFindingDetails(_ input: BatchGetFindingDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetFindingDetailsResponse {
+    public func batchGetFindingDetails(_ input: BatchGetFindingDetailsRequest, logger: Logger = .current) async throws -> BatchGetFindingDetailsResponse {
         try await self.client.execute(
             operation: "BatchGetFindingDetails", 
             path: "/findings/details/batch/get", 
@@ -294,7 +294,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func batchGetFindingDetails(
         findingArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetFindingDetailsResponse {
         let input = BatchGetFindingDetailsRequest(
             findingArns: findingArns
@@ -305,7 +305,7 @@ public struct Inspector2: AWSService {
     /// Gets free trial status for multiple Amazon Web Services accounts.
     @Sendable
     @inlinable
-    public func batchGetFreeTrialInfo(_ input: BatchGetFreeTrialInfoRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetFreeTrialInfoResponse {
+    public func batchGetFreeTrialInfo(_ input: BatchGetFreeTrialInfoRequest, logger: Logger = .current) async throws -> BatchGetFreeTrialInfoResponse {
         try await self.client.execute(
             operation: "BatchGetFreeTrialInfo", 
             path: "/freetrialinfo/batchget", 
@@ -323,7 +323,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func batchGetFreeTrialInfo(
         accountIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetFreeTrialInfoResponse {
         let input = BatchGetFreeTrialInfoRequest(
             accountIds: accountIds
@@ -334,7 +334,7 @@ public struct Inspector2: AWSService {
     /// Retrieves Amazon Inspector deep inspection activation status of multiple member accounts within your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API.
     @Sendable
     @inlinable
-    public func batchGetMemberEc2DeepInspectionStatus(_ input: BatchGetMemberEc2DeepInspectionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetMemberEc2DeepInspectionStatusResponse {
+    public func batchGetMemberEc2DeepInspectionStatus(_ input: BatchGetMemberEc2DeepInspectionStatusRequest, logger: Logger = .current) async throws -> BatchGetMemberEc2DeepInspectionStatusResponse {
         try await self.client.execute(
             operation: "BatchGetMemberEc2DeepInspectionStatus", 
             path: "/ec2deepinspectionstatus/member/batch/get", 
@@ -352,7 +352,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func batchGetMemberEc2DeepInspectionStatus(
         accountIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetMemberEc2DeepInspectionStatusResponse {
         let input = BatchGetMemberEc2DeepInspectionStatusRequest(
             accountIds: accountIds
@@ -363,7 +363,7 @@ public struct Inspector2: AWSService {
     /// Activates or deactivates Amazon Inspector deep inspection for the provided member accounts in your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API.
     @Sendable
     @inlinable
-    public func batchUpdateMemberEc2DeepInspectionStatus(_ input: BatchUpdateMemberEc2DeepInspectionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateMemberEc2DeepInspectionStatusResponse {
+    public func batchUpdateMemberEc2DeepInspectionStatus(_ input: BatchUpdateMemberEc2DeepInspectionStatusRequest, logger: Logger = .current) async throws -> BatchUpdateMemberEc2DeepInspectionStatusResponse {
         try await self.client.execute(
             operation: "BatchUpdateMemberEc2DeepInspectionStatus", 
             path: "/ec2deepinspectionstatus/member/batch/update", 
@@ -381,7 +381,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func batchUpdateMemberEc2DeepInspectionStatus(
         accountIds: [MemberAccountEc2DeepInspectionStatus],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateMemberEc2DeepInspectionStatusResponse {
         let input = BatchUpdateMemberEc2DeepInspectionStatusRequest(
             accountIds: accountIds
@@ -392,7 +392,7 @@ public struct Inspector2: AWSService {
     /// Cancels the given findings report.
     @Sendable
     @inlinable
-    public func cancelFindingsReport(_ input: CancelFindingsReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelFindingsReportResponse {
+    public func cancelFindingsReport(_ input: CancelFindingsReportRequest, logger: Logger = .current) async throws -> CancelFindingsReportResponse {
         try await self.client.execute(
             operation: "CancelFindingsReport", 
             path: "/reporting/cancel", 
@@ -410,7 +410,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func cancelFindingsReport(
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelFindingsReportResponse {
         let input = CancelFindingsReportRequest(
             reportId: reportId
@@ -421,7 +421,7 @@ public struct Inspector2: AWSService {
     /// Cancels a software bill of materials (SBOM) report.
     @Sendable
     @inlinable
-    public func cancelSbomExport(_ input: CancelSbomExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelSbomExportResponse {
+    public func cancelSbomExport(_ input: CancelSbomExportRequest, logger: Logger = .current) async throws -> CancelSbomExportResponse {
         try await self.client.execute(
             operation: "CancelSbomExport", 
             path: "/sbomexport/cancel", 
@@ -439,7 +439,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func cancelSbomExport(
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelSbomExportResponse {
         let input = CancelSbomExportRequest(
             reportId: reportId
@@ -450,7 +450,7 @@ public struct Inspector2: AWSService {
     /// Creates a CIS scan configuration.
     @Sendable
     @inlinable
-    public func createCisScanConfiguration(_ input: CreateCisScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCisScanConfigurationResponse {
+    public func createCisScanConfiguration(_ input: CreateCisScanConfigurationRequest, logger: Logger = .current) async throws -> CreateCisScanConfigurationResponse {
         try await self.client.execute(
             operation: "CreateCisScanConfiguration", 
             path: "/cis/scan-configuration/create", 
@@ -476,7 +476,7 @@ public struct Inspector2: AWSService {
         securityLevel: CisSecurityLevel,
         tags: [String: String]? = nil,
         targets: CreateCisTargets,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCisScanConfigurationResponse {
         let input = CreateCisScanConfigurationRequest(
             scanName: scanName, 
@@ -491,7 +491,7 @@ public struct Inspector2: AWSService {
     /// Creates a code security integration with a source code repository provider. After calling the CreateCodeSecurityIntegration operation, you complete authentication and authorization with your provider. Next you call the UpdateCodeSecurityIntegration operation to provide the details to complete the integration setup
     @Sendable
     @inlinable
-    public func createCodeSecurityIntegration(_ input: CreateCodeSecurityIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCodeSecurityIntegrationResponse {
+    public func createCodeSecurityIntegration(_ input: CreateCodeSecurityIntegrationRequest, logger: Logger = .current) async throws -> CreateCodeSecurityIntegrationResponse {
         try await self.client.execute(
             operation: "CreateCodeSecurityIntegration", 
             path: "/codesecurity/integration/create", 
@@ -515,7 +515,7 @@ public struct Inspector2: AWSService {
         name: String,
         tags: [String: String]? = nil,
         type: IntegrationType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCodeSecurityIntegrationResponse {
         let input = CreateCodeSecurityIntegrationRequest(
             details: details, 
@@ -529,7 +529,7 @@ public struct Inspector2: AWSService {
     /// Creates a scan configuration for code security scanning.
     @Sendable
     @inlinable
-    public func createCodeSecurityScanConfiguration(_ input: CreateCodeSecurityScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCodeSecurityScanConfigurationResponse {
+    public func createCodeSecurityScanConfiguration(_ input: CreateCodeSecurityScanConfigurationRequest, logger: Logger = .current) async throws -> CreateCodeSecurityScanConfigurationResponse {
         try await self.client.execute(
             operation: "CreateCodeSecurityScanConfiguration", 
             path: "/codesecurity/scan-configuration/create", 
@@ -555,7 +555,7 @@ public struct Inspector2: AWSService {
         name: String,
         scopeSettings: ScopeSettings? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCodeSecurityScanConfigurationResponse {
         let input = CreateCodeSecurityScanConfigurationRequest(
             configuration: configuration, 
@@ -570,7 +570,7 @@ public struct Inspector2: AWSService {
     /// Creates a connector that links an external cloud provider to Amazon Inspector for vulnerability scanning.
     @Sendable
     @inlinable
-    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorResponse {
+    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = .current) async throws -> CreateConnectorResponse {
         try await self.client.execute(
             operation: "CreateConnector", 
             path: "/connector/create", 
@@ -598,7 +598,7 @@ public struct Inspector2: AWSService {
         provider: ConnectorCloudProvider,
         providerDetail: ProviderDetailCreate,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectorResponse {
         let input = CreateConnectorRequest(
             clientToken: clientToken, 
@@ -614,7 +614,7 @@ public struct Inspector2: AWSService {
     /// Creates a filter resource using specified filter criteria. When the filter action is set to SUPPRESS this action creates a suppression rule.
     @Sendable
     @inlinable
-    public func createFilter(_ input: CreateFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFilterResponse {
+    public func createFilter(_ input: CreateFilterRequest, logger: Logger = .current) async throws -> CreateFilterResponse {
         try await self.client.execute(
             operation: "CreateFilter", 
             path: "/filters/create", 
@@ -642,7 +642,7 @@ public struct Inspector2: AWSService {
         name: String,
         reason: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFilterResponse {
         let input = CreateFilterRequest(
             action: action, 
@@ -658,7 +658,7 @@ public struct Inspector2: AWSService {
     /// Creates a finding report. By default only ACTIVE findings are returned in the report. To see SUPRESSED or CLOSED findings you must specify a value for the findingStatus filter criteria.
     @Sendable
     @inlinable
-    public func createFindingsReport(_ input: CreateFindingsReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFindingsReportResponse {
+    public func createFindingsReport(_ input: CreateFindingsReportRequest, logger: Logger = .current) async throws -> CreateFindingsReportResponse {
         try await self.client.execute(
             operation: "CreateFindingsReport", 
             path: "/reporting/create", 
@@ -680,7 +680,7 @@ public struct Inspector2: AWSService {
         filterCriteria: FilterCriteria? = nil,
         reportFormat: ReportFormat,
         s3Destination: Destination,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFindingsReportResponse {
         let input = CreateFindingsReportRequest(
             filterCriteria: filterCriteria, 
@@ -693,7 +693,7 @@ public struct Inspector2: AWSService {
     /// Creates a software bill of materials (SBOM) report.
     @Sendable
     @inlinable
-    public func createSbomExport(_ input: CreateSbomExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSbomExportResponse {
+    public func createSbomExport(_ input: CreateSbomExportRequest, logger: Logger = .current) async throws -> CreateSbomExportResponse {
         try await self.client.execute(
             operation: "CreateSbomExport", 
             path: "/sbomexport/create", 
@@ -715,7 +715,7 @@ public struct Inspector2: AWSService {
         reportFormat: SbomReportFormat,
         resourceFilterCriteria: ResourceFilterCriteria? = nil,
         s3Destination: Destination,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSbomExportResponse {
         let input = CreateSbomExportRequest(
             reportFormat: reportFormat, 
@@ -728,7 +728,7 @@ public struct Inspector2: AWSService {
     /// Deletes a CIS scan configuration.
     @Sendable
     @inlinable
-    public func deleteCisScanConfiguration(_ input: DeleteCisScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCisScanConfigurationResponse {
+    public func deleteCisScanConfiguration(_ input: DeleteCisScanConfigurationRequest, logger: Logger = .current) async throws -> DeleteCisScanConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteCisScanConfiguration", 
             path: "/cis/scan-configuration/delete", 
@@ -746,7 +746,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func deleteCisScanConfiguration(
         scanConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCisScanConfigurationResponse {
         let input = DeleteCisScanConfigurationRequest(
             scanConfigurationArn: scanConfigurationArn
@@ -757,7 +757,7 @@ public struct Inspector2: AWSService {
     /// Deletes a code security integration.
     @Sendable
     @inlinable
-    public func deleteCodeSecurityIntegration(_ input: DeleteCodeSecurityIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCodeSecurityIntegrationResponse {
+    public func deleteCodeSecurityIntegration(_ input: DeleteCodeSecurityIntegrationRequest, logger: Logger = .current) async throws -> DeleteCodeSecurityIntegrationResponse {
         try await self.client.execute(
             operation: "DeleteCodeSecurityIntegration", 
             path: "/codesecurity/integration/delete", 
@@ -775,7 +775,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func deleteCodeSecurityIntegration(
         integrationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCodeSecurityIntegrationResponse {
         let input = DeleteCodeSecurityIntegrationRequest(
             integrationArn: integrationArn
@@ -786,7 +786,7 @@ public struct Inspector2: AWSService {
     /// Deletes a code security scan configuration.
     @Sendable
     @inlinable
-    public func deleteCodeSecurityScanConfiguration(_ input: DeleteCodeSecurityScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCodeSecurityScanConfigurationResponse {
+    public func deleteCodeSecurityScanConfiguration(_ input: DeleteCodeSecurityScanConfigurationRequest, logger: Logger = .current) async throws -> DeleteCodeSecurityScanConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteCodeSecurityScanConfiguration", 
             path: "/codesecurity/scan-configuration/delete", 
@@ -804,7 +804,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func deleteCodeSecurityScanConfiguration(
         scanConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCodeSecurityScanConfigurationResponse {
         let input = DeleteCodeSecurityScanConfigurationRequest(
             scanConfigurationArn: scanConfigurationArn
@@ -815,7 +815,7 @@ public struct Inspector2: AWSService {
     /// Deletes a connector from your account.
     @Sendable
     @inlinable
-    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectorResponse {
+    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = .current) async throws -> DeleteConnectorResponse {
         try await self.client.execute(
             operation: "DeleteConnector", 
             path: "/connector/delete", 
@@ -833,7 +833,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func deleteConnector(
         connectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectorResponse {
         let input = DeleteConnectorRequest(
             connectorArn: connectorArn
@@ -844,7 +844,7 @@ public struct Inspector2: AWSService {
     /// Deletes a filter resource.
     @Sendable
     @inlinable
-    public func deleteFilter(_ input: DeleteFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFilterResponse {
+    public func deleteFilter(_ input: DeleteFilterRequest, logger: Logger = .current) async throws -> DeleteFilterResponse {
         try await self.client.execute(
             operation: "DeleteFilter", 
             path: "/filters/delete", 
@@ -862,7 +862,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func deleteFilter(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFilterResponse {
         let input = DeleteFilterRequest(
             arn: arn
@@ -873,7 +873,7 @@ public struct Inspector2: AWSService {
     /// Describe Amazon Inspector configuration settings for an Amazon Web Services organization.
     @Sendable
     @inlinable
-    public func describeOrganizationConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationConfigurationResponse {
+    public func describeOrganizationConfiguration(logger: Logger = .current) async throws -> DescribeOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationConfiguration", 
             path: "/organizationconfiguration/describe", 
@@ -886,7 +886,7 @@ public struct Inspector2: AWSService {
     /// Disables Amazon Inspector scans for one or more Amazon Web Services accounts. Disabling all scan types in an account disables the Amazon Inspector service.
     @Sendable
     @inlinable
-    public func disable(_ input: DisableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableResponse {
+    public func disable(_ input: DisableRequest, logger: Logger = .current) async throws -> DisableResponse {
         try await self.client.execute(
             operation: "Disable", 
             path: "/disable", 
@@ -906,7 +906,7 @@ public struct Inspector2: AWSService {
     public func disable(
         accountIds: [String]? = nil,
         resourceTypes: [ResourceScanType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableResponse {
         let input = DisableRequest(
             accountIds: accountIds, 
@@ -918,7 +918,7 @@ public struct Inspector2: AWSService {
     /// Disables the Amazon Inspector delegated administrator for your organization.
     @Sendable
     @inlinable
-    public func disableDelegatedAdminAccount(_ input: DisableDelegatedAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableDelegatedAdminAccountResponse {
+    public func disableDelegatedAdminAccount(_ input: DisableDelegatedAdminAccountRequest, logger: Logger = .current) async throws -> DisableDelegatedAdminAccountResponse {
         try await self.client.execute(
             operation: "DisableDelegatedAdminAccount", 
             path: "/delegatedadminaccounts/disable", 
@@ -936,7 +936,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func disableDelegatedAdminAccount(
         delegatedAdminAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableDelegatedAdminAccountResponse {
         let input = DisableDelegatedAdminAccountRequest(
             delegatedAdminAccountId: delegatedAdminAccountId
@@ -947,7 +947,7 @@ public struct Inspector2: AWSService {
     /// Disassociates a member account from an Amazon Inspector delegated administrator.
     @Sendable
     @inlinable
-    public func disassociateMember(_ input: DisassociateMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMemberResponse {
+    public func disassociateMember(_ input: DisassociateMemberRequest, logger: Logger = .current) async throws -> DisassociateMemberResponse {
         try await self.client.execute(
             operation: "DisassociateMember", 
             path: "/members/disassociate", 
@@ -965,7 +965,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func disassociateMember(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMemberResponse {
         let input = DisassociateMemberRequest(
             accountId: accountId
@@ -976,7 +976,7 @@ public struct Inspector2: AWSService {
     /// Enables Amazon Inspector scans for one or more Amazon Web Services accounts.
     @Sendable
     @inlinable
-    public func enable(_ input: EnableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableResponse {
+    public func enable(_ input: EnableRequest, logger: Logger = .current) async throws -> EnableResponse {
         try await self.client.execute(
             operation: "Enable", 
             path: "/enable", 
@@ -998,7 +998,7 @@ public struct Inspector2: AWSService {
         accountIds: [String]? = nil,
         clientToken: String? = EnableRequest.idempotencyToken(),
         resourceTypes: [ResourceScanType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableResponse {
         let input = EnableRequest(
             accountIds: accountIds, 
@@ -1011,7 +1011,7 @@ public struct Inspector2: AWSService {
     /// Enables the Amazon Inspector delegated administrator for your Organizations organization.
     @Sendable
     @inlinable
-    public func enableDelegatedAdminAccount(_ input: EnableDelegatedAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableDelegatedAdminAccountResponse {
+    public func enableDelegatedAdminAccount(_ input: EnableDelegatedAdminAccountRequest, logger: Logger = .current) async throws -> EnableDelegatedAdminAccountResponse {
         try await self.client.execute(
             operation: "EnableDelegatedAdminAccount", 
             path: "/delegatedadminaccounts/enable", 
@@ -1031,7 +1031,7 @@ public struct Inspector2: AWSService {
     public func enableDelegatedAdminAccount(
         clientToken: String? = EnableDelegatedAdminAccountRequest.idempotencyToken(),
         delegatedAdminAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableDelegatedAdminAccountResponse {
         let input = EnableDelegatedAdminAccountRequest(
             clientToken: clientToken, 
@@ -1043,7 +1043,7 @@ public struct Inspector2: AWSService {
     /// Retrieves a CIS scan report.
     @Sendable
     @inlinable
-    public func getCisScanReport(_ input: GetCisScanReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCisScanReportResponse {
+    public func getCisScanReport(_ input: GetCisScanReportRequest, logger: Logger = .current) async throws -> GetCisScanReportResponse {
         try await self.client.execute(
             operation: "GetCisScanReport", 
             path: "/cis/scan/report/get", 
@@ -1065,7 +1065,7 @@ public struct Inspector2: AWSService {
         reportFormat: CisReportFormat? = nil,
         scanArn: String,
         targetAccounts: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCisScanReportResponse {
         let input = GetCisScanReportRequest(
             reportFormat: reportFormat, 
@@ -1078,7 +1078,7 @@ public struct Inspector2: AWSService {
     /// Retrieves CIS scan result details.
     @Sendable
     @inlinable
-    public func getCisScanResultDetails(_ input: GetCisScanResultDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCisScanResultDetailsResponse {
+    public func getCisScanResultDetails(_ input: GetCisScanResultDetailsRequest, logger: Logger = .current) async throws -> GetCisScanResultDetailsResponse {
         try await self.client.execute(
             operation: "GetCisScanResultDetails", 
             path: "/cis/scan-result/details/get", 
@@ -1110,7 +1110,7 @@ public struct Inspector2: AWSService {
         sortBy: CisScanResultDetailsSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
         targetResourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCisScanResultDetailsResponse {
         let input = GetCisScanResultDetailsRequest(
             accountId: accountId, 
@@ -1128,7 +1128,7 @@ public struct Inspector2: AWSService {
     /// Returns a list of clusters and metadata associated with an image.
     @Sendable
     @inlinable
-    public func getClustersForImage(_ input: GetClustersForImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClustersForImageResponse {
+    public func getClustersForImage(_ input: GetClustersForImageRequest, logger: Logger = .current) async throws -> GetClustersForImageResponse {
         try await self.client.execute(
             operation: "GetClustersForImage", 
             path: "/cluster/get", 
@@ -1150,7 +1150,7 @@ public struct Inspector2: AWSService {
         filter: ClusterForImageFilterCriteria,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClustersForImageResponse {
         let input = GetClustersForImageRequest(
             filter: filter, 
@@ -1163,7 +1163,7 @@ public struct Inspector2: AWSService {
     /// Retrieves information about a code security integration.
     @Sendable
     @inlinable
-    public func getCodeSecurityIntegration(_ input: GetCodeSecurityIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCodeSecurityIntegrationResponse {
+    public func getCodeSecurityIntegration(_ input: GetCodeSecurityIntegrationRequest, logger: Logger = .current) async throws -> GetCodeSecurityIntegrationResponse {
         try await self.client.execute(
             operation: "GetCodeSecurityIntegration", 
             path: "/codesecurity/integration/get", 
@@ -1183,7 +1183,7 @@ public struct Inspector2: AWSService {
     public func getCodeSecurityIntegration(
         integrationArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCodeSecurityIntegrationResponse {
         let input = GetCodeSecurityIntegrationRequest(
             integrationArn: integrationArn, 
@@ -1195,7 +1195,7 @@ public struct Inspector2: AWSService {
     /// Retrieves information about a specific code security scan.
     @Sendable
     @inlinable
-    public func getCodeSecurityScan(_ input: GetCodeSecurityScanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCodeSecurityScanResponse {
+    public func getCodeSecurityScan(_ input: GetCodeSecurityScanRequest, logger: Logger = .current) async throws -> GetCodeSecurityScanResponse {
         try await self.client.execute(
             operation: "GetCodeSecurityScan", 
             path: "/codesecurity/scan/get", 
@@ -1215,7 +1215,7 @@ public struct Inspector2: AWSService {
     public func getCodeSecurityScan(
         resource: CodeSecurityResource,
         scanId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCodeSecurityScanResponse {
         let input = GetCodeSecurityScanRequest(
             resource: resource, 
@@ -1227,7 +1227,7 @@ public struct Inspector2: AWSService {
     /// Retrieves information about a code security scan configuration.
     @Sendable
     @inlinable
-    public func getCodeSecurityScanConfiguration(_ input: GetCodeSecurityScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCodeSecurityScanConfigurationResponse {
+    public func getCodeSecurityScanConfiguration(_ input: GetCodeSecurityScanConfigurationRequest, logger: Logger = .current) async throws -> GetCodeSecurityScanConfigurationResponse {
         try await self.client.execute(
             operation: "GetCodeSecurityScanConfiguration", 
             path: "/codesecurity/scan-configuration/get", 
@@ -1245,7 +1245,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func getCodeSecurityScanConfiguration(
         scanConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCodeSecurityScanConfigurationResponse {
         let input = GetCodeSecurityScanConfigurationRequest(
             scanConfigurationArn: scanConfigurationArn
@@ -1256,7 +1256,7 @@ public struct Inspector2: AWSService {
     /// Retrieves setting configurations for Amazon Inspector scans. If you specify an accountId, this operation returns the scan configuration for that member account. You must be the delegated administrator for the specified member account. If you do not specify an accountId, this operation returns your own scan configuration.
     @Sendable
     @inlinable
-    public func getConfiguration(_ input: GetConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationResponse {
+    public func getConfiguration(_ input: GetConfigurationRequest, logger: Logger = .current) async throws -> GetConfigurationResponse {
         try await self.client.execute(
             operation: "GetConfiguration", 
             path: "/configuration/get", 
@@ -1274,7 +1274,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func getConfiguration(
         accountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationResponse {
         let input = GetConfigurationRequest(
             accountId: accountId
@@ -1285,7 +1285,7 @@ public struct Inspector2: AWSService {
     /// Retrieves information about the Amazon Inspector delegated administrator for your organization.
     @Sendable
     @inlinable
-    public func getDelegatedAdminAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDelegatedAdminAccountResponse {
+    public func getDelegatedAdminAccount(logger: Logger = .current) async throws -> GetDelegatedAdminAccountResponse {
         try await self.client.execute(
             operation: "GetDelegatedAdminAccount", 
             path: "/delegatedadminaccounts/get", 
@@ -1298,7 +1298,7 @@ public struct Inspector2: AWSService {
     /// Retrieves the activation status of Amazon Inspector deep inspection and custom paths associated with your account.
     @Sendable
     @inlinable
-    public func getEc2DeepInspectionConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetEc2DeepInspectionConfigurationResponse {
+    public func getEc2DeepInspectionConfiguration(logger: Logger = .current) async throws -> GetEc2DeepInspectionConfigurationResponse {
         try await self.client.execute(
             operation: "GetEc2DeepInspectionConfiguration", 
             path: "/ec2deepinspectionconfiguration/get", 
@@ -1311,7 +1311,7 @@ public struct Inspector2: AWSService {
     /// Gets an encryption key.
     @Sendable
     @inlinable
-    public func getEncryptionKey(_ input: GetEncryptionKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEncryptionKeyResponse {
+    public func getEncryptionKey(_ input: GetEncryptionKeyRequest, logger: Logger = .current) async throws -> GetEncryptionKeyResponse {
         try await self.client.execute(
             operation: "GetEncryptionKey", 
             path: "/encryptionkey/get", 
@@ -1331,7 +1331,7 @@ public struct Inspector2: AWSService {
     public func getEncryptionKey(
         resourceType: ResourceType,
         scanType: ScanType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEncryptionKeyResponse {
         let input = GetEncryptionKeyRequest(
             resourceType: resourceType, 
@@ -1343,7 +1343,7 @@ public struct Inspector2: AWSService {
     /// Gets the status of a findings report.
     @Sendable
     @inlinable
-    public func getFindingsReportStatus(_ input: GetFindingsReportStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsReportStatusResponse {
+    public func getFindingsReportStatus(_ input: GetFindingsReportStatusRequest, logger: Logger = .current) async throws -> GetFindingsReportStatusResponse {
         try await self.client.execute(
             operation: "GetFindingsReportStatus", 
             path: "/reporting/status/get", 
@@ -1361,7 +1361,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func getFindingsReportStatus(
         reportId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingsReportStatusResponse {
         let input = GetFindingsReportStatusRequest(
             reportId: reportId
@@ -1372,7 +1372,7 @@ public struct Inspector2: AWSService {
     /// Gets member information for your organization.
     @Sendable
     @inlinable
-    public func getMember(_ input: GetMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMemberResponse {
+    public func getMember(_ input: GetMemberRequest, logger: Logger = .current) async throws -> GetMemberResponse {
         try await self.client.execute(
             operation: "GetMember", 
             path: "/members/get", 
@@ -1390,7 +1390,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func getMember(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMemberResponse {
         let input = GetMemberRequest(
             accountId: accountId
@@ -1401,7 +1401,7 @@ public struct Inspector2: AWSService {
     /// Gets details of a software bill of materials (SBOM) report.
     @Sendable
     @inlinable
-    public func getSbomExport(_ input: GetSbomExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSbomExportResponse {
+    public func getSbomExport(_ input: GetSbomExportRequest, logger: Logger = .current) async throws -> GetSbomExportResponse {
         try await self.client.execute(
             operation: "GetSbomExport", 
             path: "/sbomexport/get", 
@@ -1419,7 +1419,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func getSbomExport(
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSbomExportResponse {
         let input = GetSbomExportRequest(
             reportId: reportId
@@ -1430,7 +1430,7 @@ public struct Inspector2: AWSService {
     ///  Lists the permissions an account has to configure Amazon Inspector.  If the account is a member account or standalone account with resources managed by an Organizations policy, the operation returns fewer permissions.
     @Sendable
     @inlinable
-    public func listAccountPermissions(_ input: ListAccountPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountPermissionsResponse {
+    public func listAccountPermissions(_ input: ListAccountPermissionsRequest, logger: Logger = .current) async throws -> ListAccountPermissionsResponse {
         try await self.client.execute(
             operation: "ListAccountPermissions", 
             path: "/accountpermissions/list", 
@@ -1452,7 +1452,7 @@ public struct Inspector2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         service: Service? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountPermissionsResponse {
         let input = ListAccountPermissionsRequest(
             maxResults: maxResults, 
@@ -1465,7 +1465,7 @@ public struct Inspector2: AWSService {
     /// Lists CIS scan configurations.
     @Sendable
     @inlinable
-    public func listCisScanConfigurations(_ input: ListCisScanConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCisScanConfigurationsResponse {
+    public func listCisScanConfigurations(_ input: ListCisScanConfigurationsRequest, logger: Logger = .current) async throws -> ListCisScanConfigurationsResponse {
         try await self.client.execute(
             operation: "ListCisScanConfigurations", 
             path: "/cis/scan-configuration/list", 
@@ -1491,7 +1491,7 @@ public struct Inspector2: AWSService {
         nextToken: String? = nil,
         sortBy: CisScanConfigurationsSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCisScanConfigurationsResponse {
         let input = ListCisScanConfigurationsRequest(
             filterCriteria: filterCriteria, 
@@ -1506,7 +1506,7 @@ public struct Inspector2: AWSService {
     /// Lists scan results aggregated by checks.
     @Sendable
     @inlinable
-    public func listCisScanResultsAggregatedByChecks(_ input: ListCisScanResultsAggregatedByChecksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCisScanResultsAggregatedByChecksResponse {
+    public func listCisScanResultsAggregatedByChecks(_ input: ListCisScanResultsAggregatedByChecksRequest, logger: Logger = .current) async throws -> ListCisScanResultsAggregatedByChecksResponse {
         try await self.client.execute(
             operation: "ListCisScanResultsAggregatedByChecks", 
             path: "/cis/scan-result/check/list", 
@@ -1534,7 +1534,7 @@ public struct Inspector2: AWSService {
         scanArn: String,
         sortBy: CisScanResultsAggregatedByChecksSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCisScanResultsAggregatedByChecksResponse {
         let input = ListCisScanResultsAggregatedByChecksRequest(
             filterCriteria: filterCriteria, 
@@ -1550,7 +1550,7 @@ public struct Inspector2: AWSService {
     /// Lists scan results aggregated by a target resource.
     @Sendable
     @inlinable
-    public func listCisScanResultsAggregatedByTargetResource(_ input: ListCisScanResultsAggregatedByTargetResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCisScanResultsAggregatedByTargetResourceResponse {
+    public func listCisScanResultsAggregatedByTargetResource(_ input: ListCisScanResultsAggregatedByTargetResourceRequest, logger: Logger = .current) async throws -> ListCisScanResultsAggregatedByTargetResourceResponse {
         try await self.client.execute(
             operation: "ListCisScanResultsAggregatedByTargetResource", 
             path: "/cis/scan-result/resource/list", 
@@ -1578,7 +1578,7 @@ public struct Inspector2: AWSService {
         scanArn: String,
         sortBy: CisScanResultsAggregatedByTargetResourceSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCisScanResultsAggregatedByTargetResourceResponse {
         let input = ListCisScanResultsAggregatedByTargetResourceRequest(
             filterCriteria: filterCriteria, 
@@ -1594,7 +1594,7 @@ public struct Inspector2: AWSService {
     /// Returns a CIS scan list.
     @Sendable
     @inlinable
-    public func listCisScans(_ input: ListCisScansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCisScansResponse {
+    public func listCisScans(_ input: ListCisScansRequest, logger: Logger = .current) async throws -> ListCisScansResponse {
         try await self.client.execute(
             operation: "ListCisScans", 
             path: "/cis/scan/list", 
@@ -1622,7 +1622,7 @@ public struct Inspector2: AWSService {
         nextToken: String? = nil,
         sortBy: ListCisScansSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCisScansResponse {
         let input = ListCisScansRequest(
             detailLevel: detailLevel, 
@@ -1638,7 +1638,7 @@ public struct Inspector2: AWSService {
     /// Lists all code security integrations in your account.
     @Sendable
     @inlinable
-    public func listCodeSecurityIntegrations(_ input: ListCodeSecurityIntegrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeSecurityIntegrationsResponse {
+    public func listCodeSecurityIntegrations(_ input: ListCodeSecurityIntegrationsRequest, logger: Logger = .current) async throws -> ListCodeSecurityIntegrationsResponse {
         try await self.client.execute(
             operation: "ListCodeSecurityIntegrations", 
             path: "/codesecurity/integration/list", 
@@ -1658,7 +1658,7 @@ public struct Inspector2: AWSService {
     public func listCodeSecurityIntegrations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeSecurityIntegrationsResponse {
         let input = ListCodeSecurityIntegrationsRequest(
             maxResults: maxResults, 
@@ -1670,7 +1670,7 @@ public struct Inspector2: AWSService {
     /// Lists the associations between code repositories and Amazon Inspector code security scan configurations.
     @Sendable
     @inlinable
-    public func listCodeSecurityScanConfigurationAssociations(_ input: ListCodeSecurityScanConfigurationAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeSecurityScanConfigurationAssociationsResponse {
+    public func listCodeSecurityScanConfigurationAssociations(_ input: ListCodeSecurityScanConfigurationAssociationsRequest, logger: Logger = .current) async throws -> ListCodeSecurityScanConfigurationAssociationsResponse {
         try await self.client.execute(
             operation: "ListCodeSecurityScanConfigurationAssociations", 
             path: "/codesecurity/scan-configuration/associations/list", 
@@ -1692,7 +1692,7 @@ public struct Inspector2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         scanConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeSecurityScanConfigurationAssociationsResponse {
         let input = ListCodeSecurityScanConfigurationAssociationsRequest(
             maxResults: maxResults, 
@@ -1705,7 +1705,7 @@ public struct Inspector2: AWSService {
     /// Lists all code security scan configurations in your account.
     @Sendable
     @inlinable
-    public func listCodeSecurityScanConfigurations(_ input: ListCodeSecurityScanConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeSecurityScanConfigurationsResponse {
+    public func listCodeSecurityScanConfigurations(_ input: ListCodeSecurityScanConfigurationsRequest, logger: Logger = .current) async throws -> ListCodeSecurityScanConfigurationsResponse {
         try await self.client.execute(
             operation: "ListCodeSecurityScanConfigurations", 
             path: "/codesecurity/scan-configuration/list", 
@@ -1725,7 +1725,7 @@ public struct Inspector2: AWSService {
     public func listCodeSecurityScanConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeSecurityScanConfigurationsResponse {
         let input = ListCodeSecurityScanConfigurationsRequest(
             maxResults: maxResults, 
@@ -1737,7 +1737,7 @@ public struct Inspector2: AWSService {
     /// Lists scan configurations for Amazon Web Services Config connectors. Results are paginated. Use the nextToken parameter to retrieve the next page of results.
     @Sendable
     @inlinable
-    public func listConnectorScanConfigurations(_ input: ListConnectorScanConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorScanConfigurationsResponse {
+    public func listConnectorScanConfigurations(_ input: ListConnectorScanConfigurationsRequest, logger: Logger = .current) async throws -> ListConnectorScanConfigurationsResponse {
         try await self.client.execute(
             operation: "ListConnectorScanConfigurations", 
             path: "/connectorscanconfigurations/list", 
@@ -1759,7 +1759,7 @@ public struct Inspector2: AWSService {
         awsConfigConnectorArns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorScanConfigurationsResponse {
         let input = ListConnectorScanConfigurationsRequest(
             awsConfigConnectorArns: awsConfigConnectorArns, 
@@ -1772,7 +1772,7 @@ public struct Inspector2: AWSService {
     /// Lists connectors in your account. Results are paginated. Use the nextToken parameter to retrieve the next page of results.
     @Sendable
     @inlinable
-    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsResponse {
+    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = .current) async throws -> ListConnectorsResponse {
         try await self.client.execute(
             operation: "ListConnectors", 
             path: "/connector/list", 
@@ -1794,7 +1794,7 @@ public struct Inspector2: AWSService {
         filterCriteria: ConnectorFilterCriteria? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsResponse {
         let input = ListConnectorsRequest(
             filterCriteria: filterCriteria, 
@@ -1807,7 +1807,7 @@ public struct Inspector2: AWSService {
     /// Lists coverage details for your environment.
     @Sendable
     @inlinable
-    public func listCoverage(_ input: ListCoverageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoverageResponse {
+    public func listCoverage(_ input: ListCoverageRequest, logger: Logger = .current) async throws -> ListCoverageResponse {
         try await self.client.execute(
             operation: "ListCoverage", 
             path: "/coverage/list", 
@@ -1829,7 +1829,7 @@ public struct Inspector2: AWSService {
         filterCriteria: CoverageFilterCriteria? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCoverageResponse {
         let input = ListCoverageRequest(
             filterCriteria: filterCriteria, 
@@ -1842,7 +1842,7 @@ public struct Inspector2: AWSService {
     /// Lists Amazon Inspector coverage statistics for your environment.
     @Sendable
     @inlinable
-    public func listCoverageStatistics(_ input: ListCoverageStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoverageStatisticsResponse {
+    public func listCoverageStatistics(_ input: ListCoverageStatisticsRequest, logger: Logger = .current) async throws -> ListCoverageStatisticsResponse {
         try await self.client.execute(
             operation: "ListCoverageStatistics", 
             path: "/coverage/statistics/list", 
@@ -1864,7 +1864,7 @@ public struct Inspector2: AWSService {
         filterCriteria: CoverageFilterCriteria? = nil,
         groupBy: GroupKey? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCoverageStatisticsResponse {
         let input = ListCoverageStatisticsRequest(
             filterCriteria: filterCriteria, 
@@ -1877,7 +1877,7 @@ public struct Inspector2: AWSService {
     /// Lists information about the Amazon Inspector delegated administrator of your organization.
     @Sendable
     @inlinable
-    public func listDelegatedAdminAccounts(_ input: ListDelegatedAdminAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDelegatedAdminAccountsResponse {
+    public func listDelegatedAdminAccounts(_ input: ListDelegatedAdminAccountsRequest, logger: Logger = .current) async throws -> ListDelegatedAdminAccountsResponse {
         try await self.client.execute(
             operation: "ListDelegatedAdminAccounts", 
             path: "/delegatedadminaccounts/list", 
@@ -1897,7 +1897,7 @@ public struct Inspector2: AWSService {
     public func listDelegatedAdminAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDelegatedAdminAccountsResponse {
         let input = ListDelegatedAdminAccountsRequest(
             maxResults: maxResults, 
@@ -1909,7 +1909,7 @@ public struct Inspector2: AWSService {
     /// Lists the filters associated with your account.
     @Sendable
     @inlinable
-    public func listFilters(_ input: ListFiltersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFiltersResponse {
+    public func listFilters(_ input: ListFiltersRequest, logger: Logger = .current) async throws -> ListFiltersResponse {
         try await self.client.execute(
             operation: "ListFilters", 
             path: "/filters/list", 
@@ -1933,7 +1933,7 @@ public struct Inspector2: AWSService {
         arns: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFiltersResponse {
         let input = ListFiltersRequest(
             action: action, 
@@ -1947,7 +1947,7 @@ public struct Inspector2: AWSService {
     /// Lists aggregated finding data for your environment based on specific criteria.
     @Sendable
     @inlinable
-    public func listFindingAggregations(_ input: ListFindingAggregationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFindingAggregationsResponse {
+    public func listFindingAggregations(_ input: ListFindingAggregationsRequest, logger: Logger = .current) async throws -> ListFindingAggregationsResponse {
         try await self.client.execute(
             operation: "ListFindingAggregations", 
             path: "/findings/aggregation/list", 
@@ -1973,7 +1973,7 @@ public struct Inspector2: AWSService {
         aggregationType: AggregationType,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFindingAggregationsResponse {
         let input = ListFindingAggregationsRequest(
             accountIds: accountIds, 
@@ -1988,7 +1988,7 @@ public struct Inspector2: AWSService {
     /// Lists findings for your environment.
     @Sendable
     @inlinable
-    public func listFindings(_ input: ListFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFindingsResponse {
+    public func listFindings(_ input: ListFindingsRequest, logger: Logger = .current) async throws -> ListFindingsResponse {
         try await self.client.execute(
             operation: "ListFindings", 
             path: "/findings/list", 
@@ -2012,7 +2012,7 @@ public struct Inspector2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFindingsResponse {
         let input = ListFindingsRequest(
             filterCriteria: filterCriteria, 
@@ -2026,7 +2026,7 @@ public struct Inspector2: AWSService {
     /// List members associated with the Amazon Inspector delegated administrator for your organization.
     @Sendable
     @inlinable
-    public func listMembers(_ input: ListMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembersResponse {
+    public func listMembers(_ input: ListMembersRequest, logger: Logger = .current) async throws -> ListMembersResponse {
         try await self.client.execute(
             operation: "ListMembers", 
             path: "/members/list", 
@@ -2048,7 +2048,7 @@ public struct Inspector2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         onlyAssociated: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembersResponse {
         let input = ListMembersRequest(
             maxResults: maxResults, 
@@ -2061,7 +2061,7 @@ public struct Inspector2: AWSService {
     /// Lists all tags attached to a given resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -2079,7 +2079,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2090,7 +2090,7 @@ public struct Inspector2: AWSService {
     /// Lists the Amazon Inspector usage totals over the last 30 days.
     @Sendable
     @inlinable
-    public func listUsageTotals(_ input: ListUsageTotalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsageTotalsResponse {
+    public func listUsageTotals(_ input: ListUsageTotalsRequest, logger: Logger = .current) async throws -> ListUsageTotalsResponse {
         try await self.client.execute(
             operation: "ListUsageTotals", 
             path: "/usage/list", 
@@ -2112,7 +2112,7 @@ public struct Inspector2: AWSService {
         accountIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsageTotalsResponse {
         let input = ListUsageTotalsRequest(
             accountIds: accountIds, 
@@ -2125,7 +2125,7 @@ public struct Inspector2: AWSService {
     /// Resets an encryption key. After the key is reset your resources will be encrypted by an Amazon Web Services owned key.
     @Sendable
     @inlinable
-    public func resetEncryptionKey(_ input: ResetEncryptionKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetEncryptionKeyResponse {
+    public func resetEncryptionKey(_ input: ResetEncryptionKeyRequest, logger: Logger = .current) async throws -> ResetEncryptionKeyResponse {
         try await self.client.execute(
             operation: "ResetEncryptionKey", 
             path: "/encryptionkey/reset", 
@@ -2145,7 +2145,7 @@ public struct Inspector2: AWSService {
     public func resetEncryptionKey(
         resourceType: ResourceType,
         scanType: ScanType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetEncryptionKeyResponse {
         let input = ResetEncryptionKeyRequest(
             resourceType: resourceType, 
@@ -2157,7 +2157,7 @@ public struct Inspector2: AWSService {
     /// Lists Amazon Inspector coverage details for a specific vulnerability.
     @Sendable
     @inlinable
-    public func searchVulnerabilities(_ input: SearchVulnerabilitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchVulnerabilitiesResponse {
+    public func searchVulnerabilities(_ input: SearchVulnerabilitiesRequest, logger: Logger = .current) async throws -> SearchVulnerabilitiesResponse {
         try await self.client.execute(
             operation: "SearchVulnerabilities", 
             path: "/vulnerabilities/search", 
@@ -2177,7 +2177,7 @@ public struct Inspector2: AWSService {
     public func searchVulnerabilities(
         filterCriteria: SearchVulnerabilitiesFilterCriteria,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchVulnerabilitiesResponse {
         let input = SearchVulnerabilitiesRequest(
             filterCriteria: filterCriteria, 
@@ -2189,7 +2189,7 @@ public struct Inspector2: AWSService {
     ///  Sends a CIS session health. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service.
     @Sendable
     @inlinable
-    public func sendCisSessionHealth(_ input: SendCisSessionHealthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendCisSessionHealthResponse {
+    public func sendCisSessionHealth(_ input: SendCisSessionHealthRequest, logger: Logger = .current) async throws -> SendCisSessionHealthResponse {
         try await self.client.execute(
             operation: "SendCisSessionHealth", 
             path: "/cissession/health/send", 
@@ -2209,7 +2209,7 @@ public struct Inspector2: AWSService {
     public func sendCisSessionHealth(
         scanJobId: String,
         sessionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendCisSessionHealthResponse {
         let input = SendCisSessionHealthRequest(
             scanJobId: scanJobId, 
@@ -2221,7 +2221,7 @@ public struct Inspector2: AWSService {
     ///  Sends a CIS session telemetry. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service.
     @Sendable
     @inlinable
-    public func sendCisSessionTelemetry(_ input: SendCisSessionTelemetryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendCisSessionTelemetryResponse {
+    public func sendCisSessionTelemetry(_ input: SendCisSessionTelemetryRequest, logger: Logger = .current) async throws -> SendCisSessionTelemetryResponse {
         try await self.client.execute(
             operation: "SendCisSessionTelemetry", 
             path: "/cissession/telemetry/send", 
@@ -2243,7 +2243,7 @@ public struct Inspector2: AWSService {
         messages: [CisSessionMessage],
         scanJobId: String,
         sessionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendCisSessionTelemetryResponse {
         let input = SendCisSessionTelemetryRequest(
             messages: messages, 
@@ -2256,7 +2256,7 @@ public struct Inspector2: AWSService {
     ///  Starts a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service.
     @Sendable
     @inlinable
-    public func startCisSession(_ input: StartCisSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCisSessionResponse {
+    public func startCisSession(_ input: StartCisSessionRequest, logger: Logger = .current) async throws -> StartCisSessionResponse {
         try await self.client.execute(
             operation: "StartCisSession", 
             path: "/cissession/start", 
@@ -2276,7 +2276,7 @@ public struct Inspector2: AWSService {
     public func startCisSession(
         message: StartCisSessionMessage,
         scanJobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCisSessionResponse {
         let input = StartCisSessionRequest(
             message: message, 
@@ -2288,7 +2288,7 @@ public struct Inspector2: AWSService {
     /// Initiates a code security scan on a specified repository.
     @Sendable
     @inlinable
-    public func startCodeSecurityScan(_ input: StartCodeSecurityScanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCodeSecurityScanResponse {
+    public func startCodeSecurityScan(_ input: StartCodeSecurityScanRequest, logger: Logger = .current) async throws -> StartCodeSecurityScanResponse {
         try await self.client.execute(
             operation: "StartCodeSecurityScan", 
             path: "/codesecurity/scan/start", 
@@ -2308,7 +2308,7 @@ public struct Inspector2: AWSService {
     public func startCodeSecurityScan(
         clientToken: String? = StartCodeSecurityScanRequest.idempotencyToken(),
         resource: CodeSecurityResource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCodeSecurityScanResponse {
         let input = StartCodeSecurityScanRequest(
             clientToken: clientToken, 
@@ -2320,7 +2320,7 @@ public struct Inspector2: AWSService {
     ///  Stops a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to stop a CIS scan session for the scan ID supplied by the service.
     @Sendable
     @inlinable
-    public func stopCisSession(_ input: StopCisSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopCisSessionResponse {
+    public func stopCisSession(_ input: StopCisSessionRequest, logger: Logger = .current) async throws -> StopCisSessionResponse {
         try await self.client.execute(
             operation: "StopCisSession", 
             path: "/cissession/stop", 
@@ -2342,7 +2342,7 @@ public struct Inspector2: AWSService {
         message: StopCisSessionMessage,
         scanJobId: String,
         sessionToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopCisSessionResponse {
         let input = StopCisSessionRequest(
             message: message, 
@@ -2355,7 +2355,7 @@ public struct Inspector2: AWSService {
     /// Adds tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -2375,7 +2375,7 @@ public struct Inspector2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2387,7 +2387,7 @@ public struct Inspector2: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -2407,7 +2407,7 @@ public struct Inspector2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2419,7 +2419,7 @@ public struct Inspector2: AWSService {
     /// Updates a CIS scan configuration.
     @Sendable
     @inlinable
-    public func updateCisScanConfiguration(_ input: UpdateCisScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCisScanConfigurationResponse {
+    public func updateCisScanConfiguration(_ input: UpdateCisScanConfigurationRequest, logger: Logger = .current) async throws -> UpdateCisScanConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateCisScanConfiguration", 
             path: "/cis/scan-configuration/update", 
@@ -2445,7 +2445,7 @@ public struct Inspector2: AWSService {
         schedule: Schedule? = nil,
         securityLevel: CisSecurityLevel? = nil,
         targets: UpdateCisTargets? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCisScanConfigurationResponse {
         let input = UpdateCisScanConfigurationRequest(
             scanConfigurationArn: scanConfigurationArn, 
@@ -2460,7 +2460,7 @@ public struct Inspector2: AWSService {
     /// Updates an existing code security integration. After calling the CreateCodeSecurityIntegration operation, you complete authentication and authorization with your provider. Next you call the UpdateCodeSecurityIntegration operation to provide the details to complete the integration setup
     @Sendable
     @inlinable
-    public func updateCodeSecurityIntegration(_ input: UpdateCodeSecurityIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCodeSecurityIntegrationResponse {
+    public func updateCodeSecurityIntegration(_ input: UpdateCodeSecurityIntegrationRequest, logger: Logger = .current) async throws -> UpdateCodeSecurityIntegrationResponse {
         try await self.client.execute(
             operation: "UpdateCodeSecurityIntegration", 
             path: "/codesecurity/integration/update", 
@@ -2480,7 +2480,7 @@ public struct Inspector2: AWSService {
     public func updateCodeSecurityIntegration(
         details: UpdateIntegrationDetails,
         integrationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCodeSecurityIntegrationResponse {
         let input = UpdateCodeSecurityIntegrationRequest(
             details: details, 
@@ -2492,7 +2492,7 @@ public struct Inspector2: AWSService {
     /// Updates an existing code security scan configuration.
     @Sendable
     @inlinable
-    public func updateCodeSecurityScanConfiguration(_ input: UpdateCodeSecurityScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCodeSecurityScanConfigurationResponse {
+    public func updateCodeSecurityScanConfiguration(_ input: UpdateCodeSecurityScanConfigurationRequest, logger: Logger = .current) async throws -> UpdateCodeSecurityScanConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateCodeSecurityScanConfiguration", 
             path: "/codesecurity/scan-configuration/update", 
@@ -2512,7 +2512,7 @@ public struct Inspector2: AWSService {
     public func updateCodeSecurityScanConfiguration(
         configuration: CodeSecurityScanConfiguration,
         scanConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCodeSecurityScanConfigurationResponse {
         let input = UpdateCodeSecurityScanConfigurationRequest(
             configuration: configuration, 
@@ -2524,7 +2524,7 @@ public struct Inspector2: AWSService {
     /// Updates the scan configuration for your Amazon Inspector account. If you don't specify an accountId, this operation updates the delegated administrator's configuration and propagates it to member accounts that have not been individually configured. If you specify an accountId, this operation updates that member account's configuration. Only the delegated administrator can specify an accountId; member accounts cannot call this operation.
     @Sendable
     @inlinable
-    public func updateConfiguration(_ input: UpdateConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationResponse {
+    public func updateConfiguration(_ input: UpdateConfigurationRequest, logger: Logger = .current) async throws -> UpdateConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateConfiguration", 
             path: "/configuration/update", 
@@ -2548,7 +2548,7 @@ public struct Inspector2: AWSService {
         ec2Configuration: Ec2Configuration? = nil,
         ecrConfiguration: EcrConfiguration? = nil,
         updateConfigurationInheritance: UpdateConfigurationInheritance? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationResponse {
         let input = UpdateConfigurationRequest(
             accountId: accountId, 
@@ -2562,7 +2562,7 @@ public struct Inspector2: AWSService {
     /// Updates the description or provider-specific configuration details of an existing connector.
     @Sendable
     @inlinable
-    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorResponse {
+    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = .current) async throws -> UpdateConnectorResponse {
         try await self.client.execute(
             operation: "UpdateConnector", 
             path: "/connector/update", 
@@ -2584,7 +2584,7 @@ public struct Inspector2: AWSService {
         connectorArn: String,
         description: String? = nil,
         providerDetail: ProviderDetailUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectorResponse {
         let input = UpdateConnectorRequest(
             connectorArn: connectorArn, 
@@ -2597,7 +2597,7 @@ public struct Inspector2: AWSService {
     /// Updates scan configuration settings for resources associated with an Amazon Web Services Config connector.
     @Sendable
     @inlinable
-    public func updateConnectorScanConfiguration(_ input: UpdateConnectorScanConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorScanConfigurationResponse {
+    public func updateConnectorScanConfiguration(_ input: UpdateConnectorScanConfigurationRequest, logger: Logger = .current) async throws -> UpdateConnectorScanConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateConnectorScanConfiguration", 
             path: "/connectorscanconfiguration/update", 
@@ -2617,7 +2617,7 @@ public struct Inspector2: AWSService {
     public func updateConnectorScanConfiguration(
         awsConfigConnectorArn: String,
         scanConfiguration: ConnectorScanConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectorScanConfigurationResponse {
         let input = UpdateConnectorScanConfigurationRequest(
             awsConfigConnectorArn: awsConfigConnectorArn, 
@@ -2629,7 +2629,7 @@ public struct Inspector2: AWSService {
     /// Activates, deactivates Amazon Inspector deep inspection, or updates custom paths for your account.
     @Sendable
     @inlinable
-    public func updateEc2DeepInspectionConfiguration(_ input: UpdateEc2DeepInspectionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEc2DeepInspectionConfigurationResponse {
+    public func updateEc2DeepInspectionConfiguration(_ input: UpdateEc2DeepInspectionConfigurationRequest, logger: Logger = .current) async throws -> UpdateEc2DeepInspectionConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateEc2DeepInspectionConfiguration", 
             path: "/ec2deepinspectionconfiguration/update", 
@@ -2649,7 +2649,7 @@ public struct Inspector2: AWSService {
     public func updateEc2DeepInspectionConfiguration(
         activateDeepInspection: Bool? = nil,
         packagePaths: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEc2DeepInspectionConfigurationResponse {
         let input = UpdateEc2DeepInspectionConfigurationRequest(
             activateDeepInspection: activateDeepInspection, 
@@ -2661,7 +2661,7 @@ public struct Inspector2: AWSService {
     /// Updates an encryption key. A ResourceNotFoundException means that an Amazon Web Services owned key is being used for encryption.
     @Sendable
     @inlinable
-    public func updateEncryptionKey(_ input: UpdateEncryptionKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEncryptionKeyResponse {
+    public func updateEncryptionKey(_ input: UpdateEncryptionKeyRequest, logger: Logger = .current) async throws -> UpdateEncryptionKeyResponse {
         try await self.client.execute(
             operation: "UpdateEncryptionKey", 
             path: "/encryptionkey/update", 
@@ -2683,7 +2683,7 @@ public struct Inspector2: AWSService {
         kmsKeyId: String,
         resourceType: ResourceType,
         scanType: ScanType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEncryptionKeyResponse {
         let input = UpdateEncryptionKeyRequest(
             kmsKeyId: kmsKeyId, 
@@ -2696,7 +2696,7 @@ public struct Inspector2: AWSService {
     /// Specifies the action that is to be applied to the findings that match the filter.
     @Sendable
     @inlinable
-    public func updateFilter(_ input: UpdateFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFilterResponse {
+    public func updateFilter(_ input: UpdateFilterRequest, logger: Logger = .current) async throws -> UpdateFilterResponse {
         try await self.client.execute(
             operation: "UpdateFilter", 
             path: "/filters/update", 
@@ -2724,7 +2724,7 @@ public struct Inspector2: AWSService {
         filterCriteria: FilterCriteria? = nil,
         name: String? = nil,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFilterResponse {
         let input = UpdateFilterRequest(
             action: action, 
@@ -2740,7 +2740,7 @@ public struct Inspector2: AWSService {
     /// Updates the Amazon Inspector deep inspection custom paths for your organization. You must be an Amazon Inspector delegated administrator to use this API.
     @Sendable
     @inlinable
-    public func updateOrgEc2DeepInspectionConfiguration(_ input: UpdateOrgEc2DeepInspectionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOrgEc2DeepInspectionConfigurationResponse {
+    public func updateOrgEc2DeepInspectionConfiguration(_ input: UpdateOrgEc2DeepInspectionConfigurationRequest, logger: Logger = .current) async throws -> UpdateOrgEc2DeepInspectionConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateOrgEc2DeepInspectionConfiguration", 
             path: "/ec2deepinspectionconfiguration/org/update", 
@@ -2758,7 +2758,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func updateOrgEc2DeepInspectionConfiguration(
         orgPackagePaths: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOrgEc2DeepInspectionConfigurationResponse {
         let input = UpdateOrgEc2DeepInspectionConfigurationRequest(
             orgPackagePaths: orgPackagePaths
@@ -2769,7 +2769,7 @@ public struct Inspector2: AWSService {
     /// Updates the configurations for your Amazon Inspector organization.
     @Sendable
     @inlinable
-    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOrganizationConfigurationResponse {
+    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = .current) async throws -> UpdateOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateOrganizationConfiguration", 
             path: "/organizationconfiguration/update", 
@@ -2787,7 +2787,7 @@ public struct Inspector2: AWSService {
     @inlinable
     public func updateOrganizationConfiguration(
         autoEnable: AutoEnable,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOrganizationConfigurationResponse {
         let input = UpdateOrganizationConfigurationRequest(
             autoEnable: autoEnable
@@ -2817,7 +2817,7 @@ extension Inspector2 {
     @inlinable
     public func getCisScanResultDetailsPaginator(
         _ input: GetCisScanResultDetailsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCisScanResultDetailsRequest, GetCisScanResultDetailsResponse> {
         return .init(
             input: input,
@@ -2847,7 +2847,7 @@ extension Inspector2 {
         sortBy: CisScanResultDetailsSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
         targetResourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCisScanResultDetailsRequest, GetCisScanResultDetailsResponse> {
         let input = GetCisScanResultDetailsRequest(
             accountId: accountId, 
@@ -2869,7 +2869,7 @@ extension Inspector2 {
     @inlinable
     public func getClustersForImagePaginator(
         _ input: GetClustersForImageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetClustersForImageRequest, GetClustersForImageResponse> {
         return .init(
             input: input,
@@ -2889,7 +2889,7 @@ extension Inspector2 {
     public func getClustersForImagePaginator(
         filter: ClusterForImageFilterCriteria,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetClustersForImageRequest, GetClustersForImageResponse> {
         let input = GetClustersForImageRequest(
             filter: filter, 
@@ -2906,7 +2906,7 @@ extension Inspector2 {
     @inlinable
     public func listAccountPermissionsPaginator(
         _ input: ListAccountPermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountPermissionsRequest, ListAccountPermissionsResponse> {
         return .init(
             input: input,
@@ -2926,7 +2926,7 @@ extension Inspector2 {
     public func listAccountPermissionsPaginator(
         maxResults: Int? = nil,
         service: Service? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountPermissionsRequest, ListAccountPermissionsResponse> {
         let input = ListAccountPermissionsRequest(
             maxResults: maxResults, 
@@ -2943,7 +2943,7 @@ extension Inspector2 {
     @inlinable
     public func listCisScanConfigurationsPaginator(
         _ input: ListCisScanConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCisScanConfigurationsRequest, ListCisScanConfigurationsResponse> {
         return .init(
             input: input,
@@ -2967,7 +2967,7 @@ extension Inspector2 {
         maxResults: Int? = nil,
         sortBy: CisScanConfigurationsSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCisScanConfigurationsRequest, ListCisScanConfigurationsResponse> {
         let input = ListCisScanConfigurationsRequest(
             filterCriteria: filterCriteria, 
@@ -2986,7 +2986,7 @@ extension Inspector2 {
     @inlinable
     public func listCisScanResultsAggregatedByChecksPaginator(
         _ input: ListCisScanResultsAggregatedByChecksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCisScanResultsAggregatedByChecksRequest, ListCisScanResultsAggregatedByChecksResponse> {
         return .init(
             input: input,
@@ -3012,7 +3012,7 @@ extension Inspector2 {
         scanArn: String,
         sortBy: CisScanResultsAggregatedByChecksSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCisScanResultsAggregatedByChecksRequest, ListCisScanResultsAggregatedByChecksResponse> {
         let input = ListCisScanResultsAggregatedByChecksRequest(
             filterCriteria: filterCriteria, 
@@ -3032,7 +3032,7 @@ extension Inspector2 {
     @inlinable
     public func listCisScanResultsAggregatedByTargetResourcePaginator(
         _ input: ListCisScanResultsAggregatedByTargetResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCisScanResultsAggregatedByTargetResourceRequest, ListCisScanResultsAggregatedByTargetResourceResponse> {
         return .init(
             input: input,
@@ -3058,7 +3058,7 @@ extension Inspector2 {
         scanArn: String,
         sortBy: CisScanResultsAggregatedByTargetResourceSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCisScanResultsAggregatedByTargetResourceRequest, ListCisScanResultsAggregatedByTargetResourceResponse> {
         let input = ListCisScanResultsAggregatedByTargetResourceRequest(
             filterCriteria: filterCriteria, 
@@ -3078,7 +3078,7 @@ extension Inspector2 {
     @inlinable
     public func listCisScansPaginator(
         _ input: ListCisScansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCisScansRequest, ListCisScansResponse> {
         return .init(
             input: input,
@@ -3104,7 +3104,7 @@ extension Inspector2 {
         maxResults: Int? = nil,
         sortBy: ListCisScansSortBy? = nil,
         sortOrder: CisSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCisScansRequest, ListCisScansResponse> {
         let input = ListCisScansRequest(
             detailLevel: detailLevel, 
@@ -3124,7 +3124,7 @@ extension Inspector2 {
     @inlinable
     public func listConnectorScanConfigurationsPaginator(
         _ input: ListConnectorScanConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorScanConfigurationsRequest, ListConnectorScanConfigurationsResponse> {
         return .init(
             input: input,
@@ -3144,7 +3144,7 @@ extension Inspector2 {
     public func listConnectorScanConfigurationsPaginator(
         awsConfigConnectorArns: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorScanConfigurationsRequest, ListConnectorScanConfigurationsResponse> {
         let input = ListConnectorScanConfigurationsRequest(
             awsConfigConnectorArns: awsConfigConnectorArns, 
@@ -3161,7 +3161,7 @@ extension Inspector2 {
     @inlinable
     public func listConnectorsPaginator(
         _ input: ListConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         return .init(
             input: input,
@@ -3181,7 +3181,7 @@ extension Inspector2 {
     public func listConnectorsPaginator(
         filterCriteria: ConnectorFilterCriteria? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         let input = ListConnectorsRequest(
             filterCriteria: filterCriteria, 
@@ -3198,7 +3198,7 @@ extension Inspector2 {
     @inlinable
     public func listCoveragePaginator(
         _ input: ListCoverageRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCoverageRequest, ListCoverageResponse> {
         return .init(
             input: input,
@@ -3218,7 +3218,7 @@ extension Inspector2 {
     public func listCoveragePaginator(
         filterCriteria: CoverageFilterCriteria? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCoverageRequest, ListCoverageResponse> {
         let input = ListCoverageRequest(
             filterCriteria: filterCriteria, 
@@ -3235,7 +3235,7 @@ extension Inspector2 {
     @inlinable
     public func listCoverageStatisticsPaginator(
         _ input: ListCoverageStatisticsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCoverageStatisticsRequest, ListCoverageStatisticsResponse> {
         return .init(
             input: input,
@@ -3255,7 +3255,7 @@ extension Inspector2 {
     public func listCoverageStatisticsPaginator(
         filterCriteria: CoverageFilterCriteria? = nil,
         groupBy: GroupKey? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCoverageStatisticsRequest, ListCoverageStatisticsResponse> {
         let input = ListCoverageStatisticsRequest(
             filterCriteria: filterCriteria, 
@@ -3272,7 +3272,7 @@ extension Inspector2 {
     @inlinable
     public func listDelegatedAdminAccountsPaginator(
         _ input: ListDelegatedAdminAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDelegatedAdminAccountsRequest, ListDelegatedAdminAccountsResponse> {
         return .init(
             input: input,
@@ -3290,7 +3290,7 @@ extension Inspector2 {
     @inlinable
     public func listDelegatedAdminAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDelegatedAdminAccountsRequest, ListDelegatedAdminAccountsResponse> {
         let input = ListDelegatedAdminAccountsRequest(
             maxResults: maxResults
@@ -3306,7 +3306,7 @@ extension Inspector2 {
     @inlinable
     public func listFiltersPaginator(
         _ input: ListFiltersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFiltersRequest, ListFiltersResponse> {
         return .init(
             input: input,
@@ -3328,7 +3328,7 @@ extension Inspector2 {
         action: FilterAction? = nil,
         arns: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFiltersRequest, ListFiltersResponse> {
         let input = ListFiltersRequest(
             action: action, 
@@ -3346,7 +3346,7 @@ extension Inspector2 {
     @inlinable
     public func listFindingAggregationsPaginator(
         _ input: ListFindingAggregationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFindingAggregationsRequest, ListFindingAggregationsResponse> {
         return .init(
             input: input,
@@ -3370,7 +3370,7 @@ extension Inspector2 {
         aggregationRequest: AggregationRequest? = nil,
         aggregationType: AggregationType,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFindingAggregationsRequest, ListFindingAggregationsResponse> {
         let input = ListFindingAggregationsRequest(
             accountIds: accountIds, 
@@ -3389,7 +3389,7 @@ extension Inspector2 {
     @inlinable
     public func listFindingsPaginator(
         _ input: ListFindingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFindingsRequest, ListFindingsResponse> {
         return .init(
             input: input,
@@ -3411,7 +3411,7 @@ extension Inspector2 {
         filterCriteria: FilterCriteria? = nil,
         maxResults: Int? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFindingsRequest, ListFindingsResponse> {
         let input = ListFindingsRequest(
             filterCriteria: filterCriteria, 
@@ -3429,7 +3429,7 @@ extension Inspector2 {
     @inlinable
     public func listMembersPaginator(
         _ input: ListMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         return .init(
             input: input,
@@ -3449,7 +3449,7 @@ extension Inspector2 {
     public func listMembersPaginator(
         maxResults: Int? = nil,
         onlyAssociated: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         let input = ListMembersRequest(
             maxResults: maxResults, 
@@ -3466,7 +3466,7 @@ extension Inspector2 {
     @inlinable
     public func listUsageTotalsPaginator(
         _ input: ListUsageTotalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsageTotalsRequest, ListUsageTotalsResponse> {
         return .init(
             input: input,
@@ -3486,7 +3486,7 @@ extension Inspector2 {
     public func listUsageTotalsPaginator(
         accountIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsageTotalsRequest, ListUsageTotalsResponse> {
         let input = ListUsageTotalsRequest(
             accountIds: accountIds, 
@@ -3503,7 +3503,7 @@ extension Inspector2 {
     @inlinable
     public func searchVulnerabilitiesPaginator(
         _ input: SearchVulnerabilitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchVulnerabilitiesRequest, SearchVulnerabilitiesResponse> {
         return .init(
             input: input,
@@ -3521,7 +3521,7 @@ extension Inspector2 {
     @inlinable
     public func searchVulnerabilitiesPaginator(
         filterCriteria: SearchVulnerabilitiesFilterCriteria,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchVulnerabilitiesRequest, SearchVulnerabilitiesResponse> {
         let input = SearchVulnerabilitiesRequest(
             filterCriteria: filterCriteria
@@ -3759,7 +3759,7 @@ extension Inspector2 {
     public func waitUntilConnectorConnected(
         _ input: ListConnectorsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<ListConnectorsRequest, _>(
             acceptors: [
@@ -3785,7 +3785,7 @@ extension Inspector2 {
         filterCriteria: ConnectorFilterCriteria? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ListConnectorsRequest(
             filterCriteria: filterCriteria, 
@@ -3804,7 +3804,7 @@ extension Inspector2 {
     public func waitUntilConnectorDeleted(
         _ input: ListConnectorsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<ListConnectorsRequest, _>(
             acceptors: [
@@ -3829,7 +3829,7 @@ extension Inspector2 {
         filterCriteria: ConnectorFilterCriteria? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ListConnectorsRequest(
             filterCriteria: filterCriteria, 
@@ -3848,7 +3848,7 @@ extension Inspector2 {
     public func waitUntilConnectorEnabled(
         _ input: ListConnectorsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<ListConnectorsRequest, _>(
             acceptors: [
@@ -3874,7 +3874,7 @@ extension Inspector2 {
         filterCriteria: ConnectorFilterCriteria? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ListConnectorsRequest(
             filterCriteria: filterCriteria, 

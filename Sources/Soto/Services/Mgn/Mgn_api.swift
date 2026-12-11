@@ -131,7 +131,7 @@ public struct Mgn: AWSService {
     /// Archive application.
     @Sendable
     @inlinable
-    public func archiveApplication(_ input: ArchiveApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Application {
+    public func archiveApplication(_ input: ArchiveApplicationRequest, logger: Logger = .current) async throws -> Application {
         try await self.client.execute(
             operation: "ArchiveApplication", 
             path: "/ArchiveApplication", 
@@ -151,7 +151,7 @@ public struct Mgn: AWSService {
     public func archiveApplication(
         accountID: String? = nil,
         applicationID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Application {
         let input = ArchiveApplicationRequest(
             accountID: accountID, 
@@ -163,7 +163,7 @@ public struct Mgn: AWSService {
     /// Archive wave.
     @Sendable
     @inlinable
-    public func archiveWave(_ input: ArchiveWaveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Wave {
+    public func archiveWave(_ input: ArchiveWaveRequest, logger: Logger = .current) async throws -> Wave {
         try await self.client.execute(
             operation: "ArchiveWave", 
             path: "/ArchiveWave", 
@@ -183,7 +183,7 @@ public struct Mgn: AWSService {
     public func archiveWave(
         accountID: String? = nil,
         waveID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Wave {
         let input = ArchiveWaveRequest(
             accountID: accountID, 
@@ -195,7 +195,7 @@ public struct Mgn: AWSService {
     /// Associate applications to wave.
     @Sendable
     @inlinable
-    public func associateApplications(_ input: AssociateApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateApplicationsResponse {
+    public func associateApplications(_ input: AssociateApplicationsRequest, logger: Logger = .current) async throws -> AssociateApplicationsResponse {
         try await self.client.execute(
             operation: "AssociateApplications", 
             path: "/AssociateApplications", 
@@ -217,7 +217,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         applicationIDs: [String],
         waveID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateApplicationsResponse {
         let input = AssociateApplicationsRequest(
             accountID: accountID, 
@@ -230,7 +230,7 @@ public struct Mgn: AWSService {
     /// Associate source servers to application.
     @Sendable
     @inlinable
-    public func associateSourceServers(_ input: AssociateSourceServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSourceServersResponse {
+    public func associateSourceServers(_ input: AssociateSourceServersRequest, logger: Logger = .current) async throws -> AssociateSourceServersResponse {
         try await self.client.execute(
             operation: "AssociateSourceServers", 
             path: "/AssociateSourceServers", 
@@ -252,7 +252,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         applicationID: String,
         sourceServerIDs: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSourceServersResponse {
         let input = AssociateSourceServersRequest(
             accountID: accountID, 
@@ -265,7 +265,7 @@ public struct Mgn: AWSService {
     /// Allows the user to set the SourceServer.LifeCycle.state property for specific Source Server IDs to one of the following: READY_FOR_TEST or READY_FOR_CUTOVER. This command only works if the Source Server is already launchable (dataReplicationInfo.lagDuration is not null.)
     @Sendable
     @inlinable
-    public func changeServerLifeCycleState(_ input: ChangeServerLifeCycleStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func changeServerLifeCycleState(_ input: ChangeServerLifeCycleStateRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "ChangeServerLifeCycleState", 
             path: "/ChangeServerLifeCycleState", 
@@ -287,7 +287,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         lifeCycle: ChangeServerLifeCycleStateSourceServerLifecycle,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = ChangeServerLifeCycleStateRequest(
             accountID: accountID, 
@@ -300,7 +300,7 @@ public struct Mgn: AWSService {
     /// Create application.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Application {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> Application {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/CreateApplication", 
@@ -324,7 +324,7 @@ public struct Mgn: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Application {
         let input = CreateApplicationRequest(
             accountID: accountID, 
@@ -338,7 +338,7 @@ public struct Mgn: AWSService {
     /// Create Connector.
     @Sendable
     @inlinable
-    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connector {
+    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = .current) async throws -> Connector {
         try await self.client.execute(
             operation: "CreateConnector", 
             path: "/CreateConnector", 
@@ -362,7 +362,7 @@ public struct Mgn: AWSService {
         ssmCommandConfig: ConnectorSsmCommandConfig? = nil,
         ssmInstanceID: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connector {
         let input = CreateConnectorRequest(
             name: name, 
@@ -376,7 +376,7 @@ public struct Mgn: AWSService {
     /// Creates a new Launch Configuration Template.
     @Sendable
     @inlinable
-    public func createLaunchConfigurationTemplate(_ input: CreateLaunchConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LaunchConfigurationTemplate {
+    public func createLaunchConfigurationTemplate(_ input: CreateLaunchConfigurationTemplateRequest, logger: Logger = .current) async throws -> LaunchConfigurationTemplate {
         try await self.client.execute(
             operation: "CreateLaunchConfigurationTemplate", 
             path: "/CreateLaunchConfigurationTemplate", 
@@ -424,7 +424,7 @@ public struct Mgn: AWSService {
         smallVolumeMaxSize: Int64? = nil,
         tags: [String: String]? = nil,
         targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LaunchConfigurationTemplate {
         let input = CreateLaunchConfigurationTemplateRequest(
             associatePublicIpAddress: associatePublicIpAddress, 
@@ -450,7 +450,7 @@ public struct Mgn: AWSService {
     /// Creates a new network migration definition that specifies the source and target network configuration for a migration.
     @Sendable
     @inlinable
-    public func createNetworkMigrationDefinition(_ input: CreateNetworkMigrationDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> NetworkMigrationDefinition {
+    public func createNetworkMigrationDefinition(_ input: CreateNetworkMigrationDefinitionRequest, logger: Logger = .current) async throws -> NetworkMigrationDefinition {
         try await self.client.execute(
             operation: "CreateNetworkMigrationDefinition", 
             path: "/network-migration/CreateNetworkMigrationDefinition", 
@@ -486,7 +486,7 @@ public struct Mgn: AWSService {
         targetNetwork: TargetNetwork,
         targetS3Configuration: TargetS3Configuration,
         vpcProvisioningStrategy: VpcProvisioningStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NetworkMigrationDefinition {
         let input = CreateNetworkMigrationDefinitionRequest(
             cidrMappings: cidrMappings, 
@@ -506,7 +506,7 @@ public struct Mgn: AWSService {
     /// Creates a new ReplicationConfigurationTemplate.
     @Sendable
     @inlinable
-    public func createReplicationConfigurationTemplate(_ input: CreateReplicationConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicationConfigurationTemplate {
+    public func createReplicationConfigurationTemplate(_ input: CreateReplicationConfigurationTemplateRequest, logger: Logger = .current) async throws -> ReplicationConfigurationTemplate {
         try await self.client.execute(
             operation: "CreateReplicationConfigurationTemplate", 
             path: "/CreateReplicationConfigurationTemplate", 
@@ -556,7 +556,7 @@ public struct Mgn: AWSService {
         tags: [String: String]? = nil,
         useDedicatedReplicationServer: Bool,
         useFipsEndpoint: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicationConfigurationTemplate {
         let input = CreateReplicationConfigurationTemplateRequest(
             associateDefaultSecurityGroup: associateDefaultSecurityGroup, 
@@ -583,7 +583,7 @@ public struct Mgn: AWSService {
     /// Create wave.
     @Sendable
     @inlinable
-    public func createWave(_ input: CreateWaveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Wave {
+    public func createWave(_ input: CreateWaveRequest, logger: Logger = .current) async throws -> Wave {
         try await self.client.execute(
             operation: "CreateWave", 
             path: "/CreateWave", 
@@ -607,7 +607,7 @@ public struct Mgn: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Wave {
         let input = CreateWaveRequest(
             accountID: accountID, 
@@ -621,7 +621,7 @@ public struct Mgn: AWSService {
     /// Delete application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/DeleteApplication", 
@@ -641,7 +641,7 @@ public struct Mgn: AWSService {
     public func deleteApplication(
         accountID: String? = nil,
         applicationID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             accountID: accountID, 
@@ -653,7 +653,7 @@ public struct Mgn: AWSService {
     /// Delete Connector.
     @Sendable
     @inlinable
-    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnector", 
             path: "/DeleteConnector", 
@@ -671,7 +671,7 @@ public struct Mgn: AWSService {
     @inlinable
     public func deleteConnector(
         connectorID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectorRequest(
             connectorID: connectorID
@@ -682,7 +682,7 @@ public struct Mgn: AWSService {
     /// Deletes a single Job by ID.
     @Sendable
     @inlinable
-    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJobResponse {
+    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = .current) async throws -> DeleteJobResponse {
         try await self.client.execute(
             operation: "DeleteJob", 
             path: "/DeleteJob", 
@@ -702,7 +702,7 @@ public struct Mgn: AWSService {
     public func deleteJob(
         accountID: String? = nil,
         jobID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJobResponse {
         let input = DeleteJobRequest(
             accountID: accountID, 
@@ -714,7 +714,7 @@ public struct Mgn: AWSService {
     /// Deletes a single Launch Configuration Template by ID.
     @Sendable
     @inlinable
-    public func deleteLaunchConfigurationTemplate(_ input: DeleteLaunchConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLaunchConfigurationTemplateResponse {
+    public func deleteLaunchConfigurationTemplate(_ input: DeleteLaunchConfigurationTemplateRequest, logger: Logger = .current) async throws -> DeleteLaunchConfigurationTemplateResponse {
         try await self.client.execute(
             operation: "DeleteLaunchConfigurationTemplate", 
             path: "/DeleteLaunchConfigurationTemplate", 
@@ -732,7 +732,7 @@ public struct Mgn: AWSService {
     @inlinable
     public func deleteLaunchConfigurationTemplate(
         launchConfigurationTemplateID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLaunchConfigurationTemplateResponse {
         let input = DeleteLaunchConfigurationTemplateRequest(
             launchConfigurationTemplateID: launchConfigurationTemplateID
@@ -743,7 +743,7 @@ public struct Mgn: AWSService {
     /// Deletes a network migration definition. This operation removes the migration definition and all associated metadata.
     @Sendable
     @inlinable
-    public func deleteNetworkMigrationDefinition(_ input: DeleteNetworkMigrationDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkMigrationDefinitionResponse {
+    public func deleteNetworkMigrationDefinition(_ input: DeleteNetworkMigrationDefinitionRequest, logger: Logger = .current) async throws -> DeleteNetworkMigrationDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteNetworkMigrationDefinition", 
             path: "/network-migration/DeleteNetworkMigrationDefinition", 
@@ -761,7 +761,7 @@ public struct Mgn: AWSService {
     @inlinable
     public func deleteNetworkMigrationDefinition(
         networkMigrationDefinitionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNetworkMigrationDefinitionResponse {
         let input = DeleteNetworkMigrationDefinitionRequest(
             networkMigrationDefinitionID: networkMigrationDefinitionID
@@ -772,7 +772,7 @@ public struct Mgn: AWSService {
     /// Deletes a single Replication Configuration Template by ID
     @Sendable
     @inlinable
-    public func deleteReplicationConfigurationTemplate(_ input: DeleteReplicationConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicationConfigurationTemplateResponse {
+    public func deleteReplicationConfigurationTemplate(_ input: DeleteReplicationConfigurationTemplateRequest, logger: Logger = .current) async throws -> DeleteReplicationConfigurationTemplateResponse {
         try await self.client.execute(
             operation: "DeleteReplicationConfigurationTemplate", 
             path: "/DeleteReplicationConfigurationTemplate", 
@@ -790,7 +790,7 @@ public struct Mgn: AWSService {
     @inlinable
     public func deleteReplicationConfigurationTemplate(
         replicationConfigurationTemplateID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicationConfigurationTemplateResponse {
         let input = DeleteReplicationConfigurationTemplateRequest(
             replicationConfigurationTemplateID: replicationConfigurationTemplateID
@@ -801,7 +801,7 @@ public struct Mgn: AWSService {
     /// Deletes a single source server by ID.
     @Sendable
     @inlinable
-    public func deleteSourceServer(_ input: DeleteSourceServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSourceServerResponse {
+    public func deleteSourceServer(_ input: DeleteSourceServerRequest, logger: Logger = .current) async throws -> DeleteSourceServerResponse {
         try await self.client.execute(
             operation: "DeleteSourceServer", 
             path: "/DeleteSourceServer", 
@@ -821,7 +821,7 @@ public struct Mgn: AWSService {
     public func deleteSourceServer(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSourceServerResponse {
         let input = DeleteSourceServerRequest(
             accountID: accountID, 
@@ -833,7 +833,7 @@ public struct Mgn: AWSService {
     /// Deletes a given vCenter client by ID.
     @Sendable
     @inlinable
-    public func deleteVcenterClient(_ input: DeleteVcenterClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVcenterClient(_ input: DeleteVcenterClientRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVcenterClient", 
             path: "/DeleteVcenterClient", 
@@ -851,7 +851,7 @@ public struct Mgn: AWSService {
     @inlinable
     public func deleteVcenterClient(
         vcenterClientID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVcenterClientRequest(
             vcenterClientID: vcenterClientID
@@ -862,7 +862,7 @@ public struct Mgn: AWSService {
     /// Delete wave.
     @Sendable
     @inlinable
-    public func deleteWave(_ input: DeleteWaveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWaveResponse {
+    public func deleteWave(_ input: DeleteWaveRequest, logger: Logger = .current) async throws -> DeleteWaveResponse {
         try await self.client.execute(
             operation: "DeleteWave", 
             path: "/DeleteWave", 
@@ -882,7 +882,7 @@ public struct Mgn: AWSService {
     public func deleteWave(
         accountID: String? = nil,
         waveID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWaveResponse {
         let input = DeleteWaveRequest(
             accountID: accountID, 
@@ -894,7 +894,7 @@ public struct Mgn: AWSService {
     /// Retrieves detailed job log items with paging.
     @Sendable
     @inlinable
-    public func describeJobLogItems(_ input: DescribeJobLogItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobLogItemsResponse {
+    public func describeJobLogItems(_ input: DescribeJobLogItemsRequest, logger: Logger = .current) async throws -> DescribeJobLogItemsResponse {
         try await self.client.execute(
             operation: "DescribeJobLogItems", 
             path: "/DescribeJobLogItems", 
@@ -918,7 +918,7 @@ public struct Mgn: AWSService {
         jobID: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobLogItemsResponse {
         let input = DescribeJobLogItemsRequest(
             accountID: accountID, 
@@ -932,7 +932,7 @@ public struct Mgn: AWSService {
     /// Returns a list of Jobs. Use the jobIDs and fromDate and toDate filters to limit which jobs are returned. The response is sorted by creationDateTime - latest date first. Jobs are normally created by the StartTest, StartCutover, and TerminateTargetInstances APIs. Jobs are also created by DiagnosticLaunch and TerminateDiagnosticInstances, which are APIs available only to *Support* and only used in response to relevant support tickets.
     @Sendable
     @inlinable
-    public func describeJobs(_ input: DescribeJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobsResponse {
+    public func describeJobs(_ input: DescribeJobsRequest, logger: Logger = .current) async throws -> DescribeJobsResponse {
         try await self.client.execute(
             operation: "DescribeJobs", 
             path: "/DescribeJobs", 
@@ -956,7 +956,7 @@ public struct Mgn: AWSService {
         filters: DescribeJobsRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobsResponse {
         let input = DescribeJobsRequest(
             accountID: accountID, 
@@ -970,7 +970,7 @@ public struct Mgn: AWSService {
     /// Lists all Launch Configuration Templates, filtered by Launch Configuration Template IDs
     @Sendable
     @inlinable
-    public func describeLaunchConfigurationTemplates(_ input: DescribeLaunchConfigurationTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLaunchConfigurationTemplatesResponse {
+    public func describeLaunchConfigurationTemplates(_ input: DescribeLaunchConfigurationTemplatesRequest, logger: Logger = .current) async throws -> DescribeLaunchConfigurationTemplatesResponse {
         try await self.client.execute(
             operation: "DescribeLaunchConfigurationTemplates", 
             path: "/DescribeLaunchConfigurationTemplates", 
@@ -992,7 +992,7 @@ public struct Mgn: AWSService {
         launchConfigurationTemplateIDs: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLaunchConfigurationTemplatesResponse {
         let input = DescribeLaunchConfigurationTemplatesRequest(
             launchConfigurationTemplateIDs: launchConfigurationTemplateIDs, 
@@ -1005,7 +1005,7 @@ public struct Mgn: AWSService {
     /// Lists all ReplicationConfigurationTemplates, filtered by replication configuration template IDs.
     @Sendable
     @inlinable
-    public func describeReplicationConfigurationTemplates(_ input: DescribeReplicationConfigurationTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationConfigurationTemplatesResponse {
+    public func describeReplicationConfigurationTemplates(_ input: DescribeReplicationConfigurationTemplatesRequest, logger: Logger = .current) async throws -> DescribeReplicationConfigurationTemplatesResponse {
         try await self.client.execute(
             operation: "DescribeReplicationConfigurationTemplates", 
             path: "/DescribeReplicationConfigurationTemplates", 
@@ -1027,7 +1027,7 @@ public struct Mgn: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         replicationConfigurationTemplateIDs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationConfigurationTemplatesResponse {
         let input = DescribeReplicationConfigurationTemplatesRequest(
             maxResults: maxResults, 
@@ -1040,7 +1040,7 @@ public struct Mgn: AWSService {
     /// Retrieves all SourceServers or multiple SourceServers by ID.
     @Sendable
     @inlinable
-    public func describeSourceServers(_ input: DescribeSourceServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSourceServersResponse {
+    public func describeSourceServers(_ input: DescribeSourceServersRequest, logger: Logger = .current) async throws -> DescribeSourceServersResponse {
         try await self.client.execute(
             operation: "DescribeSourceServers", 
             path: "/DescribeSourceServers", 
@@ -1064,7 +1064,7 @@ public struct Mgn: AWSService {
         filters: DescribeSourceServersRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSourceServersResponse {
         let input = DescribeSourceServersRequest(
             accountID: accountID, 
@@ -1078,7 +1078,7 @@ public struct Mgn: AWSService {
     /// Returns a list of the installed vCenter clients.
     @Sendable
     @inlinable
-    public func describeVcenterClients(_ input: DescribeVcenterClientsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVcenterClientsResponse {
+    public func describeVcenterClients(_ input: DescribeVcenterClientsRequest, logger: Logger = .current) async throws -> DescribeVcenterClientsResponse {
         try await self.client.execute(
             operation: "DescribeVcenterClients", 
             path: "/DescribeVcenterClients", 
@@ -1098,7 +1098,7 @@ public struct Mgn: AWSService {
     public func describeVcenterClients(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVcenterClientsResponse {
         let input = DescribeVcenterClientsRequest(
             maxResults: maxResults, 
@@ -1110,7 +1110,7 @@ public struct Mgn: AWSService {
     /// Disassociate applications from wave.
     @Sendable
     @inlinable
-    public func disassociateApplications(_ input: DisassociateApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateApplicationsResponse {
+    public func disassociateApplications(_ input: DisassociateApplicationsRequest, logger: Logger = .current) async throws -> DisassociateApplicationsResponse {
         try await self.client.execute(
             operation: "DisassociateApplications", 
             path: "/DisassociateApplications", 
@@ -1132,7 +1132,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         applicationIDs: [String],
         waveID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateApplicationsResponse {
         let input = DisassociateApplicationsRequest(
             accountID: accountID, 
@@ -1145,7 +1145,7 @@ public struct Mgn: AWSService {
     /// Disassociate source servers from application.
     @Sendable
     @inlinable
-    public func disassociateSourceServers(_ input: DisassociateSourceServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSourceServersResponse {
+    public func disassociateSourceServers(_ input: DisassociateSourceServersRequest, logger: Logger = .current) async throws -> DisassociateSourceServersResponse {
         try await self.client.execute(
             operation: "DisassociateSourceServers", 
             path: "/DisassociateSourceServers", 
@@ -1167,7 +1167,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         applicationID: String,
         sourceServerIDs: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSourceServersResponse {
         let input = DisassociateSourceServersRequest(
             accountID: accountID, 
@@ -1180,7 +1180,7 @@ public struct Mgn: AWSService {
     /// Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.
     @Sendable
     @inlinable
-    public func disconnectFromService(_ input: DisconnectFromServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func disconnectFromService(_ input: DisconnectFromServiceRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "DisconnectFromService", 
             path: "/DisconnectFromService", 
@@ -1200,7 +1200,7 @@ public struct Mgn: AWSService {
     public func disconnectFromService(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = DisconnectFromServiceRequest(
             accountID: accountID, 
@@ -1212,7 +1212,7 @@ public struct Mgn: AWSService {
     /// Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.
     @Sendable
     @inlinable
-    public func finalizeCutover(_ input: FinalizeCutoverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func finalizeCutover(_ input: FinalizeCutoverRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "FinalizeCutover", 
             path: "/FinalizeCutover", 
@@ -1232,7 +1232,7 @@ public struct Mgn: AWSService {
     public func finalizeCutover(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = FinalizeCutoverRequest(
             accountID: accountID, 
@@ -1244,7 +1244,7 @@ public struct Mgn: AWSService {
     /// Lists all LaunchConfigurations available, filtered by Source Server IDs.
     @Sendable
     @inlinable
-    public func getLaunchConfiguration(_ input: GetLaunchConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LaunchConfiguration {
+    public func getLaunchConfiguration(_ input: GetLaunchConfigurationRequest, logger: Logger = .current) async throws -> LaunchConfiguration {
         try await self.client.execute(
             operation: "GetLaunchConfiguration", 
             path: "/GetLaunchConfiguration", 
@@ -1264,7 +1264,7 @@ public struct Mgn: AWSService {
     public func getLaunchConfiguration(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LaunchConfiguration {
         let input = GetLaunchConfigurationRequest(
             accountID: accountID, 
@@ -1276,7 +1276,7 @@ public struct Mgn: AWSService {
     /// Retrieves the details of a network migration definition including source and target configurations.
     @Sendable
     @inlinable
-    public func getNetworkMigrationDefinition(_ input: GetNetworkMigrationDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> NetworkMigrationDefinition {
+    public func getNetworkMigrationDefinition(_ input: GetNetworkMigrationDefinitionRequest, logger: Logger = .current) async throws -> NetworkMigrationDefinition {
         try await self.client.execute(
             operation: "GetNetworkMigrationDefinition", 
             path: "/network-migration/GetNetworkMigrationDefinition", 
@@ -1294,7 +1294,7 @@ public struct Mgn: AWSService {
     @inlinable
     public func getNetworkMigrationDefinition(
         networkMigrationDefinitionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NetworkMigrationDefinition {
         let input = GetNetworkMigrationDefinitionRequest(
             networkMigrationDefinitionID: networkMigrationDefinitionID
@@ -1305,7 +1305,7 @@ public struct Mgn: AWSService {
     /// Retrieves detailed information about a specific construct within a mapper segment, including its properties and configuration data.
     @Sendable
     @inlinable
-    public func getNetworkMigrationMapperSegmentConstruct(_ input: GetNetworkMigrationMapperSegmentConstructRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkMigrationMapperSegmentConstructResponse {
+    public func getNetworkMigrationMapperSegmentConstruct(_ input: GetNetworkMigrationMapperSegmentConstructRequest, logger: Logger = .current) async throws -> GetNetworkMigrationMapperSegmentConstructResponse {
         try await self.client.execute(
             operation: "GetNetworkMigrationMapperSegmentConstruct", 
             path: "/network-migration/GetNetworkMigrationMapperSegmentConstruct", 
@@ -1329,7 +1329,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         segmentID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkMigrationMapperSegmentConstructResponse {
         let input = GetNetworkMigrationMapperSegmentConstructRequest(
             constructID: constructID, 
@@ -1343,7 +1343,7 @@ public struct Mgn: AWSService {
     /// Lists all ReplicationConfigurations, filtered by Source Server ID.
     @Sendable
     @inlinable
-    public func getReplicationConfiguration(_ input: GetReplicationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicationConfiguration {
+    public func getReplicationConfiguration(_ input: GetReplicationConfigurationRequest, logger: Logger = .current) async throws -> ReplicationConfiguration {
         try await self.client.execute(
             operation: "GetReplicationConfiguration", 
             path: "/GetReplicationConfiguration", 
@@ -1363,7 +1363,7 @@ public struct Mgn: AWSService {
     public func getReplicationConfiguration(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicationConfiguration {
         let input = GetReplicationConfigurationRequest(
             accountID: accountID, 
@@ -1375,7 +1375,7 @@ public struct Mgn: AWSService {
     /// Initialize Application Migration Service.
     @Sendable
     @inlinable
-    public func initializeService(logger: Logger = AWSClient.loggingDisabled) async throws -> InitializeServiceResponse {
+    public func initializeService(logger: Logger = .current) async throws -> InitializeServiceResponse {
         try await self.client.execute(
             operation: "InitializeService", 
             path: "/InitializeService", 
@@ -1388,7 +1388,7 @@ public struct Mgn: AWSService {
     /// Retrieves all applications or multiple applications by ID.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/ListApplications", 
@@ -1412,7 +1412,7 @@ public struct Mgn: AWSService {
         filters: ListApplicationsRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             accountID: accountID, 
@@ -1426,7 +1426,7 @@ public struct Mgn: AWSService {
     /// List Connectors.
     @Sendable
     @inlinable
-    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsResponse {
+    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = .current) async throws -> ListConnectorsResponse {
         try await self.client.execute(
             operation: "ListConnectors", 
             path: "/ListConnectors", 
@@ -1448,7 +1448,7 @@ public struct Mgn: AWSService {
         filters: ListConnectorsRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsResponse {
         let input = ListConnectorsRequest(
             filters: filters, 
@@ -1461,7 +1461,7 @@ public struct Mgn: AWSService {
     /// List export errors.
     @Sendable
     @inlinable
-    public func listExportErrors(_ input: ListExportErrorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportErrorsResponse {
+    public func listExportErrors(_ input: ListExportErrorsRequest, logger: Logger = .current) async throws -> ListExportErrorsResponse {
         try await self.client.execute(
             operation: "ListExportErrors", 
             path: "/ListExportErrors", 
@@ -1483,7 +1483,7 @@ public struct Mgn: AWSService {
         exportID: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExportErrorsResponse {
         let input = ListExportErrorsRequest(
             exportID: exportID, 
@@ -1496,7 +1496,7 @@ public struct Mgn: AWSService {
     /// List exports.
     @Sendable
     @inlinable
-    public func listExports(_ input: ListExportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportsResponse {
+    public func listExports(_ input: ListExportsRequest, logger: Logger = .current) async throws -> ListExportsResponse {
         try await self.client.execute(
             operation: "ListExports", 
             path: "/ListExports", 
@@ -1518,7 +1518,7 @@ public struct Mgn: AWSService {
         filters: ListExportsRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExportsResponse {
         let input = ListExportsRequest(
             filters: filters, 
@@ -1531,7 +1531,7 @@ public struct Mgn: AWSService {
     /// List import errors.
     @Sendable
     @inlinable
-    public func listImportErrors(_ input: ListImportErrorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportErrorsResponse {
+    public func listImportErrors(_ input: ListImportErrorsRequest, logger: Logger = .current) async throws -> ListImportErrorsResponse {
         try await self.client.execute(
             operation: "ListImportErrors", 
             path: "/ListImportErrors", 
@@ -1553,7 +1553,7 @@ public struct Mgn: AWSService {
         importID: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportErrorsResponse {
         let input = ListImportErrorsRequest(
             importID: importID, 
@@ -1566,7 +1566,7 @@ public struct Mgn: AWSService {
     /// Lists import file enrichment jobs with optional filtering by job IDs.
     @Sendable
     @inlinable
-    public func listImportFileEnrichments(_ input: ListImportFileEnrichmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportFileEnrichmentsResponse {
+    public func listImportFileEnrichments(_ input: ListImportFileEnrichmentsRequest, logger: Logger = .current) async throws -> ListImportFileEnrichmentsResponse {
         try await self.client.execute(
             operation: "ListImportFileEnrichments", 
             path: "/network-migration/ListImportFileEnrichments", 
@@ -1588,7 +1588,7 @@ public struct Mgn: AWSService {
         filters: ListImportFileEnrichmentsFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportFileEnrichmentsResponse {
         let input = ListImportFileEnrichmentsRequest(
             filters: filters, 
@@ -1601,7 +1601,7 @@ public struct Mgn: AWSService {
     /// List imports.
     @Sendable
     @inlinable
-    public func listImports(_ input: ListImportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportsResponse {
+    public func listImports(_ input: ListImportsRequest, logger: Logger = .current) async throws -> ListImportsResponse {
         try await self.client.execute(
             operation: "ListImports", 
             path: "/ListImports", 
@@ -1623,7 +1623,7 @@ public struct Mgn: AWSService {
         filters: ListImportsRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportsResponse {
         let input = ListImportsRequest(
             filters: filters, 
@@ -1636,7 +1636,7 @@ public struct Mgn: AWSService {
     /// List Managed Accounts.
     @Sendable
     @inlinable
-    public func listManagedAccounts(_ input: ListManagedAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedAccountsResponse {
+    public func listManagedAccounts(_ input: ListManagedAccountsRequest, logger: Logger = .current) async throws -> ListManagedAccountsResponse {
         try await self.client.execute(
             operation: "ListManagedAccounts", 
             path: "/ListManagedAccounts", 
@@ -1656,7 +1656,7 @@ public struct Mgn: AWSService {
     public func listManagedAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedAccountsResponse {
         let input = ListManagedAccountsRequest(
             maxResults: maxResults, 
@@ -1668,7 +1668,7 @@ public struct Mgn: AWSService {
     /// Lists network migration analysis jobs for a specified execution. Returns information about analysis job status and results.
     @Sendable
     @inlinable
-    public func listNetworkMigrationAnalyses(_ input: ListNetworkMigrationAnalysesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationAnalysesResponse {
+    public func listNetworkMigrationAnalyses(_ input: ListNetworkMigrationAnalysesRequest, logger: Logger = .current) async throws -> ListNetworkMigrationAnalysesResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationAnalyses", 
             path: "/network-migration/ListNetworkMigrationAnalyses", 
@@ -1694,7 +1694,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationAnalysesResponse {
         let input = ListNetworkMigrationAnalysesRequest(
             filters: filters, 
@@ -1709,7 +1709,7 @@ public struct Mgn: AWSService {
     /// Lists the results of network migration analyses, showing connectivity and compatibility findings for migrated resources.
     @Sendable
     @inlinable
-    public func listNetworkMigrationAnalysisResults(_ input: ListNetworkMigrationAnalysisResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationAnalysisResultsResponse {
+    public func listNetworkMigrationAnalysisResults(_ input: ListNetworkMigrationAnalysisResultsRequest, logger: Logger = .current) async throws -> ListNetworkMigrationAnalysisResultsResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationAnalysisResults", 
             path: "/network-migration/ListNetworkMigrationAnalysisResults", 
@@ -1735,7 +1735,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationAnalysisResultsResponse {
         let input = ListNetworkMigrationAnalysisResultsRequest(
             filters: filters, 
@@ -1750,7 +1750,7 @@ public struct Mgn: AWSService {
     /// Lists code generation segments, which represent individual infrastructure components generated as code templates.
     @Sendable
     @inlinable
-    public func listNetworkMigrationCodeGenerationSegments(_ input: ListNetworkMigrationCodeGenerationSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationCodeGenerationSegmentsResponse {
+    public func listNetworkMigrationCodeGenerationSegments(_ input: ListNetworkMigrationCodeGenerationSegmentsRequest, logger: Logger = .current) async throws -> ListNetworkMigrationCodeGenerationSegmentsResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationCodeGenerationSegments", 
             path: "/network-migration/ListNetworkMigrationCodeGenerationSegments", 
@@ -1776,7 +1776,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationCodeGenerationSegmentsResponse {
         let input = ListNetworkMigrationCodeGenerationSegmentsRequest(
             filters: filters, 
@@ -1791,7 +1791,7 @@ public struct Mgn: AWSService {
     /// Lists network migration code generation jobs, which convert network mappings into infrastructure-as-code templates.
     @Sendable
     @inlinable
-    public func listNetworkMigrationCodeGenerations(_ input: ListNetworkMigrationCodeGenerationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationCodeGenerationsResponse {
+    public func listNetworkMigrationCodeGenerations(_ input: ListNetworkMigrationCodeGenerationsRequest, logger: Logger = .current) async throws -> ListNetworkMigrationCodeGenerationsResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationCodeGenerations", 
             path: "/network-migration/ListNetworkMigrationCodeGenerations", 
@@ -1817,7 +1817,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationCodeGenerationsResponse {
         let input = ListNetworkMigrationCodeGenerationsRequest(
             filters: filters, 
@@ -1832,7 +1832,7 @@ public struct Mgn: AWSService {
     /// Lists all network migration definitions in the account, with optional filtering.
     @Sendable
     @inlinable
-    public func listNetworkMigrationDefinitions(_ input: ListNetworkMigrationDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationDefinitionsResponse {
+    public func listNetworkMigrationDefinitions(_ input: ListNetworkMigrationDefinitionsRequest, logger: Logger = .current) async throws -> ListNetworkMigrationDefinitionsResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationDefinitions", 
             path: "/network-migration/ListNetworkMigrationDefinitions", 
@@ -1854,7 +1854,7 @@ public struct Mgn: AWSService {
         filters: ListNetworkMigrationDefinitionsRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationDefinitionsResponse {
         let input = ListNetworkMigrationDefinitionsRequest(
             filters: filters, 
@@ -1867,7 +1867,7 @@ public struct Mgn: AWSService {
     /// Lists CloudFormation stacks that have been deployed as part of the network migration.
     @Sendable
     @inlinable
-    public func listNetworkMigrationDeployedStacks(_ input: ListNetworkMigrationDeployedStacksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationDeployedStacksResponse {
+    public func listNetworkMigrationDeployedStacks(_ input: ListNetworkMigrationDeployedStacksRequest, logger: Logger = .current) async throws -> ListNetworkMigrationDeployedStacksResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationDeployedStacks", 
             path: "/network-migration/ListNetworkMigrationDeployedStacks", 
@@ -1891,7 +1891,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationDeployedStacksResponse {
         let input = ListNetworkMigrationDeployedStacksRequest(
             maxResults: maxResults, 
@@ -1905,7 +1905,7 @@ public struct Mgn: AWSService {
     /// Lists network migration deployment jobs and their current status.
     @Sendable
     @inlinable
-    public func listNetworkMigrationDeployments(_ input: ListNetworkMigrationDeploymentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationDeployerJobResponse {
+    public func listNetworkMigrationDeployments(_ input: ListNetworkMigrationDeploymentsRequest, logger: Logger = .current) async throws -> ListNetworkMigrationDeployerJobResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationDeployments", 
             path: "/network-migration/ListNetworkMigrationDeployments", 
@@ -1931,7 +1931,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationDeployerJobResponse {
         let input = ListNetworkMigrationDeploymentsRequest(
             filters: filters, 
@@ -1946,7 +1946,7 @@ public struct Mgn: AWSService {
     /// Lists network migration execution instances for a given definition, showing the status and progress of each execution.
     @Sendable
     @inlinable
-    public func listNetworkMigrationExecutions(_ input: ListNetworkMigrationExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationExecutionsResponse {
+    public func listNetworkMigrationExecutions(_ input: ListNetworkMigrationExecutionsRequest, logger: Logger = .current) async throws -> ListNetworkMigrationExecutionsResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationExecutions", 
             path: "/network-migration/ListNetworkMigrationExecutions", 
@@ -1970,7 +1970,7 @@ public struct Mgn: AWSService {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationExecutionsResponse {
         let input = ListNetworkMigrationExecutionsRequest(
             filters: filters, 
@@ -1984,7 +1984,7 @@ public struct Mgn: AWSService {
     /// Lists constructs within a mapper segment, representing individual infrastructure components like VPCs, subnets, or security groups.
     @Sendable
     @inlinable
-    public func listNetworkMigrationMapperSegmentConstructs(_ input: ListNetworkMigrationMapperSegmentConstructsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationMapperSegmentConstructsResponse {
+    public func listNetworkMigrationMapperSegmentConstructs(_ input: ListNetworkMigrationMapperSegmentConstructsRequest, logger: Logger = .current) async throws -> ListNetworkMigrationMapperSegmentConstructsResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationMapperSegmentConstructs", 
             path: "/network-migration/ListNetworkMigrationMapperSegmentConstructs", 
@@ -2012,7 +2012,7 @@ public struct Mgn: AWSService {
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
         segmentID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationMapperSegmentConstructsResponse {
         let input = ListNetworkMigrationMapperSegmentConstructsRequest(
             filters: filters, 
@@ -2028,7 +2028,7 @@ public struct Mgn: AWSService {
     /// Lists mapper segments, which represent logical groupings of network resources to be migrated together.
     @Sendable
     @inlinable
-    public func listNetworkMigrationMapperSegments(_ input: ListNetworkMigrationMapperSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationMapperSegmentsResponse {
+    public func listNetworkMigrationMapperSegments(_ input: ListNetworkMigrationMapperSegmentsRequest, logger: Logger = .current) async throws -> ListNetworkMigrationMapperSegmentsResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationMapperSegments", 
             path: "/network-migration/ListNetworkMigrationMapperSegments", 
@@ -2054,7 +2054,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationMapperSegmentsResponse {
         let input = ListNetworkMigrationMapperSegmentsRequest(
             filters: filters, 
@@ -2069,7 +2069,7 @@ public struct Mgn: AWSService {
     /// Lists mapping update jobs, which apply customer modifications to the generated network mappings.
     @Sendable
     @inlinable
-    public func listNetworkMigrationMappingUpdates(_ input: ListNetworkMigrationMappingUpdatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationMappingUpdatesResponse {
+    public func listNetworkMigrationMappingUpdates(_ input: ListNetworkMigrationMappingUpdatesRequest, logger: Logger = .current) async throws -> ListNetworkMigrationMappingUpdatesResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationMappingUpdates", 
             path: "/network-migration/ListNetworkMigrationMappingUpdates", 
@@ -2095,7 +2095,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationMappingUpdatesResponse {
         let input = ListNetworkMigrationMappingUpdatesRequest(
             filters: filters, 
@@ -2110,7 +2110,7 @@ public struct Mgn: AWSService {
     /// Lists network migration mapping jobs, which analyze and create relationships between source and target network resources.
     @Sendable
     @inlinable
-    public func listNetworkMigrationMappings(_ input: ListNetworkMigrationMappingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationMappingsResponse {
+    public func listNetworkMigrationMappings(_ input: ListNetworkMigrationMappingsRequest, logger: Logger = .current) async throws -> ListNetworkMigrationMappingsResponse {
         try await self.client.execute(
             operation: "ListNetworkMigrationMappings", 
             path: "/network-migration/ListNetworkMigrationMappings", 
@@ -2136,7 +2136,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkMigrationMappingsResponse {
         let input = ListNetworkMigrationMappingsRequest(
             filters: filters, 
@@ -2151,7 +2151,7 @@ public struct Mgn: AWSService {
     /// List source server post migration custom actions.
     @Sendable
     @inlinable
-    public func listSourceServerActions(_ input: ListSourceServerActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSourceServerActionsResponse {
+    public func listSourceServerActions(_ input: ListSourceServerActionsRequest, logger: Logger = .current) async throws -> ListSourceServerActionsResponse {
         try await self.client.execute(
             operation: "ListSourceServerActions", 
             path: "/ListSourceServerActions", 
@@ -2177,7 +2177,7 @@ public struct Mgn: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSourceServerActionsResponse {
         let input = ListSourceServerActionsRequest(
             accountID: accountID, 
@@ -2192,7 +2192,7 @@ public struct Mgn: AWSService {
     /// List all tags for your Application Migration Service resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -2210,7 +2210,7 @@ public struct Mgn: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2221,7 +2221,7 @@ public struct Mgn: AWSService {
     /// List template post migration custom actions.
     @Sendable
     @inlinable
-    public func listTemplateActions(_ input: ListTemplateActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplateActionsResponse {
+    public func listTemplateActions(_ input: ListTemplateActionsRequest, logger: Logger = .current) async throws -> ListTemplateActionsResponse {
         try await self.client.execute(
             operation: "ListTemplateActions", 
             path: "/ListTemplateActions", 
@@ -2245,7 +2245,7 @@ public struct Mgn: AWSService {
         launchConfigurationTemplateID: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplateActionsResponse {
         let input = ListTemplateActionsRequest(
             filters: filters, 
@@ -2259,7 +2259,7 @@ public struct Mgn: AWSService {
     /// Retrieves all waves or multiple waves by ID.
     @Sendable
     @inlinable
-    public func listWaves(_ input: ListWavesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWavesResponse {
+    public func listWaves(_ input: ListWavesRequest, logger: Logger = .current) async throws -> ListWavesResponse {
         try await self.client.execute(
             operation: "ListWaves", 
             path: "/ListWaves", 
@@ -2283,7 +2283,7 @@ public struct Mgn: AWSService {
         filters: ListWavesRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWavesResponse {
         let input = ListWavesRequest(
             accountID: accountID, 
@@ -2297,7 +2297,7 @@ public struct Mgn: AWSService {
     /// Archives specific Source Servers by setting the SourceServer.isArchived property to true for specified SourceServers by ID. This command only works for SourceServers with a lifecycle state that equals DISCONNECTED or CUTOVER.
     @Sendable
     @inlinable
-    public func markAsArchived(_ input: MarkAsArchivedRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func markAsArchived(_ input: MarkAsArchivedRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "MarkAsArchived", 
             path: "/MarkAsArchived", 
@@ -2317,7 +2317,7 @@ public struct Mgn: AWSService {
     public func markAsArchived(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = MarkAsArchivedRequest(
             accountID: accountID, 
@@ -2329,7 +2329,7 @@ public struct Mgn: AWSService {
     /// Pause Replication.
     @Sendable
     @inlinable
-    public func pauseReplication(_ input: PauseReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func pauseReplication(_ input: PauseReplicationRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "PauseReplication", 
             path: "/PauseReplication", 
@@ -2349,7 +2349,7 @@ public struct Mgn: AWSService {
     public func pauseReplication(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = PauseReplicationRequest(
             accountID: accountID, 
@@ -2361,7 +2361,7 @@ public struct Mgn: AWSService {
     /// Put source server post migration custom action.
     @Sendable
     @inlinable
-    public func putSourceServerAction(_ input: PutSourceServerActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServerActionDocument {
+    public func putSourceServerAction(_ input: PutSourceServerActionRequest, logger: Logger = .current) async throws -> SourceServerActionDocument {
         try await self.client.execute(
             operation: "PutSourceServerAction", 
             path: "/PutSourceServerAction", 
@@ -2405,7 +2405,7 @@ public struct Mgn: AWSService {
         parameters: [String: [SsmParameterStoreParameter]]? = nil,
         sourceServerID: String,
         timeoutSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServerActionDocument {
         let input = PutSourceServerActionRequest(
             accountID: accountID, 
@@ -2429,7 +2429,7 @@ public struct Mgn: AWSService {
     /// Put template post migration custom action.
     @Sendable
     @inlinable
-    public func putTemplateAction(_ input: PutTemplateActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TemplateActionDocument {
+    public func putTemplateAction(_ input: PutTemplateActionRequest, logger: Logger = .current) async throws -> TemplateActionDocument {
         try await self.client.execute(
             operation: "PutTemplateAction", 
             path: "/PutTemplateAction", 
@@ -2473,7 +2473,7 @@ public struct Mgn: AWSService {
         order: Int,
         parameters: [String: [SsmParameterStoreParameter]]? = nil,
         timeoutSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TemplateActionDocument {
         let input = PutTemplateActionRequest(
             actionID: actionID, 
@@ -2497,7 +2497,7 @@ public struct Mgn: AWSService {
     /// Remove source server post migration custom action.
     @Sendable
     @inlinable
-    public func removeSourceServerAction(_ input: RemoveSourceServerActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveSourceServerActionResponse {
+    public func removeSourceServerAction(_ input: RemoveSourceServerActionRequest, logger: Logger = .current) async throws -> RemoveSourceServerActionResponse {
         try await self.client.execute(
             operation: "RemoveSourceServerAction", 
             path: "/RemoveSourceServerAction", 
@@ -2519,7 +2519,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         actionID: String,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveSourceServerActionResponse {
         let input = RemoveSourceServerActionRequest(
             accountID: accountID, 
@@ -2532,7 +2532,7 @@ public struct Mgn: AWSService {
     /// Remove template post migration custom action.
     @Sendable
     @inlinable
-    public func removeTemplateAction(_ input: RemoveTemplateActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTemplateActionResponse {
+    public func removeTemplateAction(_ input: RemoveTemplateActionRequest, logger: Logger = .current) async throws -> RemoveTemplateActionResponse {
         try await self.client.execute(
             operation: "RemoveTemplateAction", 
             path: "/RemoveTemplateAction", 
@@ -2552,7 +2552,7 @@ public struct Mgn: AWSService {
     public func removeTemplateAction(
         actionID: String,
         launchConfigurationTemplateID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTemplateActionResponse {
         let input = RemoveTemplateActionRequest(
             actionID: actionID, 
@@ -2564,7 +2564,7 @@ public struct Mgn: AWSService {
     /// Resume Replication.
     @Sendable
     @inlinable
-    public func resumeReplication(_ input: ResumeReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func resumeReplication(_ input: ResumeReplicationRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "ResumeReplication", 
             path: "/ResumeReplication", 
@@ -2584,7 +2584,7 @@ public struct Mgn: AWSService {
     public func resumeReplication(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = ResumeReplicationRequest(
             accountID: accountID, 
@@ -2596,7 +2596,7 @@ public struct Mgn: AWSService {
     /// Causes the data replication initiation sequence to begin immediately upon next Handshake for specified SourceServer IDs, regardless of when the previous initiation started. This command will not work if the SourceServer is not stalled or is in a DISCONNECTED or STOPPED state.
     @Sendable
     @inlinable
-    public func retryDataReplication(_ input: RetryDataReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func retryDataReplication(_ input: RetryDataReplicationRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "RetryDataReplication", 
             path: "/RetryDataReplication", 
@@ -2616,7 +2616,7 @@ public struct Mgn: AWSService {
     public func retryDataReplication(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = RetryDataReplicationRequest(
             accountID: accountID, 
@@ -2628,7 +2628,7 @@ public struct Mgn: AWSService {
     /// Launches a Cutover Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartCutover and changes the SourceServer.lifeCycle.state property to CUTTING_OVER.
     @Sendable
     @inlinable
-    public func startCutover(_ input: StartCutoverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCutoverResponse {
+    public func startCutover(_ input: StartCutoverRequest, logger: Logger = .current) async throws -> StartCutoverResponse {
         try await self.client.execute(
             operation: "StartCutover", 
             path: "/StartCutover", 
@@ -2650,7 +2650,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         sourceServerIDs: [String],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCutoverResponse {
         let input = StartCutoverRequest(
             accountID: accountID, 
@@ -2663,7 +2663,7 @@ public struct Mgn: AWSService {
     /// Start export.
     @Sendable
     @inlinable
-    public func startExport(_ input: StartExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartExportResponse {
+    public func startExport(_ input: StartExportRequest, logger: Logger = .current) async throws -> StartExportResponse {
         try await self.client.execute(
             operation: "StartExport", 
             path: "/StartExport", 
@@ -2687,7 +2687,7 @@ public struct Mgn: AWSService {
         s3BucketOwner: String? = nil,
         s3Key: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartExportResponse {
         let input = StartExportRequest(
             s3Bucket: s3Bucket, 
@@ -2701,7 +2701,7 @@ public struct Mgn: AWSService {
     /// Start import.
     @Sendable
     @inlinable
-    public func startImport(_ input: StartImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportResponse {
+    public func startImport(_ input: StartImportRequest, logger: Logger = .current) async throws -> StartImportResponse {
         try await self.client.execute(
             operation: "StartImport", 
             path: "/StartImport", 
@@ -2723,7 +2723,7 @@ public struct Mgn: AWSService {
         clientToken: String? = StartImportRequest.idempotencyToken(),
         s3BucketSource: S3BucketSource,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportResponse {
         let input = StartImportRequest(
             clientToken: clientToken, 
@@ -2736,7 +2736,7 @@ public struct Mgn: AWSService {
     /// Starts an import file enrichment job to process and enrich network migration import files with additional metadata and IP assignment strategies.
     @Sendable
     @inlinable
-    public func startImportFileEnrichment(_ input: StartImportFileEnrichmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportFileEnrichmentResponse {
+    public func startImportFileEnrichment(_ input: StartImportFileEnrichmentRequest, logger: Logger = .current) async throws -> StartImportFileEnrichmentResponse {
         try await self.client.execute(
             operation: "StartImportFileEnrichment", 
             path: "/network-migration/StartImportFileEnrichment", 
@@ -2760,7 +2760,7 @@ public struct Mgn: AWSService {
         ipAssignmentStrategy: IpAssignmentStrategy? = nil,
         s3BucketSource: EnrichmentSourceS3Configuration,
         s3BucketTarget: EnrichmentTargetS3Configuration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportFileEnrichmentResponse {
         let input = StartImportFileEnrichmentRequest(
             clientToken: clientToken, 
@@ -2774,7 +2774,7 @@ public struct Mgn: AWSService {
     /// Starts a network migration analysis job to evaluate connectivity and compatibility of the migration mappings.
     @Sendable
     @inlinable
-    public func startNetworkMigrationAnalysis(_ input: StartNetworkMigrationAnalysisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNetworkMigrationAnalysisResponse {
+    public func startNetworkMigrationAnalysis(_ input: StartNetworkMigrationAnalysisRequest, logger: Logger = .current) async throws -> StartNetworkMigrationAnalysisResponse {
         try await self.client.execute(
             operation: "StartNetworkMigrationAnalysis", 
             path: "/network-migration/StartNetworkMigrationAnalysis", 
@@ -2794,7 +2794,7 @@ public struct Mgn: AWSService {
     public func startNetworkMigrationAnalysis(
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNetworkMigrationAnalysisResponse {
         let input = StartNetworkMigrationAnalysisRequest(
             networkMigrationDefinitionID: networkMigrationDefinitionID, 
@@ -2806,7 +2806,7 @@ public struct Mgn: AWSService {
     /// Starts a code generation job to convert network migration mappings into infrastructure-as-code templates.
     @Sendable
     @inlinable
-    public func startNetworkMigrationCodeGeneration(_ input: StartNetworkMigrationCodeGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNetworkMigrationCodeGenerationResponse {
+    public func startNetworkMigrationCodeGeneration(_ input: StartNetworkMigrationCodeGenerationRequest, logger: Logger = .current) async throws -> StartNetworkMigrationCodeGenerationResponse {
         try await self.client.execute(
             operation: "StartNetworkMigrationCodeGeneration", 
             path: "/network-migration/StartNetworkMigrationCodeGeneration", 
@@ -2828,7 +2828,7 @@ public struct Mgn: AWSService {
         codeGenerationOutputFormatTypes: [CodeGenerationOutputFormatType]? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNetworkMigrationCodeGenerationResponse {
         let input = StartNetworkMigrationCodeGenerationRequest(
             codeGenerationOutputFormatTypes: codeGenerationOutputFormatTypes, 
@@ -2841,7 +2841,7 @@ public struct Mgn: AWSService {
     /// Starts a deployment job to create the target network infrastructure based on the generated code templates.
     @Sendable
     @inlinable
-    public func startNetworkMigrationDeployment(_ input: StartNetworkMigrationDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNetworkMigrationDeployerJobResponse {
+    public func startNetworkMigrationDeployment(_ input: StartNetworkMigrationDeploymentRequest, logger: Logger = .current) async throws -> StartNetworkMigrationDeployerJobResponse {
         try await self.client.execute(
             operation: "StartNetworkMigrationDeployment", 
             path: "/network-migration/StartNetworkMigrationDeployment", 
@@ -2861,7 +2861,7 @@ public struct Mgn: AWSService {
     public func startNetworkMigrationDeployment(
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNetworkMigrationDeployerJobResponse {
         let input = StartNetworkMigrationDeploymentRequest(
             networkMigrationDefinitionID: networkMigrationDefinitionID, 
@@ -2873,7 +2873,7 @@ public struct Mgn: AWSService {
     /// Starts the network migration mapping process for a given network migration execution.
     @Sendable
     @inlinable
-    public func startNetworkMigrationMapping(_ input: StartNetworkMigrationMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNetworkMigrationMappingResponse {
+    public func startNetworkMigrationMapping(_ input: StartNetworkMigrationMappingRequest, logger: Logger = .current) async throws -> StartNetworkMigrationMappingResponse {
         try await self.client.execute(
             operation: "StartNetworkMigrationMapping", 
             path: "/network-migration/StartNetworkMigrationMapping", 
@@ -2895,7 +2895,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         securityGroupMappingStrategy: SecurityGroupMappingStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNetworkMigrationMappingResponse {
         let input = StartNetworkMigrationMappingRequest(
             networkMigrationDefinitionID: networkMigrationDefinitionID, 
@@ -2908,7 +2908,7 @@ public struct Mgn: AWSService {
     /// Starts a job to apply customer modifications to network migration mappings, such as changing properties.
     @Sendable
     @inlinable
-    public func startNetworkMigrationMappingUpdate(_ input: StartNetworkMigrationMappingUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNetworkMigrationMappingUpdateResponse {
+    public func startNetworkMigrationMappingUpdate(_ input: StartNetworkMigrationMappingUpdateRequest, logger: Logger = .current) async throws -> StartNetworkMigrationMappingUpdateResponse {
         try await self.client.execute(
             operation: "StartNetworkMigrationMappingUpdate", 
             path: "/network-migration/StartNetworkMigrationMappingUpdate", 
@@ -2932,7 +2932,7 @@ public struct Mgn: AWSService {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         segments: [StartNetworkMigrationMappingUpdateSegment]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNetworkMigrationMappingUpdateResponse {
         let input = StartNetworkMigrationMappingUpdateRequest(
             constructs: constructs, 
@@ -2946,7 +2946,7 @@ public struct Mgn: AWSService {
     /// Start replication for source server irrespective of its replication type.
     @Sendable
     @inlinable
-    public func startReplication(_ input: StartReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func startReplication(_ input: StartReplicationRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "StartReplication", 
             path: "/StartReplication", 
@@ -2966,7 +2966,7 @@ public struct Mgn: AWSService {
     public func startReplication(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = StartReplicationRequest(
             accountID: accountID, 
@@ -2978,7 +2978,7 @@ public struct Mgn: AWSService {
     /// Launches a Test Instance for specific Source Servers. This command starts a LAUNCH job whose initiatedBy property is StartTest and changes the SourceServer.lifeCycle.state property to TESTING.
     @Sendable
     @inlinable
-    public func startTest(_ input: StartTestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTestResponse {
+    public func startTest(_ input: StartTestRequest, logger: Logger = .current) async throws -> StartTestResponse {
         try await self.client.execute(
             operation: "StartTest", 
             path: "/StartTest", 
@@ -3000,7 +3000,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         sourceServerIDs: [String],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTestResponse {
         let input = StartTestRequest(
             accountID: accountID, 
@@ -3013,7 +3013,7 @@ public struct Mgn: AWSService {
     /// Stop Replication.
     @Sendable
     @inlinable
-    public func stopReplication(_ input: StopReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func stopReplication(_ input: StopReplicationRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "StopReplication", 
             path: "/StopReplication", 
@@ -3033,7 +3033,7 @@ public struct Mgn: AWSService {
     public func stopReplication(
         accountID: String? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = StopReplicationRequest(
             accountID: accountID, 
@@ -3045,7 +3045,7 @@ public struct Mgn: AWSService {
     /// Adds or overwrites only the specified tags for the specified Application Migration Service resource or resources. When you specify an existing tag key, the value is overwritten with the new value. Each resource can have a maximum of 50 tags. Each tag consists of a key and optional value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -3065,7 +3065,7 @@ public struct Mgn: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3077,7 +3077,7 @@ public struct Mgn: AWSService {
     /// Starts a job that terminates specific launched EC2 Test and Cutover instances. This command will not work for any Source Server with a lifecycle.state of TESTING, CUTTING_OVER, or CUTOVER.
     @Sendable
     @inlinable
-    public func terminateTargetInstances(_ input: TerminateTargetInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateTargetInstancesResponse {
+    public func terminateTargetInstances(_ input: TerminateTargetInstancesRequest, logger: Logger = .current) async throws -> TerminateTargetInstancesResponse {
         try await self.client.execute(
             operation: "TerminateTargetInstances", 
             path: "/TerminateTargetInstances", 
@@ -3099,7 +3099,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         sourceServerIDs: [String],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateTargetInstancesResponse {
         let input = TerminateTargetInstancesRequest(
             accountID: accountID, 
@@ -3112,7 +3112,7 @@ public struct Mgn: AWSService {
     /// Unarchive application.
     @Sendable
     @inlinable
-    public func unarchiveApplication(_ input: UnarchiveApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Application {
+    public func unarchiveApplication(_ input: UnarchiveApplicationRequest, logger: Logger = .current) async throws -> Application {
         try await self.client.execute(
             operation: "UnarchiveApplication", 
             path: "/UnarchiveApplication", 
@@ -3132,7 +3132,7 @@ public struct Mgn: AWSService {
     public func unarchiveApplication(
         accountID: String? = nil,
         applicationID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Application {
         let input = UnarchiveApplicationRequest(
             accountID: accountID, 
@@ -3144,7 +3144,7 @@ public struct Mgn: AWSService {
     /// Unarchive wave.
     @Sendable
     @inlinable
-    public func unarchiveWave(_ input: UnarchiveWaveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Wave {
+    public func unarchiveWave(_ input: UnarchiveWaveRequest, logger: Logger = .current) async throws -> Wave {
         try await self.client.execute(
             operation: "UnarchiveWave", 
             path: "/UnarchiveWave", 
@@ -3164,7 +3164,7 @@ public struct Mgn: AWSService {
     public func unarchiveWave(
         accountID: String? = nil,
         waveID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Wave {
         let input = UnarchiveWaveRequest(
             accountID: accountID, 
@@ -3176,7 +3176,7 @@ public struct Mgn: AWSService {
     /// Deletes the specified set of tags from the specified set of Application Migration Service resources.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -3196,7 +3196,7 @@ public struct Mgn: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3208,7 +3208,7 @@ public struct Mgn: AWSService {
     /// Update application.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Application {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> Application {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/UpdateApplication", 
@@ -3232,7 +3232,7 @@ public struct Mgn: AWSService {
         applicationID: String,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Application {
         let input = UpdateApplicationRequest(
             accountID: accountID, 
@@ -3246,7 +3246,7 @@ public struct Mgn: AWSService {
     /// Update Connector.
     @Sendable
     @inlinable
-    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connector {
+    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = .current) async throws -> Connector {
         try await self.client.execute(
             operation: "UpdateConnector", 
             path: "/UpdateConnector", 
@@ -3268,7 +3268,7 @@ public struct Mgn: AWSService {
         connectorID: String,
         name: String? = nil,
         ssmCommandConfig: ConnectorSsmCommandConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connector {
         let input = UpdateConnectorRequest(
             connectorID: connectorID, 
@@ -3281,7 +3281,7 @@ public struct Mgn: AWSService {
     /// Updates multiple LaunchConfigurations by Source Server ID.  bootMode valid values are LEGACY_BIOS | UEFI | USE_SOURCE
     @Sendable
     @inlinable
-    public func updateLaunchConfiguration(_ input: UpdateLaunchConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LaunchConfiguration {
+    public func updateLaunchConfiguration(_ input: UpdateLaunchConfigurationRequest, logger: Logger = .current) async throws -> LaunchConfiguration {
         try await self.client.execute(
             operation: "UpdateLaunchConfiguration", 
             path: "/UpdateLaunchConfiguration", 
@@ -3321,7 +3321,7 @@ public struct Mgn: AWSService {
         postLaunchActions: PostLaunchActions? = nil,
         sourceServerID: String,
         targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LaunchConfiguration {
         let input = UpdateLaunchConfigurationRequest(
             accountID: accountID, 
@@ -3343,7 +3343,7 @@ public struct Mgn: AWSService {
     /// Updates an existing Launch Configuration Template by ID.
     @Sendable
     @inlinable
-    public func updateLaunchConfigurationTemplate(_ input: UpdateLaunchConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LaunchConfigurationTemplate {
+    public func updateLaunchConfigurationTemplate(_ input: UpdateLaunchConfigurationTemplateRequest, logger: Logger = .current) async throws -> LaunchConfigurationTemplate {
         try await self.client.execute(
             operation: "UpdateLaunchConfigurationTemplate", 
             path: "/UpdateLaunchConfigurationTemplate", 
@@ -3391,7 +3391,7 @@ public struct Mgn: AWSService {
         smallVolumeConf: LaunchTemplateDiskConf? = nil,
         smallVolumeMaxSize: Int64? = nil,
         targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LaunchConfigurationTemplate {
         let input = UpdateLaunchConfigurationTemplateRequest(
             associatePublicIpAddress: associatePublicIpAddress, 
@@ -3417,7 +3417,7 @@ public struct Mgn: AWSService {
     /// Updates an existing network migration definition with new source or target configurations.
     @Sendable
     @inlinable
-    public func updateNetworkMigrationDefinition(_ input: UpdateNetworkMigrationDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> NetworkMigrationDefinition {
+    public func updateNetworkMigrationDefinition(_ input: UpdateNetworkMigrationDefinitionRequest, logger: Logger = .current) async throws -> NetworkMigrationDefinition {
         try await self.client.execute(
             operation: "UpdateNetworkMigrationDefinition", 
             path: "/network-migration/UpdateNetworkMigrationDefinition", 
@@ -3453,7 +3453,7 @@ public struct Mgn: AWSService {
         targetNetwork: TargetNetworkUpdate? = nil,
         targetS3Configuration: TargetS3ConfigurationUpdate? = nil,
         vpcProvisioningStrategy: VpcProvisioningStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NetworkMigrationDefinition {
         let input = UpdateNetworkMigrationDefinitionRequest(
             cidrMappings: cidrMappings, 
@@ -3473,7 +3473,7 @@ public struct Mgn: AWSService {
     /// Updates a mapper segment's configuration, such as changing its scope tags.
     @Sendable
     @inlinable
-    public func updateNetworkMigrationMapperSegment(_ input: UpdateNetworkMigrationMapperSegmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> NetworkMigrationMapperSegment {
+    public func updateNetworkMigrationMapperSegment(_ input: UpdateNetworkMigrationMapperSegmentRequest, logger: Logger = .current) async throws -> NetworkMigrationMapperSegment {
         try await self.client.execute(
             operation: "UpdateNetworkMigrationMapperSegment", 
             path: "/network-migration/UpdateNetworkMigrationMapperSegment", 
@@ -3497,7 +3497,7 @@ public struct Mgn: AWSService {
         networkMigrationExecutionID: String,
         scopeTags: [String: String]? = nil,
         segmentID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NetworkMigrationMapperSegment {
         let input = UpdateNetworkMigrationMapperSegmentRequest(
             networkMigrationDefinitionID: networkMigrationDefinitionID, 
@@ -3511,7 +3511,7 @@ public struct Mgn: AWSService {
     /// Allows you to update multiple ReplicationConfigurations by Source Server ID.
     @Sendable
     @inlinable
-    public func updateReplicationConfiguration(_ input: UpdateReplicationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicationConfiguration {
+    public func updateReplicationConfiguration(_ input: UpdateReplicationConfigurationRequest, logger: Logger = .current) async throws -> ReplicationConfiguration {
         try await self.client.execute(
             operation: "UpdateReplicationConfiguration", 
             path: "/UpdateReplicationConfiguration", 
@@ -3567,7 +3567,7 @@ public struct Mgn: AWSService {
         storeSnapshotOnLocalZone: Bool? = nil,
         useDedicatedReplicationServer: Bool? = nil,
         useFipsEndpoint: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicationConfiguration {
         let input = UpdateReplicationConfigurationRequest(
             accountID: accountID, 
@@ -3597,7 +3597,7 @@ public struct Mgn: AWSService {
     /// Updates a ReplicationConfigurationTemplate by ID.
     @Sendable
     @inlinable
-    public func updateReplicationConfigurationTemplate(_ input: UpdateReplicationConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicationConfigurationTemplate {
+    public func updateReplicationConfigurationTemplate(_ input: UpdateReplicationConfigurationTemplateRequest, logger: Logger = .current) async throws -> ReplicationConfigurationTemplate {
         try await self.client.execute(
             operation: "UpdateReplicationConfigurationTemplate", 
             path: "/UpdateReplicationConfigurationTemplate", 
@@ -3649,7 +3649,7 @@ public struct Mgn: AWSService {
         storeSnapshotOnLocalZone: Bool? = nil,
         useDedicatedReplicationServer: Bool? = nil,
         useFipsEndpoint: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicationConfigurationTemplate {
         let input = UpdateReplicationConfigurationTemplateRequest(
             arn: arn, 
@@ -3677,7 +3677,7 @@ public struct Mgn: AWSService {
     /// Update Source Server.
     @Sendable
     @inlinable
-    public func updateSourceServer(_ input: UpdateSourceServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func updateSourceServer(_ input: UpdateSourceServerRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "UpdateSourceServer", 
             path: "/UpdateSourceServer", 
@@ -3705,7 +3705,7 @@ public struct Mgn: AWSService {
         platform: String? = nil,
         sourceServerID: String,
         userProvidedID: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = UpdateSourceServerRequest(
             accountID: accountID, 
@@ -3721,7 +3721,7 @@ public struct Mgn: AWSService {
     /// Allows you to change between the AGENT_BASED replication type and the SNAPSHOT_SHIPPING replication type.  SNAPSHOT_SHIPPING should be used for agentless replication.
     @Sendable
     @inlinable
-    public func updateSourceServerReplicationType(_ input: UpdateSourceServerReplicationTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func updateSourceServerReplicationType(_ input: UpdateSourceServerReplicationTypeRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "UpdateSourceServerReplicationType", 
             path: "/UpdateSourceServerReplicationType", 
@@ -3743,7 +3743,7 @@ public struct Mgn: AWSService {
         accountID: String? = nil,
         replicationType: ReplicationType,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = UpdateSourceServerReplicationTypeRequest(
             accountID: accountID, 
@@ -3756,7 +3756,7 @@ public struct Mgn: AWSService {
     /// Update wave.
     @Sendable
     @inlinable
-    public func updateWave(_ input: UpdateWaveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Wave {
+    public func updateWave(_ input: UpdateWaveRequest, logger: Logger = .current) async throws -> Wave {
         try await self.client.execute(
             operation: "UpdateWave", 
             path: "/UpdateWave", 
@@ -3780,7 +3780,7 @@ public struct Mgn: AWSService {
         description: String? = nil,
         name: String? = nil,
         waveID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Wave {
         let input = UpdateWaveRequest(
             accountID: accountID, 
@@ -3813,7 +3813,7 @@ extension Mgn {
     @inlinable
     public func describeJobLogItemsPaginator(
         _ input: DescribeJobLogItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeJobLogItemsRequest, DescribeJobLogItemsResponse> {
         return .init(
             input: input,
@@ -3835,7 +3835,7 @@ extension Mgn {
         accountID: String? = nil,
         jobID: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeJobLogItemsRequest, DescribeJobLogItemsResponse> {
         let input = DescribeJobLogItemsRequest(
             accountID: accountID, 
@@ -3853,7 +3853,7 @@ extension Mgn {
     @inlinable
     public func describeJobsPaginator(
         _ input: DescribeJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeJobsRequest, DescribeJobsResponse> {
         return .init(
             input: input,
@@ -3875,7 +3875,7 @@ extension Mgn {
         accountID: String? = nil,
         filters: DescribeJobsRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeJobsRequest, DescribeJobsResponse> {
         let input = DescribeJobsRequest(
             accountID: accountID, 
@@ -3893,7 +3893,7 @@ extension Mgn {
     @inlinable
     public func describeLaunchConfigurationTemplatesPaginator(
         _ input: DescribeLaunchConfigurationTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeLaunchConfigurationTemplatesRequest, DescribeLaunchConfigurationTemplatesResponse> {
         return .init(
             input: input,
@@ -3913,7 +3913,7 @@ extension Mgn {
     public func describeLaunchConfigurationTemplatesPaginator(
         launchConfigurationTemplateIDs: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeLaunchConfigurationTemplatesRequest, DescribeLaunchConfigurationTemplatesResponse> {
         let input = DescribeLaunchConfigurationTemplatesRequest(
             launchConfigurationTemplateIDs: launchConfigurationTemplateIDs, 
@@ -3930,7 +3930,7 @@ extension Mgn {
     @inlinable
     public func describeReplicationConfigurationTemplatesPaginator(
         _ input: DescribeReplicationConfigurationTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationConfigurationTemplatesRequest, DescribeReplicationConfigurationTemplatesResponse> {
         return .init(
             input: input,
@@ -3950,7 +3950,7 @@ extension Mgn {
     public func describeReplicationConfigurationTemplatesPaginator(
         maxResults: Int? = nil,
         replicationConfigurationTemplateIDs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationConfigurationTemplatesRequest, DescribeReplicationConfigurationTemplatesResponse> {
         let input = DescribeReplicationConfigurationTemplatesRequest(
             maxResults: maxResults, 
@@ -3967,7 +3967,7 @@ extension Mgn {
     @inlinable
     public func describeSourceServersPaginator(
         _ input: DescribeSourceServersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSourceServersRequest, DescribeSourceServersResponse> {
         return .init(
             input: input,
@@ -3989,7 +3989,7 @@ extension Mgn {
         accountID: String? = nil,
         filters: DescribeSourceServersRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSourceServersRequest, DescribeSourceServersResponse> {
         let input = DescribeSourceServersRequest(
             accountID: accountID, 
@@ -4007,7 +4007,7 @@ extension Mgn {
     @inlinable
     public func describeVcenterClientsPaginator(
         _ input: DescribeVcenterClientsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeVcenterClientsRequest, DescribeVcenterClientsResponse> {
         return .init(
             input: input,
@@ -4025,7 +4025,7 @@ extension Mgn {
     @inlinable
     public func describeVcenterClientsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeVcenterClientsRequest, DescribeVcenterClientsResponse> {
         let input = DescribeVcenterClientsRequest(
             maxResults: maxResults
@@ -4041,7 +4041,7 @@ extension Mgn {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -4063,7 +4063,7 @@ extension Mgn {
         accountID: String? = nil,
         filters: ListApplicationsRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             accountID: accountID, 
@@ -4081,7 +4081,7 @@ extension Mgn {
     @inlinable
     public func listConnectorsPaginator(
         _ input: ListConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         return .init(
             input: input,
@@ -4101,7 +4101,7 @@ extension Mgn {
     public func listConnectorsPaginator(
         filters: ListConnectorsRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         let input = ListConnectorsRequest(
             filters: filters, 
@@ -4118,7 +4118,7 @@ extension Mgn {
     @inlinable
     public func listExportErrorsPaginator(
         _ input: ListExportErrorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExportErrorsRequest, ListExportErrorsResponse> {
         return .init(
             input: input,
@@ -4138,7 +4138,7 @@ extension Mgn {
     public func listExportErrorsPaginator(
         exportID: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExportErrorsRequest, ListExportErrorsResponse> {
         let input = ListExportErrorsRequest(
             exportID: exportID, 
@@ -4155,7 +4155,7 @@ extension Mgn {
     @inlinable
     public func listExportsPaginator(
         _ input: ListExportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExportsRequest, ListExportsResponse> {
         return .init(
             input: input,
@@ -4175,7 +4175,7 @@ extension Mgn {
     public func listExportsPaginator(
         filters: ListExportsRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExportsRequest, ListExportsResponse> {
         let input = ListExportsRequest(
             filters: filters, 
@@ -4192,7 +4192,7 @@ extension Mgn {
     @inlinable
     public func listImportErrorsPaginator(
         _ input: ListImportErrorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportErrorsRequest, ListImportErrorsResponse> {
         return .init(
             input: input,
@@ -4212,7 +4212,7 @@ extension Mgn {
     public func listImportErrorsPaginator(
         importID: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportErrorsRequest, ListImportErrorsResponse> {
         let input = ListImportErrorsRequest(
             importID: importID, 
@@ -4229,7 +4229,7 @@ extension Mgn {
     @inlinable
     public func listImportFileEnrichmentsPaginator(
         _ input: ListImportFileEnrichmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportFileEnrichmentsRequest, ListImportFileEnrichmentsResponse> {
         return .init(
             input: input,
@@ -4249,7 +4249,7 @@ extension Mgn {
     public func listImportFileEnrichmentsPaginator(
         filters: ListImportFileEnrichmentsFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportFileEnrichmentsRequest, ListImportFileEnrichmentsResponse> {
         let input = ListImportFileEnrichmentsRequest(
             filters: filters, 
@@ -4266,7 +4266,7 @@ extension Mgn {
     @inlinable
     public func listImportsPaginator(
         _ input: ListImportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportsRequest, ListImportsResponse> {
         return .init(
             input: input,
@@ -4286,7 +4286,7 @@ extension Mgn {
     public func listImportsPaginator(
         filters: ListImportsRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportsRequest, ListImportsResponse> {
         let input = ListImportsRequest(
             filters: filters, 
@@ -4303,7 +4303,7 @@ extension Mgn {
     @inlinable
     public func listManagedAccountsPaginator(
         _ input: ListManagedAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedAccountsRequest, ListManagedAccountsResponse> {
         return .init(
             input: input,
@@ -4321,7 +4321,7 @@ extension Mgn {
     @inlinable
     public func listManagedAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedAccountsRequest, ListManagedAccountsResponse> {
         let input = ListManagedAccountsRequest(
             maxResults: maxResults
@@ -4337,7 +4337,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationAnalysesPaginator(
         _ input: ListNetworkMigrationAnalysesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationAnalysesRequest, ListNetworkMigrationAnalysesResponse> {
         return .init(
             input: input,
@@ -4361,7 +4361,7 @@ extension Mgn {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationAnalysesRequest, ListNetworkMigrationAnalysesResponse> {
         let input = ListNetworkMigrationAnalysesRequest(
             filters: filters, 
@@ -4380,7 +4380,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationAnalysisResultsPaginator(
         _ input: ListNetworkMigrationAnalysisResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationAnalysisResultsRequest, ListNetworkMigrationAnalysisResultsResponse> {
         return .init(
             input: input,
@@ -4404,7 +4404,7 @@ extension Mgn {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationAnalysisResultsRequest, ListNetworkMigrationAnalysisResultsResponse> {
         let input = ListNetworkMigrationAnalysisResultsRequest(
             filters: filters, 
@@ -4423,7 +4423,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationCodeGenerationSegmentsPaginator(
         _ input: ListNetworkMigrationCodeGenerationSegmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationCodeGenerationSegmentsRequest, ListNetworkMigrationCodeGenerationSegmentsResponse> {
         return .init(
             input: input,
@@ -4447,7 +4447,7 @@ extension Mgn {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationCodeGenerationSegmentsRequest, ListNetworkMigrationCodeGenerationSegmentsResponse> {
         let input = ListNetworkMigrationCodeGenerationSegmentsRequest(
             filters: filters, 
@@ -4466,7 +4466,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationCodeGenerationsPaginator(
         _ input: ListNetworkMigrationCodeGenerationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationCodeGenerationsRequest, ListNetworkMigrationCodeGenerationsResponse> {
         return .init(
             input: input,
@@ -4490,7 +4490,7 @@ extension Mgn {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationCodeGenerationsRequest, ListNetworkMigrationCodeGenerationsResponse> {
         let input = ListNetworkMigrationCodeGenerationsRequest(
             filters: filters, 
@@ -4509,7 +4509,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationDefinitionsPaginator(
         _ input: ListNetworkMigrationDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationDefinitionsRequest, ListNetworkMigrationDefinitionsResponse> {
         return .init(
             input: input,
@@ -4529,7 +4529,7 @@ extension Mgn {
     public func listNetworkMigrationDefinitionsPaginator(
         filters: ListNetworkMigrationDefinitionsRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationDefinitionsRequest, ListNetworkMigrationDefinitionsResponse> {
         let input = ListNetworkMigrationDefinitionsRequest(
             filters: filters, 
@@ -4546,7 +4546,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationDeployedStacksPaginator(
         _ input: ListNetworkMigrationDeployedStacksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationDeployedStacksRequest, ListNetworkMigrationDeployedStacksResponse> {
         return .init(
             input: input,
@@ -4568,7 +4568,7 @@ extension Mgn {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationDeployedStacksRequest, ListNetworkMigrationDeployedStacksResponse> {
         let input = ListNetworkMigrationDeployedStacksRequest(
             maxResults: maxResults, 
@@ -4586,7 +4586,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationDeploymentsPaginator(
         _ input: ListNetworkMigrationDeploymentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationDeploymentsRequest, ListNetworkMigrationDeployerJobResponse> {
         return .init(
             input: input,
@@ -4610,7 +4610,7 @@ extension Mgn {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationDeploymentsRequest, ListNetworkMigrationDeployerJobResponse> {
         let input = ListNetworkMigrationDeploymentsRequest(
             filters: filters, 
@@ -4629,7 +4629,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationExecutionsPaginator(
         _ input: ListNetworkMigrationExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationExecutionsRequest, ListNetworkMigrationExecutionsResponse> {
         return .init(
             input: input,
@@ -4651,7 +4651,7 @@ extension Mgn {
         filters: ListNetworkMigrationExecutionRequestFilters? = nil,
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationExecutionsRequest, ListNetworkMigrationExecutionsResponse> {
         let input = ListNetworkMigrationExecutionsRequest(
             filters: filters, 
@@ -4669,7 +4669,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationMapperSegmentConstructsPaginator(
         _ input: ListNetworkMigrationMapperSegmentConstructsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationMapperSegmentConstructsRequest, ListNetworkMigrationMapperSegmentConstructsResponse> {
         return .init(
             input: input,
@@ -4695,7 +4695,7 @@ extension Mgn {
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
         segmentID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationMapperSegmentConstructsRequest, ListNetworkMigrationMapperSegmentConstructsResponse> {
         let input = ListNetworkMigrationMapperSegmentConstructsRequest(
             filters: filters, 
@@ -4715,7 +4715,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationMapperSegmentsPaginator(
         _ input: ListNetworkMigrationMapperSegmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationMapperSegmentsRequest, ListNetworkMigrationMapperSegmentsResponse> {
         return .init(
             input: input,
@@ -4739,7 +4739,7 @@ extension Mgn {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationMapperSegmentsRequest, ListNetworkMigrationMapperSegmentsResponse> {
         let input = ListNetworkMigrationMapperSegmentsRequest(
             filters: filters, 
@@ -4758,7 +4758,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationMappingUpdatesPaginator(
         _ input: ListNetworkMigrationMappingUpdatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationMappingUpdatesRequest, ListNetworkMigrationMappingUpdatesResponse> {
         return .init(
             input: input,
@@ -4782,7 +4782,7 @@ extension Mgn {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationMappingUpdatesRequest, ListNetworkMigrationMappingUpdatesResponse> {
         let input = ListNetworkMigrationMappingUpdatesRequest(
             filters: filters, 
@@ -4801,7 +4801,7 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationMappingsPaginator(
         _ input: ListNetworkMigrationMappingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationMappingsRequest, ListNetworkMigrationMappingsResponse> {
         return .init(
             input: input,
@@ -4825,7 +4825,7 @@ extension Mgn {
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationMappingsRequest, ListNetworkMigrationMappingsResponse> {
         let input = ListNetworkMigrationMappingsRequest(
             filters: filters, 
@@ -4844,7 +4844,7 @@ extension Mgn {
     @inlinable
     public func listSourceServerActionsPaginator(
         _ input: ListSourceServerActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSourceServerActionsRequest, ListSourceServerActionsResponse> {
         return .init(
             input: input,
@@ -4868,7 +4868,7 @@ extension Mgn {
         filters: SourceServerActionsRequestFilters? = nil,
         maxResults: Int? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSourceServerActionsRequest, ListSourceServerActionsResponse> {
         let input = ListSourceServerActionsRequest(
             accountID: accountID, 
@@ -4887,7 +4887,7 @@ extension Mgn {
     @inlinable
     public func listTemplateActionsPaginator(
         _ input: ListTemplateActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplateActionsRequest, ListTemplateActionsResponse> {
         return .init(
             input: input,
@@ -4909,7 +4909,7 @@ extension Mgn {
         filters: TemplateActionsRequestFilters? = nil,
         launchConfigurationTemplateID: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplateActionsRequest, ListTemplateActionsResponse> {
         let input = ListTemplateActionsRequest(
             filters: filters, 
@@ -4927,7 +4927,7 @@ extension Mgn {
     @inlinable
     public func listWavesPaginator(
         _ input: ListWavesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWavesRequest, ListWavesResponse> {
         return .init(
             input: input,
@@ -4949,7 +4949,7 @@ extension Mgn {
         accountID: String? = nil,
         filters: ListWavesRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWavesRequest, ListWavesResponse> {
         let input = ListWavesRequest(
             accountID: accountID, 

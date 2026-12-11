@@ -121,7 +121,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Returns metadata and content for multiple entities. This is the Batch version of the DescribeEntity API and uses the same IAM permission action as DescribeEntity API.
     @Sendable
     @inlinable
-    public func batchDescribeEntities(_ input: BatchDescribeEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDescribeEntitiesResponse {
+    public func batchDescribeEntities(_ input: BatchDescribeEntitiesRequest, logger: Logger = .current) async throws -> BatchDescribeEntitiesResponse {
         try await self.client.execute(
             operation: "BatchDescribeEntities", 
             path: "/BatchDescribeEntities", 
@@ -139,7 +139,7 @@ public struct MarketplaceCatalog: AWSService {
     @inlinable
     public func batchDescribeEntities(
         entityRequestList: [EntityRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDescribeEntitiesResponse {
         let input = BatchDescribeEntitiesRequest(
             entityRequestList: entityRequestList
@@ -150,7 +150,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Used to cancel an open change request. Must be sent before the status of the request changes to APPLYING, the final stage of completing your change request. You can describe a change during the 60-day request history retention period for API calls.
     @Sendable
     @inlinable
-    public func cancelChangeSet(_ input: CancelChangeSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelChangeSetResponse {
+    public func cancelChangeSet(_ input: CancelChangeSetRequest, logger: Logger = .current) async throws -> CancelChangeSetResponse {
         try await self.client.execute(
             operation: "CancelChangeSet", 
             path: "/CancelChangeSet", 
@@ -170,7 +170,7 @@ public struct MarketplaceCatalog: AWSService {
     public func cancelChangeSet(
         catalog: String,
         changeSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelChangeSetResponse {
         let input = CancelChangeSetRequest(
             catalog: catalog, 
@@ -182,7 +182,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Deletes a resource-based policy on an entity that is identified by its resource ARN.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/DeleteResourcePolicy", 
@@ -200,7 +200,7 @@ public struct MarketplaceCatalog: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -211,7 +211,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Returns the metadata and detailed results of a single assessment, including the framework that was evaluated, the overall assessment result, and a paginated list of individual control evaluation results. To list available assessments before describing one, use the ListAssessments action.
     @Sendable
     @inlinable
-    public func describeAssessment(_ input: DescribeAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssessmentResponse {
+    public func describeAssessment(_ input: DescribeAssessmentRequest, logger: Logger = .current) async throws -> DescribeAssessmentResponse {
         try await self.client.execute(
             operation: "DescribeAssessment", 
             path: "/DescribeAssessment", 
@@ -235,7 +235,7 @@ public struct MarketplaceCatalog: AWSService {
         catalog: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssessmentResponse {
         let input = DescribeAssessmentRequest(
             assessmentIdentifier: assessmentIdentifier, 
@@ -249,7 +249,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Provides information about a given change set.
     @Sendable
     @inlinable
-    public func describeChangeSet(_ input: DescribeChangeSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChangeSetResponse {
+    public func describeChangeSet(_ input: DescribeChangeSetRequest, logger: Logger = .current) async throws -> DescribeChangeSetResponse {
         try await self.client.execute(
             operation: "DescribeChangeSet", 
             path: "/DescribeChangeSet", 
@@ -269,7 +269,7 @@ public struct MarketplaceCatalog: AWSService {
     public func describeChangeSet(
         catalog: String,
         changeSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChangeSetResponse {
         let input = DescribeChangeSetRequest(
             catalog: catalog, 
@@ -281,7 +281,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Returns the metadata and content of the entity.
     @Sendable
     @inlinable
-    public func describeEntity(_ input: DescribeEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntityResponse {
+    public func describeEntity(_ input: DescribeEntityRequest, logger: Logger = .current) async throws -> DescribeEntityResponse {
         try await self.client.execute(
             operation: "DescribeEntity", 
             path: "/DescribeEntity", 
@@ -301,7 +301,7 @@ public struct MarketplaceCatalog: AWSService {
     public func describeEntity(
         catalog: String,
         entityId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEntityResponse {
         let input = DescribeEntityRequest(
             catalog: catalog, 
@@ -313,7 +313,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Gets a resource-based policy of an entity that is identified by its resource ARN.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/GetResourcePolicy", 
@@ -331,7 +331,7 @@ public struct MarketplaceCatalog: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -342,7 +342,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Returns a paginated list of assessments associated with an entity or change set in AWS Marketplace. An assessment is the result of evaluating a product or change set against a framework, such as AMI Security or Container Security. Use the AssessmentTargetFilter to scope results to a specific entity or change set, and use FrameworkFilters to scope results to a single framework. To retrieve detailed control-level results for an individual assessment, use the DescribeAssessment action. Results are sorted by assessment creation time in descending order.
     @Sendable
     @inlinable
-    public func listAssessments(_ input: ListAssessmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssessmentsResponse {
+    public func listAssessments(_ input: ListAssessmentsRequest, logger: Logger = .current) async throws -> ListAssessmentsResponse {
         try await self.client.execute(
             operation: "ListAssessments", 
             path: "/ListAssessments", 
@@ -370,7 +370,7 @@ public struct MarketplaceCatalog: AWSService {
         frameworkId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssessmentsResponse {
         let input = ListAssessmentsRequest(
             assessmentTargetFilter: assessmentTargetFilter, 
@@ -386,7 +386,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Returns the list of change sets owned by the account being used to make the call. You can filter this list by providing any combination of entityId, ChangeSetName, and status. If you provide more than one filter, the API operation applies a logical AND between the filters. You can describe a change during the 60-day request history retention period for API calls.
     @Sendable
     @inlinable
-    public func listChangeSets(_ input: ListChangeSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChangeSetsResponse {
+    public func listChangeSets(_ input: ListChangeSetsRequest, logger: Logger = .current) async throws -> ListChangeSetsResponse {
         try await self.client.execute(
             operation: "ListChangeSets", 
             path: "/ListChangeSets", 
@@ -412,7 +412,7 @@ public struct MarketplaceCatalog: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sort: Sort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChangeSetsResponse {
         let input = ListChangeSetsRequest(
             catalog: catalog, 
@@ -427,7 +427,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Provides the list of entities of a given type.
     @Sendable
     @inlinable
-    public func listEntities(_ input: ListEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntitiesResponse {
+    public func listEntities(_ input: ListEntitiesRequest, logger: Logger = .current) async throws -> ListEntitiesResponse {
         try await self.client.execute(
             operation: "ListEntities", 
             path: "/ListEntities", 
@@ -461,7 +461,7 @@ public struct MarketplaceCatalog: AWSService {
         nextToken: String? = nil,
         ownershipType: OwnershipType? = nil,
         sort: Sort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntitiesResponse {
         let input = ListEntitiesRequest(
             catalog: catalog, 
@@ -480,7 +480,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Lists all tags that have been added to a resource (either an entity or change set).
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/ListTagsForResource", 
@@ -498,7 +498,7 @@ public struct MarketplaceCatalog: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -509,7 +509,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Attaches a resource-based policy to an entity. Examples of an entity include: AmiProduct and ContainerProduct.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/PutResourcePolicy", 
@@ -529,7 +529,7 @@ public struct MarketplaceCatalog: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -541,7 +541,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Allows you to request changes for your entities. Within a single ChangeSet, you can't start the same change type against the same entity multiple times. Additionally, when a ChangeSet is running, all the entities targeted by the different changes are locked until the change set has completed (either succeeded, cancelled, or failed). If you try to start a change set containing a change against an entity that is already locked, you will receive a ResourceInUseException error. For example, you can't start the ChangeSet described in the example later in this topic because it contains two changes to run the same change type (AddRevisions) against the same entity (entity-id@1). For more information about working with change sets, see  Working with change sets. For information about change types for single-AMI products, see Working with single-AMI products. Also, for more information about change types available for container-based products, see Working with container products. To download "DetailsDocument" shapes, see Python  and Java shapes on GitHub.
     @Sendable
     @inlinable
-    public func startChangeSet(_ input: StartChangeSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartChangeSetResponse {
+    public func startChangeSet(_ input: StartChangeSetRequest, logger: Logger = .current) async throws -> StartChangeSetResponse {
         try await self.client.execute(
             operation: "StartChangeSet", 
             path: "/StartChangeSet", 
@@ -569,7 +569,7 @@ public struct MarketplaceCatalog: AWSService {
         changeSetTags: [Tag]? = nil,
         clientRequestToken: String? = StartChangeSetRequest.idempotencyToken(),
         intent: Intent? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartChangeSetResponse {
         let input = StartChangeSetRequest(
             catalog: catalog, 
@@ -585,7 +585,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Tags a resource (either an entity or change set).
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/TagResource", 
@@ -605,7 +605,7 @@ public struct MarketplaceCatalog: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -617,7 +617,7 @@ public struct MarketplaceCatalog: AWSService {
     /// Removes a tag or list of tags from a resource (either an entity or change set).
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/UntagResource", 
@@ -637,7 +637,7 @@ public struct MarketplaceCatalog: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -668,7 +668,7 @@ extension MarketplaceCatalog {
     @inlinable
     public func describeAssessmentPaginator(
         _ input: DescribeAssessmentRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAssessmentRequest, DescribeAssessmentResponse> {
         return .init(
             input: input,
@@ -690,7 +690,7 @@ extension MarketplaceCatalog {
         assessmentIdentifier: String,
         catalog: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAssessmentRequest, DescribeAssessmentResponse> {
         let input = DescribeAssessmentRequest(
             assessmentIdentifier: assessmentIdentifier, 
@@ -708,7 +708,7 @@ extension MarketplaceCatalog {
     @inlinable
     public func listAssessmentsPaginator(
         _ input: ListAssessmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssessmentsRequest, ListAssessmentsResponse> {
         return .init(
             input: input,
@@ -734,7 +734,7 @@ extension MarketplaceCatalog {
         frameworkFilters: FrameworkFilters? = nil,
         frameworkId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssessmentsRequest, ListAssessmentsResponse> {
         let input = ListAssessmentsRequest(
             assessmentTargetFilter: assessmentTargetFilter, 
@@ -754,7 +754,7 @@ extension MarketplaceCatalog {
     @inlinable
     public func listChangeSetsPaginator(
         _ input: ListChangeSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChangeSetsRequest, ListChangeSetsResponse> {
         return .init(
             input: input,
@@ -778,7 +778,7 @@ extension MarketplaceCatalog {
         filterList: [Filter]? = nil,
         maxResults: Int? = nil,
         sort: Sort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChangeSetsRequest, ListChangeSetsResponse> {
         let input = ListChangeSetsRequest(
             catalog: catalog, 
@@ -797,7 +797,7 @@ extension MarketplaceCatalog {
     @inlinable
     public func listEntitiesPaginator(
         _ input: ListEntitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntitiesRequest, ListEntitiesResponse> {
         return .init(
             input: input,
@@ -829,7 +829,7 @@ extension MarketplaceCatalog {
         maxResults: Int? = nil,
         ownershipType: OwnershipType? = nil,
         sort: Sort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntitiesRequest, ListEntitiesResponse> {
         let input = ListEntitiesRequest(
             catalog: catalog, 

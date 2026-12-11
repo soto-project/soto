@@ -121,7 +121,7 @@ public struct BedrockAgent: AWSService {
     /// Makes an agent a collaborator for another agent.
     @Sendable
     @inlinable
-    public func associateAgentCollaborator(_ input: AssociateAgentCollaboratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAgentCollaboratorResponse {
+    public func associateAgentCollaborator(_ input: AssociateAgentCollaboratorRequest, logger: Logger = .current) async throws -> AssociateAgentCollaboratorResponse {
         try await self.client.execute(
             operation: "AssociateAgentCollaborator", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/", 
@@ -151,7 +151,7 @@ public struct BedrockAgent: AWSService {
         collaborationInstruction: String,
         collaboratorName: String,
         relayConversationHistory: RelayConversationHistory? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAgentCollaboratorResponse {
         let input = AssociateAgentCollaboratorRequest(
             agentDescriptor: agentDescriptor, 
@@ -168,7 +168,7 @@ public struct BedrockAgent: AWSService {
     /// Associates a knowledge base with an agent. If a knowledge base is associated and its indexState is set to Enabled, the agent queries the knowledge base for information to augment its response to the user.
     @Sendable
     @inlinable
-    public func associateAgentKnowledgeBase(_ input: AssociateAgentKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAgentKnowledgeBaseResponse {
+    public func associateAgentKnowledgeBase(_ input: AssociateAgentKnowledgeBaseRequest, logger: Logger = .current) async throws -> AssociateAgentKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "AssociateAgentKnowledgeBase", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/", 
@@ -194,7 +194,7 @@ public struct BedrockAgent: AWSService {
         description: String,
         knowledgeBaseId: String,
         knowledgeBaseState: KnowledgeBaseState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAgentKnowledgeBaseResponse {
         let input = AssociateAgentKnowledgeBaseRequest(
             agentId: agentId, 
@@ -209,7 +209,7 @@ public struct BedrockAgent: AWSService {
     ///  Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more information, see Amazon Bedrock Agents Classic availability change.  Creates an agent that orchestrates interactions between foundation models, data sources, software applications, user conversations, and APIs to carry out tasks to help customers.   Specify the following fields for security purposes.    agentResourceRoleArn – The Amazon Resource Name (ARN) of the role with permissions to invoke API operations on an agent.   (Optional) customerEncryptionKeyArn – The Amazon Resource Name (ARN) of a KMS key to encrypt the creation of the agent.   (Optional) idleSessionTTLinSeconds – Specify the number of seconds for which the agent should maintain session information. After this time expires, the subsequent InvokeAgent request begins a new session.     To enable your agent to retain conversational context across multiple sessions, include a memoryConfiguration object. For more information, see Configure memory.   To override the default prompt behavior for agent orchestration and to use advanced prompts, include a promptOverrideConfiguration object. For more information, see Advanced prompts.   If your agent fails to be created, the response returns a list of failureReasons alongside a list of recommendedActions for you to troubleshoot.   The agent instructions will not be honored if your agent has only one knowledge base, uses default prompts, has no action group, and user input is disabled.
     @Sendable
     @inlinable
-    public func createAgent(_ input: CreateAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentResponse {
+    public func createAgent(_ input: CreateAgentRequest, logger: Logger = .current) async throws -> CreateAgentResponse {
         try await self.client.execute(
             operation: "CreateAgent", 
             path: "/agents/", 
@@ -255,7 +255,7 @@ public struct BedrockAgent: AWSService {
         orchestrationType: OrchestrationType? = nil,
         promptOverrideConfiguration: PromptOverrideConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentResponse {
         let input = CreateAgentRequest(
             agentCollaboration: agentCollaboration, 
@@ -280,7 +280,7 @@ public struct BedrockAgent: AWSService {
     /// Creates an action group for an agent. An action group represents the actions that an agent can carry out for the customer by defining the APIs that an agent can call and the logic for calling them. To allow your agent to request the user for additional information when trying to complete a task, add an action group with the parentActionGroupSignature field set to AMAZON.UserInput.  To allow your agent to generate, run, and troubleshoot code when trying to complete a task, add an action group with the parentActionGroupSignature field set to AMAZON.CodeInterpreter.  You must leave the description, apiSchema, and actionGroupExecutor fields blank for this action group. During orchestration, if your agent determines that it needs to invoke an API in an action group, but doesn't have enough information to complete the API request, it will invoke this action group instead and return an Observation reprompting the user for more information.
     @Sendable
     @inlinable
-    public func createAgentActionGroup(_ input: CreateAgentActionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentActionGroupResponse {
+    public func createAgentActionGroup(_ input: CreateAgentActionGroupRequest, logger: Logger = .current) async throws -> CreateAgentActionGroupResponse {
         try await self.client.execute(
             operation: "CreateAgentActionGroup", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/actiongroups/", 
@@ -318,7 +318,7 @@ public struct BedrockAgent: AWSService {
         functionSchema: FunctionSchema? = nil,
         parentActionGroupSignature: ActionGroupSignature? = nil,
         parentActionGroupSignatureParams: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentActionGroupResponse {
         let input = CreateAgentActionGroupRequest(
             actionGroupExecutor: actionGroupExecutor, 
@@ -339,7 +339,7 @@ public struct BedrockAgent: AWSService {
     /// Creates an alias of an agent that can be used to deploy the agent.
     @Sendable
     @inlinable
-    public func createAgentAlias(_ input: CreateAgentAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentAliasResponse {
+    public func createAgentAlias(_ input: CreateAgentAliasRequest, logger: Logger = .current) async throws -> CreateAgentAliasResponse {
         try await self.client.execute(
             operation: "CreateAgentAlias", 
             path: "/agents/{agentId}/agentaliases/", 
@@ -367,7 +367,7 @@ public struct BedrockAgent: AWSService {
         description: String? = nil,
         routingConfiguration: [AgentAliasRoutingConfigurationListItem]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentAliasResponse {
         let input = CreateAgentAliasRequest(
             agentAliasName: agentAliasName, 
@@ -383,7 +383,7 @@ public struct BedrockAgent: AWSService {
     /// Connects a knowledge base to a data source. You specify the configuration for the specific data source service in the dataSourceConfiguration field.  You can't change the chunkingConfiguration after you create the data source connector.
     @Sendable
     @inlinable
-    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSourceResponse {
+    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = .current) async throws -> CreateDataSourceResponse {
         try await self.client.execute(
             operation: "CreateDataSource", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/", 
@@ -415,7 +415,7 @@ public struct BedrockAgent: AWSService {
         name: String,
         serverSideEncryptionConfiguration: ServerSideEncryptionConfiguration? = nil,
         vectorIngestionConfiguration: VectorIngestionConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSourceResponse {
         let input = CreateDataSourceRequest(
             clientToken: clientToken, 
@@ -433,7 +433,7 @@ public struct BedrockAgent: AWSService {
     /// Creates a prompt flow that you can use to send an input through various steps to yield an output. Configure nodes, each of which corresponds to a step of the flow, and create connections between the nodes to create paths to different outputs. For more information, see How it works and Create a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createFlow(_ input: CreateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFlowResponse {
+    public func createFlow(_ input: CreateFlowRequest, logger: Logger = .current) async throws -> CreateFlowResponse {
         try await self.client.execute(
             operation: "CreateFlow", 
             path: "/flows/", 
@@ -463,7 +463,7 @@ public struct BedrockAgent: AWSService {
         executionRoleArn: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFlowResponse {
         let input = CreateFlowRequest(
             clientToken: clientToken, 
@@ -480,7 +480,7 @@ public struct BedrockAgent: AWSService {
     /// Creates an alias of a flow for deployment. For more information, see Deploy a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createFlowAlias(_ input: CreateFlowAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFlowAliasResponse {
+    public func createFlowAlias(_ input: CreateFlowAliasRequest, logger: Logger = .current) async throws -> CreateFlowAliasResponse {
         try await self.client.execute(
             operation: "CreateFlowAlias", 
             path: "/flows/{flowIdentifier}/aliases", 
@@ -510,7 +510,7 @@ public struct BedrockAgent: AWSService {
         name: String,
         routingConfiguration: [FlowAliasRoutingConfigurationListItem],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFlowAliasResponse {
         let input = CreateFlowAliasRequest(
             clientToken: clientToken, 
@@ -527,7 +527,7 @@ public struct BedrockAgent: AWSService {
     /// Creates a version of the flow that you can deploy. For more information, see Deploy a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createFlowVersion(_ input: CreateFlowVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFlowVersionResponse {
+    public func createFlowVersion(_ input: CreateFlowVersionRequest, logger: Logger = .current) async throws -> CreateFlowVersionResponse {
         try await self.client.execute(
             operation: "CreateFlowVersion", 
             path: "/flows/{flowIdentifier}/versions", 
@@ -549,7 +549,7 @@ public struct BedrockAgent: AWSService {
         clientToken: String? = CreateFlowVersionRequest.idempotencyToken(),
         description: String? = nil,
         flowIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFlowVersionResponse {
         let input = CreateFlowVersionRequest(
             clientToken: clientToken, 
@@ -562,7 +562,7 @@ public struct BedrockAgent: AWSService {
     /// Creates a knowledge base. A knowledge base contains your data sources so that Large Language Models (LLMs) can use your data. To create a knowledge base, you must first set up your data sources and configure a supported vector store. For more information, see Set up a knowledge base.  To create a managed knowledge base, provide a managedKnowledgeBaseConfiguration during creation. For more information, see Build a managed knowledge base.    Provide the name and an optional description.   Provide the Amazon Resource Name (ARN) with permissions to create a knowledge base in the roleArn field.   For managed knowledge bases, set embeddingModelType to MANAGED to use the service-managed embedding model, or CUSTOM with an embeddingModelArn to use your own. To use your own KMS key for encryption, provide the ARN in serverSideEncryptionConfiguration. No vector store configuration is required for managed knowledge bases.   For self-managed knowledge bases, provide the embedding model to use in the embeddingModelArn field in the knowledgeBaseConfiguration object.   For self-managed knowledge bases, provide the configuration for your vector store in the storageConfiguration object.   For an Amazon OpenSearch Service database, use the opensearchServerlessConfiguration object. For more information, see Create a vector store in Amazon OpenSearch Service.   For an Amazon Aurora database, use the RdsConfiguration object. For more information, see Create a vector store in Amazon Aurora.   For a Pinecone database, use the pineconeConfiguration object. For more information, see Create a vector store in Pinecone.   For a Redis Enterprise Cloud database, use the redisEnterpriseCloudConfiguration object. For more information, see Create a vector store in Redis Enterprise Cloud.
     @Sendable
     @inlinable
-    public func createKnowledgeBase(_ input: CreateKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKnowledgeBaseResponse {
+    public func createKnowledgeBase(_ input: CreateKnowledgeBaseRequest, logger: Logger = .current) async throws -> CreateKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "CreateKnowledgeBase", 
             path: "/knowledgebases/", 
@@ -592,7 +592,7 @@ public struct BedrockAgent: AWSService {
         roleArn: String,
         storageConfiguration: StorageConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKnowledgeBaseResponse {
         let input = CreateKnowledgeBaseRequest(
             clientToken: clientToken, 
@@ -609,7 +609,7 @@ public struct BedrockAgent: AWSService {
     /// Creates a prompt in your prompt library that you can add to a flow. For more information, see Prompt management in Amazon Bedrock, Create a prompt using Prompt management and Prompt flows in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createPrompt(_ input: CreatePromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePromptResponse {
+    public func createPrompt(_ input: CreatePromptRequest, logger: Logger = .current) async throws -> CreatePromptResponse {
         try await self.client.execute(
             operation: "CreatePrompt", 
             path: "/prompts/", 
@@ -639,7 +639,7 @@ public struct BedrockAgent: AWSService {
         name: String,
         tags: [String: String]? = nil,
         variants: [PromptVariant]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePromptResponse {
         let input = CreatePromptRequest(
             clientToken: clientToken, 
@@ -656,7 +656,7 @@ public struct BedrockAgent: AWSService {
     /// Creates a static snapshot of your prompt that can be deployed to production. For more information, see Deploy prompts using Prompt management by creating versions in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func createPromptVersion(_ input: CreatePromptVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePromptVersionResponse {
+    public func createPromptVersion(_ input: CreatePromptVersionRequest, logger: Logger = .current) async throws -> CreatePromptVersionResponse {
         try await self.client.execute(
             operation: "CreatePromptVersion", 
             path: "/prompts/{promptIdentifier}/versions", 
@@ -680,7 +680,7 @@ public struct BedrockAgent: AWSService {
         description: String? = nil,
         promptIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePromptVersionResponse {
         let input = CreatePromptVersionRequest(
             clientToken: clientToken, 
@@ -694,7 +694,7 @@ public struct BedrockAgent: AWSService {
     /// Creates a VPC configuration that lets a knowledge base connect to a resource in your private VPC. This operation is asynchronous: it returns a vpcConfigurationId with status CREATING. Poll GetVpcConfiguration until the status becomes CREATED or CREATE_FAILED.
     @Sendable
     @inlinable
-    public func createVpcConfiguration(_ input: CreateVpcConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcConfigurationResponse {
+    public func createVpcConfiguration(_ input: CreateVpcConfigurationRequest, logger: Logger = .current) async throws -> CreateVpcConfigurationResponse {
         try await self.client.execute(
             operation: "CreateVpcConfiguration", 
             path: "/knowledgebases/{knowledgeBaseId}/vpcconfigurations/", 
@@ -734,7 +734,7 @@ public struct BedrockAgent: AWSService {
         subnetIds: [String],
         tlsServerName: String? = nil,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcConfigurationResponse {
         let input = CreateVpcConfigurationRequest(
             clientToken: clientToken, 
@@ -756,7 +756,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes an agent.
     @Sendable
     @inlinable
-    public func deleteAgent(_ input: DeleteAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentResponse {
+    public func deleteAgent(_ input: DeleteAgentRequest, logger: Logger = .current) async throws -> DeleteAgentResponse {
         try await self.client.execute(
             operation: "DeleteAgent", 
             path: "/agents/{agentId}/", 
@@ -776,7 +776,7 @@ public struct BedrockAgent: AWSService {
     public func deleteAgent(
         agentId: String,
         skipResourceInUseCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentResponse {
         let input = DeleteAgentRequest(
             agentId: agentId, 
@@ -788,7 +788,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes an action group in an agent.
     @Sendable
     @inlinable
-    public func deleteAgentActionGroup(_ input: DeleteAgentActionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentActionGroupResponse {
+    public func deleteAgentActionGroup(_ input: DeleteAgentActionGroupRequest, logger: Logger = .current) async throws -> DeleteAgentActionGroupResponse {
         try await self.client.execute(
             operation: "DeleteAgentActionGroup", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/actiongroups/{actionGroupId}/", 
@@ -812,7 +812,7 @@ public struct BedrockAgent: AWSService {
         agentId: String,
         agentVersion: String,
         skipResourceInUseCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentActionGroupResponse {
         let input = DeleteAgentActionGroupRequest(
             actionGroupId: actionGroupId, 
@@ -826,7 +826,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes an alias of an agent.
     @Sendable
     @inlinable
-    public func deleteAgentAlias(_ input: DeleteAgentAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentAliasResponse {
+    public func deleteAgentAlias(_ input: DeleteAgentAliasRequest, logger: Logger = .current) async throws -> DeleteAgentAliasResponse {
         try await self.client.execute(
             operation: "DeleteAgentAlias", 
             path: "/agents/{agentId}/agentaliases/{agentAliasId}/", 
@@ -846,7 +846,7 @@ public struct BedrockAgent: AWSService {
     public func deleteAgentAlias(
         agentAliasId: String,
         agentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentAliasResponse {
         let input = DeleteAgentAliasRequest(
             agentAliasId: agentAliasId, 
@@ -858,7 +858,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes a version of an agent.
     @Sendable
     @inlinable
-    public func deleteAgentVersion(_ input: DeleteAgentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentVersionResponse {
+    public func deleteAgentVersion(_ input: DeleteAgentVersionRequest, logger: Logger = .current) async throws -> DeleteAgentVersionResponse {
         try await self.client.execute(
             operation: "DeleteAgentVersion", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/", 
@@ -880,7 +880,7 @@ public struct BedrockAgent: AWSService {
         agentId: String,
         agentVersion: String,
         skipResourceInUseCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentVersionResponse {
         let input = DeleteAgentVersionRequest(
             agentId: agentId, 
@@ -893,7 +893,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes a data source from a knowledge base.
     @Sendable
     @inlinable
-    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSourceResponse {
+    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = .current) async throws -> DeleteDataSourceResponse {
         try await self.client.execute(
             operation: "DeleteDataSource", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}", 
@@ -913,7 +913,7 @@ public struct BedrockAgent: AWSService {
     public func deleteDataSource(
         dataSourceId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataSourceResponse {
         let input = DeleteDataSourceRequest(
             dataSourceId: dataSourceId, 
@@ -925,7 +925,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes a flow.
     @Sendable
     @inlinable
-    public func deleteFlow(_ input: DeleteFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFlowResponse {
+    public func deleteFlow(_ input: DeleteFlowRequest, logger: Logger = .current) async throws -> DeleteFlowResponse {
         try await self.client.execute(
             operation: "DeleteFlow", 
             path: "/flows/{flowIdentifier}/", 
@@ -945,7 +945,7 @@ public struct BedrockAgent: AWSService {
     public func deleteFlow(
         flowIdentifier: String,
         skipResourceInUseCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFlowResponse {
         let input = DeleteFlowRequest(
             flowIdentifier: flowIdentifier, 
@@ -957,7 +957,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes an alias of a flow.
     @Sendable
     @inlinable
-    public func deleteFlowAlias(_ input: DeleteFlowAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFlowAliasResponse {
+    public func deleteFlowAlias(_ input: DeleteFlowAliasRequest, logger: Logger = .current) async throws -> DeleteFlowAliasResponse {
         try await self.client.execute(
             operation: "DeleteFlowAlias", 
             path: "/flows/{flowIdentifier}/aliases/{aliasIdentifier}", 
@@ -977,7 +977,7 @@ public struct BedrockAgent: AWSService {
     public func deleteFlowAlias(
         aliasIdentifier: String,
         flowIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFlowAliasResponse {
         let input = DeleteFlowAliasRequest(
             aliasIdentifier: aliasIdentifier, 
@@ -989,7 +989,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes a version of a flow.
     @Sendable
     @inlinable
-    public func deleteFlowVersion(_ input: DeleteFlowVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFlowVersionResponse {
+    public func deleteFlowVersion(_ input: DeleteFlowVersionRequest, logger: Logger = .current) async throws -> DeleteFlowVersionResponse {
         try await self.client.execute(
             operation: "DeleteFlowVersion", 
             path: "/flows/{flowIdentifier}/versions/{flowVersion}/", 
@@ -1011,7 +1011,7 @@ public struct BedrockAgent: AWSService {
         flowIdentifier: String,
         flowVersion: String,
         skipResourceInUseCheck: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFlowVersionResponse {
         let input = DeleteFlowVersionRequest(
             flowIdentifier: flowIdentifier, 
@@ -1024,7 +1024,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes a knowledge base. Before deleting a knowledge base, you should disassociate the knowledge base from any agents that it is associated with by making a DisassociateAgentKnowledgeBase request.
     @Sendable
     @inlinable
-    public func deleteKnowledgeBase(_ input: DeleteKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKnowledgeBaseResponse {
+    public func deleteKnowledgeBase(_ input: DeleteKnowledgeBaseRequest, logger: Logger = .current) async throws -> DeleteKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "DeleteKnowledgeBase", 
             path: "/knowledgebases/{knowledgeBaseId}", 
@@ -1042,7 +1042,7 @@ public struct BedrockAgent: AWSService {
     @inlinable
     public func deleteKnowledgeBase(
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKnowledgeBaseResponse {
         let input = DeleteKnowledgeBaseRequest(
             knowledgeBaseId: knowledgeBaseId
@@ -1053,7 +1053,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes documents from a data source and syncs the changes to the knowledge base that is connected to it. For more information, see Ingest changes directly into a knowledge base in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func deleteKnowledgeBaseDocuments(_ input: DeleteKnowledgeBaseDocumentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKnowledgeBaseDocumentsResponse {
+    public func deleteKnowledgeBaseDocuments(_ input: DeleteKnowledgeBaseDocumentsRequest, logger: Logger = .current) async throws -> DeleteKnowledgeBaseDocumentsResponse {
         try await self.client.execute(
             operation: "DeleteKnowledgeBaseDocuments", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents/deleteDocuments", 
@@ -1077,7 +1077,7 @@ public struct BedrockAgent: AWSService {
         dataSourceId: String,
         documentIdentifiers: [DocumentIdentifier],
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKnowledgeBaseDocumentsResponse {
         let input = DeleteKnowledgeBaseDocumentsRequest(
             clientToken: clientToken, 
@@ -1091,7 +1091,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes a prompt or a version of it, depending on whether you include the promptVersion field or not. For more information, see Delete prompts from the Prompt management tool and Delete a version of a prompt from the Prompt management tool in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func deletePrompt(_ input: DeletePromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePromptResponse {
+    public func deletePrompt(_ input: DeletePromptRequest, logger: Logger = .current) async throws -> DeletePromptResponse {
         try await self.client.execute(
             operation: "DeletePrompt", 
             path: "/prompts/{promptIdentifier}/", 
@@ -1111,7 +1111,7 @@ public struct BedrockAgent: AWSService {
     public func deletePrompt(
         promptIdentifier: String,
         promptVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePromptResponse {
         let input = DeletePromptRequest(
             promptIdentifier: promptIdentifier, 
@@ -1123,7 +1123,7 @@ public struct BedrockAgent: AWSService {
     /// Removes the resource policy associated with a knowledge base. After deletion, other AWS accounts can no longer access the knowledge base using cross-account permissions.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/resourcepolicy/{resourceArn}", 
@@ -1143,7 +1143,7 @@ public struct BedrockAgent: AWSService {
     public func deleteResourcePolicy(
         expectedRevisionId: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             expectedRevisionId: expectedRevisionId, 
@@ -1155,7 +1155,7 @@ public struct BedrockAgent: AWSService {
     /// Deletes a VPC configuration. This operation is asynchronous: it returns status DELETING. Poll GetVpcConfiguration until it returns a ResourceNotFoundException, indicating the configuration is deleted. Delete requests are idempotent and safe to retry.
     @Sendable
     @inlinable
-    public func deleteVpcConfiguration(_ input: DeleteVpcConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVpcConfigurationResponse {
+    public func deleteVpcConfiguration(_ input: DeleteVpcConfigurationRequest, logger: Logger = .current) async throws -> DeleteVpcConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteVpcConfiguration", 
             path: "/knowledgebases/{knowledgeBaseId}/vpcconfigurations/{vpcConfigurationId}", 
@@ -1175,7 +1175,7 @@ public struct BedrockAgent: AWSService {
     public func deleteVpcConfiguration(
         knowledgeBaseId: String,
         vpcConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVpcConfigurationResponse {
         let input = DeleteVpcConfigurationRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1187,7 +1187,7 @@ public struct BedrockAgent: AWSService {
     /// Disassociates an agent collaborator.
     @Sendable
     @inlinable
-    public func disassociateAgentCollaborator(_ input: DisassociateAgentCollaboratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAgentCollaboratorResponse {
+    public func disassociateAgentCollaborator(_ input: DisassociateAgentCollaboratorRequest, logger: Logger = .current) async throws -> DisassociateAgentCollaboratorResponse {
         try await self.client.execute(
             operation: "DisassociateAgentCollaborator", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/{collaboratorId}/", 
@@ -1209,7 +1209,7 @@ public struct BedrockAgent: AWSService {
         agentId: String,
         agentVersion: String,
         collaboratorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAgentCollaboratorResponse {
         let input = DisassociateAgentCollaboratorRequest(
             agentId: agentId, 
@@ -1222,7 +1222,7 @@ public struct BedrockAgent: AWSService {
     /// Disassociates a knowledge base from an agent.
     @Sendable
     @inlinable
-    public func disassociateAgentKnowledgeBase(_ input: DisassociateAgentKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAgentKnowledgeBaseResponse {
+    public func disassociateAgentKnowledgeBase(_ input: DisassociateAgentKnowledgeBaseRequest, logger: Logger = .current) async throws -> DisassociateAgentKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "DisassociateAgentKnowledgeBase", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/{knowledgeBaseId}/", 
@@ -1244,7 +1244,7 @@ public struct BedrockAgent: AWSService {
         agentId: String,
         agentVersion: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAgentKnowledgeBaseResponse {
         let input = DisassociateAgentKnowledgeBaseRequest(
             agentId: agentId, 
@@ -1257,7 +1257,7 @@ public struct BedrockAgent: AWSService {
     /// Gets information about an agent.
     @Sendable
     @inlinable
-    public func getAgent(_ input: GetAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentResponse {
+    public func getAgent(_ input: GetAgentRequest, logger: Logger = .current) async throws -> GetAgentResponse {
         try await self.client.execute(
             operation: "GetAgent", 
             path: "/agents/{agentId}/", 
@@ -1275,7 +1275,7 @@ public struct BedrockAgent: AWSService {
     @inlinable
     public func getAgent(
         agentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentResponse {
         let input = GetAgentRequest(
             agentId: agentId
@@ -1286,7 +1286,7 @@ public struct BedrockAgent: AWSService {
     /// Gets information about an action group for an agent.
     @Sendable
     @inlinable
-    public func getAgentActionGroup(_ input: GetAgentActionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentActionGroupResponse {
+    public func getAgentActionGroup(_ input: GetAgentActionGroupRequest, logger: Logger = .current) async throws -> GetAgentActionGroupResponse {
         try await self.client.execute(
             operation: "GetAgentActionGroup", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/actiongroups/{actionGroupId}/", 
@@ -1308,7 +1308,7 @@ public struct BedrockAgent: AWSService {
         actionGroupId: String,
         agentId: String,
         agentVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentActionGroupResponse {
         let input = GetAgentActionGroupRequest(
             actionGroupId: actionGroupId, 
@@ -1321,7 +1321,7 @@ public struct BedrockAgent: AWSService {
     /// Gets information about an alias of an agent.
     @Sendable
     @inlinable
-    public func getAgentAlias(_ input: GetAgentAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentAliasResponse {
+    public func getAgentAlias(_ input: GetAgentAliasRequest, logger: Logger = .current) async throws -> GetAgentAliasResponse {
         try await self.client.execute(
             operation: "GetAgentAlias", 
             path: "/agents/{agentId}/agentaliases/{agentAliasId}/", 
@@ -1341,7 +1341,7 @@ public struct BedrockAgent: AWSService {
     public func getAgentAlias(
         agentAliasId: String,
         agentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentAliasResponse {
         let input = GetAgentAliasRequest(
             agentAliasId: agentAliasId, 
@@ -1353,7 +1353,7 @@ public struct BedrockAgent: AWSService {
     /// Retrieves information about an agent's collaborator.
     @Sendable
     @inlinable
-    public func getAgentCollaborator(_ input: GetAgentCollaboratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentCollaboratorResponse {
+    public func getAgentCollaborator(_ input: GetAgentCollaboratorRequest, logger: Logger = .current) async throws -> GetAgentCollaboratorResponse {
         try await self.client.execute(
             operation: "GetAgentCollaborator", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/{collaboratorId}/", 
@@ -1375,7 +1375,7 @@ public struct BedrockAgent: AWSService {
         agentId: String,
         agentVersion: String,
         collaboratorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentCollaboratorResponse {
         let input = GetAgentCollaboratorRequest(
             agentId: agentId, 
@@ -1388,7 +1388,7 @@ public struct BedrockAgent: AWSService {
     /// Gets information about a knowledge base associated with an agent.
     @Sendable
     @inlinable
-    public func getAgentKnowledgeBase(_ input: GetAgentKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentKnowledgeBaseResponse {
+    public func getAgentKnowledgeBase(_ input: GetAgentKnowledgeBaseRequest, logger: Logger = .current) async throws -> GetAgentKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "GetAgentKnowledgeBase", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/{knowledgeBaseId}/", 
@@ -1410,7 +1410,7 @@ public struct BedrockAgent: AWSService {
         agentId: String,
         agentVersion: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentKnowledgeBaseResponse {
         let input = GetAgentKnowledgeBaseRequest(
             agentId: agentId, 
@@ -1423,7 +1423,7 @@ public struct BedrockAgent: AWSService {
     /// Gets details about a version of an agent.
     @Sendable
     @inlinable
-    public func getAgentVersion(_ input: GetAgentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentVersionResponse {
+    public func getAgentVersion(_ input: GetAgentVersionRequest, logger: Logger = .current) async throws -> GetAgentVersionResponse {
         try await self.client.execute(
             operation: "GetAgentVersion", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/", 
@@ -1443,7 +1443,7 @@ public struct BedrockAgent: AWSService {
     public func getAgentVersion(
         agentId: String,
         agentVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentVersionResponse {
         let input = GetAgentVersionRequest(
             agentId: agentId, 
@@ -1455,7 +1455,7 @@ public struct BedrockAgent: AWSService {
     /// Gets information about a data source.
     @Sendable
     @inlinable
-    public func getDataSource(_ input: GetDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSourceResponse {
+    public func getDataSource(_ input: GetDataSourceRequest, logger: Logger = .current) async throws -> GetDataSourceResponse {
         try await self.client.execute(
             operation: "GetDataSource", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}", 
@@ -1475,7 +1475,7 @@ public struct BedrockAgent: AWSService {
     public func getDataSource(
         dataSourceId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSourceResponse {
         let input = GetDataSourceRequest(
             dataSourceId: dataSourceId, 
@@ -1487,7 +1487,7 @@ public struct BedrockAgent: AWSService {
     /// Retrieves information about a flow. For more information, see Manage a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getFlow(_ input: GetFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowResponse {
+    public func getFlow(_ input: GetFlowRequest, logger: Logger = .current) async throws -> GetFlowResponse {
         try await self.client.execute(
             operation: "GetFlow", 
             path: "/flows/{flowIdentifier}/", 
@@ -1507,7 +1507,7 @@ public struct BedrockAgent: AWSService {
     public func getFlow(
         flowIdentifier: String,
         includedData: IncludedData? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFlowResponse {
         let input = GetFlowRequest(
             flowIdentifier: flowIdentifier, 
@@ -1519,7 +1519,7 @@ public struct BedrockAgent: AWSService {
     /// Retrieves information about a flow. For more information, see Deploy a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getFlowAlias(_ input: GetFlowAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowAliasResponse {
+    public func getFlowAlias(_ input: GetFlowAliasRequest, logger: Logger = .current) async throws -> GetFlowAliasResponse {
         try await self.client.execute(
             operation: "GetFlowAlias", 
             path: "/flows/{flowIdentifier}/aliases/{aliasIdentifier}", 
@@ -1539,7 +1539,7 @@ public struct BedrockAgent: AWSService {
     public func getFlowAlias(
         aliasIdentifier: String,
         flowIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFlowAliasResponse {
         let input = GetFlowAliasRequest(
             aliasIdentifier: aliasIdentifier, 
@@ -1551,7 +1551,7 @@ public struct BedrockAgent: AWSService {
     /// Retrieves information about a version of a flow. For more information, see Deploy a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getFlowVersion(_ input: GetFlowVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowVersionResponse {
+    public func getFlowVersion(_ input: GetFlowVersionRequest, logger: Logger = .current) async throws -> GetFlowVersionResponse {
         try await self.client.execute(
             operation: "GetFlowVersion", 
             path: "/flows/{flowIdentifier}/versions/{flowVersion}/", 
@@ -1573,7 +1573,7 @@ public struct BedrockAgent: AWSService {
         flowIdentifier: String,
         flowVersion: String,
         includedData: IncludedData? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFlowVersionResponse {
         let input = GetFlowVersionRequest(
             flowIdentifier: flowIdentifier, 
@@ -1586,7 +1586,7 @@ public struct BedrockAgent: AWSService {
     /// Gets information about a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.
     @Sendable
     @inlinable
-    public func getIngestionJob(_ input: GetIngestionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIngestionJobResponse {
+    public func getIngestionJob(_ input: GetIngestionJobRequest, logger: Logger = .current) async throws -> GetIngestionJobResponse {
         try await self.client.execute(
             operation: "GetIngestionJob", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/ingestionjobs/{ingestionJobId}", 
@@ -1608,7 +1608,7 @@ public struct BedrockAgent: AWSService {
         dataSourceId: String,
         ingestionJobId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIngestionJobResponse {
         let input = GetIngestionJobRequest(
             dataSourceId: dataSourceId, 
@@ -1621,7 +1621,7 @@ public struct BedrockAgent: AWSService {
     /// Gets information about a knowledge base.
     @Sendable
     @inlinable
-    public func getKnowledgeBase(_ input: GetKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKnowledgeBaseResponse {
+    public func getKnowledgeBase(_ input: GetKnowledgeBaseRequest, logger: Logger = .current) async throws -> GetKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "GetKnowledgeBase", 
             path: "/knowledgebases/{knowledgeBaseId}", 
@@ -1639,7 +1639,7 @@ public struct BedrockAgent: AWSService {
     @inlinable
     public func getKnowledgeBase(
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKnowledgeBaseResponse {
         let input = GetKnowledgeBaseRequest(
             knowledgeBaseId: knowledgeBaseId
@@ -1650,7 +1650,7 @@ public struct BedrockAgent: AWSService {
     /// Retrieves specific documents from a data source that is connected to a knowledge base. For more information, see Ingest changes directly into a knowledge base in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getKnowledgeBaseDocuments(_ input: GetKnowledgeBaseDocumentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKnowledgeBaseDocumentsResponse {
+    public func getKnowledgeBaseDocuments(_ input: GetKnowledgeBaseDocumentsRequest, logger: Logger = .current) async throws -> GetKnowledgeBaseDocumentsResponse {
         try await self.client.execute(
             operation: "GetKnowledgeBaseDocuments", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents/getDocuments", 
@@ -1672,7 +1672,7 @@ public struct BedrockAgent: AWSService {
         dataSourceId: String,
         documentIdentifiers: [DocumentIdentifier],
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKnowledgeBaseDocumentsResponse {
         let input = GetKnowledgeBaseDocumentsRequest(
             dataSourceId: dataSourceId, 
@@ -1685,7 +1685,7 @@ public struct BedrockAgent: AWSService {
     /// Retrieves information about the working draft (DRAFT version) of a prompt or a version of it, depending on whether you include the promptVersion field or not. For more information, see View information about prompts using Prompt management and View information about a version of your prompt in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func getPrompt(_ input: GetPromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPromptResponse {
+    public func getPrompt(_ input: GetPromptRequest, logger: Logger = .current) async throws -> GetPromptResponse {
         try await self.client.execute(
             operation: "GetPrompt", 
             path: "/prompts/{promptIdentifier}/", 
@@ -1707,7 +1707,7 @@ public struct BedrockAgent: AWSService {
         includedData: IncludedData? = nil,
         promptIdentifier: String,
         promptVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPromptResponse {
         let input = GetPromptRequest(
             includedData: includedData, 
@@ -1720,7 +1720,7 @@ public struct BedrockAgent: AWSService {
     /// Retrieves the resource policy associated with a knowledge base.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/resourcepolicy/{resourceArn}", 
@@ -1738,7 +1738,7 @@ public struct BedrockAgent: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1749,7 +1749,7 @@ public struct BedrockAgent: AWSService {
     /// Returns the details and current status of a single VPC configuration. Use this operation to poll for the outcome of an asynchronous create or delete.
     @Sendable
     @inlinable
-    public func getVpcConfiguration(_ input: GetVpcConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVpcConfigurationResponse {
+    public func getVpcConfiguration(_ input: GetVpcConfigurationRequest, logger: Logger = .current) async throws -> GetVpcConfigurationResponse {
         try await self.client.execute(
             operation: "GetVpcConfiguration", 
             path: "/knowledgebases/{knowledgeBaseId}/vpcconfigurations/{vpcConfigurationId}", 
@@ -1769,7 +1769,7 @@ public struct BedrockAgent: AWSService {
     public func getVpcConfiguration(
         knowledgeBaseId: String,
         vpcConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVpcConfigurationResponse {
         let input = GetVpcConfigurationRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1781,7 +1781,7 @@ public struct BedrockAgent: AWSService {
     /// Ingests documents directly into the knowledge base that is connected to the data source. The dataSourceType specified in the content for each document must match the type of the data source that you specify in the header. For more information, see Ingest changes directly into a knowledge base in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func ingestKnowledgeBaseDocuments(_ input: IngestKnowledgeBaseDocumentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IngestKnowledgeBaseDocumentsResponse {
+    public func ingestKnowledgeBaseDocuments(_ input: IngestKnowledgeBaseDocumentsRequest, logger: Logger = .current) async throws -> IngestKnowledgeBaseDocumentsResponse {
         try await self.client.execute(
             operation: "IngestKnowledgeBaseDocuments", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents", 
@@ -1805,7 +1805,7 @@ public struct BedrockAgent: AWSService {
         dataSourceId: String,
         documents: [KnowledgeBaseDocument],
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IngestKnowledgeBaseDocumentsResponse {
         let input = IngestKnowledgeBaseDocumentsRequest(
             clientToken: clientToken, 
@@ -1819,7 +1819,7 @@ public struct BedrockAgent: AWSService {
     /// Lists the action groups for an agent and information about each one.
     @Sendable
     @inlinable
-    public func listAgentActionGroups(_ input: ListAgentActionGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentActionGroupsResponse {
+    public func listAgentActionGroups(_ input: ListAgentActionGroupsRequest, logger: Logger = .current) async throws -> ListAgentActionGroupsResponse {
         try await self.client.execute(
             operation: "ListAgentActionGroups", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/actiongroups/", 
@@ -1843,7 +1843,7 @@ public struct BedrockAgent: AWSService {
         agentVersion: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentActionGroupsResponse {
         let input = ListAgentActionGroupsRequest(
             agentId: agentId, 
@@ -1857,7 +1857,7 @@ public struct BedrockAgent: AWSService {
     /// Lists the aliases of an agent and information about each one.
     @Sendable
     @inlinable
-    public func listAgentAliases(_ input: ListAgentAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentAliasesResponse {
+    public func listAgentAliases(_ input: ListAgentAliasesRequest, logger: Logger = .current) async throws -> ListAgentAliasesResponse {
         try await self.client.execute(
             operation: "ListAgentAliases", 
             path: "/agents/{agentId}/agentaliases/", 
@@ -1879,7 +1879,7 @@ public struct BedrockAgent: AWSService {
         agentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentAliasesResponse {
         let input = ListAgentAliasesRequest(
             agentId: agentId, 
@@ -1892,7 +1892,7 @@ public struct BedrockAgent: AWSService {
     /// Retrieve a list of an agent's collaborators.
     @Sendable
     @inlinable
-    public func listAgentCollaborators(_ input: ListAgentCollaboratorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentCollaboratorsResponse {
+    public func listAgentCollaborators(_ input: ListAgentCollaboratorsRequest, logger: Logger = .current) async throws -> ListAgentCollaboratorsResponse {
         try await self.client.execute(
             operation: "ListAgentCollaborators", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/", 
@@ -1916,7 +1916,7 @@ public struct BedrockAgent: AWSService {
         agentVersion: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentCollaboratorsResponse {
         let input = ListAgentCollaboratorsRequest(
             agentId: agentId, 
@@ -1930,7 +1930,7 @@ public struct BedrockAgent: AWSService {
     /// Lists knowledge bases associated with an agent and information about each one.
     @Sendable
     @inlinable
-    public func listAgentKnowledgeBases(_ input: ListAgentKnowledgeBasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentKnowledgeBasesResponse {
+    public func listAgentKnowledgeBases(_ input: ListAgentKnowledgeBasesRequest, logger: Logger = .current) async throws -> ListAgentKnowledgeBasesResponse {
         try await self.client.execute(
             operation: "ListAgentKnowledgeBases", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/", 
@@ -1954,7 +1954,7 @@ public struct BedrockAgent: AWSService {
         agentVersion: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentKnowledgeBasesResponse {
         let input = ListAgentKnowledgeBasesRequest(
             agentId: agentId, 
@@ -1968,7 +1968,7 @@ public struct BedrockAgent: AWSService {
     /// Lists the versions of an agent and information about each version.
     @Sendable
     @inlinable
-    public func listAgentVersions(_ input: ListAgentVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentVersionsResponse {
+    public func listAgentVersions(_ input: ListAgentVersionsRequest, logger: Logger = .current) async throws -> ListAgentVersionsResponse {
         try await self.client.execute(
             operation: "ListAgentVersions", 
             path: "/agents/{agentId}/agentversions/", 
@@ -1990,7 +1990,7 @@ public struct BedrockAgent: AWSService {
         agentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentVersionsResponse {
         let input = ListAgentVersionsRequest(
             agentId: agentId, 
@@ -2003,7 +2003,7 @@ public struct BedrockAgent: AWSService {
     /// Lists the agents belonging to an account and information about each agent.
     @Sendable
     @inlinable
-    public func listAgents(_ input: ListAgentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentsResponse {
+    public func listAgents(_ input: ListAgentsRequest, logger: Logger = .current) async throws -> ListAgentsResponse {
         try await self.client.execute(
             operation: "ListAgents", 
             path: "/agents/", 
@@ -2023,7 +2023,7 @@ public struct BedrockAgent: AWSService {
     public func listAgents(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentsResponse {
         let input = ListAgentsRequest(
             maxResults: maxResults, 
@@ -2035,7 +2035,7 @@ public struct BedrockAgent: AWSService {
     /// Lists the data sources in a knowledge base and information about each one.
     @Sendable
     @inlinable
-    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourcesResponse {
+    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = .current) async throws -> ListDataSourcesResponse {
         try await self.client.execute(
             operation: "ListDataSources", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/", 
@@ -2057,7 +2057,7 @@ public struct BedrockAgent: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourcesResponse {
         let input = ListDataSourcesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -2070,7 +2070,7 @@ public struct BedrockAgent: AWSService {
     /// Returns a list of aliases for a flow.
     @Sendable
     @inlinable
-    public func listFlowAliases(_ input: ListFlowAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowAliasesResponse {
+    public func listFlowAliases(_ input: ListFlowAliasesRequest, logger: Logger = .current) async throws -> ListFlowAliasesResponse {
         try await self.client.execute(
             operation: "ListFlowAliases", 
             path: "/flows/{flowIdentifier}/aliases", 
@@ -2092,7 +2092,7 @@ public struct BedrockAgent: AWSService {
         flowIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowAliasesResponse {
         let input = ListFlowAliasesRequest(
             flowIdentifier: flowIdentifier, 
@@ -2105,7 +2105,7 @@ public struct BedrockAgent: AWSService {
     /// Returns a list of information about each flow. For more information, see Deploy a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listFlowVersions(_ input: ListFlowVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowVersionsResponse {
+    public func listFlowVersions(_ input: ListFlowVersionsRequest, logger: Logger = .current) async throws -> ListFlowVersionsResponse {
         try await self.client.execute(
             operation: "ListFlowVersions", 
             path: "/flows/{flowIdentifier}/versions", 
@@ -2127,7 +2127,7 @@ public struct BedrockAgent: AWSService {
         flowIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowVersionsResponse {
         let input = ListFlowVersionsRequest(
             flowIdentifier: flowIdentifier, 
@@ -2140,7 +2140,7 @@ public struct BedrockAgent: AWSService {
     /// Returns a list of flows and information about each flow. For more information, see Manage a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listFlows(_ input: ListFlowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlowsResponse {
+    public func listFlows(_ input: ListFlowsRequest, logger: Logger = .current) async throws -> ListFlowsResponse {
         try await self.client.execute(
             operation: "ListFlows", 
             path: "/flows/", 
@@ -2160,7 +2160,7 @@ public struct BedrockAgent: AWSService {
     public func listFlows(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlowsResponse {
         let input = ListFlowsRequest(
             maxResults: maxResults, 
@@ -2172,7 +2172,7 @@ public struct BedrockAgent: AWSService {
     /// Lists the data ingestion jobs for a data source. The list also includes information about each job.
     @Sendable
     @inlinable
-    public func listIngestionJobs(_ input: ListIngestionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIngestionJobsResponse {
+    public func listIngestionJobs(_ input: ListIngestionJobsRequest, logger: Logger = .current) async throws -> ListIngestionJobsResponse {
         try await self.client.execute(
             operation: "ListIngestionJobs", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/ingestionjobs/", 
@@ -2200,7 +2200,7 @@ public struct BedrockAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: IngestionJobSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIngestionJobsResponse {
         let input = ListIngestionJobsRequest(
             dataSourceId: dataSourceId, 
@@ -2216,7 +2216,7 @@ public struct BedrockAgent: AWSService {
     /// Retrieves all the documents contained in a data source that is connected to a knowledge base. For more information, see Ingest changes directly into a knowledge base in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listKnowledgeBaseDocuments(_ input: ListKnowledgeBaseDocumentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKnowledgeBaseDocumentsResponse {
+    public func listKnowledgeBaseDocuments(_ input: ListKnowledgeBaseDocumentsRequest, logger: Logger = .current) async throws -> ListKnowledgeBaseDocumentsResponse {
         try await self.client.execute(
             operation: "ListKnowledgeBaseDocuments", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents", 
@@ -2240,7 +2240,7 @@ public struct BedrockAgent: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKnowledgeBaseDocumentsResponse {
         let input = ListKnowledgeBaseDocumentsRequest(
             dataSourceId: dataSourceId, 
@@ -2254,7 +2254,7 @@ public struct BedrockAgent: AWSService {
     /// Lists the knowledge bases in an account. The list also includesinformation about each knowledge base.
     @Sendable
     @inlinable
-    public func listKnowledgeBases(_ input: ListKnowledgeBasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKnowledgeBasesResponse {
+    public func listKnowledgeBases(_ input: ListKnowledgeBasesRequest, logger: Logger = .current) async throws -> ListKnowledgeBasesResponse {
         try await self.client.execute(
             operation: "ListKnowledgeBases", 
             path: "/knowledgebases/", 
@@ -2274,7 +2274,7 @@ public struct BedrockAgent: AWSService {
     public func listKnowledgeBases(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKnowledgeBasesResponse {
         let input = ListKnowledgeBasesRequest(
             maxResults: maxResults, 
@@ -2286,7 +2286,7 @@ public struct BedrockAgent: AWSService {
     /// Returns either information about the working draft (DRAFT version) of each prompt in an account, or information about of all versions of a prompt, depending on whether you include the promptIdentifier field or not. For more information, see View information about prompts using Prompt management in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func listPrompts(_ input: ListPromptsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPromptsResponse {
+    public func listPrompts(_ input: ListPromptsRequest, logger: Logger = .current) async throws -> ListPromptsResponse {
         try await self.client.execute(
             operation: "ListPrompts", 
             path: "/prompts/", 
@@ -2308,7 +2308,7 @@ public struct BedrockAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         promptIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPromptsResponse {
         let input = ListPromptsRequest(
             maxResults: maxResults, 
@@ -2321,7 +2321,7 @@ public struct BedrockAgent: AWSService {
     /// List all the tags for the resource you specify.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -2339,7 +2339,7 @@ public struct BedrockAgent: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2350,7 +2350,7 @@ public struct BedrockAgent: AWSService {
     /// Returns a paginated list of the VPC configurations for a knowledge base. You can optionally filter by status. Use the nextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listVpcConfigurations(_ input: ListVpcConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcConfigurationsResponse {
+    public func listVpcConfigurations(_ input: ListVpcConfigurationsRequest, logger: Logger = .current) async throws -> ListVpcConfigurationsResponse {
         try await self.client.execute(
             operation: "ListVpcConfigurations", 
             path: "/knowledgebases/{knowledgeBaseId}/vpcconfigurations/", 
@@ -2374,7 +2374,7 @@ public struct BedrockAgent: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         statusFilter: VpcConfigurationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcConfigurationsResponse {
         let input = ListVpcConfigurationsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -2388,7 +2388,7 @@ public struct BedrockAgent: AWSService {
     /// Creates a DRAFT version of the agent that can be used for internal testing.
     @Sendable
     @inlinable
-    public func prepareAgent(_ input: PrepareAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PrepareAgentResponse {
+    public func prepareAgent(_ input: PrepareAgentRequest, logger: Logger = .current) async throws -> PrepareAgentResponse {
         try await self.client.execute(
             operation: "PrepareAgent", 
             path: "/agents/{agentId}/", 
@@ -2406,7 +2406,7 @@ public struct BedrockAgent: AWSService {
     @inlinable
     public func prepareAgent(
         agentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PrepareAgentResponse {
         let input = PrepareAgentRequest(
             agentId: agentId
@@ -2417,7 +2417,7 @@ public struct BedrockAgent: AWSService {
     /// Prepares the DRAFT version of a flow so that it can be invoked. For more information, see Test a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func prepareFlow(_ input: PrepareFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PrepareFlowResponse {
+    public func prepareFlow(_ input: PrepareFlowRequest, logger: Logger = .current) async throws -> PrepareFlowResponse {
         try await self.client.execute(
             operation: "PrepareFlow", 
             path: "/flows/{flowIdentifier}/", 
@@ -2435,7 +2435,7 @@ public struct BedrockAgent: AWSService {
     @inlinable
     public func prepareFlow(
         flowIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PrepareFlowResponse {
         let input = PrepareFlowRequest(
             flowIdentifier: flowIdentifier
@@ -2446,7 +2446,7 @@ public struct BedrockAgent: AWSService {
     /// Associates a resource policy with a knowledge base. A resource policy allows other AWS accounts to access the knowledge base. For more information, see Cross-account access for knowledge bases.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/resourcepolicy/{resourceArn}", 
@@ -2468,7 +2468,7 @@ public struct BedrockAgent: AWSService {
         expectedRevisionId: String? = nil,
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             expectedRevisionId: expectedRevisionId, 
@@ -2481,7 +2481,7 @@ public struct BedrockAgent: AWSService {
     /// Begins a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.
     @Sendable
     @inlinable
-    public func startIngestionJob(_ input: StartIngestionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartIngestionJobResponse {
+    public func startIngestionJob(_ input: StartIngestionJobRequest, logger: Logger = .current) async throws -> StartIngestionJobResponse {
         try await self.client.execute(
             operation: "StartIngestionJob", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/ingestionjobs/", 
@@ -2505,7 +2505,7 @@ public struct BedrockAgent: AWSService {
         dataSourceId: String,
         description: String? = nil,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartIngestionJobResponse {
         let input = StartIngestionJobRequest(
             clientToken: clientToken, 
@@ -2519,7 +2519,7 @@ public struct BedrockAgent: AWSService {
     /// Stops a currently running data ingestion job. You can send a StartIngestionJob request again to ingest the rest of your data when you are ready.
     @Sendable
     @inlinable
-    public func stopIngestionJob(_ input: StopIngestionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopIngestionJobResponse {
+    public func stopIngestionJob(_ input: StopIngestionJobRequest, logger: Logger = .current) async throws -> StopIngestionJobResponse {
         try await self.client.execute(
             operation: "StopIngestionJob", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/ingestionjobs/{ingestionJobId}/stop", 
@@ -2541,7 +2541,7 @@ public struct BedrockAgent: AWSService {
         dataSourceId: String,
         ingestionJobId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopIngestionJobResponse {
         let input = StopIngestionJobRequest(
             dataSourceId: dataSourceId, 
@@ -2554,7 +2554,7 @@ public struct BedrockAgent: AWSService {
     /// Associate tags with a resource. For more information, see Tagging resources in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -2574,7 +2574,7 @@ public struct BedrockAgent: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2586,7 +2586,7 @@ public struct BedrockAgent: AWSService {
     /// Remove tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -2606,7 +2606,7 @@ public struct BedrockAgent: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2618,7 +2618,7 @@ public struct BedrockAgent: AWSService {
     /// Updates the configuration of an agent.
     @Sendable
     @inlinable
-    public func updateAgent(_ input: UpdateAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentResponse {
+    public func updateAgent(_ input: UpdateAgentRequest, logger: Logger = .current) async throws -> UpdateAgentResponse {
         try await self.client.execute(
             operation: "UpdateAgent", 
             path: "/agents/{agentId}/", 
@@ -2662,7 +2662,7 @@ public struct BedrockAgent: AWSService {
         memoryConfiguration: MemoryConfiguration? = nil,
         orchestrationType: OrchestrationType? = nil,
         promptOverrideConfiguration: PromptOverrideConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentResponse {
         let input = UpdateAgentRequest(
             agentCollaboration: agentCollaboration, 
@@ -2686,7 +2686,7 @@ public struct BedrockAgent: AWSService {
     /// Updates the configuration for an action group for an agent.
     @Sendable
     @inlinable
-    public func updateAgentActionGroup(_ input: UpdateAgentActionGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentActionGroupResponse {
+    public func updateAgentActionGroup(_ input: UpdateAgentActionGroupRequest, logger: Logger = .current) async throws -> UpdateAgentActionGroupResponse {
         try await self.client.execute(
             operation: "UpdateAgentActionGroup", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/actiongroups/{actionGroupId}/", 
@@ -2724,7 +2724,7 @@ public struct BedrockAgent: AWSService {
         functionSchema: FunctionSchema? = nil,
         parentActionGroupSignature: ActionGroupSignature? = nil,
         parentActionGroupSignatureParams: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentActionGroupResponse {
         let input = UpdateAgentActionGroupRequest(
             actionGroupExecutor: actionGroupExecutor, 
@@ -2745,7 +2745,7 @@ public struct BedrockAgent: AWSService {
     /// Updates configurations for an alias of an agent.
     @Sendable
     @inlinable
-    public func updateAgentAlias(_ input: UpdateAgentAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentAliasResponse {
+    public func updateAgentAlias(_ input: UpdateAgentAliasRequest, logger: Logger = .current) async throws -> UpdateAgentAliasResponse {
         try await self.client.execute(
             operation: "UpdateAgentAlias", 
             path: "/agents/{agentId}/agentaliases/{agentAliasId}/", 
@@ -2773,7 +2773,7 @@ public struct BedrockAgent: AWSService {
         aliasInvocationState: AliasInvocationState? = nil,
         description: String? = nil,
         routingConfiguration: [AgentAliasRoutingConfigurationListItem]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentAliasResponse {
         let input = UpdateAgentAliasRequest(
             agentAliasId: agentAliasId, 
@@ -2789,7 +2789,7 @@ public struct BedrockAgent: AWSService {
     /// Updates an agent's collaborator.
     @Sendable
     @inlinable
-    public func updateAgentCollaborator(_ input: UpdateAgentCollaboratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentCollaboratorResponse {
+    public func updateAgentCollaborator(_ input: UpdateAgentCollaboratorRequest, logger: Logger = .current) async throws -> UpdateAgentCollaboratorResponse {
         try await self.client.execute(
             operation: "UpdateAgentCollaborator", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/{collaboratorId}/", 
@@ -2819,7 +2819,7 @@ public struct BedrockAgent: AWSService {
         collaboratorId: String,
         collaboratorName: String,
         relayConversationHistory: RelayConversationHistory? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentCollaboratorResponse {
         let input = UpdateAgentCollaboratorRequest(
             agentDescriptor: agentDescriptor, 
@@ -2836,7 +2836,7 @@ public struct BedrockAgent: AWSService {
     /// Updates the configuration for a knowledge base that has been associated with an agent.
     @Sendable
     @inlinable
-    public func updateAgentKnowledgeBase(_ input: UpdateAgentKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentKnowledgeBaseResponse {
+    public func updateAgentKnowledgeBase(_ input: UpdateAgentKnowledgeBaseRequest, logger: Logger = .current) async throws -> UpdateAgentKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "UpdateAgentKnowledgeBase", 
             path: "/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/{knowledgeBaseId}/", 
@@ -2862,7 +2862,7 @@ public struct BedrockAgent: AWSService {
         description: String? = nil,
         knowledgeBaseId: String,
         knowledgeBaseState: KnowledgeBaseState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentKnowledgeBaseResponse {
         let input = UpdateAgentKnowledgeBaseRequest(
             agentId: agentId, 
@@ -2877,7 +2877,7 @@ public struct BedrockAgent: AWSService {
     /// Updates the configurations for a data source connector.  You can't change the chunkingConfiguration after you create the data source connector. Specify the existing chunkingConfiguration.
     @Sendable
     @inlinable
-    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSourceResponse {
+    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = .current) async throws -> UpdateDataSourceResponse {
         try await self.client.execute(
             operation: "UpdateDataSource", 
             path: "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}", 
@@ -2909,7 +2909,7 @@ public struct BedrockAgent: AWSService {
         name: String,
         serverSideEncryptionConfiguration: ServerSideEncryptionConfiguration? = nil,
         vectorIngestionConfiguration: VectorIngestionConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSourceResponse {
         let input = UpdateDataSourceRequest(
             dataDeletionPolicy: dataDeletionPolicy, 
@@ -2927,7 +2927,7 @@ public struct BedrockAgent: AWSService {
     /// Modifies a flow. Include both fields that you want to keep and fields that you want to change. For more information, see How it works and Create a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func updateFlow(_ input: UpdateFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowResponse {
+    public func updateFlow(_ input: UpdateFlowRequest, logger: Logger = .current) async throws -> UpdateFlowResponse {
         try await self.client.execute(
             operation: "UpdateFlow", 
             path: "/flows/{flowIdentifier}/", 
@@ -2955,7 +2955,7 @@ public struct BedrockAgent: AWSService {
         executionRoleArn: String,
         flowIdentifier: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowResponse {
         let input = UpdateFlowRequest(
             customerEncryptionKeyArn: customerEncryptionKeyArn, 
@@ -2971,7 +2971,7 @@ public struct BedrockAgent: AWSService {
     /// Modifies the alias of a flow. Include both fields that you want to keep and ones that you want to change. For more information, see Deploy a flow in Amazon Bedrock in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func updateFlowAlias(_ input: UpdateFlowAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlowAliasResponse {
+    public func updateFlowAlias(_ input: UpdateFlowAliasRequest, logger: Logger = .current) async throws -> UpdateFlowAliasResponse {
         try await self.client.execute(
             operation: "UpdateFlowAlias", 
             path: "/flows/{flowIdentifier}/aliases/{aliasIdentifier}", 
@@ -2999,7 +2999,7 @@ public struct BedrockAgent: AWSService {
         flowIdentifier: String,
         name: String,
         routingConfiguration: [FlowAliasRoutingConfigurationListItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlowAliasResponse {
         let input = UpdateFlowAliasRequest(
             aliasIdentifier: aliasIdentifier, 
@@ -3015,7 +3015,7 @@ public struct BedrockAgent: AWSService {
     /// Updates the configuration of a knowledge base with the fields that you specify. Because all fields will be overwritten, you must include the same values for fields that you want to keep the same. You can change the following fields:    name     description     roleArn    You can't change the knowledgeBaseConfiguration or storageConfiguration fields, so you must specify the same configurations as when you created the knowledge base. You can send a GetKnowledgeBase request and copy the same configurations.
     @Sendable
     @inlinable
-    public func updateKnowledgeBase(_ input: UpdateKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKnowledgeBaseResponse {
+    public func updateKnowledgeBase(_ input: UpdateKnowledgeBaseRequest, logger: Logger = .current) async throws -> UpdateKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "UpdateKnowledgeBase", 
             path: "/knowledgebases/{knowledgeBaseId}", 
@@ -3043,7 +3043,7 @@ public struct BedrockAgent: AWSService {
         name: String,
         roleArn: String,
         storageConfiguration: StorageConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKnowledgeBaseResponse {
         let input = UpdateKnowledgeBaseRequest(
             description: description, 
@@ -3059,7 +3059,7 @@ public struct BedrockAgent: AWSService {
     /// Modifies a prompt in your prompt library. Include both fields that you want to keep and fields that you want to replace. For more information, see Prompt management in Amazon Bedrock and Edit prompts in your prompt library in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
-    public func updatePrompt(_ input: UpdatePromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePromptResponse {
+    public func updatePrompt(_ input: UpdatePromptRequest, logger: Logger = .current) async throws -> UpdatePromptResponse {
         try await self.client.execute(
             operation: "UpdatePrompt", 
             path: "/prompts/{promptIdentifier}/", 
@@ -3087,7 +3087,7 @@ public struct BedrockAgent: AWSService {
         name: String,
         promptIdentifier: String,
         variants: [PromptVariant]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePromptResponse {
         let input = UpdatePromptRequest(
             customerEncryptionKeyArn: customerEncryptionKeyArn, 
@@ -3103,7 +3103,7 @@ public struct BedrockAgent: AWSService {
     /// Validates the definition of a flow.
     @Sendable
     @inlinable
-    public func validateFlowDefinition(_ input: ValidateFlowDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateFlowDefinitionResponse {
+    public func validateFlowDefinition(_ input: ValidateFlowDefinitionRequest, logger: Logger = .current) async throws -> ValidateFlowDefinitionResponse {
         try await self.client.execute(
             operation: "ValidateFlowDefinition", 
             path: "/flows/validate-definition", 
@@ -3121,7 +3121,7 @@ public struct BedrockAgent: AWSService {
     @inlinable
     public func validateFlowDefinition(
         definition: FlowDefinition,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateFlowDefinitionResponse {
         let input = ValidateFlowDefinitionRequest(
             definition: definition
@@ -3151,7 +3151,7 @@ extension BedrockAgent {
     @inlinable
     public func listAgentActionGroupsPaginator(
         _ input: ListAgentActionGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentActionGroupsRequest, ListAgentActionGroupsResponse> {
         return .init(
             input: input,
@@ -3173,7 +3173,7 @@ extension BedrockAgent {
         agentId: String,
         agentVersion: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentActionGroupsRequest, ListAgentActionGroupsResponse> {
         let input = ListAgentActionGroupsRequest(
             agentId: agentId, 
@@ -3191,7 +3191,7 @@ extension BedrockAgent {
     @inlinable
     public func listAgentAliasesPaginator(
         _ input: ListAgentAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentAliasesRequest, ListAgentAliasesResponse> {
         return .init(
             input: input,
@@ -3211,7 +3211,7 @@ extension BedrockAgent {
     public func listAgentAliasesPaginator(
         agentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentAliasesRequest, ListAgentAliasesResponse> {
         let input = ListAgentAliasesRequest(
             agentId: agentId, 
@@ -3228,7 +3228,7 @@ extension BedrockAgent {
     @inlinable
     public func listAgentCollaboratorsPaginator(
         _ input: ListAgentCollaboratorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentCollaboratorsRequest, ListAgentCollaboratorsResponse> {
         return .init(
             input: input,
@@ -3250,7 +3250,7 @@ extension BedrockAgent {
         agentId: String,
         agentVersion: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentCollaboratorsRequest, ListAgentCollaboratorsResponse> {
         let input = ListAgentCollaboratorsRequest(
             agentId: agentId, 
@@ -3268,7 +3268,7 @@ extension BedrockAgent {
     @inlinable
     public func listAgentKnowledgeBasesPaginator(
         _ input: ListAgentKnowledgeBasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentKnowledgeBasesRequest, ListAgentKnowledgeBasesResponse> {
         return .init(
             input: input,
@@ -3290,7 +3290,7 @@ extension BedrockAgent {
         agentId: String,
         agentVersion: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentKnowledgeBasesRequest, ListAgentKnowledgeBasesResponse> {
         let input = ListAgentKnowledgeBasesRequest(
             agentId: agentId, 
@@ -3308,7 +3308,7 @@ extension BedrockAgent {
     @inlinable
     public func listAgentVersionsPaginator(
         _ input: ListAgentVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentVersionsRequest, ListAgentVersionsResponse> {
         return .init(
             input: input,
@@ -3328,7 +3328,7 @@ extension BedrockAgent {
     public func listAgentVersionsPaginator(
         agentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentVersionsRequest, ListAgentVersionsResponse> {
         let input = ListAgentVersionsRequest(
             agentId: agentId, 
@@ -3345,7 +3345,7 @@ extension BedrockAgent {
     @inlinable
     public func listAgentsPaginator(
         _ input: ListAgentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentsRequest, ListAgentsResponse> {
         return .init(
             input: input,
@@ -3363,7 +3363,7 @@ extension BedrockAgent {
     @inlinable
     public func listAgentsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentsRequest, ListAgentsResponse> {
         let input = ListAgentsRequest(
             maxResults: maxResults
@@ -3379,7 +3379,7 @@ extension BedrockAgent {
     @inlinable
     public func listDataSourcesPaginator(
         _ input: ListDataSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         return .init(
             input: input,
@@ -3399,7 +3399,7 @@ extension BedrockAgent {
     public func listDataSourcesPaginator(
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         let input = ListDataSourcesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -3416,7 +3416,7 @@ extension BedrockAgent {
     @inlinable
     public func listFlowAliasesPaginator(
         _ input: ListFlowAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowAliasesRequest, ListFlowAliasesResponse> {
         return .init(
             input: input,
@@ -3436,7 +3436,7 @@ extension BedrockAgent {
     public func listFlowAliasesPaginator(
         flowIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowAliasesRequest, ListFlowAliasesResponse> {
         let input = ListFlowAliasesRequest(
             flowIdentifier: flowIdentifier, 
@@ -3453,7 +3453,7 @@ extension BedrockAgent {
     @inlinable
     public func listFlowVersionsPaginator(
         _ input: ListFlowVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowVersionsRequest, ListFlowVersionsResponse> {
         return .init(
             input: input,
@@ -3473,7 +3473,7 @@ extension BedrockAgent {
     public func listFlowVersionsPaginator(
         flowIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowVersionsRequest, ListFlowVersionsResponse> {
         let input = ListFlowVersionsRequest(
             flowIdentifier: flowIdentifier, 
@@ -3490,7 +3490,7 @@ extension BedrockAgent {
     @inlinable
     public func listFlowsPaginator(
         _ input: ListFlowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlowsRequest, ListFlowsResponse> {
         return .init(
             input: input,
@@ -3508,7 +3508,7 @@ extension BedrockAgent {
     @inlinable
     public func listFlowsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlowsRequest, ListFlowsResponse> {
         let input = ListFlowsRequest(
             maxResults: maxResults
@@ -3524,7 +3524,7 @@ extension BedrockAgent {
     @inlinable
     public func listIngestionJobsPaginator(
         _ input: ListIngestionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIngestionJobsRequest, ListIngestionJobsResponse> {
         return .init(
             input: input,
@@ -3550,7 +3550,7 @@ extension BedrockAgent {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         sortBy: IngestionJobSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIngestionJobsRequest, ListIngestionJobsResponse> {
         let input = ListIngestionJobsRequest(
             dataSourceId: dataSourceId, 
@@ -3570,7 +3570,7 @@ extension BedrockAgent {
     @inlinable
     public func listKnowledgeBaseDocumentsPaginator(
         _ input: ListKnowledgeBaseDocumentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBaseDocumentsRequest, ListKnowledgeBaseDocumentsResponse> {
         return .init(
             input: input,
@@ -3592,7 +3592,7 @@ extension BedrockAgent {
         dataSourceId: String,
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBaseDocumentsRequest, ListKnowledgeBaseDocumentsResponse> {
         let input = ListKnowledgeBaseDocumentsRequest(
             dataSourceId: dataSourceId, 
@@ -3610,7 +3610,7 @@ extension BedrockAgent {
     @inlinable
     public func listKnowledgeBasesPaginator(
         _ input: ListKnowledgeBasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBasesRequest, ListKnowledgeBasesResponse> {
         return .init(
             input: input,
@@ -3628,7 +3628,7 @@ extension BedrockAgent {
     @inlinable
     public func listKnowledgeBasesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBasesRequest, ListKnowledgeBasesResponse> {
         let input = ListKnowledgeBasesRequest(
             maxResults: maxResults
@@ -3644,7 +3644,7 @@ extension BedrockAgent {
     @inlinable
     public func listPromptsPaginator(
         _ input: ListPromptsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPromptsRequest, ListPromptsResponse> {
         return .init(
             input: input,
@@ -3664,7 +3664,7 @@ extension BedrockAgent {
     public func listPromptsPaginator(
         maxResults: Int? = nil,
         promptIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPromptsRequest, ListPromptsResponse> {
         let input = ListPromptsRequest(
             maxResults: maxResults, 
@@ -3681,7 +3681,7 @@ extension BedrockAgent {
     @inlinable
     public func listVpcConfigurationsPaginator(
         _ input: ListVpcConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVpcConfigurationsRequest, ListVpcConfigurationsResponse> {
         return .init(
             input: input,
@@ -3703,7 +3703,7 @@ extension BedrockAgent {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         statusFilter: VpcConfigurationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVpcConfigurationsRequest, ListVpcConfigurationsResponse> {
         let input = ListVpcConfigurationsRequest(
             knowledgeBaseId: knowledgeBaseId, 

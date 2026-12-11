@@ -139,7 +139,7 @@ public struct SecurityLake: AWSService {
     /// Adds a natively supported Amazon Web Services service as an Amazon Security Lake source. Enables source types for member accounts in required Amazon Web Services Regions, based on the parameters you specify. You can choose any source type in any Region for either accounts that are part of a trusted organization or standalone accounts. Once you add an Amazon Web Services service as a source, Security Lake starts collecting logs and events from it. You can use this API only to enable natively supported Amazon Web Services services as a source. Use CreateCustomLogSource to enable data collection from a custom source.
     @Sendable
     @inlinable
-    public func createAwsLogSource(_ input: CreateAwsLogSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAwsLogSourceResponse {
+    public func createAwsLogSource(_ input: CreateAwsLogSourceRequest, logger: Logger = .current) async throws -> CreateAwsLogSourceResponse {
         try await self.client.execute(
             operation: "CreateAwsLogSource", 
             path: "/v1/datalake/logsources/aws", 
@@ -157,7 +157,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func createAwsLogSource(
         sources: [AwsLogSourceConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAwsLogSourceResponse {
         let input = CreateAwsLogSourceRequest(
             sources: sources
@@ -168,7 +168,7 @@ public struct SecurityLake: AWSService {
     /// Adds a third-party custom source in Amazon Security Lake, from the Amazon Web Services Region where you want to create a custom source. Security Lake can collect logs and events from third-party custom sources. After creating the appropriate IAM role to invoke Glue crawler, use this API to add a custom source name in Security Lake. This operation creates a partition in the Amazon S3 bucket for Security Lake as the target location for log files from the custom source. In addition, this operation also creates an associated Glue table and an Glue crawler.
     @Sendable
     @inlinable
-    public func createCustomLogSource(_ input: CreateCustomLogSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomLogSourceResponse {
+    public func createCustomLogSource(_ input: CreateCustomLogSourceRequest, logger: Logger = .current) async throws -> CreateCustomLogSourceResponse {
         try await self.client.execute(
             operation: "CreateCustomLogSource", 
             path: "/v1/datalake/logsources/custom", 
@@ -192,7 +192,7 @@ public struct SecurityLake: AWSService {
         eventClasses: [String]? = nil,
         sourceName: String,
         sourceVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomLogSourceResponse {
         let input = CreateCustomLogSourceRequest(
             configuration: configuration, 
@@ -206,7 +206,7 @@ public struct SecurityLake: AWSService {
     /// Initializes an Amazon Security Lake instance with the provided (or default) configuration. You can enable Security Lake in Amazon Web Services Regions with customized settings before enabling log collection in Regions. To specify particular Regions, configure these Regions using the configurations parameter. If you have already enabled Security Lake in a Region when you call this command, the command will update the Region if you provide new configuration parameters. If you have not already enabled Security Lake in the Region when you call this API, it will set up the data lake in the Region with the specified configurations. When you enable Security Lake, it starts ingesting security data after the CreateAwsLogSource call and after you create subscribers using the CreateSubscriber API. This includes ingesting security data from sources, storing data, and making data accessible to subscribers. Security Lake also enables all the existing settings and resources that it stores or maintains for your Amazon Web Services account in the current Region, including security log and event data. For more information, see the Amazon Security Lake User Guide.
     @Sendable
     @inlinable
-    public func createDataLake(_ input: CreateDataLakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataLakeResponse {
+    public func createDataLake(_ input: CreateDataLakeRequest, logger: Logger = .current) async throws -> CreateDataLakeResponse {
         try await self.client.execute(
             operation: "CreateDataLake", 
             path: "/v1/datalake", 
@@ -228,7 +228,7 @@ public struct SecurityLake: AWSService {
         configurations: [DataLakeConfiguration],
         metaStoreManagerRoleArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataLakeResponse {
         let input = CreateDataLakeRequest(
             configurations: configurations, 
@@ -241,7 +241,7 @@ public struct SecurityLake: AWSService {
     /// Creates the specified notification subscription in Amazon Security Lake for the organization you specify. The notification subscription is created for exceptions that cannot be resolved by Security Lake automatically.
     @Sendable
     @inlinable
-    public func createDataLakeExceptionSubscription(_ input: CreateDataLakeExceptionSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataLakeExceptionSubscriptionResponse {
+    public func createDataLakeExceptionSubscription(_ input: CreateDataLakeExceptionSubscriptionRequest, logger: Logger = .current) async throws -> CreateDataLakeExceptionSubscriptionResponse {
         try await self.client.execute(
             operation: "CreateDataLakeExceptionSubscription", 
             path: "/v1/datalake/exceptions/subscription", 
@@ -263,7 +263,7 @@ public struct SecurityLake: AWSService {
         exceptionTimeToLive: Int64? = nil,
         notificationEndpoint: String,
         subscriptionProtocol: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataLakeExceptionSubscriptionResponse {
         let input = CreateDataLakeExceptionSubscriptionRequest(
             exceptionTimeToLive: exceptionTimeToLive, 
@@ -276,7 +276,7 @@ public struct SecurityLake: AWSService {
     /// Automatically enables Amazon Security Lake for new member accounts in your organization. Security Lake is not automatically enabled for any existing member accounts in your organization. This operation merges the new data lake organization configuration with the existing configuration for Security Lake in your organization. If you want to create a new data lake organization configuration, you must delete the existing one using DeleteDataLakeOrganizationConfiguration.
     @Sendable
     @inlinable
-    public func createDataLakeOrganizationConfiguration(_ input: CreateDataLakeOrganizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataLakeOrganizationConfigurationResponse {
+    public func createDataLakeOrganizationConfiguration(_ input: CreateDataLakeOrganizationConfigurationRequest, logger: Logger = .current) async throws -> CreateDataLakeOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "CreateDataLakeOrganizationConfiguration", 
             path: "/v1/datalake/organization/configuration", 
@@ -294,7 +294,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func createDataLakeOrganizationConfiguration(
         autoEnableNewAccount: [DataLakeAutoEnableNewAccountConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataLakeOrganizationConfigurationResponse {
         let input = CreateDataLakeOrganizationConfigurationRequest(
             autoEnableNewAccount: autoEnableNewAccount
@@ -305,7 +305,7 @@ public struct SecurityLake: AWSService {
     /// Creates a subscriber for accounts that are already enabled in Amazon Security Lake. You can create a subscriber with access to data in the current Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func createSubscriber(_ input: CreateSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriberResponse {
+    public func createSubscriber(_ input: CreateSubscriberRequest, logger: Logger = .current) async throws -> CreateSubscriberResponse {
         try await self.client.execute(
             operation: "CreateSubscriber", 
             path: "/v1/subscribers", 
@@ -333,7 +333,7 @@ public struct SecurityLake: AWSService {
         subscriberIdentity: AwsIdentity,
         subscriberName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriberResponse {
         let input = CreateSubscriberRequest(
             accessTypes: accessTypes, 
@@ -349,7 +349,7 @@ public struct SecurityLake: AWSService {
     /// Notifies the subscriber when new data is written to the data lake for the sources that the subscriber consumes in Security Lake. You can create only one subscriber notification per subscriber.
     @Sendable
     @inlinable
-    public func createSubscriberNotification(_ input: CreateSubscriberNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriberNotificationResponse {
+    public func createSubscriberNotification(_ input: CreateSubscriberNotificationRequest, logger: Logger = .current) async throws -> CreateSubscriberNotificationResponse {
         try await self.client.execute(
             operation: "CreateSubscriberNotification", 
             path: "/v1/subscribers/{subscriberId}/notification", 
@@ -369,7 +369,7 @@ public struct SecurityLake: AWSService {
     public func createSubscriberNotification(
         configuration: NotificationConfiguration,
         subscriberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriberNotificationResponse {
         let input = CreateSubscriberNotificationRequest(
             configuration: configuration, 
@@ -381,7 +381,7 @@ public struct SecurityLake: AWSService {
     /// Removes a natively supported Amazon Web Services service as an Amazon Security Lake source. You can remove a source for one or more Regions. When you remove the source, Security Lake stops collecting data from that source in the specified Regions and accounts, and subscribers can no longer consume new data from the source. However, subscribers can still consume data that Security Lake collected from the source before removal. You can choose any source type in any Amazon Web Services Region for either accounts that are part of a trusted organization or standalone accounts.
     @Sendable
     @inlinable
-    public func deleteAwsLogSource(_ input: DeleteAwsLogSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAwsLogSourceResponse {
+    public func deleteAwsLogSource(_ input: DeleteAwsLogSourceRequest, logger: Logger = .current) async throws -> DeleteAwsLogSourceResponse {
         try await self.client.execute(
             operation: "DeleteAwsLogSource", 
             path: "/v1/datalake/logsources/aws/delete", 
@@ -399,7 +399,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func deleteAwsLogSource(
         sources: [AwsLogSourceConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAwsLogSourceResponse {
         let input = DeleteAwsLogSourceRequest(
             sources: sources
@@ -410,7 +410,7 @@ public struct SecurityLake: AWSService {
     /// Removes a custom log source from Amazon Security Lake, to stop sending data from the custom source to Security Lake.
     @Sendable
     @inlinable
-    public func deleteCustomLogSource(_ input: DeleteCustomLogSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomLogSourceResponse {
+    public func deleteCustomLogSource(_ input: DeleteCustomLogSourceRequest, logger: Logger = .current) async throws -> DeleteCustomLogSourceResponse {
         try await self.client.execute(
             operation: "DeleteCustomLogSource", 
             path: "/v1/datalake/logsources/custom/{sourceName}", 
@@ -430,7 +430,7 @@ public struct SecurityLake: AWSService {
     public func deleteCustomLogSource(
         sourceName: String,
         sourceVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomLogSourceResponse {
         let input = DeleteCustomLogSourceRequest(
             sourceName: sourceName, 
@@ -442,7 +442,7 @@ public struct SecurityLake: AWSService {
     /// When you disable Amazon Security Lake from your account, Security Lake is disabled in all Amazon Web Services Regions and it stops collecting data from your sources. Also, this API automatically takes steps to remove the account from Security Lake. However, Security Lake retains all of your existing settings and the resources that it created in your Amazon Web Services account in the current Amazon Web Services Region. The DeleteDataLake operation does not delete the data that is stored in your Amazon S3 bucket, which is owned by your Amazon Web Services account. For more information, see the Amazon Security Lake User Guide.
     @Sendable
     @inlinable
-    public func deleteDataLake(_ input: DeleteDataLakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataLakeResponse {
+    public func deleteDataLake(_ input: DeleteDataLakeRequest, logger: Logger = .current) async throws -> DeleteDataLakeResponse {
         try await self.client.execute(
             operation: "DeleteDataLake", 
             path: "/v1/datalake/delete", 
@@ -460,7 +460,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func deleteDataLake(
         regions: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataLakeResponse {
         let input = DeleteDataLakeRequest(
             regions: regions
@@ -471,7 +471,7 @@ public struct SecurityLake: AWSService {
     /// Deletes the specified notification subscription in Amazon Security Lake for the organization you specify.
     @Sendable
     @inlinable
-    public func deleteDataLakeExceptionSubscription(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataLakeExceptionSubscriptionResponse {
+    public func deleteDataLakeExceptionSubscription(logger: Logger = .current) async throws -> DeleteDataLakeExceptionSubscriptionResponse {
         try await self.client.execute(
             operation: "DeleteDataLakeExceptionSubscription", 
             path: "/v1/datalake/exceptions/subscription", 
@@ -484,7 +484,7 @@ public struct SecurityLake: AWSService {
     /// Turns off automatic enablement of Amazon Security Lake for member accounts that are added to an organization in Organizations. Only the delegated  Security Lake administrator for an organization can perform this operation. If the delegated Security Lake administrator performs this operation, new member accounts won't automatically contribute data to the data lake.
     @Sendable
     @inlinable
-    public func deleteDataLakeOrganizationConfiguration(_ input: DeleteDataLakeOrganizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataLakeOrganizationConfigurationResponse {
+    public func deleteDataLakeOrganizationConfiguration(_ input: DeleteDataLakeOrganizationConfigurationRequest, logger: Logger = .current) async throws -> DeleteDataLakeOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteDataLakeOrganizationConfiguration", 
             path: "/v1/datalake/organization/configuration/delete", 
@@ -502,7 +502,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func deleteDataLakeOrganizationConfiguration(
         autoEnableNewAccount: [DataLakeAutoEnableNewAccountConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataLakeOrganizationConfigurationResponse {
         let input = DeleteDataLakeOrganizationConfigurationRequest(
             autoEnableNewAccount: autoEnableNewAccount
@@ -513,7 +513,7 @@ public struct SecurityLake: AWSService {
     /// Deletes the subscription permission and all notification settings for accounts that are already enabled in Amazon Security Lake. When you run DeleteSubscriber, the subscriber will no longer consume data from Security Lake and the subscriber is removed. This operation deletes the subscriber and removes access to data in the current Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func deleteSubscriber(_ input: DeleteSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSubscriberResponse {
+    public func deleteSubscriber(_ input: DeleteSubscriberRequest, logger: Logger = .current) async throws -> DeleteSubscriberResponse {
         try await self.client.execute(
             operation: "DeleteSubscriber", 
             path: "/v1/subscribers/{subscriberId}", 
@@ -531,7 +531,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func deleteSubscriber(
         subscriberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSubscriberResponse {
         let input = DeleteSubscriberRequest(
             subscriberId: subscriberId
@@ -542,7 +542,7 @@ public struct SecurityLake: AWSService {
     /// Deletes the specified subscription notification in Amazon Security Lake for the organization you specify.
     @Sendable
     @inlinable
-    public func deleteSubscriberNotification(_ input: DeleteSubscriberNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSubscriberNotificationResponse {
+    public func deleteSubscriberNotification(_ input: DeleteSubscriberNotificationRequest, logger: Logger = .current) async throws -> DeleteSubscriberNotificationResponse {
         try await self.client.execute(
             operation: "DeleteSubscriberNotification", 
             path: "/v1/subscribers/{subscriberId}/notification", 
@@ -560,7 +560,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func deleteSubscriberNotification(
         subscriberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSubscriberNotificationResponse {
         let input = DeleteSubscriberNotificationRequest(
             subscriberId: subscriberId
@@ -571,7 +571,7 @@ public struct SecurityLake: AWSService {
     /// Deletes the Amazon Security Lake delegated administrator account for the organization. This API can only be called by the organization management account. The organization management account cannot be the delegated administrator account.
     @Sendable
     @inlinable
-    public func deregisterDataLakeDelegatedAdministrator(logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterDataLakeDelegatedAdministratorResponse {
+    public func deregisterDataLakeDelegatedAdministrator(logger: Logger = .current) async throws -> DeregisterDataLakeDelegatedAdministratorResponse {
         try await self.client.execute(
             operation: "DeregisterDataLakeDelegatedAdministrator", 
             path: "/v1/datalake/delegate", 
@@ -584,7 +584,7 @@ public struct SecurityLake: AWSService {
     /// Retrieves the protocol and endpoint that were provided when subscribing to Amazon SNS topics for exception notifications.
     @Sendable
     @inlinable
-    public func getDataLakeExceptionSubscription(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataLakeExceptionSubscriptionResponse {
+    public func getDataLakeExceptionSubscription(logger: Logger = .current) async throws -> GetDataLakeExceptionSubscriptionResponse {
         try await self.client.execute(
             operation: "GetDataLakeExceptionSubscription", 
             path: "/v1/datalake/exceptions/subscription", 
@@ -597,7 +597,7 @@ public struct SecurityLake: AWSService {
     /// Retrieves the configuration that will be automatically set up for accounts added to the organization after the organization has onboarded to Amazon Security Lake. This API does not take input parameters.
     @Sendable
     @inlinable
-    public func getDataLakeOrganizationConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataLakeOrganizationConfigurationResponse {
+    public func getDataLakeOrganizationConfiguration(logger: Logger = .current) async throws -> GetDataLakeOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "GetDataLakeOrganizationConfiguration", 
             path: "/v1/datalake/organization/configuration", 
@@ -610,7 +610,7 @@ public struct SecurityLake: AWSService {
     /// Retrieves a snapshot of the current Region, including whether Amazon Security Lake is enabled for those accounts and which sources Security Lake is collecting data from.
     @Sendable
     @inlinable
-    public func getDataLakeSources(_ input: GetDataLakeSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataLakeSourcesResponse {
+    public func getDataLakeSources(_ input: GetDataLakeSourcesRequest, logger: Logger = .current) async throws -> GetDataLakeSourcesResponse {
         try await self.client.execute(
             operation: "GetDataLakeSources", 
             path: "/v1/datalake/sources", 
@@ -632,7 +632,7 @@ public struct SecurityLake: AWSService {
         accounts: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataLakeSourcesResponse {
         let input = GetDataLakeSourcesRequest(
             accounts: accounts, 
@@ -645,7 +645,7 @@ public struct SecurityLake: AWSService {
     /// Retrieves the subscription information for the specified subscription ID. You can get information about a specific subscriber.
     @Sendable
     @inlinable
-    public func getSubscriber(_ input: GetSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSubscriberResponse {
+    public func getSubscriber(_ input: GetSubscriberRequest, logger: Logger = .current) async throws -> GetSubscriberResponse {
         try await self.client.execute(
             operation: "GetSubscriber", 
             path: "/v1/subscribers/{subscriberId}", 
@@ -663,7 +663,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func getSubscriber(
         subscriberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSubscriberResponse {
         let input = GetSubscriberRequest(
             subscriberId: subscriberId
@@ -674,7 +674,7 @@ public struct SecurityLake: AWSService {
     /// Lists the Amazon Security Lake exceptions that you can use to find the source of problems and fix them.
     @Sendable
     @inlinable
-    public func listDataLakeExceptions(_ input: ListDataLakeExceptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataLakeExceptionsResponse {
+    public func listDataLakeExceptions(_ input: ListDataLakeExceptionsRequest, logger: Logger = .current) async throws -> ListDataLakeExceptionsResponse {
         try await self.client.execute(
             operation: "ListDataLakeExceptions", 
             path: "/v1/datalake/exceptions", 
@@ -696,7 +696,7 @@ public struct SecurityLake: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataLakeExceptionsResponse {
         let input = ListDataLakeExceptionsRequest(
             maxResults: maxResults, 
@@ -709,7 +709,7 @@ public struct SecurityLake: AWSService {
     /// Retrieves the Amazon Security Lake configuration object for the specified Amazon Web Services Regions. You can use this operation to determine whether Security Lake is enabled for a Region.
     @Sendable
     @inlinable
-    public func listDataLakes(_ input: ListDataLakesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataLakesResponse {
+    public func listDataLakes(_ input: ListDataLakesRequest, logger: Logger = .current) async throws -> ListDataLakesResponse {
         try await self.client.execute(
             operation: "ListDataLakes", 
             path: "/v1/datalakes", 
@@ -727,7 +727,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func listDataLakes(
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataLakesResponse {
         let input = ListDataLakesRequest(
             regions: regions
@@ -738,7 +738,7 @@ public struct SecurityLake: AWSService {
     /// Retrieves the log sources.
     @Sendable
     @inlinable
-    public func listLogSources(_ input: ListLogSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLogSourcesResponse {
+    public func listLogSources(_ input: ListLogSourcesRequest, logger: Logger = .current) async throws -> ListLogSourcesResponse {
         try await self.client.execute(
             operation: "ListLogSources", 
             path: "/v1/datalake/logsources/list", 
@@ -764,7 +764,7 @@ public struct SecurityLake: AWSService {
         nextToken: String? = nil,
         regions: [String]? = nil,
         sources: [LogSourceResource]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLogSourcesResponse {
         let input = ListLogSourcesRequest(
             accounts: accounts, 
@@ -779,7 +779,7 @@ public struct SecurityLake: AWSService {
     /// Lists all subscribers for the specific Amazon Security Lake account ID. You can retrieve a list of subscriptions associated with a specific organization or Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listSubscribers(_ input: ListSubscribersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscribersResponse {
+    public func listSubscribers(_ input: ListSubscribersRequest, logger: Logger = .current) async throws -> ListSubscribersResponse {
         try await self.client.execute(
             operation: "ListSubscribers", 
             path: "/v1/subscribers", 
@@ -799,7 +799,7 @@ public struct SecurityLake: AWSService {
     public func listSubscribers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscribersResponse {
         let input = ListSubscribersRequest(
             maxResults: maxResults, 
@@ -811,7 +811,7 @@ public struct SecurityLake: AWSService {
     /// Retrieves the tags (keys and values) that are associated with an Amazon Security Lake resource: a subscriber, or the data lake configuration for  your Amazon Web Services account in a particular Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -829,7 +829,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -840,7 +840,7 @@ public struct SecurityLake: AWSService {
     /// Designates the Amazon Security Lake delegated administrator account for the organization. This API can only be called by the organization management account. The organization management account cannot be the delegated administrator account.
     @Sendable
     @inlinable
-    public func registerDataLakeDelegatedAdministrator(_ input: RegisterDataLakeDelegatedAdministratorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterDataLakeDelegatedAdministratorResponse {
+    public func registerDataLakeDelegatedAdministrator(_ input: RegisterDataLakeDelegatedAdministratorRequest, logger: Logger = .current) async throws -> RegisterDataLakeDelegatedAdministratorResponse {
         try await self.client.execute(
             operation: "RegisterDataLakeDelegatedAdministrator", 
             path: "/v1/datalake/delegate", 
@@ -858,7 +858,7 @@ public struct SecurityLake: AWSService {
     @inlinable
     public func registerDataLakeDelegatedAdministrator(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterDataLakeDelegatedAdministratorResponse {
         let input = RegisterDataLakeDelegatedAdministratorRequest(
             accountId: accountId
@@ -869,7 +869,7 @@ public struct SecurityLake: AWSService {
     /// Adds or updates one or more tags that are associated with an Amazon Security Lake resource: a subscriber, or the data lake configuration for your  Amazon Web Services account in a particular Amazon Web Services Region. A tag is a label that you can define and associate with  Amazon Web Services resources. Each tag consists of a required tag key and an associated tag value. A  tag key is a general label that acts as a category for a more specific tag value. A tag value acts as a  descriptor for a tag key. Tags can help you identify, categorize, and manage resources in different ways, such as by owner, environment, or other  criteria. For more information, see  Tagging Amazon Security Lake resources in the  Amazon Security Lake User Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -889,7 +889,7 @@ public struct SecurityLake: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -901,7 +901,7 @@ public struct SecurityLake: AWSService {
     /// Removes one or more tags (keys and values) from an Amazon Security Lake resource: a subscriber, or the data lake configuration for your  Amazon Web Services account in a particular Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -921,7 +921,7 @@ public struct SecurityLake: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -933,7 +933,7 @@ public struct SecurityLake: AWSService {
     /// You can use UpdateDataLake to specify where to store your security data, how it should be encrypted at rest and for how long. You can add a Rollup Region to consolidate data from multiple Amazon Web Services Regions, replace default encryption (SSE-S3) with Customer Manged Key, or specify transition and expiration actions through storage Lifecycle management. The UpdateDataLake API works as an "upsert" operation that performs an insert if the specified item or record does not exist, or an update if it already exists. Security Lake securely stores your data at rest using Amazon Web Services encryption solutions. For more details, see Data protection in Amazon Security Lake. For example, omitting the key encryptionConfiguration from a Region that is included in an update call that currently uses KMS will leave that Region's KMS key in place, but specifying encryptionConfiguration: {kmsKeyId: 'S3_MANAGED_KEY'} for that same Region will reset the key to S3-managed. For more details about lifecycle management and how to update retention settings for one or more Regions after enabling Security Lake, see the Amazon Security Lake User Guide.
     @Sendable
     @inlinable
-    public func updateDataLake(_ input: UpdateDataLakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataLakeResponse {
+    public func updateDataLake(_ input: UpdateDataLakeRequest, logger: Logger = .current) async throws -> UpdateDataLakeResponse {
         try await self.client.execute(
             operation: "UpdateDataLake", 
             path: "/v1/datalake", 
@@ -953,7 +953,7 @@ public struct SecurityLake: AWSService {
     public func updateDataLake(
         configurations: [DataLakeConfiguration],
         metaStoreManagerRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataLakeResponse {
         let input = UpdateDataLakeRequest(
             configurations: configurations, 
@@ -965,7 +965,7 @@ public struct SecurityLake: AWSService {
     /// Updates the specified notification subscription in Amazon Security Lake for the organization you specify.
     @Sendable
     @inlinable
-    public func updateDataLakeExceptionSubscription(_ input: UpdateDataLakeExceptionSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataLakeExceptionSubscriptionResponse {
+    public func updateDataLakeExceptionSubscription(_ input: UpdateDataLakeExceptionSubscriptionRequest, logger: Logger = .current) async throws -> UpdateDataLakeExceptionSubscriptionResponse {
         try await self.client.execute(
             operation: "UpdateDataLakeExceptionSubscription", 
             path: "/v1/datalake/exceptions/subscription", 
@@ -987,7 +987,7 @@ public struct SecurityLake: AWSService {
         exceptionTimeToLive: Int64? = nil,
         notificationEndpoint: String,
         subscriptionProtocol: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataLakeExceptionSubscriptionResponse {
         let input = UpdateDataLakeExceptionSubscriptionRequest(
             exceptionTimeToLive: exceptionTimeToLive, 
@@ -1000,7 +1000,7 @@ public struct SecurityLake: AWSService {
     /// Updates an existing subscription for the given Amazon Security Lake account ID. You can update a subscriber by changing the sources that the subscriber consumes data from.
     @Sendable
     @inlinable
-    public func updateSubscriber(_ input: UpdateSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriberResponse {
+    public func updateSubscriber(_ input: UpdateSubscriberRequest, logger: Logger = .current) async throws -> UpdateSubscriberResponse {
         try await self.client.execute(
             operation: "UpdateSubscriber", 
             path: "/v1/subscribers/{subscriberId}", 
@@ -1026,7 +1026,7 @@ public struct SecurityLake: AWSService {
         subscriberId: String,
         subscriberIdentity: AwsIdentity? = nil,
         subscriberName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriberResponse {
         let input = UpdateSubscriberRequest(
             sources: sources, 
@@ -1041,7 +1041,7 @@ public struct SecurityLake: AWSService {
     /// Updates an existing notification method for the subscription (SQS or HTTPs endpoint) or switches the notification subscription endpoint for a subscriber.
     @Sendable
     @inlinable
-    public func updateSubscriberNotification(_ input: UpdateSubscriberNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriberNotificationResponse {
+    public func updateSubscriberNotification(_ input: UpdateSubscriberNotificationRequest, logger: Logger = .current) async throws -> UpdateSubscriberNotificationResponse {
         try await self.client.execute(
             operation: "UpdateSubscriberNotification", 
             path: "/v1/subscribers/{subscriberId}/notification", 
@@ -1061,7 +1061,7 @@ public struct SecurityLake: AWSService {
     public func updateSubscriberNotification(
         configuration: NotificationConfiguration,
         subscriberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriberNotificationResponse {
         let input = UpdateSubscriberNotificationRequest(
             configuration: configuration, 
@@ -1092,7 +1092,7 @@ extension SecurityLake {
     @inlinable
     public func getDataLakeSourcesPaginator(
         _ input: GetDataLakeSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDataLakeSourcesRequest, GetDataLakeSourcesResponse> {
         return .init(
             input: input,
@@ -1112,7 +1112,7 @@ extension SecurityLake {
     public func getDataLakeSourcesPaginator(
         accounts: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDataLakeSourcesRequest, GetDataLakeSourcesResponse> {
         let input = GetDataLakeSourcesRequest(
             accounts: accounts, 
@@ -1129,7 +1129,7 @@ extension SecurityLake {
     @inlinable
     public func listDataLakeExceptionsPaginator(
         _ input: ListDataLakeExceptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataLakeExceptionsRequest, ListDataLakeExceptionsResponse> {
         return .init(
             input: input,
@@ -1149,7 +1149,7 @@ extension SecurityLake {
     public func listDataLakeExceptionsPaginator(
         maxResults: Int? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataLakeExceptionsRequest, ListDataLakeExceptionsResponse> {
         let input = ListDataLakeExceptionsRequest(
             maxResults: maxResults, 
@@ -1166,7 +1166,7 @@ extension SecurityLake {
     @inlinable
     public func listLogSourcesPaginator(
         _ input: ListLogSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLogSourcesRequest, ListLogSourcesResponse> {
         return .init(
             input: input,
@@ -1190,7 +1190,7 @@ extension SecurityLake {
         maxResults: Int? = nil,
         regions: [String]? = nil,
         sources: [LogSourceResource]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLogSourcesRequest, ListLogSourcesResponse> {
         let input = ListLogSourcesRequest(
             accounts: accounts, 
@@ -1209,7 +1209,7 @@ extension SecurityLake {
     @inlinable
     public func listSubscribersPaginator(
         _ input: ListSubscribersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscribersRequest, ListSubscribersResponse> {
         return .init(
             input: input,
@@ -1227,7 +1227,7 @@ extension SecurityLake {
     @inlinable
     public func listSubscribersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscribersRequest, ListSubscribersResponse> {
         let input = ListSubscribersRequest(
             maxResults: maxResults

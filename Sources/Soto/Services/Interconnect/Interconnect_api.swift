@@ -121,7 +121,7 @@ public struct Interconnect: AWSService {
     /// Accepts a connection proposal which was generated at a supported partner's portal. The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified. Upon accepting the proposal a connection will be made between the AWS network as accessed via the selected Attach Point and the network previously selected network on the partner's portal.
     @Sendable
     @inlinable
-    public func acceptConnectionProposal(_ input: AcceptConnectionProposalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptConnectionProposalResponse {
+    public func acceptConnectionProposal(_ input: AcceptConnectionProposalRequest, logger: Logger = .current) async throws -> AcceptConnectionProposalResponse {
         try await self.client.execute(
             operation: "AcceptConnectionProposal", 
             path: "/", 
@@ -147,7 +147,7 @@ public struct Interconnect: AWSService {
         clientToken: String? = AcceptConnectionProposalRequest.idempotencyToken(),
         description: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptConnectionProposalResponse {
         let input = AcceptConnectionProposalRequest(
             activationKey: activationKey, 
@@ -162,7 +162,7 @@ public struct Interconnect: AWSService {
     /// Initiates the process to create a Connection across the specified Environment.  The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling ListEnvironments  The Attach Point specifies where within the AWS Network your connection will logically connect. After a successful call to this method, the resulting Connection will return an Activation Key which will need to be brought to the specific partner's portal to confirm the Connection on both sides. (See Environment$activationPageUrl for a direct link to the partner portal).
     @Sendable
     @inlinable
-    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionResponse {
+    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = .current) async throws -> CreateConnectionResponse {
         try await self.client.execute(
             operation: "CreateConnection", 
             path: "/", 
@@ -192,7 +192,7 @@ public struct Interconnect: AWSService {
         environmentId: String,
         remoteAccount: RemoteAccountIdentifier? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionResponse {
         let input = CreateConnectionRequest(
             attachPoint: attachPoint, 
@@ -209,7 +209,7 @@ public struct Interconnect: AWSService {
     /// Deletes an existing Connection with the supplied identifier. This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the Connection will cease to exist.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionResponse {
+    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = .current) async throws -> DeleteConnectionResponse {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/", 
@@ -229,7 +229,7 @@ public struct Interconnect: AWSService {
     public func deleteConnection(
         clientToken: String? = DeleteConnectionRequest.idempotencyToken(),
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionResponse {
         let input = DeleteConnectionRequest(
             clientToken: clientToken, 
@@ -241,7 +241,7 @@ public struct Interconnect: AWSService {
     /// Describes the details of a connection proposal generated at a partner's portal.
     @Sendable
     @inlinable
-    public func describeConnectionProposal(_ input: DescribeConnectionProposalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectionProposalResponse {
+    public func describeConnectionProposal(_ input: DescribeConnectionProposalRequest, logger: Logger = .current) async throws -> DescribeConnectionProposalResponse {
         try await self.client.execute(
             operation: "DescribeConnectionProposal", 
             path: "/", 
@@ -259,7 +259,7 @@ public struct Interconnect: AWSService {
     @inlinable
     public func describeConnectionProposal(
         activationKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectionProposalResponse {
         let input = DescribeConnectionProposalRequest(
             activationKey: activationKey
@@ -270,7 +270,7 @@ public struct Interconnect: AWSService {
     /// Describes the current state of a Connection resource as specified by the identifier.
     @Sendable
     @inlinable
-    public func getConnection(_ input: GetConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionResponse {
+    public func getConnection(_ input: GetConnectionRequest, logger: Logger = .current) async throws -> GetConnectionResponse {
         try await self.client.execute(
             operation: "GetConnection", 
             path: "/", 
@@ -288,7 +288,7 @@ public struct Interconnect: AWSService {
     @inlinable
     public func getConnection(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionResponse {
         let input = GetConnectionRequest(
             identifier: identifier
@@ -299,7 +299,7 @@ public struct Interconnect: AWSService {
     /// Describes a specific Environment
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentResponse {
+    public func getEnvironment(_ input: GetEnvironmentRequest, logger: Logger = .current) async throws -> GetEnvironmentResponse {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/", 
@@ -317,7 +317,7 @@ public struct Interconnect: AWSService {
     @inlinable
     public func getEnvironment(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentResponse {
         let input = GetEnvironmentRequest(
             id: id
@@ -328,7 +328,7 @@ public struct Interconnect: AWSService {
     /// Lists all Attach Points the caller has access to that are valid for the specified Environment.
     @Sendable
     @inlinable
-    public func listAttachPoints(_ input: ListAttachPointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachPointsResponse {
+    public func listAttachPoints(_ input: ListAttachPointsRequest, logger: Logger = .current) async throws -> ListAttachPointsResponse {
         try await self.client.execute(
             operation: "ListAttachPoints", 
             path: "/", 
@@ -350,7 +350,7 @@ public struct Interconnect: AWSService {
         environmentId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttachPointsResponse {
         let input = ListAttachPointsRequest(
             environmentId: environmentId, 
@@ -363,7 +363,7 @@ public struct Interconnect: AWSService {
     /// Lists all connection objects to which the caller has access. Allows for optional filtering by the following properties:    state     environmentId     provider     attach point    Only Connection objects matching all filters will be returned.
     @Sendable
     @inlinable
-    public func listConnections(_ input: ListConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectionsResponse {
+    public func listConnections(_ input: ListConnectionsRequest, logger: Logger = .current) async throws -> ListConnectionsResponse {
         try await self.client.execute(
             operation: "ListConnections", 
             path: "/", 
@@ -391,7 +391,7 @@ public struct Interconnect: AWSService {
         nextToken: String? = nil,
         provider: Provider? = nil,
         state: ConnectionState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectionsResponse {
         let input = ListConnectionsRequest(
             attachPoint: attachPoint, 
@@ -407,7 +407,7 @@ public struct Interconnect: AWSService {
     /// Lists all of the environments that can produce connections that will land in the called AWS region.
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsResponse {
+    public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = .current) async throws -> ListEnvironmentsResponse {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/", 
@@ -431,7 +431,7 @@ public struct Interconnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         provider: Provider? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsResponse {
         let input = ListEnvironmentsRequest(
             location: location, 
@@ -445,7 +445,7 @@ public struct Interconnect: AWSService {
     /// List all current tags on the specified resource. Currently this supports Connection resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -463,7 +463,7 @@ public struct Interconnect: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -474,7 +474,7 @@ public struct Interconnect: AWSService {
     /// Add new tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -494,7 +494,7 @@ public struct Interconnect: AWSService {
     public func tagResource(
         arn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             arn: arn, 
@@ -506,7 +506,7 @@ public struct Interconnect: AWSService {
     /// Removes tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -526,7 +526,7 @@ public struct Interconnect: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -538,7 +538,7 @@ public struct Interconnect: AWSService {
     /// Modifies an existing connection. Currently we support modifications to the connection's description and/or bandwidth.
     @Sendable
     @inlinable
-    public func updateConnection(_ input: UpdateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionResponse {
+    public func updateConnection(_ input: UpdateConnectionRequest, logger: Logger = .current) async throws -> UpdateConnectionResponse {
         try await self.client.execute(
             operation: "UpdateConnection", 
             path: "/", 
@@ -562,7 +562,7 @@ public struct Interconnect: AWSService {
         clientToken: String? = UpdateConnectionRequest.idempotencyToken(),
         description: String? = nil,
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionResponse {
         let input = UpdateConnectionRequest(
             bandwidth: bandwidth, 
@@ -595,7 +595,7 @@ extension Interconnect {
     @inlinable
     public func listAttachPointsPaginator(
         _ input: ListAttachPointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttachPointsRequest, ListAttachPointsResponse> {
         return .init(
             input: input,
@@ -615,7 +615,7 @@ extension Interconnect {
     public func listAttachPointsPaginator(
         environmentId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttachPointsRequest, ListAttachPointsResponse> {
         let input = ListAttachPointsRequest(
             environmentId: environmentId, 
@@ -632,7 +632,7 @@ extension Interconnect {
     @inlinable
     public func listConnectionsPaginator(
         _ input: ListConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectionsRequest, ListConnectionsResponse> {
         return .init(
             input: input,
@@ -658,7 +658,7 @@ extension Interconnect {
         maxResults: Int? = nil,
         provider: Provider? = nil,
         state: ConnectionState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectionsRequest, ListConnectionsResponse> {
         let input = ListConnectionsRequest(
             attachPoint: attachPoint, 
@@ -678,7 +678,7 @@ extension Interconnect {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         return .init(
             input: input,
@@ -700,7 +700,7 @@ extension Interconnect {
         location: String? = nil,
         maxResults: Int? = nil,
         provider: Provider? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsRequest, ListEnvironmentsResponse> {
         let input = ListEnvironmentsRequest(
             location: location, 
@@ -761,7 +761,7 @@ extension Interconnect {
     public func waitUntilConnectionAvailable(
         _ input: GetConnectionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetConnectionRequest, _>(
             acceptors: [
@@ -783,7 +783,7 @@ extension Interconnect {
     @inlinable
     public func waitUntilConnectionAvailable(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetConnectionRequest(
             identifier: identifier
@@ -800,7 +800,7 @@ extension Interconnect {
     public func waitUntilConnectionDeleted(
         _ input: GetConnectionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetConnectionRequest, _>(
             acceptors: [
@@ -820,7 +820,7 @@ extension Interconnect {
     @inlinable
     public func waitUntilConnectionDeleted(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetConnectionRequest(
             identifier: identifier

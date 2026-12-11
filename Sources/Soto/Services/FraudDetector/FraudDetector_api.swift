@@ -122,7 +122,7 @@ public struct FraudDetector: AWSService {
     /// Creates a batch of variables.
     @Sendable
     @inlinable
-    public func batchCreateVariable(_ input: BatchCreateVariableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateVariableResult {
+    public func batchCreateVariable(_ input: BatchCreateVariableRequest, logger: Logger = .current) async throws -> BatchCreateVariableResult {
         try await self.client.execute(
             operation: "BatchCreateVariable", 
             path: "/", 
@@ -142,7 +142,7 @@ public struct FraudDetector: AWSService {
     public func batchCreateVariable(
         tags: [Tag]? = nil,
         variableEntries: [VariableEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateVariableResult {
         let input = BatchCreateVariableRequest(
             tags: tags, 
@@ -154,7 +154,7 @@ public struct FraudDetector: AWSService {
     /// Gets a batch of variables.
     @Sendable
     @inlinable
-    public func batchGetVariable(_ input: BatchGetVariableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetVariableResult {
+    public func batchGetVariable(_ input: BatchGetVariableRequest, logger: Logger = .current) async throws -> BatchGetVariableResult {
         try await self.client.execute(
             operation: "BatchGetVariable", 
             path: "/", 
@@ -172,7 +172,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func batchGetVariable(
         names: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetVariableResult {
         let input = BatchGetVariableRequest(
             names: names
@@ -183,7 +183,7 @@ public struct FraudDetector: AWSService {
     ///  Cancels an in-progress batch import job.
     @Sendable
     @inlinable
-    public func cancelBatchImportJob(_ input: CancelBatchImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelBatchImportJobResult {
+    public func cancelBatchImportJob(_ input: CancelBatchImportJobRequest, logger: Logger = .current) async throws -> CancelBatchImportJobResult {
         try await self.client.execute(
             operation: "CancelBatchImportJob", 
             path: "/", 
@@ -201,7 +201,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func cancelBatchImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelBatchImportJobResult {
         let input = CancelBatchImportJobRequest(
             jobId: jobId
@@ -212,7 +212,7 @@ public struct FraudDetector: AWSService {
     /// Cancels the specified batch prediction job.
     @Sendable
     @inlinable
-    public func cancelBatchPredictionJob(_ input: CancelBatchPredictionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelBatchPredictionJobResult {
+    public func cancelBatchPredictionJob(_ input: CancelBatchPredictionJobRequest, logger: Logger = .current) async throws -> CancelBatchPredictionJobResult {
         try await self.client.execute(
             operation: "CancelBatchPredictionJob", 
             path: "/", 
@@ -230,7 +230,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func cancelBatchPredictionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelBatchPredictionJobResult {
         let input = CancelBatchPredictionJobRequest(
             jobId: jobId
@@ -241,7 +241,7 @@ public struct FraudDetector: AWSService {
     /// Creates a batch import job.
     @Sendable
     @inlinable
-    public func createBatchImportJob(_ input: CreateBatchImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBatchImportJobResult {
+    public func createBatchImportJob(_ input: CreateBatchImportJobRequest, logger: Logger = .current) async throws -> CreateBatchImportJobResult {
         try await self.client.execute(
             operation: "CreateBatchImportJob", 
             path: "/", 
@@ -269,7 +269,7 @@ public struct FraudDetector: AWSService {
         jobId: String,
         outputPath: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBatchImportJobResult {
         let input = CreateBatchImportJobRequest(
             eventTypeName: eventTypeName, 
@@ -285,7 +285,7 @@ public struct FraudDetector: AWSService {
     /// Creates a batch prediction job.
     @Sendable
     @inlinable
-    public func createBatchPredictionJob(_ input: CreateBatchPredictionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBatchPredictionJobResult {
+    public func createBatchPredictionJob(_ input: CreateBatchPredictionJobRequest, logger: Logger = .current) async throws -> CreateBatchPredictionJobResult {
         try await self.client.execute(
             operation: "CreateBatchPredictionJob", 
             path: "/", 
@@ -317,7 +317,7 @@ public struct FraudDetector: AWSService {
         jobId: String,
         outputPath: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBatchPredictionJobResult {
         let input = CreateBatchPredictionJobRequest(
             detectorName: detectorName, 
@@ -335,7 +335,7 @@ public struct FraudDetector: AWSService {
     /// Creates a detector version. The detector version starts in a DRAFT status.
     @Sendable
     @inlinable
-    public func createDetectorVersion(_ input: CreateDetectorVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDetectorVersionResult {
+    public func createDetectorVersion(_ input: CreateDetectorVersionRequest, logger: Logger = .current) async throws -> CreateDetectorVersionResult {
         try await self.client.execute(
             operation: "CreateDetectorVersion", 
             path: "/", 
@@ -365,7 +365,7 @@ public struct FraudDetector: AWSService {
         ruleExecutionMode: RuleExecutionMode? = nil,
         rules: [Rule],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDetectorVersionResult {
         let input = CreateDetectorVersionRequest(
             description: description, 
@@ -382,7 +382,7 @@ public struct FraudDetector: AWSService {
     ///  Creates a list.   List is a set of input data for a variable in your event dataset. You use the input data in a rule that's associated with your detector.  For more information, see Lists.
     @Sendable
     @inlinable
-    public func createList(_ input: CreateListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateListResult {
+    public func createList(_ input: CreateListRequest, logger: Logger = .current) async throws -> CreateListResult {
         try await self.client.execute(
             operation: "CreateList", 
             path: "/", 
@@ -408,7 +408,7 @@ public struct FraudDetector: AWSService {
         name: String,
         tags: [Tag]? = nil,
         variableType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateListResult {
         let input = CreateListRequest(
             description: description, 
@@ -423,7 +423,7 @@ public struct FraudDetector: AWSService {
     /// Creates a model using the specified model type.
     @Sendable
     @inlinable
-    public func createModel(_ input: CreateModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelResult {
+    public func createModel(_ input: CreateModelRequest, logger: Logger = .current) async throws -> CreateModelResult {
         try await self.client.execute(
             operation: "CreateModel", 
             path: "/", 
@@ -449,7 +449,7 @@ public struct FraudDetector: AWSService {
         modelId: String,
         modelType: ModelTypeEnum,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelResult {
         let input = CreateModelRequest(
             description: description, 
@@ -464,7 +464,7 @@ public struct FraudDetector: AWSService {
     /// Creates a version of the model using the specified model type and model id.
     @Sendable
     @inlinable
-    public func createModelVersion(_ input: CreateModelVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateModelVersionResult {
+    public func createModelVersion(_ input: CreateModelVersionRequest, logger: Logger = .current) async throws -> CreateModelVersionResult {
         try await self.client.execute(
             operation: "CreateModelVersion", 
             path: "/", 
@@ -494,7 +494,7 @@ public struct FraudDetector: AWSService {
         tags: [Tag]? = nil,
         trainingDataSchema: TrainingDataSchema,
         trainingDataSource: TrainingDataSourceEnum,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateModelVersionResult {
         let input = CreateModelVersionRequest(
             externalEventsDetail: externalEventsDetail, 
@@ -511,7 +511,7 @@ public struct FraudDetector: AWSService {
     /// Creates a rule for use with the specified detector.
     @Sendable
     @inlinable
-    public func createRule(_ input: CreateRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleResult {
+    public func createRule(_ input: CreateRuleRequest, logger: Logger = .current) async throws -> CreateRuleResult {
         try await self.client.execute(
             operation: "CreateRule", 
             path: "/", 
@@ -541,7 +541,7 @@ public struct FraudDetector: AWSService {
         outcomes: [String],
         ruleId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleResult {
         let input = CreateRuleRequest(
             description: description, 
@@ -558,7 +558,7 @@ public struct FraudDetector: AWSService {
     /// Creates a variable.
     @Sendable
     @inlinable
-    public func createVariable(_ input: CreateVariableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVariableResult {
+    public func createVariable(_ input: CreateVariableRequest, logger: Logger = .current) async throws -> CreateVariableResult {
         try await self.client.execute(
             operation: "CreateVariable", 
             path: "/", 
@@ -588,7 +588,7 @@ public struct FraudDetector: AWSService {
         name: String,
         tags: [Tag]? = nil,
         variableType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVariableResult {
         let input = CreateVariableRequest(
             dataSource: dataSource, 
@@ -605,7 +605,7 @@ public struct FraudDetector: AWSService {
     /// Deletes the specified batch import job ID record. This action does not delete the data that was batch imported.
     @Sendable
     @inlinable
-    public func deleteBatchImportJob(_ input: DeleteBatchImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBatchImportJobResult {
+    public func deleteBatchImportJob(_ input: DeleteBatchImportJobRequest, logger: Logger = .current) async throws -> DeleteBatchImportJobResult {
         try await self.client.execute(
             operation: "DeleteBatchImportJob", 
             path: "/", 
@@ -623,7 +623,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteBatchImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBatchImportJobResult {
         let input = DeleteBatchImportJobRequest(
             jobId: jobId
@@ -634,7 +634,7 @@ public struct FraudDetector: AWSService {
     /// Deletes a batch prediction job.
     @Sendable
     @inlinable
-    public func deleteBatchPredictionJob(_ input: DeleteBatchPredictionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBatchPredictionJobResult {
+    public func deleteBatchPredictionJob(_ input: DeleteBatchPredictionJobRequest, logger: Logger = .current) async throws -> DeleteBatchPredictionJobResult {
         try await self.client.execute(
             operation: "DeleteBatchPredictionJob", 
             path: "/", 
@@ -652,7 +652,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteBatchPredictionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBatchPredictionJobResult {
         let input = DeleteBatchPredictionJobRequest(
             jobId: jobId
@@ -663,7 +663,7 @@ public struct FraudDetector: AWSService {
     /// Deletes the detector. Before deleting a detector, you must first delete all detector versions and rule versions associated with the detector. When you delete a detector, Amazon Fraud Detector permanently deletes the detector and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteDetector(_ input: DeleteDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDetectorResult {
+    public func deleteDetector(_ input: DeleteDetectorRequest, logger: Logger = .current) async throws -> DeleteDetectorResult {
         try await self.client.execute(
             operation: "DeleteDetector", 
             path: "/", 
@@ -681,7 +681,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteDetector(
         detectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDetectorResult {
         let input = DeleteDetectorRequest(
             detectorId: detectorId
@@ -692,7 +692,7 @@ public struct FraudDetector: AWSService {
     /// Deletes the detector version. You cannot delete detector versions that are in ACTIVE status. When you delete a detector version, Amazon Fraud Detector permanently deletes the detector and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteDetectorVersion(_ input: DeleteDetectorVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDetectorVersionResult {
+    public func deleteDetectorVersion(_ input: DeleteDetectorVersionRequest, logger: Logger = .current) async throws -> DeleteDetectorVersionResult {
         try await self.client.execute(
             operation: "DeleteDetectorVersion", 
             path: "/", 
@@ -712,7 +712,7 @@ public struct FraudDetector: AWSService {
     public func deleteDetectorVersion(
         detectorId: String,
         detectorVersionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDetectorVersionResult {
         let input = DeleteDetectorVersionRequest(
             detectorId: detectorId, 
@@ -724,7 +724,7 @@ public struct FraudDetector: AWSService {
     /// Deletes an entity type. You cannot delete an entity type that is included in an event type. When you delete an entity type, Amazon Fraud Detector permanently deletes that entity type and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteEntityType(_ input: DeleteEntityTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEntityTypeResult {
+    public func deleteEntityType(_ input: DeleteEntityTypeRequest, logger: Logger = .current) async throws -> DeleteEntityTypeResult {
         try await self.client.execute(
             operation: "DeleteEntityType", 
             path: "/", 
@@ -742,7 +742,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteEntityType(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEntityTypeResult {
         let input = DeleteEntityTypeRequest(
             name: name
@@ -754,7 +754,7 @@ public struct FraudDetector: AWSService {
     /// 	  If deleteAuditHistory is True, event data is available through search for up to 30 seconds after the delete operation is completed.
     @Sendable
     @inlinable
-    public func deleteEvent(_ input: DeleteEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventResult {
+    public func deleteEvent(_ input: DeleteEventRequest, logger: Logger = .current) async throws -> DeleteEventResult {
         try await self.client.execute(
             operation: "DeleteEvent", 
             path: "/", 
@@ -777,7 +777,7 @@ public struct FraudDetector: AWSService {
         deleteAuditHistory: Bool? = nil,
         eventId: String,
         eventTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventResult {
         let input = DeleteEventRequest(
             deleteAuditHistory: deleteAuditHistory, 
@@ -790,7 +790,7 @@ public struct FraudDetector: AWSService {
     /// Deletes an event type. You cannot delete an event type that is used in a detector or a model. When you delete an event type, Amazon Fraud Detector permanently deletes that event type and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteEventType(_ input: DeleteEventTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventTypeResult {
+    public func deleteEventType(_ input: DeleteEventTypeRequest, logger: Logger = .current) async throws -> DeleteEventTypeResult {
         try await self.client.execute(
             operation: "DeleteEventType", 
             path: "/", 
@@ -808,7 +808,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteEventType(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventTypeResult {
         let input = DeleteEventTypeRequest(
             name: name
@@ -819,7 +819,7 @@ public struct FraudDetector: AWSService {
     /// Deletes all events of a particular event type.
     @Sendable
     @inlinable
-    public func deleteEventsByEventType(_ input: DeleteEventsByEventTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventsByEventTypeResult {
+    public func deleteEventsByEventType(_ input: DeleteEventsByEventTypeRequest, logger: Logger = .current) async throws -> DeleteEventsByEventTypeResult {
         try await self.client.execute(
             operation: "DeleteEventsByEventType", 
             path: "/", 
@@ -837,7 +837,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteEventsByEventType(
         eventTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventsByEventTypeResult {
         let input = DeleteEventsByEventTypeRequest(
             eventTypeName: eventTypeName
@@ -848,7 +848,7 @@ public struct FraudDetector: AWSService {
     /// Removes a SageMaker model from Amazon Fraud Detector. You can remove an Amazon SageMaker model if it is not associated with a detector version. Removing a SageMaker model disconnects it from Amazon Fraud Detector, but the model remains available in SageMaker.
     @Sendable
     @inlinable
-    public func deleteExternalModel(_ input: DeleteExternalModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExternalModelResult {
+    public func deleteExternalModel(_ input: DeleteExternalModelRequest, logger: Logger = .current) async throws -> DeleteExternalModelResult {
         try await self.client.execute(
             operation: "DeleteExternalModel", 
             path: "/", 
@@ -866,7 +866,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteExternalModel(
         modelEndpoint: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExternalModelResult {
         let input = DeleteExternalModelRequest(
             modelEndpoint: modelEndpoint
@@ -877,7 +877,7 @@ public struct FraudDetector: AWSService {
     /// Deletes a label. You cannot delete labels that are included in an event type in Amazon Fraud Detector. You cannot delete a label assigned to an event ID. You must first delete the relevant event ID. When you delete a label, Amazon Fraud Detector permanently deletes that label and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteLabel(_ input: DeleteLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLabelResult {
+    public func deleteLabel(_ input: DeleteLabelRequest, logger: Logger = .current) async throws -> DeleteLabelResult {
         try await self.client.execute(
             operation: "DeleteLabel", 
             path: "/", 
@@ -895,7 +895,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteLabel(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLabelResult {
         let input = DeleteLabelRequest(
             name: name
@@ -906,7 +906,7 @@ public struct FraudDetector: AWSService {
     ///  Deletes the list, provided it is not used in a rule.  When you delete a list, Amazon Fraud Detector permanently deletes that list and the elements in the list.
     @Sendable
     @inlinable
-    public func deleteList(_ input: DeleteListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteListResult {
+    public func deleteList(_ input: DeleteListRequest, logger: Logger = .current) async throws -> DeleteListResult {
         try await self.client.execute(
             operation: "DeleteList", 
             path: "/", 
@@ -924,7 +924,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteList(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteListResult {
         let input = DeleteListRequest(
             name: name
@@ -935,7 +935,7 @@ public struct FraudDetector: AWSService {
     /// Deletes a model. You can delete models and model versions in Amazon Fraud Detector, provided that they are not associated with a detector version. When you delete a model, Amazon Fraud Detector permanently deletes that model and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteModel(_ input: DeleteModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteModelResult {
+    public func deleteModel(_ input: DeleteModelRequest, logger: Logger = .current) async throws -> DeleteModelResult {
         try await self.client.execute(
             operation: "DeleteModel", 
             path: "/", 
@@ -955,7 +955,7 @@ public struct FraudDetector: AWSService {
     public func deleteModel(
         modelId: String,
         modelType: ModelTypeEnum,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteModelResult {
         let input = DeleteModelRequest(
             modelId: modelId, 
@@ -967,7 +967,7 @@ public struct FraudDetector: AWSService {
     /// Deletes a model version. You can delete models and model versions in Amazon Fraud Detector, provided that they are not associated with a detector version. When you delete a model version, Amazon Fraud Detector permanently deletes that model version and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteModelVersion(_ input: DeleteModelVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteModelVersionResult {
+    public func deleteModelVersion(_ input: DeleteModelVersionRequest, logger: Logger = .current) async throws -> DeleteModelVersionResult {
         try await self.client.execute(
             operation: "DeleteModelVersion", 
             path: "/", 
@@ -989,7 +989,7 @@ public struct FraudDetector: AWSService {
         modelId: String,
         modelType: ModelTypeEnum,
         modelVersionNumber: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteModelVersionResult {
         let input = DeleteModelVersionRequest(
             modelId: modelId, 
@@ -1002,7 +1002,7 @@ public struct FraudDetector: AWSService {
     /// Deletes an outcome. You cannot delete an outcome that is used in a rule version. When you delete an outcome, Amazon Fraud Detector permanently deletes that outcome and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteOutcome(_ input: DeleteOutcomeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOutcomeResult {
+    public func deleteOutcome(_ input: DeleteOutcomeRequest, logger: Logger = .current) async throws -> DeleteOutcomeResult {
         try await self.client.execute(
             operation: "DeleteOutcome", 
             path: "/", 
@@ -1020,7 +1020,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteOutcome(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOutcomeResult {
         let input = DeleteOutcomeRequest(
             name: name
@@ -1031,7 +1031,7 @@ public struct FraudDetector: AWSService {
     /// Deletes the rule. You cannot delete a rule if it is used by an ACTIVE or INACTIVE detector version. When you delete a rule, Amazon Fraud Detector permanently deletes that rule and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRuleResult {
+    public func deleteRule(_ input: DeleteRuleRequest, logger: Logger = .current) async throws -> DeleteRuleResult {
         try await self.client.execute(
             operation: "DeleteRule", 
             path: "/", 
@@ -1049,7 +1049,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteRule(
         rule: Rule,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRuleResult {
         let input = DeleteRuleRequest(
             rule: rule
@@ -1060,7 +1060,7 @@ public struct FraudDetector: AWSService {
     /// Deletes a variable. You can't delete variables that are included in an event type in Amazon Fraud Detector. Amazon Fraud Detector automatically deletes model output variables and SageMaker model output variables when you delete the model. You can't delete these variables manually. When you delete a variable, Amazon Fraud Detector permanently deletes that variable and the data is no longer stored in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func deleteVariable(_ input: DeleteVariableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVariableResult {
+    public func deleteVariable(_ input: DeleteVariableRequest, logger: Logger = .current) async throws -> DeleteVariableResult {
         try await self.client.execute(
             operation: "DeleteVariable", 
             path: "/", 
@@ -1078,7 +1078,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func deleteVariable(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVariableResult {
         let input = DeleteVariableRequest(
             name: name
@@ -1089,7 +1089,7 @@ public struct FraudDetector: AWSService {
     /// Gets all versions for a specified detector.
     @Sendable
     @inlinable
-    public func describeDetector(_ input: DescribeDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDetectorResult {
+    public func describeDetector(_ input: DescribeDetectorRequest, logger: Logger = .current) async throws -> DescribeDetectorResult {
         try await self.client.execute(
             operation: "DescribeDetector", 
             path: "/", 
@@ -1111,7 +1111,7 @@ public struct FraudDetector: AWSService {
         detectorId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDetectorResult {
         let input = DescribeDetectorRequest(
             detectorId: detectorId, 
@@ -1124,7 +1124,7 @@ public struct FraudDetector: AWSService {
     /// Gets all of the model versions for the specified model type or for the specified model type and model ID. You can also get details for a single, specified model version.
     @Sendable
     @inlinable
-    public func describeModelVersions(_ input: DescribeModelVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeModelVersionsResult {
+    public func describeModelVersions(_ input: DescribeModelVersionsRequest, logger: Logger = .current) async throws -> DescribeModelVersionsResult {
         try await self.client.execute(
             operation: "DescribeModelVersions", 
             path: "/", 
@@ -1150,7 +1150,7 @@ public struct FraudDetector: AWSService {
         modelType: ModelTypeEnum? = nil,
         modelVersionNumber: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeModelVersionsResult {
         let input = DescribeModelVersionsRequest(
             maxResults: maxResults, 
@@ -1165,7 +1165,7 @@ public struct FraudDetector: AWSService {
     /// Gets all batch import jobs or a specific job of the specified ID. This is a paginated API. If you provide a null maxResults,  this action retrieves a maximum of 50 records per page. If you provide a maxResults, the value must be between 1 and 50.  To get the next page results, provide the pagination token from the GetBatchImportJobsResponse as part of your request.  A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getBatchImportJobs(_ input: GetBatchImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBatchImportJobsResult {
+    public func getBatchImportJobs(_ input: GetBatchImportJobsRequest, logger: Logger = .current) async throws -> GetBatchImportJobsResult {
         try await self.client.execute(
             operation: "GetBatchImportJobs", 
             path: "/", 
@@ -1187,7 +1187,7 @@ public struct FraudDetector: AWSService {
         jobId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBatchImportJobsResult {
         let input = GetBatchImportJobsRequest(
             jobId: jobId, 
@@ -1200,7 +1200,7 @@ public struct FraudDetector: AWSService {
     /// Gets all batch prediction jobs or a specific job if you specify a job ID. This is a paginated API. If you provide a null maxResults, this action retrieves a maximum of 50 records per page. If you provide a maxResults, the value must be between 1 and 50. To get the next page results, provide the pagination token from the GetBatchPredictionJobsResponse as part of your request. A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getBatchPredictionJobs(_ input: GetBatchPredictionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBatchPredictionJobsResult {
+    public func getBatchPredictionJobs(_ input: GetBatchPredictionJobsRequest, logger: Logger = .current) async throws -> GetBatchPredictionJobsResult {
         try await self.client.execute(
             operation: "GetBatchPredictionJobs", 
             path: "/", 
@@ -1222,7 +1222,7 @@ public struct FraudDetector: AWSService {
         jobId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBatchPredictionJobsResult {
         let input = GetBatchPredictionJobsRequest(
             jobId: jobId, 
@@ -1235,7 +1235,7 @@ public struct FraudDetector: AWSService {
     /// Retrieves the status of a DeleteEventsByEventType action.
     @Sendable
     @inlinable
-    public func getDeleteEventsByEventTypeStatus(_ input: GetDeleteEventsByEventTypeStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeleteEventsByEventTypeStatusResult {
+    public func getDeleteEventsByEventTypeStatus(_ input: GetDeleteEventsByEventTypeStatusRequest, logger: Logger = .current) async throws -> GetDeleteEventsByEventTypeStatusResult {
         try await self.client.execute(
             operation: "GetDeleteEventsByEventTypeStatus", 
             path: "/", 
@@ -1253,7 +1253,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func getDeleteEventsByEventTypeStatus(
         eventTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeleteEventsByEventTypeStatusResult {
         let input = GetDeleteEventsByEventTypeStatusRequest(
             eventTypeName: eventTypeName
@@ -1264,7 +1264,7 @@ public struct FraudDetector: AWSService {
     /// Gets a particular detector version.
     @Sendable
     @inlinable
-    public func getDetectorVersion(_ input: GetDetectorVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDetectorVersionResult {
+    public func getDetectorVersion(_ input: GetDetectorVersionRequest, logger: Logger = .current) async throws -> GetDetectorVersionResult {
         try await self.client.execute(
             operation: "GetDetectorVersion", 
             path: "/", 
@@ -1284,7 +1284,7 @@ public struct FraudDetector: AWSService {
     public func getDetectorVersion(
         detectorId: String,
         detectorVersionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDetectorVersionResult {
         let input = GetDetectorVersionRequest(
             detectorId: detectorId, 
@@ -1296,7 +1296,7 @@ public struct FraudDetector: AWSService {
     /// Gets all detectors or a single detector if a detectorId is specified. This is a paginated API. If you provide a null maxResults, this action retrieves a maximum of 10 records per page. If you provide a maxResults, the value must be between 5 and 10. To get the next page results, provide the pagination token from the GetDetectorsResponse as part of your request. A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getDetectors(_ input: GetDetectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDetectorsResult {
+    public func getDetectors(_ input: GetDetectorsRequest, logger: Logger = .current) async throws -> GetDetectorsResult {
         try await self.client.execute(
             operation: "GetDetectors", 
             path: "/", 
@@ -1318,7 +1318,7 @@ public struct FraudDetector: AWSService {
         detectorId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDetectorsResult {
         let input = GetDetectorsRequest(
             detectorId: detectorId, 
@@ -1331,7 +1331,7 @@ public struct FraudDetector: AWSService {
     /// Gets all entity types or a specific entity type if a name is specified. This is a paginated API. If you provide a null maxResults, this action retrieves a maximum of 10 records per page. If you provide a maxResults, the value must be between 5 and 10. To get the next page results, provide the pagination token from the GetEntityTypesResponse as part of your request. A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getEntityTypes(_ input: GetEntityTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEntityTypesResult {
+    public func getEntityTypes(_ input: GetEntityTypesRequest, logger: Logger = .current) async throws -> GetEntityTypesResult {
         try await self.client.execute(
             operation: "GetEntityTypes", 
             path: "/", 
@@ -1353,7 +1353,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEntityTypesResult {
         let input = GetEntityTypesRequest(
             maxResults: maxResults, 
@@ -1366,7 +1366,7 @@ public struct FraudDetector: AWSService {
     /// Retrieves details of events stored with Amazon Fraud Detector. This action does not retrieve prediction results.
     @Sendable
     @inlinable
-    public func getEvent(_ input: GetEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventResult {
+    public func getEvent(_ input: GetEventRequest, logger: Logger = .current) async throws -> GetEventResult {
         try await self.client.execute(
             operation: "GetEvent", 
             path: "/", 
@@ -1386,7 +1386,7 @@ public struct FraudDetector: AWSService {
     public func getEvent(
         eventId: String,
         eventTypeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventResult {
         let input = GetEventRequest(
             eventId: eventId, 
@@ -1398,7 +1398,7 @@ public struct FraudDetector: AWSService {
     /// Evaluates an event against a detector version. If a version ID is not provided, the detector’s (ACTIVE) version is used.
     @Sendable
     @inlinable
-    public func getEventPrediction(_ input: GetEventPredictionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventPredictionResult {
+    public func getEventPrediction(_ input: GetEventPredictionRequest, logger: Logger = .current) async throws -> GetEventPredictionResult {
         try await self.client.execute(
             operation: "GetEventPrediction", 
             path: "/", 
@@ -1430,7 +1430,7 @@ public struct FraudDetector: AWSService {
         eventTypeName: String,
         eventVariables: [String: String],
         externalModelEndpointDataBlobs: [String: ModelEndpointDataBlob]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventPredictionResult {
         let input = GetEventPredictionRequest(
             detectorId: detectorId, 
@@ -1448,7 +1448,7 @@ public struct FraudDetector: AWSService {
     /// Gets details of the past fraud predictions for the specified event ID, event type, detector ID, and detector version ID that was generated in the specified time period.
     @Sendable
     @inlinable
-    public func getEventPredictionMetadata(_ input: GetEventPredictionMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventPredictionMetadataResult {
+    public func getEventPredictionMetadata(_ input: GetEventPredictionMetadataRequest, logger: Logger = .current) async throws -> GetEventPredictionMetadataResult {
         try await self.client.execute(
             operation: "GetEventPredictionMetadata", 
             path: "/", 
@@ -1474,7 +1474,7 @@ public struct FraudDetector: AWSService {
         eventId: String,
         eventTypeName: String,
         predictionTimestamp: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventPredictionMetadataResult {
         let input = GetEventPredictionMetadataRequest(
             detectorId: detectorId, 
@@ -1489,7 +1489,7 @@ public struct FraudDetector: AWSService {
     /// Gets all event types or a specific event type if name is provided. This is a paginated API. If you provide a null maxResults, this action retrieves a maximum of 10 records per page. If you provide a maxResults, the value must be between 5 and 10. To get the next page results, provide the pagination token from the GetEventTypesResponse as part of your request. A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getEventTypes(_ input: GetEventTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventTypesResult {
+    public func getEventTypes(_ input: GetEventTypesRequest, logger: Logger = .current) async throws -> GetEventTypesResult {
         try await self.client.execute(
             operation: "GetEventTypes", 
             path: "/", 
@@ -1511,7 +1511,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventTypesResult {
         let input = GetEventTypesRequest(
             maxResults: maxResults, 
@@ -1524,7 +1524,7 @@ public struct FraudDetector: AWSService {
     /// Gets the details for one or more Amazon SageMaker models that have been imported into the service. This is a paginated API. If you provide a null maxResults, this actions retrieves a maximum of 10 records per page. If you provide a maxResults, the value must be between 5 and 10. To get the next page results, provide the pagination token from the GetExternalModelsResult as part of your request. A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getExternalModels(_ input: GetExternalModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExternalModelsResult {
+    public func getExternalModels(_ input: GetExternalModelsRequest, logger: Logger = .current) async throws -> GetExternalModelsResult {
         try await self.client.execute(
             operation: "GetExternalModels", 
             path: "/", 
@@ -1546,7 +1546,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         modelEndpoint: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExternalModelsResult {
         let input = GetExternalModelsRequest(
             maxResults: maxResults, 
@@ -1559,7 +1559,7 @@ public struct FraudDetector: AWSService {
     /// Gets the encryption key if a KMS key has been specified to be used to encrypt content in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func getKMSEncryptionKey(logger: Logger = AWSClient.loggingDisabled) async throws -> GetKMSEncryptionKeyResult {
+    public func getKMSEncryptionKey(logger: Logger = .current) async throws -> GetKMSEncryptionKeyResult {
         try await self.client.execute(
             operation: "GetKMSEncryptionKey", 
             path: "/", 
@@ -1572,7 +1572,7 @@ public struct FraudDetector: AWSService {
     /// Gets all labels or a specific label if name is provided. This is a paginated API. If you provide a null maxResults, this action retrieves a maximum of 50 records per page. If you provide a maxResults, the value must be between 10 and 50. To get the next page results, provide the pagination token from the GetGetLabelsResponse as part of your request. A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getLabels(_ input: GetLabelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLabelsResult {
+    public func getLabels(_ input: GetLabelsRequest, logger: Logger = .current) async throws -> GetLabelsResult {
         try await self.client.execute(
             operation: "GetLabels", 
             path: "/", 
@@ -1594,7 +1594,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLabelsResult {
         let input = GetLabelsRequest(
             maxResults: maxResults, 
@@ -1607,7 +1607,7 @@ public struct FraudDetector: AWSService {
     ///  Gets all the elements in the specified list.
     @Sendable
     @inlinable
-    public func getListElements(_ input: GetListElementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetListElementsResult {
+    public func getListElements(_ input: GetListElementsRequest, logger: Logger = .current) async throws -> GetListElementsResult {
         try await self.client.execute(
             operation: "GetListElements", 
             path: "/", 
@@ -1629,7 +1629,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetListElementsResult {
         let input = GetListElementsRequest(
             maxResults: maxResults, 
@@ -1642,7 +1642,7 @@ public struct FraudDetector: AWSService {
     ///  Gets the metadata of either all the lists under the account or the specified list.
     @Sendable
     @inlinable
-    public func getListsMetadata(_ input: GetListsMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetListsMetadataResult {
+    public func getListsMetadata(_ input: GetListsMetadataRequest, logger: Logger = .current) async throws -> GetListsMetadataResult {
         try await self.client.execute(
             operation: "GetListsMetadata", 
             path: "/", 
@@ -1664,7 +1664,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetListsMetadataResult {
         let input = GetListsMetadataRequest(
             maxResults: maxResults, 
@@ -1677,7 +1677,7 @@ public struct FraudDetector: AWSService {
     /// Gets the details of the specified model version.
     @Sendable
     @inlinable
-    public func getModelVersion(_ input: GetModelVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetModelVersionResult {
+    public func getModelVersion(_ input: GetModelVersionRequest, logger: Logger = .current) async throws -> GetModelVersionResult {
         try await self.client.execute(
             operation: "GetModelVersion", 
             path: "/", 
@@ -1699,7 +1699,7 @@ public struct FraudDetector: AWSService {
         modelId: String,
         modelType: ModelTypeEnum,
         modelVersionNumber: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetModelVersionResult {
         let input = GetModelVersionRequest(
             modelId: modelId, 
@@ -1712,7 +1712,7 @@ public struct FraudDetector: AWSService {
     /// Gets one or more models. Gets all models for the Amazon Web Services account if no model type and no model id provided. Gets all models for the Amazon Web Services account and model type, if the model type is specified but model id is not provided. Gets a specific model if (model type, model id) tuple is specified.  This is a paginated API. If you provide a null maxResults, this action retrieves a maximum of 10 records per page. If you provide a maxResults, the value must be between 1 and 10. To get the next page results, provide the pagination token from the response as part of your request. A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getModels(_ input: GetModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetModelsResult {
+    public func getModels(_ input: GetModelsRequest, logger: Logger = .current) async throws -> GetModelsResult {
         try await self.client.execute(
             operation: "GetModels", 
             path: "/", 
@@ -1736,7 +1736,7 @@ public struct FraudDetector: AWSService {
         modelId: String? = nil,
         modelType: ModelTypeEnum? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetModelsResult {
         let input = GetModelsRequest(
             maxResults: maxResults, 
@@ -1750,7 +1750,7 @@ public struct FraudDetector: AWSService {
     /// Gets one or more outcomes. This is a paginated API. If you provide a null maxResults, this actions retrieves a maximum of 100 records per page. If you provide a maxResults, the value must be between 50 and 100. To get the next page results, provide the pagination token from the GetOutcomesResult as part of your request. A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getOutcomes(_ input: GetOutcomesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOutcomesResult {
+    public func getOutcomes(_ input: GetOutcomesRequest, logger: Logger = .current) async throws -> GetOutcomesResult {
         try await self.client.execute(
             operation: "GetOutcomes", 
             path: "/", 
@@ -1772,7 +1772,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOutcomesResult {
         let input = GetOutcomesRequest(
             maxResults: maxResults, 
@@ -1785,7 +1785,7 @@ public struct FraudDetector: AWSService {
     /// Get all rules for a detector (paginated) if ruleId and ruleVersion are not specified. Gets all rules for the detector and the ruleId if present (paginated). Gets a specific rule if both the ruleId and the ruleVersion are specified. This is a paginated API. Providing null maxResults results in retrieving maximum of 100 records per page. If you provide maxResults the value must be between 50 and 100. To get the next page result, a provide a pagination token from GetRulesResult as part of your request. Null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getRules(_ input: GetRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRulesResult {
+    public func getRules(_ input: GetRulesRequest, logger: Logger = .current) async throws -> GetRulesResult {
         try await self.client.execute(
             operation: "GetRules", 
             path: "/", 
@@ -1811,7 +1811,7 @@ public struct FraudDetector: AWSService {
         nextToken: String? = nil,
         ruleId: String? = nil,
         ruleVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRulesResult {
         let input = GetRulesRequest(
             detectorId: detectorId, 
@@ -1826,7 +1826,7 @@ public struct FraudDetector: AWSService {
     /// Gets all of the variables or the specific variable. This is a paginated API. Providing null maxSizePerPage results in retrieving maximum of 100 records per page. If you provide maxSizePerPage the value must be between 50 and 100. To get the next page result, a provide a pagination token from GetVariablesResult as part of your request. Null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func getVariables(_ input: GetVariablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVariablesResult {
+    public func getVariables(_ input: GetVariablesRequest, logger: Logger = .current) async throws -> GetVariablesResult {
         try await self.client.execute(
             operation: "GetVariables", 
             path: "/", 
@@ -1848,7 +1848,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVariablesResult {
         let input = GetVariablesRequest(
             maxResults: maxResults, 
@@ -1861,7 +1861,7 @@ public struct FraudDetector: AWSService {
     /// Gets a list of past predictions. The list can be filtered by detector ID, detector version ID, event ID, event type, or by specifying a time period.  If filter is not specified, the most recent prediction is returned. For example, the following filter lists all past predictions for xyz event type - {  "eventType":{ "value": "xyz" }”  }    This is a paginated API. If you provide a null maxResults, this action will retrieve a maximum of 10 records per page.  If you provide a maxResults, the value must be between 50 and 100. To get the next page results, provide  the nextToken from the response as part of your request. A null nextToken fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func listEventPredictions(_ input: ListEventPredictionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventPredictionsResult {
+    public func listEventPredictions(_ input: ListEventPredictionsRequest, logger: Logger = .current) async throws -> ListEventPredictionsResult {
         try await self.client.execute(
             operation: "ListEventPredictions", 
             path: "/", 
@@ -1891,7 +1891,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         predictionTimeRange: PredictionTimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventPredictionsResult {
         let input = ListEventPredictionsRequest(
             detectorId: detectorId, 
@@ -1908,7 +1908,7 @@ public struct FraudDetector: AWSService {
     /// Lists all tags associated with the resource. This is a paginated API. To get the next page results, provide the pagination token from the response as part of your request. A null pagination token fetches the records from the beginning.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResult {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResult {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1930,7 +1930,7 @@ public struct FraudDetector: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResult {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -1943,7 +1943,7 @@ public struct FraudDetector: AWSService {
     /// Creates or updates a detector.
     @Sendable
     @inlinable
-    public func putDetector(_ input: PutDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDetectorResult {
+    public func putDetector(_ input: PutDetectorRequest, logger: Logger = .current) async throws -> PutDetectorResult {
         try await self.client.execute(
             operation: "PutDetector", 
             path: "/", 
@@ -1967,7 +1967,7 @@ public struct FraudDetector: AWSService {
         detectorId: String,
         eventTypeName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDetectorResult {
         let input = PutDetectorRequest(
             description: description, 
@@ -1981,7 +1981,7 @@ public struct FraudDetector: AWSService {
     /// Creates or updates an entity type. An entity represents who is performing the event. As part of a fraud prediction, you pass the entity ID to indicate the specific entity who performed the event. An entity type classifies the entity. Example classifications include customer, merchant, or account.
     @Sendable
     @inlinable
-    public func putEntityType(_ input: PutEntityTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEntityTypeResult {
+    public func putEntityType(_ input: PutEntityTypeRequest, logger: Logger = .current) async throws -> PutEntityTypeResult {
         try await self.client.execute(
             operation: "PutEntityType", 
             path: "/", 
@@ -2003,7 +2003,7 @@ public struct FraudDetector: AWSService {
         description: String? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEntityTypeResult {
         let input = PutEntityTypeRequest(
             description: description, 
@@ -2016,7 +2016,7 @@ public struct FraudDetector: AWSService {
     /// Creates or updates an event type. An event is a business activity that is evaluated for fraud risk. With Amazon Fraud Detector, you generate fraud predictions for events. An event type defines the structure for an event sent to Amazon Fraud Detector. This includes the variables sent as part of the event, the entity performing the event (such as a customer), and the labels that classify the event. Example event types include online payment transactions, account registrations, and authentications.
     @Sendable
     @inlinable
-    public func putEventType(_ input: PutEventTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEventTypeResult {
+    public func putEventType(_ input: PutEventTypeRequest, logger: Logger = .current) async throws -> PutEventTypeResult {
         try await self.client.execute(
             operation: "PutEventType", 
             path: "/", 
@@ -2048,7 +2048,7 @@ public struct FraudDetector: AWSService {
         labels: [String]? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEventTypeResult {
         let input = PutEventTypeRequest(
             description: description, 
@@ -2066,7 +2066,7 @@ public struct FraudDetector: AWSService {
     /// Creates or updates an Amazon SageMaker model endpoint. You can also use this action to update the configuration of the model endpoint, including the IAM role and/or the mapped variables.
     @Sendable
     @inlinable
-    public func putExternalModel(_ input: PutExternalModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutExternalModelResult {
+    public func putExternalModel(_ input: PutExternalModelRequest, logger: Logger = .current) async throws -> PutExternalModelResult {
         try await self.client.execute(
             operation: "PutExternalModel", 
             path: "/", 
@@ -2096,7 +2096,7 @@ public struct FraudDetector: AWSService {
         modelSource: ModelSource,
         outputConfiguration: ModelOutputConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutExternalModelResult {
         let input = PutExternalModelRequest(
             inputConfiguration: inputConfiguration, 
@@ -2113,7 +2113,7 @@ public struct FraudDetector: AWSService {
     /// Specifies the KMS key to be used to encrypt content in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func putKMSEncryptionKey(_ input: PutKMSEncryptionKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutKMSEncryptionKeyResult {
+    public func putKMSEncryptionKey(_ input: PutKMSEncryptionKeyRequest, logger: Logger = .current) async throws -> PutKMSEncryptionKeyResult {
         try await self.client.execute(
             operation: "PutKMSEncryptionKey", 
             path: "/", 
@@ -2131,7 +2131,7 @@ public struct FraudDetector: AWSService {
     @inlinable
     public func putKMSEncryptionKey(
         kmsEncryptionKeyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutKMSEncryptionKeyResult {
         let input = PutKMSEncryptionKeyRequest(
             kmsEncryptionKeyArn: kmsEncryptionKeyArn
@@ -2142,7 +2142,7 @@ public struct FraudDetector: AWSService {
     /// Creates or updates label. A label classifies an event as fraudulent or legitimate. Labels are associated with event types and used to train supervised machine learning models in Amazon Fraud Detector.
     @Sendable
     @inlinable
-    public func putLabel(_ input: PutLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLabelResult {
+    public func putLabel(_ input: PutLabelRequest, logger: Logger = .current) async throws -> PutLabelResult {
         try await self.client.execute(
             operation: "PutLabel", 
             path: "/", 
@@ -2164,7 +2164,7 @@ public struct FraudDetector: AWSService {
         description: String? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLabelResult {
         let input = PutLabelRequest(
             description: description, 
@@ -2177,7 +2177,7 @@ public struct FraudDetector: AWSService {
     /// Creates or updates an outcome.
     @Sendable
     @inlinable
-    public func putOutcome(_ input: PutOutcomeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutOutcomeResult {
+    public func putOutcome(_ input: PutOutcomeRequest, logger: Logger = .current) async throws -> PutOutcomeResult {
         try await self.client.execute(
             operation: "PutOutcome", 
             path: "/", 
@@ -2199,7 +2199,7 @@ public struct FraudDetector: AWSService {
         description: String? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutOutcomeResult {
         let input = PutOutcomeRequest(
             description: description, 
@@ -2212,7 +2212,7 @@ public struct FraudDetector: AWSService {
     /// Stores events in Amazon Fraud Detector without generating fraud predictions for those events. For example, you can use SendEvent to upload a historical dataset, which you can then later use to train a model.
     @Sendable
     @inlinable
-    public func sendEvent(_ input: SendEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendEventResult {
+    public func sendEvent(_ input: SendEventRequest, logger: Logger = .current) async throws -> SendEventResult {
         try await self.client.execute(
             operation: "SendEvent", 
             path: "/", 
@@ -2242,7 +2242,7 @@ public struct FraudDetector: AWSService {
         eventTypeName: String,
         eventVariables: [String: String],
         labelTimestamp: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendEventResult {
         let input = SendEventRequest(
             assignedLabel: assignedLabel, 
@@ -2259,7 +2259,7 @@ public struct FraudDetector: AWSService {
     /// Assigns tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResult {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResult {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2279,7 +2279,7 @@ public struct FraudDetector: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResult {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -2291,7 +2291,7 @@ public struct FraudDetector: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResult {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResult {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2311,7 +2311,7 @@ public struct FraudDetector: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResult {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -2323,7 +2323,7 @@ public struct FraudDetector: AWSService {
     ///  Updates a detector version. The detector version attributes that you can update include models, external model endpoints, rules, rule execution mode, and description. You can only update a DRAFT detector version.
     @Sendable
     @inlinable
-    public func updateDetectorVersion(_ input: UpdateDetectorVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDetectorVersionResult {
+    public func updateDetectorVersion(_ input: UpdateDetectorVersionRequest, logger: Logger = .current) async throws -> UpdateDetectorVersionResult {
         try await self.client.execute(
             operation: "UpdateDetectorVersion", 
             path: "/", 
@@ -2353,7 +2353,7 @@ public struct FraudDetector: AWSService {
         modelVersions: [ModelVersion]? = nil,
         ruleExecutionMode: RuleExecutionMode? = nil,
         rules: [Rule],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDetectorVersionResult {
         let input = UpdateDetectorVersionRequest(
             description: description, 
@@ -2370,7 +2370,7 @@ public struct FraudDetector: AWSService {
     /// Updates the detector version's description. You can update the metadata for any detector version (DRAFT, ACTIVE, or INACTIVE).
     @Sendable
     @inlinable
-    public func updateDetectorVersionMetadata(_ input: UpdateDetectorVersionMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDetectorVersionMetadataResult {
+    public func updateDetectorVersionMetadata(_ input: UpdateDetectorVersionMetadataRequest, logger: Logger = .current) async throws -> UpdateDetectorVersionMetadataResult {
         try await self.client.execute(
             operation: "UpdateDetectorVersionMetadata", 
             path: "/", 
@@ -2392,7 +2392,7 @@ public struct FraudDetector: AWSService {
         description: String,
         detectorId: String,
         detectorVersionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDetectorVersionMetadataResult {
         let input = UpdateDetectorVersionMetadataRequest(
             description: description, 
@@ -2405,7 +2405,7 @@ public struct FraudDetector: AWSService {
     /// Updates the detector version’s status. You can perform the following promotions or demotions using UpdateDetectorVersionStatus: DRAFT to ACTIVE, ACTIVE to INACTIVE, and INACTIVE to ACTIVE.
     @Sendable
     @inlinable
-    public func updateDetectorVersionStatus(_ input: UpdateDetectorVersionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDetectorVersionStatusResult {
+    public func updateDetectorVersionStatus(_ input: UpdateDetectorVersionStatusRequest, logger: Logger = .current) async throws -> UpdateDetectorVersionStatusResult {
         try await self.client.execute(
             operation: "UpdateDetectorVersionStatus", 
             path: "/", 
@@ -2427,7 +2427,7 @@ public struct FraudDetector: AWSService {
         detectorId: String,
         detectorVersionId: String,
         status: DetectorVersionStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDetectorVersionStatusResult {
         let input = UpdateDetectorVersionStatusRequest(
             detectorId: detectorId, 
@@ -2440,7 +2440,7 @@ public struct FraudDetector: AWSService {
     /// Updates the specified event with a new label.
     @Sendable
     @inlinable
-    public func updateEventLabel(_ input: UpdateEventLabelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventLabelResult {
+    public func updateEventLabel(_ input: UpdateEventLabelRequest, logger: Logger = .current) async throws -> UpdateEventLabelResult {
         try await self.client.execute(
             operation: "UpdateEventLabel", 
             path: "/", 
@@ -2464,7 +2464,7 @@ public struct FraudDetector: AWSService {
         eventId: String,
         eventTypeName: String,
         labelTimestamp: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventLabelResult {
         let input = UpdateEventLabelRequest(
             assignedLabel: assignedLabel, 
@@ -2478,7 +2478,7 @@ public struct FraudDetector: AWSService {
     ///  Updates a list.
     @Sendable
     @inlinable
-    public func updateList(_ input: UpdateListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateListResult {
+    public func updateList(_ input: UpdateListRequest, logger: Logger = .current) async throws -> UpdateListResult {
         try await self.client.execute(
             operation: "UpdateList", 
             path: "/", 
@@ -2504,7 +2504,7 @@ public struct FraudDetector: AWSService {
         name: String,
         updateMode: ListUpdateMode? = nil,
         variableType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateListResult {
         let input = UpdateListRequest(
             description: description, 
@@ -2519,7 +2519,7 @@ public struct FraudDetector: AWSService {
     /// Updates model description.
     @Sendable
     @inlinable
-    public func updateModel(_ input: UpdateModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateModelResult {
+    public func updateModel(_ input: UpdateModelRequest, logger: Logger = .current) async throws -> UpdateModelResult {
         try await self.client.execute(
             operation: "UpdateModel", 
             path: "/", 
@@ -2541,7 +2541,7 @@ public struct FraudDetector: AWSService {
         description: String? = nil,
         modelId: String,
         modelType: ModelTypeEnum,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateModelResult {
         let input = UpdateModelRequest(
             description: description, 
@@ -2554,7 +2554,7 @@ public struct FraudDetector: AWSService {
     /// Updates a model version. Updating a model version retrains an existing model version using updated training data and produces a new minor version of the model. You can update the training data set location and data access role attributes using this action. This action creates and trains a new minor version of the model, for example version 1.01, 1.02, 1.03.
     @Sendable
     @inlinable
-    public func updateModelVersion(_ input: UpdateModelVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateModelVersionResult {
+    public func updateModelVersion(_ input: UpdateModelVersionRequest, logger: Logger = .current) async throws -> UpdateModelVersionResult {
         try await self.client.execute(
             operation: "UpdateModelVersion", 
             path: "/", 
@@ -2582,7 +2582,7 @@ public struct FraudDetector: AWSService {
         modelId: String,
         modelType: ModelTypeEnum,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateModelVersionResult {
         let input = UpdateModelVersionRequest(
             externalEventsDetail: externalEventsDetail, 
@@ -2598,7 +2598,7 @@ public struct FraudDetector: AWSService {
     /// Updates the status of a model version. You can perform the following status updates:   Change the TRAINING_IN_PROGRESS status to TRAINING_CANCELLED.   Change the TRAINING_COMPLETE status to ACTIVE.   Change ACTIVE to INACTIVE.
     @Sendable
     @inlinable
-    public func updateModelVersionStatus(_ input: UpdateModelVersionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateModelVersionStatusResult {
+    public func updateModelVersionStatus(_ input: UpdateModelVersionStatusRequest, logger: Logger = .current) async throws -> UpdateModelVersionStatusResult {
         try await self.client.execute(
             operation: "UpdateModelVersionStatus", 
             path: "/", 
@@ -2622,7 +2622,7 @@ public struct FraudDetector: AWSService {
         modelType: ModelTypeEnum,
         modelVersionNumber: String,
         status: ModelVersionStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateModelVersionStatusResult {
         let input = UpdateModelVersionStatusRequest(
             modelId: modelId, 
@@ -2636,7 +2636,7 @@ public struct FraudDetector: AWSService {
     /// Updates a rule's metadata. The description attribute can be updated.
     @Sendable
     @inlinable
-    public func updateRuleMetadata(_ input: UpdateRuleMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleMetadataResult {
+    public func updateRuleMetadata(_ input: UpdateRuleMetadataRequest, logger: Logger = .current) async throws -> UpdateRuleMetadataResult {
         try await self.client.execute(
             operation: "UpdateRuleMetadata", 
             path: "/", 
@@ -2656,7 +2656,7 @@ public struct FraudDetector: AWSService {
     public func updateRuleMetadata(
         description: String,
         rule: Rule,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleMetadataResult {
         let input = UpdateRuleMetadataRequest(
             description: description, 
@@ -2668,7 +2668,7 @@ public struct FraudDetector: AWSService {
     /// Updates a rule version resulting in a new rule version. Updates a rule version resulting in a new rule version (version 1, 2, 3 ...).
     @Sendable
     @inlinable
-    public func updateRuleVersion(_ input: UpdateRuleVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleVersionResult {
+    public func updateRuleVersion(_ input: UpdateRuleVersionRequest, logger: Logger = .current) async throws -> UpdateRuleVersionResult {
         try await self.client.execute(
             operation: "UpdateRuleVersion", 
             path: "/", 
@@ -2696,7 +2696,7 @@ public struct FraudDetector: AWSService {
         outcomes: [String],
         rule: Rule,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleVersionResult {
         let input = UpdateRuleVersionRequest(
             description: description, 
@@ -2712,7 +2712,7 @@ public struct FraudDetector: AWSService {
     /// Updates a variable.
     @Sendable
     @inlinable
-    public func updateVariable(_ input: UpdateVariableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVariableResult {
+    public func updateVariable(_ input: UpdateVariableRequest, logger: Logger = .current) async throws -> UpdateVariableResult {
         try await self.client.execute(
             operation: "UpdateVariable", 
             path: "/", 
@@ -2736,7 +2736,7 @@ public struct FraudDetector: AWSService {
         description: String? = nil,
         name: String,
         variableType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVariableResult {
         let input = UpdateVariableRequest(
             defaultValue: defaultValue, 
@@ -2769,7 +2769,7 @@ extension FraudDetector {
     @inlinable
     public func describeModelVersionsPaginator(
         _ input: DescribeModelVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeModelVersionsRequest, DescribeModelVersionsResult> {
         return .init(
             input: input,
@@ -2793,7 +2793,7 @@ extension FraudDetector {
         modelId: String? = nil,
         modelType: ModelTypeEnum? = nil,
         modelVersionNumber: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeModelVersionsRequest, DescribeModelVersionsResult> {
         let input = DescribeModelVersionsRequest(
             maxResults: maxResults, 
@@ -2812,7 +2812,7 @@ extension FraudDetector {
     @inlinable
     public func getBatchImportJobsPaginator(
         _ input: GetBatchImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBatchImportJobsRequest, GetBatchImportJobsResult> {
         return .init(
             input: input,
@@ -2832,7 +2832,7 @@ extension FraudDetector {
     public func getBatchImportJobsPaginator(
         jobId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBatchImportJobsRequest, GetBatchImportJobsResult> {
         let input = GetBatchImportJobsRequest(
             jobId: jobId, 
@@ -2849,7 +2849,7 @@ extension FraudDetector {
     @inlinable
     public func getBatchPredictionJobsPaginator(
         _ input: GetBatchPredictionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBatchPredictionJobsRequest, GetBatchPredictionJobsResult> {
         return .init(
             input: input,
@@ -2869,7 +2869,7 @@ extension FraudDetector {
     public func getBatchPredictionJobsPaginator(
         jobId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBatchPredictionJobsRequest, GetBatchPredictionJobsResult> {
         let input = GetBatchPredictionJobsRequest(
             jobId: jobId, 
@@ -2886,7 +2886,7 @@ extension FraudDetector {
     @inlinable
     public func getDetectorsPaginator(
         _ input: GetDetectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDetectorsRequest, GetDetectorsResult> {
         return .init(
             input: input,
@@ -2906,7 +2906,7 @@ extension FraudDetector {
     public func getDetectorsPaginator(
         detectorId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDetectorsRequest, GetDetectorsResult> {
         let input = GetDetectorsRequest(
             detectorId: detectorId, 
@@ -2923,7 +2923,7 @@ extension FraudDetector {
     @inlinable
     public func getEntityTypesPaginator(
         _ input: GetEntityTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEntityTypesRequest, GetEntityTypesResult> {
         return .init(
             input: input,
@@ -2943,7 +2943,7 @@ extension FraudDetector {
     public func getEntityTypesPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEntityTypesRequest, GetEntityTypesResult> {
         let input = GetEntityTypesRequest(
             maxResults: maxResults, 
@@ -2960,7 +2960,7 @@ extension FraudDetector {
     @inlinable
     public func getEventTypesPaginator(
         _ input: GetEventTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEventTypesRequest, GetEventTypesResult> {
         return .init(
             input: input,
@@ -2980,7 +2980,7 @@ extension FraudDetector {
     public func getEventTypesPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEventTypesRequest, GetEventTypesResult> {
         let input = GetEventTypesRequest(
             maxResults: maxResults, 
@@ -2997,7 +2997,7 @@ extension FraudDetector {
     @inlinable
     public func getExternalModelsPaginator(
         _ input: GetExternalModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetExternalModelsRequest, GetExternalModelsResult> {
         return .init(
             input: input,
@@ -3017,7 +3017,7 @@ extension FraudDetector {
     public func getExternalModelsPaginator(
         maxResults: Int? = nil,
         modelEndpoint: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetExternalModelsRequest, GetExternalModelsResult> {
         let input = GetExternalModelsRequest(
             maxResults: maxResults, 
@@ -3034,7 +3034,7 @@ extension FraudDetector {
     @inlinable
     public func getLabelsPaginator(
         _ input: GetLabelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetLabelsRequest, GetLabelsResult> {
         return .init(
             input: input,
@@ -3054,7 +3054,7 @@ extension FraudDetector {
     public func getLabelsPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetLabelsRequest, GetLabelsResult> {
         let input = GetLabelsRequest(
             maxResults: maxResults, 
@@ -3071,7 +3071,7 @@ extension FraudDetector {
     @inlinable
     public func getListElementsPaginator(
         _ input: GetListElementsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetListElementsRequest, GetListElementsResult> {
         return .init(
             input: input,
@@ -3091,7 +3091,7 @@ extension FraudDetector {
     public func getListElementsPaginator(
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetListElementsRequest, GetListElementsResult> {
         let input = GetListElementsRequest(
             maxResults: maxResults, 
@@ -3108,7 +3108,7 @@ extension FraudDetector {
     @inlinable
     public func getListsMetadataPaginator(
         _ input: GetListsMetadataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetListsMetadataRequest, GetListsMetadataResult> {
         return .init(
             input: input,
@@ -3128,7 +3128,7 @@ extension FraudDetector {
     public func getListsMetadataPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetListsMetadataRequest, GetListsMetadataResult> {
         let input = GetListsMetadataRequest(
             maxResults: maxResults, 
@@ -3145,7 +3145,7 @@ extension FraudDetector {
     @inlinable
     public func getModelsPaginator(
         _ input: GetModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetModelsRequest, GetModelsResult> {
         return .init(
             input: input,
@@ -3167,7 +3167,7 @@ extension FraudDetector {
         maxResults: Int? = nil,
         modelId: String? = nil,
         modelType: ModelTypeEnum? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetModelsRequest, GetModelsResult> {
         let input = GetModelsRequest(
             maxResults: maxResults, 
@@ -3185,7 +3185,7 @@ extension FraudDetector {
     @inlinable
     public func getOutcomesPaginator(
         _ input: GetOutcomesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetOutcomesRequest, GetOutcomesResult> {
         return .init(
             input: input,
@@ -3205,7 +3205,7 @@ extension FraudDetector {
     public func getOutcomesPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetOutcomesRequest, GetOutcomesResult> {
         let input = GetOutcomesRequest(
             maxResults: maxResults, 
@@ -3222,7 +3222,7 @@ extension FraudDetector {
     @inlinable
     public func getRulesPaginator(
         _ input: GetRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetRulesRequest, GetRulesResult> {
         return .init(
             input: input,
@@ -3246,7 +3246,7 @@ extension FraudDetector {
         maxResults: Int? = nil,
         ruleId: String? = nil,
         ruleVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetRulesRequest, GetRulesResult> {
         let input = GetRulesRequest(
             detectorId: detectorId, 
@@ -3265,7 +3265,7 @@ extension FraudDetector {
     @inlinable
     public func getVariablesPaginator(
         _ input: GetVariablesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetVariablesRequest, GetVariablesResult> {
         return .init(
             input: input,
@@ -3285,7 +3285,7 @@ extension FraudDetector {
     public func getVariablesPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetVariablesRequest, GetVariablesResult> {
         let input = GetVariablesRequest(
             maxResults: maxResults, 
@@ -3302,7 +3302,7 @@ extension FraudDetector {
     @inlinable
     public func listEventPredictionsPaginator(
         _ input: ListEventPredictionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventPredictionsRequest, ListEventPredictionsResult> {
         return .init(
             input: input,
@@ -3330,7 +3330,7 @@ extension FraudDetector {
         eventType: FilterCondition? = nil,
         maxResults: Int? = nil,
         predictionTimeRange: PredictionTimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventPredictionsRequest, ListEventPredictionsResult> {
         let input = ListEventPredictionsRequest(
             detectorId: detectorId, 
@@ -3351,7 +3351,7 @@ extension FraudDetector {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResult> {
         return .init(
             input: input,
@@ -3371,7 +3371,7 @@ extension FraudDetector {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResult> {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 

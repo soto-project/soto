@@ -127,7 +127,7 @@ public struct MediaTailor: AWSService {
     /// Configures Amazon CloudWatch log settings for a channel.
     @Sendable
     @inlinable
-    public func configureLogsForChannel(_ input: ConfigureLogsForChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigureLogsForChannelResponse {
+    public func configureLogsForChannel(_ input: ConfigureLogsForChannelRequest, logger: Logger = .current) async throws -> ConfigureLogsForChannelResponse {
         try await self.client.execute(
             operation: "ConfigureLogsForChannel", 
             path: "/configureLogs/channel", 
@@ -147,7 +147,7 @@ public struct MediaTailor: AWSService {
     public func configureLogsForChannel(
         channelName: String,
         logTypes: [LogType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigureLogsForChannelResponse {
         let input = ConfigureLogsForChannelRequest(
             channelName: channelName, 
@@ -159,7 +159,7 @@ public struct MediaTailor: AWSService {
     /// Defines where AWS Elemental MediaTailor sends logs for the playback configuration.
     @Sendable
     @inlinable
-    public func configureLogsForPlaybackConfiguration(_ input: ConfigureLogsForPlaybackConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigureLogsForPlaybackConfigurationResponse {
+    public func configureLogsForPlaybackConfiguration(_ input: ConfigureLogsForPlaybackConfigurationRequest, logger: Logger = .current) async throws -> ConfigureLogsForPlaybackConfigurationResponse {
         try await self.client.execute(
             operation: "ConfigureLogsForPlaybackConfiguration", 
             path: "/configureLogs/playbackConfiguration", 
@@ -185,7 +185,7 @@ public struct MediaTailor: AWSService {
         manifestServiceInteractionLog: ManifestServiceInteractionLog? = nil,
         percentEnabled: Int = 0,
         playbackConfigurationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigureLogsForPlaybackConfigurationResponse {
         let input = ConfigureLogsForPlaybackConfigurationRequest(
             adsInteractionLog: adsInteractionLog, 
@@ -200,7 +200,7 @@ public struct MediaTailor: AWSService {
     /// Creates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func createChannel(_ input: CreateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelResponse {
+    public func createChannel(_ input: CreateChannelRequest, logger: Logger = .current) async throws -> CreateChannelResponse {
         try await self.client.execute(
             operation: "CreateChannel", 
             path: "/channel/{ChannelName}", 
@@ -232,7 +232,7 @@ public struct MediaTailor: AWSService {
         tags: [String: String]? = nil,
         tier: Tier? = nil,
         timeShiftConfiguration: TimeShiftConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelResponse {
         let input = CreateChannelRequest(
             audiences: audiences, 
@@ -250,7 +250,7 @@ public struct MediaTailor: AWSService {
     /// The live source configuration.
     @Sendable
     @inlinable
-    public func createLiveSource(_ input: CreateLiveSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLiveSourceResponse {
+    public func createLiveSource(_ input: CreateLiveSourceRequest, logger: Logger = .current) async throws -> CreateLiveSourceResponse {
         try await self.client.execute(
             operation: "CreateLiveSource", 
             path: "/sourceLocation/{SourceLocationName}/liveSource/{LiveSourceName}", 
@@ -274,7 +274,7 @@ public struct MediaTailor: AWSService {
         liveSourceName: String,
         sourceLocationName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLiveSourceResponse {
         let input = CreateLiveSourceRequest(
             httpPackageConfigurations: httpPackageConfigurations, 
@@ -288,7 +288,7 @@ public struct MediaTailor: AWSService {
     /// Creates a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func createPrefetchSchedule(_ input: CreatePrefetchScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePrefetchScheduleResponse {
+    public func createPrefetchSchedule(_ input: CreatePrefetchScheduleRequest, logger: Logger = .current) async throws -> CreatePrefetchScheduleResponse {
         try await self.client.execute(
             operation: "CreatePrefetchSchedule", 
             path: "/prefetchSchedule/{PlaybackConfigurationName}/{Name}", 
@@ -320,7 +320,7 @@ public struct MediaTailor: AWSService {
         scheduleType: PrefetchScheduleType? = nil,
         streamId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePrefetchScheduleResponse {
         let input = CreatePrefetchScheduleRequest(
             consumption: consumption, 
@@ -338,7 +338,7 @@ public struct MediaTailor: AWSService {
     /// Creates a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func createProgram(_ input: CreateProgramRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProgramResponse {
+    public func createProgram(_ input: CreateProgramRequest, logger: Logger = .current) async throws -> CreateProgramResponse {
         try await self.client.execute(
             operation: "CreateProgram", 
             path: "/channel/{ChannelName}/program/{ProgramName}", 
@@ -372,7 +372,7 @@ public struct MediaTailor: AWSService {
         sourceLocationName: String,
         tags: [String: String]? = nil,
         vodSourceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProgramResponse {
         let input = CreateProgramRequest(
             adBreaks: adBreaks, 
@@ -391,7 +391,7 @@ public struct MediaTailor: AWSService {
     /// Creates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func createSourceLocation(_ input: CreateSourceLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSourceLocationResponse {
+    public func createSourceLocation(_ input: CreateSourceLocationRequest, logger: Logger = .current) async throws -> CreateSourceLocationResponse {
         try await self.client.execute(
             operation: "CreateSourceLocation", 
             path: "/sourceLocation/{SourceLocationName}", 
@@ -419,7 +419,7 @@ public struct MediaTailor: AWSService {
         segmentDeliveryConfigurations: [SegmentDeliveryConfiguration]? = nil,
         sourceLocationName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSourceLocationResponse {
         let input = CreateSourceLocationRequest(
             accessConfiguration: accessConfiguration, 
@@ -435,7 +435,7 @@ public struct MediaTailor: AWSService {
     /// The VOD source configuration parameters.
     @Sendable
     @inlinable
-    public func createVodSource(_ input: CreateVodSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVodSourceResponse {
+    public func createVodSource(_ input: CreateVodSourceRequest, logger: Logger = .current) async throws -> CreateVodSourceResponse {
         try await self.client.execute(
             operation: "CreateVodSource", 
             path: "/sourceLocation/{SourceLocationName}/vodSource/{VodSourceName}", 
@@ -459,7 +459,7 @@ public struct MediaTailor: AWSService {
         sourceLocationName: String,
         tags: [String: String]? = nil,
         vodSourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVodSourceResponse {
         let input = CreateVodSourceRequest(
             httpPackageConfigurations: httpPackageConfigurations, 
@@ -473,7 +473,7 @@ public struct MediaTailor: AWSService {
     /// Deletes a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelResponse {
+    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = .current) async throws -> DeleteChannelResponse {
         try await self.client.execute(
             operation: "DeleteChannel", 
             path: "/channel/{ChannelName}", 
@@ -491,7 +491,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func deleteChannel(
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelResponse {
         let input = DeleteChannelRequest(
             channelName: channelName
@@ -502,7 +502,7 @@ public struct MediaTailor: AWSService {
     /// The channel policy to delete.
     @Sendable
     @inlinable
-    public func deleteChannelPolicy(_ input: DeleteChannelPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelPolicyResponse {
+    public func deleteChannelPolicy(_ input: DeleteChannelPolicyRequest, logger: Logger = .current) async throws -> DeleteChannelPolicyResponse {
         try await self.client.execute(
             operation: "DeleteChannelPolicy", 
             path: "/channel/{ChannelName}/policy", 
@@ -520,7 +520,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func deleteChannelPolicy(
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelPolicyResponse {
         let input = DeleteChannelPolicyRequest(
             channelName: channelName
@@ -531,7 +531,7 @@ public struct MediaTailor: AWSService {
     /// Deletes a function. MediaTailor prevents deletion of a function that is still referenced by a playback configuration or by another function. Remove all references before deleting. For more information about functions, see Working with functions in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFunctionResponse {
+    public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = .current) async throws -> DeleteFunctionResponse {
         try await self.client.execute(
             operation: "DeleteFunction", 
             path: "/function/{FunctionId}", 
@@ -549,7 +549,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func deleteFunction(
         functionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFunctionResponse {
         let input = DeleteFunctionRequest(
             functionId: functionId
@@ -560,7 +560,7 @@ public struct MediaTailor: AWSService {
     /// The live source to delete.
     @Sendable
     @inlinable
-    public func deleteLiveSource(_ input: DeleteLiveSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLiveSourceResponse {
+    public func deleteLiveSource(_ input: DeleteLiveSourceRequest, logger: Logger = .current) async throws -> DeleteLiveSourceResponse {
         try await self.client.execute(
             operation: "DeleteLiveSource", 
             path: "/sourceLocation/{SourceLocationName}/liveSource/{LiveSourceName}", 
@@ -580,7 +580,7 @@ public struct MediaTailor: AWSService {
     public func deleteLiveSource(
         liveSourceName: String,
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLiveSourceResponse {
         let input = DeleteLiveSourceRequest(
             liveSourceName: liveSourceName, 
@@ -592,7 +592,7 @@ public struct MediaTailor: AWSService {
     /// Deletes a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor.
     @Sendable
     @inlinable
-    public func deletePlaybackConfiguration(_ input: DeletePlaybackConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePlaybackConfigurationResponse {
+    public func deletePlaybackConfiguration(_ input: DeletePlaybackConfigurationRequest, logger: Logger = .current) async throws -> DeletePlaybackConfigurationResponse {
         try await self.client.execute(
             operation: "DeletePlaybackConfiguration", 
             path: "/playbackConfiguration/{Name}", 
@@ -610,7 +610,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func deletePlaybackConfiguration(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePlaybackConfigurationResponse {
         let input = DeletePlaybackConfigurationRequest(
             name: name
@@ -621,7 +621,7 @@ public struct MediaTailor: AWSService {
     /// Deletes a prefetch schedule for a specific playback configuration. If you call DeletePrefetchSchedule on an expired prefetch schedule, MediaTailor returns an HTTP 404 status code. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func deletePrefetchSchedule(_ input: DeletePrefetchScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePrefetchScheduleResponse {
+    public func deletePrefetchSchedule(_ input: DeletePrefetchScheduleRequest, logger: Logger = .current) async throws -> DeletePrefetchScheduleResponse {
         try await self.client.execute(
             operation: "DeletePrefetchSchedule", 
             path: "/prefetchSchedule/{PlaybackConfigurationName}/{Name}", 
@@ -641,7 +641,7 @@ public struct MediaTailor: AWSService {
     public func deletePrefetchSchedule(
         name: String,
         playbackConfigurationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePrefetchScheduleResponse {
         let input = DeletePrefetchScheduleRequest(
             name: name, 
@@ -653,7 +653,7 @@ public struct MediaTailor: AWSService {
     /// Deletes a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func deleteProgram(_ input: DeleteProgramRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProgramResponse {
+    public func deleteProgram(_ input: DeleteProgramRequest, logger: Logger = .current) async throws -> DeleteProgramResponse {
         try await self.client.execute(
             operation: "DeleteProgram", 
             path: "/channel/{ChannelName}/program/{ProgramName}", 
@@ -673,7 +673,7 @@ public struct MediaTailor: AWSService {
     public func deleteProgram(
         channelName: String,
         programName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProgramResponse {
         let input = DeleteProgramRequest(
             channelName: channelName, 
@@ -685,7 +685,7 @@ public struct MediaTailor: AWSService {
     /// Deletes a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func deleteSourceLocation(_ input: DeleteSourceLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSourceLocationResponse {
+    public func deleteSourceLocation(_ input: DeleteSourceLocationRequest, logger: Logger = .current) async throws -> DeleteSourceLocationResponse {
         try await self.client.execute(
             operation: "DeleteSourceLocation", 
             path: "/sourceLocation/{SourceLocationName}", 
@@ -703,7 +703,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func deleteSourceLocation(
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSourceLocationResponse {
         let input = DeleteSourceLocationRequest(
             sourceLocationName: sourceLocationName
@@ -714,7 +714,7 @@ public struct MediaTailor: AWSService {
     /// The video on demand (VOD) source to delete.
     @Sendable
     @inlinable
-    public func deleteVodSource(_ input: DeleteVodSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVodSourceResponse {
+    public func deleteVodSource(_ input: DeleteVodSourceRequest, logger: Logger = .current) async throws -> DeleteVodSourceResponse {
         try await self.client.execute(
             operation: "DeleteVodSource", 
             path: "/sourceLocation/{SourceLocationName}/vodSource/{VodSourceName}", 
@@ -734,7 +734,7 @@ public struct MediaTailor: AWSService {
     public func deleteVodSource(
         sourceLocationName: String,
         vodSourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVodSourceResponse {
         let input = DeleteVodSourceRequest(
             sourceLocationName: sourceLocationName, 
@@ -746,7 +746,7 @@ public struct MediaTailor: AWSService {
     /// Describes a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelResponse {
+    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = .current) async throws -> DescribeChannelResponse {
         try await self.client.execute(
             operation: "DescribeChannel", 
             path: "/channel/{ChannelName}", 
@@ -764,7 +764,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func describeChannel(
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelResponse {
         let input = DescribeChannelRequest(
             channelName: channelName
@@ -775,7 +775,7 @@ public struct MediaTailor: AWSService {
     /// The live source to describe.
     @Sendable
     @inlinable
-    public func describeLiveSource(_ input: DescribeLiveSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLiveSourceResponse {
+    public func describeLiveSource(_ input: DescribeLiveSourceRequest, logger: Logger = .current) async throws -> DescribeLiveSourceResponse {
         try await self.client.execute(
             operation: "DescribeLiveSource", 
             path: "/sourceLocation/{SourceLocationName}/liveSource/{LiveSourceName}", 
@@ -795,7 +795,7 @@ public struct MediaTailor: AWSService {
     public func describeLiveSource(
         liveSourceName: String,
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLiveSourceResponse {
         let input = DescribeLiveSourceRequest(
             liveSourceName: liveSourceName, 
@@ -807,7 +807,7 @@ public struct MediaTailor: AWSService {
     /// Describes a program within a channel. For information about programs, see Working with programs in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func describeProgram(_ input: DescribeProgramRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProgramResponse {
+    public func describeProgram(_ input: DescribeProgramRequest, logger: Logger = .current) async throws -> DescribeProgramResponse {
         try await self.client.execute(
             operation: "DescribeProgram", 
             path: "/channel/{ChannelName}/program/{ProgramName}", 
@@ -827,7 +827,7 @@ public struct MediaTailor: AWSService {
     public func describeProgram(
         channelName: String,
         programName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProgramResponse {
         let input = DescribeProgramRequest(
             channelName: channelName, 
@@ -839,7 +839,7 @@ public struct MediaTailor: AWSService {
     /// Describes a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func describeSourceLocation(_ input: DescribeSourceLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSourceLocationResponse {
+    public func describeSourceLocation(_ input: DescribeSourceLocationRequest, logger: Logger = .current) async throws -> DescribeSourceLocationResponse {
         try await self.client.execute(
             operation: "DescribeSourceLocation", 
             path: "/sourceLocation/{SourceLocationName}", 
@@ -857,7 +857,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func describeSourceLocation(
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSourceLocationResponse {
         let input = DescribeSourceLocationRequest(
             sourceLocationName: sourceLocationName
@@ -868,7 +868,7 @@ public struct MediaTailor: AWSService {
     /// Provides details about a specific video on demand (VOD) source in a specific source location.
     @Sendable
     @inlinable
-    public func describeVodSource(_ input: DescribeVodSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVodSourceResponse {
+    public func describeVodSource(_ input: DescribeVodSourceRequest, logger: Logger = .current) async throws -> DescribeVodSourceResponse {
         try await self.client.execute(
             operation: "DescribeVodSource", 
             path: "/sourceLocation/{SourceLocationName}/vodSource/{VodSourceName}", 
@@ -888,7 +888,7 @@ public struct MediaTailor: AWSService {
     public func describeVodSource(
         sourceLocationName: String,
         vodSourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVodSourceResponse {
         let input = DescribeVodSourceRequest(
             sourceLocationName: sourceLocationName, 
@@ -900,7 +900,7 @@ public struct MediaTailor: AWSService {
     /// Returns the channel's IAM policy. IAM policies are used to control access to your channel.
     @Sendable
     @inlinable
-    public func getChannelPolicy(_ input: GetChannelPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelPolicyResponse {
+    public func getChannelPolicy(_ input: GetChannelPolicyRequest, logger: Logger = .current) async throws -> GetChannelPolicyResponse {
         try await self.client.execute(
             operation: "GetChannelPolicy", 
             path: "/channel/{ChannelName}/policy", 
@@ -918,7 +918,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func getChannelPolicy(
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelPolicyResponse {
         let input = GetChannelPolicyRequest(
             channelName: channelName
@@ -929,7 +929,7 @@ public struct MediaTailor: AWSService {
     /// Retrieves information about your channel's schedule.
     @Sendable
     @inlinable
-    public func getChannelSchedule(_ input: GetChannelScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelScheduleResponse {
+    public func getChannelSchedule(_ input: GetChannelScheduleRequest, logger: Logger = .current) async throws -> GetChannelScheduleResponse {
         try await self.client.execute(
             operation: "GetChannelSchedule", 
             path: "/channel/{ChannelName}/schedule", 
@@ -955,7 +955,7 @@ public struct MediaTailor: AWSService {
         durationMinutes: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelScheduleResponse {
         let input = GetChannelScheduleRequest(
             audience: audience, 
@@ -970,7 +970,7 @@ public struct MediaTailor: AWSService {
     /// Retrieves the configuration and metadata for a function. For more information about functions, see Working with functions in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func getFunction(_ input: GetFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionResponse {
+    public func getFunction(_ input: GetFunctionRequest, logger: Logger = .current) async throws -> GetFunctionResponse {
         try await self.client.execute(
             operation: "GetFunction", 
             path: "/function/{FunctionId}", 
@@ -988,7 +988,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func getFunction(
         functionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFunctionResponse {
         let input = GetFunctionRequest(
             functionId: functionId
@@ -999,7 +999,7 @@ public struct MediaTailor: AWSService {
     /// Retrieves a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor.
     @Sendable
     @inlinable
-    public func getPlaybackConfiguration(_ input: GetPlaybackConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlaybackConfigurationResponse {
+    public func getPlaybackConfiguration(_ input: GetPlaybackConfigurationRequest, logger: Logger = .current) async throws -> GetPlaybackConfigurationResponse {
         try await self.client.execute(
             operation: "GetPlaybackConfiguration", 
             path: "/playbackConfiguration/{Name}", 
@@ -1017,7 +1017,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func getPlaybackConfiguration(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlaybackConfigurationResponse {
         let input = GetPlaybackConfigurationRequest(
             name: name
@@ -1028,7 +1028,7 @@ public struct MediaTailor: AWSService {
     /// Retrieves a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see Using ad prefetching in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func getPrefetchSchedule(_ input: GetPrefetchScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPrefetchScheduleResponse {
+    public func getPrefetchSchedule(_ input: GetPrefetchScheduleRequest, logger: Logger = .current) async throws -> GetPrefetchScheduleResponse {
         try await self.client.execute(
             operation: "GetPrefetchSchedule", 
             path: "/prefetchSchedule/{PlaybackConfigurationName}/{Name}", 
@@ -1048,7 +1048,7 @@ public struct MediaTailor: AWSService {
     public func getPrefetchSchedule(
         name: String,
         playbackConfigurationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPrefetchScheduleResponse {
         let input = GetPrefetchScheduleRequest(
             name: name, 
@@ -1060,7 +1060,7 @@ public struct MediaTailor: AWSService {
     /// Lists the alerts that are associated with a MediaTailor channel assembly resource.
     @Sendable
     @inlinable
-    public func listAlerts(_ input: ListAlertsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAlertsResponse {
+    public func listAlerts(_ input: ListAlertsRequest, logger: Logger = .current) async throws -> ListAlertsResponse {
         try await self.client.execute(
             operation: "ListAlerts", 
             path: "/alerts", 
@@ -1082,7 +1082,7 @@ public struct MediaTailor: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAlertsResponse {
         let input = ListAlertsRequest(
             maxResults: maxResults, 
@@ -1095,7 +1095,7 @@ public struct MediaTailor: AWSService {
     /// Retrieves information about the channels that are associated with the current AWS account.
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsResponse {
+    public func listChannels(_ input: ListChannelsRequest, logger: Logger = .current) async throws -> ListChannelsResponse {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/channels", 
@@ -1115,7 +1115,7 @@ public struct MediaTailor: AWSService {
     public func listChannels(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsResponse {
         let input = ListChannelsRequest(
             maxResults: maxResults, 
@@ -1127,7 +1127,7 @@ public struct MediaTailor: AWSService {
     /// Retrieves all functions associated with your AWS account in the current Region. For more information about functions, see Working with functions in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFunctionsResponse {
+    public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = .current) async throws -> ListFunctionsResponse {
         try await self.client.execute(
             operation: "ListFunctions", 
             path: "/functions", 
@@ -1147,7 +1147,7 @@ public struct MediaTailor: AWSService {
     public func listFunctions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFunctionsResponse {
         let input = ListFunctionsRequest(
             maxResults: maxResults, 
@@ -1159,7 +1159,7 @@ public struct MediaTailor: AWSService {
     /// Lists the live sources contained in a source location. A source represents a piece of content.
     @Sendable
     @inlinable
-    public func listLiveSources(_ input: ListLiveSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLiveSourcesResponse {
+    public func listLiveSources(_ input: ListLiveSourcesRequest, logger: Logger = .current) async throws -> ListLiveSourcesResponse {
         try await self.client.execute(
             operation: "ListLiveSources", 
             path: "/sourceLocation/{SourceLocationName}/liveSources", 
@@ -1181,7 +1181,7 @@ public struct MediaTailor: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLiveSourcesResponse {
         let input = ListLiveSourcesRequest(
             maxResults: maxResults, 
@@ -1194,7 +1194,7 @@ public struct MediaTailor: AWSService {
     /// Retrieves existing playback configurations. For information about MediaTailor configurations, see Working with Configurations in AWS Elemental MediaTailor.
     @Sendable
     @inlinable
-    public func listPlaybackConfigurations(_ input: ListPlaybackConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlaybackConfigurationsResponse {
+    public func listPlaybackConfigurations(_ input: ListPlaybackConfigurationsRequest, logger: Logger = .current) async throws -> ListPlaybackConfigurationsResponse {
         try await self.client.execute(
             operation: "ListPlaybackConfigurations", 
             path: "/playbackConfigurations", 
@@ -1214,7 +1214,7 @@ public struct MediaTailor: AWSService {
     public func listPlaybackConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlaybackConfigurationsResponse {
         let input = ListPlaybackConfigurationsRequest(
             maxResults: maxResults, 
@@ -1226,7 +1226,7 @@ public struct MediaTailor: AWSService {
     /// Lists the prefetch schedules for a playback configuration.
     @Sendable
     @inlinable
-    public func listPrefetchSchedules(_ input: ListPrefetchSchedulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrefetchSchedulesResponse {
+    public func listPrefetchSchedules(_ input: ListPrefetchSchedulesRequest, logger: Logger = .current) async throws -> ListPrefetchSchedulesResponse {
         try await self.client.execute(
             operation: "ListPrefetchSchedules", 
             path: "/prefetchSchedule/{PlaybackConfigurationName}", 
@@ -1252,7 +1252,7 @@ public struct MediaTailor: AWSService {
         playbackConfigurationName: String,
         scheduleType: ListPrefetchScheduleType? = nil,
         streamId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPrefetchSchedulesResponse {
         let input = ListPrefetchSchedulesRequest(
             maxResults: maxResults, 
@@ -1267,7 +1267,7 @@ public struct MediaTailor: AWSService {
     /// Lists the source locations for a channel. A source location defines the host server URL, and contains a list of sources.
     @Sendable
     @inlinable
-    public func listSourceLocations(_ input: ListSourceLocationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSourceLocationsResponse {
+    public func listSourceLocations(_ input: ListSourceLocationsRequest, logger: Logger = .current) async throws -> ListSourceLocationsResponse {
         try await self.client.execute(
             operation: "ListSourceLocations", 
             path: "/sourceLocations", 
@@ -1287,7 +1287,7 @@ public struct MediaTailor: AWSService {
     public func listSourceLocations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSourceLocationsResponse {
         let input = ListSourceLocationsRequest(
             maxResults: maxResults, 
@@ -1299,7 +1299,7 @@ public struct MediaTailor: AWSService {
     /// A list of tags that are associated with this resource. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -1317,7 +1317,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1328,7 +1328,7 @@ public struct MediaTailor: AWSService {
     /// Lists the VOD sources contained in a source location. A source represents a piece of content.
     @Sendable
     @inlinable
-    public func listVodSources(_ input: ListVodSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVodSourcesResponse {
+    public func listVodSources(_ input: ListVodSourcesRequest, logger: Logger = .current) async throws -> ListVodSourcesResponse {
         try await self.client.execute(
             operation: "ListVodSources", 
             path: "/sourceLocation/{SourceLocationName}/vodSources", 
@@ -1350,7 +1350,7 @@ public struct MediaTailor: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVodSourcesResponse {
         let input = ListVodSourcesRequest(
             maxResults: maxResults, 
@@ -1363,7 +1363,7 @@ public struct MediaTailor: AWSService {
     /// Creates an IAM policy for the channel. IAM policies are used to control access to your channel.
     @Sendable
     @inlinable
-    public func putChannelPolicy(_ input: PutChannelPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutChannelPolicyResponse {
+    public func putChannelPolicy(_ input: PutChannelPolicyRequest, logger: Logger = .current) async throws -> PutChannelPolicyResponse {
         try await self.client.execute(
             operation: "PutChannelPolicy", 
             path: "/channel/{ChannelName}/policy", 
@@ -1383,7 +1383,7 @@ public struct MediaTailor: AWSService {
     public func putChannelPolicy(
         channelName: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutChannelPolicyResponse {
         let input = PutChannelPolicyRequest(
             channelName: channelName, 
@@ -1395,7 +1395,7 @@ public struct MediaTailor: AWSService {
     /// Creates or updates a function. A function defines reusable logic that MediaTailor executes at lifecycle hooks during ad insertion. For more information about functions, see Working with functions in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func putFunction(_ input: PutFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFunctionResponse {
+    public func putFunction(_ input: PutFunctionRequest, logger: Logger = .current) async throws -> PutFunctionResponse {
         try await self.client.execute(
             operation: "PutFunction", 
             path: "/function/{FunctionId}", 
@@ -1431,7 +1431,7 @@ public struct MediaTailor: AWSService {
         sequentialExecutorConfiguration: SequentialExecutorConfiguration? = nil,
         tags: [String: String]? = nil,
         vastRequestConfiguration: VastRequestConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFunctionResponse {
         let input = PutFunctionRequest(
             awsServiceRequestConfiguration: awsServiceRequestConfiguration, 
@@ -1451,7 +1451,7 @@ public struct MediaTailor: AWSService {
     /// Creates a playback configuration. For information about MediaTailor configurations, see Working with configurations in AWS Elemental MediaTailor.
     @Sendable
     @inlinable
-    public func putPlaybackConfiguration(_ input: PutPlaybackConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPlaybackConfigurationResponse {
+    public func putPlaybackConfiguration(_ input: PutPlaybackConfigurationRequest, logger: Logger = .current) async throws -> PutPlaybackConfigurationResponse {
         try await self.client.execute(
             operation: "PutPlaybackConfiguration", 
             path: "/playbackConfiguration", 
@@ -1509,7 +1509,7 @@ public struct MediaTailor: AWSService {
         transcodeProfileName: String? = nil,
         videoContentSourceUrl: String? = nil,
         yieldOptimizationConfiguration: YieldOptimizationConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPlaybackConfigurationResponse {
         let input = PutPlaybackConfigurationRequest(
             adConditioningConfiguration: adConditioningConfiguration, 
@@ -1540,7 +1540,7 @@ public struct MediaTailor: AWSService {
     /// Starts a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func startChannel(_ input: StartChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartChannelResponse {
+    public func startChannel(_ input: StartChannelRequest, logger: Logger = .current) async throws -> StartChannelResponse {
         try await self.client.execute(
             operation: "StartChannel", 
             path: "/channel/{ChannelName}/start", 
@@ -1558,7 +1558,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func startChannel(
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartChannelResponse {
         let input = StartChannelRequest(
             channelName: channelName
@@ -1569,7 +1569,7 @@ public struct MediaTailor: AWSService {
     /// Stops a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func stopChannel(_ input: StopChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopChannelResponse {
+    public func stopChannel(_ input: StopChannelRequest, logger: Logger = .current) async throws -> StopChannelResponse {
         try await self.client.execute(
             operation: "StopChannel", 
             path: "/channel/{ChannelName}/stop", 
@@ -1587,7 +1587,7 @@ public struct MediaTailor: AWSService {
     @inlinable
     public func stopChannel(
         channelName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopChannelResponse {
         let input = StopChannelRequest(
             channelName: channelName
@@ -1598,7 +1598,7 @@ public struct MediaTailor: AWSService {
     /// The resource to tag. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1618,7 +1618,7 @@ public struct MediaTailor: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1630,7 +1630,7 @@ public struct MediaTailor: AWSService {
     /// The resource to untag.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1650,7 +1650,7 @@ public struct MediaTailor: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1662,7 +1662,7 @@ public struct MediaTailor: AWSService {
     /// Updates a channel. For information about MediaTailor channels, see Working with channels in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelResponse {
+    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = .current) async throws -> UpdateChannelResponse {
         try await self.client.execute(
             operation: "UpdateChannel", 
             path: "/channel/{ChannelName}", 
@@ -1688,7 +1688,7 @@ public struct MediaTailor: AWSService {
         fillerSlate: SlateSource? = nil,
         outputs: [RequestOutputItem],
         timeShiftConfiguration: TimeShiftConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelResponse {
         let input = UpdateChannelRequest(
             audiences: audiences, 
@@ -1703,7 +1703,7 @@ public struct MediaTailor: AWSService {
     /// Updates a live source's configuration.
     @Sendable
     @inlinable
-    public func updateLiveSource(_ input: UpdateLiveSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLiveSourceResponse {
+    public func updateLiveSource(_ input: UpdateLiveSourceRequest, logger: Logger = .current) async throws -> UpdateLiveSourceResponse {
         try await self.client.execute(
             operation: "UpdateLiveSource", 
             path: "/sourceLocation/{SourceLocationName}/liveSource/{LiveSourceName}", 
@@ -1725,7 +1725,7 @@ public struct MediaTailor: AWSService {
         httpPackageConfigurations: [HttpPackageConfiguration],
         liveSourceName: String,
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLiveSourceResponse {
         let input = UpdateLiveSourceRequest(
             httpPackageConfigurations: httpPackageConfigurations, 
@@ -1738,7 +1738,7 @@ public struct MediaTailor: AWSService {
     /// Updates a program within a channel.
     @Sendable
     @inlinable
-    public func updateProgram(_ input: UpdateProgramRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProgramResponse {
+    public func updateProgram(_ input: UpdateProgramRequest, logger: Logger = .current) async throws -> UpdateProgramResponse {
         try await self.client.execute(
             operation: "UpdateProgram", 
             path: "/channel/{ChannelName}/program/{ProgramName}", 
@@ -1764,7 +1764,7 @@ public struct MediaTailor: AWSService {
         channelName: String,
         programName: String,
         scheduleConfiguration: UpdateProgramScheduleConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProgramResponse {
         let input = UpdateProgramRequest(
             adBreaks: adBreaks, 
@@ -1779,7 +1779,7 @@ public struct MediaTailor: AWSService {
     /// Updates a source location. A source location is a container for sources. For more information about source locations, see Working with source locations in the MediaTailor User Guide.
     @Sendable
     @inlinable
-    public func updateSourceLocation(_ input: UpdateSourceLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSourceLocationResponse {
+    public func updateSourceLocation(_ input: UpdateSourceLocationRequest, logger: Logger = .current) async throws -> UpdateSourceLocationResponse {
         try await self.client.execute(
             operation: "UpdateSourceLocation", 
             path: "/sourceLocation/{SourceLocationName}", 
@@ -1805,7 +1805,7 @@ public struct MediaTailor: AWSService {
         httpConfiguration: HttpConfiguration,
         segmentDeliveryConfigurations: [SegmentDeliveryConfiguration]? = nil,
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSourceLocationResponse {
         let input = UpdateSourceLocationRequest(
             accessConfiguration: accessConfiguration, 
@@ -1820,7 +1820,7 @@ public struct MediaTailor: AWSService {
     /// Updates a VOD source's configuration.
     @Sendable
     @inlinable
-    public func updateVodSource(_ input: UpdateVodSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVodSourceResponse {
+    public func updateVodSource(_ input: UpdateVodSourceRequest, logger: Logger = .current) async throws -> UpdateVodSourceResponse {
         try await self.client.execute(
             operation: "UpdateVodSource", 
             path: "/sourceLocation/{SourceLocationName}/vodSource/{VodSourceName}", 
@@ -1842,7 +1842,7 @@ public struct MediaTailor: AWSService {
         httpPackageConfigurations: [HttpPackageConfiguration],
         sourceLocationName: String,
         vodSourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVodSourceResponse {
         let input = UpdateVodSourceRequest(
             httpPackageConfigurations: httpPackageConfigurations, 
@@ -1874,7 +1874,7 @@ extension MediaTailor {
     @inlinable
     public func getChannelSchedulePaginator(
         _ input: GetChannelScheduleRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetChannelScheduleRequest, GetChannelScheduleResponse> {
         return .init(
             input: input,
@@ -1898,7 +1898,7 @@ extension MediaTailor {
         channelName: String,
         durationMinutes: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetChannelScheduleRequest, GetChannelScheduleResponse> {
         let input = GetChannelScheduleRequest(
             audience: audience, 
@@ -1917,7 +1917,7 @@ extension MediaTailor {
     @inlinable
     public func listAlertsPaginator(
         _ input: ListAlertsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAlertsRequest, ListAlertsResponse> {
         return .init(
             input: input,
@@ -1937,7 +1937,7 @@ extension MediaTailor {
     public func listAlertsPaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAlertsRequest, ListAlertsResponse> {
         let input = ListAlertsRequest(
             maxResults: maxResults, 
@@ -1954,7 +1954,7 @@ extension MediaTailor {
     @inlinable
     public func listChannelsPaginator(
         _ input: ListChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         return .init(
             input: input,
@@ -1972,7 +1972,7 @@ extension MediaTailor {
     @inlinable
     public func listChannelsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         let input = ListChannelsRequest(
             maxResults: maxResults
@@ -1988,7 +1988,7 @@ extension MediaTailor {
     @inlinable
     public func listFunctionsPaginator(
         _ input: ListFunctionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFunctionsRequest, ListFunctionsResponse> {
         return .init(
             input: input,
@@ -2006,7 +2006,7 @@ extension MediaTailor {
     @inlinable
     public func listFunctionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFunctionsRequest, ListFunctionsResponse> {
         let input = ListFunctionsRequest(
             maxResults: maxResults
@@ -2022,7 +2022,7 @@ extension MediaTailor {
     @inlinable
     public func listLiveSourcesPaginator(
         _ input: ListLiveSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLiveSourcesRequest, ListLiveSourcesResponse> {
         return .init(
             input: input,
@@ -2042,7 +2042,7 @@ extension MediaTailor {
     public func listLiveSourcesPaginator(
         maxResults: Int? = nil,
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLiveSourcesRequest, ListLiveSourcesResponse> {
         let input = ListLiveSourcesRequest(
             maxResults: maxResults, 
@@ -2059,7 +2059,7 @@ extension MediaTailor {
     @inlinable
     public func listPlaybackConfigurationsPaginator(
         _ input: ListPlaybackConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlaybackConfigurationsRequest, ListPlaybackConfigurationsResponse> {
         return .init(
             input: input,
@@ -2077,7 +2077,7 @@ extension MediaTailor {
     @inlinable
     public func listPlaybackConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlaybackConfigurationsRequest, ListPlaybackConfigurationsResponse> {
         let input = ListPlaybackConfigurationsRequest(
             maxResults: maxResults
@@ -2093,7 +2093,7 @@ extension MediaTailor {
     @inlinable
     public func listPrefetchSchedulesPaginator(
         _ input: ListPrefetchSchedulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPrefetchSchedulesRequest, ListPrefetchSchedulesResponse> {
         return .init(
             input: input,
@@ -2117,7 +2117,7 @@ extension MediaTailor {
         playbackConfigurationName: String,
         scheduleType: ListPrefetchScheduleType? = nil,
         streamId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPrefetchSchedulesRequest, ListPrefetchSchedulesResponse> {
         let input = ListPrefetchSchedulesRequest(
             maxResults: maxResults, 
@@ -2136,7 +2136,7 @@ extension MediaTailor {
     @inlinable
     public func listSourceLocationsPaginator(
         _ input: ListSourceLocationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSourceLocationsRequest, ListSourceLocationsResponse> {
         return .init(
             input: input,
@@ -2154,7 +2154,7 @@ extension MediaTailor {
     @inlinable
     public func listSourceLocationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSourceLocationsRequest, ListSourceLocationsResponse> {
         let input = ListSourceLocationsRequest(
             maxResults: maxResults
@@ -2170,7 +2170,7 @@ extension MediaTailor {
     @inlinable
     public func listVodSourcesPaginator(
         _ input: ListVodSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVodSourcesRequest, ListVodSourcesResponse> {
         return .init(
             input: input,
@@ -2190,7 +2190,7 @@ extension MediaTailor {
     public func listVodSourcesPaginator(
         maxResults: Int? = nil,
         sourceLocationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVodSourcesRequest, ListVodSourcesResponse> {
         let input = ListVodSourcesRequest(
             maxResults: maxResults, 

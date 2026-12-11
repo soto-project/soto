@@ -122,7 +122,7 @@ public struct MediaStoreData: AWSService {
     /// Deletes an object at the specified path.
     @Sendable
     @inlinable
-    public func deleteObject(_ input: DeleteObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteObjectResponse {
+    public func deleteObject(_ input: DeleteObjectRequest, logger: Logger = .current) async throws -> DeleteObjectResponse {
         try await self.client.execute(
             operation: "DeleteObject", 
             path: "/{Path+}", 
@@ -140,7 +140,7 @@ public struct MediaStoreData: AWSService {
     @inlinable
     public func deleteObject(
         path: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteObjectResponse {
         let input = DeleteObjectRequest(
             path: path
@@ -151,7 +151,7 @@ public struct MediaStoreData: AWSService {
     /// Gets the headers for an object at the specified path.
     @Sendable
     @inlinable
-    public func describeObject(_ input: DescribeObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeObjectResponse {
+    public func describeObject(_ input: DescribeObjectRequest, logger: Logger = .current) async throws -> DescribeObjectResponse {
         try await self.client.execute(
             operation: "DescribeObject", 
             path: "/{Path+}", 
@@ -169,7 +169,7 @@ public struct MediaStoreData: AWSService {
     @inlinable
     public func describeObject(
         path: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeObjectResponse {
         let input = DescribeObjectRequest(
             path: path
@@ -180,7 +180,7 @@ public struct MediaStoreData: AWSService {
     /// Downloads the object at the specified path. If the object’s upload availability is set to streaming, AWS Elemental MediaStore downloads the object even if it’s still uploading the object.
     @Sendable
     @inlinable
-    public func getObject(_ input: GetObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetObjectResponse {
+    public func getObject(_ input: GetObjectRequest, logger: Logger = .current) async throws -> GetObjectResponse {
         try await self.client.execute(
             operation: "GetObject", 
             path: "/{Path+}", 
@@ -200,7 +200,7 @@ public struct MediaStoreData: AWSService {
     public func getObject(
         path: String,
         range: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetObjectResponse {
         let input = GetObjectRequest(
             path: path, 
@@ -212,7 +212,7 @@ public struct MediaStoreData: AWSService {
     /// Provides a list of metadata entries about folders and objects in the specified folder.
     @Sendable
     @inlinable
-    public func listItems(_ input: ListItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListItemsResponse {
+    public func listItems(_ input: ListItemsRequest, logger: Logger = .current) async throws -> ListItemsResponse {
         try await self.client.execute(
             operation: "ListItems", 
             path: "/", 
@@ -234,7 +234,7 @@ public struct MediaStoreData: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         path: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListItemsResponse {
         let input = ListItemsRequest(
             maxResults: maxResults, 
@@ -247,7 +247,7 @@ public struct MediaStoreData: AWSService {
     /// Uploads an object to the specified path. Object sizes are limited to 25 MB for standard upload availability and 10 MB for streaming upload availability.
     @Sendable
     @inlinable
-    public func putObject(_ input: PutObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutObjectResponse {
+    public func putObject(_ input: PutObjectRequest, logger: Logger = .current) async throws -> PutObjectResponse {
         try await self.client.execute(
             operation: "PutObject", 
             path: "/{Path+}", 
@@ -275,7 +275,7 @@ public struct MediaStoreData: AWSService {
         path: String,
         storageClass: StorageClass? = nil,
         uploadAvailability: UploadAvailability? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutObjectResponse {
         let input = PutObjectRequest(
             body: body, 
@@ -310,7 +310,7 @@ extension MediaStoreData {
     @inlinable
     public func listItemsPaginator(
         _ input: ListItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListItemsRequest, ListItemsResponse> {
         return .init(
             input: input,
@@ -330,7 +330,7 @@ extension MediaStoreData {
     public func listItemsPaginator(
         maxResults: Int? = nil,
         path: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListItemsRequest, ListItemsResponse> {
         let input = ListItemsRequest(
             maxResults: maxResults, 

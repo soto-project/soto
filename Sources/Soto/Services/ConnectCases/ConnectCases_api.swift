@@ -127,7 +127,7 @@ public struct ConnectCases: AWSService {
     /// Gets a batch of case rules. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
-    public func batchGetCaseRule(_ input: BatchGetCaseRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCaseRuleResponse {
+    public func batchGetCaseRule(_ input: BatchGetCaseRuleRequest, logger: Logger = .current) async throws -> BatchGetCaseRuleResponse {
         try await self.client.execute(
             operation: "BatchGetCaseRule", 
             path: "/domains/{domainId}/rules-batch", 
@@ -147,7 +147,7 @@ public struct ConnectCases: AWSService {
     public func batchGetCaseRule(
         caseRules: [CaseRuleIdentifier],
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCaseRuleResponse {
         let input = BatchGetCaseRuleRequest(
             caseRules: caseRules, 
@@ -159,7 +159,7 @@ public struct ConnectCases: AWSService {
     /// Returns the description for the list of fields in the request parameters.
     @Sendable
     @inlinable
-    public func batchGetField(_ input: BatchGetFieldRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetFieldResponse {
+    public func batchGetField(_ input: BatchGetFieldRequest, logger: Logger = .current) async throws -> BatchGetFieldResponse {
         try await self.client.execute(
             operation: "BatchGetField", 
             path: "/domains/{domainId}/fields-batch", 
@@ -179,7 +179,7 @@ public struct ConnectCases: AWSService {
     public func batchGetField(
         domainId: String,
         fields: [FieldIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetFieldResponse {
         let input = BatchGetFieldRequest(
             domainId: domainId, 
@@ -191,7 +191,7 @@ public struct ConnectCases: AWSService {
     /// Creates and updates a set of field options for a single select field in a Cases domain.
     @Sendable
     @inlinable
-    public func batchPutFieldOptions(_ input: BatchPutFieldOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutFieldOptionsResponse {
+    public func batchPutFieldOptions(_ input: BatchPutFieldOptionsRequest, logger: Logger = .current) async throws -> BatchPutFieldOptionsResponse {
         try await self.client.execute(
             operation: "BatchPutFieldOptions", 
             path: "/domains/{domainId}/fields/{fieldId}/options", 
@@ -213,7 +213,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         fieldId: String,
         options: [FieldOption],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutFieldOptionsResponse {
         let input = BatchPutFieldOptionsRequest(
             domainId: domainId, 
@@ -226,7 +226,7 @@ public struct ConnectCases: AWSService {
     ///  If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide  Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types. When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case. The following fields are required when creating a case:    customer_id - You must provide the full customer profile ARN in this format: arn:aws:profile:your_AWS_Region:your_AWS_account ID:domains/your_profiles_domain_name/profiles/profile_ID     title
     @Sendable
     @inlinable
-    public func createCase(_ input: CreateCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCaseResponse {
+    public func createCase(_ input: CreateCaseRequest, logger: Logger = .current) async throws -> CreateCaseResponse {
         try await self.client.execute(
             operation: "CreateCase", 
             path: "/domains/{domainId}/cases", 
@@ -254,7 +254,7 @@ public struct ConnectCases: AWSService {
         performedBy: UserUnion? = nil,
         tags: [String: String]? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCaseResponse {
         let input = CreateCaseRequest(
             clientToken: clientToken, 
@@ -270,7 +270,7 @@ public struct ConnectCases: AWSService {
     /// Creates a new case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
-    public func createCaseRule(_ input: CreateCaseRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCaseRuleResponse {
+    public func createCaseRule(_ input: CreateCaseRuleRequest, logger: Logger = .current) async throws -> CreateCaseRuleResponse {
         try await self.client.execute(
             operation: "CreateCaseRule", 
             path: "/domains/{domainId}/case-rules", 
@@ -294,7 +294,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         name: String,
         rule: CaseRuleDetails,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCaseRuleResponse {
         let input = CreateCaseRuleRequest(
             description: description, 
@@ -308,7 +308,7 @@ public struct ConnectCases: AWSService {
     /// Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Amazon Connect instance can be associated with only one Cases domain.  This will not associate your connect instance to Cases domain. Instead, use the Amazon Connect CreateIntegrationAssociation API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see Onboard to Cases.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainResponse {
+    public func createDomain(_ input: CreateDomainRequest, logger: Logger = .current) async throws -> CreateDomainResponse {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/domains", 
@@ -326,7 +326,7 @@ public struct ConnectCases: AWSService {
     @inlinable
     public func createDomain(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainResponse {
         let input = CreateDomainRequest(
             name: name
@@ -337,7 +337,7 @@ public struct ConnectCases: AWSService {
     /// Creates a field in the Cases domain. This field is used to define the case object model (that is, defines what data can be captured on cases) in a Cases domain.
     @Sendable
     @inlinable
-    public func createField(_ input: CreateFieldRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFieldResponse {
+    public func createField(_ input: CreateFieldRequest, logger: Logger = .current) async throws -> CreateFieldResponse {
         try await self.client.execute(
             operation: "CreateField", 
             path: "/domains/{domainId}/fields", 
@@ -363,7 +363,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         name: String,
         type: FieldType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFieldResponse {
         let input = CreateFieldRequest(
             attributes: attributes, 
@@ -378,7 +378,7 @@ public struct ConnectCases: AWSService {
     /// Creates a layout in the Cases domain. Layouts define the following configuration in the top section and More Info tab of the Cases user interface:   Fields to display to the users   Field ordering    Title and Status fields cannot be part of layouts since they are not configurable.
     @Sendable
     @inlinable
-    public func createLayout(_ input: CreateLayoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLayoutResponse {
+    public func createLayout(_ input: CreateLayoutRequest, logger: Logger = .current) async throws -> CreateLayoutResponse {
         try await self.client.execute(
             operation: "CreateLayout", 
             path: "/domains/{domainId}/layouts", 
@@ -400,7 +400,7 @@ public struct ConnectCases: AWSService {
         content: LayoutContent,
         domainId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLayoutResponse {
         let input = CreateLayoutRequest(
             content: content, 
@@ -413,7 +413,7 @@ public struct ConnectCases: AWSService {
     /// Creates a related item (comments, tasks, and contacts) and associates it with a case. There's a quota for the number of fields allowed in a Custom type related item. See Amazon Connect Cases quotas.  Use cases  Following are examples of related items that you may want to associate with a case:   Related contacts, such as calls, chats, emails tasks   Comments, for agent notes   SLAs, to capture target resolution goals   Cases, to capture related Amazon Connect Cases   Files, such as policy documentation or customer-provided attachments   Custom related items, which provide flexibility for you to define related items that such as bookings, orders, products, notices, and more    Important things to know    If you are associating a contact to a case by passing in Contact for a type, you must have DescribeContact permission on the ARN of the contact that you provide in content.contact.contactArn.   A Related Item is a resource that is associated with a case. It may or may not have an external identifier linking it to an external resource (for example, a contactArn). All Related Items have their own internal identifier, the relatedItemArn. Examples of related items include comments and contacts.   If you provide a value for performedBy.userArn you must also have DescribeUser permission on the ARN of the user that you provide.   The type field is reserved for internal use only.    Endpoints: See Amazon Connect endpoints and quotas.
     @Sendable
     @inlinable
-    public func createRelatedItem(_ input: CreateRelatedItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRelatedItemResponse {
+    public func createRelatedItem(_ input: CreateRelatedItemRequest, logger: Logger = .current) async throws -> CreateRelatedItemResponse {
         try await self.client.execute(
             operation: "CreateRelatedItem", 
             path: "/domains/{domainId}/cases/{caseId}/related-items/", 
@@ -439,7 +439,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         performedBy: UserUnion? = nil,
         type: RelatedItemType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRelatedItemResponse {
         let input = CreateRelatedItemRequest(
             caseId: caseId, 
@@ -454,7 +454,7 @@ public struct ConnectCases: AWSService {
     /// Creates a template in the Cases domain. This template is used to define the case object model (that is, to define what data can be captured on cases) in a Cases domain. A template must have a unique name within a domain, and it must reference existing field IDs and layout IDs. Additionally, multiple fields with same IDs are not allowed within the same Template. A template can be either Active or Inactive, as indicated by its status. Inactive templates cannot be used to create cases.  Other template APIs are:     DeleteTemplate     GetTemplate     ListTemplates     UpdateTemplate
     @Sendable
     @inlinable
-    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateResponse {
+    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = .current) async throws -> CreateTemplateResponse {
         try await self.client.execute(
             operation: "CreateTemplate", 
             path: "/domains/{domainId}/templates", 
@@ -486,7 +486,7 @@ public struct ConnectCases: AWSService {
         rules: [TemplateRule]? = nil,
         status: TemplateStatus? = nil,
         tagPropagationConfigurations: [TagPropagationConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateResponse {
         let input = CreateTemplateRequest(
             description: description, 
@@ -504,7 +504,7 @@ public struct ConnectCases: AWSService {
     ///  The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot:   Retrieve related items   Access audit history   Perform any operations that require the CaseID    This action is irreversible. After you delete a case, you cannot recover its data.
     @Sendable
     @inlinable
-    public func deleteCase(_ input: DeleteCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCaseResponse {
+    public func deleteCase(_ input: DeleteCaseRequest, logger: Logger = .current) async throws -> DeleteCaseResponse {
         try await self.client.execute(
             operation: "DeleteCase", 
             path: "/domains/{domainId}/cases/{caseId}", 
@@ -524,7 +524,7 @@ public struct ConnectCases: AWSService {
     public func deleteCase(
         caseId: String,
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCaseResponse {
         let input = DeleteCaseRequest(
             caseId: caseId, 
@@ -536,7 +536,7 @@ public struct ConnectCases: AWSService {
     /// Deletes a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
-    public func deleteCaseRule(_ input: DeleteCaseRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCaseRuleResponse {
+    public func deleteCaseRule(_ input: DeleteCaseRuleRequest, logger: Logger = .current) async throws -> DeleteCaseRuleResponse {
         try await self.client.execute(
             operation: "DeleteCaseRule", 
             path: "/domains/{domainId}/case-rules/{caseRuleId}", 
@@ -556,7 +556,7 @@ public struct ConnectCases: AWSService {
     public func deleteCaseRule(
         caseRuleId: String,
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCaseRuleResponse {
         let input = DeleteCaseRuleRequest(
             caseRuleId: caseRuleId, 
@@ -568,7 +568,7 @@ public struct ConnectCases: AWSService {
     /// Deletes a Cases domain.  After deleting your domain you must disassociate the deleted domain from your Amazon Connect instance with another API call before being able to use Cases again with this Amazon Connect instance. See DeleteIntegrationAssociation.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainResponse {
+    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = .current) async throws -> DeleteDomainResponse {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/domains/{domainId}", 
@@ -586,7 +586,7 @@ public struct ConnectCases: AWSService {
     @inlinable
     public func deleteDomain(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainResponse {
         let input = DeleteDomainRequest(
             domainId: domainId
@@ -597,7 +597,7 @@ public struct ConnectCases: AWSService {
     /// Deletes a field from a cases template. After a field is deleted:   You can still retrieve the field by calling BatchGetField.   You cannot update a deleted field by calling UpdateField; it throws a ValidationException.   Deleted fields are not included in the ListFields response.   Calling CreateCase with a deleted field throws a ValidationException denoting which field identifiers in the request have been deleted.   Calling GetCase with a deleted field identifier returns the deleted field's value if one exists.   Calling UpdateCase with a deleted field ID throws a ValidationException if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using emptyValue: {}) the field's value from the case.    GetTemplate does not return field IDs for deleted fields.    GetLayout does not return field IDs for deleted fields.   Calling SearchCases with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.   Calling SearchCases with a searchTerm value that matches a deleted field's value on a case returns the case in the response.   Calling BatchPutFieldOptions with a deleted field ID throw a ValidationException.   Calling GetCaseEventConfiguration does not return field IDs for deleted fields.
     @Sendable
     @inlinable
-    public func deleteField(_ input: DeleteFieldRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFieldResponse {
+    public func deleteField(_ input: DeleteFieldRequest, logger: Logger = .current) async throws -> DeleteFieldResponse {
         try await self.client.execute(
             operation: "DeleteField", 
             path: "/domains/{domainId}/fields/{fieldId}", 
@@ -617,7 +617,7 @@ public struct ConnectCases: AWSService {
     public func deleteField(
         domainId: String,
         fieldId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFieldResponse {
         let input = DeleteFieldRequest(
             domainId: domainId, 
@@ -629,7 +629,7 @@ public struct ConnectCases: AWSService {
     /// Deletes a layout from a cases template. You can delete up to 100 layouts per domain. After a layout is deleted:   You can still retrieve the layout by calling GetLayout.   You cannot update a deleted layout by calling UpdateLayout; it throws a ValidationException.   Deleted layouts are not included in the ListLayouts response.
     @Sendable
     @inlinable
-    public func deleteLayout(_ input: DeleteLayoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLayoutResponse {
+    public func deleteLayout(_ input: DeleteLayoutRequest, logger: Logger = .current) async throws -> DeleteLayoutResponse {
         try await self.client.execute(
             operation: "DeleteLayout", 
             path: "/domains/{domainId}/layouts/{layoutId}", 
@@ -649,7 +649,7 @@ public struct ConnectCases: AWSService {
     public func deleteLayout(
         domainId: String,
         layoutId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLayoutResponse {
         let input = DeleteLayoutRequest(
             domainId: domainId, 
@@ -661,7 +661,7 @@ public struct ConnectCases: AWSService {
     /// Deletes the related item resource under a case.  This API cannot be used on a FILE type related attachment. To delete this type of file, use the DeleteAttachedFile API
     @Sendable
     @inlinable
-    public func deleteRelatedItem(_ input: DeleteRelatedItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRelatedItemResponse {
+    public func deleteRelatedItem(_ input: DeleteRelatedItemRequest, logger: Logger = .current) async throws -> DeleteRelatedItemResponse {
         try await self.client.execute(
             operation: "DeleteRelatedItem", 
             path: "/domains/{domainId}/cases/{caseId}/related-items/{relatedItemId}", 
@@ -683,7 +683,7 @@ public struct ConnectCases: AWSService {
         caseId: String,
         domainId: String,
         relatedItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRelatedItemResponse {
         let input = DeleteRelatedItemRequest(
             caseId: caseId, 
@@ -696,7 +696,7 @@ public struct ConnectCases: AWSService {
     /// Deletes a cases template. You can delete up to 100 templates per domain. After a cases template is deleted:   You can still retrieve the template by calling GetTemplate.   You cannot update the template.    You cannot create a case by using the deleted template.   Deleted templates are not included in the ListTemplates response.
     @Sendable
     @inlinable
-    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTemplateResponse {
+    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = .current) async throws -> DeleteTemplateResponse {
         try await self.client.execute(
             operation: "DeleteTemplate", 
             path: "/domains/{domainId}/templates/{templateId}", 
@@ -716,7 +716,7 @@ public struct ConnectCases: AWSService {
     public func deleteTemplate(
         domainId: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTemplateResponse {
         let input = DeleteTemplateRequest(
             domainId: domainId, 
@@ -728,7 +728,7 @@ public struct ConnectCases: AWSService {
     /// Returns information about a specific case if it exists.
     @Sendable
     @inlinable
-    public func getCase(_ input: GetCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCaseResponse {
+    public func getCase(_ input: GetCaseRequest, logger: Logger = .current) async throws -> GetCaseResponse {
         try await self.client.execute(
             operation: "GetCase", 
             path: "/domains/{domainId}/cases/{caseId}", 
@@ -752,7 +752,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         fields: [FieldIdentifier],
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCaseResponse {
         let input = GetCaseRequest(
             caseId: caseId, 
@@ -766,7 +766,7 @@ public struct ConnectCases: AWSService {
     /// Returns the audit history about a specific case if it exists.
     @Sendable
     @inlinable
-    public func getCaseAuditEvents(_ input: GetCaseAuditEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCaseAuditEventsResponse {
+    public func getCaseAuditEvents(_ input: GetCaseAuditEventsRequest, logger: Logger = .current) async throws -> GetCaseAuditEventsResponse {
         try await self.client.execute(
             operation: "GetCaseAuditEvents", 
             path: "/domains/{domainId}/cases/{caseId}/audit-history", 
@@ -790,7 +790,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCaseAuditEventsResponse {
         let input = GetCaseAuditEventsRequest(
             caseId: caseId, 
@@ -804,7 +804,7 @@ public struct ConnectCases: AWSService {
     /// Returns the case event publishing configuration.
     @Sendable
     @inlinable
-    public func getCaseEventConfiguration(_ input: GetCaseEventConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCaseEventConfigurationResponse {
+    public func getCaseEventConfiguration(_ input: GetCaseEventConfigurationRequest, logger: Logger = .current) async throws -> GetCaseEventConfigurationResponse {
         try await self.client.execute(
             operation: "GetCaseEventConfiguration", 
             path: "/domains/{domainId}/case-event-configuration", 
@@ -822,7 +822,7 @@ public struct ConnectCases: AWSService {
     @inlinable
     public func getCaseEventConfiguration(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCaseEventConfigurationResponse {
         let input = GetCaseEventConfigurationRequest(
             domainId: domainId
@@ -833,7 +833,7 @@ public struct ConnectCases: AWSService {
     /// Returns information about a specific domain if it exists.
     @Sendable
     @inlinable
-    public func getDomain(_ input: GetDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainResponse {
+    public func getDomain(_ input: GetDomainRequest, logger: Logger = .current) async throws -> GetDomainResponse {
         try await self.client.execute(
             operation: "GetDomain", 
             path: "/domains/{domainId}", 
@@ -851,7 +851,7 @@ public struct ConnectCases: AWSService {
     @inlinable
     public func getDomain(
         domainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainResponse {
         let input = GetDomainRequest(
             domainId: domainId
@@ -862,7 +862,7 @@ public struct ConnectCases: AWSService {
     /// Returns the details for the requested layout.
     @Sendable
     @inlinable
-    public func getLayout(_ input: GetLayoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLayoutResponse {
+    public func getLayout(_ input: GetLayoutRequest, logger: Logger = .current) async throws -> GetLayoutResponse {
         try await self.client.execute(
             operation: "GetLayout", 
             path: "/domains/{domainId}/layouts/{layoutId}", 
@@ -882,7 +882,7 @@ public struct ConnectCases: AWSService {
     public func getLayout(
         domainId: String,
         layoutId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLayoutResponse {
         let input = GetLayoutRequest(
             domainId: domainId, 
@@ -894,7 +894,7 @@ public struct ConnectCases: AWSService {
     /// Returns the details for the requested template. Other template APIs are:     CreateTemplate     DeleteTemplate     ListTemplates     UpdateTemplate
     @Sendable
     @inlinable
-    public func getTemplate(_ input: GetTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateResponse {
+    public func getTemplate(_ input: GetTemplateRequest, logger: Logger = .current) async throws -> GetTemplateResponse {
         try await self.client.execute(
             operation: "GetTemplate", 
             path: "/domains/{domainId}/templates/{templateId}", 
@@ -914,7 +914,7 @@ public struct ConnectCases: AWSService {
     public func getTemplate(
         domainId: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateResponse {
         let input = GetTemplateRequest(
             domainId: domainId, 
@@ -926,7 +926,7 @@ public struct ConnectCases: AWSService {
     /// Lists all case rules in a Cases domain. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
-    public func listCaseRules(_ input: ListCaseRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCaseRulesResponse {
+    public func listCaseRules(_ input: ListCaseRulesRequest, logger: Logger = .current) async throws -> ListCaseRulesResponse {
         try await self.client.execute(
             operation: "ListCaseRules", 
             path: "/domains/{domainId}/rules-list/", 
@@ -948,7 +948,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCaseRulesResponse {
         let input = ListCaseRulesRequest(
             domainId: domainId, 
@@ -961,7 +961,7 @@ public struct ConnectCases: AWSService {
     /// Lists cases for a given contact.
     @Sendable
     @inlinable
-    public func listCasesForContact(_ input: ListCasesForContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCasesForContactResponse {
+    public func listCasesForContact(_ input: ListCasesForContactRequest, logger: Logger = .current) async throws -> ListCasesForContactResponse {
         try await self.client.execute(
             operation: "ListCasesForContact", 
             path: "/domains/{domainId}/list-cases-for-contact", 
@@ -985,7 +985,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCasesForContactResponse {
         let input = ListCasesForContactRequest(
             contactArn: contactArn, 
@@ -999,7 +999,7 @@ public struct ConnectCases: AWSService {
     /// Lists all cases domains in the Amazon Web Services account. Each list item is a condensed summary object of the domain.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainsResponse {
+    public func listDomains(_ input: ListDomainsRequest, logger: Logger = .current) async throws -> ListDomainsResponse {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/domains-list", 
@@ -1019,7 +1019,7 @@ public struct ConnectCases: AWSService {
     public func listDomains(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainsResponse {
         let input = ListDomainsRequest(
             maxResults: maxResults, 
@@ -1031,7 +1031,7 @@ public struct ConnectCases: AWSService {
     /// Lists all of the field options for a field identifier in the domain.
     @Sendable
     @inlinable
-    public func listFieldOptions(_ input: ListFieldOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFieldOptionsResponse {
+    public func listFieldOptions(_ input: ListFieldOptionsRequest, logger: Logger = .current) async throws -> ListFieldOptionsResponse {
         try await self.client.execute(
             operation: "ListFieldOptions", 
             path: "/domains/{domainId}/fields/{fieldId}/options-list", 
@@ -1057,7 +1057,7 @@ public struct ConnectCases: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         values: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFieldOptionsResponse {
         let input = ListFieldOptionsRequest(
             domainId: domainId, 
@@ -1072,7 +1072,7 @@ public struct ConnectCases: AWSService {
     /// Lists all fields in a Cases domain.
     @Sendable
     @inlinable
-    public func listFields(_ input: ListFieldsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFieldsResponse {
+    public func listFields(_ input: ListFieldsRequest, logger: Logger = .current) async throws -> ListFieldsResponse {
         try await self.client.execute(
             operation: "ListFields", 
             path: "/domains/{domainId}/fields-list", 
@@ -1094,7 +1094,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFieldsResponse {
         let input = ListFieldsRequest(
             domainId: domainId, 
@@ -1107,7 +1107,7 @@ public struct ConnectCases: AWSService {
     /// Lists all layouts in the given cases domain. Each list item is a condensed summary object of the layout.
     @Sendable
     @inlinable
-    public func listLayouts(_ input: ListLayoutsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLayoutsResponse {
+    public func listLayouts(_ input: ListLayoutsRequest, logger: Logger = .current) async throws -> ListLayoutsResponse {
         try await self.client.execute(
             operation: "ListLayouts", 
             path: "/domains/{domainId}/layouts-list", 
@@ -1129,7 +1129,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLayoutsResponse {
         let input = ListLayoutsRequest(
             domainId: domainId, 
@@ -1142,7 +1142,7 @@ public struct ConnectCases: AWSService {
     /// Lists tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{arn}", 
@@ -1160,7 +1160,7 @@ public struct ConnectCases: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -1171,7 +1171,7 @@ public struct ConnectCases: AWSService {
     /// Lists all of the templates in a Cases domain. Each list item is a condensed summary object of the template.   Other template APIs are:     CreateTemplate     DeleteTemplate     GetTemplate     UpdateTemplate
     @Sendable
     @inlinable
-    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplatesResponse {
+    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = .current) async throws -> ListTemplatesResponse {
         try await self.client.execute(
             operation: "ListTemplates", 
             path: "/domains/{domainId}/templates-list", 
@@ -1195,7 +1195,7 @@ public struct ConnectCases: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: [TemplateStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplatesResponse {
         let input = ListTemplatesRequest(
             domainId: domainId, 
@@ -1209,7 +1209,7 @@ public struct ConnectCases: AWSService {
     /// Adds case event publishing configuration. For a complete list of fields you can add to the event message, see Create case fields in the Amazon Connect Administrator Guide
     @Sendable
     @inlinable
-    public func putCaseEventConfiguration(_ input: PutCaseEventConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutCaseEventConfigurationResponse {
+    public func putCaseEventConfiguration(_ input: PutCaseEventConfigurationRequest, logger: Logger = .current) async throws -> PutCaseEventConfigurationResponse {
         try await self.client.execute(
             operation: "PutCaseEventConfiguration", 
             path: "/domains/{domainId}/case-event-configuration", 
@@ -1229,7 +1229,7 @@ public struct ConnectCases: AWSService {
     public func putCaseEventConfiguration(
         domainId: String,
         eventBridge: EventBridgeConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutCaseEventConfigurationResponse {
         let input = PutCaseEventConfigurationRequest(
             domainId: domainId, 
@@ -1241,7 +1241,7 @@ public struct ConnectCases: AWSService {
     /// Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific SearchRelatedItems API.  Use cases  Following are common uses cases for this API:   Find cases with similar issues across the domain. For example, search for all cases containing comments about "product defect" to identify patterns and existing solutions.   Locate all cases associated with specific contacts or orders. For example, find all cases linked to a contactArn to understand the complete customer journey.    Monitor SLA compliance across cases. For example, search for all cases with "Active" SLA status to prioritize remediation efforts.    Important things to know    This API returns case identifiers, not complete case objects. To retrieve full case details, you must make additional calls to the GetCase API for each returned case ID.    This API searches across related items content, not case fields. Use the SearchCases API to search within case field values.    Endpoints: See Amazon Connect endpoints and quotas.
     @Sendable
     @inlinable
-    public func searchAllRelatedItems(_ input: SearchAllRelatedItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAllRelatedItemsResponse {
+    public func searchAllRelatedItems(_ input: SearchAllRelatedItemsRequest, logger: Logger = .current) async throws -> SearchAllRelatedItemsResponse {
         try await self.client.execute(
             operation: "SearchAllRelatedItems", 
             path: "/domains/{domainId}/related-items-search", 
@@ -1267,7 +1267,7 @@ public struct ConnectCases: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sorts: [SearchAllRelatedItemsSort]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAllRelatedItemsResponse {
         let input = SearchAllRelatedItemsRequest(
             domainId: domainId, 
@@ -1282,7 +1282,7 @@ public struct ConnectCases: AWSService {
     /// Searches for cases within their associated Cases domain. Search results are returned as a paginated list of abridged case documents.  For customer_id you must provide the full customer profile ARN in this format:  arn:aws:profile:your AWS Region:your AWS account ID:domains/profiles domain name/profiles/profile ID.
     @Sendable
     @inlinable
-    public func searchCases(_ input: SearchCasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchCasesResponse {
+    public func searchCases(_ input: SearchCasesRequest, logger: Logger = .current) async throws -> SearchCasesResponse {
         try await self.client.execute(
             operation: "SearchCases", 
             path: "/domains/{domainId}/cases-search", 
@@ -1312,7 +1312,7 @@ public struct ConnectCases: AWSService {
         nextToken: String? = nil,
         searchTerm: String? = nil,
         sorts: [Sort]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchCasesResponse {
         let input = SearchCasesRequest(
             domainId: domainId, 
@@ -1329,7 +1329,7 @@ public struct ConnectCases: AWSService {
     /// Searches for related items that are associated with a case.  If no filters are provided, this returns all related items associated with a case.
     @Sendable
     @inlinable
-    public func searchRelatedItems(_ input: SearchRelatedItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchRelatedItemsResponse {
+    public func searchRelatedItems(_ input: SearchRelatedItemsRequest, logger: Logger = .current) async throws -> SearchRelatedItemsResponse {
         try await self.client.execute(
             operation: "SearchRelatedItems", 
             path: "/domains/{domainId}/cases/{caseId}/related-items-search", 
@@ -1355,7 +1355,7 @@ public struct ConnectCases: AWSService {
         filters: [RelatedItemTypeFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchRelatedItemsResponse {
         let input = SearchRelatedItemsRequest(
             caseId: caseId, 
@@ -1370,7 +1370,7 @@ public struct ConnectCases: AWSService {
     /// Adds tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{arn}", 
@@ -1390,7 +1390,7 @@ public struct ConnectCases: AWSService {
     public func tagResource(
         arn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             arn: arn, 
@@ -1402,7 +1402,7 @@ public struct ConnectCases: AWSService {
     /// Untags a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{arn}", 
@@ -1422,7 +1422,7 @@ public struct ConnectCases: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -1434,7 +1434,7 @@ public struct ConnectCases: AWSService {
     ///  If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide  Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the CreateCase input . If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.
     @Sendable
     @inlinable
-    public func updateCase(_ input: UpdateCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCaseResponse {
+    public func updateCase(_ input: UpdateCaseRequest, logger: Logger = .current) async throws -> UpdateCaseResponse {
         try await self.client.execute(
             operation: "UpdateCase", 
             path: "/domains/{domainId}/cases/{caseId}", 
@@ -1458,7 +1458,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         fields: [FieldValue],
         performedBy: UserUnion? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCaseResponse {
         let input = UpdateCaseRequest(
             caseId: caseId, 
@@ -1472,7 +1472,7 @@ public struct ConnectCases: AWSService {
     /// Updates a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
-    public func updateCaseRule(_ input: UpdateCaseRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCaseRuleResponse {
+    public func updateCaseRule(_ input: UpdateCaseRuleRequest, logger: Logger = .current) async throws -> UpdateCaseRuleResponse {
         try await self.client.execute(
             operation: "UpdateCaseRule", 
             path: "/domains/{domainId}/case-rules/{caseRuleId}", 
@@ -1498,7 +1498,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         name: String? = nil,
         rule: CaseRuleDetails? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCaseRuleResponse {
         let input = UpdateCaseRuleRequest(
             caseRuleId: caseRuleId, 
@@ -1513,7 +1513,7 @@ public struct ConnectCases: AWSService {
     /// Updates the properties of an existing field.
     @Sendable
     @inlinable
-    public func updateField(_ input: UpdateFieldRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFieldResponse {
+    public func updateField(_ input: UpdateFieldRequest, logger: Logger = .current) async throws -> UpdateFieldResponse {
         try await self.client.execute(
             operation: "UpdateField", 
             path: "/domains/{domainId}/fields/{fieldId}", 
@@ -1539,7 +1539,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         fieldId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFieldResponse {
         let input = UpdateFieldRequest(
             attributes: attributes, 
@@ -1554,7 +1554,7 @@ public struct ConnectCases: AWSService {
     /// Updates the attributes of an existing layout. If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body. A ValidationException is returned when you add non-existent fieldIds to a layout.  Title and Status fields cannot be part of layouts because they are not configurable.
     @Sendable
     @inlinable
-    public func updateLayout(_ input: UpdateLayoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLayoutResponse {
+    public func updateLayout(_ input: UpdateLayoutRequest, logger: Logger = .current) async throws -> UpdateLayoutResponse {
         try await self.client.execute(
             operation: "UpdateLayout", 
             path: "/domains/{domainId}/layouts/{layoutId}", 
@@ -1578,7 +1578,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         layoutId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLayoutResponse {
         let input = UpdateLayoutRequest(
             content: content, 
@@ -1592,7 +1592,7 @@ public struct ConnectCases: AWSService {
     /// Updates the content of a related item associated with a case. The following related item types are supported:    Comment - Update the text content of an existing comment    Custom - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See Amazon Connect Cases quotas.    Important things to know    When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed.   If you provide a value for performedBy.userArn you must also have DescribeUser permission on the ARN of the user that you provide.    System case fields cannot be used in a custom related item.    Endpoints: See Amazon Connect endpoints and quotas.
     @Sendable
     @inlinable
-    public func updateRelatedItem(_ input: UpdateRelatedItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRelatedItemResponse {
+    public func updateRelatedItem(_ input: UpdateRelatedItemRequest, logger: Logger = .current) async throws -> UpdateRelatedItemResponse {
         try await self.client.execute(
             operation: "UpdateRelatedItem", 
             path: "/domains/{domainId}/cases/{caseId}/related-items/{relatedItemId}", 
@@ -1618,7 +1618,7 @@ public struct ConnectCases: AWSService {
         domainId: String,
         performedBy: UserUnion? = nil,
         relatedItemId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRelatedItemResponse {
         let input = UpdateRelatedItemRequest(
             caseId: caseId, 
@@ -1633,7 +1633,7 @@ public struct ConnectCases: AWSService {
     /// Updates the attributes of an existing template. The template attributes that can be modified include name, description, layoutConfiguration, requiredFields, and status. At least one of these attributes must not be null. If a null value is provided for a given attribute, that attribute is ignored and its current value is preserved. Other template APIs are:    CreateTemplate     DeleteTemplate     GetTemplate     ListTemplates
     @Sendable
     @inlinable
-    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTemplateResponse {
+    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = .current) async throws -> UpdateTemplateResponse {
         try await self.client.execute(
             operation: "UpdateTemplate", 
             path: "/domains/{domainId}/templates/{templateId}", 
@@ -1667,7 +1667,7 @@ public struct ConnectCases: AWSService {
         status: TemplateStatus? = nil,
         tagPropagationConfigurations: [TagPropagationConfiguration]? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTemplateResponse {
         let input = UpdateTemplateRequest(
             description: description, 
@@ -1705,7 +1705,7 @@ extension ConnectCases {
     @inlinable
     public func getCasePaginator(
         _ input: GetCaseRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCaseRequest, GetCaseResponse> {
         return .init(
             input: input,
@@ -1727,7 +1727,7 @@ extension ConnectCases {
         caseId: String,
         domainId: String,
         fields: [FieldIdentifier],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCaseRequest, GetCaseResponse> {
         let input = GetCaseRequest(
             caseId: caseId, 
@@ -1745,7 +1745,7 @@ extension ConnectCases {
     @inlinable
     public func getCaseAuditEventsPaginator(
         _ input: GetCaseAuditEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCaseAuditEventsRequest, GetCaseAuditEventsResponse> {
         return .init(
             input: input,
@@ -1767,7 +1767,7 @@ extension ConnectCases {
         caseId: String,
         domainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCaseAuditEventsRequest, GetCaseAuditEventsResponse> {
         let input = GetCaseAuditEventsRequest(
             caseId: caseId, 
@@ -1785,7 +1785,7 @@ extension ConnectCases {
     @inlinable
     public func listCaseRulesPaginator(
         _ input: ListCaseRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCaseRulesRequest, ListCaseRulesResponse> {
         return .init(
             input: input,
@@ -1805,7 +1805,7 @@ extension ConnectCases {
     public func listCaseRulesPaginator(
         domainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCaseRulesRequest, ListCaseRulesResponse> {
         let input = ListCaseRulesRequest(
             domainId: domainId, 
@@ -1822,7 +1822,7 @@ extension ConnectCases {
     @inlinable
     public func listCasesForContactPaginator(
         _ input: ListCasesForContactRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCasesForContactRequest, ListCasesForContactResponse> {
         return .init(
             input: input,
@@ -1844,7 +1844,7 @@ extension ConnectCases {
         contactArn: String,
         domainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCasesForContactRequest, ListCasesForContactResponse> {
         let input = ListCasesForContactRequest(
             contactArn: contactArn, 
@@ -1862,7 +1862,7 @@ extension ConnectCases {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         return .init(
             input: input,
@@ -1880,7 +1880,7 @@ extension ConnectCases {
     @inlinable
     public func listDomainsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsRequest, ListDomainsResponse> {
         let input = ListDomainsRequest(
             maxResults: maxResults
@@ -1896,7 +1896,7 @@ extension ConnectCases {
     @inlinable
     public func listFieldOptionsPaginator(
         _ input: ListFieldOptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFieldOptionsRequest, ListFieldOptionsResponse> {
         return .init(
             input: input,
@@ -1920,7 +1920,7 @@ extension ConnectCases {
         fieldId: String,
         maxResults: Int? = nil,
         values: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFieldOptionsRequest, ListFieldOptionsResponse> {
         let input = ListFieldOptionsRequest(
             domainId: domainId, 
@@ -1939,7 +1939,7 @@ extension ConnectCases {
     @inlinable
     public func listFieldsPaginator(
         _ input: ListFieldsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFieldsRequest, ListFieldsResponse> {
         return .init(
             input: input,
@@ -1959,7 +1959,7 @@ extension ConnectCases {
     public func listFieldsPaginator(
         domainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFieldsRequest, ListFieldsResponse> {
         let input = ListFieldsRequest(
             domainId: domainId, 
@@ -1976,7 +1976,7 @@ extension ConnectCases {
     @inlinable
     public func listLayoutsPaginator(
         _ input: ListLayoutsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLayoutsRequest, ListLayoutsResponse> {
         return .init(
             input: input,
@@ -1996,7 +1996,7 @@ extension ConnectCases {
     public func listLayoutsPaginator(
         domainId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLayoutsRequest, ListLayoutsResponse> {
         let input = ListLayoutsRequest(
             domainId: domainId, 
@@ -2013,7 +2013,7 @@ extension ConnectCases {
     @inlinable
     public func listTemplatesPaginator(
         _ input: ListTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplatesRequest, ListTemplatesResponse> {
         return .init(
             input: input,
@@ -2035,7 +2035,7 @@ extension ConnectCases {
         domainId: String,
         maxResults: Int? = nil,
         status: [TemplateStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplatesRequest, ListTemplatesResponse> {
         let input = ListTemplatesRequest(
             domainId: domainId, 
@@ -2053,7 +2053,7 @@ extension ConnectCases {
     @inlinable
     public func searchAllRelatedItemsPaginator(
         _ input: SearchAllRelatedItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchAllRelatedItemsRequest, SearchAllRelatedItemsResponse> {
         return .init(
             input: input,
@@ -2077,7 +2077,7 @@ extension ConnectCases {
         filters: [RelatedItemTypeFilter]? = nil,
         maxResults: Int? = nil,
         sorts: [SearchAllRelatedItemsSort]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchAllRelatedItemsRequest, SearchAllRelatedItemsResponse> {
         let input = SearchAllRelatedItemsRequest(
             domainId: domainId, 
@@ -2096,7 +2096,7 @@ extension ConnectCases {
     @inlinable
     public func searchCasesPaginator(
         _ input: SearchCasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchCasesRequest, SearchCasesResponse> {
         return .init(
             input: input,
@@ -2124,7 +2124,7 @@ extension ConnectCases {
         maxResults: Int? = nil,
         searchTerm: String? = nil,
         sorts: [Sort]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchCasesRequest, SearchCasesResponse> {
         let input = SearchCasesRequest(
             domainId: domainId, 
@@ -2145,7 +2145,7 @@ extension ConnectCases {
     @inlinable
     public func searchRelatedItemsPaginator(
         _ input: SearchRelatedItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchRelatedItemsRequest, SearchRelatedItemsResponse> {
         return .init(
             input: input,
@@ -2169,7 +2169,7 @@ extension ConnectCases {
         domainId: String,
         filters: [RelatedItemTypeFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchRelatedItemsRequest, SearchRelatedItemsResponse> {
         let input = SearchRelatedItemsRequest(
             caseId: caseId, 

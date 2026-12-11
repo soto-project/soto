@@ -156,7 +156,7 @@ public struct AppSync: AWSService {
     /// Maps an endpoint to your custom domain.
     @Sendable
     @inlinable
-    public func associateApi(_ input: AssociateApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateApiResponse {
+    public func associateApi(_ input: AssociateApiRequest, logger: Logger = .current) async throws -> AssociateApiResponse {
         try await self.client.execute(
             operation: "AssociateApi", 
             path: "/v1/domainnames/{domainName}/apiassociation", 
@@ -176,7 +176,7 @@ public struct AppSync: AWSService {
     public func associateApi(
         apiId: String,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateApiResponse {
         let input = AssociateApiRequest(
             apiId: apiId, 
@@ -188,7 +188,7 @@ public struct AppSync: AWSService {
     /// Creates an association between a Merged API and source API using the source API's identifier.
     @Sendable
     @inlinable
-    public func associateMergedGraphqlApi(_ input: AssociateMergedGraphqlApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateMergedGraphqlApiResponse {
+    public func associateMergedGraphqlApi(_ input: AssociateMergedGraphqlApiRequest, logger: Logger = .current) async throws -> AssociateMergedGraphqlApiResponse {
         try await self.client.execute(
             operation: "AssociateMergedGraphqlApi", 
             path: "/v1/sourceApis/{sourceApiIdentifier}/mergedApiAssociations", 
@@ -212,7 +212,7 @@ public struct AppSync: AWSService {
         mergedApiIdentifier: String,
         sourceApiAssociationConfig: SourceApiAssociationConfig? = nil,
         sourceApiIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateMergedGraphqlApiResponse {
         let input = AssociateMergedGraphqlApiRequest(
             description: description, 
@@ -226,7 +226,7 @@ public struct AppSync: AWSService {
     /// Creates an association between a Merged API and source API using the Merged API's identifier.
     @Sendable
     @inlinable
-    public func associateSourceGraphqlApi(_ input: AssociateSourceGraphqlApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSourceGraphqlApiResponse {
+    public func associateSourceGraphqlApi(_ input: AssociateSourceGraphqlApiRequest, logger: Logger = .current) async throws -> AssociateSourceGraphqlApiResponse {
         try await self.client.execute(
             operation: "AssociateSourceGraphqlApi", 
             path: "/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations", 
@@ -250,7 +250,7 @@ public struct AppSync: AWSService {
         mergedApiIdentifier: String,
         sourceApiAssociationConfig: SourceApiAssociationConfig? = nil,
         sourceApiIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSourceGraphqlApiResponse {
         let input = AssociateSourceGraphqlApiRequest(
             description: description, 
@@ -264,7 +264,7 @@ public struct AppSync: AWSService {
     /// Creates an Api object. Use this operation to create an AppSync API with your preferred configuration, such as an Event API that provides real-time message publishing and message subscriptions over WebSockets.
     @Sendable
     @inlinable
-    public func createApi(_ input: CreateApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApiResponse {
+    public func createApi(_ input: CreateApiRequest, logger: Logger = .current) async throws -> CreateApiResponse {
         try await self.client.execute(
             operation: "CreateApi", 
             path: "/v2/apis", 
@@ -288,7 +288,7 @@ public struct AppSync: AWSService {
         name: String,
         ownerContact: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApiResponse {
         let input = CreateApiRequest(
             eventConfig: eventConfig, 
@@ -302,7 +302,7 @@ public struct AppSync: AWSService {
     /// Creates a cache for the GraphQL API.
     @Sendable
     @inlinable
-    public func createApiCache(_ input: CreateApiCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApiCacheResponse {
+    public func createApiCache(_ input: CreateApiCacheRequest, logger: Logger = .current) async throws -> CreateApiCacheResponse {
         try await self.client.execute(
             operation: "CreateApiCache", 
             path: "/v1/apis/{apiId}/ApiCaches", 
@@ -328,7 +328,7 @@ public struct AppSync: AWSService {
         healthMetricsConfig: CacheHealthMetricsConfig? = nil,
         ttl: Int64 = 0,
         type: ApiCacheType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApiCacheResponse {
         let input = CreateApiCacheRequest(
             apiCachingBehavior: apiCachingBehavior, 
@@ -343,7 +343,7 @@ public struct AppSync: AWSService {
     /// Creates a unique key that you can distribute to clients who invoke your API.
     @Sendable
     @inlinable
-    public func createApiKey(_ input: CreateApiKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApiKeyResponse {
+    public func createApiKey(_ input: CreateApiKeyRequest, logger: Logger = .current) async throws -> CreateApiKeyResponse {
         try await self.client.execute(
             operation: "CreateApiKey", 
             path: "/v1/apis/{apiId}/apikeys", 
@@ -365,7 +365,7 @@ public struct AppSync: AWSService {
         apiId: String,
         description: String? = nil,
         expires: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApiKeyResponse {
         let input = CreateApiKeyRequest(
             apiId: apiId, 
@@ -378,7 +378,7 @@ public struct AppSync: AWSService {
     /// Creates a ChannelNamespace for an Api.
     @Sendable
     @inlinable
-    public func createChannelNamespace(_ input: CreateChannelNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelNamespaceResponse {
+    public func createChannelNamespace(_ input: CreateChannelNamespaceRequest, logger: Logger = .current) async throws -> CreateChannelNamespaceResponse {
         try await self.client.execute(
             operation: "CreateChannelNamespace", 
             path: "/v2/apis/{apiId}/channelNamespaces", 
@@ -408,7 +408,7 @@ public struct AppSync: AWSService {
         publishAuthModes: [AuthMode]? = nil,
         subscribeAuthModes: [AuthMode]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelNamespaceResponse {
         let input = CreateChannelNamespaceRequest(
             apiId: apiId, 
@@ -425,7 +425,7 @@ public struct AppSync: AWSService {
     /// Creates a DataSource object.
     @Sendable
     @inlinable
-    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSourceResponse {
+    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = .current) async throws -> CreateDataSourceResponse {
         try await self.client.execute(
             operation: "CreateDataSource", 
             path: "/v1/apis/{apiId}/datasources", 
@@ -467,7 +467,7 @@ public struct AppSync: AWSService {
         relationalDatabaseConfig: RelationalDatabaseDataSourceConfig? = nil,
         serviceRoleArn: String? = nil,
         type: DataSourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSourceResponse {
         let input = CreateDataSourceRequest(
             apiId: apiId, 
@@ -490,7 +490,7 @@ public struct AppSync: AWSService {
     /// Creates a custom DomainName object.
     @Sendable
     @inlinable
-    public func createDomainName(_ input: CreateDomainNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainNameResponse {
+    public func createDomainName(_ input: CreateDomainNameRequest, logger: Logger = .current) async throws -> CreateDomainNameResponse {
         try await self.client.execute(
             operation: "CreateDomainName", 
             path: "/v1/domainnames", 
@@ -514,7 +514,7 @@ public struct AppSync: AWSService {
         description: String? = nil,
         domainName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainNameResponse {
         let input = CreateDomainNameRequest(
             certificateArn: certificateArn, 
@@ -528,7 +528,7 @@ public struct AppSync: AWSService {
     /// Creates a Function object. A function is a reusable entity. You can use multiple functions to compose the resolver logic.
     @Sendable
     @inlinable
-    public func createFunction(_ input: CreateFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFunctionResponse {
+    public func createFunction(_ input: CreateFunctionRequest, logger: Logger = .current) async throws -> CreateFunctionResponse {
         try await self.client.execute(
             operation: "CreateFunction", 
             path: "/v1/apis/{apiId}/functions", 
@@ -566,7 +566,7 @@ public struct AppSync: AWSService {
         responseMappingTemplate: String? = nil,
         runtime: AppSyncRuntime? = nil,
         syncConfig: SyncConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFunctionResponse {
         let input = CreateFunctionRequest(
             apiId: apiId, 
@@ -587,7 +587,7 @@ public struct AppSync: AWSService {
     /// Creates a GraphqlApi object.
     @Sendable
     @inlinable
-    public func createGraphqlApi(_ input: CreateGraphqlApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGraphqlApiResponse {
+    public func createGraphqlApi(_ input: CreateGraphqlApiRequest, logger: Logger = .current) async throws -> CreateGraphqlApiResponse {
         try await self.client.execute(
             operation: "CreateGraphqlApi", 
             path: "/v1/apis", 
@@ -637,7 +637,7 @@ public struct AppSync: AWSService {
         userPoolConfig: UserPoolConfig? = nil,
         visibility: GraphQLApiVisibility? = nil,
         xrayEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGraphqlApiResponse {
         let input = CreateGraphqlApiRequest(
             additionalAuthenticationProviders: additionalAuthenticationProviders, 
@@ -664,7 +664,7 @@ public struct AppSync: AWSService {
     /// Creates a Resolver object. A resolver converts incoming requests into a format that a data source can understand, and converts the data source's responses into GraphQL.
     @Sendable
     @inlinable
-    public func createResolver(_ input: CreateResolverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResolverResponse {
+    public func createResolver(_ input: CreateResolverRequest, logger: Logger = .current) async throws -> CreateResolverResponse {
         try await self.client.execute(
             operation: "CreateResolver", 
             path: "/v1/apis/{apiId}/types/{typeName}/resolvers", 
@@ -708,7 +708,7 @@ public struct AppSync: AWSService {
         runtime: AppSyncRuntime? = nil,
         syncConfig: SyncConfig? = nil,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResolverResponse {
         let input = CreateResolverRequest(
             apiId: apiId, 
@@ -732,7 +732,7 @@ public struct AppSync: AWSService {
     /// Creates a Type object.
     @Sendable
     @inlinable
-    public func createType(_ input: CreateTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTypeResponse {
+    public func createType(_ input: CreateTypeRequest, logger: Logger = .current) async throws -> CreateTypeResponse {
         try await self.client.execute(
             operation: "CreateType", 
             path: "/v1/apis/{apiId}/types", 
@@ -754,7 +754,7 @@ public struct AppSync: AWSService {
         apiId: String,
         definition: String,
         format: TypeDefinitionFormat,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTypeResponse {
         let input = CreateTypeRequest(
             apiId: apiId, 
@@ -767,7 +767,7 @@ public struct AppSync: AWSService {
     /// Deletes an Api object
     @Sendable
     @inlinable
-    public func deleteApi(_ input: DeleteApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApiResponse {
+    public func deleteApi(_ input: DeleteApiRequest, logger: Logger = .current) async throws -> DeleteApiResponse {
         try await self.client.execute(
             operation: "DeleteApi", 
             path: "/v2/apis/{apiId}", 
@@ -785,7 +785,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func deleteApi(
         apiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApiResponse {
         let input = DeleteApiRequest(
             apiId: apiId
@@ -796,7 +796,7 @@ public struct AppSync: AWSService {
     /// Deletes an ApiCache object.
     @Sendable
     @inlinable
-    public func deleteApiCache(_ input: DeleteApiCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApiCacheResponse {
+    public func deleteApiCache(_ input: DeleteApiCacheRequest, logger: Logger = .current) async throws -> DeleteApiCacheResponse {
         try await self.client.execute(
             operation: "DeleteApiCache", 
             path: "/v1/apis/{apiId}/ApiCaches", 
@@ -814,7 +814,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func deleteApiCache(
         apiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApiCacheResponse {
         let input = DeleteApiCacheRequest(
             apiId: apiId
@@ -825,7 +825,7 @@ public struct AppSync: AWSService {
     /// Deletes an API key.
     @Sendable
     @inlinable
-    public func deleteApiKey(_ input: DeleteApiKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApiKeyResponse {
+    public func deleteApiKey(_ input: DeleteApiKeyRequest, logger: Logger = .current) async throws -> DeleteApiKeyResponse {
         try await self.client.execute(
             operation: "DeleteApiKey", 
             path: "/v1/apis/{apiId}/apikeys/{id}", 
@@ -845,7 +845,7 @@ public struct AppSync: AWSService {
     public func deleteApiKey(
         apiId: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApiKeyResponse {
         let input = DeleteApiKeyRequest(
             apiId: apiId, 
@@ -857,7 +857,7 @@ public struct AppSync: AWSService {
     /// Deletes a ChannelNamespace.
     @Sendable
     @inlinable
-    public func deleteChannelNamespace(_ input: DeleteChannelNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelNamespaceResponse {
+    public func deleteChannelNamespace(_ input: DeleteChannelNamespaceRequest, logger: Logger = .current) async throws -> DeleteChannelNamespaceResponse {
         try await self.client.execute(
             operation: "DeleteChannelNamespace", 
             path: "/v2/apis/{apiId}/channelNamespaces/{name}", 
@@ -877,7 +877,7 @@ public struct AppSync: AWSService {
     public func deleteChannelNamespace(
         apiId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelNamespaceResponse {
         let input = DeleteChannelNamespaceRequest(
             apiId: apiId, 
@@ -889,7 +889,7 @@ public struct AppSync: AWSService {
     /// Deletes a DataSource object.
     @Sendable
     @inlinable
-    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSourceResponse {
+    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = .current) async throws -> DeleteDataSourceResponse {
         try await self.client.execute(
             operation: "DeleteDataSource", 
             path: "/v1/apis/{apiId}/datasources/{name}", 
@@ -909,7 +909,7 @@ public struct AppSync: AWSService {
     public func deleteDataSource(
         apiId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataSourceResponse {
         let input = DeleteDataSourceRequest(
             apiId: apiId, 
@@ -921,7 +921,7 @@ public struct AppSync: AWSService {
     /// Deletes a custom DomainName object.
     @Sendable
     @inlinable
-    public func deleteDomainName(_ input: DeleteDomainNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainNameResponse {
+    public func deleteDomainName(_ input: DeleteDomainNameRequest, logger: Logger = .current) async throws -> DeleteDomainNameResponse {
         try await self.client.execute(
             operation: "DeleteDomainName", 
             path: "/v1/domainnames/{domainName}", 
@@ -939,7 +939,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func deleteDomainName(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainNameResponse {
         let input = DeleteDomainNameRequest(
             domainName: domainName
@@ -950,7 +950,7 @@ public struct AppSync: AWSService {
     /// Deletes a Function.
     @Sendable
     @inlinable
-    public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFunctionResponse {
+    public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = .current) async throws -> DeleteFunctionResponse {
         try await self.client.execute(
             operation: "DeleteFunction", 
             path: "/v1/apis/{apiId}/functions/{functionId}", 
@@ -970,7 +970,7 @@ public struct AppSync: AWSService {
     public func deleteFunction(
         apiId: String,
         functionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFunctionResponse {
         let input = DeleteFunctionRequest(
             apiId: apiId, 
@@ -982,7 +982,7 @@ public struct AppSync: AWSService {
     /// Deletes a GraphqlApi object.
     @Sendable
     @inlinable
-    public func deleteGraphqlApi(_ input: DeleteGraphqlApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGraphqlApiResponse {
+    public func deleteGraphqlApi(_ input: DeleteGraphqlApiRequest, logger: Logger = .current) async throws -> DeleteGraphqlApiResponse {
         try await self.client.execute(
             operation: "DeleteGraphqlApi", 
             path: "/v1/apis/{apiId}", 
@@ -1000,7 +1000,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func deleteGraphqlApi(
         apiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGraphqlApiResponse {
         let input = DeleteGraphqlApiRequest(
             apiId: apiId
@@ -1011,7 +1011,7 @@ public struct AppSync: AWSService {
     /// Deletes a Resolver object.
     @Sendable
     @inlinable
-    public func deleteResolver(_ input: DeleteResolverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResolverResponse {
+    public func deleteResolver(_ input: DeleteResolverRequest, logger: Logger = .current) async throws -> DeleteResolverResponse {
         try await self.client.execute(
             operation: "DeleteResolver", 
             path: "/v1/apis/{apiId}/types/{typeName}/resolvers/{fieldName}", 
@@ -1033,7 +1033,7 @@ public struct AppSync: AWSService {
         apiId: String,
         fieldName: String,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResolverResponse {
         let input = DeleteResolverRequest(
             apiId: apiId, 
@@ -1046,7 +1046,7 @@ public struct AppSync: AWSService {
     /// Deletes a Type object.
     @Sendable
     @inlinable
-    public func deleteType(_ input: DeleteTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTypeResponse {
+    public func deleteType(_ input: DeleteTypeRequest, logger: Logger = .current) async throws -> DeleteTypeResponse {
         try await self.client.execute(
             operation: "DeleteType", 
             path: "/v1/apis/{apiId}/types/{typeName}", 
@@ -1066,7 +1066,7 @@ public struct AppSync: AWSService {
     public func deleteType(
         apiId: String,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTypeResponse {
         let input = DeleteTypeRequest(
             apiId: apiId, 
@@ -1078,7 +1078,7 @@ public struct AppSync: AWSService {
     /// Removes an ApiAssociation object from a custom domain.
     @Sendable
     @inlinable
-    public func disassociateApi(_ input: DisassociateApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateApiResponse {
+    public func disassociateApi(_ input: DisassociateApiRequest, logger: Logger = .current) async throws -> DisassociateApiResponse {
         try await self.client.execute(
             operation: "DisassociateApi", 
             path: "/v1/domainnames/{domainName}/apiassociation", 
@@ -1096,7 +1096,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func disassociateApi(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateApiResponse {
         let input = DisassociateApiRequest(
             domainName: domainName
@@ -1107,7 +1107,7 @@ public struct AppSync: AWSService {
     /// Deletes an association between a Merged API and source API using the source API's identifier and the association ID.
     @Sendable
     @inlinable
-    public func disassociateMergedGraphqlApi(_ input: DisassociateMergedGraphqlApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMergedGraphqlApiResponse {
+    public func disassociateMergedGraphqlApi(_ input: DisassociateMergedGraphqlApiRequest, logger: Logger = .current) async throws -> DisassociateMergedGraphqlApiResponse {
         try await self.client.execute(
             operation: "DisassociateMergedGraphqlApi", 
             path: "/v1/sourceApis/{sourceApiIdentifier}/mergedApiAssociations/{associationId}", 
@@ -1127,7 +1127,7 @@ public struct AppSync: AWSService {
     public func disassociateMergedGraphqlApi(
         associationId: String,
         sourceApiIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMergedGraphqlApiResponse {
         let input = DisassociateMergedGraphqlApiRequest(
             associationId: associationId, 
@@ -1139,7 +1139,7 @@ public struct AppSync: AWSService {
     /// Deletes an association between a Merged API and source API using the Merged API's identifier and the association ID.
     @Sendable
     @inlinable
-    public func disassociateSourceGraphqlApi(_ input: DisassociateSourceGraphqlApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSourceGraphqlApiResponse {
+    public func disassociateSourceGraphqlApi(_ input: DisassociateSourceGraphqlApiRequest, logger: Logger = .current) async throws -> DisassociateSourceGraphqlApiResponse {
         try await self.client.execute(
             operation: "DisassociateSourceGraphqlApi", 
             path: "/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}", 
@@ -1159,7 +1159,7 @@ public struct AppSync: AWSService {
     public func disassociateSourceGraphqlApi(
         associationId: String,
         mergedApiIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSourceGraphqlApiResponse {
         let input = DisassociateSourceGraphqlApiRequest(
             associationId: associationId, 
@@ -1171,7 +1171,7 @@ public struct AppSync: AWSService {
     /// Evaluates the given code and returns the response. The code definition requirements depend on the specified runtime. For APPSYNC_JS runtimes, the code defines the request and response functions. The request function takes the incoming request after a GraphQL operation is parsed and converts it into a request configuration for the selected data source operation. The response function interprets responses from the data source and maps it to the shape of the GraphQL field output type.
     @Sendable
     @inlinable
-    public func evaluateCode(_ input: EvaluateCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EvaluateCodeResponse {
+    public func evaluateCode(_ input: EvaluateCodeRequest, logger: Logger = .current) async throws -> EvaluateCodeResponse {
         try await self.client.execute(
             operation: "EvaluateCode", 
             path: "/v1/dataplane-evaluatecode", 
@@ -1195,7 +1195,7 @@ public struct AppSync: AWSService {
         context: String,
         function: String? = nil,
         runtime: AppSyncRuntime,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EvaluateCodeResponse {
         let input = EvaluateCodeRequest(
             code: code, 
@@ -1209,7 +1209,7 @@ public struct AppSync: AWSService {
     /// Evaluates a given template and returns the response. The mapping template can be a request or response template. Request templates take the incoming request after a GraphQL operation is parsed and convert it into a request configuration for the selected data source operation. Response templates interpret responses from the data source and map it to the shape of the GraphQL field output type. Mapping templates are written in the Apache Velocity Template Language (VTL).
     @Sendable
     @inlinable
-    public func evaluateMappingTemplate(_ input: EvaluateMappingTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EvaluateMappingTemplateResponse {
+    public func evaluateMappingTemplate(_ input: EvaluateMappingTemplateRequest, logger: Logger = .current) async throws -> EvaluateMappingTemplateResponse {
         try await self.client.execute(
             operation: "EvaluateMappingTemplate", 
             path: "/v1/dataplane-evaluatetemplate", 
@@ -1229,7 +1229,7 @@ public struct AppSync: AWSService {
     public func evaluateMappingTemplate(
         context: String,
         template: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EvaluateMappingTemplateResponse {
         let input = EvaluateMappingTemplateRequest(
             context: context, 
@@ -1241,7 +1241,7 @@ public struct AppSync: AWSService {
     /// Flushes an ApiCache object.
     @Sendable
     @inlinable
-    public func flushApiCache(_ input: FlushApiCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FlushApiCacheResponse {
+    public func flushApiCache(_ input: FlushApiCacheRequest, logger: Logger = .current) async throws -> FlushApiCacheResponse {
         try await self.client.execute(
             operation: "FlushApiCache", 
             path: "/v1/apis/{apiId}/FlushCache", 
@@ -1259,7 +1259,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func flushApiCache(
         apiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FlushApiCacheResponse {
         let input = FlushApiCacheRequest(
             apiId: apiId
@@ -1270,7 +1270,7 @@ public struct AppSync: AWSService {
     /// Retrieves an Api object.
     @Sendable
     @inlinable
-    public func getApi(_ input: GetApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApiResponse {
+    public func getApi(_ input: GetApiRequest, logger: Logger = .current) async throws -> GetApiResponse {
         try await self.client.execute(
             operation: "GetApi", 
             path: "/v2/apis/{apiId}", 
@@ -1288,7 +1288,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func getApi(
         apiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApiResponse {
         let input = GetApiRequest(
             apiId: apiId
@@ -1299,7 +1299,7 @@ public struct AppSync: AWSService {
     /// Retrieves an ApiAssociation object.
     @Sendable
     @inlinable
-    public func getApiAssociation(_ input: GetApiAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApiAssociationResponse {
+    public func getApiAssociation(_ input: GetApiAssociationRequest, logger: Logger = .current) async throws -> GetApiAssociationResponse {
         try await self.client.execute(
             operation: "GetApiAssociation", 
             path: "/v1/domainnames/{domainName}/apiassociation", 
@@ -1317,7 +1317,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func getApiAssociation(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApiAssociationResponse {
         let input = GetApiAssociationRequest(
             domainName: domainName
@@ -1328,7 +1328,7 @@ public struct AppSync: AWSService {
     /// Retrieves an ApiCache object.
     @Sendable
     @inlinable
-    public func getApiCache(_ input: GetApiCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApiCacheResponse {
+    public func getApiCache(_ input: GetApiCacheRequest, logger: Logger = .current) async throws -> GetApiCacheResponse {
         try await self.client.execute(
             operation: "GetApiCache", 
             path: "/v1/apis/{apiId}/ApiCaches", 
@@ -1346,7 +1346,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func getApiCache(
         apiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApiCacheResponse {
         let input = GetApiCacheRequest(
             apiId: apiId
@@ -1357,7 +1357,7 @@ public struct AppSync: AWSService {
     /// Retrieves the channel namespace for a specified Api.
     @Sendable
     @inlinable
-    public func getChannelNamespace(_ input: GetChannelNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelNamespaceResponse {
+    public func getChannelNamespace(_ input: GetChannelNamespaceRequest, logger: Logger = .current) async throws -> GetChannelNamespaceResponse {
         try await self.client.execute(
             operation: "GetChannelNamespace", 
             path: "/v2/apis/{apiId}/channelNamespaces/{name}", 
@@ -1377,7 +1377,7 @@ public struct AppSync: AWSService {
     public func getChannelNamespace(
         apiId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelNamespaceResponse {
         let input = GetChannelNamespaceRequest(
             apiId: apiId, 
@@ -1389,7 +1389,7 @@ public struct AppSync: AWSService {
     /// Retrieves a DataSource object.
     @Sendable
     @inlinable
-    public func getDataSource(_ input: GetDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSourceResponse {
+    public func getDataSource(_ input: GetDataSourceRequest, logger: Logger = .current) async throws -> GetDataSourceResponse {
         try await self.client.execute(
             operation: "GetDataSource", 
             path: "/v1/apis/{apiId}/datasources/{name}", 
@@ -1409,7 +1409,7 @@ public struct AppSync: AWSService {
     public func getDataSource(
         apiId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSourceResponse {
         let input = GetDataSourceRequest(
             apiId: apiId, 
@@ -1421,7 +1421,7 @@ public struct AppSync: AWSService {
     /// Retrieves the record of an existing introspection. If the retrieval is successful, the result of the instrospection will also be returned. If the retrieval fails the operation, an error message will be returned instead.
     @Sendable
     @inlinable
-    public func getDataSourceIntrospection(_ input: GetDataSourceIntrospectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSourceIntrospectionResponse {
+    public func getDataSourceIntrospection(_ input: GetDataSourceIntrospectionRequest, logger: Logger = .current) async throws -> GetDataSourceIntrospectionResponse {
         try await self.client.execute(
             operation: "GetDataSourceIntrospection", 
             path: "/v1/datasources/introspections/{introspectionId}", 
@@ -1445,7 +1445,7 @@ public struct AppSync: AWSService {
         introspectionId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSourceIntrospectionResponse {
         let input = GetDataSourceIntrospectionRequest(
             includeModelsSDL: includeModelsSDL, 
@@ -1459,7 +1459,7 @@ public struct AppSync: AWSService {
     /// Retrieves a custom DomainName object.
     @Sendable
     @inlinable
-    public func getDomainName(_ input: GetDomainNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainNameResponse {
+    public func getDomainName(_ input: GetDomainNameRequest, logger: Logger = .current) async throws -> GetDomainNameResponse {
         try await self.client.execute(
             operation: "GetDomainName", 
             path: "/v1/domainnames/{domainName}", 
@@ -1477,7 +1477,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func getDomainName(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainNameResponse {
         let input = GetDomainNameRequest(
             domainName: domainName
@@ -1488,7 +1488,7 @@ public struct AppSync: AWSService {
     /// Get a Function.
     @Sendable
     @inlinable
-    public func getFunction(_ input: GetFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionResponse {
+    public func getFunction(_ input: GetFunctionRequest, logger: Logger = .current) async throws -> GetFunctionResponse {
         try await self.client.execute(
             operation: "GetFunction", 
             path: "/v1/apis/{apiId}/functions/{functionId}", 
@@ -1508,7 +1508,7 @@ public struct AppSync: AWSService {
     public func getFunction(
         apiId: String,
         functionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFunctionResponse {
         let input = GetFunctionRequest(
             apiId: apiId, 
@@ -1520,7 +1520,7 @@ public struct AppSync: AWSService {
     /// Retrieves a GraphqlApi object.
     @Sendable
     @inlinable
-    public func getGraphqlApi(_ input: GetGraphqlApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGraphqlApiResponse {
+    public func getGraphqlApi(_ input: GetGraphqlApiRequest, logger: Logger = .current) async throws -> GetGraphqlApiResponse {
         try await self.client.execute(
             operation: "GetGraphqlApi", 
             path: "/v1/apis/{apiId}", 
@@ -1538,7 +1538,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func getGraphqlApi(
         apiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGraphqlApiResponse {
         let input = GetGraphqlApiRequest(
             apiId: apiId
@@ -1549,7 +1549,7 @@ public struct AppSync: AWSService {
     /// Retrieves the list of environmental variable key-value pairs associated with an API by its ID value.
     @Sendable
     @inlinable
-    public func getGraphqlApiEnvironmentVariables(_ input: GetGraphqlApiEnvironmentVariablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGraphqlApiEnvironmentVariablesResponse {
+    public func getGraphqlApiEnvironmentVariables(_ input: GetGraphqlApiEnvironmentVariablesRequest, logger: Logger = .current) async throws -> GetGraphqlApiEnvironmentVariablesResponse {
         try await self.client.execute(
             operation: "GetGraphqlApiEnvironmentVariables", 
             path: "/v1/apis/{apiId}/environmentVariables", 
@@ -1567,7 +1567,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func getGraphqlApiEnvironmentVariables(
         apiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGraphqlApiEnvironmentVariablesResponse {
         let input = GetGraphqlApiEnvironmentVariablesRequest(
             apiId: apiId
@@ -1578,7 +1578,7 @@ public struct AppSync: AWSService {
     /// Retrieves the introspection schema for a GraphQL API.
     @Sendable
     @inlinable
-    public func getIntrospectionSchema(_ input: GetIntrospectionSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntrospectionSchemaResponse {
+    public func getIntrospectionSchema(_ input: GetIntrospectionSchemaRequest, logger: Logger = .current) async throws -> GetIntrospectionSchemaResponse {
         try await self.client.execute(
             operation: "GetIntrospectionSchema", 
             path: "/v1/apis/{apiId}/schema", 
@@ -1600,7 +1600,7 @@ public struct AppSync: AWSService {
         apiId: String,
         format: OutputType,
         includeDirectives: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntrospectionSchemaResponse {
         let input = GetIntrospectionSchemaRequest(
             apiId: apiId, 
@@ -1613,7 +1613,7 @@ public struct AppSync: AWSService {
     /// Retrieves a Resolver object.
     @Sendable
     @inlinable
-    public func getResolver(_ input: GetResolverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverResponse {
+    public func getResolver(_ input: GetResolverRequest, logger: Logger = .current) async throws -> GetResolverResponse {
         try await self.client.execute(
             operation: "GetResolver", 
             path: "/v1/apis/{apiId}/types/{typeName}/resolvers/{fieldName}", 
@@ -1635,7 +1635,7 @@ public struct AppSync: AWSService {
         apiId: String,
         fieldName: String,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverResponse {
         let input = GetResolverRequest(
             apiId: apiId, 
@@ -1648,7 +1648,7 @@ public struct AppSync: AWSService {
     /// Retrieves the current status of a schema creation operation.
     @Sendable
     @inlinable
-    public func getSchemaCreationStatus(_ input: GetSchemaCreationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaCreationStatusResponse {
+    public func getSchemaCreationStatus(_ input: GetSchemaCreationStatusRequest, logger: Logger = .current) async throws -> GetSchemaCreationStatusResponse {
         try await self.client.execute(
             operation: "GetSchemaCreationStatus", 
             path: "/v1/apis/{apiId}/schemacreation", 
@@ -1666,7 +1666,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func getSchemaCreationStatus(
         apiId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaCreationStatusResponse {
         let input = GetSchemaCreationStatusRequest(
             apiId: apiId
@@ -1677,7 +1677,7 @@ public struct AppSync: AWSService {
     /// Retrieves a SourceApiAssociation object.
     @Sendable
     @inlinable
-    public func getSourceApiAssociation(_ input: GetSourceApiAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSourceApiAssociationResponse {
+    public func getSourceApiAssociation(_ input: GetSourceApiAssociationRequest, logger: Logger = .current) async throws -> GetSourceApiAssociationResponse {
         try await self.client.execute(
             operation: "GetSourceApiAssociation", 
             path: "/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}", 
@@ -1697,7 +1697,7 @@ public struct AppSync: AWSService {
     public func getSourceApiAssociation(
         associationId: String,
         mergedApiIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSourceApiAssociationResponse {
         let input = GetSourceApiAssociationRequest(
             associationId: associationId, 
@@ -1709,7 +1709,7 @@ public struct AppSync: AWSService {
     /// Retrieves a Type object.
     @Sendable
     @inlinable
-    public func getType(_ input: GetTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTypeResponse {
+    public func getType(_ input: GetTypeRequest, logger: Logger = .current) async throws -> GetTypeResponse {
         try await self.client.execute(
             operation: "GetType", 
             path: "/v1/apis/{apiId}/types/{typeName}", 
@@ -1731,7 +1731,7 @@ public struct AppSync: AWSService {
         apiId: String,
         format: TypeDefinitionFormat,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTypeResponse {
         let input = GetTypeRequest(
             apiId: apiId, 
@@ -1744,7 +1744,7 @@ public struct AppSync: AWSService {
     /// Lists the API keys for a given API.  API keys are deleted automatically 60 days after they expire. However, they may still be included in the response until they have actually been deleted. You can safely call DeleteApiKey to manually delete a key before it's automatically deleted.
     @Sendable
     @inlinable
-    public func listApiKeys(_ input: ListApiKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApiKeysResponse {
+    public func listApiKeys(_ input: ListApiKeysRequest, logger: Logger = .current) async throws -> ListApiKeysResponse {
         try await self.client.execute(
             operation: "ListApiKeys", 
             path: "/v1/apis/{apiId}/apikeys", 
@@ -1766,7 +1766,7 @@ public struct AppSync: AWSService {
         apiId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApiKeysResponse {
         let input = ListApiKeysRequest(
             apiId: apiId, 
@@ -1779,7 +1779,7 @@ public struct AppSync: AWSService {
     /// Lists the APIs in your AppSync account.  ListApis returns only the high level API details. For more detailed information about an API, use GetApi.
     @Sendable
     @inlinable
-    public func listApis(_ input: ListApisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApisResponse {
+    public func listApis(_ input: ListApisRequest, logger: Logger = .current) async throws -> ListApisResponse {
         try await self.client.execute(
             operation: "ListApis", 
             path: "/v2/apis", 
@@ -1799,7 +1799,7 @@ public struct AppSync: AWSService {
     public func listApis(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApisResponse {
         let input = ListApisRequest(
             maxResults: maxResults, 
@@ -1811,7 +1811,7 @@ public struct AppSync: AWSService {
     /// Lists the channel namespaces for a specified Api.  ListChannelNamespaces returns only high level details for the channel namespace. To retrieve code handlers, use GetChannelNamespace.
     @Sendable
     @inlinable
-    public func listChannelNamespaces(_ input: ListChannelNamespacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelNamespacesResponse {
+    public func listChannelNamespaces(_ input: ListChannelNamespacesRequest, logger: Logger = .current) async throws -> ListChannelNamespacesResponse {
         try await self.client.execute(
             operation: "ListChannelNamespaces", 
             path: "/v2/apis/{apiId}/channelNamespaces", 
@@ -1833,7 +1833,7 @@ public struct AppSync: AWSService {
         apiId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelNamespacesResponse {
         let input = ListChannelNamespacesRequest(
             apiId: apiId, 
@@ -1846,7 +1846,7 @@ public struct AppSync: AWSService {
     /// Lists the data sources for a given API.
     @Sendable
     @inlinable
-    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourcesResponse {
+    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = .current) async throws -> ListDataSourcesResponse {
         try await self.client.execute(
             operation: "ListDataSources", 
             path: "/v1/apis/{apiId}/datasources", 
@@ -1868,7 +1868,7 @@ public struct AppSync: AWSService {
         apiId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourcesResponse {
         let input = ListDataSourcesRequest(
             apiId: apiId, 
@@ -1881,7 +1881,7 @@ public struct AppSync: AWSService {
     /// Lists multiple custom domain names.
     @Sendable
     @inlinable
-    public func listDomainNames(_ input: ListDomainNamesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainNamesResponse {
+    public func listDomainNames(_ input: ListDomainNamesRequest, logger: Logger = .current) async throws -> ListDomainNamesResponse {
         try await self.client.execute(
             operation: "ListDomainNames", 
             path: "/v1/domainnames", 
@@ -1901,7 +1901,7 @@ public struct AppSync: AWSService {
     public func listDomainNames(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainNamesResponse {
         let input = ListDomainNamesRequest(
             maxResults: maxResults, 
@@ -1913,7 +1913,7 @@ public struct AppSync: AWSService {
     /// List multiple functions.
     @Sendable
     @inlinable
-    public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFunctionsResponse {
+    public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = .current) async throws -> ListFunctionsResponse {
         try await self.client.execute(
             operation: "ListFunctions", 
             path: "/v1/apis/{apiId}/functions", 
@@ -1935,7 +1935,7 @@ public struct AppSync: AWSService {
         apiId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFunctionsResponse {
         let input = ListFunctionsRequest(
             apiId: apiId, 
@@ -1948,7 +1948,7 @@ public struct AppSync: AWSService {
     /// Lists your GraphQL APIs.
     @Sendable
     @inlinable
-    public func listGraphqlApis(_ input: ListGraphqlApisRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGraphqlApisResponse {
+    public func listGraphqlApis(_ input: ListGraphqlApisRequest, logger: Logger = .current) async throws -> ListGraphqlApisResponse {
         try await self.client.execute(
             operation: "ListGraphqlApis", 
             path: "/v1/apis", 
@@ -1972,7 +1972,7 @@ public struct AppSync: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGraphqlApisResponse {
         let input = ListGraphqlApisRequest(
             apiType: apiType, 
@@ -1986,7 +1986,7 @@ public struct AppSync: AWSService {
     /// Lists the resolvers for a given API and type.
     @Sendable
     @inlinable
-    public func listResolvers(_ input: ListResolversRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolversResponse {
+    public func listResolvers(_ input: ListResolversRequest, logger: Logger = .current) async throws -> ListResolversResponse {
         try await self.client.execute(
             operation: "ListResolvers", 
             path: "/v1/apis/{apiId}/types/{typeName}/resolvers", 
@@ -2010,7 +2010,7 @@ public struct AppSync: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolversResponse {
         let input = ListResolversRequest(
             apiId: apiId, 
@@ -2024,7 +2024,7 @@ public struct AppSync: AWSService {
     /// List the resolvers that are associated with a specific function.
     @Sendable
     @inlinable
-    public func listResolversByFunction(_ input: ListResolversByFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolversByFunctionResponse {
+    public func listResolversByFunction(_ input: ListResolversByFunctionRequest, logger: Logger = .current) async throws -> ListResolversByFunctionResponse {
         try await self.client.execute(
             operation: "ListResolversByFunction", 
             path: "/v1/apis/{apiId}/functions/{functionId}/resolvers", 
@@ -2048,7 +2048,7 @@ public struct AppSync: AWSService {
         functionId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolversByFunctionResponse {
         let input = ListResolversByFunctionRequest(
             apiId: apiId, 
@@ -2062,7 +2062,7 @@ public struct AppSync: AWSService {
     /// Lists the SourceApiAssociationSummary data.
     @Sendable
     @inlinable
-    public func listSourceApiAssociations(_ input: ListSourceApiAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSourceApiAssociationsResponse {
+    public func listSourceApiAssociations(_ input: ListSourceApiAssociationsRequest, logger: Logger = .current) async throws -> ListSourceApiAssociationsResponse {
         try await self.client.execute(
             operation: "ListSourceApiAssociations", 
             path: "/v1/apis/{apiId}/sourceApiAssociations", 
@@ -2084,7 +2084,7 @@ public struct AppSync: AWSService {
         apiId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSourceApiAssociationsResponse {
         let input = ListSourceApiAssociationsRequest(
             apiId: apiId, 
@@ -2097,7 +2097,7 @@ public struct AppSync: AWSService {
     /// Lists the tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -2115,7 +2115,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2126,7 +2126,7 @@ public struct AppSync: AWSService {
     /// Lists the types for a given API.
     @Sendable
     @inlinable
-    public func listTypes(_ input: ListTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTypesResponse {
+    public func listTypes(_ input: ListTypesRequest, logger: Logger = .current) async throws -> ListTypesResponse {
         try await self.client.execute(
             operation: "ListTypes", 
             path: "/v1/apis/{apiId}/types", 
@@ -2150,7 +2150,7 @@ public struct AppSync: AWSService {
         format: TypeDefinitionFormat,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTypesResponse {
         let input = ListTypesRequest(
             apiId: apiId, 
@@ -2164,7 +2164,7 @@ public struct AppSync: AWSService {
     /// Lists Type objects by the source API association ID.
     @Sendable
     @inlinable
-    public func listTypesByAssociation(_ input: ListTypesByAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTypesByAssociationResponse {
+    public func listTypesByAssociation(_ input: ListTypesByAssociationRequest, logger: Logger = .current) async throws -> ListTypesByAssociationResponse {
         try await self.client.execute(
             operation: "ListTypesByAssociation", 
             path: "/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}/types", 
@@ -2190,7 +2190,7 @@ public struct AppSync: AWSService {
         maxResults: Int? = nil,
         mergedApiIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTypesByAssociationResponse {
         let input = ListTypesByAssociationRequest(
             associationId: associationId, 
@@ -2205,7 +2205,7 @@ public struct AppSync: AWSService {
     /// Creates a list of environmental variables in an API by its ID value.  When creating an environmental variable, it must follow the constraints below:   Both JavaScript and VTL templates support environmental variables.   Environmental variables are not evaluated before function invocation.   Environmental variables only support string values.   Any defined value in an environmental variable is considered a string literal and not expanded.   Variable evaluations should ideally be performed in the function code.   When creating an environmental variable key-value pair, it must follow the additional constraints below:   Keys must begin with a letter.   Keys must be at least two characters long.   Keys can only contain letters, numbers, and the underscore character (_).   Values can be up to 512 characters long.   You can configure up to 50 key-value pairs in a GraphQL API.   You can create a list of environmental variables by adding it to the environmentVariables payload as a list in the format {"key1":"value1","key2":"value2", …}. Note that each call of the PutGraphqlApiEnvironmentVariables action will result in the overwriting of the existing environmental variable list of that API. This means the existing environmental variables will be lost. To avoid this, you must include all existing and new environmental variables in the list each time you call this action.
     @Sendable
     @inlinable
-    public func putGraphqlApiEnvironmentVariables(_ input: PutGraphqlApiEnvironmentVariablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutGraphqlApiEnvironmentVariablesResponse {
+    public func putGraphqlApiEnvironmentVariables(_ input: PutGraphqlApiEnvironmentVariablesRequest, logger: Logger = .current) async throws -> PutGraphqlApiEnvironmentVariablesResponse {
         try await self.client.execute(
             operation: "PutGraphqlApiEnvironmentVariables", 
             path: "/v1/apis/{apiId}/environmentVariables", 
@@ -2225,7 +2225,7 @@ public struct AppSync: AWSService {
     public func putGraphqlApiEnvironmentVariables(
         apiId: String,
         environmentVariables: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutGraphqlApiEnvironmentVariablesResponse {
         let input = PutGraphqlApiEnvironmentVariablesRequest(
             apiId: apiId, 
@@ -2237,7 +2237,7 @@ public struct AppSync: AWSService {
     /// Creates a new introspection. Returns the introspectionId of the new introspection after its creation.
     @Sendable
     @inlinable
-    public func startDataSourceIntrospection(_ input: StartDataSourceIntrospectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataSourceIntrospectionResponse {
+    public func startDataSourceIntrospection(_ input: StartDataSourceIntrospectionRequest, logger: Logger = .current) async throws -> StartDataSourceIntrospectionResponse {
         try await self.client.execute(
             operation: "StartDataSourceIntrospection", 
             path: "/v1/datasources/introspections", 
@@ -2255,7 +2255,7 @@ public struct AppSync: AWSService {
     @inlinable
     public func startDataSourceIntrospection(
         rdsDataApiConfig: RdsDataApiConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataSourceIntrospectionResponse {
         let input = StartDataSourceIntrospectionRequest(
             rdsDataApiConfig: rdsDataApiConfig
@@ -2266,7 +2266,7 @@ public struct AppSync: AWSService {
     /// Adds a new schema to your GraphQL API. This operation is asynchronous. Use  to determine when it has completed.
     @Sendable
     @inlinable
-    public func startSchemaCreation(_ input: StartSchemaCreationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSchemaCreationResponse {
+    public func startSchemaCreation(_ input: StartSchemaCreationRequest, logger: Logger = .current) async throws -> StartSchemaCreationResponse {
         try await self.client.execute(
             operation: "StartSchemaCreation", 
             path: "/v1/apis/{apiId}/schemacreation", 
@@ -2286,7 +2286,7 @@ public struct AppSync: AWSService {
     public func startSchemaCreation(
         apiId: String,
         definition: AWSBase64Data,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSchemaCreationResponse {
         let input = StartSchemaCreationRequest(
             apiId: apiId, 
@@ -2298,7 +2298,7 @@ public struct AppSync: AWSService {
     /// Initiates a merge operation. Returns a status that shows the result of the merge operation.
     @Sendable
     @inlinable
-    public func startSchemaMerge(_ input: StartSchemaMergeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSchemaMergeResponse {
+    public func startSchemaMerge(_ input: StartSchemaMergeRequest, logger: Logger = .current) async throws -> StartSchemaMergeResponse {
         try await self.client.execute(
             operation: "StartSchemaMerge", 
             path: "/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}/merge", 
@@ -2318,7 +2318,7 @@ public struct AppSync: AWSService {
     public func startSchemaMerge(
         associationId: String,
         mergedApiIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSchemaMergeResponse {
         let input = StartSchemaMergeRequest(
             associationId: associationId, 
@@ -2330,7 +2330,7 @@ public struct AppSync: AWSService {
     /// Tags a resource with user-supplied tags.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -2350,7 +2350,7 @@ public struct AppSync: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2362,7 +2362,7 @@ public struct AppSync: AWSService {
     /// Untags a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/tags/{resourceArn}", 
@@ -2382,7 +2382,7 @@ public struct AppSync: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2394,7 +2394,7 @@ public struct AppSync: AWSService {
     /// Updates an Api.
     @Sendable
     @inlinable
-    public func updateApi(_ input: UpdateApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApiResponse {
+    public func updateApi(_ input: UpdateApiRequest, logger: Logger = .current) async throws -> UpdateApiResponse {
         try await self.client.execute(
             operation: "UpdateApi", 
             path: "/v2/apis/{apiId}", 
@@ -2418,7 +2418,7 @@ public struct AppSync: AWSService {
         eventConfig: EventConfig,
         name: String,
         ownerContact: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApiResponse {
         let input = UpdateApiRequest(
             apiId: apiId, 
@@ -2432,7 +2432,7 @@ public struct AppSync: AWSService {
     /// Updates the cache for the GraphQL API.
     @Sendable
     @inlinable
-    public func updateApiCache(_ input: UpdateApiCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApiCacheResponse {
+    public func updateApiCache(_ input: UpdateApiCacheRequest, logger: Logger = .current) async throws -> UpdateApiCacheResponse {
         try await self.client.execute(
             operation: "UpdateApiCache", 
             path: "/v1/apis/{apiId}/ApiCaches/update", 
@@ -2458,7 +2458,7 @@ public struct AppSync: AWSService {
         healthMetricsConfig: CacheHealthMetricsConfig? = nil,
         ttl: Int64 = 0,
         type: ApiCacheType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApiCacheResponse {
         let input = UpdateApiCacheRequest(
             apiCachingBehavior: apiCachingBehavior, 
@@ -2473,7 +2473,7 @@ public struct AppSync: AWSService {
     /// Updates an API key. You can update the key as long as it's not deleted.
     @Sendable
     @inlinable
-    public func updateApiKey(_ input: UpdateApiKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApiKeyResponse {
+    public func updateApiKey(_ input: UpdateApiKeyRequest, logger: Logger = .current) async throws -> UpdateApiKeyResponse {
         try await self.client.execute(
             operation: "UpdateApiKey", 
             path: "/v1/apis/{apiId}/apikeys/{id}", 
@@ -2497,7 +2497,7 @@ public struct AppSync: AWSService {
         description: String? = nil,
         expires: Int64? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApiKeyResponse {
         let input = UpdateApiKeyRequest(
             apiId: apiId, 
@@ -2511,7 +2511,7 @@ public struct AppSync: AWSService {
     /// Updates a ChannelNamespace associated with an Api.
     @Sendable
     @inlinable
-    public func updateChannelNamespace(_ input: UpdateChannelNamespaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelNamespaceResponse {
+    public func updateChannelNamespace(_ input: UpdateChannelNamespaceRequest, logger: Logger = .current) async throws -> UpdateChannelNamespaceResponse {
         try await self.client.execute(
             operation: "UpdateChannelNamespace", 
             path: "/v2/apis/{apiId}/channelNamespaces/{name}", 
@@ -2539,7 +2539,7 @@ public struct AppSync: AWSService {
         name: String,
         publishAuthModes: [AuthMode]? = nil,
         subscribeAuthModes: [AuthMode]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelNamespaceResponse {
         let input = UpdateChannelNamespaceRequest(
             apiId: apiId, 
@@ -2555,7 +2555,7 @@ public struct AppSync: AWSService {
     /// Updates a DataSource object.
     @Sendable
     @inlinable
-    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSourceResponse {
+    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = .current) async throws -> UpdateDataSourceResponse {
         try await self.client.execute(
             operation: "UpdateDataSource", 
             path: "/v1/apis/{apiId}/datasources/{name}", 
@@ -2597,7 +2597,7 @@ public struct AppSync: AWSService {
         relationalDatabaseConfig: RelationalDatabaseDataSourceConfig? = nil,
         serviceRoleArn: String? = nil,
         type: DataSourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSourceResponse {
         let input = UpdateDataSourceRequest(
             apiId: apiId, 
@@ -2620,7 +2620,7 @@ public struct AppSync: AWSService {
     /// Updates a custom DomainName object.
     @Sendable
     @inlinable
-    public func updateDomainName(_ input: UpdateDomainNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainNameResponse {
+    public func updateDomainName(_ input: UpdateDomainNameRequest, logger: Logger = .current) async throws -> UpdateDomainNameResponse {
         try await self.client.execute(
             operation: "UpdateDomainName", 
             path: "/v1/domainnames/{domainName}", 
@@ -2640,7 +2640,7 @@ public struct AppSync: AWSService {
     public func updateDomainName(
         description: String? = nil,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainNameResponse {
         let input = UpdateDomainNameRequest(
             description: description, 
@@ -2652,7 +2652,7 @@ public struct AppSync: AWSService {
     /// Updates a Function object.
     @Sendable
     @inlinable
-    public func updateFunction(_ input: UpdateFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFunctionResponse {
+    public func updateFunction(_ input: UpdateFunctionRequest, logger: Logger = .current) async throws -> UpdateFunctionResponse {
         try await self.client.execute(
             operation: "UpdateFunction", 
             path: "/v1/apis/{apiId}/functions/{functionId}", 
@@ -2692,7 +2692,7 @@ public struct AppSync: AWSService {
         responseMappingTemplate: String? = nil,
         runtime: AppSyncRuntime? = nil,
         syncConfig: SyncConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFunctionResponse {
         let input = UpdateFunctionRequest(
             apiId: apiId, 
@@ -2714,7 +2714,7 @@ public struct AppSync: AWSService {
     /// Updates a GraphqlApi object.
     @Sendable
     @inlinable
-    public func updateGraphqlApi(_ input: UpdateGraphqlApiRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGraphqlApiResponse {
+    public func updateGraphqlApi(_ input: UpdateGraphqlApiRequest, logger: Logger = .current) async throws -> UpdateGraphqlApiResponse {
         try await self.client.execute(
             operation: "UpdateGraphqlApi", 
             path: "/v1/apis/{apiId}", 
@@ -2760,7 +2760,7 @@ public struct AppSync: AWSService {
         resolverCountLimit: Int? = nil,
         userPoolConfig: UserPoolConfig? = nil,
         xrayEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGraphqlApiResponse {
         let input = UpdateGraphqlApiRequest(
             additionalAuthenticationProviders: additionalAuthenticationProviders, 
@@ -2785,7 +2785,7 @@ public struct AppSync: AWSService {
     /// Updates a Resolver object.
     @Sendable
     @inlinable
-    public func updateResolver(_ input: UpdateResolverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResolverResponse {
+    public func updateResolver(_ input: UpdateResolverRequest, logger: Logger = .current) async throws -> UpdateResolverResponse {
         try await self.client.execute(
             operation: "UpdateResolver", 
             path: "/v1/apis/{apiId}/types/{typeName}/resolvers/{fieldName}", 
@@ -2829,7 +2829,7 @@ public struct AppSync: AWSService {
         runtime: AppSyncRuntime? = nil,
         syncConfig: SyncConfig? = nil,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResolverResponse {
         let input = UpdateResolverRequest(
             apiId: apiId, 
@@ -2853,7 +2853,7 @@ public struct AppSync: AWSService {
     /// Updates some of the configuration choices of a particular source API association.
     @Sendable
     @inlinable
-    public func updateSourceApiAssociation(_ input: UpdateSourceApiAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSourceApiAssociationResponse {
+    public func updateSourceApiAssociation(_ input: UpdateSourceApiAssociationRequest, logger: Logger = .current) async throws -> UpdateSourceApiAssociationResponse {
         try await self.client.execute(
             operation: "UpdateSourceApiAssociation", 
             path: "/v1/mergedApis/{mergedApiIdentifier}/sourceApiAssociations/{associationId}", 
@@ -2877,7 +2877,7 @@ public struct AppSync: AWSService {
         description: String? = nil,
         mergedApiIdentifier: String,
         sourceApiAssociationConfig: SourceApiAssociationConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSourceApiAssociationResponse {
         let input = UpdateSourceApiAssociationRequest(
             associationId: associationId, 
@@ -2891,7 +2891,7 @@ public struct AppSync: AWSService {
     /// Updates a Type object.
     @Sendable
     @inlinable
-    public func updateType(_ input: UpdateTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTypeResponse {
+    public func updateType(_ input: UpdateTypeRequest, logger: Logger = .current) async throws -> UpdateTypeResponse {
         try await self.client.execute(
             operation: "UpdateType", 
             path: "/v1/apis/{apiId}/types/{typeName}", 
@@ -2915,7 +2915,7 @@ public struct AppSync: AWSService {
         definition: String? = nil,
         format: TypeDefinitionFormat,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTypeResponse {
         let input = UpdateTypeRequest(
             apiId: apiId, 
@@ -2948,7 +2948,7 @@ extension AppSync {
     @inlinable
     public func listApiKeysPaginator(
         _ input: ListApiKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApiKeysRequest, ListApiKeysResponse> {
         return .init(
             input: input,
@@ -2968,7 +2968,7 @@ extension AppSync {
     public func listApiKeysPaginator(
         apiId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApiKeysRequest, ListApiKeysResponse> {
         let input = ListApiKeysRequest(
             apiId: apiId, 
@@ -2985,7 +2985,7 @@ extension AppSync {
     @inlinable
     public func listApisPaginator(
         _ input: ListApisRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApisRequest, ListApisResponse> {
         return .init(
             input: input,
@@ -3003,7 +3003,7 @@ extension AppSync {
     @inlinable
     public func listApisPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApisRequest, ListApisResponse> {
         let input = ListApisRequest(
             maxResults: maxResults
@@ -3019,7 +3019,7 @@ extension AppSync {
     @inlinable
     public func listChannelNamespacesPaginator(
         _ input: ListChannelNamespacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelNamespacesRequest, ListChannelNamespacesResponse> {
         return .init(
             input: input,
@@ -3039,7 +3039,7 @@ extension AppSync {
     public func listChannelNamespacesPaginator(
         apiId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelNamespacesRequest, ListChannelNamespacesResponse> {
         let input = ListChannelNamespacesRequest(
             apiId: apiId, 
@@ -3056,7 +3056,7 @@ extension AppSync {
     @inlinable
     public func listDataSourcesPaginator(
         _ input: ListDataSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         return .init(
             input: input,
@@ -3076,7 +3076,7 @@ extension AppSync {
     public func listDataSourcesPaginator(
         apiId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         let input = ListDataSourcesRequest(
             apiId: apiId, 
@@ -3093,7 +3093,7 @@ extension AppSync {
     @inlinable
     public func listDomainNamesPaginator(
         _ input: ListDomainNamesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainNamesRequest, ListDomainNamesResponse> {
         return .init(
             input: input,
@@ -3111,7 +3111,7 @@ extension AppSync {
     @inlinable
     public func listDomainNamesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainNamesRequest, ListDomainNamesResponse> {
         let input = ListDomainNamesRequest(
             maxResults: maxResults
@@ -3127,7 +3127,7 @@ extension AppSync {
     @inlinable
     public func listFunctionsPaginator(
         _ input: ListFunctionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFunctionsRequest, ListFunctionsResponse> {
         return .init(
             input: input,
@@ -3147,7 +3147,7 @@ extension AppSync {
     public func listFunctionsPaginator(
         apiId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFunctionsRequest, ListFunctionsResponse> {
         let input = ListFunctionsRequest(
             apiId: apiId, 
@@ -3164,7 +3164,7 @@ extension AppSync {
     @inlinable
     public func listGraphqlApisPaginator(
         _ input: ListGraphqlApisRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGraphqlApisRequest, ListGraphqlApisResponse> {
         return .init(
             input: input,
@@ -3186,7 +3186,7 @@ extension AppSync {
         apiType: GraphQLApiType? = nil,
         maxResults: Int? = nil,
         owner: Ownership? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGraphqlApisRequest, ListGraphqlApisResponse> {
         let input = ListGraphqlApisRequest(
             apiType: apiType, 
@@ -3204,7 +3204,7 @@ extension AppSync {
     @inlinable
     public func listResolversPaginator(
         _ input: ListResolversRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolversRequest, ListResolversResponse> {
         return .init(
             input: input,
@@ -3226,7 +3226,7 @@ extension AppSync {
         apiId: String,
         maxResults: Int? = nil,
         typeName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolversRequest, ListResolversResponse> {
         let input = ListResolversRequest(
             apiId: apiId, 
@@ -3244,7 +3244,7 @@ extension AppSync {
     @inlinable
     public func listResolversByFunctionPaginator(
         _ input: ListResolversByFunctionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolversByFunctionRequest, ListResolversByFunctionResponse> {
         return .init(
             input: input,
@@ -3266,7 +3266,7 @@ extension AppSync {
         apiId: String,
         functionId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolversByFunctionRequest, ListResolversByFunctionResponse> {
         let input = ListResolversByFunctionRequest(
             apiId: apiId, 
@@ -3284,7 +3284,7 @@ extension AppSync {
     @inlinable
     public func listSourceApiAssociationsPaginator(
         _ input: ListSourceApiAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSourceApiAssociationsRequest, ListSourceApiAssociationsResponse> {
         return .init(
             input: input,
@@ -3304,7 +3304,7 @@ extension AppSync {
     public func listSourceApiAssociationsPaginator(
         apiId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSourceApiAssociationsRequest, ListSourceApiAssociationsResponse> {
         let input = ListSourceApiAssociationsRequest(
             apiId: apiId, 
@@ -3321,7 +3321,7 @@ extension AppSync {
     @inlinable
     public func listTypesPaginator(
         _ input: ListTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTypesRequest, ListTypesResponse> {
         return .init(
             input: input,
@@ -3343,7 +3343,7 @@ extension AppSync {
         apiId: String,
         format: TypeDefinitionFormat,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTypesRequest, ListTypesResponse> {
         let input = ListTypesRequest(
             apiId: apiId, 
@@ -3361,7 +3361,7 @@ extension AppSync {
     @inlinable
     public func listTypesByAssociationPaginator(
         _ input: ListTypesByAssociationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTypesByAssociationRequest, ListTypesByAssociationResponse> {
         return .init(
             input: input,
@@ -3385,7 +3385,7 @@ extension AppSync {
         format: TypeDefinitionFormat,
         maxResults: Int? = nil,
         mergedApiIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTypesByAssociationRequest, ListTypesByAssociationResponse> {
         let input = ListTypesByAssociationRequest(
             associationId: associationId, 

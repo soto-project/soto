@@ -121,7 +121,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     /// Associates one or more member accounts with your organization's management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it.  Only the management account or a delegated administrator can perform this action.
     @Sendable
     @inlinable
-    public func associateAccounts(_ input: AssociateAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAccountsResponse {
+    public func associateAccounts(_ input: AssociateAccountsRequest, logger: Logger = .current) async throws -> AssociateAccountsResponse {
         try await self.client.execute(
             operation: "AssociateAccounts", 
             path: "/", 
@@ -141,7 +141,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     public func associateAccounts(
         accountIds: [String],
         clientToken: String? = AssociateAccountsRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAccountsResponse {
         let input = AssociateAccountsRequest(
             accountIds: accountIds, 
@@ -153,7 +153,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Creates a new automation rule to apply recommended actions to resources based on specified criteria.
     @Sendable
     @inlinable
-    public func createAutomationRule(_ input: CreateAutomationRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutomationRuleResponse {
+    public func createAutomationRule(_ input: CreateAutomationRuleRequest, logger: Logger = .current) async throws -> CreateAutomationRuleResponse {
         try await self.client.execute(
             operation: "CreateAutomationRule", 
             path: "/", 
@@ -191,7 +191,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         schedule: Schedule,
         status: RuleStatus,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutomationRuleResponse {
         let input = CreateAutomationRuleRequest(
             clientToken: clientToken, 
@@ -212,7 +212,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Deletes an existing automation rule.
     @Sendable
     @inlinable
-    public func deleteAutomationRule(_ input: DeleteAutomationRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutomationRuleResponse {
+    public func deleteAutomationRule(_ input: DeleteAutomationRuleRequest, logger: Logger = .current) async throws -> DeleteAutomationRuleResponse {
         try await self.client.execute(
             operation: "DeleteAutomationRule", 
             path: "/", 
@@ -234,7 +234,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         clientToken: String? = DeleteAutomationRuleRequest.idempotencyToken(),
         ruleArn: String,
         ruleRevision: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutomationRuleResponse {
         let input = DeleteAutomationRuleRequest(
             clientToken: clientToken, 
@@ -247,7 +247,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) cannot create Automation rules for that account.   Only the management account or a delegated administrator can perform this action.
     @Sendable
     @inlinable
-    public func disassociateAccounts(_ input: DisassociateAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAccountsResponse {
+    public func disassociateAccounts(_ input: DisassociateAccountsRequest, logger: Logger = .current) async throws -> DisassociateAccountsResponse {
         try await self.client.execute(
             operation: "DisassociateAccounts", 
             path: "/", 
@@ -267,7 +267,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     public func disassociateAccounts(
         accountIds: [String],
         clientToken: String? = DisassociateAccountsRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAccountsResponse {
         let input = DisassociateAccountsRequest(
             accountIds: accountIds, 
@@ -279,7 +279,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Retrieves details about a specific automation event.
     @Sendable
     @inlinable
-    public func getAutomationEvent(_ input: GetAutomationEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomationEventResponse {
+    public func getAutomationEvent(_ input: GetAutomationEventRequest, logger: Logger = .current) async throws -> GetAutomationEventResponse {
         try await self.client.execute(
             operation: "GetAutomationEvent", 
             path: "/", 
@@ -297,7 +297,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     @inlinable
     public func getAutomationEvent(
         eventId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomationEventResponse {
         let input = GetAutomationEventRequest(
             eventId: eventId
@@ -308,7 +308,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Retrieves details about a specific automation rule.
     @Sendable
     @inlinable
-    public func getAutomationRule(_ input: GetAutomationRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutomationRuleResponse {
+    public func getAutomationRule(_ input: GetAutomationRuleRequest, logger: Logger = .current) async throws -> GetAutomationRuleResponse {
         try await self.client.execute(
             operation: "GetAutomationRule", 
             path: "/", 
@@ -326,7 +326,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     @inlinable
     public func getAutomationRule(
         ruleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutomationRuleResponse {
         let input = GetAutomationRuleRequest(
             ruleArn: ruleArn
@@ -337,7 +337,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Retrieves the current enrollment configuration for Compute Optimizer Automation.
     @Sendable
     @inlinable
-    public func getEnrollmentConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnrollmentConfigurationResponse {
+    public func getEnrollmentConfiguration(logger: Logger = .current) async throws -> GetEnrollmentConfigurationResponse {
         try await self.client.execute(
             operation: "GetEnrollmentConfiguration", 
             path: "/", 
@@ -350,7 +350,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Lists the accounts in your organization that are enrolled in Compute Optimizer and whether they have enabled Automation.   Only the management account or a delegated administrator can perform this action.
     @Sendable
     @inlinable
-    public func listAccounts(_ input: ListAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountsResponse {
+    public func listAccounts(_ input: ListAccountsRequest, logger: Logger = .current) async throws -> ListAccountsResponse {
         try await self.client.execute(
             operation: "ListAccounts", 
             path: "/", 
@@ -370,7 +370,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     public func listAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountsResponse {
         let input = ListAccountsRequest(
             maxResults: maxResults, 
@@ -382,7 +382,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     /// Lists the steps for a specific automation event. You can only list steps for events created within the past year.
     @Sendable
     @inlinable
-    public func listAutomationEventSteps(_ input: ListAutomationEventStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomationEventStepsResponse {
+    public func listAutomationEventSteps(_ input: ListAutomationEventStepsRequest, logger: Logger = .current) async throws -> ListAutomationEventStepsResponse {
         try await self.client.execute(
             operation: "ListAutomationEventSteps", 
             path: "/", 
@@ -404,7 +404,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         eventId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomationEventStepsResponse {
         let input = ListAutomationEventStepsRequest(
             eventId: eventId, 
@@ -417,7 +417,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     /// Provides a summary of automation events based on specified filters. Only events created within the past year will be included in the summary.
     @Sendable
     @inlinable
-    public func listAutomationEventSummaries(_ input: ListAutomationEventSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomationEventSummariesResponse {
+    public func listAutomationEventSummaries(_ input: ListAutomationEventSummariesRequest, logger: Logger = .current) async throws -> ListAutomationEventSummariesResponse {
         try await self.client.execute(
             operation: "ListAutomationEventSummaries", 
             path: "/", 
@@ -443,7 +443,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startDateInclusive: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomationEventSummariesResponse {
         let input = ListAutomationEventSummariesRequest(
             endDateExclusive: endDateExclusive, 
@@ -458,7 +458,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     /// Lists automation events based on specified filters. You can retrieve events that were created within the past year.
     @Sendable
     @inlinable
-    public func listAutomationEvents(_ input: ListAutomationEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomationEventsResponse {
+    public func listAutomationEvents(_ input: ListAutomationEventsRequest, logger: Logger = .current) async throws -> ListAutomationEventsResponse {
         try await self.client.execute(
             operation: "ListAutomationEvents", 
             path: "/", 
@@ -484,7 +484,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTimeInclusive: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomationEventsResponse {
         let input = ListAutomationEventsRequest(
             endTimeExclusive: endTimeExclusive, 
@@ -499,7 +499,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     /// Returns a preview of the recommended actions that match your Automation rule's configuration and criteria.
     @Sendable
     @inlinable
-    public func listAutomationRulePreview(_ input: ListAutomationRulePreviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomationRulePreviewResponse {
+    public func listAutomationRulePreview(_ input: ListAutomationRulePreviewRequest, logger: Logger = .current) async throws -> ListAutomationRulePreviewResponse {
         try await self.client.execute(
             operation: "ListAutomationRulePreview", 
             path: "/", 
@@ -527,7 +527,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         organizationScope: OrganizationScope? = nil,
         recommendedActionTypes: [RecommendedActionType],
         ruleType: RuleType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomationRulePreviewResponse {
         let input = ListAutomationRulePreviewRequest(
             criteria: criteria, 
@@ -543,7 +543,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     /// Returns a summary of the recommended actions that match your rule preview configuration and criteria.
     @Sendable
     @inlinable
-    public func listAutomationRulePreviewSummaries(_ input: ListAutomationRulePreviewSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomationRulePreviewSummariesResponse {
+    public func listAutomationRulePreviewSummaries(_ input: ListAutomationRulePreviewSummariesRequest, logger: Logger = .current) async throws -> ListAutomationRulePreviewSummariesResponse {
         try await self.client.execute(
             operation: "ListAutomationRulePreviewSummaries", 
             path: "/", 
@@ -571,7 +571,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         organizationScope: OrganizationScope? = nil,
         recommendedActionTypes: [RecommendedActionType],
         ruleType: RuleType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomationRulePreviewSummariesResponse {
         let input = ListAutomationRulePreviewSummariesRequest(
             criteria: criteria, 
@@ -587,7 +587,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Lists the automation rules that match specified filters.
     @Sendable
     @inlinable
-    public func listAutomationRules(_ input: ListAutomationRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutomationRulesResponse {
+    public func listAutomationRules(_ input: ListAutomationRulesRequest, logger: Logger = .current) async throws -> ListAutomationRulesResponse {
         try await self.client.execute(
             operation: "ListAutomationRules", 
             path: "/", 
@@ -609,7 +609,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutomationRulesResponse {
         let input = ListAutomationRulesRequest(
             filters: filters, 
@@ -622,7 +622,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Provides a summary of recommended actions based on specified filters.   Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using AssociateAccounts.
     @Sendable
     @inlinable
-    public func listRecommendedActionSummaries(_ input: ListRecommendedActionSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendedActionSummariesResponse {
+    public func listRecommendedActionSummaries(_ input: ListRecommendedActionSummariesRequest, logger: Logger = .current) async throws -> ListRecommendedActionSummariesResponse {
         try await self.client.execute(
             operation: "ListRecommendedActionSummaries", 
             path: "/", 
@@ -644,7 +644,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         filters: [RecommendedActionFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendedActionSummariesResponse {
         let input = ListRecommendedActionSummariesRequest(
             filters: filters, 
@@ -657,7 +657,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Lists the recommended actions based that match specified filters.   Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using AssociateAccounts.
     @Sendable
     @inlinable
-    public func listRecommendedActions(_ input: ListRecommendedActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendedActionsResponse {
+    public func listRecommendedActions(_ input: ListRecommendedActionsRequest, logger: Logger = .current) async throws -> ListRecommendedActionsResponse {
         try await self.client.execute(
             operation: "ListRecommendedActions", 
             path: "/", 
@@ -679,7 +679,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         filters: [RecommendedActionFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendedActionsResponse {
         let input = ListRecommendedActionsRequest(
             filters: filters, 
@@ -692,7 +692,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Lists the tags for a specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -710,7 +710,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -721,7 +721,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Initiates a rollback for a completed automation event.   Management accounts and delegated administrators can only initiate a rollback for events belonging to associated member accounts. You can associate a member account using AssociateAccounts.
     @Sendable
     @inlinable
-    public func rollbackAutomationEvent(_ input: RollbackAutomationEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RollbackAutomationEventResponse {
+    public func rollbackAutomationEvent(_ input: RollbackAutomationEventRequest, logger: Logger = .current) async throws -> RollbackAutomationEventResponse {
         try await self.client.execute(
             operation: "RollbackAutomationEvent", 
             path: "/", 
@@ -741,7 +741,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     public func rollbackAutomationEvent(
         clientToken: String? = RollbackAutomationEventRequest.idempotencyToken(),
         eventId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RollbackAutomationEventResponse {
         let input = RollbackAutomationEventRequest(
             clientToken: clientToken, 
@@ -753,7 +753,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Initiates a one-time, on-demand automation for the specified recommended action.   Management accounts and delegated administrators can only initiate recommended actions for associated member accounts. You can associate a member account using AssociateAccounts.
     @Sendable
     @inlinable
-    public func startAutomationEvent(_ input: StartAutomationEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAutomationEventResponse {
+    public func startAutomationEvent(_ input: StartAutomationEventRequest, logger: Logger = .current) async throws -> StartAutomationEventResponse {
         try await self.client.execute(
             operation: "StartAutomationEvent", 
             path: "/", 
@@ -773,7 +773,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     public func startAutomationEvent(
         clientToken: String? = StartAutomationEventRequest.idempotencyToken(),
         recommendedActionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAutomationEventResponse {
         let input = StartAutomationEventRequest(
             clientToken: clientToken, 
@@ -785,7 +785,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Adds tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -809,7 +809,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         resourceArn: String,
         ruleRevision: Int64,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             clientToken: clientToken, 
@@ -823,7 +823,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Removes tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -847,7 +847,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         resourceArn: String,
         ruleRevision: Int64,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             clientToken: clientToken, 
@@ -861,7 +861,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     ///  Updates an existing automation rule.
     @Sendable
     @inlinable
-    public func updateAutomationRule(_ input: UpdateAutomationRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAutomationRuleResponse {
+    public func updateAutomationRule(_ input: UpdateAutomationRuleRequest, logger: Logger = .current) async throws -> UpdateAutomationRuleResponse {
         try await self.client.execute(
             operation: "UpdateAutomationRule", 
             path: "/", 
@@ -901,7 +901,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         ruleType: RuleType? = nil,
         schedule: Schedule? = nil,
         status: RuleStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAutomationRuleResponse {
         let input = UpdateAutomationRuleRequest(
             clientToken: clientToken, 
@@ -923,7 +923,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     /// Updates your account’s Compute Optimizer Automation enrollment configuration.
     @Sendable
     @inlinable
-    public func updateEnrollmentConfiguration(_ input: UpdateEnrollmentConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnrollmentConfigurationResponse {
+    public func updateEnrollmentConfiguration(_ input: UpdateEnrollmentConfigurationRequest, logger: Logger = .current) async throws -> UpdateEnrollmentConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateEnrollmentConfiguration", 
             path: "/", 
@@ -943,7 +943,7 @@ public struct ComputeOptimizerAutomation: AWSService {
     public func updateEnrollmentConfiguration(
         clientToken: String? = UpdateEnrollmentConfigurationRequest.idempotencyToken(),
         status: EnrollmentStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnrollmentConfigurationResponse {
         let input = UpdateEnrollmentConfigurationRequest(
             clientToken: clientToken, 
@@ -974,7 +974,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listAccountsPaginator(
         _ input: ListAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountsRequest, ListAccountsResponse> {
         return .init(
             input: input,
@@ -992,7 +992,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountsRequest, ListAccountsResponse> {
         let input = ListAccountsRequest(
             maxResults: maxResults
@@ -1008,7 +1008,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listAutomationEventStepsPaginator(
         _ input: ListAutomationEventStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomationEventStepsRequest, ListAutomationEventStepsResponse> {
         return .init(
             input: input,
@@ -1028,7 +1028,7 @@ extension ComputeOptimizerAutomation {
     public func listAutomationEventStepsPaginator(
         eventId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomationEventStepsRequest, ListAutomationEventStepsResponse> {
         let input = ListAutomationEventStepsRequest(
             eventId: eventId, 
@@ -1045,7 +1045,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listAutomationEventSummariesPaginator(
         _ input: ListAutomationEventSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomationEventSummariesRequest, ListAutomationEventSummariesResponse> {
         return .init(
             input: input,
@@ -1069,7 +1069,7 @@ extension ComputeOptimizerAutomation {
         filters: [AutomationEventFilter]? = nil,
         maxResults: Int? = nil,
         startDateInclusive: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomationEventSummariesRequest, ListAutomationEventSummariesResponse> {
         let input = ListAutomationEventSummariesRequest(
             endDateExclusive: endDateExclusive, 
@@ -1088,7 +1088,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listAutomationEventsPaginator(
         _ input: ListAutomationEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomationEventsRequest, ListAutomationEventsResponse> {
         return .init(
             input: input,
@@ -1112,7 +1112,7 @@ extension ComputeOptimizerAutomation {
         filters: [AutomationEventFilter]? = nil,
         maxResults: Int? = nil,
         startTimeInclusive: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomationEventsRequest, ListAutomationEventsResponse> {
         let input = ListAutomationEventsRequest(
             endTimeExclusive: endTimeExclusive, 
@@ -1131,7 +1131,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listAutomationRulePreviewPaginator(
         _ input: ListAutomationRulePreviewRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomationRulePreviewRequest, ListAutomationRulePreviewResponse> {
         return .init(
             input: input,
@@ -1157,7 +1157,7 @@ extension ComputeOptimizerAutomation {
         organizationScope: OrganizationScope? = nil,
         recommendedActionTypes: [RecommendedActionType],
         ruleType: RuleType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomationRulePreviewRequest, ListAutomationRulePreviewResponse> {
         let input = ListAutomationRulePreviewRequest(
             criteria: criteria, 
@@ -1177,7 +1177,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listAutomationRulePreviewSummariesPaginator(
         _ input: ListAutomationRulePreviewSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomationRulePreviewSummariesRequest, ListAutomationRulePreviewSummariesResponse> {
         return .init(
             input: input,
@@ -1203,7 +1203,7 @@ extension ComputeOptimizerAutomation {
         organizationScope: OrganizationScope? = nil,
         recommendedActionTypes: [RecommendedActionType],
         ruleType: RuleType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomationRulePreviewSummariesRequest, ListAutomationRulePreviewSummariesResponse> {
         let input = ListAutomationRulePreviewSummariesRequest(
             criteria: criteria, 
@@ -1223,7 +1223,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listAutomationRulesPaginator(
         _ input: ListAutomationRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutomationRulesRequest, ListAutomationRulesResponse> {
         return .init(
             input: input,
@@ -1243,7 +1243,7 @@ extension ComputeOptimizerAutomation {
     public func listAutomationRulesPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutomationRulesRequest, ListAutomationRulesResponse> {
         let input = ListAutomationRulesRequest(
             filters: filters, 
@@ -1260,7 +1260,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listRecommendedActionSummariesPaginator(
         _ input: ListRecommendedActionSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendedActionSummariesRequest, ListRecommendedActionSummariesResponse> {
         return .init(
             input: input,
@@ -1280,7 +1280,7 @@ extension ComputeOptimizerAutomation {
     public func listRecommendedActionSummariesPaginator(
         filters: [RecommendedActionFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendedActionSummariesRequest, ListRecommendedActionSummariesResponse> {
         let input = ListRecommendedActionSummariesRequest(
             filters: filters, 
@@ -1297,7 +1297,7 @@ extension ComputeOptimizerAutomation {
     @inlinable
     public func listRecommendedActionsPaginator(
         _ input: ListRecommendedActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendedActionsRequest, ListRecommendedActionsResponse> {
         return .init(
             input: input,
@@ -1317,7 +1317,7 @@ extension ComputeOptimizerAutomation {
     public func listRecommendedActionsPaginator(
         filters: [RecommendedActionFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendedActionsRequest, ListRecommendedActionsResponse> {
         let input = ListRecommendedActionsRequest(
             filters: filters, 

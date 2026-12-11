@@ -158,7 +158,7 @@ public struct SSO: AWSService {
     /// Returns the STS short-term credentials for a given role name that is assigned to the user.
     @Sendable
     @inlinable
-    public func getRoleCredentials(_ input: GetRoleCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRoleCredentialsResponse {
+    public func getRoleCredentials(_ input: GetRoleCredentialsRequest, logger: Logger = .current) async throws -> GetRoleCredentialsResponse {
         try await self.client.execute(
             operation: "GetRoleCredentials", 
             path: "/federation/credentials", 
@@ -180,7 +180,7 @@ public struct SSO: AWSService {
         accessToken: String,
         accountId: String,
         roleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRoleCredentialsResponse {
         let input = GetRoleCredentialsRequest(
             accessToken: accessToken, 
@@ -193,7 +193,7 @@ public struct SSO: AWSService {
     /// Lists all roles that are assigned to the user for a given AWS account.
     @Sendable
     @inlinable
-    public func listAccountRoles(_ input: ListAccountRolesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountRolesResponse {
+    public func listAccountRoles(_ input: ListAccountRolesRequest, logger: Logger = .current) async throws -> ListAccountRolesResponse {
         try await self.client.execute(
             operation: "ListAccountRoles", 
             path: "/assignment/roles", 
@@ -217,7 +217,7 @@ public struct SSO: AWSService {
         accountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountRolesResponse {
         let input = ListAccountRolesRequest(
             accessToken: accessToken, 
@@ -231,7 +231,7 @@ public struct SSO: AWSService {
     /// Lists all AWS accounts assigned to the user. These AWS accounts are assigned by the administrator of the account. For more information, see Assign User Access in the IAM Identity Center User Guide. This operation returns a paginated response.
     @Sendable
     @inlinable
-    public func listAccounts(_ input: ListAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountsResponse {
+    public func listAccounts(_ input: ListAccountsRequest, logger: Logger = .current) async throws -> ListAccountsResponse {
         try await self.client.execute(
             operation: "ListAccounts", 
             path: "/assignment/accounts", 
@@ -253,7 +253,7 @@ public struct SSO: AWSService {
         accessToken: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountsResponse {
         let input = ListAccountsRequest(
             accessToken: accessToken, 
@@ -266,7 +266,7 @@ public struct SSO: AWSService {
     /// Removes the locally stored SSO tokens from the client-side cache and sends an API call to the IAM Identity Center service to invalidate the corresponding server-side IAM Identity Center sign in session.  If a user uses IAM Identity Center to access the AWS CLI, the user’s IAM Identity Center sign in session is used to obtain an IAM session, as specified in the corresponding IAM Identity Center permission set. More specifically, IAM Identity Center assumes an IAM role in the target account on behalf of the user, and the corresponding temporary AWS credentials are returned to the client. After user logout, any existing IAM role sessions that were created by using IAM Identity Center permission sets continue based on the duration configured in the permission set. For more information, see User authentications in the IAM Identity Center User Guide.
     @Sendable
     @inlinable
-    public func logout(_ input: LogoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func logout(_ input: LogoutRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "Logout", 
             path: "/logout", 
@@ -284,7 +284,7 @@ public struct SSO: AWSService {
     @inlinable
     public func logout(
         accessToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = LogoutRequest(
             accessToken: accessToken
@@ -314,7 +314,7 @@ extension SSO {
     @inlinable
     public func listAccountRolesPaginator(
         _ input: ListAccountRolesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountRolesRequest, ListAccountRolesResponse> {
         return .init(
             input: input,
@@ -336,7 +336,7 @@ extension SSO {
         accessToken: String,
         accountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountRolesRequest, ListAccountRolesResponse> {
         let input = ListAccountRolesRequest(
             accessToken: accessToken, 
@@ -354,7 +354,7 @@ extension SSO {
     @inlinable
     public func listAccountsPaginator(
         _ input: ListAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountsRequest, ListAccountsResponse> {
         return .init(
             input: input,
@@ -374,7 +374,7 @@ extension SSO {
     public func listAccountsPaginator(
         accessToken: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountsRequest, ListAccountsResponse> {
         let input = ListAccountsRequest(
             accessToken: accessToken, 

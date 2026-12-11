@@ -120,7 +120,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Creates a migration workflow template.
     @Sendable
     @inlinable
-    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateResponse {
+    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = .current) async throws -> CreateTemplateResponse {
         try await self.client.execute(
             operation: "CreateTemplate", 
             path: "/template", 
@@ -146,7 +146,7 @@ public struct MigrationHubOrchestrator: AWSService {
         templateDescription: String? = nil,
         templateName: String,
         templateSource: TemplateSource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateResponse {
         let input = CreateTemplateRequest(
             clientToken: clientToken, 
@@ -161,7 +161,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Create a workflow to orchestrate your migrations.
     @Sendable
     @inlinable
-    public func createWorkflow(_ input: CreateMigrationWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMigrationWorkflowResponse {
+    public func createWorkflow(_ input: CreateMigrationWorkflowRequest, logger: Logger = .current) async throws -> CreateMigrationWorkflowResponse {
         try await self.client.execute(
             operation: "CreateWorkflow", 
             path: "/migrationworkflow/", 
@@ -191,7 +191,7 @@ public struct MigrationHubOrchestrator: AWSService {
         stepTargets: [String]? = nil,
         tags: [String: String]? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMigrationWorkflowResponse {
         let input = CreateMigrationWorkflowRequest(
             applicationConfigurationId: applicationConfigurationId, 
@@ -208,7 +208,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Create a step in the migration workflow.
     @Sendable
     @inlinable
-    public func createWorkflowStep(_ input: CreateWorkflowStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowStepResponse {
+    public func createWorkflowStep(_ input: CreateWorkflowStepRequest, logger: Logger = .current) async throws -> CreateWorkflowStepResponse {
         try await self.client.execute(
             operation: "CreateWorkflowStep", 
             path: "/workflowstep", 
@@ -244,7 +244,7 @@ public struct MigrationHubOrchestrator: AWSService {
         stepTarget: [String]? = nil,
         workflowId: String,
         workflowStepAutomationConfiguration: WorkflowStepAutomationConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowStepResponse {
         let input = CreateWorkflowStepRequest(
             description: description, 
@@ -264,7 +264,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Create a step group in a migration workflow.
     @Sendable
     @inlinable
-    public func createWorkflowStepGroup(_ input: CreateWorkflowStepGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowStepGroupResponse {
+    public func createWorkflowStepGroup(_ input: CreateWorkflowStepGroupRequest, logger: Logger = .current) async throws -> CreateWorkflowStepGroupResponse {
         try await self.client.execute(
             operation: "CreateWorkflowStepGroup", 
             path: "/workflowstepgroups", 
@@ -290,7 +290,7 @@ public struct MigrationHubOrchestrator: AWSService {
         next: [String]? = nil,
         previous: [String]? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowStepGroupResponse {
         let input = CreateWorkflowStepGroupRequest(
             description: description, 
@@ -305,7 +305,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Deletes a migration workflow template.
     @Sendable
     @inlinable
-    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTemplateResponse {
+    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = .current) async throws -> DeleteTemplateResponse {
         try await self.client.execute(
             operation: "DeleteTemplate", 
             path: "/template/{id}", 
@@ -323,7 +323,7 @@ public struct MigrationHubOrchestrator: AWSService {
     @inlinable
     public func deleteTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTemplateResponse {
         let input = DeleteTemplateRequest(
             id: id
@@ -334,7 +334,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Delete a migration workflow. You must pause a running workflow in Migration Hub Orchestrator console to delete it.
     @Sendable
     @inlinable
-    public func deleteWorkflow(_ input: DeleteMigrationWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMigrationWorkflowResponse {
+    public func deleteWorkflow(_ input: DeleteMigrationWorkflowRequest, logger: Logger = .current) async throws -> DeleteMigrationWorkflowResponse {
         try await self.client.execute(
             operation: "DeleteWorkflow", 
             path: "/migrationworkflow/{id}", 
@@ -352,7 +352,7 @@ public struct MigrationHubOrchestrator: AWSService {
     @inlinable
     public func deleteWorkflow(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMigrationWorkflowResponse {
         let input = DeleteMigrationWorkflowRequest(
             id: id
@@ -363,7 +363,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Delete a step in a migration workflow. Pause the workflow to delete a running step.
     @Sendable
     @inlinable
-    public func deleteWorkflowStep(_ input: DeleteWorkflowStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkflowStepResponse {
+    public func deleteWorkflowStep(_ input: DeleteWorkflowStepRequest, logger: Logger = .current) async throws -> DeleteWorkflowStepResponse {
         try await self.client.execute(
             operation: "DeleteWorkflowStep", 
             path: "/workflowstep/{id}", 
@@ -385,7 +385,7 @@ public struct MigrationHubOrchestrator: AWSService {
         id: String,
         stepGroupId: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkflowStepResponse {
         let input = DeleteWorkflowStepRequest(
             id: id, 
@@ -398,7 +398,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Delete a step group in a migration workflow.
     @Sendable
     @inlinable
-    public func deleteWorkflowStepGroup(_ input: DeleteWorkflowStepGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkflowStepGroupResponse {
+    public func deleteWorkflowStepGroup(_ input: DeleteWorkflowStepGroupRequest, logger: Logger = .current) async throws -> DeleteWorkflowStepGroupResponse {
         try await self.client.execute(
             operation: "DeleteWorkflowStepGroup", 
             path: "/workflowstepgroup/{id}", 
@@ -418,7 +418,7 @@ public struct MigrationHubOrchestrator: AWSService {
     public func deleteWorkflowStepGroup(
         id: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkflowStepGroupResponse {
         let input = DeleteWorkflowStepGroupRequest(
             id: id, 
@@ -430,7 +430,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Get the template you want to use for creating a migration workflow.
     @Sendable
     @inlinable
-    public func getTemplate(_ input: GetMigrationWorkflowTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMigrationWorkflowTemplateResponse {
+    public func getTemplate(_ input: GetMigrationWorkflowTemplateRequest, logger: Logger = .current) async throws -> GetMigrationWorkflowTemplateResponse {
         try await self.client.execute(
             operation: "GetTemplate", 
             path: "/migrationworkflowtemplate/{id}", 
@@ -448,7 +448,7 @@ public struct MigrationHubOrchestrator: AWSService {
     @inlinable
     public func getTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMigrationWorkflowTemplateResponse {
         let input = GetMigrationWorkflowTemplateRequest(
             id: id
@@ -459,7 +459,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Get a specific step in a template.
     @Sendable
     @inlinable
-    public func getTemplateStep(_ input: GetTemplateStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateStepResponse {
+    public func getTemplateStep(_ input: GetTemplateStepRequest, logger: Logger = .current) async throws -> GetTemplateStepResponse {
         try await self.client.execute(
             operation: "GetTemplateStep", 
             path: "/templatestep/{id}", 
@@ -481,7 +481,7 @@ public struct MigrationHubOrchestrator: AWSService {
         id: String,
         stepGroupId: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateStepResponse {
         let input = GetTemplateStepRequest(
             id: id, 
@@ -494,7 +494,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Get a step group in a template.
     @Sendable
     @inlinable
-    public func getTemplateStepGroup(_ input: GetTemplateStepGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateStepGroupResponse {
+    public func getTemplateStepGroup(_ input: GetTemplateStepGroupRequest, logger: Logger = .current) async throws -> GetTemplateStepGroupResponse {
         try await self.client.execute(
             operation: "GetTemplateStepGroup", 
             path: "/templates/{templateId}/stepgroups/{id}", 
@@ -514,7 +514,7 @@ public struct MigrationHubOrchestrator: AWSService {
     public func getTemplateStepGroup(
         id: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateStepGroupResponse {
         let input = GetTemplateStepGroupRequest(
             id: id, 
@@ -526,7 +526,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Get migration workflow.
     @Sendable
     @inlinable
-    public func getWorkflow(_ input: GetMigrationWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMigrationWorkflowResponse {
+    public func getWorkflow(_ input: GetMigrationWorkflowRequest, logger: Logger = .current) async throws -> GetMigrationWorkflowResponse {
         try await self.client.execute(
             operation: "GetWorkflow", 
             path: "/migrationworkflow/{id}", 
@@ -544,7 +544,7 @@ public struct MigrationHubOrchestrator: AWSService {
     @inlinable
     public func getWorkflow(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMigrationWorkflowResponse {
         let input = GetMigrationWorkflowRequest(
             id: id
@@ -555,7 +555,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Get a step in the migration workflow.
     @Sendable
     @inlinable
-    public func getWorkflowStep(_ input: GetWorkflowStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowStepResponse {
+    public func getWorkflowStep(_ input: GetWorkflowStepRequest, logger: Logger = .current) async throws -> GetWorkflowStepResponse {
         try await self.client.execute(
             operation: "GetWorkflowStep", 
             path: "/workflowstep/{id}", 
@@ -577,7 +577,7 @@ public struct MigrationHubOrchestrator: AWSService {
         id: String,
         stepGroupId: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowStepResponse {
         let input = GetWorkflowStepRequest(
             id: id, 
@@ -590,7 +590,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Get the step group of a migration workflow.
     @Sendable
     @inlinable
-    public func getWorkflowStepGroup(_ input: GetWorkflowStepGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowStepGroupResponse {
+    public func getWorkflowStepGroup(_ input: GetWorkflowStepGroupRequest, logger: Logger = .current) async throws -> GetWorkflowStepGroupResponse {
         try await self.client.execute(
             operation: "GetWorkflowStepGroup", 
             path: "/workflowstepgroup/{id}", 
@@ -610,7 +610,7 @@ public struct MigrationHubOrchestrator: AWSService {
     public func getWorkflowStepGroup(
         id: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowStepGroupResponse {
         let input = GetWorkflowStepGroupRequest(
             id: id, 
@@ -622,7 +622,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// List AWS Migration Hub Orchestrator plugins.
     @Sendable
     @inlinable
-    public func listPlugins(_ input: ListPluginsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPluginsResponse {
+    public func listPlugins(_ input: ListPluginsRequest, logger: Logger = .current) async throws -> ListPluginsResponse {
         try await self.client.execute(
             operation: "ListPlugins", 
             path: "/plugins", 
@@ -642,7 +642,7 @@ public struct MigrationHubOrchestrator: AWSService {
     public func listPlugins(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPluginsResponse {
         let input = ListPluginsRequest(
             maxResults: maxResults, 
@@ -654,7 +654,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// List the tags added to a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -672,7 +672,7 @@ public struct MigrationHubOrchestrator: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -683,7 +683,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// List the step groups in a template.
     @Sendable
     @inlinable
-    public func listTemplateStepGroups(_ input: ListTemplateStepGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplateStepGroupsResponse {
+    public func listTemplateStepGroups(_ input: ListTemplateStepGroupsRequest, logger: Logger = .current) async throws -> ListTemplateStepGroupsResponse {
         try await self.client.execute(
             operation: "ListTemplateStepGroups", 
             path: "/templatestepgroups/{templateId}", 
@@ -705,7 +705,7 @@ public struct MigrationHubOrchestrator: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplateStepGroupsResponse {
         let input = ListTemplateStepGroupsRequest(
             maxResults: maxResults, 
@@ -718,7 +718,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// List the steps in a template.
     @Sendable
     @inlinable
-    public func listTemplateSteps(_ input: ListTemplateStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplateStepsResponse {
+    public func listTemplateSteps(_ input: ListTemplateStepsRequest, logger: Logger = .current) async throws -> ListTemplateStepsResponse {
         try await self.client.execute(
             operation: "ListTemplateSteps", 
             path: "/templatesteps", 
@@ -742,7 +742,7 @@ public struct MigrationHubOrchestrator: AWSService {
         nextToken: String? = nil,
         stepGroupId: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplateStepsResponse {
         let input = ListTemplateStepsRequest(
             maxResults: maxResults, 
@@ -756,7 +756,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// List the templates available in Migration Hub Orchestrator to create a migration workflow.
     @Sendable
     @inlinable
-    public func listTemplates(_ input: ListMigrationWorkflowTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMigrationWorkflowTemplatesResponse {
+    public func listTemplates(_ input: ListMigrationWorkflowTemplatesRequest, logger: Logger = .current) async throws -> ListMigrationWorkflowTemplatesResponse {
         try await self.client.execute(
             operation: "ListTemplates", 
             path: "/migrationworkflowtemplates", 
@@ -778,7 +778,7 @@ public struct MigrationHubOrchestrator: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMigrationWorkflowTemplatesResponse {
         let input = ListMigrationWorkflowTemplatesRequest(
             maxResults: maxResults, 
@@ -791,7 +791,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// List the step groups in a migration workflow.
     @Sendable
     @inlinable
-    public func listWorkflowStepGroups(_ input: ListWorkflowStepGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowStepGroupsResponse {
+    public func listWorkflowStepGroups(_ input: ListWorkflowStepGroupsRequest, logger: Logger = .current) async throws -> ListWorkflowStepGroupsResponse {
         try await self.client.execute(
             operation: "ListWorkflowStepGroups", 
             path: "/workflowstepgroups", 
@@ -813,7 +813,7 @@ public struct MigrationHubOrchestrator: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowStepGroupsResponse {
         let input = ListWorkflowStepGroupsRequest(
             maxResults: maxResults, 
@@ -826,7 +826,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// List the steps in a workflow.
     @Sendable
     @inlinable
-    public func listWorkflowSteps(_ input: ListWorkflowStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowStepsResponse {
+    public func listWorkflowSteps(_ input: ListWorkflowStepsRequest, logger: Logger = .current) async throws -> ListWorkflowStepsResponse {
         try await self.client.execute(
             operation: "ListWorkflowSteps", 
             path: "/workflow/{workflowId}/workflowstepgroups/{stepGroupId}/workflowsteps", 
@@ -850,7 +850,7 @@ public struct MigrationHubOrchestrator: AWSService {
         nextToken: String? = nil,
         stepGroupId: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowStepsResponse {
         let input = ListWorkflowStepsRequest(
             maxResults: maxResults, 
@@ -864,7 +864,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// List the migration workflows.
     @Sendable
     @inlinable
-    public func listWorkflows(_ input: ListMigrationWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMigrationWorkflowsResponse {
+    public func listWorkflows(_ input: ListMigrationWorkflowsRequest, logger: Logger = .current) async throws -> ListMigrationWorkflowsResponse {
         try await self.client.execute(
             operation: "ListWorkflows", 
             path: "/migrationworkflows", 
@@ -892,7 +892,7 @@ public struct MigrationHubOrchestrator: AWSService {
         nextToken: String? = nil,
         status: MigrationWorkflowStatusEnum? = nil,
         templateId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMigrationWorkflowsResponse {
         let input = ListMigrationWorkflowsRequest(
             adsApplicationConfigurationName: adsApplicationConfigurationName, 
@@ -908,7 +908,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Retry a failed step in a migration workflow.
     @Sendable
     @inlinable
-    public func retryWorkflowStep(_ input: RetryWorkflowStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetryWorkflowStepResponse {
+    public func retryWorkflowStep(_ input: RetryWorkflowStepRequest, logger: Logger = .current) async throws -> RetryWorkflowStepResponse {
         try await self.client.execute(
             operation: "RetryWorkflowStep", 
             path: "/retryworkflowstep/{id}", 
@@ -930,7 +930,7 @@ public struct MigrationHubOrchestrator: AWSService {
         id: String,
         stepGroupId: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetryWorkflowStepResponse {
         let input = RetryWorkflowStepRequest(
             id: id, 
@@ -943,7 +943,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Start a migration workflow.
     @Sendable
     @inlinable
-    public func startWorkflow(_ input: StartMigrationWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMigrationWorkflowResponse {
+    public func startWorkflow(_ input: StartMigrationWorkflowRequest, logger: Logger = .current) async throws -> StartMigrationWorkflowResponse {
         try await self.client.execute(
             operation: "StartWorkflow", 
             path: "/migrationworkflow/{id}/start", 
@@ -961,7 +961,7 @@ public struct MigrationHubOrchestrator: AWSService {
     @inlinable
     public func startWorkflow(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMigrationWorkflowResponse {
         let input = StartMigrationWorkflowRequest(
             id: id
@@ -972,7 +972,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Stop an ongoing migration workflow.
     @Sendable
     @inlinable
-    public func stopWorkflow(_ input: StopMigrationWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopMigrationWorkflowResponse {
+    public func stopWorkflow(_ input: StopMigrationWorkflowRequest, logger: Logger = .current) async throws -> StopMigrationWorkflowResponse {
         try await self.client.execute(
             operation: "StopWorkflow", 
             path: "/migrationworkflow/{id}/stop", 
@@ -990,7 +990,7 @@ public struct MigrationHubOrchestrator: AWSService {
     @inlinable
     public func stopWorkflow(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopMigrationWorkflowResponse {
         let input = StopMigrationWorkflowRequest(
             id: id
@@ -1001,7 +1001,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Tag a resource by specifying its Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1021,7 +1021,7 @@ public struct MigrationHubOrchestrator: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1033,7 +1033,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Deletes the tags for a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1053,7 +1053,7 @@ public struct MigrationHubOrchestrator: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1065,7 +1065,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Updates a migration workflow template.
     @Sendable
     @inlinable
-    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTemplateResponse {
+    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = .current) async throws -> UpdateTemplateResponse {
         try await self.client.execute(
             operation: "UpdateTemplate", 
             path: "/template/{id}", 
@@ -1089,7 +1089,7 @@ public struct MigrationHubOrchestrator: AWSService {
         id: String,
         templateDescription: String? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTemplateResponse {
         let input = UpdateTemplateRequest(
             clientToken: clientToken, 
@@ -1103,7 +1103,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Update a migration workflow.
     @Sendable
     @inlinable
-    public func updateWorkflow(_ input: UpdateMigrationWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMigrationWorkflowResponse {
+    public func updateWorkflow(_ input: UpdateMigrationWorkflowRequest, logger: Logger = .current) async throws -> UpdateMigrationWorkflowResponse {
         try await self.client.execute(
             operation: "UpdateWorkflow", 
             path: "/migrationworkflow/{id}", 
@@ -1129,7 +1129,7 @@ public struct MigrationHubOrchestrator: AWSService {
         inputParameters: [String: StepInput]? = nil,
         name: String? = nil,
         stepTargets: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMigrationWorkflowResponse {
         let input = UpdateMigrationWorkflowRequest(
             description: description, 
@@ -1144,7 +1144,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Update a step in a migration workflow.
     @Sendable
     @inlinable
-    public func updateWorkflowStep(_ input: UpdateWorkflowStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkflowStepResponse {
+    public func updateWorkflowStep(_ input: UpdateWorkflowStepRequest, logger: Logger = .current) async throws -> UpdateWorkflowStepResponse {
         try await self.client.execute(
             operation: "UpdateWorkflowStep", 
             path: "/workflowstep/{id}", 
@@ -1184,7 +1184,7 @@ public struct MigrationHubOrchestrator: AWSService {
         stepTarget: [String]? = nil,
         workflowId: String,
         workflowStepAutomationConfiguration: WorkflowStepAutomationConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkflowStepResponse {
         let input = UpdateWorkflowStepRequest(
             description: description, 
@@ -1206,7 +1206,7 @@ public struct MigrationHubOrchestrator: AWSService {
     /// Update the step group in a migration workflow.
     @Sendable
     @inlinable
-    public func updateWorkflowStepGroup(_ input: UpdateWorkflowStepGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkflowStepGroupResponse {
+    public func updateWorkflowStepGroup(_ input: UpdateWorkflowStepGroupRequest, logger: Logger = .current) async throws -> UpdateWorkflowStepGroupResponse {
         try await self.client.execute(
             operation: "UpdateWorkflowStepGroup", 
             path: "/workflowstepgroup/{id}", 
@@ -1234,7 +1234,7 @@ public struct MigrationHubOrchestrator: AWSService {
         next: [String]? = nil,
         previous: [String]? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkflowStepGroupResponse {
         let input = UpdateWorkflowStepGroupRequest(
             description: description, 
@@ -1269,7 +1269,7 @@ extension MigrationHubOrchestrator {
     @inlinable
     public func listPluginsPaginator(
         _ input: ListPluginsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPluginsRequest, ListPluginsResponse> {
         return .init(
             input: input,
@@ -1287,7 +1287,7 @@ extension MigrationHubOrchestrator {
     @inlinable
     public func listPluginsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPluginsRequest, ListPluginsResponse> {
         let input = ListPluginsRequest(
             maxResults: maxResults
@@ -1303,7 +1303,7 @@ extension MigrationHubOrchestrator {
     @inlinable
     public func listTemplateStepGroupsPaginator(
         _ input: ListTemplateStepGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplateStepGroupsRequest, ListTemplateStepGroupsResponse> {
         return .init(
             input: input,
@@ -1323,7 +1323,7 @@ extension MigrationHubOrchestrator {
     public func listTemplateStepGroupsPaginator(
         maxResults: Int? = nil,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplateStepGroupsRequest, ListTemplateStepGroupsResponse> {
         let input = ListTemplateStepGroupsRequest(
             maxResults: maxResults, 
@@ -1340,7 +1340,7 @@ extension MigrationHubOrchestrator {
     @inlinable
     public func listTemplateStepsPaginator(
         _ input: ListTemplateStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplateStepsRequest, ListTemplateStepsResponse> {
         return .init(
             input: input,
@@ -1362,7 +1362,7 @@ extension MigrationHubOrchestrator {
         maxResults: Int? = nil,
         stepGroupId: String,
         templateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplateStepsRequest, ListTemplateStepsResponse> {
         let input = ListTemplateStepsRequest(
             maxResults: maxResults, 
@@ -1380,7 +1380,7 @@ extension MigrationHubOrchestrator {
     @inlinable
     public func listTemplatesPaginator(
         _ input: ListMigrationWorkflowTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMigrationWorkflowTemplatesRequest, ListMigrationWorkflowTemplatesResponse> {
         return .init(
             input: input,
@@ -1400,7 +1400,7 @@ extension MigrationHubOrchestrator {
     public func listTemplatesPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMigrationWorkflowTemplatesRequest, ListMigrationWorkflowTemplatesResponse> {
         let input = ListMigrationWorkflowTemplatesRequest(
             maxResults: maxResults, 
@@ -1417,7 +1417,7 @@ extension MigrationHubOrchestrator {
     @inlinable
     public func listWorkflowStepGroupsPaginator(
         _ input: ListWorkflowStepGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowStepGroupsRequest, ListWorkflowStepGroupsResponse> {
         return .init(
             input: input,
@@ -1437,7 +1437,7 @@ extension MigrationHubOrchestrator {
     public func listWorkflowStepGroupsPaginator(
         maxResults: Int? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowStepGroupsRequest, ListWorkflowStepGroupsResponse> {
         let input = ListWorkflowStepGroupsRequest(
             maxResults: maxResults, 
@@ -1454,7 +1454,7 @@ extension MigrationHubOrchestrator {
     @inlinable
     public func listWorkflowStepsPaginator(
         _ input: ListWorkflowStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowStepsRequest, ListWorkflowStepsResponse> {
         return .init(
             input: input,
@@ -1476,7 +1476,7 @@ extension MigrationHubOrchestrator {
         maxResults: Int? = nil,
         stepGroupId: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowStepsRequest, ListWorkflowStepsResponse> {
         let input = ListWorkflowStepsRequest(
             maxResults: maxResults, 
@@ -1494,7 +1494,7 @@ extension MigrationHubOrchestrator {
     @inlinable
     public func listWorkflowsPaginator(
         _ input: ListMigrationWorkflowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMigrationWorkflowsRequest, ListMigrationWorkflowsResponse> {
         return .init(
             input: input,
@@ -1520,7 +1520,7 @@ extension MigrationHubOrchestrator {
         name: String? = nil,
         status: MigrationWorkflowStatusEnum? = nil,
         templateId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMigrationWorkflowsRequest, ListMigrationWorkflowsResponse> {
         let input = ListMigrationWorkflowsRequest(
             adsApplicationConfigurationName: adsApplicationConfigurationName, 

@@ -120,7 +120,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Creates a new component for an Amplify app.
     @Sendable
     @inlinable
-    public func createComponent(_ input: CreateComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComponentResponse {
+    public func createComponent(_ input: CreateComponentRequest, logger: Logger = .current) async throws -> CreateComponentResponse {
         try await self.client.execute(
             operation: "CreateComponent", 
             path: "/app/{appId}/environment/{environmentName}/components", 
@@ -144,7 +144,7 @@ public struct AmplifyUIBuilder: AWSService {
         clientToken: String? = CreateComponentRequest.idempotencyToken(),
         componentToCreate: CreateComponentData,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComponentResponse {
         let input = CreateComponentRequest(
             appId: appId, 
@@ -158,7 +158,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Creates a new form for an Amplify app.
     @Sendable
     @inlinable
-    public func createForm(_ input: CreateFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFormResponse {
+    public func createForm(_ input: CreateFormRequest, logger: Logger = .current) async throws -> CreateFormResponse {
         try await self.client.execute(
             operation: "CreateForm", 
             path: "/app/{appId}/environment/{environmentName}/forms", 
@@ -182,7 +182,7 @@ public struct AmplifyUIBuilder: AWSService {
         clientToken: String? = CreateFormRequest.idempotencyToken(),
         environmentName: String,
         formToCreate: CreateFormData,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFormResponse {
         let input = CreateFormRequest(
             appId: appId, 
@@ -196,7 +196,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Creates a theme to apply to the components in an Amplify app.
     @Sendable
     @inlinable
-    public func createTheme(_ input: CreateThemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateThemeResponse {
+    public func createTheme(_ input: CreateThemeRequest, logger: Logger = .current) async throws -> CreateThemeResponse {
         try await self.client.execute(
             operation: "CreateTheme", 
             path: "/app/{appId}/environment/{environmentName}/themes", 
@@ -220,7 +220,7 @@ public struct AmplifyUIBuilder: AWSService {
         clientToken: String? = CreateThemeRequest.idempotencyToken(),
         environmentName: String,
         themeToCreate: CreateThemeData,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateThemeResponse {
         let input = CreateThemeRequest(
             appId: appId, 
@@ -234,7 +234,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Deletes a component from an Amplify app.
     @Sendable
     @inlinable
-    public func deleteComponent(_ input: DeleteComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteComponent(_ input: DeleteComponentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteComponent", 
             path: "/app/{appId}/environment/{environmentName}/components/{id}", 
@@ -256,7 +256,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteComponentRequest(
             appId: appId, 
@@ -269,7 +269,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Deletes a form from an Amplify app.
     @Sendable
     @inlinable
-    public func deleteForm(_ input: DeleteFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteForm(_ input: DeleteFormRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteForm", 
             path: "/app/{appId}/environment/{environmentName}/forms/{id}", 
@@ -291,7 +291,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFormRequest(
             appId: appId, 
@@ -304,7 +304,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Deletes a theme from an Amplify app.
     @Sendable
     @inlinable
-    public func deleteTheme(_ input: DeleteThemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTheme(_ input: DeleteThemeRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTheme", 
             path: "/app/{appId}/environment/{environmentName}/themes/{id}", 
@@ -326,7 +326,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteThemeRequest(
             appId: appId, 
@@ -339,7 +339,7 @@ public struct AmplifyUIBuilder: AWSService {
     ///  This is for internal use.  Amplify uses this action to exchange an access code for a token.
     @Sendable
     @inlinable
-    public func exchangeCodeForToken(_ input: ExchangeCodeForTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExchangeCodeForTokenResponse {
+    public func exchangeCodeForToken(_ input: ExchangeCodeForTokenRequest, logger: Logger = .current) async throws -> ExchangeCodeForTokenResponse {
         try await self.client.execute(
             operation: "ExchangeCodeForToken", 
             path: "/tokens/{provider}", 
@@ -359,7 +359,7 @@ public struct AmplifyUIBuilder: AWSService {
     public func exchangeCodeForToken(
         provider: TokenProviders,
         request: ExchangeCodeForTokenRequestBody,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExchangeCodeForTokenResponse {
         let input = ExchangeCodeForTokenRequest(
             provider: provider, 
@@ -371,7 +371,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Exports component configurations to code that is ready to integrate into an Amplify app.
     @Sendable
     @inlinable
-    public func exportComponents(_ input: ExportComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportComponentsResponse {
+    public func exportComponents(_ input: ExportComponentsRequest, logger: Logger = .current) async throws -> ExportComponentsResponse {
         try await self.client.execute(
             operation: "ExportComponents", 
             path: "/export/app/{appId}/environment/{environmentName}/components", 
@@ -393,7 +393,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportComponentsResponse {
         let input = ExportComponentsRequest(
             appId: appId, 
@@ -406,7 +406,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Exports form configurations to code that is ready to integrate into an Amplify app.
     @Sendable
     @inlinable
-    public func exportForms(_ input: ExportFormsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportFormsResponse {
+    public func exportForms(_ input: ExportFormsRequest, logger: Logger = .current) async throws -> ExportFormsResponse {
         try await self.client.execute(
             operation: "ExportForms", 
             path: "/export/app/{appId}/environment/{environmentName}/forms", 
@@ -428,7 +428,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportFormsResponse {
         let input = ExportFormsRequest(
             appId: appId, 
@@ -441,7 +441,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Exports theme configurations to code that is ready to integrate into an Amplify app.
     @Sendable
     @inlinable
-    public func exportThemes(_ input: ExportThemesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportThemesResponse {
+    public func exportThemes(_ input: ExportThemesRequest, logger: Logger = .current) async throws -> ExportThemesResponse {
         try await self.client.execute(
             operation: "ExportThemes", 
             path: "/export/app/{appId}/environment/{environmentName}/themes", 
@@ -463,7 +463,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportThemesResponse {
         let input = ExportThemesRequest(
             appId: appId, 
@@ -476,7 +476,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Returns an existing code generation job.
     @Sendable
     @inlinable
-    public func getCodegenJob(_ input: GetCodegenJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCodegenJobResponse {
+    public func getCodegenJob(_ input: GetCodegenJobRequest, logger: Logger = .current) async throws -> GetCodegenJobResponse {
         try await self.client.execute(
             operation: "GetCodegenJob", 
             path: "/app/{appId}/environment/{environmentName}/codegen-jobs/{id}", 
@@ -498,7 +498,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCodegenJobResponse {
         let input = GetCodegenJobRequest(
             appId: appId, 
@@ -511,7 +511,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Returns an existing component for an Amplify app.
     @Sendable
     @inlinable
-    public func getComponent(_ input: GetComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComponentResponse {
+    public func getComponent(_ input: GetComponentRequest, logger: Logger = .current) async throws -> GetComponentResponse {
         try await self.client.execute(
             operation: "GetComponent", 
             path: "/app/{appId}/environment/{environmentName}/components/{id}", 
@@ -533,7 +533,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComponentResponse {
         let input = GetComponentRequest(
             appId: appId, 
@@ -546,7 +546,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Returns an existing form for an Amplify app.
     @Sendable
     @inlinable
-    public func getForm(_ input: GetFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFormResponse {
+    public func getForm(_ input: GetFormRequest, logger: Logger = .current) async throws -> GetFormResponse {
         try await self.client.execute(
             operation: "GetForm", 
             path: "/app/{appId}/environment/{environmentName}/forms/{id}", 
@@ -568,7 +568,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFormResponse {
         let input = GetFormRequest(
             appId: appId, 
@@ -581,7 +581,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Returns existing metadata for an Amplify app.
     @Sendable
     @inlinable
-    public func getMetadata(_ input: GetMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetadataResponse {
+    public func getMetadata(_ input: GetMetadataRequest, logger: Logger = .current) async throws -> GetMetadataResponse {
         try await self.client.execute(
             operation: "GetMetadata", 
             path: "/app/{appId}/environment/{environmentName}/metadata", 
@@ -601,7 +601,7 @@ public struct AmplifyUIBuilder: AWSService {
     public func getMetadata(
         appId: String,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetadataResponse {
         let input = GetMetadataRequest(
             appId: appId, 
@@ -613,7 +613,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Returns an existing theme for an Amplify app.
     @Sendable
     @inlinable
-    public func getTheme(_ input: GetThemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetThemeResponse {
+    public func getTheme(_ input: GetThemeRequest, logger: Logger = .current) async throws -> GetThemeResponse {
         try await self.client.execute(
             operation: "GetTheme", 
             path: "/app/{appId}/environment/{environmentName}/themes/{id}", 
@@ -635,7 +635,7 @@ public struct AmplifyUIBuilder: AWSService {
         appId: String,
         environmentName: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetThemeResponse {
         let input = GetThemeRequest(
             appId: appId, 
@@ -648,7 +648,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Retrieves a list of code generation jobs for a specified Amplify app and backend environment.
     @Sendable
     @inlinable
-    public func listCodegenJobs(_ input: ListCodegenJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodegenJobsResponse {
+    public func listCodegenJobs(_ input: ListCodegenJobsRequest, logger: Logger = .current) async throws -> ListCodegenJobsResponse {
         try await self.client.execute(
             operation: "ListCodegenJobs", 
             path: "/app/{appId}/environment/{environmentName}/codegen-jobs", 
@@ -672,7 +672,7 @@ public struct AmplifyUIBuilder: AWSService {
         environmentName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodegenJobsResponse {
         let input = ListCodegenJobsRequest(
             appId: appId, 
@@ -686,7 +686,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Retrieves a list of components for a specified Amplify app and backend environment.
     @Sendable
     @inlinable
-    public func listComponents(_ input: ListComponentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentsResponse {
+    public func listComponents(_ input: ListComponentsRequest, logger: Logger = .current) async throws -> ListComponentsResponse {
         try await self.client.execute(
             operation: "ListComponents", 
             path: "/app/{appId}/environment/{environmentName}/components", 
@@ -710,7 +710,7 @@ public struct AmplifyUIBuilder: AWSService {
         environmentName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentsResponse {
         let input = ListComponentsRequest(
             appId: appId, 
@@ -724,7 +724,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Retrieves a list of forms for a specified Amplify app and backend environment.
     @Sendable
     @inlinable
-    public func listForms(_ input: ListFormsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFormsResponse {
+    public func listForms(_ input: ListFormsRequest, logger: Logger = .current) async throws -> ListFormsResponse {
         try await self.client.execute(
             operation: "ListForms", 
             path: "/app/{appId}/environment/{environmentName}/forms", 
@@ -748,7 +748,7 @@ public struct AmplifyUIBuilder: AWSService {
         environmentName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFormsResponse {
         let input = ListFormsRequest(
             appId: appId, 
@@ -762,7 +762,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Returns a list of tags for a specified Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -780,7 +780,7 @@ public struct AmplifyUIBuilder: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -791,7 +791,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Retrieves a list of themes for a specified Amplify app and backend environment.
     @Sendable
     @inlinable
-    public func listThemes(_ input: ListThemesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThemesResponse {
+    public func listThemes(_ input: ListThemesRequest, logger: Logger = .current) async throws -> ListThemesResponse {
         try await self.client.execute(
             operation: "ListThemes", 
             path: "/app/{appId}/environment/{environmentName}/themes", 
@@ -815,7 +815,7 @@ public struct AmplifyUIBuilder: AWSService {
         environmentName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThemesResponse {
         let input = ListThemesRequest(
             appId: appId, 
@@ -829,7 +829,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Stores the metadata information about a feature on a form.
     @Sendable
     @inlinable
-    public func putMetadataFlag(_ input: PutMetadataFlagRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putMetadataFlag(_ input: PutMetadataFlagRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutMetadataFlag", 
             path: "/app/{appId}/environment/{environmentName}/metadata/features/{featureName}", 
@@ -853,7 +853,7 @@ public struct AmplifyUIBuilder: AWSService {
         body: PutMetadataFlagBody,
         environmentName: String,
         featureName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutMetadataFlagRequest(
             appId: appId, 
@@ -867,7 +867,7 @@ public struct AmplifyUIBuilder: AWSService {
     ///  This is for internal use.  Amplify uses this action to refresh a previously issued access token that might have expired.
     @Sendable
     @inlinable
-    public func refreshToken(_ input: RefreshTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RefreshTokenResponse {
+    public func refreshToken(_ input: RefreshTokenRequest, logger: Logger = .current) async throws -> RefreshTokenResponse {
         try await self.client.execute(
             operation: "RefreshToken", 
             path: "/tokens/{provider}/refresh", 
@@ -887,7 +887,7 @@ public struct AmplifyUIBuilder: AWSService {
     public func refreshToken(
         provider: TokenProviders,
         refreshTokenBody: RefreshTokenRequestBody,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RefreshTokenResponse {
         let input = RefreshTokenRequest(
             provider: provider, 
@@ -899,7 +899,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Starts a code generation job for a specified Amplify app and backend environment.
     @Sendable
     @inlinable
-    public func startCodegenJob(_ input: StartCodegenJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCodegenJobResponse {
+    public func startCodegenJob(_ input: StartCodegenJobRequest, logger: Logger = .current) async throws -> StartCodegenJobResponse {
         try await self.client.execute(
             operation: "StartCodegenJob", 
             path: "/app/{appId}/environment/{environmentName}/codegen-jobs", 
@@ -923,7 +923,7 @@ public struct AmplifyUIBuilder: AWSService {
         clientToken: String? = StartCodegenJobRequest.idempotencyToken(),
         codegenJobToCreate: StartCodegenJobData,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCodegenJobResponse {
         let input = StartCodegenJobRequest(
             appId: appId, 
@@ -937,7 +937,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Tags the resource with a tag key and value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -957,7 +957,7 @@ public struct AmplifyUIBuilder: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -969,7 +969,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Untags a resource with a specified Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -989,7 +989,7 @@ public struct AmplifyUIBuilder: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1001,7 +1001,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Updates an existing component.
     @Sendable
     @inlinable
-    public func updateComponent(_ input: UpdateComponentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateComponentResponse {
+    public func updateComponent(_ input: UpdateComponentRequest, logger: Logger = .current) async throws -> UpdateComponentResponse {
         try await self.client.execute(
             operation: "UpdateComponent", 
             path: "/app/{appId}/environment/{environmentName}/components/{id}", 
@@ -1027,7 +1027,7 @@ public struct AmplifyUIBuilder: AWSService {
         environmentName: String,
         id: String,
         updatedComponent: UpdateComponentData,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateComponentResponse {
         let input = UpdateComponentRequest(
             appId: appId, 
@@ -1042,7 +1042,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Updates an existing form.
     @Sendable
     @inlinable
-    public func updateForm(_ input: UpdateFormRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFormResponse {
+    public func updateForm(_ input: UpdateFormRequest, logger: Logger = .current) async throws -> UpdateFormResponse {
         try await self.client.execute(
             operation: "UpdateForm", 
             path: "/app/{appId}/environment/{environmentName}/forms/{id}", 
@@ -1068,7 +1068,7 @@ public struct AmplifyUIBuilder: AWSService {
         environmentName: String,
         id: String,
         updatedForm: UpdateFormData,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFormResponse {
         let input = UpdateFormRequest(
             appId: appId, 
@@ -1083,7 +1083,7 @@ public struct AmplifyUIBuilder: AWSService {
     /// Updates an existing theme.
     @Sendable
     @inlinable
-    public func updateTheme(_ input: UpdateThemeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateThemeResponse {
+    public func updateTheme(_ input: UpdateThemeRequest, logger: Logger = .current) async throws -> UpdateThemeResponse {
         try await self.client.execute(
             operation: "UpdateTheme", 
             path: "/app/{appId}/environment/{environmentName}/themes/{id}", 
@@ -1109,7 +1109,7 @@ public struct AmplifyUIBuilder: AWSService {
         environmentName: String,
         id: String,
         updatedTheme: UpdateThemeData,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateThemeResponse {
         let input = UpdateThemeRequest(
             appId: appId, 
@@ -1143,7 +1143,7 @@ extension AmplifyUIBuilder {
     @inlinable
     public func exportComponentsPaginator(
         _ input: ExportComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ExportComponentsRequest, ExportComponentsResponse> {
         return .init(
             input: input,
@@ -1163,7 +1163,7 @@ extension AmplifyUIBuilder {
     public func exportComponentsPaginator(
         appId: String,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ExportComponentsRequest, ExportComponentsResponse> {
         let input = ExportComponentsRequest(
             appId: appId, 
@@ -1180,7 +1180,7 @@ extension AmplifyUIBuilder {
     @inlinable
     public func exportFormsPaginator(
         _ input: ExportFormsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ExportFormsRequest, ExportFormsResponse> {
         return .init(
             input: input,
@@ -1200,7 +1200,7 @@ extension AmplifyUIBuilder {
     public func exportFormsPaginator(
         appId: String,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ExportFormsRequest, ExportFormsResponse> {
         let input = ExportFormsRequest(
             appId: appId, 
@@ -1217,7 +1217,7 @@ extension AmplifyUIBuilder {
     @inlinable
     public func exportThemesPaginator(
         _ input: ExportThemesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ExportThemesRequest, ExportThemesResponse> {
         return .init(
             input: input,
@@ -1237,7 +1237,7 @@ extension AmplifyUIBuilder {
     public func exportThemesPaginator(
         appId: String,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ExportThemesRequest, ExportThemesResponse> {
         let input = ExportThemesRequest(
             appId: appId, 
@@ -1254,7 +1254,7 @@ extension AmplifyUIBuilder {
     @inlinable
     public func listCodegenJobsPaginator(
         _ input: ListCodegenJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCodegenJobsRequest, ListCodegenJobsResponse> {
         return .init(
             input: input,
@@ -1276,7 +1276,7 @@ extension AmplifyUIBuilder {
         appId: String,
         environmentName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCodegenJobsRequest, ListCodegenJobsResponse> {
         let input = ListCodegenJobsRequest(
             appId: appId, 
@@ -1294,7 +1294,7 @@ extension AmplifyUIBuilder {
     @inlinable
     public func listComponentsPaginator(
         _ input: ListComponentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         return .init(
             input: input,
@@ -1316,7 +1316,7 @@ extension AmplifyUIBuilder {
         appId: String,
         environmentName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentsRequest, ListComponentsResponse> {
         let input = ListComponentsRequest(
             appId: appId, 
@@ -1334,7 +1334,7 @@ extension AmplifyUIBuilder {
     @inlinable
     public func listFormsPaginator(
         _ input: ListFormsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFormsRequest, ListFormsResponse> {
         return .init(
             input: input,
@@ -1356,7 +1356,7 @@ extension AmplifyUIBuilder {
         appId: String,
         environmentName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFormsRequest, ListFormsResponse> {
         let input = ListFormsRequest(
             appId: appId, 
@@ -1374,7 +1374,7 @@ extension AmplifyUIBuilder {
     @inlinable
     public func listThemesPaginator(
         _ input: ListThemesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThemesRequest, ListThemesResponse> {
         return .init(
             input: input,
@@ -1396,7 +1396,7 @@ extension AmplifyUIBuilder {
         appId: String,
         environmentName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThemesRequest, ListThemesResponse> {
         let input = ListThemesRequest(
             appId: appId, 

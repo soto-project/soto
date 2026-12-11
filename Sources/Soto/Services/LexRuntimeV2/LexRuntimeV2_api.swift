@@ -121,7 +121,7 @@ public struct LexRuntimeV2: AWSService {
     /// Removes session information for a specified bot, alias, and user ID.  You can use this operation to restart a conversation with a bot. When you remove a session, the entire history of the session is removed so that you can start again. You don't need to delete a session. Sessions have a time limit and will expire. Set the session time limit when you create the bot. The default is 5 minutes, but you can specify anything between 1 minute and 24 hours. If you specify a bot or alias ID that doesn't exist, you receive a BadRequestException.  If the locale doesn't exist in the bot, or if the locale hasn't been enables for the alias, you receive a BadRequestException.
     @Sendable
     @inlinable
-    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSessionResponse {
+    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = .current) async throws -> DeleteSessionResponse {
         try await self.client.execute(
             operation: "DeleteSession", 
             path: "/bots/{botId}/botAliases/{botAliasId}/botLocales/{localeId}/sessions/{sessionId}", 
@@ -145,7 +145,7 @@ public struct LexRuntimeV2: AWSService {
         botId: String,
         localeId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSessionResponse {
         let input = DeleteSessionRequest(
             botAliasId: botAliasId, 
@@ -159,7 +159,7 @@ public struct LexRuntimeV2: AWSService {
     /// Returns session information for a specified bot, alias, and user. For example, you can use this operation to retrieve session information for a user that has left a long-running session in use. If the bot, alias, or session identifier doesn't exist, Amazon Lex V2 returns a BadRequestException. If the locale doesn't exist or is not enabled for the alias, you receive a BadRequestException.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/bots/{botId}/botAliases/{botAliasId}/botLocales/{localeId}/sessions/{sessionId}", 
@@ -183,7 +183,7 @@ public struct LexRuntimeV2: AWSService {
         botId: String,
         localeId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             botAliasId: botAliasId, 
@@ -197,7 +197,7 @@ public struct LexRuntimeV2: AWSService {
     /// Creates a new session or modifies an existing session with an Amazon Lex V2 bot. Use this operation to enable your application to set the state of the bot.
     @Sendable
     @inlinable
-    public func putSession(_ input: PutSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSessionResponse {
+    public func putSession(_ input: PutSessionRequest, logger: Logger = .current) async throws -> PutSessionResponse {
         try await self.client.execute(
             operation: "PutSession", 
             path: "/bots/{botId}/botAliases/{botAliasId}/botLocales/{localeId}/sessions/{sessionId}", 
@@ -229,7 +229,7 @@ public struct LexRuntimeV2: AWSService {
         responseContentType: String? = nil,
         sessionId: String,
         sessionState: SessionState,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSessionResponse {
         let input = PutSessionRequest(
             botAliasId: botAliasId, 
@@ -247,7 +247,7 @@ public struct LexRuntimeV2: AWSService {
     /// Sends user input to Amazon Lex V2. Client applications use this API to send requests to Amazon Lex V2 at runtime. Amazon Lex V2 then interprets the user input using the machine learning model that it build for the bot. In response, Amazon Lex V2 returns the next message to convey to the user and an optional response card to display. If the optional post-fulfillment response is specified, the messages are returned as follows. For more information, see PostFulfillmentStatusSpecification.    Success message - Returned if the Lambda function completes successfully and the intent state is fulfilled or ready fulfillment if the message is present.    Failed message - The failed message is returned if the Lambda function throws an exception or if the Lambda function returns a failed intent state without a message.    Timeout message - If you don't configure a timeout message and a timeout, and the Lambda function doesn't return within 30 seconds, the timeout message is returned. If you configure a timeout, the timeout message is returned when the period times out.    For more information, see Completion message.
     @Sendable
     @inlinable
-    public func recognizeText(_ input: RecognizeTextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RecognizeTextResponse {
+    public func recognizeText(_ input: RecognizeTextRequest, logger: Logger = .current) async throws -> RecognizeTextResponse {
         try await self.client.execute(
             operation: "RecognizeText", 
             path: "/bots/{botId}/botAliases/{botAliasId}/botLocales/{localeId}/sessions/{sessionId}/text", 
@@ -277,7 +277,7 @@ public struct LexRuntimeV2: AWSService {
         sessionId: String,
         sessionState: SessionState? = nil,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RecognizeTextResponse {
         let input = RecognizeTextRequest(
             botAliasId: botAliasId, 
@@ -294,7 +294,7 @@ public struct LexRuntimeV2: AWSService {
     /// Sends user input to Amazon Lex V2. You can send text or speech. Clients use this API to send text and audio requests to Amazon Lex V2 at runtime. Amazon Lex V2 interprets the user input using the machine learning model built for the bot. The following request fields must be compressed with gzip and then base64 encoded before you send them to Amazon Lex V2.    requestAttributes   sessionState   The following response fields are compressed using gzip and then base64 encoded by Amazon Lex V2. Before you can use these fields, you must decode and decompress them.    inputTranscript   interpretations   messages   requestAttributes   sessionState   The example contains a Java application that compresses and encodes a Java object to send to Amazon Lex V2, and a second that decodes and decompresses a response from Amazon Lex V2. If the optional post-fulfillment response is specified, the messages are returned as follows. For more information, see PostFulfillmentStatusSpecification.    Success message - Returned if the Lambda function completes successfully and the intent state is fulfilled or ready fulfillment if the message is present.    Failed message - The failed message is returned if the Lambda function throws an exception or if the Lambda function returns a failed intent state without a message.    Timeout message - If you don't configure a timeout message and a timeout, and the Lambda function doesn't return within 30 seconds, the timeout message is returned. If you configure a timeout, the timeout message is returned when the period times out.    For more information, see Completion message.
     @Sendable
     @inlinable
-    public func recognizeUtterance(_ input: RecognizeUtteranceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RecognizeUtteranceResponse {
+    public func recognizeUtterance(_ input: RecognizeUtteranceRequest, logger: Logger = .current) async throws -> RecognizeUtteranceResponse {
         try await self.client.execute(
             operation: "RecognizeUtterance", 
             path: "/bots/{botId}/botAliases/{botAliasId}/botLocales/{localeId}/sessions/{sessionId}/utterance", 
@@ -328,7 +328,7 @@ public struct LexRuntimeV2: AWSService {
         responseContentType: String? = nil,
         sessionId: String,
         sessionState: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RecognizeUtteranceResponse {
         let input = RecognizeUtteranceRequest(
             botAliasId: botAliasId, 
@@ -348,7 +348,7 @@ public struct LexRuntimeV2: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func startConversation(_ input: StartConversationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartConversationResponse {
+    public func startConversation(_ input: StartConversationRequest, logger: Logger = .current) async throws -> StartConversationResponse {
         try await self.client.execute(
             operation: "StartConversation", 
             path: "/bots/{botId}/botAliases/{botAliasId}/botLocales/{localeId}/sessions/{sessionId}/conversation", 
@@ -377,7 +377,7 @@ public struct LexRuntimeV2: AWSService {
         localeId: String,
         requestEventStream: AWSEventStream<StartConversationRequestEventStream>,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartConversationResponse {
         let input = StartConversationRequest(
             botAliasId: botAliasId, 

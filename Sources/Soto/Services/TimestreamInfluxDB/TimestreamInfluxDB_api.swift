@@ -121,7 +121,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Creates a new on-demand backup of a Timestream for InfluxDB resource.
     @Sendable
     @inlinable
-    public func createDbBackup(_ input: CreateDbBackupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDbBackupOutput {
+    public func createDbBackup(_ input: CreateDbBackupInput, logger: Logger = .current) async throws -> CreateDbBackupOutput {
         try await self.client.execute(
             operation: "CreateDbBackup", 
             path: "/", 
@@ -145,7 +145,7 @@ public struct TimestreamInfluxDB: AWSService {
         name: String,
         retentionDays: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDbBackupOutput {
         let input = CreateDbBackupInput(
             dbResourceId: dbResourceId, 
@@ -159,7 +159,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Creates a new Timestream for InfluxDB cluster.
     @Sendable
     @inlinable
-    public func createDbCluster(_ input: CreateDbClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDbClusterOutput {
+    public func createDbCluster(_ input: CreateDbClusterInput, logger: Logger = .current) async throws -> CreateDbClusterOutput {
         try await self.client.execute(
             operation: "CreateDbCluster", 
             path: "/", 
@@ -217,7 +217,7 @@ public struct TimestreamInfluxDB: AWSService {
         username: String? = nil,
         vpcSecurityGroupIds: [String],
         vpcSubnetIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDbClusterOutput {
         let input = CreateDbClusterInput(
             allocatedStorage: allocatedStorage, 
@@ -248,7 +248,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Creates a new Timestream for InfluxDB DB instance.
     @Sendable
     @inlinable
-    public func createDbInstance(_ input: CreateDbInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDbInstanceOutput {
+    public func createDbInstance(_ input: CreateDbInstanceInput, logger: Logger = .current) async throws -> CreateDbInstanceOutput {
         try await self.client.execute(
             operation: "CreateDbInstance", 
             path: "/", 
@@ -304,7 +304,7 @@ public struct TimestreamInfluxDB: AWSService {
         username: String? = nil,
         vpcSecurityGroupIds: [String],
         vpcSubnetIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDbInstanceOutput {
         let input = CreateDbInstanceInput(
             allocatedStorage: allocatedStorage, 
@@ -334,7 +334,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Creates a new Timestream for InfluxDB DB parameter group to associate with DB instances.
     @Sendable
     @inlinable
-    public func createDbParameterGroup(_ input: CreateDbParameterGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDbParameterGroupOutput {
+    public func createDbParameterGroup(_ input: CreateDbParameterGroupInput, logger: Logger = .current) async throws -> CreateDbParameterGroupOutput {
         try await self.client.execute(
             operation: "CreateDbParameterGroup", 
             path: "/", 
@@ -358,7 +358,7 @@ public struct TimestreamInfluxDB: AWSService {
         name: String,
         parameters: Parameters? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDbParameterGroupOutput {
         let input = CreateDbParameterGroupInput(
             description: description, 
@@ -372,7 +372,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Deletes a Timestream for InfluxDB backup.
     @Sendable
     @inlinable
-    public func deleteDbBackup(_ input: DeleteDbBackupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDbBackupOutput {
+    public func deleteDbBackup(_ input: DeleteDbBackupInput, logger: Logger = .current) async throws -> DeleteDbBackupOutput {
         try await self.client.execute(
             operation: "DeleteDbBackup", 
             path: "/", 
@@ -390,7 +390,7 @@ public struct TimestreamInfluxDB: AWSService {
     @inlinable
     public func deleteDbBackup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDbBackupOutput {
         let input = DeleteDbBackupInput(
             identifier: identifier
@@ -401,7 +401,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Deletes a Timestream for InfluxDB cluster.
     @Sendable
     @inlinable
-    public func deleteDbCluster(_ input: DeleteDbClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDbClusterOutput {
+    public func deleteDbCluster(_ input: DeleteDbClusterInput, logger: Logger = .current) async throws -> DeleteDbClusterOutput {
         try await self.client.execute(
             operation: "DeleteDbCluster", 
             path: "/", 
@@ -421,7 +421,7 @@ public struct TimestreamInfluxDB: AWSService {
     public func deleteDbCluster(
         dbClusterId: String,
         retainAutomatedBackups: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDbClusterOutput {
         let input = DeleteDbClusterInput(
             dbClusterId: dbClusterId, 
@@ -433,7 +433,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Deletes a Timestream for InfluxDB DB instance.
     @Sendable
     @inlinable
-    public func deleteDbInstance(_ input: DeleteDbInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDbInstanceOutput {
+    public func deleteDbInstance(_ input: DeleteDbInstanceInput, logger: Logger = .current) async throws -> DeleteDbInstanceOutput {
         try await self.client.execute(
             operation: "DeleteDbInstance", 
             path: "/", 
@@ -453,7 +453,7 @@ public struct TimestreamInfluxDB: AWSService {
     public func deleteDbInstance(
         identifier: String,
         retainAutomatedBackups: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDbInstanceOutput {
         let input = DeleteDbInstanceInput(
             identifier: identifier, 
@@ -465,7 +465,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Returns information about a specific Timestream for InfluxDB backup.
     @Sendable
     @inlinable
-    public func getDbBackup(_ input: GetDbBackupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDbBackupOutput {
+    public func getDbBackup(_ input: GetDbBackupInput, logger: Logger = .current) async throws -> GetDbBackupOutput {
         try await self.client.execute(
             operation: "GetDbBackup", 
             path: "/", 
@@ -483,7 +483,7 @@ public struct TimestreamInfluxDB: AWSService {
     @inlinable
     public func getDbBackup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDbBackupOutput {
         let input = GetDbBackupInput(
             identifier: identifier
@@ -494,7 +494,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Retrieves information about a Timestream for InfluxDB cluster.
     @Sendable
     @inlinable
-    public func getDbCluster(_ input: GetDbClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDbClusterOutput {
+    public func getDbCluster(_ input: GetDbClusterInput, logger: Logger = .current) async throws -> GetDbClusterOutput {
         try await self.client.execute(
             operation: "GetDbCluster", 
             path: "/", 
@@ -512,7 +512,7 @@ public struct TimestreamInfluxDB: AWSService {
     @inlinable
     public func getDbCluster(
         dbClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDbClusterOutput {
         let input = GetDbClusterInput(
             dbClusterId: dbClusterId
@@ -523,7 +523,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Returns a Timestream for InfluxDB DB instance.
     @Sendable
     @inlinable
-    public func getDbInstance(_ input: GetDbInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDbInstanceOutput {
+    public func getDbInstance(_ input: GetDbInstanceInput, logger: Logger = .current) async throws -> GetDbInstanceOutput {
         try await self.client.execute(
             operation: "GetDbInstance", 
             path: "/", 
@@ -541,7 +541,7 @@ public struct TimestreamInfluxDB: AWSService {
     @inlinable
     public func getDbInstance(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDbInstanceOutput {
         let input = GetDbInstanceInput(
             identifier: identifier
@@ -552,7 +552,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Returns a Timestream for InfluxDB DB parameter group.
     @Sendable
     @inlinable
-    public func getDbParameterGroup(_ input: GetDbParameterGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDbParameterGroupOutput {
+    public func getDbParameterGroup(_ input: GetDbParameterGroupInput, logger: Logger = .current) async throws -> GetDbParameterGroupOutput {
         try await self.client.execute(
             operation: "GetDbParameterGroup", 
             path: "/", 
@@ -570,7 +570,7 @@ public struct TimestreamInfluxDB: AWSService {
     @inlinable
     public func getDbParameterGroup(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDbParameterGroupOutput {
         let input = GetDbParameterGroupInput(
             identifier: identifier
@@ -581,7 +581,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Returns a list of Timestream for InfluxDB backups.
     @Sendable
     @inlinable
-    public func listDbBackups(_ input: ListDbBackupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDbBackupsOutput {
+    public func listDbBackups(_ input: ListDbBackupsInput, logger: Logger = .current) async throws -> ListDbBackupsOutput {
         try await self.client.execute(
             operation: "ListDbBackups", 
             path: "/", 
@@ -603,7 +603,7 @@ public struct TimestreamInfluxDB: AWSService {
         dbResourceId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDbBackupsOutput {
         let input = ListDbBackupsInput(
             dbResourceId: dbResourceId, 
@@ -616,7 +616,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Returns a list of Timestream for InfluxDB DB clusters.
     @Sendable
     @inlinable
-    public func listDbClusters(_ input: ListDbClustersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDbClustersOutput {
+    public func listDbClusters(_ input: ListDbClustersInput, logger: Logger = .current) async throws -> ListDbClustersOutput {
         try await self.client.execute(
             operation: "ListDbClusters", 
             path: "/", 
@@ -636,7 +636,7 @@ public struct TimestreamInfluxDB: AWSService {
     public func listDbClusters(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDbClustersOutput {
         let input = ListDbClustersInput(
             maxResults: maxResults, 
@@ -648,7 +648,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Returns a list of Timestream for InfluxDB DB instances.
     @Sendable
     @inlinable
-    public func listDbInstances(_ input: ListDbInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDbInstancesOutput {
+    public func listDbInstances(_ input: ListDbInstancesInput, logger: Logger = .current) async throws -> ListDbInstancesOutput {
         try await self.client.execute(
             operation: "ListDbInstances", 
             path: "/", 
@@ -668,7 +668,7 @@ public struct TimestreamInfluxDB: AWSService {
     public func listDbInstances(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDbInstancesOutput {
         let input = ListDbInstancesInput(
             maxResults: maxResults, 
@@ -680,7 +680,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Returns a list of Timestream for InfluxDB clusters.
     @Sendable
     @inlinable
-    public func listDbInstancesForCluster(_ input: ListDbInstancesForClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDbInstancesForClusterOutput {
+    public func listDbInstancesForCluster(_ input: ListDbInstancesForClusterInput, logger: Logger = .current) async throws -> ListDbInstancesForClusterOutput {
         try await self.client.execute(
             operation: "ListDbInstancesForCluster", 
             path: "/", 
@@ -702,7 +702,7 @@ public struct TimestreamInfluxDB: AWSService {
         dbClusterId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDbInstancesForClusterOutput {
         let input = ListDbInstancesForClusterInput(
             dbClusterId: dbClusterId, 
@@ -715,7 +715,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Returns a list of Timestream for InfluxDB DB parameter groups.
     @Sendable
     @inlinable
-    public func listDbParameterGroups(_ input: ListDbParameterGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDbParameterGroupsOutput {
+    public func listDbParameterGroups(_ input: ListDbParameterGroupsInput, logger: Logger = .current) async throws -> ListDbParameterGroupsOutput {
         try await self.client.execute(
             operation: "ListDbParameterGroups", 
             path: "/", 
@@ -735,7 +735,7 @@ public struct TimestreamInfluxDB: AWSService {
     public func listDbParameterGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDbParameterGroupsOutput {
         let input = ListDbParameterGroupsInput(
             maxResults: maxResults, 
@@ -747,7 +747,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// A list of tags applied to the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -765,7 +765,7 @@ public struct TimestreamInfluxDB: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -776,7 +776,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Reboots a Timestream for InfluxDB cluster.
     @Sendable
     @inlinable
-    public func rebootDbCluster(_ input: RebootDbClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootDbClusterOutput {
+    public func rebootDbCluster(_ input: RebootDbClusterInput, logger: Logger = .current) async throws -> RebootDbClusterOutput {
         try await self.client.execute(
             operation: "RebootDbCluster", 
             path: "/", 
@@ -796,7 +796,7 @@ public struct TimestreamInfluxDB: AWSService {
     public func rebootDbCluster(
         dbClusterId: String,
         instanceIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootDbClusterOutput {
         let input = RebootDbClusterInput(
             dbClusterId: dbClusterId, 
@@ -808,7 +808,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Reboots a Timestream for InfluxDB instance.
     @Sendable
     @inlinable
-    public func rebootDbInstance(_ input: RebootDbInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootDbInstanceOutput {
+    public func rebootDbInstance(_ input: RebootDbInstanceInput, logger: Logger = .current) async throws -> RebootDbInstanceOutput {
         try await self.client.execute(
             operation: "RebootDbInstance", 
             path: "/", 
@@ -826,7 +826,7 @@ public struct TimestreamInfluxDB: AWSService {
     @inlinable
     public func rebootDbInstance(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootDbInstanceOutput {
         let input = RebootDbInstanceInput(
             identifier: identifier
@@ -837,7 +837,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Restores a Timestream for InfluxDB resource from a backup. By default, a new resource is created. You can optionally restore to the same resource using the REPLACE_EXISTING restore mode.
     @Sendable
     @inlinable
-    public func restoreFromDbBackup(_ input: RestoreFromDbBackupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreFromDbBackupOutput {
+    public func restoreFromDbBackup(_ input: RestoreFromDbBackupInput, logger: Logger = .current) async throws -> RestoreFromDbBackupOutput {
         try await self.client.execute(
             operation: "RestoreFromDbBackup", 
             path: "/", 
@@ -883,7 +883,7 @@ public struct TimestreamInfluxDB: AWSService {
         tags: [String: String]? = nil,
         vpcSecurityGroupIds: [String]? = nil,
         vpcSubnetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreFromDbBackupOutput {
         let input = RestoreFromDbBackupInput(
             dbBackupConfigurations: dbBackupConfigurations, 
@@ -908,7 +908,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Tags are composed of a Key/Value pairs. You can use tags to categorize and track your Timestream for InfluxDB resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -928,7 +928,7 @@ public struct TimestreamInfluxDB: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -940,7 +940,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Removes the tag from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -960,7 +960,7 @@ public struct TimestreamInfluxDB: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -972,7 +972,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Updates a Timestream for InfluxDB cluster.
     @Sendable
     @inlinable
-    public func updateDbCluster(_ input: UpdateDbClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDbClusterOutput {
+    public func updateDbCluster(_ input: UpdateDbClusterInput, logger: Logger = .current) async throws -> UpdateDbClusterOutput {
         try await self.client.execute(
             operation: "UpdateDbCluster", 
             path: "/", 
@@ -1004,7 +1004,7 @@ public struct TimestreamInfluxDB: AWSService {
         logDeliveryConfiguration: LogDeliveryConfiguration? = nil,
         maintenanceSchedule: MaintenanceSchedule? = nil,
         port: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDbClusterOutput {
         let input = UpdateDbClusterInput(
             dbBackupConfigurations: dbBackupConfigurations, 
@@ -1022,7 +1022,7 @@ public struct TimestreamInfluxDB: AWSService {
     /// Updates a Timestream for InfluxDB DB instance.
     @Sendable
     @inlinable
-    public func updateDbInstance(_ input: UpdateDbInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDbInstanceOutput {
+    public func updateDbInstance(_ input: UpdateDbInstanceInput, logger: Logger = .current) async throws -> UpdateDbInstanceOutput {
         try await self.client.execute(
             operation: "UpdateDbInstance", 
             path: "/", 
@@ -1058,7 +1058,7 @@ public struct TimestreamInfluxDB: AWSService {
         logDeliveryConfiguration: LogDeliveryConfiguration? = nil,
         maintenanceSchedule: MaintenanceSchedule? = nil,
         port: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDbInstanceOutput {
         let input = UpdateDbInstanceInput(
             allocatedStorage: allocatedStorage, 
@@ -1097,7 +1097,7 @@ extension TimestreamInfluxDB {
     @inlinable
     public func listDbBackupsPaginator(
         _ input: ListDbBackupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDbBackupsInput, ListDbBackupsOutput> {
         return .init(
             input: input,
@@ -1117,7 +1117,7 @@ extension TimestreamInfluxDB {
     public func listDbBackupsPaginator(
         dbResourceId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDbBackupsInput, ListDbBackupsOutput> {
         let input = ListDbBackupsInput(
             dbResourceId: dbResourceId, 
@@ -1134,7 +1134,7 @@ extension TimestreamInfluxDB {
     @inlinable
     public func listDbClustersPaginator(
         _ input: ListDbClustersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDbClustersInput, ListDbClustersOutput> {
         return .init(
             input: input,
@@ -1152,7 +1152,7 @@ extension TimestreamInfluxDB {
     @inlinable
     public func listDbClustersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDbClustersInput, ListDbClustersOutput> {
         let input = ListDbClustersInput(
             maxResults: maxResults
@@ -1168,7 +1168,7 @@ extension TimestreamInfluxDB {
     @inlinable
     public func listDbInstancesPaginator(
         _ input: ListDbInstancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDbInstancesInput, ListDbInstancesOutput> {
         return .init(
             input: input,
@@ -1186,7 +1186,7 @@ extension TimestreamInfluxDB {
     @inlinable
     public func listDbInstancesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDbInstancesInput, ListDbInstancesOutput> {
         let input = ListDbInstancesInput(
             maxResults: maxResults
@@ -1202,7 +1202,7 @@ extension TimestreamInfluxDB {
     @inlinable
     public func listDbInstancesForClusterPaginator(
         _ input: ListDbInstancesForClusterInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDbInstancesForClusterInput, ListDbInstancesForClusterOutput> {
         return .init(
             input: input,
@@ -1222,7 +1222,7 @@ extension TimestreamInfluxDB {
     public func listDbInstancesForClusterPaginator(
         dbClusterId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDbInstancesForClusterInput, ListDbInstancesForClusterOutput> {
         let input = ListDbInstancesForClusterInput(
             dbClusterId: dbClusterId, 
@@ -1239,7 +1239,7 @@ extension TimestreamInfluxDB {
     @inlinable
     public func listDbParameterGroupsPaginator(
         _ input: ListDbParameterGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDbParameterGroupsInput, ListDbParameterGroupsOutput> {
         return .init(
             input: input,
@@ -1257,7 +1257,7 @@ extension TimestreamInfluxDB {
     @inlinable
     public func listDbParameterGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDbParameterGroupsInput, ListDbParameterGroupsOutput> {
         let input = ListDbParameterGroupsInput(
             maxResults: maxResults

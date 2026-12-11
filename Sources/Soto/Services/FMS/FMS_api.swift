@@ -148,7 +148,7 @@ public struct FMS: AWSService {
     /// Sets a Firewall Manager default administrator account. The Firewall Manager default administrator account can manage third-party firewalls and has full administrative scope that allows administration of all policy types, accounts, organizational units, and Regions. This account must be a member account of the organization in Organizations whose resources you want to protect. For information about working with Firewall Manager administrator accounts, see Managing Firewall Manager administrators in the Firewall Manager Developer Guide.
     @Sendable
     @inlinable
-    public func associateAdminAccount(_ input: AssociateAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateAdminAccount(_ input: AssociateAdminAccountRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateAdminAccount", 
             path: "/", 
@@ -166,7 +166,7 @@ public struct FMS: AWSService {
     @inlinable
     public func associateAdminAccount(
         adminAccount: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateAdminAccountRequest(
             adminAccount: adminAccount
@@ -177,7 +177,7 @@ public struct FMS: AWSService {
     /// Sets the Firewall Manager policy administrator as a tenant administrator of a third-party firewall service. A tenant is an instance of the third-party firewall service that's associated with your Amazon Web Services customer account.
     @Sendable
     @inlinable
-    public func associateThirdPartyFirewall(_ input: AssociateThirdPartyFirewallRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateThirdPartyFirewallResponse {
+    public func associateThirdPartyFirewall(_ input: AssociateThirdPartyFirewallRequest, logger: Logger = .current) async throws -> AssociateThirdPartyFirewallResponse {
         try await self.client.execute(
             operation: "AssociateThirdPartyFirewall", 
             path: "/", 
@@ -195,7 +195,7 @@ public struct FMS: AWSService {
     @inlinable
     public func associateThirdPartyFirewall(
         thirdPartyFirewall: ThirdPartyFirewall,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateThirdPartyFirewallResponse {
         let input = AssociateThirdPartyFirewallRequest(
             thirdPartyFirewall: thirdPartyFirewall
@@ -206,7 +206,7 @@ public struct FMS: AWSService {
     /// Associate resources to a Firewall Manager resource set.
     @Sendable
     @inlinable
-    public func batchAssociateResource(_ input: BatchAssociateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateResourceResponse {
+    public func batchAssociateResource(_ input: BatchAssociateResourceRequest, logger: Logger = .current) async throws -> BatchAssociateResourceResponse {
         try await self.client.execute(
             operation: "BatchAssociateResource", 
             path: "/", 
@@ -226,7 +226,7 @@ public struct FMS: AWSService {
     public func batchAssociateResource(
         items: [String],
         resourceSetIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateResourceResponse {
         let input = BatchAssociateResourceRequest(
             items: items, 
@@ -238,7 +238,7 @@ public struct FMS: AWSService {
     /// Disassociates resources from a Firewall Manager resource set.
     @Sendable
     @inlinable
-    public func batchDisassociateResource(_ input: BatchDisassociateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateResourceResponse {
+    public func batchDisassociateResource(_ input: BatchDisassociateResourceRequest, logger: Logger = .current) async throws -> BatchDisassociateResourceResponse {
         try await self.client.execute(
             operation: "BatchDisassociateResource", 
             path: "/", 
@@ -258,7 +258,7 @@ public struct FMS: AWSService {
     public func batchDisassociateResource(
         items: [String],
         resourceSetIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateResourceResponse {
         let input = BatchDisassociateResourceRequest(
             items: items, 
@@ -270,7 +270,7 @@ public struct FMS: AWSService {
     /// Permanently deletes an Firewall Manager applications list.
     @Sendable
     @inlinable
-    public func deleteAppsList(_ input: DeleteAppsListRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAppsList(_ input: DeleteAppsListRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAppsList", 
             path: "/", 
@@ -288,7 +288,7 @@ public struct FMS: AWSService {
     @inlinable
     public func deleteAppsList(
         listId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAppsListRequest(
             listId: listId
@@ -299,7 +299,7 @@ public struct FMS: AWSService {
     /// Deletes an Firewall Manager association with the IAM role and the Amazon Simple Notification Service (SNS) topic that is used to record Firewall Manager SNS logs.
     @Sendable
     @inlinable
-    public func deleteNotificationChannel(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteNotificationChannel(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteNotificationChannel", 
             path: "/", 
@@ -312,7 +312,7 @@ public struct FMS: AWSService {
     /// Permanently deletes an Firewall Manager policy.
     @Sendable
     @inlinable
-    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePolicy", 
             path: "/", 
@@ -332,7 +332,7 @@ public struct FMS: AWSService {
     public func deletePolicy(
         deleteAllPolicyResources: Bool? = nil,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePolicyRequest(
             deleteAllPolicyResources: deleteAllPolicyResources, 
@@ -344,7 +344,7 @@ public struct FMS: AWSService {
     /// Permanently deletes an Firewall Manager protocols list.
     @Sendable
     @inlinable
-    public func deleteProtocolsList(_ input: DeleteProtocolsListRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProtocolsList(_ input: DeleteProtocolsListRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProtocolsList", 
             path: "/", 
@@ -362,7 +362,7 @@ public struct FMS: AWSService {
     @inlinable
     public func deleteProtocolsList(
         listId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProtocolsListRequest(
             listId: listId
@@ -373,7 +373,7 @@ public struct FMS: AWSService {
     /// Deletes the specified ResourceSet.
     @Sendable
     @inlinable
-    public func deleteResourceSet(_ input: DeleteResourceSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourceSet(_ input: DeleteResourceSetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourceSet", 
             path: "/", 
@@ -391,7 +391,7 @@ public struct FMS: AWSService {
     @inlinable
     public func deleteResourceSet(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourceSetRequest(
             identifier: identifier
@@ -402,7 +402,7 @@ public struct FMS: AWSService {
     /// Disassociates an Firewall Manager administrator account. To set a different account as an Firewall Manager administrator, submit a PutAdminAccount request. To set an account as a default administrator account, you must submit an AssociateAdminAccount request. Disassociation of the default administrator account follows the first in, last out principle. If you are the default administrator, all Firewall Manager administrators within the organization must first disassociate their accounts before you can disassociate your account.
     @Sendable
     @inlinable
-    public func disassociateAdminAccount(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateAdminAccount(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateAdminAccount", 
             path: "/", 
@@ -415,7 +415,7 @@ public struct FMS: AWSService {
     /// Disassociates a Firewall Manager policy administrator from a third-party firewall tenant. When you call DisassociateThirdPartyFirewall, the third-party firewall vendor deletes all of the firewalls that are associated with the account.
     @Sendable
     @inlinable
-    public func disassociateThirdPartyFirewall(_ input: DisassociateThirdPartyFirewallRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateThirdPartyFirewallResponse {
+    public func disassociateThirdPartyFirewall(_ input: DisassociateThirdPartyFirewallRequest, logger: Logger = .current) async throws -> DisassociateThirdPartyFirewallResponse {
         try await self.client.execute(
             operation: "DisassociateThirdPartyFirewall", 
             path: "/", 
@@ -433,7 +433,7 @@ public struct FMS: AWSService {
     @inlinable
     public func disassociateThirdPartyFirewall(
         thirdPartyFirewall: ThirdPartyFirewall,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateThirdPartyFirewallResponse {
         let input = DisassociateThirdPartyFirewallRequest(
             thirdPartyFirewall: thirdPartyFirewall
@@ -444,7 +444,7 @@ public struct FMS: AWSService {
     /// Returns the Organizations account that is associated with Firewall Manager as the Firewall Manager default administrator.
     @Sendable
     @inlinable
-    public func getAdminAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAdminAccountResponse {
+    public func getAdminAccount(logger: Logger = .current) async throws -> GetAdminAccountResponse {
         try await self.client.execute(
             operation: "GetAdminAccount", 
             path: "/", 
@@ -457,7 +457,7 @@ public struct FMS: AWSService {
     /// Returns information about the specified account's administrative scope. The administrative scope defines the resources that an Firewall Manager administrator can manage.
     @Sendable
     @inlinable
-    public func getAdminScope(_ input: GetAdminScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAdminScopeResponse {
+    public func getAdminScope(_ input: GetAdminScopeRequest, logger: Logger = .current) async throws -> GetAdminScopeResponse {
         try await self.client.execute(
             operation: "GetAdminScope", 
             path: "/", 
@@ -475,7 +475,7 @@ public struct FMS: AWSService {
     @inlinable
     public func getAdminScope(
         adminAccount: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAdminScopeResponse {
         let input = GetAdminScopeRequest(
             adminAccount: adminAccount
@@ -486,7 +486,7 @@ public struct FMS: AWSService {
     /// Returns information about the specified Firewall Manager applications list.
     @Sendable
     @inlinable
-    public func getAppsList(_ input: GetAppsListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAppsListResponse {
+    public func getAppsList(_ input: GetAppsListRequest, logger: Logger = .current) async throws -> GetAppsListResponse {
         try await self.client.execute(
             operation: "GetAppsList", 
             path: "/", 
@@ -506,7 +506,7 @@ public struct FMS: AWSService {
     public func getAppsList(
         defaultList: Bool? = nil,
         listId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAppsListResponse {
         let input = GetAppsListRequest(
             defaultList: defaultList, 
@@ -518,7 +518,7 @@ public struct FMS: AWSService {
     /// Returns detailed compliance information about the specified member account. Details include resources that are in and out of compliance with the specified policy.  The reasons for resources being considered compliant depend on the Firewall Manager policy type.
     @Sendable
     @inlinable
-    public func getComplianceDetail(_ input: GetComplianceDetailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComplianceDetailResponse {
+    public func getComplianceDetail(_ input: GetComplianceDetailRequest, logger: Logger = .current) async throws -> GetComplianceDetailResponse {
         try await self.client.execute(
             operation: "GetComplianceDetail", 
             path: "/", 
@@ -538,7 +538,7 @@ public struct FMS: AWSService {
     public func getComplianceDetail(
         memberAccount: String,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComplianceDetailResponse {
         let input = GetComplianceDetailRequest(
             memberAccount: memberAccount, 
@@ -550,7 +550,7 @@ public struct FMS: AWSService {
     /// Information about the Amazon Simple Notification Service (SNS) topic that is used to record Firewall Manager SNS logs.
     @Sendable
     @inlinable
-    public func getNotificationChannel(logger: Logger = AWSClient.loggingDisabled) async throws -> GetNotificationChannelResponse {
+    public func getNotificationChannel(logger: Logger = .current) async throws -> GetNotificationChannelResponse {
         try await self.client.execute(
             operation: "GetNotificationChannel", 
             path: "/", 
@@ -563,7 +563,7 @@ public struct FMS: AWSService {
     /// Returns information about the specified Firewall Manager policy.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyResponse {
+    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = .current) async throws -> GetPolicyResponse {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/", 
@@ -581,7 +581,7 @@ public struct FMS: AWSService {
     @inlinable
     public func getPolicy(
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyResponse {
         let input = GetPolicyRequest(
             policyId: policyId
@@ -592,7 +592,7 @@ public struct FMS: AWSService {
     /// If you created a Shield Advanced policy, returns policy-level attack summary information in the event of a potential DDoS attack. Other policy types are currently unsupported.
     @Sendable
     @inlinable
-    public func getProtectionStatus(_ input: GetProtectionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProtectionStatusResponse {
+    public func getProtectionStatus(_ input: GetProtectionStatusRequest, logger: Logger = .current) async throws -> GetProtectionStatusResponse {
         try await self.client.execute(
             operation: "GetProtectionStatus", 
             path: "/", 
@@ -620,7 +620,7 @@ public struct FMS: AWSService {
         nextToken: String? = nil,
         policyId: String,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProtectionStatusResponse {
         let input = GetProtectionStatusRequest(
             endTime: endTime, 
@@ -636,7 +636,7 @@ public struct FMS: AWSService {
     /// Returns information about the specified Firewall Manager protocols list.
     @Sendable
     @inlinable
-    public func getProtocolsList(_ input: GetProtocolsListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProtocolsListResponse {
+    public func getProtocolsList(_ input: GetProtocolsListRequest, logger: Logger = .current) async throws -> GetProtocolsListResponse {
         try await self.client.execute(
             operation: "GetProtocolsList", 
             path: "/", 
@@ -656,7 +656,7 @@ public struct FMS: AWSService {
     public func getProtocolsList(
         defaultList: Bool? = nil,
         listId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProtocolsListResponse {
         let input = GetProtocolsListRequest(
             defaultList: defaultList, 
@@ -668,7 +668,7 @@ public struct FMS: AWSService {
     /// Gets information about a specific resource set.
     @Sendable
     @inlinable
-    public func getResourceSet(_ input: GetResourceSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceSetResponse {
+    public func getResourceSet(_ input: GetResourceSetRequest, logger: Logger = .current) async throws -> GetResourceSetResponse {
         try await self.client.execute(
             operation: "GetResourceSet", 
             path: "/", 
@@ -686,7 +686,7 @@ public struct FMS: AWSService {
     @inlinable
     public func getResourceSet(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceSetResponse {
         let input = GetResourceSetRequest(
             identifier: identifier
@@ -697,7 +697,7 @@ public struct FMS: AWSService {
     /// The onboarding status of a Firewall Manager admin account to third-party firewall vendor tenant.
     @Sendable
     @inlinable
-    public func getThirdPartyFirewallAssociationStatus(_ input: GetThirdPartyFirewallAssociationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetThirdPartyFirewallAssociationStatusResponse {
+    public func getThirdPartyFirewallAssociationStatus(_ input: GetThirdPartyFirewallAssociationStatusRequest, logger: Logger = .current) async throws -> GetThirdPartyFirewallAssociationStatusResponse {
         try await self.client.execute(
             operation: "GetThirdPartyFirewallAssociationStatus", 
             path: "/", 
@@ -715,7 +715,7 @@ public struct FMS: AWSService {
     @inlinable
     public func getThirdPartyFirewallAssociationStatus(
         thirdPartyFirewall: ThirdPartyFirewall,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetThirdPartyFirewallAssociationStatusResponse {
         let input = GetThirdPartyFirewallAssociationStatusRequest(
             thirdPartyFirewall: thirdPartyFirewall
@@ -726,7 +726,7 @@ public struct FMS: AWSService {
     /// Retrieves violations for a resource based on the specified Firewall Manager policy and Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getViolationDetails(_ input: GetViolationDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetViolationDetailsResponse {
+    public func getViolationDetails(_ input: GetViolationDetailsRequest, logger: Logger = .current) async throws -> GetViolationDetailsResponse {
         try await self.client.execute(
             operation: "GetViolationDetails", 
             path: "/", 
@@ -750,7 +750,7 @@ public struct FMS: AWSService {
         policyId: String,
         resourceId: String,
         resourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetViolationDetailsResponse {
         let input = GetViolationDetailsRequest(
             memberAccount: memberAccount, 
@@ -764,7 +764,7 @@ public struct FMS: AWSService {
     /// Returns a AdminAccounts object that lists the Firewall Manager administrators within the organization that are onboarded to Firewall Manager by AssociateAdminAccount. This operation can be called only from the organization's management account.
     @Sendable
     @inlinable
-    public func listAdminAccountsForOrganization(_ input: ListAdminAccountsForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAdminAccountsForOrganizationResponse {
+    public func listAdminAccountsForOrganization(_ input: ListAdminAccountsForOrganizationRequest, logger: Logger = .current) async throws -> ListAdminAccountsForOrganizationResponse {
         try await self.client.execute(
             operation: "ListAdminAccountsForOrganization", 
             path: "/", 
@@ -784,7 +784,7 @@ public struct FMS: AWSService {
     public func listAdminAccountsForOrganization(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAdminAccountsForOrganizationResponse {
         let input = ListAdminAccountsForOrganizationRequest(
             maxResults: maxResults, 
@@ -796,7 +796,7 @@ public struct FMS: AWSService {
     /// Lists the accounts that are managing the specified Organizations member account. This is useful for any member account so that they can view the accounts who are managing their account. This operation only returns the managing administrators that have the requested account within their AdminScope.
     @Sendable
     @inlinable
-    public func listAdminsManagingAccount(_ input: ListAdminsManagingAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAdminsManagingAccountResponse {
+    public func listAdminsManagingAccount(_ input: ListAdminsManagingAccountRequest, logger: Logger = .current) async throws -> ListAdminsManagingAccountResponse {
         try await self.client.execute(
             operation: "ListAdminsManagingAccount", 
             path: "/", 
@@ -816,7 +816,7 @@ public struct FMS: AWSService {
     public func listAdminsManagingAccount(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAdminsManagingAccountResponse {
         let input = ListAdminsManagingAccountRequest(
             maxResults: maxResults, 
@@ -828,7 +828,7 @@ public struct FMS: AWSService {
     /// Returns an array of AppsListDataSummary objects.
     @Sendable
     @inlinable
-    public func listAppsLists(_ input: ListAppsListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAppsListsResponse {
+    public func listAppsLists(_ input: ListAppsListsRequest, logger: Logger = .current) async throws -> ListAppsListsResponse {
         try await self.client.execute(
             operation: "ListAppsLists", 
             path: "/", 
@@ -850,7 +850,7 @@ public struct FMS: AWSService {
         defaultLists: Bool? = nil,
         maxResults: Int,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAppsListsResponse {
         let input = ListAppsListsRequest(
             defaultLists: defaultLists, 
@@ -863,7 +863,7 @@ public struct FMS: AWSService {
     /// Returns an array of PolicyComplianceStatus objects. Use PolicyComplianceStatus to get a summary of which member accounts are protected by the specified policy.
     @Sendable
     @inlinable
-    public func listComplianceStatus(_ input: ListComplianceStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComplianceStatusResponse {
+    public func listComplianceStatus(_ input: ListComplianceStatusRequest, logger: Logger = .current) async throws -> ListComplianceStatusResponse {
         try await self.client.execute(
             operation: "ListComplianceStatus", 
             path: "/", 
@@ -885,7 +885,7 @@ public struct FMS: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComplianceStatusResponse {
         let input = ListComplianceStatusRequest(
             maxResults: maxResults, 
@@ -898,7 +898,7 @@ public struct FMS: AWSService {
     /// Returns an array of resources in the organization's accounts that are available to be associated with a resource set.
     @Sendable
     @inlinable
-    public func listDiscoveredResources(_ input: ListDiscoveredResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDiscoveredResourcesResponse {
+    public func listDiscoveredResources(_ input: ListDiscoveredResourcesRequest, logger: Logger = .current) async throws -> ListDiscoveredResourcesResponse {
         try await self.client.execute(
             operation: "ListDiscoveredResources", 
             path: "/", 
@@ -922,7 +922,7 @@ public struct FMS: AWSService {
         memberAccountIds: [String],
         nextToken: String? = nil,
         resourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDiscoveredResourcesResponse {
         let input = ListDiscoveredResourcesRequest(
             maxResults: maxResults, 
@@ -936,7 +936,7 @@ public struct FMS: AWSService {
     /// Returns a MemberAccounts object that lists the member accounts in the administrator's Amazon Web Services organization. Either an Firewall Manager administrator or the organization's management account can make this request.
     @Sendable
     @inlinable
-    public func listMemberAccounts(_ input: ListMemberAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMemberAccountsResponse {
+    public func listMemberAccounts(_ input: ListMemberAccountsRequest, logger: Logger = .current) async throws -> ListMemberAccountsResponse {
         try await self.client.execute(
             operation: "ListMemberAccounts", 
             path: "/", 
@@ -956,7 +956,7 @@ public struct FMS: AWSService {
     public func listMemberAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMemberAccountsResponse {
         let input = ListMemberAccountsRequest(
             maxResults: maxResults, 
@@ -968,7 +968,7 @@ public struct FMS: AWSService {
     /// Returns an array of PolicySummary objects.
     @Sendable
     @inlinable
-    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoliciesResponse {
+    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = .current) async throws -> ListPoliciesResponse {
         try await self.client.execute(
             operation: "ListPolicies", 
             path: "/", 
@@ -988,7 +988,7 @@ public struct FMS: AWSService {
     public func listPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoliciesResponse {
         let input = ListPoliciesRequest(
             maxResults: maxResults, 
@@ -1000,7 +1000,7 @@ public struct FMS: AWSService {
     /// Returns an array of ProtocolsListDataSummary objects.
     @Sendable
     @inlinable
-    public func listProtocolsLists(_ input: ListProtocolsListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProtocolsListsResponse {
+    public func listProtocolsLists(_ input: ListProtocolsListsRequest, logger: Logger = .current) async throws -> ListProtocolsListsResponse {
         try await self.client.execute(
             operation: "ListProtocolsLists", 
             path: "/", 
@@ -1022,7 +1022,7 @@ public struct FMS: AWSService {
         defaultLists: Bool? = nil,
         maxResults: Int,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProtocolsListsResponse {
         let input = ListProtocolsListsRequest(
             defaultLists: defaultLists, 
@@ -1035,7 +1035,7 @@ public struct FMS: AWSService {
     /// Returns an array of resources that are currently associated to a resource set.
     @Sendable
     @inlinable
-    public func listResourceSetResources(_ input: ListResourceSetResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceSetResourcesResponse {
+    public func listResourceSetResources(_ input: ListResourceSetResourcesRequest, logger: Logger = .current) async throws -> ListResourceSetResourcesResponse {
         try await self.client.execute(
             operation: "ListResourceSetResources", 
             path: "/", 
@@ -1057,7 +1057,7 @@ public struct FMS: AWSService {
         identifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceSetResourcesResponse {
         let input = ListResourceSetResourcesRequest(
             identifier: identifier, 
@@ -1070,7 +1070,7 @@ public struct FMS: AWSService {
     /// Returns an array of ResourceSetSummary objects.
     @Sendable
     @inlinable
-    public func listResourceSets(_ input: ListResourceSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceSetsResponse {
+    public func listResourceSets(_ input: ListResourceSetsRequest, logger: Logger = .current) async throws -> ListResourceSetsResponse {
         try await self.client.execute(
             operation: "ListResourceSets", 
             path: "/", 
@@ -1090,7 +1090,7 @@ public struct FMS: AWSService {
     public func listResourceSets(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceSetsResponse {
         let input = ListResourceSetsRequest(
             maxResults: maxResults, 
@@ -1102,7 +1102,7 @@ public struct FMS: AWSService {
     /// Retrieves the list of tags for the specified Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1120,7 +1120,7 @@ public struct FMS: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1131,7 +1131,7 @@ public struct FMS: AWSService {
     /// Retrieves a list of all of the third-party firewall policies that are associated with the third-party firewall administrator's account.
     @Sendable
     @inlinable
-    public func listThirdPartyFirewallFirewallPolicies(_ input: ListThirdPartyFirewallFirewallPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThirdPartyFirewallFirewallPoliciesResponse {
+    public func listThirdPartyFirewallFirewallPolicies(_ input: ListThirdPartyFirewallFirewallPoliciesRequest, logger: Logger = .current) async throws -> ListThirdPartyFirewallFirewallPoliciesResponse {
         try await self.client.execute(
             operation: "ListThirdPartyFirewallFirewallPolicies", 
             path: "/", 
@@ -1153,7 +1153,7 @@ public struct FMS: AWSService {
         maxResults: Int,
         nextToken: String? = nil,
         thirdPartyFirewall: ThirdPartyFirewall,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListThirdPartyFirewallFirewallPoliciesResponse {
         let input = ListThirdPartyFirewallFirewallPoliciesRequest(
             maxResults: maxResults, 
@@ -1166,7 +1166,7 @@ public struct FMS: AWSService {
     /// Creates or updates an Firewall Manager administrator account. The account must be a member of the organization that was onboarded to Firewall Manager by AssociateAdminAccount. Only the organization's management account can create an Firewall Manager administrator account. When you create an Firewall Manager administrator account, the service checks to see if the account is already a delegated administrator within Organizations. If the account isn't a delegated administrator, Firewall Manager calls Organizations to delegate the account within Organizations. For more information about administrator accounts within Organizations, see Managing the Amazon Web Services Accounts in Your Organization.
     @Sendable
     @inlinable
-    public func putAdminAccount(_ input: PutAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putAdminAccount(_ input: PutAdminAccountRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutAdminAccount", 
             path: "/", 
@@ -1186,7 +1186,7 @@ public struct FMS: AWSService {
     public func putAdminAccount(
         adminAccount: String,
         adminScope: AdminScope? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutAdminAccountRequest(
             adminAccount: adminAccount, 
@@ -1198,7 +1198,7 @@ public struct FMS: AWSService {
     /// Creates an Firewall Manager applications list.
     @Sendable
     @inlinable
-    public func putAppsList(_ input: PutAppsListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAppsListResponse {
+    public func putAppsList(_ input: PutAppsListRequest, logger: Logger = .current) async throws -> PutAppsListResponse {
         try await self.client.execute(
             operation: "PutAppsList", 
             path: "/", 
@@ -1218,7 +1218,7 @@ public struct FMS: AWSService {
     public func putAppsList(
         appsList: AppsListData,
         tagList: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAppsListResponse {
         let input = PutAppsListRequest(
             appsList: appsList, 
@@ -1230,7 +1230,7 @@ public struct FMS: AWSService {
     /// Designates the IAM role and Amazon Simple Notification Service (SNS) topic that Firewall Manager uses to record SNS logs. To perform this action outside of the console, you must first configure the SNS topic's access policy to allow the SnsRoleName to publish SNS logs. If the SnsRoleName provided is a role other than the AWSServiceRoleForFMS service-linked role, this role must have a trust relationship configured to allow the Firewall Manager service principal fms.amazonaws.com to assume this role. For information about configuring an SNS access policy, see Service roles for Firewall Manager in the Firewall Manager Developer Guide.
     @Sendable
     @inlinable
-    public func putNotificationChannel(_ input: PutNotificationChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putNotificationChannel(_ input: PutNotificationChannelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutNotificationChannel", 
             path: "/", 
@@ -1250,7 +1250,7 @@ public struct FMS: AWSService {
     public func putNotificationChannel(
         snsRoleName: String,
         snsTopicArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutNotificationChannelRequest(
             snsRoleName: snsRoleName, 
@@ -1275,7 +1275,7 @@ public struct FMS: AWSService {
     /// 						Fortigate Cloud Native Firewall (CNF) protections. Fortigate CNF is a cloud-centered solution that blocks Zero-Day threats and secures cloud infrastructures with industry-leading advanced threat prevention, smart web application firewalls (WAF), and API protection.
     @Sendable
     @inlinable
-    public func putPolicy(_ input: PutPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPolicyResponse {
+    public func putPolicy(_ input: PutPolicyRequest, logger: Logger = .current) async throws -> PutPolicyResponse {
         try await self.client.execute(
             operation: "PutPolicy", 
             path: "/", 
@@ -1308,7 +1308,7 @@ public struct FMS: AWSService {
     public func putPolicy(
         policy: Policy,
         tagList: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPolicyResponse {
         let input = PutPolicyRequest(
             policy: policy, 
@@ -1320,7 +1320,7 @@ public struct FMS: AWSService {
     /// Creates an Firewall Manager protocols list.
     @Sendable
     @inlinable
-    public func putProtocolsList(_ input: PutProtocolsListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutProtocolsListResponse {
+    public func putProtocolsList(_ input: PutProtocolsListRequest, logger: Logger = .current) async throws -> PutProtocolsListResponse {
         try await self.client.execute(
             operation: "PutProtocolsList", 
             path: "/", 
@@ -1340,7 +1340,7 @@ public struct FMS: AWSService {
     public func putProtocolsList(
         protocolsList: ProtocolsListData,
         tagList: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutProtocolsListResponse {
         let input = PutProtocolsListRequest(
             protocolsList: protocolsList, 
@@ -1352,7 +1352,7 @@ public struct FMS: AWSService {
     /// Creates the resource set. An Firewall Manager resource set defines the resources to import into an Firewall Manager policy from another Amazon Web Services service.
     @Sendable
     @inlinable
-    public func putResourceSet(_ input: PutResourceSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourceSetResponse {
+    public func putResourceSet(_ input: PutResourceSetRequest, logger: Logger = .current) async throws -> PutResourceSetResponse {
         try await self.client.execute(
             operation: "PutResourceSet", 
             path: "/", 
@@ -1372,7 +1372,7 @@ public struct FMS: AWSService {
     public func putResourceSet(
         resourceSet: ResourceSet,
         tagList: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourceSetResponse {
         let input = PutResourceSetRequest(
             resourceSet: resourceSet, 
@@ -1384,7 +1384,7 @@ public struct FMS: AWSService {
     /// Adds one or more tags to an Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1404,7 +1404,7 @@ public struct FMS: AWSService {
     public func tagResource(
         resourceArn: String,
         tagList: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1416,7 +1416,7 @@ public struct FMS: AWSService {
     /// Removes one or more tags from an Amazon Web Services resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1436,7 +1436,7 @@ public struct FMS: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1467,7 +1467,7 @@ extension FMS {
     @inlinable
     public func listAdminAccountsForOrganizationPaginator(
         _ input: ListAdminAccountsForOrganizationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAdminAccountsForOrganizationRequest, ListAdminAccountsForOrganizationResponse> {
         return .init(
             input: input,
@@ -1485,7 +1485,7 @@ extension FMS {
     @inlinable
     public func listAdminAccountsForOrganizationPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAdminAccountsForOrganizationRequest, ListAdminAccountsForOrganizationResponse> {
         let input = ListAdminAccountsForOrganizationRequest(
             maxResults: maxResults
@@ -1501,7 +1501,7 @@ extension FMS {
     @inlinable
     public func listAdminsManagingAccountPaginator(
         _ input: ListAdminsManagingAccountRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAdminsManagingAccountRequest, ListAdminsManagingAccountResponse> {
         return .init(
             input: input,
@@ -1519,7 +1519,7 @@ extension FMS {
     @inlinable
     public func listAdminsManagingAccountPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAdminsManagingAccountRequest, ListAdminsManagingAccountResponse> {
         let input = ListAdminsManagingAccountRequest(
             maxResults: maxResults
@@ -1535,7 +1535,7 @@ extension FMS {
     @inlinable
     public func listAppsListsPaginator(
         _ input: ListAppsListsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAppsListsRequest, ListAppsListsResponse> {
         return .init(
             input: input,
@@ -1555,7 +1555,7 @@ extension FMS {
     public func listAppsListsPaginator(
         defaultLists: Bool? = nil,
         maxResults: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAppsListsRequest, ListAppsListsResponse> {
         let input = ListAppsListsRequest(
             defaultLists: defaultLists, 
@@ -1572,7 +1572,7 @@ extension FMS {
     @inlinable
     public func listComplianceStatusPaginator(
         _ input: ListComplianceStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComplianceStatusRequest, ListComplianceStatusResponse> {
         return .init(
             input: input,
@@ -1592,7 +1592,7 @@ extension FMS {
     public func listComplianceStatusPaginator(
         maxResults: Int? = nil,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComplianceStatusRequest, ListComplianceStatusResponse> {
         let input = ListComplianceStatusRequest(
             maxResults: maxResults, 
@@ -1609,7 +1609,7 @@ extension FMS {
     @inlinable
     public func listMemberAccountsPaginator(
         _ input: ListMemberAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMemberAccountsRequest, ListMemberAccountsResponse> {
         return .init(
             input: input,
@@ -1627,7 +1627,7 @@ extension FMS {
     @inlinable
     public func listMemberAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMemberAccountsRequest, ListMemberAccountsResponse> {
         let input = ListMemberAccountsRequest(
             maxResults: maxResults
@@ -1643,7 +1643,7 @@ extension FMS {
     @inlinable
     public func listPoliciesPaginator(
         _ input: ListPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         return .init(
             input: input,
@@ -1661,7 +1661,7 @@ extension FMS {
     @inlinable
     public func listPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         let input = ListPoliciesRequest(
             maxResults: maxResults
@@ -1677,7 +1677,7 @@ extension FMS {
     @inlinable
     public func listProtocolsListsPaginator(
         _ input: ListProtocolsListsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProtocolsListsRequest, ListProtocolsListsResponse> {
         return .init(
             input: input,
@@ -1697,7 +1697,7 @@ extension FMS {
     public func listProtocolsListsPaginator(
         defaultLists: Bool? = nil,
         maxResults: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProtocolsListsRequest, ListProtocolsListsResponse> {
         let input = ListProtocolsListsRequest(
             defaultLists: defaultLists, 
@@ -1714,7 +1714,7 @@ extension FMS {
     @inlinable
     public func listThirdPartyFirewallFirewallPoliciesPaginator(
         _ input: ListThirdPartyFirewallFirewallPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListThirdPartyFirewallFirewallPoliciesRequest, ListThirdPartyFirewallFirewallPoliciesResponse> {
         return .init(
             input: input,
@@ -1734,7 +1734,7 @@ extension FMS {
     public func listThirdPartyFirewallFirewallPoliciesPaginator(
         maxResults: Int,
         thirdPartyFirewall: ThirdPartyFirewall,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListThirdPartyFirewallFirewallPoliciesRequest, ListThirdPartyFirewallFirewallPoliciesResponse> {
         let input = ListThirdPartyFirewallFirewallPoliciesRequest(
             maxResults: maxResults, 

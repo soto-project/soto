@@ -121,7 +121,7 @@ public struct MWAAServerless: AWSService {
     /// Creates a new workflow in Amazon Managed Workflows for Apache Airflow Serverless. This operation initializes a workflow with the specified configuration including the workflow definition, execution role, and optional settings for encryption, logging, and networking. You must provide the workflow definition as a YAML file stored in Amazon S3 that defines the DAG structure using supported Amazon Web Services operators. Amazon Managed Workflows for Apache Airflow Serverless automatically creates the first version of the workflow and sets up the necessary execution environment with multi-tenant isolation and security controls.
     @Sendable
     @inlinable
-    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowResponse {
+    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = .current) async throws -> CreateWorkflowResponse {
         try await self.client.execute(
             operation: "CreateWorkflow", 
             path: "/workflows", 
@@ -161,7 +161,7 @@ public struct MWAAServerless: AWSService {
         roleArn: String,
         tags: [String: String]? = nil,
         triggerMode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowResponse {
         let input = CreateWorkflowRequest(
             clientToken: clientToken, 
@@ -183,7 +183,7 @@ public struct MWAAServerless: AWSService {
     /// Deletes a workflow and all its versions. This operation permanently removes the workflow and cannot be undone. Amazon Managed Workflows for Apache Airflow Serverless ensures that all associated resources are properly cleaned up, including stopping any running executions, removing scheduled triggers, and cleaning up execution history. The deletion process respects the multi-tenant isolation boundaries and ensures that no residual data or configurations remain that could affect other customers or workflows.
     @Sendable
     @inlinable
-    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkflowResponse {
+    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = .current) async throws -> DeleteWorkflowResponse {
         try await self.client.execute(
             operation: "DeleteWorkflow", 
             path: "/workflows/{WorkflowArn}", 
@@ -203,7 +203,7 @@ public struct MWAAServerless: AWSService {
     public func deleteWorkflow(
         workflowArn: String,
         workflowVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkflowResponse {
         let input = DeleteWorkflowRequest(
             workflowArn: workflowArn, 
@@ -215,7 +215,7 @@ public struct MWAAServerless: AWSService {
     /// Retrieves detailed information about a specific task instance within a workflow run. Task instances represent individual tasks that are executed as part of a workflow in the Amazon Managed Workflows for Apache Airflow Serverless environment. Each task instance runs in an isolated ECS container with dedicated resources and security boundaries. The service tracks task execution state, retry attempts, and provides detailed timing and error information for troubleshooting and monitoring purposes.
     @Sendable
     @inlinable
-    public func getTaskInstance(_ input: GetTaskInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTaskInstanceResponse {
+    public func getTaskInstance(_ input: GetTaskInstanceRequest, logger: Logger = .current) async throws -> GetTaskInstanceResponse {
         try await self.client.execute(
             operation: "GetTaskInstance", 
             path: "/workflows/{WorkflowArn}/runs/{RunId}/tasks/{TaskInstanceId}", 
@@ -237,7 +237,7 @@ public struct MWAAServerless: AWSService {
         runId: String,
         taskInstanceId: String,
         workflowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTaskInstanceResponse {
         let input = GetTaskInstanceRequest(
             runId: runId, 
@@ -250,7 +250,7 @@ public struct MWAAServerless: AWSService {
     /// Retrieves detailed information about a workflow, including its configuration, status, and metadata.
     @Sendable
     @inlinable
-    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowResponse {
+    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = .current) async throws -> GetWorkflowResponse {
         try await self.client.execute(
             operation: "GetWorkflow", 
             path: "/workflows/{WorkflowArn}", 
@@ -270,7 +270,7 @@ public struct MWAAServerless: AWSService {
     public func getWorkflow(
         workflowArn: String,
         workflowVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowResponse {
         let input = GetWorkflowRequest(
             workflowArn: workflowArn, 
@@ -282,7 +282,7 @@ public struct MWAAServerless: AWSService {
     /// Retrieves detailed information about a specific workflow run, including its status, execution details, and task instances.
     @Sendable
     @inlinable
-    public func getWorkflowRun(_ input: GetWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowRunResponse {
+    public func getWorkflowRun(_ input: GetWorkflowRunRequest, logger: Logger = .current) async throws -> GetWorkflowRunResponse {
         try await self.client.execute(
             operation: "GetWorkflowRun", 
             path: "/workflows/{WorkflowArn}/runs/{RunId}", 
@@ -302,7 +302,7 @@ public struct MWAAServerless: AWSService {
     public func getWorkflowRun(
         runId: String,
         workflowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowRunResponse {
         let input = GetWorkflowRunRequest(
             runId: runId, 
@@ -314,7 +314,7 @@ public struct MWAAServerless: AWSService {
     /// Lists all tags that are associated with a specified Amazon Managed Workflows for Apache Airflow Serverless resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -332,7 +332,7 @@ public struct MWAAServerless: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -343,7 +343,7 @@ public struct MWAAServerless: AWSService {
     /// Lists all task instances for a specific workflow run, with optional pagination support.
     @Sendable
     @inlinable
-    public func listTaskInstances(_ input: ListTaskInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTaskInstancesResponse {
+    public func listTaskInstances(_ input: ListTaskInstancesRequest, logger: Logger = .current) async throws -> ListTaskInstancesResponse {
         try await self.client.execute(
             operation: "ListTaskInstances", 
             path: "/workflows/{WorkflowArn}/runs/{RunId}/tasks", 
@@ -367,7 +367,7 @@ public struct MWAAServerless: AWSService {
         nextToken: String? = nil,
         runId: String,
         workflowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTaskInstancesResponse {
         let input = ListTaskInstancesRequest(
             maxResults: maxResults, 
@@ -381,7 +381,7 @@ public struct MWAAServerless: AWSService {
     /// Lists all runs for a specified workflow, with optional pagination and filtering support.
     @Sendable
     @inlinable
-    public func listWorkflowRuns(_ input: ListWorkflowRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowRunsResponse {
+    public func listWorkflowRuns(_ input: ListWorkflowRunsRequest, logger: Logger = .current) async throws -> ListWorkflowRunsResponse {
         try await self.client.execute(
             operation: "ListWorkflowRuns", 
             path: "/workflows/{WorkflowArn}/runs", 
@@ -405,7 +405,7 @@ public struct MWAAServerless: AWSService {
         nextToken: String? = nil,
         workflowArn: String,
         workflowVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowRunsResponse {
         let input = ListWorkflowRunsRequest(
             maxResults: maxResults, 
@@ -419,7 +419,7 @@ public struct MWAAServerless: AWSService {
     /// Lists all versions of a specified workflow, with optional pagination support.
     @Sendable
     @inlinable
-    public func listWorkflowVersions(_ input: ListWorkflowVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowVersionsResponse {
+    public func listWorkflowVersions(_ input: ListWorkflowVersionsRequest, logger: Logger = .current) async throws -> ListWorkflowVersionsResponse {
         try await self.client.execute(
             operation: "ListWorkflowVersions", 
             path: "/workflows/{WorkflowArn}/versions", 
@@ -441,7 +441,7 @@ public struct MWAAServerless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workflowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowVersionsResponse {
         let input = ListWorkflowVersionsRequest(
             maxResults: maxResults, 
@@ -454,7 +454,7 @@ public struct MWAAServerless: AWSService {
     /// Lists all workflows in your account, with optional pagination support. This operation returns summary information for workflows, showing only the most recently created version of each workflow. Amazon Managed Workflows for Apache Airflow Serverless maintains workflow metadata in a highly available, distributed storage system that enables efficient querying and filtering. The service implements proper access controls to ensure you can only view workflows that you have permissions to access, supporting both individual and team-based workflow management scenarios.
     @Sendable
     @inlinable
-    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowsResponse {
+    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = .current) async throws -> ListWorkflowsResponse {
         try await self.client.execute(
             operation: "ListWorkflows", 
             path: "/workflows", 
@@ -474,7 +474,7 @@ public struct MWAAServerless: AWSService {
     public func listWorkflows(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowsResponse {
         let input = ListWorkflowsRequest(
             maxResults: maxResults, 
@@ -486,7 +486,7 @@ public struct MWAAServerless: AWSService {
     /// Starts a new execution of a workflow. This operation creates a workflow run that executes the tasks that are defined in the workflow. Amazon Managed Workflows for Apache Airflow Serverless schedules the workflow execution across its managed Airflow environment, automatically scaling ECS worker tasks based on the workload. The service handles task isolation, dependency resolution, and provides comprehensive monitoring and logging throughout the execution lifecycle.
     @Sendable
     @inlinable
-    public func startWorkflowRun(_ input: StartWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartWorkflowRunResponse {
+    public func startWorkflowRun(_ input: StartWorkflowRunRequest, logger: Logger = .current) async throws -> StartWorkflowRunResponse {
         try await self.client.execute(
             operation: "StartWorkflowRun", 
             path: "/workflows/{WorkflowArn}/runs", 
@@ -510,7 +510,7 @@ public struct MWAAServerless: AWSService {
         overrideParameters: [String: AWSDocument]? = nil,
         workflowArn: String,
         workflowVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartWorkflowRunResponse {
         let input = StartWorkflowRunRequest(
             clientToken: clientToken, 
@@ -524,7 +524,7 @@ public struct MWAAServerless: AWSService {
     /// Stops a running workflow execution. This operation terminates all running tasks and prevents new tasks from starting. Amazon Managed Workflows for Apache Airflow Serverless gracefully shuts down the workflow execution by stopping task scheduling and terminating active ECS worker containers. The operation transitions the workflow run to a STOPPING state and then to STOPPED once all cleanup is complete. In-flight tasks may complete or be terminated depending on their current execution state.
     @Sendable
     @inlinable
-    public func stopWorkflowRun(_ input: StopWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopWorkflowRunResponse {
+    public func stopWorkflowRun(_ input: StopWorkflowRunRequest, logger: Logger = .current) async throws -> StopWorkflowRunResponse {
         try await self.client.execute(
             operation: "StopWorkflowRun", 
             path: "/workflows/{WorkflowArn}/runs/{RunId}", 
@@ -544,7 +544,7 @@ public struct MWAAServerless: AWSService {
     public func stopWorkflowRun(
         runId: String,
         workflowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopWorkflowRunResponse {
         let input = StopWorkflowRunRequest(
             runId: runId, 
@@ -556,7 +556,7 @@ public struct MWAAServerless: AWSService {
     /// Adds tags to an Amazon Managed Workflows for Apache Airflow Serverless resource. Tags are key-value pairs that help you organize and categorize your resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -576,7 +576,7 @@ public struct MWAAServerless: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -588,7 +588,7 @@ public struct MWAAServerless: AWSService {
     /// Removes tags from an Amazon Managed Workflows for Apache Airflow Serverless resource. This operation removes the specified tags from the resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -608,7 +608,7 @@ public struct MWAAServerless: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -620,7 +620,7 @@ public struct MWAAServerless: AWSService {
     /// Updates an existing workflow with new configuration settings. This operation allows you to modify the workflow definition, role, and other settings. When you update a workflow, Amazon Managed Workflows for Apache Airflow Serverless automatically creates a new version with the updated configuration and disables scheduling on all previous versions to ensure only one version is actively scheduled at a time. The update operation maintains workflow history while providing a clean transition to the new configuration.
     @Sendable
     @inlinable
-    public func updateWorkflow(_ input: UpdateWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkflowResponse {
+    public func updateWorkflow(_ input: UpdateWorkflowRequest, logger: Logger = .current) async throws -> UpdateWorkflowResponse {
         try await self.client.execute(
             operation: "UpdateWorkflow", 
             path: "/workflows/{WorkflowArn}", 
@@ -654,7 +654,7 @@ public struct MWAAServerless: AWSService {
         roleArn: String,
         triggerMode: String? = nil,
         workflowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkflowResponse {
         let input = UpdateWorkflowRequest(
             code: code, 
@@ -692,7 +692,7 @@ extension MWAAServerless {
     @inlinable
     public func listTaskInstancesPaginator(
         _ input: ListTaskInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTaskInstancesRequest, ListTaskInstancesResponse> {
         return .init(
             input: input,
@@ -714,7 +714,7 @@ extension MWAAServerless {
         maxResults: Int? = nil,
         runId: String,
         workflowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTaskInstancesRequest, ListTaskInstancesResponse> {
         let input = ListTaskInstancesRequest(
             maxResults: maxResults, 
@@ -732,7 +732,7 @@ extension MWAAServerless {
     @inlinable
     public func listWorkflowRunsPaginator(
         _ input: ListWorkflowRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowRunsRequest, ListWorkflowRunsResponse> {
         return .init(
             input: input,
@@ -754,7 +754,7 @@ extension MWAAServerless {
         maxResults: Int? = nil,
         workflowArn: String,
         workflowVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowRunsRequest, ListWorkflowRunsResponse> {
         let input = ListWorkflowRunsRequest(
             maxResults: maxResults, 
@@ -772,7 +772,7 @@ extension MWAAServerless {
     @inlinable
     public func listWorkflowVersionsPaginator(
         _ input: ListWorkflowVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowVersionsRequest, ListWorkflowVersionsResponse> {
         return .init(
             input: input,
@@ -792,7 +792,7 @@ extension MWAAServerless {
     public func listWorkflowVersionsPaginator(
         maxResults: Int? = nil,
         workflowArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowVersionsRequest, ListWorkflowVersionsResponse> {
         let input = ListWorkflowVersionsRequest(
             maxResults: maxResults, 
@@ -809,7 +809,7 @@ extension MWAAServerless {
     @inlinable
     public func listWorkflowsPaginator(
         _ input: ListWorkflowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         return .init(
             input: input,
@@ -827,7 +827,7 @@ extension MWAAServerless {
     @inlinable
     public func listWorkflowsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         let input = ListWorkflowsRequest(
             maxResults: maxResults

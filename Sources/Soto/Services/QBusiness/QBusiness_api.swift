@@ -201,7 +201,7 @@ public struct QBusiness: AWSService {
     /// Adds or updates a permission policy for a Amazon Q Business application, allowing cross-account access for an ISV. This operation creates a new policy statement for the specified Amazon Q Business application. The policy statement defines the IAM actions that the ISV is allowed to perform on the Amazon Q Business application's resources.
     @Sendable
     @inlinable
-    public func associatePermission(_ input: AssociatePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePermissionResponse {
+    public func associatePermission(_ input: AssociatePermissionRequest, logger: Logger = .current) async throws -> AssociatePermissionResponse {
         try await self.client.execute(
             operation: "AssociatePermission", 
             path: "/applications/{applicationId}/policy", 
@@ -227,7 +227,7 @@ public struct QBusiness: AWSService {
         conditions: [PermissionCondition]? = nil,
         principal: String,
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePermissionResponse {
         let input = AssociatePermissionRequest(
             actions: actions, 
@@ -242,7 +242,7 @@ public struct QBusiness: AWSService {
     /// Asynchronously deletes one or more documents added using the BatchPutDocument API from an Amazon Q Business index. You can see the progress of the deletion, and any error messages related to the process, by using CloudWatch.
     @Sendable
     @inlinable
-    public func batchDeleteDocument(_ input: BatchDeleteDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteDocumentResponse {
+    public func batchDeleteDocument(_ input: BatchDeleteDocumentRequest, logger: Logger = .current) async throws -> BatchDeleteDocumentResponse {
         try await self.client.execute(
             operation: "BatchDeleteDocument", 
             path: "/applications/{applicationId}/indices/{indexId}/documents/delete", 
@@ -266,7 +266,7 @@ public struct QBusiness: AWSService {
         dataSourceSyncId: String? = nil,
         documents: [DeleteDocument],
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteDocumentResponse {
         let input = BatchDeleteDocumentRequest(
             applicationId: applicationId, 
@@ -280,7 +280,7 @@ public struct QBusiness: AWSService {
     /// Adds one or more documents to an Amazon Q Business index. You use this API to:   ingest your structured and unstructured documents and documents stored in an Amazon S3 bucket into an Amazon Q Business index.   add custom attributes to documents in an Amazon Q Business index.   attach an access control list to the documents added to an Amazon Q Business index.   You can see the progress of the deletion, and any error messages related to the process, by using CloudWatch.
     @Sendable
     @inlinable
-    public func batchPutDocument(_ input: BatchPutDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutDocumentResponse {
+    public func batchPutDocument(_ input: BatchPutDocumentRequest, logger: Logger = .current) async throws -> BatchPutDocumentResponse {
         try await self.client.execute(
             operation: "BatchPutDocument", 
             path: "/applications/{applicationId}/indices/{indexId}/documents", 
@@ -306,7 +306,7 @@ public struct QBusiness: AWSService {
         documents: [Document],
         indexId: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutDocumentResponse {
         let input = BatchPutDocumentRequest(
             applicationId: applicationId, 
@@ -321,7 +321,7 @@ public struct QBusiness: AWSService {
     /// Unsubscribes a user or a group from their pricing tier in an Amazon Q Business application. An unsubscribed user or group loses all Amazon Q Business feature access at the start of next month.
     @Sendable
     @inlinable
-    public func cancelSubscription(_ input: CancelSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelSubscriptionResponse {
+    public func cancelSubscription(_ input: CancelSubscriptionRequest, logger: Logger = .current) async throws -> CancelSubscriptionResponse {
         try await self.client.execute(
             operation: "CancelSubscription", 
             path: "/applications/{applicationId}/subscriptions/{subscriptionId}", 
@@ -341,7 +341,7 @@ public struct QBusiness: AWSService {
     public func cancelSubscription(
         applicationId: String,
         subscriptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelSubscriptionResponse {
         let input = CancelSubscriptionRequest(
             applicationId: applicationId, 
@@ -354,7 +354,7 @@ public struct QBusiness: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func chat(_ input: ChatInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ChatOutput {
+    public func chat(_ input: ChatInput, logger: Logger = .current) async throws -> ChatOutput {
         try await self.client.execute(
             operation: "Chat", 
             path: "/applications/{applicationId}/conversations", 
@@ -385,7 +385,7 @@ public struct QBusiness: AWSService {
         parentMessageId: String? = nil,
         userGroups: [String]? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ChatOutput {
         let input = ChatInput(
             applicationId: applicationId, 
@@ -402,7 +402,7 @@ public struct QBusiness: AWSService {
     /// Starts or continues a non-streaming Amazon Q Business conversation.
     @Sendable
     @inlinable
-    public func chatSync(_ input: ChatSyncInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ChatSyncOutput {
+    public func chatSync(_ input: ChatSyncInput, logger: Logger = .current) async throws -> ChatSyncOutput {
         try await self.client.execute(
             operation: "ChatSync", 
             path: "/applications/{applicationId}/conversations?sync", 
@@ -444,7 +444,7 @@ public struct QBusiness: AWSService {
         userGroups: [String]? = nil,
         userId: String? = nil,
         userMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ChatSyncOutput {
         let input = ChatSyncInput(
             actionExecution: actionExecution, 
@@ -467,7 +467,7 @@ public struct QBusiness: AWSService {
     /// Verifies if a user has access permissions for a specified document and returns the actual ACL attached to the document. Resolves user access on the document via user aliases and groups when verifying user access.
     @Sendable
     @inlinable
-    public func checkDocumentAccess(_ input: CheckDocumentAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckDocumentAccessResponse {
+    public func checkDocumentAccess(_ input: CheckDocumentAccessRequest, logger: Logger = .current) async throws -> CheckDocumentAccessResponse {
         try await self.client.execute(
             operation: "CheckDocumentAccess", 
             path: "/applications/{applicationId}/index/{indexId}/users/{userId}/documents/{documentId}/check-document-access", 
@@ -493,7 +493,7 @@ public struct QBusiness: AWSService {
         documentId: String,
         indexId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckDocumentAccessResponse {
         let input = CheckDocumentAccessRequest(
             applicationId: applicationId, 
@@ -508,7 +508,7 @@ public struct QBusiness: AWSService {
     /// Creates a unique URL for anonymous Amazon Q Business web experience. This URL can only be used once and must be used within 5 minutes after it's generated.
     @Sendable
     @inlinable
-    public func createAnonymousWebExperienceUrl(_ input: CreateAnonymousWebExperienceUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnonymousWebExperienceUrlResponse {
+    public func createAnonymousWebExperienceUrl(_ input: CreateAnonymousWebExperienceUrlRequest, logger: Logger = .current) async throws -> CreateAnonymousWebExperienceUrlResponse {
         try await self.client.execute(
             operation: "CreateAnonymousWebExperienceUrl", 
             path: "/applications/{applicationId}/experiences/{webExperienceId}/anonymous-url", 
@@ -530,7 +530,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         sessionDurationInMinutes: Int? = nil,
         webExperienceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnonymousWebExperienceUrlResponse {
         let input = CreateAnonymousWebExperienceUrlRequest(
             applicationId: applicationId, 
@@ -543,7 +543,7 @@ public struct QBusiness: AWSService {
     /// Creates an Amazon Q Business application.  There are new tiers for Amazon Q Business. Not all features in Amazon Q Business Pro are also available in Amazon Q Business Lite. For information on what's included in Amazon Q Business Lite and what's included in Amazon Q Business Pro, see Amazon Q Business tiers. You must use the Amazon Q Business console to assign subscription tiers to users.  An Amazon Q Apps service linked role will be created if it's absent in the Amazon Web Services account when QAppsConfiguration is enabled in the request. For more information, see  Using service-linked roles for Q Apps. When you create an application, Amazon Q Business may securely transmit data for processing from your selected Amazon Web Services region, but within your geography. For more information, see Cross region inference in Amazon Q Business.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/applications", 
@@ -587,7 +587,7 @@ public struct QBusiness: AWSService {
         quickSightConfiguration: QuickSightConfiguration? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             attachmentsConfiguration: attachmentsConfiguration, 
@@ -611,7 +611,7 @@ public struct QBusiness: AWSService {
     /// Creates a new chat response configuration for an Amazon Q Business application. This operation establishes a set of parameters that define how the system generates and formats responses to user queries in chat interactions.
     @Sendable
     @inlinable
-    public func createChatResponseConfiguration(_ input: CreateChatResponseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChatResponseConfigurationResponse {
+    public func createChatResponseConfiguration(_ input: CreateChatResponseConfigurationRequest, logger: Logger = .current) async throws -> CreateChatResponseConfigurationResponse {
         try await self.client.execute(
             operation: "CreateChatResponseConfiguration", 
             path: "/applications/{applicationId}/chatresponseconfigurations", 
@@ -637,7 +637,7 @@ public struct QBusiness: AWSService {
         displayName: String,
         responseConfigurations: [ResponseConfigurationType: ResponseConfiguration],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChatResponseConfigurationResponse {
         let input = CreateChatResponseConfigurationRequest(
             applicationId: applicationId, 
@@ -652,7 +652,7 @@ public struct QBusiness: AWSService {
     /// Creates a new data accessor for an ISV to access data from a Amazon Q Business application. The data accessor is an entity that represents the ISV's access to the Amazon Q Business application's data. It includes the IAM role ARN for the ISV, a friendly name, and a set of action configurations that define the specific actions the ISV is allowed to perform and any associated data filters. When the data accessor is created, an IAM Identity Center application is also created to manage the ISV's identity and authentication for accessing the Amazon Q Business application.
     @Sendable
     @inlinable
-    public func createDataAccessor(_ input: CreateDataAccessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataAccessorResponse {
+    public func createDataAccessor(_ input: CreateDataAccessorRequest, logger: Logger = .current) async throws -> CreateDataAccessorResponse {
         try await self.client.execute(
             operation: "CreateDataAccessor", 
             path: "/applications/{applicationId}/dataaccessors", 
@@ -682,7 +682,7 @@ public struct QBusiness: AWSService {
         displayName: String,
         principal: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataAccessorResponse {
         let input = CreateDataAccessorRequest(
             actionConfigurations: actionConfigurations, 
@@ -699,7 +699,7 @@ public struct QBusiness: AWSService {
     /// Creates a data source connector for an Amazon Q Business application.  CreateDataSource is a synchronous operation. The operation returns 200 if the data source was successfully created. Otherwise, an exception is raised.
     @Sendable
     @inlinable
-    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSourceResponse {
+    public func createDataSource(_ input: CreateDataSourceRequest, logger: Logger = .current) async throws -> CreateDataSourceResponse {
         try await self.client.execute(
             operation: "CreateDataSource", 
             path: "/applications/{applicationId}/indices/{indexId}/datasources", 
@@ -739,7 +739,7 @@ public struct QBusiness: AWSService {
         syncSchedule: String? = nil,
         tags: [Tag]? = nil,
         vpcConfiguration: DataSourceVpcConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataSourceResponse {
         let input = CreateDataSourceRequest(
             applicationId: applicationId, 
@@ -761,7 +761,7 @@ public struct QBusiness: AWSService {
     /// Creates an Amazon Q Business index. To determine if index creation has completed, check the Status field returned from a call to DescribeIndex. The Status field is set to ACTIVE when the index is ready to use. Once the index is active, you can index your documents using the  BatchPutDocument  API or the  CreateDataSource  API.
     @Sendable
     @inlinable
-    public func createIndex(_ input: CreateIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIndexResponse {
+    public func createIndex(_ input: CreateIndexRequest, logger: Logger = .current) async throws -> CreateIndexResponse {
         try await self.client.execute(
             operation: "CreateIndex", 
             path: "/applications/{applicationId}/indices", 
@@ -791,7 +791,7 @@ public struct QBusiness: AWSService {
         displayName: String,
         tags: [Tag]? = nil,
         type: IndexType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIndexResponse {
         let input = CreateIndexRequest(
             applicationId: applicationId, 
@@ -808,7 +808,7 @@ public struct QBusiness: AWSService {
     /// Creates an Amazon Q Business plugin.
     @Sendable
     @inlinable
-    public func createPlugin(_ input: CreatePluginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePluginResponse {
+    public func createPlugin(_ input: CreatePluginRequest, logger: Logger = .current) async throws -> CreatePluginResponse {
         try await self.client.execute(
             operation: "CreatePlugin", 
             path: "/applications/{applicationId}/plugins", 
@@ -840,7 +840,7 @@ public struct QBusiness: AWSService {
         serverUrl: String? = nil,
         tags: [Tag]? = nil,
         type: PluginType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePluginResponse {
         let input = CreatePluginRequest(
             applicationId: applicationId, 
@@ -858,7 +858,7 @@ public struct QBusiness: AWSService {
     /// Adds a retriever to your Amazon Q Business application.
     @Sendable
     @inlinable
-    public func createRetriever(_ input: CreateRetrieverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRetrieverResponse {
+    public func createRetriever(_ input: CreateRetrieverRequest, logger: Logger = .current) async throws -> CreateRetrieverResponse {
         try await self.client.execute(
             operation: "CreateRetriever", 
             path: "/applications/{applicationId}/retrievers", 
@@ -888,7 +888,7 @@ public struct QBusiness: AWSService {
         roleArn: String? = nil,
         tags: [Tag]? = nil,
         type: RetrieverType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRetrieverResponse {
         let input = CreateRetrieverRequest(
             applicationId: applicationId, 
@@ -905,7 +905,7 @@ public struct QBusiness: AWSService {
     /// Subscribes an IAM Identity Center user or a group to a pricing tier for an Amazon Q Business application. Amazon Q Business offers two subscription tiers: Q_LITE and Q_BUSINESS. Subscription tier determines feature access for the user. For more information on subscriptions and pricing tiers, see Amazon Q Business pricing.  For an example IAM role policy for assigning subscriptions, see Set up required permissions in the Amazon Q Business User Guide.
     @Sendable
     @inlinable
-    public func createSubscription(_ input: CreateSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriptionResponse {
+    public func createSubscription(_ input: CreateSubscriptionRequest, logger: Logger = .current) async throws -> CreateSubscriptionResponse {
         try await self.client.execute(
             operation: "CreateSubscription", 
             path: "/applications/{applicationId}/subscriptions", 
@@ -929,7 +929,7 @@ public struct QBusiness: AWSService {
         clientToken: String? = CreateSubscriptionRequest.idempotencyToken(),
         principal: SubscriptionPrincipal,
         type: SubscriptionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriptionResponse {
         let input = CreateSubscriptionRequest(
             applicationId: applicationId, 
@@ -943,7 +943,7 @@ public struct QBusiness: AWSService {
     /// Creates a universally unique identifier (UUID) mapped to a list of local user ids within an application.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/applications/{applicationId}/users", 
@@ -967,7 +967,7 @@ public struct QBusiness: AWSService {
         clientToken: String? = CreateUserRequest.idempotencyToken(),
         userAliases: [UserAlias]? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             applicationId: applicationId, 
@@ -981,7 +981,7 @@ public struct QBusiness: AWSService {
     /// Creates an Amazon Q Business web experience.
     @Sendable
     @inlinable
-    public func createWebExperience(_ input: CreateWebExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWebExperienceResponse {
+    public func createWebExperience(_ input: CreateWebExperienceRequest, logger: Logger = .current) async throws -> CreateWebExperienceResponse {
         try await self.client.execute(
             operation: "CreateWebExperience", 
             path: "/applications/{applicationId}/experiences", 
@@ -1021,7 +1021,7 @@ public struct QBusiness: AWSService {
         tags: [Tag]? = nil,
         title: String? = nil,
         welcomeMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWebExperienceResponse {
         let input = CreateWebExperienceRequest(
             applicationId: applicationId, 
@@ -1043,7 +1043,7 @@ public struct QBusiness: AWSService {
     /// Deletes an Amazon Q Business application.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/applications/{applicationId}", 
@@ -1061,7 +1061,7 @@ public struct QBusiness: AWSService {
     @inlinable
     public func deleteApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             applicationId: applicationId
@@ -1072,7 +1072,7 @@ public struct QBusiness: AWSService {
     /// Deletes an attachment associated with a specific Amazon Q Business conversation.
     @Sendable
     @inlinable
-    public func deleteAttachment(_ input: DeleteAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAttachmentResponse {
+    public func deleteAttachment(_ input: DeleteAttachmentRequest, logger: Logger = .current) async throws -> DeleteAttachmentResponse {
         try await self.client.execute(
             operation: "DeleteAttachment", 
             path: "/applications/{applicationId}/conversations/{conversationId}/attachments/{attachmentId}", 
@@ -1096,7 +1096,7 @@ public struct QBusiness: AWSService {
         attachmentId: String,
         conversationId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAttachmentResponse {
         let input = DeleteAttachmentRequest(
             applicationId: applicationId, 
@@ -1110,7 +1110,7 @@ public struct QBusiness: AWSService {
     /// Deletes chat controls configured for an existing Amazon Q Business application.
     @Sendable
     @inlinable
-    public func deleteChatControlsConfiguration(_ input: DeleteChatControlsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChatControlsConfigurationResponse {
+    public func deleteChatControlsConfiguration(_ input: DeleteChatControlsConfigurationRequest, logger: Logger = .current) async throws -> DeleteChatControlsConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteChatControlsConfiguration", 
             path: "/applications/{applicationId}/chatcontrols", 
@@ -1128,7 +1128,7 @@ public struct QBusiness: AWSService {
     @inlinable
     public func deleteChatControlsConfiguration(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChatControlsConfigurationResponse {
         let input = DeleteChatControlsConfigurationRequest(
             applicationId: applicationId
@@ -1139,7 +1139,7 @@ public struct QBusiness: AWSService {
     /// Deletes a specified chat response configuration from an Amazon Q Business application.
     @Sendable
     @inlinable
-    public func deleteChatResponseConfiguration(_ input: DeleteChatResponseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChatResponseConfigurationResponse {
+    public func deleteChatResponseConfiguration(_ input: DeleteChatResponseConfigurationRequest, logger: Logger = .current) async throws -> DeleteChatResponseConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteChatResponseConfiguration", 
             path: "/applications/{applicationId}/chatresponseconfigurations/{chatResponseConfigurationId}", 
@@ -1159,7 +1159,7 @@ public struct QBusiness: AWSService {
     public func deleteChatResponseConfiguration(
         applicationId: String,
         chatResponseConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChatResponseConfigurationResponse {
         let input = DeleteChatResponseConfigurationRequest(
             applicationId: applicationId, 
@@ -1171,7 +1171,7 @@ public struct QBusiness: AWSService {
     /// Deletes an Amazon Q Business web experience conversation.
     @Sendable
     @inlinable
-    public func deleteConversation(_ input: DeleteConversationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConversationResponse {
+    public func deleteConversation(_ input: DeleteConversationRequest, logger: Logger = .current) async throws -> DeleteConversationResponse {
         try await self.client.execute(
             operation: "DeleteConversation", 
             path: "/applications/{applicationId}/conversations/{conversationId}", 
@@ -1193,7 +1193,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         conversationId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConversationResponse {
         let input = DeleteConversationRequest(
             applicationId: applicationId, 
@@ -1206,7 +1206,7 @@ public struct QBusiness: AWSService {
     /// Deletes a specified data accessor. This operation permanently removes the data accessor and its associated IAM Identity Center application. Any access granted to the ISV through this data accessor will be revoked.
     @Sendable
     @inlinable
-    public func deleteDataAccessor(_ input: DeleteDataAccessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataAccessorResponse {
+    public func deleteDataAccessor(_ input: DeleteDataAccessorRequest, logger: Logger = .current) async throws -> DeleteDataAccessorResponse {
         try await self.client.execute(
             operation: "DeleteDataAccessor", 
             path: "/applications/{applicationId}/dataaccessors/{dataAccessorId}", 
@@ -1226,7 +1226,7 @@ public struct QBusiness: AWSService {
     public func deleteDataAccessor(
         applicationId: String,
         dataAccessorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataAccessorResponse {
         let input = DeleteDataAccessorRequest(
             applicationId: applicationId, 
@@ -1238,7 +1238,7 @@ public struct QBusiness: AWSService {
     /// Deletes an Amazon Q Business data source connector. While the data source is being deleted, the Status field returned by a call to the DescribeDataSource API is set to DELETING.
     @Sendable
     @inlinable
-    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSourceResponse {
+    public func deleteDataSource(_ input: DeleteDataSourceRequest, logger: Logger = .current) async throws -> DeleteDataSourceResponse {
         try await self.client.execute(
             operation: "DeleteDataSource", 
             path: "/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}", 
@@ -1260,7 +1260,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         dataSourceId: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataSourceResponse {
         let input = DeleteDataSourceRequest(
             applicationId: applicationId, 
@@ -1273,7 +1273,7 @@ public struct QBusiness: AWSService {
     /// Deletes a group so that all users and sub groups that belong to the group can no longer access documents only available to that group. For example, after deleting the group "Summer Interns", all interns who belonged to that group no longer see intern-only documents in their chat results.  If you want to delete, update, or replace users or sub groups of a group, you need to use the PutGroup operation. For example, if a user in the group "Engineering" leaves the engineering team and another user takes their place, you provide an updated list of users or sub groups that belong to the "Engineering" group when calling PutGroup.
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupResponse {
+    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = .current) async throws -> DeleteGroupResponse {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/applications/{applicationId}/indices/{indexId}/groups/{groupName}", 
@@ -1297,7 +1297,7 @@ public struct QBusiness: AWSService {
         dataSourceId: String? = nil,
         groupName: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupResponse {
         let input = DeleteGroupRequest(
             applicationId: applicationId, 
@@ -1311,7 +1311,7 @@ public struct QBusiness: AWSService {
     /// Deletes an Amazon Q Business index.
     @Sendable
     @inlinable
-    public func deleteIndex(_ input: DeleteIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIndexResponse {
+    public func deleteIndex(_ input: DeleteIndexRequest, logger: Logger = .current) async throws -> DeleteIndexResponse {
         try await self.client.execute(
             operation: "DeleteIndex", 
             path: "/applications/{applicationId}/indices/{indexId}", 
@@ -1331,7 +1331,7 @@ public struct QBusiness: AWSService {
     public func deleteIndex(
         applicationId: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIndexResponse {
         let input = DeleteIndexRequest(
             applicationId: applicationId, 
@@ -1343,7 +1343,7 @@ public struct QBusiness: AWSService {
     /// Deletes an Amazon Q Business plugin.
     @Sendable
     @inlinable
-    public func deletePlugin(_ input: DeletePluginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePluginResponse {
+    public func deletePlugin(_ input: DeletePluginRequest, logger: Logger = .current) async throws -> DeletePluginResponse {
         try await self.client.execute(
             operation: "DeletePlugin", 
             path: "/applications/{applicationId}/plugins/{pluginId}", 
@@ -1363,7 +1363,7 @@ public struct QBusiness: AWSService {
     public func deletePlugin(
         applicationId: String,
         pluginId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePluginResponse {
         let input = DeletePluginRequest(
             applicationId: applicationId, 
@@ -1375,7 +1375,7 @@ public struct QBusiness: AWSService {
     /// Deletes the retriever used by an Amazon Q Business application.
     @Sendable
     @inlinable
-    public func deleteRetriever(_ input: DeleteRetrieverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRetrieverResponse {
+    public func deleteRetriever(_ input: DeleteRetrieverRequest, logger: Logger = .current) async throws -> DeleteRetrieverResponse {
         try await self.client.execute(
             operation: "DeleteRetriever", 
             path: "/applications/{applicationId}/retrievers/{retrieverId}", 
@@ -1395,7 +1395,7 @@ public struct QBusiness: AWSService {
     public func deleteRetriever(
         applicationId: String,
         retrieverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRetrieverResponse {
         let input = DeleteRetrieverRequest(
             applicationId: applicationId, 
@@ -1407,7 +1407,7 @@ public struct QBusiness: AWSService {
     /// Deletes a user by email id.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserResponse {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws -> DeleteUserResponse {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/applications/{applicationId}/users/{userId}", 
@@ -1427,7 +1427,7 @@ public struct QBusiness: AWSService {
     public func deleteUser(
         applicationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserResponse {
         let input = DeleteUserRequest(
             applicationId: applicationId, 
@@ -1439,7 +1439,7 @@ public struct QBusiness: AWSService {
     /// Deletes an Amazon Q Business web experience.
     @Sendable
     @inlinable
-    public func deleteWebExperience(_ input: DeleteWebExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWebExperienceResponse {
+    public func deleteWebExperience(_ input: DeleteWebExperienceRequest, logger: Logger = .current) async throws -> DeleteWebExperienceResponse {
         try await self.client.execute(
             operation: "DeleteWebExperience", 
             path: "/applications/{applicationId}/experiences/{webExperienceId}", 
@@ -1459,7 +1459,7 @@ public struct QBusiness: AWSService {
     public func deleteWebExperience(
         applicationId: String,
         webExperienceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWebExperienceResponse {
         let input = DeleteWebExperienceRequest(
             applicationId: applicationId, 
@@ -1471,7 +1471,7 @@ public struct QBusiness: AWSService {
     /// Removes a permission policy from a Amazon Q Business application, revoking the cross-account access that was previously granted to an ISV. This operation deletes the specified policy statement from the application's permission policy.
     @Sendable
     @inlinable
-    public func disassociatePermission(_ input: DisassociatePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociatePermissionResponse {
+    public func disassociatePermission(_ input: DisassociatePermissionRequest, logger: Logger = .current) async throws -> DisassociatePermissionResponse {
         try await self.client.execute(
             operation: "DisassociatePermission", 
             path: "/applications/{applicationId}/policy/{statementId}", 
@@ -1491,7 +1491,7 @@ public struct QBusiness: AWSService {
     public func disassociatePermission(
         applicationId: String,
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociatePermissionResponse {
         let input = DisassociatePermissionRequest(
             applicationId: applicationId, 
@@ -1503,7 +1503,7 @@ public struct QBusiness: AWSService {
     /// Gets information about an existing Amazon Q Business application.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/applications/{applicationId}", 
@@ -1521,7 +1521,7 @@ public struct QBusiness: AWSService {
     @inlinable
     public func getApplication(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             applicationId: applicationId
@@ -1532,7 +1532,7 @@ public struct QBusiness: AWSService {
     /// Gets information about chat controls configured for an existing Amazon Q Business application.
     @Sendable
     @inlinable
-    public func getChatControlsConfiguration(_ input: GetChatControlsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChatControlsConfigurationResponse {
+    public func getChatControlsConfiguration(_ input: GetChatControlsConfigurationRequest, logger: Logger = .current) async throws -> GetChatControlsConfigurationResponse {
         try await self.client.execute(
             operation: "GetChatControlsConfiguration", 
             path: "/applications/{applicationId}/chatcontrols", 
@@ -1554,7 +1554,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChatControlsConfigurationResponse {
         let input = GetChatControlsConfigurationRequest(
             applicationId: applicationId, 
@@ -1567,7 +1567,7 @@ public struct QBusiness: AWSService {
     /// Retrieves detailed information about a specific chat response configuration from an Amazon Q Business application. This operation returns the complete configuration settings and metadata.
     @Sendable
     @inlinable
-    public func getChatResponseConfiguration(_ input: GetChatResponseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChatResponseConfigurationResponse {
+    public func getChatResponseConfiguration(_ input: GetChatResponseConfigurationRequest, logger: Logger = .current) async throws -> GetChatResponseConfigurationResponse {
         try await self.client.execute(
             operation: "GetChatResponseConfiguration", 
             path: "/applications/{applicationId}/chatresponseconfigurations/{chatResponseConfigurationId}", 
@@ -1587,7 +1587,7 @@ public struct QBusiness: AWSService {
     public func getChatResponseConfiguration(
         applicationId: String,
         chatResponseConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChatResponseConfigurationResponse {
         let input = GetChatResponseConfigurationRequest(
             applicationId: applicationId, 
@@ -1599,7 +1599,7 @@ public struct QBusiness: AWSService {
     /// Retrieves information about a specified data accessor. This operation returns details about the data accessor, including its display name, unique identifier, Amazon Resource Name (ARN), the associated Amazon Q Business application and IAM Identity Center application, the IAM role for the ISV, the action configurations, and the timestamps for when the data accessor was created and last updated.
     @Sendable
     @inlinable
-    public func getDataAccessor(_ input: GetDataAccessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataAccessorResponse {
+    public func getDataAccessor(_ input: GetDataAccessorRequest, logger: Logger = .current) async throws -> GetDataAccessorResponse {
         try await self.client.execute(
             operation: "GetDataAccessor", 
             path: "/applications/{applicationId}/dataaccessors/{dataAccessorId}", 
@@ -1619,7 +1619,7 @@ public struct QBusiness: AWSService {
     public func getDataAccessor(
         applicationId: String,
         dataAccessorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataAccessorResponse {
         let input = GetDataAccessorRequest(
             applicationId: applicationId, 
@@ -1631,7 +1631,7 @@ public struct QBusiness: AWSService {
     /// Gets information about an existing Amazon Q Business data source connector.
     @Sendable
     @inlinable
-    public func getDataSource(_ input: GetDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSourceResponse {
+    public func getDataSource(_ input: GetDataSourceRequest, logger: Logger = .current) async throws -> GetDataSourceResponse {
         try await self.client.execute(
             operation: "GetDataSource", 
             path: "/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}", 
@@ -1653,7 +1653,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         dataSourceId: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataSourceResponse {
         let input = GetDataSourceRequest(
             applicationId: applicationId, 
@@ -1666,7 +1666,7 @@ public struct QBusiness: AWSService {
     /// Retrieves the content of a document that was ingested into Amazon Q Business. This API validates user authorization against document ACLs before returning a pre-signed URL for secure document access. You can download or view source documents referenced in chat responses through the URL.
     @Sendable
     @inlinable
-    public func getDocumentContent(_ input: GetDocumentContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDocumentContentResponse {
+    public func getDocumentContent(_ input: GetDocumentContentRequest, logger: Logger = .current) async throws -> GetDocumentContentResponse {
         try await self.client.execute(
             operation: "GetDocumentContent", 
             path: "/applications/{applicationId}/index/{indexId}/documents/{documentId}/content", 
@@ -1692,7 +1692,7 @@ public struct QBusiness: AWSService {
         documentId: String,
         indexId: String,
         outputFormat: OutputFormat? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDocumentContentResponse {
         let input = GetDocumentContentRequest(
             applicationId: applicationId, 
@@ -1707,7 +1707,7 @@ public struct QBusiness: AWSService {
     /// Describes a group by group name.
     @Sendable
     @inlinable
-    public func getGroup(_ input: GetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupResponse {
+    public func getGroup(_ input: GetGroupRequest, logger: Logger = .current) async throws -> GetGroupResponse {
         try await self.client.execute(
             operation: "GetGroup", 
             path: "/applications/{applicationId}/indices/{indexId}/groups/{groupName}", 
@@ -1731,7 +1731,7 @@ public struct QBusiness: AWSService {
         dataSourceId: String? = nil,
         groupName: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupResponse {
         let input = GetGroupRequest(
             applicationId: applicationId, 
@@ -1745,7 +1745,7 @@ public struct QBusiness: AWSService {
     /// Gets information about an existing Amazon Q Business index.
     @Sendable
     @inlinable
-    public func getIndex(_ input: GetIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIndexResponse {
+    public func getIndex(_ input: GetIndexRequest, logger: Logger = .current) async throws -> GetIndexResponse {
         try await self.client.execute(
             operation: "GetIndex", 
             path: "/applications/{applicationId}/indices/{indexId}", 
@@ -1765,7 +1765,7 @@ public struct QBusiness: AWSService {
     public func getIndex(
         applicationId: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIndexResponse {
         let input = GetIndexRequest(
             applicationId: applicationId, 
@@ -1777,7 +1777,7 @@ public struct QBusiness: AWSService {
     /// Returns the image bytes corresponding to a media object. If you have implemented your own application with the Chat and ChatSync APIs, and have enabled content extraction from visual data in Amazon Q Business, you use the GetMedia API operation to download the images so you can show them in your UI with responses. For more information, see Extracting semantic meaning from images and visuals.
     @Sendable
     @inlinable
-    public func getMedia(_ input: GetMediaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMediaResponse {
+    public func getMedia(_ input: GetMediaRequest, logger: Logger = .current) async throws -> GetMediaResponse {
         try await self.client.execute(
             operation: "GetMedia", 
             path: "/applications/{applicationId}/conversations/{conversationId}/messages/{messageId}/media/{mediaId}", 
@@ -1801,7 +1801,7 @@ public struct QBusiness: AWSService {
         conversationId: String,
         mediaId: String,
         messageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMediaResponse {
         let input = GetMediaRequest(
             applicationId: applicationId, 
@@ -1815,7 +1815,7 @@ public struct QBusiness: AWSService {
     /// Gets information about an existing Amazon Q Business plugin.
     @Sendable
     @inlinable
-    public func getPlugin(_ input: GetPluginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPluginResponse {
+    public func getPlugin(_ input: GetPluginRequest, logger: Logger = .current) async throws -> GetPluginResponse {
         try await self.client.execute(
             operation: "GetPlugin", 
             path: "/applications/{applicationId}/plugins/{pluginId}", 
@@ -1835,7 +1835,7 @@ public struct QBusiness: AWSService {
     public func getPlugin(
         applicationId: String,
         pluginId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPluginResponse {
         let input = GetPluginRequest(
             applicationId: applicationId, 
@@ -1847,7 +1847,7 @@ public struct QBusiness: AWSService {
     /// Retrieves the current permission policy for a Amazon Q Business application. The policy is returned as a JSON-formatted string and defines the IAM actions that are allowed or denied for the application's resources.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyResponse {
+    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = .current) async throws -> GetPolicyResponse {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/applications/{applicationId}/policy", 
@@ -1865,7 +1865,7 @@ public struct QBusiness: AWSService {
     @inlinable
     public func getPolicy(
         applicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyResponse {
         let input = GetPolicyRequest(
             applicationId: applicationId
@@ -1876,7 +1876,7 @@ public struct QBusiness: AWSService {
     /// Gets information about an existing retriever used by an Amazon Q Business application.
     @Sendable
     @inlinable
-    public func getRetriever(_ input: GetRetrieverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRetrieverResponse {
+    public func getRetriever(_ input: GetRetrieverRequest, logger: Logger = .current) async throws -> GetRetrieverResponse {
         try await self.client.execute(
             operation: "GetRetriever", 
             path: "/applications/{applicationId}/retrievers/{retrieverId}", 
@@ -1896,7 +1896,7 @@ public struct QBusiness: AWSService {
     public func getRetriever(
         applicationId: String,
         retrieverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRetrieverResponse {
         let input = GetRetrieverRequest(
             applicationId: applicationId, 
@@ -1908,7 +1908,7 @@ public struct QBusiness: AWSService {
     /// Describes the universally unique identifier (UUID) associated with a local user in a data source.
     @Sendable
     @inlinable
-    public func getUser(_ input: GetUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserResponse {
+    public func getUser(_ input: GetUserRequest, logger: Logger = .current) async throws -> GetUserResponse {
         try await self.client.execute(
             operation: "GetUser", 
             path: "/applications/{applicationId}/users/{userId}", 
@@ -1928,7 +1928,7 @@ public struct QBusiness: AWSService {
     public func getUser(
         applicationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserResponse {
         let input = GetUserRequest(
             applicationId: applicationId, 
@@ -1940,7 +1940,7 @@ public struct QBusiness: AWSService {
     /// Gets information about an existing Amazon Q Business web experience.
     @Sendable
     @inlinable
-    public func getWebExperience(_ input: GetWebExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWebExperienceResponse {
+    public func getWebExperience(_ input: GetWebExperienceRequest, logger: Logger = .current) async throws -> GetWebExperienceResponse {
         try await self.client.execute(
             operation: "GetWebExperience", 
             path: "/applications/{applicationId}/experiences/{webExperienceId}", 
@@ -1960,7 +1960,7 @@ public struct QBusiness: AWSService {
     public func getWebExperience(
         applicationId: String,
         webExperienceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWebExperienceResponse {
         let input = GetWebExperienceRequest(
             applicationId: applicationId, 
@@ -1972,7 +1972,7 @@ public struct QBusiness: AWSService {
     /// Lists Amazon Q Business applications.  Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see Cross region inference in Amazon Q Business.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/applications", 
@@ -1992,7 +1992,7 @@ public struct QBusiness: AWSService {
     public func listApplications(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             maxResults: maxResults, 
@@ -2004,7 +2004,7 @@ public struct QBusiness: AWSService {
     /// Gets a list of attachments associated with an Amazon Q Business web experience or a list of attachements associated with a specific Amazon Q Business conversation.
     @Sendable
     @inlinable
-    public func listAttachments(_ input: ListAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachmentsResponse {
+    public func listAttachments(_ input: ListAttachmentsRequest, logger: Logger = .current) async throws -> ListAttachmentsResponse {
         try await self.client.execute(
             operation: "ListAttachments", 
             path: "/applications/{applicationId}/attachments", 
@@ -2030,7 +2030,7 @@ public struct QBusiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAttachmentsResponse {
         let input = ListAttachmentsRequest(
             applicationId: applicationId, 
@@ -2045,7 +2045,7 @@ public struct QBusiness: AWSService {
     /// Retrieves a list of all chat response configurations available in a specified Amazon Q Business application. This operation returns summary information about each configuration to help administrators manage and select appropriate response settings.
     @Sendable
     @inlinable
-    public func listChatResponseConfigurations(_ input: ListChatResponseConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChatResponseConfigurationsResponse {
+    public func listChatResponseConfigurations(_ input: ListChatResponseConfigurationsRequest, logger: Logger = .current) async throws -> ListChatResponseConfigurationsResponse {
         try await self.client.execute(
             operation: "ListChatResponseConfigurations", 
             path: "/applications/{applicationId}/chatresponseconfigurations", 
@@ -2067,7 +2067,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChatResponseConfigurationsResponse {
         let input = ListChatResponseConfigurationsRequest(
             applicationId: applicationId, 
@@ -2080,7 +2080,7 @@ public struct QBusiness: AWSService {
     /// Lists one or more Amazon Q Business conversations.
     @Sendable
     @inlinable
-    public func listConversations(_ input: ListConversationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConversationsResponse {
+    public func listConversations(_ input: ListConversationsRequest, logger: Logger = .current) async throws -> ListConversationsResponse {
         try await self.client.execute(
             operation: "ListConversations", 
             path: "/applications/{applicationId}/conversations", 
@@ -2104,7 +2104,7 @@ public struct QBusiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConversationsResponse {
         let input = ListConversationsRequest(
             applicationId: applicationId, 
@@ -2118,7 +2118,7 @@ public struct QBusiness: AWSService {
     /// Lists the data accessors for a Amazon Q Business application. This operation returns a paginated list of data accessor summaries, including the friendly name, unique identifier, ARN, associated IAM role, and creation/update timestamps for each data accessor.
     @Sendable
     @inlinable
-    public func listDataAccessors(_ input: ListDataAccessorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataAccessorsResponse {
+    public func listDataAccessors(_ input: ListDataAccessorsRequest, logger: Logger = .current) async throws -> ListDataAccessorsResponse {
         try await self.client.execute(
             operation: "ListDataAccessors", 
             path: "/applications/{applicationId}/dataaccessors", 
@@ -2140,7 +2140,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataAccessorsResponse {
         let input = ListDataAccessorsRequest(
             applicationId: applicationId, 
@@ -2153,7 +2153,7 @@ public struct QBusiness: AWSService {
     /// Get information about an Amazon Q Business data source connector synchronization.
     @Sendable
     @inlinable
-    public func listDataSourceSyncJobs(_ input: ListDataSourceSyncJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourceSyncJobsResponse {
+    public func listDataSourceSyncJobs(_ input: ListDataSourceSyncJobsRequest, logger: Logger = .current) async throws -> ListDataSourceSyncJobsResponse {
         try await self.client.execute(
             operation: "ListDataSourceSyncJobs", 
             path: "/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}/syncjobs", 
@@ -2185,7 +2185,7 @@ public struct QBusiness: AWSService {
         nextToken: String? = nil,
         startTime: Date? = nil,
         statusFilter: DataSourceSyncJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourceSyncJobsResponse {
         let input = ListDataSourceSyncJobsRequest(
             applicationId: applicationId, 
@@ -2203,7 +2203,7 @@ public struct QBusiness: AWSService {
     /// Lists the Amazon Q Business data source connectors that you have created.
     @Sendable
     @inlinable
-    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSourcesResponse {
+    public func listDataSources(_ input: ListDataSourcesRequest, logger: Logger = .current) async throws -> ListDataSourcesResponse {
         try await self.client.execute(
             operation: "ListDataSources", 
             path: "/applications/{applicationId}/indices/{indexId}/datasources", 
@@ -2227,7 +2227,7 @@ public struct QBusiness: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataSourcesResponse {
         let input = ListDataSourcesRequest(
             applicationId: applicationId, 
@@ -2241,7 +2241,7 @@ public struct QBusiness: AWSService {
     /// A list of documents attached to an index.
     @Sendable
     @inlinable
-    public func listDocuments(_ input: ListDocumentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDocumentsResponse {
+    public func listDocuments(_ input: ListDocumentsRequest, logger: Logger = .current) async throws -> ListDocumentsResponse {
         try await self.client.execute(
             operation: "ListDocuments", 
             path: "/applications/{applicationId}/index/{indexId}/documents", 
@@ -2267,7 +2267,7 @@ public struct QBusiness: AWSService {
         indexId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDocumentsResponse {
         let input = ListDocumentsRequest(
             applicationId: applicationId, 
@@ -2282,7 +2282,7 @@ public struct QBusiness: AWSService {
     /// Provides a list of groups that are mapped to users.
     @Sendable
     @inlinable
-    public func listGroups(_ input: ListGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsResponse {
+    public func listGroups(_ input: ListGroupsRequest, logger: Logger = .current) async throws -> ListGroupsResponse {
         try await self.client.execute(
             operation: "ListGroups", 
             path: "/applications/{applicationId}/indices/{indexId}/groups", 
@@ -2310,7 +2310,7 @@ public struct QBusiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         updatedEarlierThan: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsResponse {
         let input = ListGroupsRequest(
             applicationId: applicationId, 
@@ -2326,7 +2326,7 @@ public struct QBusiness: AWSService {
     /// Lists the Amazon Q Business indices you have created.
     @Sendable
     @inlinable
-    public func listIndices(_ input: ListIndicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIndicesResponse {
+    public func listIndices(_ input: ListIndicesRequest, logger: Logger = .current) async throws -> ListIndicesResponse {
         try await self.client.execute(
             operation: "ListIndices", 
             path: "/applications/{applicationId}/indices", 
@@ -2348,7 +2348,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIndicesResponse {
         let input = ListIndicesRequest(
             applicationId: applicationId, 
@@ -2361,7 +2361,7 @@ public struct QBusiness: AWSService {
     /// Gets a list of messages associated with an Amazon Q Business web experience.
     @Sendable
     @inlinable
-    public func listMessages(_ input: ListMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMessagesResponse {
+    public func listMessages(_ input: ListMessagesRequest, logger: Logger = .current) async throws -> ListMessagesResponse {
         try await self.client.execute(
             operation: "ListMessages", 
             path: "/applications/{applicationId}/conversations/{conversationId}", 
@@ -2387,7 +2387,7 @@ public struct QBusiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMessagesResponse {
         let input = ListMessagesRequest(
             applicationId: applicationId, 
@@ -2402,7 +2402,7 @@ public struct QBusiness: AWSService {
     /// Lists configured Amazon Q Business actions for a specific plugin in an Amazon Q Business application.
     @Sendable
     @inlinable
-    public func listPluginActions(_ input: ListPluginActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPluginActionsResponse {
+    public func listPluginActions(_ input: ListPluginActionsRequest, logger: Logger = .current) async throws -> ListPluginActionsResponse {
         try await self.client.execute(
             operation: "ListPluginActions", 
             path: "/applications/{applicationId}/plugins/{pluginId}/actions", 
@@ -2426,7 +2426,7 @@ public struct QBusiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pluginId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPluginActionsResponse {
         let input = ListPluginActionsRequest(
             applicationId: applicationId, 
@@ -2440,7 +2440,7 @@ public struct QBusiness: AWSService {
     /// Lists configured Amazon Q Business actions for any plugin type—both built-in and custom.
     @Sendable
     @inlinable
-    public func listPluginTypeActions(_ input: ListPluginTypeActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPluginTypeActionsResponse {
+    public func listPluginTypeActions(_ input: ListPluginTypeActionsRequest, logger: Logger = .current) async throws -> ListPluginTypeActionsResponse {
         try await self.client.execute(
             operation: "ListPluginTypeActions", 
             path: "/pluginTypes/{pluginType}/actions", 
@@ -2462,7 +2462,7 @@ public struct QBusiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pluginType: PluginType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPluginTypeActionsResponse {
         let input = ListPluginTypeActionsRequest(
             maxResults: maxResults, 
@@ -2475,7 +2475,7 @@ public struct QBusiness: AWSService {
     /// Lists metadata for all Amazon Q Business plugin types.
     @Sendable
     @inlinable
-    public func listPluginTypeMetadata(_ input: ListPluginTypeMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPluginTypeMetadataResponse {
+    public func listPluginTypeMetadata(_ input: ListPluginTypeMetadataRequest, logger: Logger = .current) async throws -> ListPluginTypeMetadataResponse {
         try await self.client.execute(
             operation: "ListPluginTypeMetadata", 
             path: "/pluginTypeMetadata", 
@@ -2495,7 +2495,7 @@ public struct QBusiness: AWSService {
     public func listPluginTypeMetadata(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPluginTypeMetadataResponse {
         let input = ListPluginTypeMetadataRequest(
             maxResults: maxResults, 
@@ -2507,7 +2507,7 @@ public struct QBusiness: AWSService {
     /// Lists configured Amazon Q Business plugins.
     @Sendable
     @inlinable
-    public func listPlugins(_ input: ListPluginsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPluginsResponse {
+    public func listPlugins(_ input: ListPluginsRequest, logger: Logger = .current) async throws -> ListPluginsResponse {
         try await self.client.execute(
             operation: "ListPlugins", 
             path: "/applications/{applicationId}/plugins", 
@@ -2529,7 +2529,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPluginsResponse {
         let input = ListPluginsRequest(
             applicationId: applicationId, 
@@ -2542,7 +2542,7 @@ public struct QBusiness: AWSService {
     /// Lists the retriever used by an Amazon Q Business application.
     @Sendable
     @inlinable
-    public func listRetrievers(_ input: ListRetrieversRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRetrieversResponse {
+    public func listRetrievers(_ input: ListRetrieversRequest, logger: Logger = .current) async throws -> ListRetrieversResponse {
         try await self.client.execute(
             operation: "ListRetrievers", 
             path: "/applications/{applicationId}/retrievers", 
@@ -2564,7 +2564,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRetrieversResponse {
         let input = ListRetrieversRequest(
             applicationId: applicationId, 
@@ -2577,7 +2577,7 @@ public struct QBusiness: AWSService {
     ///  Lists all subscriptions created in an Amazon Q Business application.
     @Sendable
     @inlinable
-    public func listSubscriptions(_ input: ListSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscriptionsResponse {
+    public func listSubscriptions(_ input: ListSubscriptionsRequest, logger: Logger = .current) async throws -> ListSubscriptionsResponse {
         try await self.client.execute(
             operation: "ListSubscriptions", 
             path: "/applications/{applicationId}/subscriptions", 
@@ -2599,7 +2599,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscriptionsResponse {
         let input = ListSubscriptionsRequest(
             applicationId: applicationId, 
@@ -2612,7 +2612,7 @@ public struct QBusiness: AWSService {
     /// Gets a list of tags associated with a specified resource. Amazon Q Business applications and data sources can have tags associated with them.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags/{resourceARN}", 
@@ -2630,7 +2630,7 @@ public struct QBusiness: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -2641,7 +2641,7 @@ public struct QBusiness: AWSService {
     /// Lists one or more Amazon Q Business Web Experiences.
     @Sendable
     @inlinable
-    public func listWebExperiences(_ input: ListWebExperiencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWebExperiencesResponse {
+    public func listWebExperiences(_ input: ListWebExperiencesRequest, logger: Logger = .current) async throws -> ListWebExperiencesResponse {
         try await self.client.execute(
             operation: "ListWebExperiences", 
             path: "/applications/{applicationId}/experiences", 
@@ -2663,7 +2663,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWebExperiencesResponse {
         let input = ListWebExperiencesRequest(
             applicationId: applicationId, 
@@ -2676,7 +2676,7 @@ public struct QBusiness: AWSService {
     /// Enables your end user to provide feedback on their Amazon Q Business generated chat responses.
     @Sendable
     @inlinable
-    public func putFeedback(_ input: PutFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putFeedback(_ input: PutFeedbackRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutFeedback", 
             path: "/applications/{applicationId}/conversations/{conversationId}/messages/{messageId}/feedback", 
@@ -2704,7 +2704,7 @@ public struct QBusiness: AWSService {
         messageId: String,
         messageUsefulness: MessageUsefulnessFeedback? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutFeedbackRequest(
             applicationId: applicationId, 
@@ -2720,7 +2720,7 @@ public struct QBusiness: AWSService {
     /// Create, or updates, a mapping of users—who have access to a document—to groups. You can also map sub groups to groups. For example, the group "Company Intellectual Property Teams" includes sub groups "Research" and "Engineering". These sub groups include their own list of users or people who work in these teams. Only users who work in research and engineering, and therefore belong in the intellectual property group, can see top-secret company documents in their Amazon Q Business chat results. There are two options for creating groups, either passing group members inline or using an S3 file via the S3PathForGroupMembers field. For inline groups, there is a limit of 1000 members per group and for provided S3 files there is a limit of 100 thousand members. When creating a group using an S3 file, you provide both an S3 file and a RoleArn for Amazon Q Buisness to access the file.
     @Sendable
     @inlinable
-    public func putGroup(_ input: PutGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutGroupResponse {
+    public func putGroup(_ input: PutGroupRequest, logger: Logger = .current) async throws -> PutGroupResponse {
         try await self.client.execute(
             operation: "PutGroup", 
             path: "/applications/{applicationId}/indices/{indexId}/groups", 
@@ -2750,7 +2750,7 @@ public struct QBusiness: AWSService {
         indexId: String,
         roleArn: String? = nil,
         type: MembershipType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutGroupResponse {
         let input = PutGroupRequest(
             applicationId: applicationId, 
@@ -2767,7 +2767,7 @@ public struct QBusiness: AWSService {
     /// Searches for relevant content in a Amazon Q Business application based on a query. This operation takes a search query text, the Amazon Q Business application identifier, and optional filters (such as content source and maximum results) as input. It returns a list of relevant content items, where each item includes the content text, the unique document identifier, the document title, the document URI, any relevant document attributes, and score attributes indicating the confidence level of the relevance.
     @Sendable
     @inlinable
-    public func searchRelevantContent(_ input: SearchRelevantContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchRelevantContentResponse {
+    public func searchRelevantContent(_ input: SearchRelevantContentRequest, logger: Logger = .current) async throws -> SearchRelevantContentResponse {
         try await self.client.execute(
             operation: "SearchRelevantContent", 
             path: "/applications/{applicationId}/relevant-content", 
@@ -2795,7 +2795,7 @@ public struct QBusiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queryText: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchRelevantContentResponse {
         let input = SearchRelevantContentRequest(
             applicationId: applicationId, 
@@ -2811,7 +2811,7 @@ public struct QBusiness: AWSService {
     /// Starts a data source connector synchronization job. If a synchronization job is already in progress, Amazon Q Business returns a ConflictException.
     @Sendable
     @inlinable
-    public func startDataSourceSyncJob(_ input: StartDataSourceSyncJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataSourceSyncJobResponse {
+    public func startDataSourceSyncJob(_ input: StartDataSourceSyncJobRequest, logger: Logger = .current) async throws -> StartDataSourceSyncJobResponse {
         try await self.client.execute(
             operation: "StartDataSourceSyncJob", 
             path: "/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}/startsync", 
@@ -2833,7 +2833,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         dataSourceId: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataSourceSyncJobResponse {
         let input = StartDataSourceSyncJobRequest(
             applicationId: applicationId, 
@@ -2846,7 +2846,7 @@ public struct QBusiness: AWSService {
     /// Stops an Amazon Q Business data source connector synchronization job already in progress.
     @Sendable
     @inlinable
-    public func stopDataSourceSyncJob(_ input: StopDataSourceSyncJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDataSourceSyncJobResponse {
+    public func stopDataSourceSyncJob(_ input: StopDataSourceSyncJobRequest, logger: Logger = .current) async throws -> StopDataSourceSyncJobResponse {
         try await self.client.execute(
             operation: "StopDataSourceSyncJob", 
             path: "/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}/stopsync", 
@@ -2868,7 +2868,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         dataSourceId: String,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDataSourceSyncJobResponse {
         let input = StopDataSourceSyncJobRequest(
             applicationId: applicationId, 
@@ -2881,7 +2881,7 @@ public struct QBusiness: AWSService {
     /// Adds the specified tag to the specified Amazon Q Business application or data source resource. If the tag already exists, the existing value is replaced with the new value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tags/{resourceARN}", 
@@ -2901,7 +2901,7 @@ public struct QBusiness: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -2913,7 +2913,7 @@ public struct QBusiness: AWSService {
     /// Removes a tag from an Amazon Q Business application or a data source.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/tags/{resourceARN}", 
@@ -2933,7 +2933,7 @@ public struct QBusiness: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -2945,7 +2945,7 @@ public struct QBusiness: AWSService {
     /// Updates an existing Amazon Q Business application.  Amazon Q Business applications may securely transmit data for processing across Amazon Web Services Regions within your geography. For more information, see Cross region inference in Amazon Q Business.   An Amazon Q Apps service-linked role will be created if it's absent in the Amazon Web Services account when QAppsConfiguration is enabled in the request. For more information, see Using service-linked roles for Q Apps.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/applications/{applicationId}", 
@@ -2979,7 +2979,7 @@ public struct QBusiness: AWSService {
         personalizationConfiguration: PersonalizationConfiguration? = nil,
         qAppsConfiguration: QAppsConfiguration? = nil,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             applicationId: applicationId, 
@@ -2998,7 +2998,7 @@ public struct QBusiness: AWSService {
     /// Updates a set of chat controls configured for an existing Amazon Q Business application.
     @Sendable
     @inlinable
-    public func updateChatControlsConfiguration(_ input: UpdateChatControlsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChatControlsConfigurationResponse {
+    public func updateChatControlsConfiguration(_ input: UpdateChatControlsConfigurationRequest, logger: Logger = .current) async throws -> UpdateChatControlsConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateChatControlsConfiguration", 
             path: "/applications/{applicationId}/chatcontrols", 
@@ -3032,7 +3032,7 @@ public struct QBusiness: AWSService {
         responseScope: ResponseScope? = nil,
         topicConfigurationsToCreateOrUpdate: [TopicConfiguration]? = nil,
         topicConfigurationsToDelete: [TopicConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChatControlsConfigurationResponse {
         let input = UpdateChatControlsConfigurationRequest(
             applicationId: applicationId, 
@@ -3051,7 +3051,7 @@ public struct QBusiness: AWSService {
     /// Updates an existing chat response configuration in an Amazon Q Business application. This operation allows administrators to modify configuration settings, display name, and response parameters to refine how the system generates responses.
     @Sendable
     @inlinable
-    public func updateChatResponseConfiguration(_ input: UpdateChatResponseConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChatResponseConfigurationResponse {
+    public func updateChatResponseConfiguration(_ input: UpdateChatResponseConfigurationRequest, logger: Logger = .current) async throws -> UpdateChatResponseConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateChatResponseConfiguration", 
             path: "/applications/{applicationId}/chatresponseconfigurations/{chatResponseConfigurationId}", 
@@ -3077,7 +3077,7 @@ public struct QBusiness: AWSService {
         clientToken: String? = UpdateChatResponseConfigurationRequest.idempotencyToken(),
         displayName: String? = nil,
         responseConfigurations: [ResponseConfigurationType: ResponseConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChatResponseConfigurationResponse {
         let input = UpdateChatResponseConfigurationRequest(
             applicationId: applicationId, 
@@ -3092,7 +3092,7 @@ public struct QBusiness: AWSService {
     /// Updates an existing data accessor. This operation allows modifying the action configurations (the allowed actions and associated filters) and the display name of the data accessor. It does not allow changing the IAM role associated with the data accessor or other core properties of the data accessor.
     @Sendable
     @inlinable
-    public func updateDataAccessor(_ input: UpdateDataAccessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataAccessorResponse {
+    public func updateDataAccessor(_ input: UpdateDataAccessorRequest, logger: Logger = .current) async throws -> UpdateDataAccessorResponse {
         try await self.client.execute(
             operation: "UpdateDataAccessor", 
             path: "/applications/{applicationId}/dataaccessors/{dataAccessorId}", 
@@ -3118,7 +3118,7 @@ public struct QBusiness: AWSService {
         authenticationDetail: DataAccessorAuthenticationDetail? = nil,
         dataAccessorId: String,
         displayName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataAccessorResponse {
         let input = UpdateDataAccessorRequest(
             actionConfigurations: actionConfigurations, 
@@ -3133,7 +3133,7 @@ public struct QBusiness: AWSService {
     /// Updates an existing Amazon Q Business data source connector.
     @Sendable
     @inlinable
-    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataSourceResponse {
+    public func updateDataSource(_ input: UpdateDataSourceRequest, logger: Logger = .current) async throws -> UpdateDataSourceResponse {
         try await self.client.execute(
             operation: "UpdateDataSource", 
             path: "/applications/{applicationId}/indices/{indexId}/datasources/{dataSourceId}", 
@@ -3171,7 +3171,7 @@ public struct QBusiness: AWSService {
         roleArn: String? = nil,
         syncSchedule: String? = nil,
         vpcConfiguration: DataSourceVpcConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataSourceResponse {
         let input = UpdateDataSourceRequest(
             applicationId: applicationId, 
@@ -3192,7 +3192,7 @@ public struct QBusiness: AWSService {
     /// Updates an Amazon Q Business index.
     @Sendable
     @inlinable
-    public func updateIndex(_ input: UpdateIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIndexResponse {
+    public func updateIndex(_ input: UpdateIndexRequest, logger: Logger = .current) async throws -> UpdateIndexResponse {
         try await self.client.execute(
             operation: "UpdateIndex", 
             path: "/applications/{applicationId}/indices/{indexId}", 
@@ -3220,7 +3220,7 @@ public struct QBusiness: AWSService {
         displayName: String? = nil,
         documentAttributeConfigurations: [DocumentAttributeConfiguration]? = nil,
         indexId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIndexResponse {
         let input = UpdateIndexRequest(
             applicationId: applicationId, 
@@ -3236,7 +3236,7 @@ public struct QBusiness: AWSService {
     /// Updates an Amazon Q Business plugin.
     @Sendable
     @inlinable
-    public func updatePlugin(_ input: UpdatePluginRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePluginResponse {
+    public func updatePlugin(_ input: UpdatePluginRequest, logger: Logger = .current) async throws -> UpdatePluginResponse {
         try await self.client.execute(
             operation: "UpdatePlugin", 
             path: "/applications/{applicationId}/plugins/{pluginId}", 
@@ -3266,7 +3266,7 @@ public struct QBusiness: AWSService {
         pluginId: String,
         serverUrl: String? = nil,
         state: PluginState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePluginResponse {
         let input = UpdatePluginRequest(
             applicationId: applicationId, 
@@ -3283,7 +3283,7 @@ public struct QBusiness: AWSService {
     /// Updates the retriever used for your Amazon Q Business application.
     @Sendable
     @inlinable
-    public func updateRetriever(_ input: UpdateRetrieverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRetrieverResponse {
+    public func updateRetriever(_ input: UpdateRetrieverRequest, logger: Logger = .current) async throws -> UpdateRetrieverResponse {
         try await self.client.execute(
             operation: "UpdateRetriever", 
             path: "/applications/{applicationId}/retrievers/{retrieverId}", 
@@ -3309,7 +3309,7 @@ public struct QBusiness: AWSService {
         displayName: String? = nil,
         retrieverId: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRetrieverResponse {
         let input = UpdateRetrieverRequest(
             applicationId: applicationId, 
@@ -3324,7 +3324,7 @@ public struct QBusiness: AWSService {
     /// Updates the pricing tier for an Amazon Q Business subscription. Upgrades are instant. Downgrades apply at the start of the next month. Subscription tier determines feature access for the user. For more information on subscriptions and pricing tiers, see Amazon Q Business pricing.
     @Sendable
     @inlinable
-    public func updateSubscription(_ input: UpdateSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriptionResponse {
+    public func updateSubscription(_ input: UpdateSubscriptionRequest, logger: Logger = .current) async throws -> UpdateSubscriptionResponse {
         try await self.client.execute(
             operation: "UpdateSubscription", 
             path: "/applications/{applicationId}/subscriptions/{subscriptionId}", 
@@ -3346,7 +3346,7 @@ public struct QBusiness: AWSService {
         applicationId: String,
         subscriptionId: String,
         type: SubscriptionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriptionResponse {
         let input = UpdateSubscriptionRequest(
             applicationId: applicationId, 
@@ -3359,7 +3359,7 @@ public struct QBusiness: AWSService {
     /// Updates a information associated with a user id.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/applications/{applicationId}/users/{userId}", 
@@ -3383,7 +3383,7 @@ public struct QBusiness: AWSService {
         userAliasesToDelete: [UserAlias]? = nil,
         userAliasesToUpdate: [UserAlias]? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             applicationId: applicationId, 
@@ -3397,7 +3397,7 @@ public struct QBusiness: AWSService {
     /// Updates an Amazon Q Business web experience.
     @Sendable
     @inlinable
-    public func updateWebExperience(_ input: UpdateWebExperienceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWebExperienceResponse {
+    public func updateWebExperience(_ input: UpdateWebExperienceRequest, logger: Logger = .current) async throws -> UpdateWebExperienceResponse {
         try await self.client.execute(
             operation: "UpdateWebExperience", 
             path: "/applications/{applicationId}/experiences/{webExperienceId}", 
@@ -3435,7 +3435,7 @@ public struct QBusiness: AWSService {
         title: String? = nil,
         webExperienceId: String,
         welcomeMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWebExperienceResponse {
         let input = UpdateWebExperienceRequest(
             applicationId: applicationId, 
@@ -3475,7 +3475,7 @@ extension QBusiness {
     @inlinable
     public func getChatControlsConfigurationPaginator(
         _ input: GetChatControlsConfigurationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetChatControlsConfigurationRequest, GetChatControlsConfigurationResponse> {
         return .init(
             input: input,
@@ -3495,7 +3495,7 @@ extension QBusiness {
     public func getChatControlsConfigurationPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetChatControlsConfigurationRequest, GetChatControlsConfigurationResponse> {
         let input = GetChatControlsConfigurationRequest(
             applicationId: applicationId, 
@@ -3512,7 +3512,7 @@ extension QBusiness {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -3530,7 +3530,7 @@ extension QBusiness {
     @inlinable
     public func listApplicationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             maxResults: maxResults
@@ -3546,7 +3546,7 @@ extension QBusiness {
     @inlinable
     public func listAttachmentsPaginator(
         _ input: ListAttachmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAttachmentsRequest, ListAttachmentsResponse> {
         return .init(
             input: input,
@@ -3570,7 +3570,7 @@ extension QBusiness {
         conversationId: String? = nil,
         maxResults: Int? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAttachmentsRequest, ListAttachmentsResponse> {
         let input = ListAttachmentsRequest(
             applicationId: applicationId, 
@@ -3589,7 +3589,7 @@ extension QBusiness {
     @inlinable
     public func listChatResponseConfigurationsPaginator(
         _ input: ListChatResponseConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChatResponseConfigurationsRequest, ListChatResponseConfigurationsResponse> {
         return .init(
             input: input,
@@ -3609,7 +3609,7 @@ extension QBusiness {
     public func listChatResponseConfigurationsPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChatResponseConfigurationsRequest, ListChatResponseConfigurationsResponse> {
         let input = ListChatResponseConfigurationsRequest(
             applicationId: applicationId, 
@@ -3626,7 +3626,7 @@ extension QBusiness {
     @inlinable
     public func listConversationsPaginator(
         _ input: ListConversationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConversationsRequest, ListConversationsResponse> {
         return .init(
             input: input,
@@ -3648,7 +3648,7 @@ extension QBusiness {
         applicationId: String,
         maxResults: Int? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConversationsRequest, ListConversationsResponse> {
         let input = ListConversationsRequest(
             applicationId: applicationId, 
@@ -3666,7 +3666,7 @@ extension QBusiness {
     @inlinable
     public func listDataAccessorsPaginator(
         _ input: ListDataAccessorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataAccessorsRequest, ListDataAccessorsResponse> {
         return .init(
             input: input,
@@ -3686,7 +3686,7 @@ extension QBusiness {
     public func listDataAccessorsPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataAccessorsRequest, ListDataAccessorsResponse> {
         let input = ListDataAccessorsRequest(
             applicationId: applicationId, 
@@ -3703,7 +3703,7 @@ extension QBusiness {
     @inlinable
     public func listDataSourceSyncJobsPaginator(
         _ input: ListDataSourceSyncJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourceSyncJobsRequest, ListDataSourceSyncJobsResponse> {
         return .init(
             input: input,
@@ -3733,7 +3733,7 @@ extension QBusiness {
         maxResults: Int? = nil,
         startTime: Date? = nil,
         statusFilter: DataSourceSyncJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourceSyncJobsRequest, ListDataSourceSyncJobsResponse> {
         let input = ListDataSourceSyncJobsRequest(
             applicationId: applicationId, 
@@ -3755,7 +3755,7 @@ extension QBusiness {
     @inlinable
     public func listDataSourcesPaginator(
         _ input: ListDataSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         return .init(
             input: input,
@@ -3777,7 +3777,7 @@ extension QBusiness {
         applicationId: String,
         indexId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataSourcesRequest, ListDataSourcesResponse> {
         let input = ListDataSourcesRequest(
             applicationId: applicationId, 
@@ -3795,7 +3795,7 @@ extension QBusiness {
     @inlinable
     public func listDocumentsPaginator(
         _ input: ListDocumentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDocumentsRequest, ListDocumentsResponse> {
         return .init(
             input: input,
@@ -3819,7 +3819,7 @@ extension QBusiness {
         dataSourceIds: [String]? = nil,
         indexId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDocumentsRequest, ListDocumentsResponse> {
         let input = ListDocumentsRequest(
             applicationId: applicationId, 
@@ -3838,7 +3838,7 @@ extension QBusiness {
     @inlinable
     public func listGroupsPaginator(
         _ input: ListGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         return .init(
             input: input,
@@ -3864,7 +3864,7 @@ extension QBusiness {
         indexId: String,
         maxResults: Int? = nil,
         updatedEarlierThan: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         let input = ListGroupsRequest(
             applicationId: applicationId, 
@@ -3884,7 +3884,7 @@ extension QBusiness {
     @inlinable
     public func listIndicesPaginator(
         _ input: ListIndicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIndicesRequest, ListIndicesResponse> {
         return .init(
             input: input,
@@ -3904,7 +3904,7 @@ extension QBusiness {
     public func listIndicesPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIndicesRequest, ListIndicesResponse> {
         let input = ListIndicesRequest(
             applicationId: applicationId, 
@@ -3921,7 +3921,7 @@ extension QBusiness {
     @inlinable
     public func listMessagesPaginator(
         _ input: ListMessagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMessagesRequest, ListMessagesResponse> {
         return .init(
             input: input,
@@ -3945,7 +3945,7 @@ extension QBusiness {
         conversationId: String,
         maxResults: Int? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMessagesRequest, ListMessagesResponse> {
         let input = ListMessagesRequest(
             applicationId: applicationId, 
@@ -3964,7 +3964,7 @@ extension QBusiness {
     @inlinable
     public func listPluginActionsPaginator(
         _ input: ListPluginActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPluginActionsRequest, ListPluginActionsResponse> {
         return .init(
             input: input,
@@ -3986,7 +3986,7 @@ extension QBusiness {
         applicationId: String,
         maxResults: Int? = nil,
         pluginId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPluginActionsRequest, ListPluginActionsResponse> {
         let input = ListPluginActionsRequest(
             applicationId: applicationId, 
@@ -4004,7 +4004,7 @@ extension QBusiness {
     @inlinable
     public func listPluginTypeActionsPaginator(
         _ input: ListPluginTypeActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPluginTypeActionsRequest, ListPluginTypeActionsResponse> {
         return .init(
             input: input,
@@ -4024,7 +4024,7 @@ extension QBusiness {
     public func listPluginTypeActionsPaginator(
         maxResults: Int? = nil,
         pluginType: PluginType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPluginTypeActionsRequest, ListPluginTypeActionsResponse> {
         let input = ListPluginTypeActionsRequest(
             maxResults: maxResults, 
@@ -4041,7 +4041,7 @@ extension QBusiness {
     @inlinable
     public func listPluginTypeMetadataPaginator(
         _ input: ListPluginTypeMetadataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPluginTypeMetadataRequest, ListPluginTypeMetadataResponse> {
         return .init(
             input: input,
@@ -4059,7 +4059,7 @@ extension QBusiness {
     @inlinable
     public func listPluginTypeMetadataPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPluginTypeMetadataRequest, ListPluginTypeMetadataResponse> {
         let input = ListPluginTypeMetadataRequest(
             maxResults: maxResults
@@ -4075,7 +4075,7 @@ extension QBusiness {
     @inlinable
     public func listPluginsPaginator(
         _ input: ListPluginsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPluginsRequest, ListPluginsResponse> {
         return .init(
             input: input,
@@ -4095,7 +4095,7 @@ extension QBusiness {
     public func listPluginsPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPluginsRequest, ListPluginsResponse> {
         let input = ListPluginsRequest(
             applicationId: applicationId, 
@@ -4112,7 +4112,7 @@ extension QBusiness {
     @inlinable
     public func listRetrieversPaginator(
         _ input: ListRetrieversRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRetrieversRequest, ListRetrieversResponse> {
         return .init(
             input: input,
@@ -4132,7 +4132,7 @@ extension QBusiness {
     public func listRetrieversPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRetrieversRequest, ListRetrieversResponse> {
         let input = ListRetrieversRequest(
             applicationId: applicationId, 
@@ -4149,7 +4149,7 @@ extension QBusiness {
     @inlinable
     public func listSubscriptionsPaginator(
         _ input: ListSubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsRequest, ListSubscriptionsResponse> {
         return .init(
             input: input,
@@ -4169,7 +4169,7 @@ extension QBusiness {
     public func listSubscriptionsPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscriptionsRequest, ListSubscriptionsResponse> {
         let input = ListSubscriptionsRequest(
             applicationId: applicationId, 
@@ -4186,7 +4186,7 @@ extension QBusiness {
     @inlinable
     public func listWebExperiencesPaginator(
         _ input: ListWebExperiencesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWebExperiencesRequest, ListWebExperiencesResponse> {
         return .init(
             input: input,
@@ -4206,7 +4206,7 @@ extension QBusiness {
     public func listWebExperiencesPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWebExperiencesRequest, ListWebExperiencesResponse> {
         let input = ListWebExperiencesRequest(
             applicationId: applicationId, 
@@ -4223,7 +4223,7 @@ extension QBusiness {
     @inlinable
     public func searchRelevantContentPaginator(
         _ input: SearchRelevantContentRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchRelevantContentRequest, SearchRelevantContentResponse> {
         return .init(
             input: input,
@@ -4249,7 +4249,7 @@ extension QBusiness {
         contentSource: ContentSource,
         maxResults: Int? = nil,
         queryText: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchRelevantContentRequest, SearchRelevantContentResponse> {
         let input = SearchRelevantContentRequest(
             applicationId: applicationId, 

@@ -142,7 +142,7 @@ public struct SWF: AWSService {
     /// Returns the number of closed workflow executions within the given domain that meet the specified filtering criteria.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    tagFilter.tag: String constraint. The key is swf:tagFilter.tag.    typeFilter.name: String constraint. The key is swf:typeFilter.name.    typeFilter.version: String constraint. The key is swf:typeFilter.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func countClosedWorkflowExecutions(_ input: CountClosedWorkflowExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> WorkflowExecutionCount {
+    public func countClosedWorkflowExecutions(_ input: CountClosedWorkflowExecutionsInput, logger: Logger = .current) async throws -> WorkflowExecutionCount {
         try await self.client.execute(
             operation: "CountClosedWorkflowExecutions", 
             path: "/", 
@@ -172,7 +172,7 @@ public struct SWF: AWSService {
         startTimeFilter: ExecutionTimeFilter? = nil,
         tagFilter: TagFilter? = nil,
         typeFilter: WorkflowTypeFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> WorkflowExecutionCount {
         let input = CountClosedWorkflowExecutionsInput(
             closeStatusFilter: closeStatusFilter, 
@@ -189,7 +189,7 @@ public struct SWF: AWSService {
     /// Returns the number of open workflow executions within the given domain that meet the specified filtering criteria.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    tagFilter.tag: String constraint. The key is swf:tagFilter.tag.    typeFilter.name: String constraint. The key is swf:typeFilter.name.    typeFilter.version: String constraint. The key is swf:typeFilter.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func countOpenWorkflowExecutions(_ input: CountOpenWorkflowExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> WorkflowExecutionCount {
+    public func countOpenWorkflowExecutions(_ input: CountOpenWorkflowExecutionsInput, logger: Logger = .current) async throws -> WorkflowExecutionCount {
         try await self.client.execute(
             operation: "CountOpenWorkflowExecutions", 
             path: "/", 
@@ -215,7 +215,7 @@ public struct SWF: AWSService {
         startTimeFilter: ExecutionTimeFilter,
         tagFilter: TagFilter? = nil,
         typeFilter: WorkflowTypeFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> WorkflowExecutionCount {
         let input = CountOpenWorkflowExecutionsInput(
             domain: domain, 
@@ -230,7 +230,7 @@ public struct SWF: AWSService {
     /// Returns the estimated number of activity tasks in the specified task list. The count returned is an approximation and isn't guaranteed to be exact. If you specify a task list that no activity task was ever scheduled in then 0 is returned.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the taskList.name parameter by using a Condition element with the swf:taskList.name key to allow the action to access only certain task lists.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func countPendingActivityTasks(_ input: CountPendingActivityTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PendingTaskCount {
+    public func countPendingActivityTasks(_ input: CountPendingActivityTasksInput, logger: Logger = .current) async throws -> PendingTaskCount {
         try await self.client.execute(
             operation: "CountPendingActivityTasks", 
             path: "/", 
@@ -250,7 +250,7 @@ public struct SWF: AWSService {
     public func countPendingActivityTasks(
         domain: String,
         taskList: TaskList,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PendingTaskCount {
         let input = CountPendingActivityTasksInput(
             domain: domain, 
@@ -262,7 +262,7 @@ public struct SWF: AWSService {
     /// Returns the estimated number of decision tasks in the specified task list. The count returned is an approximation and isn't guaranteed to be exact. If you specify a task list that no decision task was ever scheduled in then 0 is returned.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the taskList.name parameter by using a Condition element with the swf:taskList.name key to allow the action to access only certain task lists.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func countPendingDecisionTasks(_ input: CountPendingDecisionTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PendingTaskCount {
+    public func countPendingDecisionTasks(_ input: CountPendingDecisionTasksInput, logger: Logger = .current) async throws -> PendingTaskCount {
         try await self.client.execute(
             operation: "CountPendingDecisionTasks", 
             path: "/", 
@@ -282,7 +282,7 @@ public struct SWF: AWSService {
     public func countPendingDecisionTasks(
         domain: String,
         taskList: TaskList,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PendingTaskCount {
         let input = CountPendingDecisionTasksInput(
             domain: domain, 
@@ -294,7 +294,7 @@ public struct SWF: AWSService {
     /// Deletes the specified activity type. Note: Prior to deletion, activity types must first be deprecated.   After an activity type has been deleted, you cannot schedule new activities of that type. Activities that started before the type was deleted will continue to run.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    activityType.name: String constraint. The key is swf:activityType.name.    activityType.version: String constraint. The key is swf:activityType.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func deleteActivityType(_ input: DeleteActivityTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteActivityType(_ input: DeleteActivityTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteActivityType", 
             path: "/", 
@@ -314,7 +314,7 @@ public struct SWF: AWSService {
     public func deleteActivityType(
         activityType: ActivityType,
         domain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteActivityTypeInput(
             activityType: activityType, 
@@ -326,7 +326,7 @@ public struct SWF: AWSService {
     /// Deletes the specified workflow type. Note: Prior to deletion, workflow types must first be deprecated.  After a workflow type has been deleted, you cannot create new executions of that type. Executions that started before the type was deleted will continue to run.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    workflowType.name: String constraint. The key is swf:workflowType.name.    workflowType.version: String constraint. The key is swf:workflowType.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func deleteWorkflowType(_ input: DeleteWorkflowTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWorkflowType(_ input: DeleteWorkflowTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWorkflowType", 
             path: "/", 
@@ -346,7 +346,7 @@ public struct SWF: AWSService {
     public func deleteWorkflowType(
         domain: String,
         workflowType: WorkflowType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWorkflowTypeInput(
             domain: domain, 
@@ -358,7 +358,7 @@ public struct SWF: AWSService {
     /// Deprecates the specified activity type. After an activity type has been deprecated, you cannot create new tasks of that activity type. Tasks of this type that were scheduled before the type was deprecated continue to run.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    activityType.name: String constraint. The key is swf:activityType.name.    activityType.version: String constraint. The key is swf:activityType.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func deprecateActivityType(_ input: DeprecateActivityTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deprecateActivityType(_ input: DeprecateActivityTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeprecateActivityType", 
             path: "/", 
@@ -378,7 +378,7 @@ public struct SWF: AWSService {
     public func deprecateActivityType(
         activityType: ActivityType,
         domain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeprecateActivityTypeInput(
             activityType: activityType, 
@@ -390,7 +390,7 @@ public struct SWF: AWSService {
     /// Deprecates the specified domain. After a domain has been deprecated it cannot be used to create new workflow executions or register new types. However, you can still use visibility actions on this domain. Deprecating a domain also deprecates all activity and workflow types registered in the domain. Executions that were started before the domain was deprecated continues to run.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func deprecateDomain(_ input: DeprecateDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deprecateDomain(_ input: DeprecateDomainInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeprecateDomain", 
             path: "/", 
@@ -408,7 +408,7 @@ public struct SWF: AWSService {
     @inlinable
     public func deprecateDomain(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeprecateDomainInput(
             name: name
@@ -419,7 +419,7 @@ public struct SWF: AWSService {
     /// Deprecates the specified workflow type. After a workflow type has been deprecated, you cannot create new executions of that type. Executions that were started before the type was deprecated continues to run. A deprecated workflow type may still be used when calling visibility actions.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    workflowType.name: String constraint. The key is swf:workflowType.name.    workflowType.version: String constraint. The key is swf:workflowType.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func deprecateWorkflowType(_ input: DeprecateWorkflowTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deprecateWorkflowType(_ input: DeprecateWorkflowTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeprecateWorkflowType", 
             path: "/", 
@@ -439,7 +439,7 @@ public struct SWF: AWSService {
     public func deprecateWorkflowType(
         domain: String,
         workflowType: WorkflowType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeprecateWorkflowTypeInput(
             domain: domain, 
@@ -451,7 +451,7 @@ public struct SWF: AWSService {
     /// Returns information about the specified activity type. This includes configuration settings provided when the type was registered and other general information about the type.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    activityType.name: String constraint. The key is swf:activityType.name.    activityType.version: String constraint. The key is swf:activityType.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func describeActivityType(_ input: DescribeActivityTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivityTypeDetail {
+    public func describeActivityType(_ input: DescribeActivityTypeInput, logger: Logger = .current) async throws -> ActivityTypeDetail {
         try await self.client.execute(
             operation: "DescribeActivityType", 
             path: "/", 
@@ -471,7 +471,7 @@ public struct SWF: AWSService {
     public func describeActivityType(
         activityType: ActivityType,
         domain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivityTypeDetail {
         let input = DescribeActivityTypeInput(
             activityType: activityType, 
@@ -483,7 +483,7 @@ public struct SWF: AWSService {
     /// Returns information about the specified domain, including description and status.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func describeDomain(_ input: DescribeDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DomainDetail {
+    public func describeDomain(_ input: DescribeDomainInput, logger: Logger = .current) async throws -> DomainDetail {
         try await self.client.execute(
             operation: "DescribeDomain", 
             path: "/", 
@@ -501,7 +501,7 @@ public struct SWF: AWSService {
     @inlinable
     public func describeDomain(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DomainDetail {
         let input = DescribeDomainInput(
             name: name
@@ -512,7 +512,7 @@ public struct SWF: AWSService {
     /// Returns information about the specified workflow execution including its type and some statistics.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func describeWorkflowExecution(_ input: DescribeWorkflowExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> WorkflowExecutionDetail {
+    public func describeWorkflowExecution(_ input: DescribeWorkflowExecutionInput, logger: Logger = .current) async throws -> WorkflowExecutionDetail {
         try await self.client.execute(
             operation: "DescribeWorkflowExecution", 
             path: "/", 
@@ -532,7 +532,7 @@ public struct SWF: AWSService {
     public func describeWorkflowExecution(
         domain: String,
         execution: WorkflowExecution,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> WorkflowExecutionDetail {
         let input = DescribeWorkflowExecutionInput(
             domain: domain, 
@@ -544,7 +544,7 @@ public struct SWF: AWSService {
     /// Returns information about the specified workflow type. This includes configuration settings specified when the type was registered and other information such as creation date, current status, etc.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    workflowType.name: String constraint. The key is swf:workflowType.name.    workflowType.version: String constraint. The key is swf:workflowType.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func describeWorkflowType(_ input: DescribeWorkflowTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> WorkflowTypeDetail {
+    public func describeWorkflowType(_ input: DescribeWorkflowTypeInput, logger: Logger = .current) async throws -> WorkflowTypeDetail {
         try await self.client.execute(
             operation: "DescribeWorkflowType", 
             path: "/", 
@@ -564,7 +564,7 @@ public struct SWF: AWSService {
     public func describeWorkflowType(
         domain: String,
         workflowType: WorkflowType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> WorkflowTypeDetail {
         let input = DescribeWorkflowTypeInput(
             domain: domain, 
@@ -576,7 +576,7 @@ public struct SWF: AWSService {
     /// Returns the history of the specified workflow execution. The results may be split into multiple pages. To retrieve subsequent pages, make the call again using the nextPageToken returned by the initial call.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func getWorkflowExecutionHistory(_ input: GetWorkflowExecutionHistoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> History {
+    public func getWorkflowExecutionHistory(_ input: GetWorkflowExecutionHistoryInput, logger: Logger = .current) async throws -> History {
         try await self.client.execute(
             operation: "GetWorkflowExecutionHistory", 
             path: "/", 
@@ -602,7 +602,7 @@ public struct SWF: AWSService {
         maximumPageSize: Int? = nil,
         nextPageToken: String? = nil,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> History {
         let input = GetWorkflowExecutionHistoryInput(
             domain: domain, 
@@ -617,7 +617,7 @@ public struct SWF: AWSService {
     /// Returns information about all activities registered in the specified domain that match the specified name and registration status. The result includes information like creation date, current status of the activity, etc. The results may be split into multiple pages. To retrieve subsequent pages, make the call again using the nextPageToken returned by the initial call.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func listActivityTypes(_ input: ListActivityTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivityTypeInfos {
+    public func listActivityTypes(_ input: ListActivityTypesInput, logger: Logger = .current) async throws -> ActivityTypeInfos {
         try await self.client.execute(
             operation: "ListActivityTypes", 
             path: "/", 
@@ -645,7 +645,7 @@ public struct SWF: AWSService {
         nextPageToken: String? = nil,
         registrationStatus: RegistrationStatus,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivityTypeInfos {
         let input = ListActivityTypesInput(
             domain: domain, 
@@ -661,7 +661,7 @@ public struct SWF: AWSService {
     /// Returns a list of closed workflow executions in the specified domain that meet the filtering criteria. The results may be split into multiple pages. To retrieve subsequent pages, make the call again using the nextPageToken returned by the initial call.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    tagFilter.tag: String constraint. The key is swf:tagFilter.tag.    typeFilter.name: String constraint. The key is swf:typeFilter.name.    typeFilter.version: String constraint. The key is swf:typeFilter.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func listClosedWorkflowExecutions(_ input: ListClosedWorkflowExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> WorkflowExecutionInfos {
+    public func listClosedWorkflowExecutions(_ input: ListClosedWorkflowExecutionsInput, logger: Logger = .current) async throws -> WorkflowExecutionInfos {
         try await self.client.execute(
             operation: "ListClosedWorkflowExecutions", 
             path: "/", 
@@ -697,7 +697,7 @@ public struct SWF: AWSService {
         startTimeFilter: ExecutionTimeFilter? = nil,
         tagFilter: TagFilter? = nil,
         typeFilter: WorkflowTypeFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> WorkflowExecutionInfos {
         let input = ListClosedWorkflowExecutionsInput(
             closeStatusFilter: closeStatusFilter, 
@@ -717,7 +717,7 @@ public struct SWF: AWSService {
     /// Returns the list of domains registered in the account. The results may be split into multiple pages. To retrieve subsequent pages, make the call again using the nextPageToken returned by the initial call.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains. The element must be set to arn:aws:swf::AccountID:domain/*, where AccountID is the account ID, with no dashes.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func listDomains(_ input: ListDomainsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DomainInfos {
+    public func listDomains(_ input: ListDomainsInput, logger: Logger = .current) async throws -> DomainInfos {
         try await self.client.execute(
             operation: "ListDomains", 
             path: "/", 
@@ -741,7 +741,7 @@ public struct SWF: AWSService {
         nextPageToken: String? = nil,
         registrationStatus: RegistrationStatus,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DomainInfos {
         let input = ListDomainsInput(
             maximumPageSize: maximumPageSize, 
@@ -755,7 +755,7 @@ public struct SWF: AWSService {
     /// Returns a list of open workflow executions in the specified domain that meet the filtering criteria. The results may be split into multiple pages. To retrieve subsequent pages, make the call again using the nextPageToken returned by the initial call.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    tagFilter.tag: String constraint. The key is swf:tagFilter.tag.    typeFilter.name: String constraint. The key is swf:typeFilter.name.    typeFilter.version: String constraint. The key is swf:typeFilter.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func listOpenWorkflowExecutions(_ input: ListOpenWorkflowExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> WorkflowExecutionInfos {
+    public func listOpenWorkflowExecutions(_ input: ListOpenWorkflowExecutionsInput, logger: Logger = .current) async throws -> WorkflowExecutionInfos {
         try await self.client.execute(
             operation: "ListOpenWorkflowExecutions", 
             path: "/", 
@@ -787,7 +787,7 @@ public struct SWF: AWSService {
         startTimeFilter: ExecutionTimeFilter,
         tagFilter: TagFilter? = nil,
         typeFilter: WorkflowTypeFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> WorkflowExecutionInfos {
         let input = ListOpenWorkflowExecutionsInput(
             domain: domain, 
@@ -805,7 +805,7 @@ public struct SWF: AWSService {
     /// List tags for a given domain.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -823,7 +823,7 @@ public struct SWF: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -834,7 +834,7 @@ public struct SWF: AWSService {
     /// Returns information about workflow types in the specified domain. The results may be split into multiple pages that can be retrieved by making the call repeatedly.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func listWorkflowTypes(_ input: ListWorkflowTypesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> WorkflowTypeInfos {
+    public func listWorkflowTypes(_ input: ListWorkflowTypesInput, logger: Logger = .current) async throws -> WorkflowTypeInfos {
         try await self.client.execute(
             operation: "ListWorkflowTypes", 
             path: "/", 
@@ -862,7 +862,7 @@ public struct SWF: AWSService {
         nextPageToken: String? = nil,
         registrationStatus: RegistrationStatus,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> WorkflowTypeInfos {
         let input = ListWorkflowTypesInput(
             domain: domain, 
@@ -878,7 +878,7 @@ public struct SWF: AWSService {
     /// Used by workers to get an ActivityTask from the specified activity taskList. This initiates a long poll, where the service holds the HTTP connection open and responds as soon as a task becomes available. The maximum time the service holds on to the request before responding is 60 seconds. If no task is available within 60 seconds, the poll returns an empty result. An empty result, in this context, means that an ActivityTask is returned, but that the value of taskToken is an empty string. If a task is returned, the worker should use its type to identify and process it correctly.  Workers should set their client side socket timeout to at least 70 seconds (10 seconds higher than the maximum time service may hold the poll request).   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the taskList.name parameter by using a Condition element with the swf:taskList.name key to allow the action to access only certain task lists.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func pollForActivityTask(_ input: PollForActivityTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivityTask {
+    public func pollForActivityTask(_ input: PollForActivityTaskInput, logger: Logger = .current) async throws -> ActivityTask {
         try await self.client.execute(
             operation: "PollForActivityTask", 
             path: "/", 
@@ -900,7 +900,7 @@ public struct SWF: AWSService {
         domain: String,
         identity: String? = nil,
         taskList: TaskList,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivityTask {
         let input = PollForActivityTaskInput(
             domain: domain, 
@@ -913,7 +913,7 @@ public struct SWF: AWSService {
     /// Used by deciders to get a DecisionTask from the specified decision taskList. A decision task may be returned for any open workflow execution that is using the specified task list. The task includes a paginated view of the history of the workflow execution. The decider should use the workflow type and the history to determine how to properly handle the task. This action initiates a long poll, where the service holds the HTTP connection open and responds as soon a task becomes available. If no decision task is available in the specified task list before the timeout of 60 seconds expires, an empty result is returned. An empty result, in this context, means that a DecisionTask is returned, but that the value of taskToken is an empty string.  Deciders should set their client side socket timeout to at least 70 seconds (10 seconds higher than the timeout).   Because the number of workflow history events for a single workflow execution might be very large, the result returned might be split up across a number of pages. To retrieve subsequent pages, make additional calls to PollForDecisionTask using the nextPageToken returned by the initial call. Note that you do not call GetWorkflowExecutionHistory with this nextPageToken. Instead, call PollForDecisionTask again.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the taskList.name parameter by using a Condition element with the swf:taskList.name key to allow the action to access only certain task lists.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func pollForDecisionTask(_ input: PollForDecisionTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DecisionTask {
+    public func pollForDecisionTask(_ input: PollForDecisionTaskInput, logger: Logger = .current) async throws -> DecisionTask {
         try await self.client.execute(
             operation: "PollForDecisionTask", 
             path: "/", 
@@ -943,7 +943,7 @@ public struct SWF: AWSService {
         reverseOrder: Bool? = nil,
         startAtPreviousStartedEvent: Bool? = nil,
         taskList: TaskList,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DecisionTask {
         let input = PollForDecisionTaskInput(
             domain: domain, 
@@ -960,7 +960,7 @@ public struct SWF: AWSService {
     /// Used by activity workers to report to the service that the ActivityTask represented by the specified taskToken is still making progress. The worker can also specify details of the progress, for example percent complete, using the details parameter. This action can also be used by the worker as a mechanism to check if cancellation is being requested for the activity task. If a cancellation is being attempted for the specified task, then the boolean cancelRequested flag returned by the service is set to true. This action resets the taskHeartbeatTimeout clock. The taskHeartbeatTimeout is specified in RegisterActivityType. This action doesn't in itself create an event in the workflow execution history. However, if the task times out, the workflow execution history contains a ActivityTaskTimedOut event that contains the information from the last heartbeat generated by the activity worker.  The taskStartToCloseTimeout of an activity type is the maximum duration of an activity task, regardless of the number of RecordActivityTaskHeartbeat requests received. The taskStartToCloseTimeout is also specified in RegisterActivityType.   This operation is only useful for long-lived activities to report liveliness of the task and to determine if a cancellation is being attempted.   If the cancelRequested flag returns true, a cancellation is being attempted. If the worker can cancel the activity, it should respond with RespondActivityTaskCanceled. Otherwise, it should ignore the cancellation request.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func recordActivityTaskHeartbeat(_ input: RecordActivityTaskHeartbeatInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivityTaskStatus {
+    public func recordActivityTaskHeartbeat(_ input: RecordActivityTaskHeartbeatInput, logger: Logger = .current) async throws -> ActivityTaskStatus {
         try await self.client.execute(
             operation: "RecordActivityTaskHeartbeat", 
             path: "/", 
@@ -980,7 +980,7 @@ public struct SWF: AWSService {
     public func recordActivityTaskHeartbeat(
         details: String? = nil,
         taskToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivityTaskStatus {
         let input = RecordActivityTaskHeartbeatInput(
             details: details, 
@@ -992,7 +992,7 @@ public struct SWF: AWSService {
     /// Registers a new activity type along with its configuration settings in the specified domain.  A TypeAlreadyExists fault is returned if the type already exists in the domain. You cannot change any configuration settings of the type after its registration, and it must be registered as a new version.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    defaultTaskList.name: String constraint. The key is swf:defaultTaskList.name.    name: String constraint. The key is swf:name.    version: String constraint. The key is swf:version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func registerActivityType(_ input: RegisterActivityTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func registerActivityType(_ input: RegisterActivityTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RegisterActivityType", 
             path: "/", 
@@ -1028,7 +1028,7 @@ public struct SWF: AWSService {
         domain: String,
         name: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RegisterActivityTypeInput(
             defaultTaskHeartbeatTimeout: defaultTaskHeartbeatTimeout, 
@@ -1048,7 +1048,7 @@ public struct SWF: AWSService {
     /// Registers a new domain.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   You cannot use an IAM policy to control domain access for this action. The name of the domain being registered is available as the resource of this action.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func registerDomain(_ input: RegisterDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func registerDomain(_ input: RegisterDomainInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RegisterDomain", 
             path: "/", 
@@ -1072,7 +1072,7 @@ public struct SWF: AWSService {
         name: String,
         tags: [ResourceTag]? = nil,
         workflowExecutionRetentionPeriodInDays: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RegisterDomainInput(
             description: description, 
@@ -1086,7 +1086,7 @@ public struct SWF: AWSService {
     /// Registers a new workflow type and its configuration settings in the specified domain. The retention period for the workflow history is set by the RegisterDomain action.  If the type already exists, then a TypeAlreadyExists fault is returned. You cannot change the configuration settings of a workflow type once it is registered and it must be registered as a new version.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    defaultTaskList.name: String constraint. The key is swf:defaultTaskList.name.    name: String constraint. The key is swf:name.    version: String constraint. The key is swf:version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func registerWorkflowType(_ input: RegisterWorkflowTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func registerWorkflowType(_ input: RegisterWorkflowTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RegisterWorkflowType", 
             path: "/", 
@@ -1122,7 +1122,7 @@ public struct SWF: AWSService {
         domain: String,
         name: String,
         version: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RegisterWorkflowTypeInput(
             defaultChildPolicy: defaultChildPolicy, 
@@ -1142,7 +1142,7 @@ public struct SWF: AWSService {
     /// Records a WorkflowExecutionCancelRequested event in the currently running workflow execution identified by the given domain, workflowId, and runId. This logically requests the cancellation of the workflow execution as a whole. It is up to the decider to take appropriate actions when it receives an execution history with this event.  If the runId isn't specified, the WorkflowExecutionCancelRequested event is recorded in the history of the current open workflow execution with the specified workflowId in the domain.   Because this action allows the workflow to properly clean up and gracefully close, it should be used instead of TerminateWorkflowExecution when possible.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func requestCancelWorkflowExecution(_ input: RequestCancelWorkflowExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func requestCancelWorkflowExecution(_ input: RequestCancelWorkflowExecutionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RequestCancelWorkflowExecution", 
             path: "/", 
@@ -1164,7 +1164,7 @@ public struct SWF: AWSService {
         domain: String,
         runId: String? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RequestCancelWorkflowExecutionInput(
             domain: domain, 
@@ -1177,7 +1177,7 @@ public struct SWF: AWSService {
     /// Used by workers to tell the service that the ActivityTask identified by the taskToken was successfully canceled. Additional details can be provided using the details argument. These details (if provided) appear in the ActivityTaskCanceled event added to the workflow history.  Only use this operation if the canceled flag of a RecordActivityTaskHeartbeat request returns true and if the activity can be safely undone or abandoned.  A task is considered open from the time that it is scheduled until it is closed. Therefore a task is reported as open while a worker is processing it. A task is closed after it has been specified in a call to RespondActivityTaskCompleted, RespondActivityTaskCanceled, RespondActivityTaskFailed, or the task has timed out.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func respondActivityTaskCanceled(_ input: RespondActivityTaskCanceledInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func respondActivityTaskCanceled(_ input: RespondActivityTaskCanceledInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RespondActivityTaskCanceled", 
             path: "/", 
@@ -1197,7 +1197,7 @@ public struct SWF: AWSService {
     public func respondActivityTaskCanceled(
         details: String? = nil,
         taskToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RespondActivityTaskCanceledInput(
             details: details, 
@@ -1209,7 +1209,7 @@ public struct SWF: AWSService {
     /// Used by workers to tell the service that the ActivityTask identified by the taskToken completed successfully with a result (if provided). The result appears in the ActivityTaskCompleted event in the workflow history.  If the requested task doesn't complete successfully, use RespondActivityTaskFailed instead. If the worker finds that the task is canceled through the canceled flag returned by RecordActivityTaskHeartbeat, it should cancel the task, clean up and then call RespondActivityTaskCanceled.  A task is considered open from the time that it is scheduled until it is closed. Therefore a task is reported as open while a worker is processing it. A task is closed after it has been specified in a call to RespondActivityTaskCompleted, RespondActivityTaskCanceled, RespondActivityTaskFailed, or the task has timed out.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func respondActivityTaskCompleted(_ input: RespondActivityTaskCompletedInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func respondActivityTaskCompleted(_ input: RespondActivityTaskCompletedInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RespondActivityTaskCompleted", 
             path: "/", 
@@ -1229,7 +1229,7 @@ public struct SWF: AWSService {
     public func respondActivityTaskCompleted(
         result: String? = nil,
         taskToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RespondActivityTaskCompletedInput(
             result: result, 
@@ -1241,7 +1241,7 @@ public struct SWF: AWSService {
     /// Used by workers to tell the service that the ActivityTask identified by the taskToken has failed with reason (if specified). The reason and details appear in the ActivityTaskFailed event added to the workflow history. A task is considered open from the time that it is scheduled until it is closed. Therefore a task is reported as open while a worker is processing it. A task is closed after it has been specified in a call to RespondActivityTaskCompleted, RespondActivityTaskCanceled, RespondActivityTaskFailed, or the task has timed out.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func respondActivityTaskFailed(_ input: RespondActivityTaskFailedInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func respondActivityTaskFailed(_ input: RespondActivityTaskFailedInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RespondActivityTaskFailed", 
             path: "/", 
@@ -1263,7 +1263,7 @@ public struct SWF: AWSService {
         details: String? = nil,
         reason: String? = nil,
         taskToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RespondActivityTaskFailedInput(
             details: details, 
@@ -1276,7 +1276,7 @@ public struct SWF: AWSService {
     /// Used by deciders to tell the service that the DecisionTask identified by the taskToken has successfully completed. The decisions argument specifies the list of decisions made while processing the task. A DecisionTaskCompleted event is added to the workflow history. The executionContext specified is attached to the event in the workflow execution history.  Access Control  If an IAM policy grants permission to use RespondDecisionTaskCompleted, it can express permissions for the list of decisions in the decisions parameter. Each of the decisions has one or more parameters, much like a regular API call. To allow for policies to be as readable as possible, you can express permissions on decisions as if they were actual API calls, including applying conditions to some parameters. For more information, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func respondDecisionTaskCompleted(_ input: RespondDecisionTaskCompletedInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func respondDecisionTaskCompleted(_ input: RespondDecisionTaskCompletedInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RespondDecisionTaskCompleted", 
             path: "/", 
@@ -1302,7 +1302,7 @@ public struct SWF: AWSService {
         taskList: TaskList? = nil,
         taskListScheduleToStartTimeout: String? = nil,
         taskToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RespondDecisionTaskCompletedInput(
             decisions: decisions, 
@@ -1317,7 +1317,7 @@ public struct SWF: AWSService {
     /// Records a WorkflowExecutionSignaled event in the workflow execution history and creates a decision task for the workflow execution identified by the given domain, workflowId and runId. The event is recorded with the specified user defined signalName and input (if provided).  If a runId isn't specified, then the WorkflowExecutionSignaled event is recorded in the history of the current open workflow with the matching workflowId in the domain.   If the specified workflow execution isn't open, this method fails with UnknownResource.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func signalWorkflowExecution(_ input: SignalWorkflowExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func signalWorkflowExecution(_ input: SignalWorkflowExecutionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SignalWorkflowExecution", 
             path: "/", 
@@ -1343,7 +1343,7 @@ public struct SWF: AWSService {
         runId: String? = nil,
         signalName: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SignalWorkflowExecutionInput(
             domain: domain, 
@@ -1358,7 +1358,7 @@ public struct SWF: AWSService {
     /// Starts an execution of the workflow type in the specified domain using the provided workflowId and input data. This action returns the newly started workflow execution.  Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    tagList.member.0: The key is swf:tagList.member.0.    tagList.member.1: The key is swf:tagList.member.1.    tagList.member.2: The key is swf:tagList.member.2.    tagList.member.3: The key is swf:tagList.member.3.    tagList.member.4: The key is swf:tagList.member.4.    taskList: String constraint. The key is swf:taskList.name.    workflowType.name: String constraint. The key is swf:workflowType.name.    workflowType.version: String constraint. The key is swf:workflowType.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func startWorkflowExecution(_ input: StartWorkflowExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> Run {
+    public func startWorkflowExecution(_ input: StartWorkflowExecutionInput, logger: Logger = .current) async throws -> Run {
         try await self.client.execute(
             operation: "StartWorkflowExecution", 
             path: "/", 
@@ -1396,7 +1396,7 @@ public struct SWF: AWSService {
         taskStartToCloseTimeout: String? = nil,
         workflowId: String,
         workflowType: WorkflowType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Run {
         let input = StartWorkflowExecutionInput(
             childPolicy: childPolicy, 
@@ -1417,7 +1417,7 @@ public struct SWF: AWSService {
     /// Add a tag to a Amazon SWF domain.  Amazon SWF supports a maximum of 50 tags per resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1437,7 +1437,7 @@ public struct SWF: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [ResourceTag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -1449,7 +1449,7 @@ public struct SWF: AWSService {
     /// Records a WorkflowExecutionTerminated event and forces closure of the workflow execution identified by the given domain, runId, and workflowId. The child policy, registered with the workflow type or specified when starting this execution, is applied to any open child workflow executions of this workflow execution.  If the identified workflow execution was in progress, it is terminated immediately.   If a runId isn't specified, then the WorkflowExecutionTerminated event is recorded in the history of the current open workflow with the matching workflowId in the domain.   You should consider using RequestCancelWorkflowExecution action instead because it allows the workflow to gracefully close while TerminateWorkflowExecution doesn't.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func terminateWorkflowExecution(_ input: TerminateWorkflowExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func terminateWorkflowExecution(_ input: TerminateWorkflowExecutionInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TerminateWorkflowExecution", 
             path: "/", 
@@ -1477,7 +1477,7 @@ public struct SWF: AWSService {
         reason: String? = nil,
         runId: String? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TerminateWorkflowExecutionInput(
             childPolicy: childPolicy, 
@@ -1493,7 +1493,7 @@ public struct SWF: AWSService {
     /// Undeprecates a previously deprecated activity type. After an activity type has been undeprecated, you can create new tasks of that activity type.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    activityType.name: String constraint. The key is swf:activityType.name.    activityType.version: String constraint. The key is swf:activityType.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func undeprecateActivityType(_ input: UndeprecateActivityTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func undeprecateActivityType(_ input: UndeprecateActivityTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UndeprecateActivityType", 
             path: "/", 
@@ -1513,7 +1513,7 @@ public struct SWF: AWSService {
     public func undeprecateActivityType(
         activityType: ActivityType,
         domain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UndeprecateActivityTypeInput(
             activityType: activityType, 
@@ -1525,7 +1525,7 @@ public struct SWF: AWSService {
     /// Undeprecates a previously deprecated domain. After a domain has been undeprecated it can be used to create new workflow executions or register new types.  This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   You cannot use an IAM policy to constrain this action's parameters.   If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func undeprecateDomain(_ input: UndeprecateDomainInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func undeprecateDomain(_ input: UndeprecateDomainInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UndeprecateDomain", 
             path: "/", 
@@ -1543,7 +1543,7 @@ public struct SWF: AWSService {
     @inlinable
     public func undeprecateDomain(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UndeprecateDomainInput(
             name: name
@@ -1554,7 +1554,7 @@ public struct SWF: AWSService {
     /// Undeprecates a previously deprecated workflow type. After a workflow type has been undeprecated, you can create new executions of that type.   This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.   Access Control  You can use IAM policies to control this action's access to Amazon SWF resources as follows:   Use a Resource element with the domain name to limit the action to only specified domains.   Use an Action element to allow or deny permission to call this action.   Constrain the following parameters by using a Condition element with the appropriate keys.    workflowType.name: String constraint. The key is swf:workflowType.name.    workflowType.version: String constraint. The key is swf:workflowType.version.     If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's cause parameter is set to OPERATION_NOT_PERMITTED. For details and example IAM policies, see Using IAM to Manage Access to Amazon SWF Workflows in the Amazon SWF Developer Guide.
     @Sendable
     @inlinable
-    public func undeprecateWorkflowType(_ input: UndeprecateWorkflowTypeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func undeprecateWorkflowType(_ input: UndeprecateWorkflowTypeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UndeprecateWorkflowType", 
             path: "/", 
@@ -1574,7 +1574,7 @@ public struct SWF: AWSService {
     public func undeprecateWorkflowType(
         domain: String,
         workflowType: WorkflowType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UndeprecateWorkflowTypeInput(
             domain: domain, 
@@ -1586,7 +1586,7 @@ public struct SWF: AWSService {
     /// Remove a tag from a Amazon SWF domain.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1606,7 +1606,7 @@ public struct SWF: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1637,7 +1637,7 @@ extension SWF {
     @inlinable
     public func getWorkflowExecutionHistoryPaginator(
         _ input: GetWorkflowExecutionHistoryInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetWorkflowExecutionHistoryInput, History> {
         return .init(
             input: input,
@@ -1661,7 +1661,7 @@ extension SWF {
         execution: WorkflowExecution,
         maximumPageSize: Int? = nil,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetWorkflowExecutionHistoryInput, History> {
         let input = GetWorkflowExecutionHistoryInput(
             domain: domain, 
@@ -1680,7 +1680,7 @@ extension SWF {
     @inlinable
     public func listActivityTypesPaginator(
         _ input: ListActivityTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActivityTypesInput, ActivityTypeInfos> {
         return .init(
             input: input,
@@ -1706,7 +1706,7 @@ extension SWF {
         name: String? = nil,
         registrationStatus: RegistrationStatus,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActivityTypesInput, ActivityTypeInfos> {
         let input = ListActivityTypesInput(
             domain: domain, 
@@ -1726,7 +1726,7 @@ extension SWF {
     @inlinable
     public func listClosedWorkflowExecutionsPaginator(
         _ input: ListClosedWorkflowExecutionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClosedWorkflowExecutionsInput, WorkflowExecutionInfos> {
         return .init(
             input: input,
@@ -1760,7 +1760,7 @@ extension SWF {
         startTimeFilter: ExecutionTimeFilter? = nil,
         tagFilter: TagFilter? = nil,
         typeFilter: WorkflowTypeFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClosedWorkflowExecutionsInput, WorkflowExecutionInfos> {
         let input = ListClosedWorkflowExecutionsInput(
             closeStatusFilter: closeStatusFilter, 
@@ -1784,7 +1784,7 @@ extension SWF {
     @inlinable
     public func listDomainsPaginator(
         _ input: ListDomainsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainsInput, DomainInfos> {
         return .init(
             input: input,
@@ -1806,7 +1806,7 @@ extension SWF {
         maximumPageSize: Int? = nil,
         registrationStatus: RegistrationStatus,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainsInput, DomainInfos> {
         let input = ListDomainsInput(
             maximumPageSize: maximumPageSize, 
@@ -1824,7 +1824,7 @@ extension SWF {
     @inlinable
     public func listOpenWorkflowExecutionsPaginator(
         _ input: ListOpenWorkflowExecutionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOpenWorkflowExecutionsInput, WorkflowExecutionInfos> {
         return .init(
             input: input,
@@ -1854,7 +1854,7 @@ extension SWF {
         startTimeFilter: ExecutionTimeFilter,
         tagFilter: TagFilter? = nil,
         typeFilter: WorkflowTypeFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOpenWorkflowExecutionsInput, WorkflowExecutionInfos> {
         let input = ListOpenWorkflowExecutionsInput(
             domain: domain, 
@@ -1876,7 +1876,7 @@ extension SWF {
     @inlinable
     public func listWorkflowTypesPaginator(
         _ input: ListWorkflowTypesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowTypesInput, WorkflowTypeInfos> {
         return .init(
             input: input,
@@ -1902,7 +1902,7 @@ extension SWF {
         name: String? = nil,
         registrationStatus: RegistrationStatus,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowTypesInput, WorkflowTypeInfos> {
         let input = ListWorkflowTypesInput(
             domain: domain, 
@@ -1922,7 +1922,7 @@ extension SWF {
     @inlinable
     public func pollForDecisionTaskPaginator(
         _ input: PollForDecisionTaskInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<PollForDecisionTaskInput, DecisionTask> {
         return .init(
             input: input,
@@ -1950,7 +1950,7 @@ extension SWF {
         reverseOrder: Bool? = nil,
         startAtPreviousStartedEvent: Bool? = nil,
         taskList: TaskList,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<PollForDecisionTaskInput, DecisionTask> {
         let input = PollForDecisionTaskInput(
             domain: domain, 

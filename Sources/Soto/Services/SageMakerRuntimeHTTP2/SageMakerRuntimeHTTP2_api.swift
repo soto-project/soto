@@ -167,7 +167,7 @@ public struct SageMakerRuntimeHTTP2: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func invokeEndpointWithBidirectionalStream(_ input: InvokeEndpointWithBidirectionalStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeEndpointWithBidirectionalStreamOutput {
+    public func invokeEndpointWithBidirectionalStream(_ input: InvokeEndpointWithBidirectionalStreamInput, logger: Logger = .current) async throws -> InvokeEndpointWithBidirectionalStreamOutput {
         try await self.client.execute(
             operation: "InvokeEndpointWithBidirectionalStream", 
             path: "/endpoints/{EndpointName}/invocations-bidirectional-stream", 
@@ -194,7 +194,7 @@ public struct SageMakerRuntimeHTTP2: AWSService {
         modelInvocationPath: String? = nil,
         modelQueryString: String? = nil,
         targetVariant: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeEndpointWithBidirectionalStreamOutput {
         let input = InvokeEndpointWithBidirectionalStreamInput(
             body: body, 

@@ -121,7 +121,7 @@ public struct Neptunedata: AWSService {
     /// Cancels a Gremlin query. See Gremlin query cancellation for more information. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:CancelQuery IAM action in that cluster.
     @Sendable
     @inlinable
-    public func cancelGremlinQuery(_ input: CancelGremlinQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelGremlinQueryOutput {
+    public func cancelGremlinQuery(_ input: CancelGremlinQueryInput, logger: Logger = .current) async throws -> CancelGremlinQueryOutput {
         try await self.client.execute(
             operation: "CancelGremlinQuery", 
             path: "/gremlin/status/{queryId}", 
@@ -139,7 +139,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func cancelGremlinQuery(
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelGremlinQueryOutput {
         let input = CancelGremlinQueryInput(
             queryId: queryId
@@ -150,7 +150,7 @@ public struct Neptunedata: AWSService {
     /// Cancels a specified load job. This is an HTTP DELETE request. See Neptune Loader Get-Status API for more information. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:CancelLoaderJob IAM action in that cluster..
     @Sendable
     @inlinable
-    public func cancelLoaderJob(_ input: CancelLoaderJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelLoaderJobOutput {
+    public func cancelLoaderJob(_ input: CancelLoaderJobInput, logger: Logger = .current) async throws -> CancelLoaderJobOutput {
         try await self.client.execute(
             operation: "CancelLoaderJob", 
             path: "/loader/{loadId}", 
@@ -168,7 +168,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func cancelLoaderJob(
         loadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelLoaderJobOutput {
         let input = CancelLoaderJobInput(
             loadId: loadId
@@ -179,7 +179,7 @@ public struct Neptunedata: AWSService {
     /// Cancels a Neptune ML data processing job. See The dataprocessing command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:CancelMLDataProcessingJob IAM action in that cluster.
     @Sendable
     @inlinable
-    public func cancelMLDataProcessingJob(_ input: CancelMLDataProcessingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMLDataProcessingJobOutput {
+    public func cancelMLDataProcessingJob(_ input: CancelMLDataProcessingJobInput, logger: Logger = .current) async throws -> CancelMLDataProcessingJobOutput {
         try await self.client.execute(
             operation: "CancelMLDataProcessingJob", 
             path: "/ml/dataprocessing/{id}", 
@@ -201,7 +201,7 @@ public struct Neptunedata: AWSService {
         clean: Bool? = nil,
         id: String,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMLDataProcessingJobOutput {
         let input = CancelMLDataProcessingJobInput(
             clean: clean, 
@@ -214,7 +214,7 @@ public struct Neptunedata: AWSService {
     /// Cancels a Neptune ML model training job. See Model training using the modeltraining command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:CancelMLModelTrainingJob IAM action in that cluster.
     @Sendable
     @inlinable
-    public func cancelMLModelTrainingJob(_ input: CancelMLModelTrainingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMLModelTrainingJobOutput {
+    public func cancelMLModelTrainingJob(_ input: CancelMLModelTrainingJobInput, logger: Logger = .current) async throws -> CancelMLModelTrainingJobOutput {
         try await self.client.execute(
             operation: "CancelMLModelTrainingJob", 
             path: "/ml/modeltraining/{id}", 
@@ -236,7 +236,7 @@ public struct Neptunedata: AWSService {
         clean: Bool? = nil,
         id: String,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMLModelTrainingJobOutput {
         let input = CancelMLModelTrainingJobInput(
             clean: clean, 
@@ -249,7 +249,7 @@ public struct Neptunedata: AWSService {
     /// Cancels a specified model transform job. See Use a trained model to generate new model artifacts. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:CancelMLModelTransformJob IAM action in that cluster.
     @Sendable
     @inlinable
-    public func cancelMLModelTransformJob(_ input: CancelMLModelTransformJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMLModelTransformJobOutput {
+    public func cancelMLModelTransformJob(_ input: CancelMLModelTransformJobInput, logger: Logger = .current) async throws -> CancelMLModelTransformJobOutput {
         try await self.client.execute(
             operation: "CancelMLModelTransformJob", 
             path: "/ml/modeltransform/{id}", 
@@ -271,7 +271,7 @@ public struct Neptunedata: AWSService {
         clean: Bool? = nil,
         id: String,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMLModelTransformJobOutput {
         let input = CancelMLModelTransformJobInput(
             clean: clean, 
@@ -284,7 +284,7 @@ public struct Neptunedata: AWSService {
     /// Cancels a specified openCypher query. See Neptune openCypher status endpoint for more information. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:CancelQuery IAM action in that cluster.
     @Sendable
     @inlinable
-    public func cancelOpenCypherQuery(_ input: CancelOpenCypherQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelOpenCypherQueryOutput {
+    public func cancelOpenCypherQuery(_ input: CancelOpenCypherQueryInput, logger: Logger = .current) async throws -> CancelOpenCypherQueryOutput {
         try await self.client.execute(
             operation: "CancelOpenCypherQuery", 
             path: "/opencypher/status/{queryId}", 
@@ -304,7 +304,7 @@ public struct Neptunedata: AWSService {
     public func cancelOpenCypherQuery(
         queryId: String,
         silent: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelOpenCypherQueryOutput {
         let input = CancelOpenCypherQueryInput(
             queryId: queryId, 
@@ -316,7 +316,7 @@ public struct Neptunedata: AWSService {
     /// Creates a new Neptune ML inference endpoint that lets you query one specific model that the model-training process constructed. See Managing inference endpoints using the endpoints command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:CreateMLEndpoint IAM action in that cluster.
     @Sendable
     @inlinable
-    public func createMLEndpoint(_ input: CreateMLEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMLEndpointOutput {
+    public func createMLEndpoint(_ input: CreateMLEndpointInput, logger: Logger = .current) async throws -> CreateMLEndpointOutput {
         try await self.client.execute(
             operation: "CreateMLEndpoint", 
             path: "/ml/endpoints", 
@@ -350,7 +350,7 @@ public struct Neptunedata: AWSService {
         neptuneIamRoleArn: String? = nil,
         update: Bool? = nil,
         volumeEncryptionKMSKey: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMLEndpointOutput {
         let input = CreateMLEndpointInput(
             id: id, 
@@ -369,7 +369,7 @@ public struct Neptunedata: AWSService {
     /// Cancels the creation of a Neptune ML inference endpoint. See Managing inference endpoints using the endpoints command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:DeleteMLEndpoint IAM action in that cluster.
     @Sendable
     @inlinable
-    public func deleteMLEndpoint(_ input: DeleteMLEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMLEndpointOutput {
+    public func deleteMLEndpoint(_ input: DeleteMLEndpointInput, logger: Logger = .current) async throws -> DeleteMLEndpointOutput {
         try await self.client.execute(
             operation: "DeleteMLEndpoint", 
             path: "/ml/endpoints/{id}", 
@@ -391,7 +391,7 @@ public struct Neptunedata: AWSService {
         clean: Bool? = nil,
         id: String,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMLEndpointOutput {
         let input = DeleteMLEndpointInput(
             clean: clean, 
@@ -404,7 +404,7 @@ public struct Neptunedata: AWSService {
     /// Deletes statistics for Gremlin and openCypher (property graph) data. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:DeleteStatistics IAM action in that cluster.
     @Sendable
     @inlinable
-    public func deletePropertygraphStatistics(logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePropertygraphStatisticsOutput {
+    public func deletePropertygraphStatistics(logger: Logger = .current) async throws -> DeletePropertygraphStatisticsOutput {
         try await self.client.execute(
             operation: "DeletePropertygraphStatistics", 
             path: "/propertygraph/statistics", 
@@ -417,7 +417,7 @@ public struct Neptunedata: AWSService {
     /// Deletes SPARQL statistics When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:DeleteStatistics IAM action in that cluster.
     @Sendable
     @inlinable
-    public func deleteSparqlStatistics(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSparqlStatisticsOutput {
+    public func deleteSparqlStatistics(logger: Logger = .current) async throws -> DeleteSparqlStatisticsOutput {
         try await self.client.execute(
             operation: "DeleteSparqlStatistics", 
             path: "/sparql/statistics", 
@@ -430,7 +430,7 @@ public struct Neptunedata: AWSService {
     /// The fast reset REST API lets you reset a Neptune graph quicky and easily, removing all of its data. Neptune fast reset is a two-step process. First you call ExecuteFastReset with action set to initiateDatabaseReset. This returns a UUID token which you then include when calling ExecuteFastReset again with action set to performDatabaseReset. See Empty an Amazon Neptune DB cluster using the fast reset API. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:ResetDatabase IAM action in that cluster.
     @Sendable
     @inlinable
-    public func executeFastReset(_ input: ExecuteFastResetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteFastResetOutput {
+    public func executeFastReset(_ input: ExecuteFastResetInput, logger: Logger = .current) async throws -> ExecuteFastResetOutput {
         try await self.client.execute(
             operation: "ExecuteFastReset", 
             path: "/system", 
@@ -450,7 +450,7 @@ public struct Neptunedata: AWSService {
     public func executeFastReset(
         action: Action,
         token: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteFastResetOutput {
         let input = ExecuteFastResetInput(
             action: action, 
@@ -462,7 +462,7 @@ public struct Neptunedata: AWSService {
     /// Executes a Gremlin Explain query. Amazon Neptune has added a Gremlin feature named explain that provides is a self-service tool for understanding the execution approach being taken by the Neptune engine for the query. You invoke it by adding an explain parameter to an HTTP call that submits a Gremlin query. The explain feature provides information about the logical structure of query execution plans. You can use this information to identify potential evaluation and execution bottlenecks and to tune your query, as explained in Tuning Gremlin queries. You can also use query hints to improve query execution plans. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows one of the following IAM actions in that cluster, depending on the query:    neptune-db:ReadDataViaQuery     neptune-db:WriteDataViaQuery     neptune-db:DeleteDataViaQuery    Note that the neptune-db:QueryLanguage:Gremlin IAM condition key can be used in the policy document to restrict the use of Gremlin queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func executeGremlinExplainQuery(_ input: ExecuteGremlinExplainQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteGremlinExplainQueryOutput {
+    public func executeGremlinExplainQuery(_ input: ExecuteGremlinExplainQueryInput, logger: Logger = .current) async throws -> ExecuteGremlinExplainQueryOutput {
         try await self.client.execute(
             operation: "ExecuteGremlinExplainQuery", 
             path: "/gremlin/explain", 
@@ -480,7 +480,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func executeGremlinExplainQuery(
         gremlinQuery: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteGremlinExplainQueryOutput {
         let input = ExecuteGremlinExplainQueryInput(
             gremlinQuery: gremlinQuery
@@ -491,7 +491,7 @@ public struct Neptunedata: AWSService {
     /// Executes a Gremlin Profile query, which runs a specified traversal, collects various metrics about the run, and produces a profile report as output. See Gremlin profile API in Neptune for details. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:ReadDataViaQuery IAM action in that cluster. Note that the neptune-db:QueryLanguage:Gremlin IAM condition key can be used in the policy document to restrict the use of Gremlin queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func executeGremlinProfileQuery(_ input: ExecuteGremlinProfileQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteGremlinProfileQueryOutput {
+    public func executeGremlinProfileQuery(_ input: ExecuteGremlinProfileQueryInput, logger: Logger = .current) async throws -> ExecuteGremlinProfileQueryOutput {
         try await self.client.execute(
             operation: "ExecuteGremlinProfileQuery", 
             path: "/gremlin/profile", 
@@ -517,7 +517,7 @@ public struct Neptunedata: AWSService {
         indexOps: Bool? = nil,
         results: Bool? = nil,
         serializer: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteGremlinProfileQueryOutput {
         let input = ExecuteGremlinProfileQueryInput(
             chop: chop, 
@@ -532,7 +532,7 @@ public struct Neptunedata: AWSService {
     /// This commands executes a Gremlin query. Amazon Neptune is compatible with Apache TinkerPop3 and Gremlin, so you can use the Gremlin traversal language to query the graph, as described under The Graph in the Apache TinkerPop3 documentation. More details can also be found in Accessing a Neptune graph with Gremlin. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that enables one of the following IAM actions in that cluster, depending on the query:    neptune-db:ReadDataViaQuery     neptune-db:WriteDataViaQuery     neptune-db:DeleteDataViaQuery    Note that the neptune-db:QueryLanguage:Gremlin IAM condition key can be used in the policy document to restrict the use of Gremlin queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func executeGremlinQuery(_ input: ExecuteGremlinQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteGremlinQueryOutput {
+    public func executeGremlinQuery(_ input: ExecuteGremlinQueryInput, logger: Logger = .current) async throws -> ExecuteGremlinQueryOutput {
         try await self.client.execute(
             operation: "ExecuteGremlinQuery", 
             path: "/gremlin", 
@@ -552,7 +552,7 @@ public struct Neptunedata: AWSService {
     public func executeGremlinQuery(
         gremlinQuery: String,
         serializer: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteGremlinQueryOutput {
         let input = ExecuteGremlinQueryInput(
             gremlinQuery: gremlinQuery, 
@@ -564,7 +564,7 @@ public struct Neptunedata: AWSService {
     /// Executes an openCypher explain request. See The openCypher explain feature for more information. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:ReadDataViaQuery IAM action in that cluster. Note that the neptune-db:QueryLanguage:OpenCypher IAM condition key can be used in the policy document to restrict the use of openCypher queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func executeOpenCypherExplainQuery(_ input: ExecuteOpenCypherExplainQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteOpenCypherExplainQueryOutput {
+    public func executeOpenCypherExplainQuery(_ input: ExecuteOpenCypherExplainQueryInput, logger: Logger = .current) async throws -> ExecuteOpenCypherExplainQueryOutput {
         try await self.client.execute(
             operation: "ExecuteOpenCypherExplainQuery", 
             path: "/opencypher/explain", 
@@ -586,7 +586,7 @@ public struct Neptunedata: AWSService {
         explainMode: OpenCypherExplainMode,
         openCypherQuery: String,
         parameters: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteOpenCypherExplainQueryOutput {
         let input = ExecuteOpenCypherExplainQueryInput(
             explainMode: explainMode, 
@@ -599,7 +599,7 @@ public struct Neptunedata: AWSService {
     /// Executes an openCypher query. See Accessing the Neptune Graph with openCypher for more information. Neptune supports building graph applications using openCypher, which is currently one of the most popular query languages among developers working with graph databases. Developers, business analysts, and data scientists like openCypher's declarative, SQL-inspired syntax because it provides a familiar structure in which to querying property graphs. The openCypher language was originally developed by Neo4j, then open-sourced in 2015 and contributed to the openCypher project under an Apache 2 open-source license. Note that when invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows one of the following IAM actions in that cluster, depending on the query:    neptune-db:ReadDataViaQuery     neptune-db:WriteDataViaQuery     neptune-db:DeleteDataViaQuery    Note also that the neptune-db:QueryLanguage:OpenCypher IAM condition key can be used in the policy document to restrict the use of openCypher queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func executeOpenCypherQuery(_ input: ExecuteOpenCypherQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteOpenCypherQueryOutput {
+    public func executeOpenCypherQuery(_ input: ExecuteOpenCypherQueryInput, logger: Logger = .current) async throws -> ExecuteOpenCypherQueryOutput {
         try await self.client.execute(
             operation: "ExecuteOpenCypherQuery", 
             path: "/opencypher", 
@@ -619,7 +619,7 @@ public struct Neptunedata: AWSService {
     public func executeOpenCypherQuery(
         openCypherQuery: String,
         parameters: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteOpenCypherQueryOutput {
         let input = ExecuteOpenCypherQueryInput(
             openCypherQuery: openCypherQuery, 
@@ -631,7 +631,7 @@ public struct Neptunedata: AWSService {
     /// Retrieves the status of the graph database on the host. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetEngineStatus IAM action in that cluster.
     @Sendable
     @inlinable
-    public func getEngineStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> GetEngineStatusOutput {
+    public func getEngineStatus(logger: Logger = .current) async throws -> GetEngineStatusOutput {
         try await self.client.execute(
             operation: "GetEngineStatus", 
             path: "/status", 
@@ -644,7 +644,7 @@ public struct Neptunedata: AWSService {
     /// Gets the status of a specified Gremlin query. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetQueryStatus IAM action in that cluster. Note that the neptune-db:QueryLanguage:Gremlin IAM condition key can be used in the policy document to restrict the use of Gremlin queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func getGremlinQueryStatus(_ input: GetGremlinQueryStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGremlinQueryStatusOutput {
+    public func getGremlinQueryStatus(_ input: GetGremlinQueryStatusInput, logger: Logger = .current) async throws -> GetGremlinQueryStatusOutput {
         try await self.client.execute(
             operation: "GetGremlinQueryStatus", 
             path: "/gremlin/status/{queryId}", 
@@ -662,7 +662,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func getGremlinQueryStatus(
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGremlinQueryStatusOutput {
         let input = GetGremlinQueryStatusInput(
             queryId: queryId
@@ -673,7 +673,7 @@ public struct Neptunedata: AWSService {
     /// Gets status information about a specified load job. Neptune keeps track of the most recent 1,024 bulk load jobs, and stores the last 10,000 error details per job. See Neptune Loader Get-Status API for more information. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetLoaderJobStatus IAM action in that cluster..
     @Sendable
     @inlinable
-    public func getLoaderJobStatus(_ input: GetLoaderJobStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoaderJobStatusOutput {
+    public func getLoaderJobStatus(_ input: GetLoaderJobStatusInput, logger: Logger = .current) async throws -> GetLoaderJobStatusOutput {
         try await self.client.execute(
             operation: "GetLoaderJobStatus", 
             path: "/loader/{loadId}", 
@@ -699,7 +699,7 @@ public struct Neptunedata: AWSService {
         errorsPerPage: Int? = nil,
         loadId: String,
         page: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLoaderJobStatusOutput {
         let input = GetLoaderJobStatusInput(
             details: details, 
@@ -714,7 +714,7 @@ public struct Neptunedata: AWSService {
     /// Retrieves information about a specified data processing job. See The dataprocessing command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:neptune-db:GetMLDataProcessingJobStatus IAM action in that cluster.
     @Sendable
     @inlinable
-    public func getMLDataProcessingJob(_ input: GetMLDataProcessingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLDataProcessingJobOutput {
+    public func getMLDataProcessingJob(_ input: GetMLDataProcessingJobInput, logger: Logger = .current) async throws -> GetMLDataProcessingJobOutput {
         try await self.client.execute(
             operation: "GetMLDataProcessingJob", 
             path: "/ml/dataprocessing/{id}", 
@@ -734,7 +734,7 @@ public struct Neptunedata: AWSService {
     public func getMLDataProcessingJob(
         id: String,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLDataProcessingJobOutput {
         let input = GetMLDataProcessingJobInput(
             id: id, 
@@ -746,7 +746,7 @@ public struct Neptunedata: AWSService {
     /// Retrieves details about an inference endpoint. See Managing inference endpoints using the endpoints command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetMLEndpointStatus IAM action in that cluster.
     @Sendable
     @inlinable
-    public func getMLEndpoint(_ input: GetMLEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLEndpointOutput {
+    public func getMLEndpoint(_ input: GetMLEndpointInput, logger: Logger = .current) async throws -> GetMLEndpointOutput {
         try await self.client.execute(
             operation: "GetMLEndpoint", 
             path: "/ml/endpoints/{id}", 
@@ -766,7 +766,7 @@ public struct Neptunedata: AWSService {
     public func getMLEndpoint(
         id: String,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLEndpointOutput {
         let input = GetMLEndpointInput(
             id: id, 
@@ -778,7 +778,7 @@ public struct Neptunedata: AWSService {
     /// Retrieves information about a Neptune ML model training job. See Model training using the modeltraining command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetMLModelTrainingJobStatus IAM action in that cluster.
     @Sendable
     @inlinable
-    public func getMLModelTrainingJob(_ input: GetMLModelTrainingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLModelTrainingJobOutput {
+    public func getMLModelTrainingJob(_ input: GetMLModelTrainingJobInput, logger: Logger = .current) async throws -> GetMLModelTrainingJobOutput {
         try await self.client.execute(
             operation: "GetMLModelTrainingJob", 
             path: "/ml/modeltraining/{id}", 
@@ -798,7 +798,7 @@ public struct Neptunedata: AWSService {
     public func getMLModelTrainingJob(
         id: String,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLModelTrainingJobOutput {
         let input = GetMLModelTrainingJobInput(
             id: id, 
@@ -810,7 +810,7 @@ public struct Neptunedata: AWSService {
     /// Gets information about a specified model transform job. See Use a trained model to generate new model artifacts. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetMLModelTransformJobStatus IAM action in that cluster.
     @Sendable
     @inlinable
-    public func getMLModelTransformJob(_ input: GetMLModelTransformJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLModelTransformJobOutput {
+    public func getMLModelTransformJob(_ input: GetMLModelTransformJobInput, logger: Logger = .current) async throws -> GetMLModelTransformJobOutput {
         try await self.client.execute(
             operation: "GetMLModelTransformJob", 
             path: "/ml/modeltransform/{id}", 
@@ -830,7 +830,7 @@ public struct Neptunedata: AWSService {
     public func getMLModelTransformJob(
         id: String,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLModelTransformJobOutput {
         let input = GetMLModelTransformJobInput(
             id: id, 
@@ -842,7 +842,7 @@ public struct Neptunedata: AWSService {
     /// Retrieves the status of a specified openCypher query. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetQueryStatus IAM action in that cluster. Note that the neptune-db:QueryLanguage:OpenCypher IAM condition key can be used in the policy document to restrict the use of openCypher queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func getOpenCypherQueryStatus(_ input: GetOpenCypherQueryStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOpenCypherQueryStatusOutput {
+    public func getOpenCypherQueryStatus(_ input: GetOpenCypherQueryStatusInput, logger: Logger = .current) async throws -> GetOpenCypherQueryStatusOutput {
         try await self.client.execute(
             operation: "GetOpenCypherQueryStatus", 
             path: "/opencypher/status/{queryId}", 
@@ -860,7 +860,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func getOpenCypherQueryStatus(
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOpenCypherQueryStatusOutput {
         let input = GetOpenCypherQueryStatusInput(
             queryId: queryId
@@ -871,7 +871,7 @@ public struct Neptunedata: AWSService {
     /// Gets property graph statistics (Gremlin and openCypher). When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetStatisticsStatus IAM action in that cluster.
     @Sendable
     @inlinable
-    public func getPropertygraphStatistics(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPropertygraphStatisticsOutput {
+    public func getPropertygraphStatistics(logger: Logger = .current) async throws -> GetPropertygraphStatisticsOutput {
         try await self.client.execute(
             operation: "GetPropertygraphStatistics", 
             path: "/propertygraph/statistics", 
@@ -884,7 +884,7 @@ public struct Neptunedata: AWSService {
     /// Gets a stream for a property graph. With the Neptune Streams feature, you can generate a complete sequence of change-log entries that record every change made to your graph data as it happens. GetPropertygraphStream lets you collect these change-log entries for a property graph. The Neptune streams feature needs to be enabled on your Neptune DBcluster. To enable streams, set the neptune_streams DB cluster parameter to 1. See Capturing graph changes in real time using Neptune streams. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetStreamRecords IAM action in that cluster. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that enables one of the following IAM actions, depending on the query: Note that you can restrict property-graph queries using the following IAM context keys:    neptune-db:QueryLanguage:Gremlin     neptune-db:QueryLanguage:OpenCypher    See Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func getPropertygraphStream(_ input: GetPropertygraphStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPropertygraphStreamOutput {
+    public func getPropertygraphStream(_ input: GetPropertygraphStreamInput, logger: Logger = .current) async throws -> GetPropertygraphStreamOutput {
         try await self.client.execute(
             operation: "GetPropertygraphStream", 
             path: "/propertygraph/stream", 
@@ -910,7 +910,7 @@ public struct Neptunedata: AWSService {
         iteratorType: IteratorType? = nil,
         limit: Int64? = nil,
         opNum: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPropertygraphStreamOutput {
         let input = GetPropertygraphStreamInput(
             commitNum: commitNum, 
@@ -925,7 +925,7 @@ public struct Neptunedata: AWSService {
     /// Gets a graph summary for a property graph. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetGraphSummary IAM action in that cluster.
     @Sendable
     @inlinable
-    public func getPropertygraphSummary(_ input: GetPropertygraphSummaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPropertygraphSummaryOutput {
+    public func getPropertygraphSummary(_ input: GetPropertygraphSummaryInput, logger: Logger = .current) async throws -> GetPropertygraphSummaryOutput {
         try await self.client.execute(
             operation: "GetPropertygraphSummary", 
             path: "/propertygraph/statistics/summary", 
@@ -943,7 +943,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func getPropertygraphSummary(
         mode: GraphSummaryType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPropertygraphSummaryOutput {
         let input = GetPropertygraphSummaryInput(
             mode: mode
@@ -954,7 +954,7 @@ public struct Neptunedata: AWSService {
     /// Gets a graph summary for an RDF graph. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetGraphSummary IAM action in that cluster.
     @Sendable
     @inlinable
-    public func getRDFGraphSummary(_ input: GetRDFGraphSummaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRDFGraphSummaryOutput {
+    public func getRDFGraphSummary(_ input: GetRDFGraphSummaryInput, logger: Logger = .current) async throws -> GetRDFGraphSummaryOutput {
         try await self.client.execute(
             operation: "GetRDFGraphSummary", 
             path: "/rdf/statistics/summary", 
@@ -972,7 +972,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func getRDFGraphSummary(
         mode: GraphSummaryType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRDFGraphSummaryOutput {
         let input = GetRDFGraphSummaryInput(
             mode: mode
@@ -983,7 +983,7 @@ public struct Neptunedata: AWSService {
     /// Gets RDF statistics (SPARQL).
     @Sendable
     @inlinable
-    public func getSparqlStatistics(logger: Logger = AWSClient.loggingDisabled) async throws -> GetSparqlStatisticsOutput {
+    public func getSparqlStatistics(logger: Logger = .current) async throws -> GetSparqlStatisticsOutput {
         try await self.client.execute(
             operation: "GetSparqlStatistics", 
             path: "/sparql/statistics", 
@@ -996,7 +996,7 @@ public struct Neptunedata: AWSService {
     /// Gets a stream for an RDF graph. With the Neptune Streams feature, you can generate a complete sequence of change-log entries that record every change made to your graph data as it happens. GetSparqlStream lets you collect these change-log entries for an RDF graph. The Neptune streams feature needs to be enabled on your Neptune DBcluster. To enable streams, set the neptune_streams DB cluster parameter to 1. See Capturing graph changes in real time using Neptune streams. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetStreamRecords IAM action in that cluster. Note that the neptune-db:QueryLanguage:Sparql IAM condition key can be used in the policy document to restrict the use of SPARQL queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func getSparqlStream(_ input: GetSparqlStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSparqlStreamOutput {
+    public func getSparqlStream(_ input: GetSparqlStreamInput, logger: Logger = .current) async throws -> GetSparqlStreamOutput {
         try await self.client.execute(
             operation: "GetSparqlStream", 
             path: "/sparql/stream", 
@@ -1022,7 +1022,7 @@ public struct Neptunedata: AWSService {
         iteratorType: IteratorType? = nil,
         limit: Int64? = nil,
         opNum: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSparqlStreamOutput {
         let input = GetSparqlStreamInput(
             commitNum: commitNum, 
@@ -1037,7 +1037,7 @@ public struct Neptunedata: AWSService {
     /// Lists active Gremlin queries. See Gremlin query status API for details about the output. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetQueryStatus IAM action in that cluster. Note that the neptune-db:QueryLanguage:Gremlin IAM condition key can be used in the policy document to restrict the use of Gremlin queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func listGremlinQueries(_ input: ListGremlinQueriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGremlinQueriesOutput {
+    public func listGremlinQueries(_ input: ListGremlinQueriesInput, logger: Logger = .current) async throws -> ListGremlinQueriesOutput {
         try await self.client.execute(
             operation: "ListGremlinQueries", 
             path: "/gremlin/status", 
@@ -1055,7 +1055,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func listGremlinQueries(
         includeWaiting: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGremlinQueriesOutput {
         let input = ListGremlinQueriesInput(
             includeWaiting: includeWaiting
@@ -1066,7 +1066,7 @@ public struct Neptunedata: AWSService {
     /// Retrieves a list of the loadIds for all active loader jobs. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:ListLoaderJobs IAM action in that cluster..
     @Sendable
     @inlinable
-    public func listLoaderJobs(_ input: ListLoaderJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLoaderJobsOutput {
+    public func listLoaderJobs(_ input: ListLoaderJobsInput, logger: Logger = .current) async throws -> ListLoaderJobsOutput {
         try await self.client.execute(
             operation: "ListLoaderJobs", 
             path: "/loader", 
@@ -1086,7 +1086,7 @@ public struct Neptunedata: AWSService {
     public func listLoaderJobs(
         includeQueuedLoads: Bool? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLoaderJobsOutput {
         let input = ListLoaderJobsInput(
             includeQueuedLoads: includeQueuedLoads, 
@@ -1098,7 +1098,7 @@ public struct Neptunedata: AWSService {
     /// Returns a list of Neptune ML data processing jobs. See Listing active data-processing jobs using the Neptune ML dataprocessing command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:ListMLDataProcessingJobs IAM action in that cluster.
     @Sendable
     @inlinable
-    public func listMLDataProcessingJobs(_ input: ListMLDataProcessingJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMLDataProcessingJobsOutput {
+    public func listMLDataProcessingJobs(_ input: ListMLDataProcessingJobsInput, logger: Logger = .current) async throws -> ListMLDataProcessingJobsOutput {
         try await self.client.execute(
             operation: "ListMLDataProcessingJobs", 
             path: "/ml/dataprocessing", 
@@ -1118,7 +1118,7 @@ public struct Neptunedata: AWSService {
     public func listMLDataProcessingJobs(
         maxItems: Int? = nil,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMLDataProcessingJobsOutput {
         let input = ListMLDataProcessingJobsInput(
             maxItems: maxItems, 
@@ -1130,7 +1130,7 @@ public struct Neptunedata: AWSService {
     /// Lists existing inference endpoints. See Managing inference endpoints using the endpoints command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:ListMLEndpoints IAM action in that cluster.
     @Sendable
     @inlinable
-    public func listMLEndpoints(_ input: ListMLEndpointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMLEndpointsOutput {
+    public func listMLEndpoints(_ input: ListMLEndpointsInput, logger: Logger = .current) async throws -> ListMLEndpointsOutput {
         try await self.client.execute(
             operation: "ListMLEndpoints", 
             path: "/ml/endpoints", 
@@ -1150,7 +1150,7 @@ public struct Neptunedata: AWSService {
     public func listMLEndpoints(
         maxItems: Int? = nil,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMLEndpointsOutput {
         let input = ListMLEndpointsInput(
             maxItems: maxItems, 
@@ -1162,7 +1162,7 @@ public struct Neptunedata: AWSService {
     /// Lists Neptune ML model-training jobs. See Model training using the modeltraining command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:neptune-db:ListMLModelTrainingJobs IAM action in that cluster.
     @Sendable
     @inlinable
-    public func listMLModelTrainingJobs(_ input: ListMLModelTrainingJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMLModelTrainingJobsOutput {
+    public func listMLModelTrainingJobs(_ input: ListMLModelTrainingJobsInput, logger: Logger = .current) async throws -> ListMLModelTrainingJobsOutput {
         try await self.client.execute(
             operation: "ListMLModelTrainingJobs", 
             path: "/ml/modeltraining", 
@@ -1182,7 +1182,7 @@ public struct Neptunedata: AWSService {
     public func listMLModelTrainingJobs(
         maxItems: Int? = nil,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMLModelTrainingJobsOutput {
         let input = ListMLModelTrainingJobsInput(
             maxItems: maxItems, 
@@ -1194,7 +1194,7 @@ public struct Neptunedata: AWSService {
     /// Returns a list of model transform job IDs. See Use a trained model to generate new model artifacts. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:ListMLModelTransformJobs IAM action in that cluster.
     @Sendable
     @inlinable
-    public func listMLModelTransformJobs(_ input: ListMLModelTransformJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMLModelTransformJobsOutput {
+    public func listMLModelTransformJobs(_ input: ListMLModelTransformJobsInput, logger: Logger = .current) async throws -> ListMLModelTransformJobsOutput {
         try await self.client.execute(
             operation: "ListMLModelTransformJobs", 
             path: "/ml/modeltransform", 
@@ -1214,7 +1214,7 @@ public struct Neptunedata: AWSService {
     public func listMLModelTransformJobs(
         maxItems: Int? = nil,
         neptuneIamRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMLModelTransformJobsOutput {
         let input = ListMLModelTransformJobsInput(
             maxItems: maxItems, 
@@ -1226,7 +1226,7 @@ public struct Neptunedata: AWSService {
     /// Lists active openCypher queries. See Neptune openCypher status endpoint for more information. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:GetQueryStatus IAM action in that cluster. Note that the neptune-db:QueryLanguage:OpenCypher IAM condition key can be used in the policy document to restrict the use of openCypher queries (see Condition keys available in Neptune IAM data-access policy statements).
     @Sendable
     @inlinable
-    public func listOpenCypherQueries(_ input: ListOpenCypherQueriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOpenCypherQueriesOutput {
+    public func listOpenCypherQueries(_ input: ListOpenCypherQueriesInput, logger: Logger = .current) async throws -> ListOpenCypherQueriesOutput {
         try await self.client.execute(
             operation: "ListOpenCypherQueries", 
             path: "/opencypher/status", 
@@ -1244,7 +1244,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func listOpenCypherQueries(
         includeWaiting: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOpenCypherQueriesOutput {
         let input = ListOpenCypherQueriesInput(
             includeWaiting: includeWaiting
@@ -1255,7 +1255,7 @@ public struct Neptunedata: AWSService {
     /// Manages the generation and use of property graph statistics. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:ManageStatistics IAM action in that cluster.
     @Sendable
     @inlinable
-    public func managePropertygraphStatistics(_ input: ManagePropertygraphStatisticsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ManagePropertygraphStatisticsOutput {
+    public func managePropertygraphStatistics(_ input: ManagePropertygraphStatisticsInput, logger: Logger = .current) async throws -> ManagePropertygraphStatisticsOutput {
         try await self.client.execute(
             operation: "ManagePropertygraphStatistics", 
             path: "/propertygraph/statistics", 
@@ -1273,7 +1273,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func managePropertygraphStatistics(
         mode: StatisticsAutoGenerationMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ManagePropertygraphStatisticsOutput {
         let input = ManagePropertygraphStatisticsInput(
             mode: mode
@@ -1284,7 +1284,7 @@ public struct Neptunedata: AWSService {
     /// Manages the generation and use of RDF graph statistics. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:ManageStatistics IAM action in that cluster.
     @Sendable
     @inlinable
-    public func manageSparqlStatistics(_ input: ManageSparqlStatisticsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ManageSparqlStatisticsOutput {
+    public func manageSparqlStatistics(_ input: ManageSparqlStatisticsInput, logger: Logger = .current) async throws -> ManageSparqlStatisticsOutput {
         try await self.client.execute(
             operation: "ManageSparqlStatistics", 
             path: "/sparql/statistics", 
@@ -1302,7 +1302,7 @@ public struct Neptunedata: AWSService {
     @inlinable
     public func manageSparqlStatistics(
         mode: StatisticsAutoGenerationMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ManageSparqlStatisticsOutput {
         let input = ManageSparqlStatisticsInput(
             mode: mode
@@ -1313,7 +1313,7 @@ public struct Neptunedata: AWSService {
     /// Starts a Neptune bulk loader job to load data from an Amazon S3 bucket into a Neptune DB instance. See Using the Amazon Neptune Bulk Loader to Ingest Data. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:StartLoaderJob IAM action in that cluster.
     @Sendable
     @inlinable
-    public func startLoaderJob(_ input: StartLoaderJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartLoaderJobOutput {
+    public func startLoaderJob(_ input: StartLoaderJobInput, logger: Logger = .current) async throws -> StartLoaderJobOutput {
         try await self.client.execute(
             operation: "StartLoaderJob", 
             path: "/loader", 
@@ -1355,7 +1355,7 @@ public struct Neptunedata: AWSService {
         source: String,
         updateSingleCardinalityProperties: Bool? = nil,
         userProvidedEdgeIds: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartLoaderJobOutput {
         let input = StartLoaderJobInput(
             dependencies: dependencies, 
@@ -1378,7 +1378,7 @@ public struct Neptunedata: AWSService {
     /// Creates a new Neptune ML data processing job for processing the graph data exported from Neptune for training. See The dataprocessing command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:StartMLModelDataProcessingJob IAM action in that cluster.
     @Sendable
     @inlinable
-    public func startMLDataProcessingJob(_ input: StartMLDataProcessingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMLDataProcessingJobOutput {
+    public func startMLDataProcessingJob(_ input: StartMLDataProcessingJobInput, logger: Logger = .current) async throws -> StartMLDataProcessingJobOutput {
         try await self.client.execute(
             operation: "StartMLDataProcessingJob", 
             path: "/ml/dataprocessing", 
@@ -1424,7 +1424,7 @@ public struct Neptunedata: AWSService {
         securityGroupIds: [String]? = nil,
         subnets: [String]? = nil,
         volumeEncryptionKMSKey: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMLDataProcessingJobOutput {
         let input = StartMLDataProcessingJobInput(
             configFileName: configFileName, 
@@ -1449,7 +1449,7 @@ public struct Neptunedata: AWSService {
     /// Creates a new Neptune ML model training job. See Model training using the modeltraining command. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:StartMLModelTrainingJob IAM action in that cluster.
     @Sendable
     @inlinable
-    public func startMLModelTrainingJob(_ input: StartMLModelTrainingJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMLModelTrainingJobOutput {
+    public func startMLModelTrainingJob(_ input: StartMLModelTrainingJobInput, logger: Logger = .current) async throws -> StartMLModelTrainingJobOutput {
         try await self.client.execute(
             operation: "StartMLModelTrainingJob", 
             path: "/ml/modeltraining", 
@@ -1501,7 +1501,7 @@ public struct Neptunedata: AWSService {
         trainingTimeOutInSeconds: Int? = nil,
         trainModelS3Location: String,
         volumeEncryptionKMSKey: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMLModelTrainingJobOutput {
         let input = StartMLModelTrainingJobInput(
             baseProcessingInstanceType: baseProcessingInstanceType, 
@@ -1529,7 +1529,7 @@ public struct Neptunedata: AWSService {
     /// Creates a new model transform job. See Use a trained model to generate new model artifacts. When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the neptune-db:StartMLModelTransformJob IAM action in that cluster.
     @Sendable
     @inlinable
-    public func startMLModelTransformJob(_ input: StartMLModelTransformJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMLModelTransformJobOutput {
+    public func startMLModelTransformJob(_ input: StartMLModelTransformJobInput, logger: Logger = .current) async throws -> StartMLModelTransformJobOutput {
         try await self.client.execute(
             operation: "StartMLModelTransformJob", 
             path: "/ml/modeltransform", 
@@ -1573,7 +1573,7 @@ public struct Neptunedata: AWSService {
         subnets: [String]? = nil,
         trainingJobName: String? = nil,
         volumeEncryptionKMSKey: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMLModelTransformJobOutput {
         let input = StartMLModelTransformJobInput(
             baseProcessingInstanceType: baseProcessingInstanceType, 

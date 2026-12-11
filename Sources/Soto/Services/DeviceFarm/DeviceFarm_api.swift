@@ -122,7 +122,7 @@ public struct DeviceFarm: AWSService {
     /// Creates a device pool.
     @Sendable
     @inlinable
-    public func createDevicePool(_ input: CreateDevicePoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDevicePoolResult {
+    public func createDevicePool(_ input: CreateDevicePoolRequest, logger: Logger = .current) async throws -> CreateDevicePoolResult {
         try await self.client.execute(
             operation: "CreateDevicePool", 
             path: "/", 
@@ -148,7 +148,7 @@ public struct DeviceFarm: AWSService {
         name: String,
         projectArn: String,
         rules: [Rule],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDevicePoolResult {
         let input = CreateDevicePoolRequest(
             description: description, 
@@ -163,7 +163,7 @@ public struct DeviceFarm: AWSService {
     /// Creates a profile that can be applied to one or more private fleet device instances.
     @Sendable
     @inlinable
-    public func createInstanceProfile(_ input: CreateInstanceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstanceProfileResult {
+    public func createInstanceProfile(_ input: CreateInstanceProfileRequest, logger: Logger = .current) async throws -> CreateInstanceProfileResult {
         try await self.client.execute(
             operation: "CreateInstanceProfile", 
             path: "/", 
@@ -189,7 +189,7 @@ public struct DeviceFarm: AWSService {
         name: String,
         packageCleanup: Bool? = nil,
         rebootAfterUse: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstanceProfileResult {
         let input = CreateInstanceProfileRequest(
             description: description, 
@@ -204,7 +204,7 @@ public struct DeviceFarm: AWSService {
     /// Creates a network profile.
     @Sendable
     @inlinable
-    public func createNetworkProfile(_ input: CreateNetworkProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNetworkProfileResult {
+    public func createNetworkProfile(_ input: CreateNetworkProfileRequest, logger: Logger = .current) async throws -> CreateNetworkProfileResult {
         try await self.client.execute(
             operation: "CreateNetworkProfile", 
             path: "/", 
@@ -244,7 +244,7 @@ public struct DeviceFarm: AWSService {
         uplinkDelayMs: Int64? = nil,
         uplinkJitterMs: Int64? = nil,
         uplinkLossPercent: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNetworkProfileResult {
         let input = CreateNetworkProfileRequest(
             description: description, 
@@ -266,7 +266,7 @@ public struct DeviceFarm: AWSService {
     /// Creates a project.
     @Sendable
     @inlinable
-    public func createProject(_ input: CreateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectResult {
+    public func createProject(_ input: CreateProjectRequest, logger: Logger = .current) async throws -> CreateProjectResult {
         try await self.client.execute(
             operation: "CreateProject", 
             path: "/", 
@@ -292,7 +292,7 @@ public struct DeviceFarm: AWSService {
         executionRoleArn: String? = nil,
         name: String,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectResult {
         let input = CreateProjectRequest(
             defaultJobTimeoutMinutes: defaultJobTimeoutMinutes, 
@@ -307,7 +307,7 @@ public struct DeviceFarm: AWSService {
     /// Specifies and starts a remote access session.
     @Sendable
     @inlinable
-    public func createRemoteAccessSession(_ input: CreateRemoteAccessSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRemoteAccessSessionResult {
+    public func createRemoteAccessSession(_ input: CreateRemoteAccessSessionRequest, logger: Logger = .current) async throws -> CreateRemoteAccessSessionResult {
         try await self.client.execute(
             operation: "CreateRemoteAccessSession", 
             path: "/", 
@@ -337,7 +337,7 @@ public struct DeviceFarm: AWSService {
         name: String? = nil,
         projectArn: String,
         skipAppResign: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRemoteAccessSessionResult {
         let input = CreateRemoteAccessSessionRequest(
             appArn: appArn, 
@@ -354,7 +354,7 @@ public struct DeviceFarm: AWSService {
     /// Creates a Selenium testing project. Projects are used to track TestGridSession instances.
     @Sendable
     @inlinable
-    public func createTestGridProject(_ input: CreateTestGridProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTestGridProjectResult {
+    public func createTestGridProject(_ input: CreateTestGridProjectRequest, logger: Logger = .current) async throws -> CreateTestGridProjectResult {
         try await self.client.execute(
             operation: "CreateTestGridProject", 
             path: "/", 
@@ -376,7 +376,7 @@ public struct DeviceFarm: AWSService {
         description: String? = nil,
         name: String,
         vpcConfig: TestGridVpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTestGridProjectResult {
         let input = CreateTestGridProjectRequest(
             description: description, 
@@ -389,7 +389,7 @@ public struct DeviceFarm: AWSService {
     /// Creates a signed, short-term URL that can be passed to a Selenium RemoteWebDriver constructor.
     @Sendable
     @inlinable
-    public func createTestGridUrl(_ input: CreateTestGridUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTestGridUrlResult {
+    public func createTestGridUrl(_ input: CreateTestGridUrlRequest, logger: Logger = .current) async throws -> CreateTestGridUrlResult {
         try await self.client.execute(
             operation: "CreateTestGridUrl", 
             path: "/", 
@@ -409,7 +409,7 @@ public struct DeviceFarm: AWSService {
     public func createTestGridUrl(
         expiresInSeconds: Int,
         projectArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTestGridUrlResult {
         let input = CreateTestGridUrlRequest(
             expiresInSeconds: expiresInSeconds, 
@@ -421,7 +421,7 @@ public struct DeviceFarm: AWSService {
     /// Uploads an app or test scripts.
     @Sendable
     @inlinable
-    public func createUpload(_ input: CreateUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUploadResult {
+    public func createUpload(_ input: CreateUploadRequest, logger: Logger = .current) async throws -> CreateUploadResult {
         try await self.client.execute(
             operation: "CreateUpload", 
             path: "/", 
@@ -445,7 +445,7 @@ public struct DeviceFarm: AWSService {
         name: String,
         projectArn: String,
         type: UploadType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUploadResult {
         let input = CreateUploadRequest(
             contentType: contentType, 
@@ -459,7 +459,7 @@ public struct DeviceFarm: AWSService {
     /// Creates a configuration record in Device Farm for your Amazon Virtual Private Cloud (VPC) endpoint.
     @Sendable
     @inlinable
-    public func createVPCEConfiguration(_ input: CreateVPCEConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVPCEConfigurationResult {
+    public func createVPCEConfiguration(_ input: CreateVPCEConfigurationRequest, logger: Logger = .current) async throws -> CreateVPCEConfigurationResult {
         try await self.client.execute(
             operation: "CreateVPCEConfiguration", 
             path: "/", 
@@ -483,7 +483,7 @@ public struct DeviceFarm: AWSService {
         vpceConfigurationDescription: String? = nil,
         vpceConfigurationName: String,
         vpceServiceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVPCEConfigurationResult {
         let input = CreateVPCEConfigurationRequest(
             serviceDnsName: serviceDnsName, 
@@ -497,7 +497,7 @@ public struct DeviceFarm: AWSService {
     /// Deletes a device pool given the pool ARN. Does not allow deletion of curated pools owned by the system.
     @Sendable
     @inlinable
-    public func deleteDevicePool(_ input: DeleteDevicePoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDevicePoolResult {
+    public func deleteDevicePool(_ input: DeleteDevicePoolRequest, logger: Logger = .current) async throws -> DeleteDevicePoolResult {
         try await self.client.execute(
             operation: "DeleteDevicePool", 
             path: "/", 
@@ -515,7 +515,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func deleteDevicePool(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDevicePoolResult {
         let input = DeleteDevicePoolRequest(
             arn: arn
@@ -526,7 +526,7 @@ public struct DeviceFarm: AWSService {
     /// Deletes a profile that can be applied to one or more private device instances.
     @Sendable
     @inlinable
-    public func deleteInstanceProfile(_ input: DeleteInstanceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInstanceProfileResult {
+    public func deleteInstanceProfile(_ input: DeleteInstanceProfileRequest, logger: Logger = .current) async throws -> DeleteInstanceProfileResult {
         try await self.client.execute(
             operation: "DeleteInstanceProfile", 
             path: "/", 
@@ -544,7 +544,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func deleteInstanceProfile(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInstanceProfileResult {
         let input = DeleteInstanceProfileRequest(
             arn: arn
@@ -555,7 +555,7 @@ public struct DeviceFarm: AWSService {
     /// Deletes a network profile.
     @Sendable
     @inlinable
-    public func deleteNetworkProfile(_ input: DeleteNetworkProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkProfileResult {
+    public func deleteNetworkProfile(_ input: DeleteNetworkProfileRequest, logger: Logger = .current) async throws -> DeleteNetworkProfileResult {
         try await self.client.execute(
             operation: "DeleteNetworkProfile", 
             path: "/", 
@@ -573,7 +573,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func deleteNetworkProfile(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNetworkProfileResult {
         let input = DeleteNetworkProfileRequest(
             arn: arn
@@ -584,7 +584,7 @@ public struct DeviceFarm: AWSService {
     /// Deletes an AWS Device Farm project, given the project ARN. You cannot delete a project if it has an active run or session.  You cannot undo this operation.
     @Sendable
     @inlinable
-    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectResult {
+    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = .current) async throws -> DeleteProjectResult {
         try await self.client.execute(
             operation: "DeleteProject", 
             path: "/", 
@@ -602,7 +602,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func deleteProject(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectResult {
         let input = DeleteProjectRequest(
             arn: arn
@@ -613,7 +613,7 @@ public struct DeviceFarm: AWSService {
     /// Deletes a completed remote access session and its results. You cannot delete a remote access session if it is still active.  You cannot undo this operation.
     @Sendable
     @inlinable
-    public func deleteRemoteAccessSession(_ input: DeleteRemoteAccessSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRemoteAccessSessionResult {
+    public func deleteRemoteAccessSession(_ input: DeleteRemoteAccessSessionRequest, logger: Logger = .current) async throws -> DeleteRemoteAccessSessionResult {
         try await self.client.execute(
             operation: "DeleteRemoteAccessSession", 
             path: "/", 
@@ -631,7 +631,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func deleteRemoteAccessSession(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRemoteAccessSessionResult {
         let input = DeleteRemoteAccessSessionRequest(
             arn: arn
@@ -642,7 +642,7 @@ public struct DeviceFarm: AWSService {
     /// Deletes the run, given the run ARN. You cannot delete a run if it is still active.  You cannot undo this operation.
     @Sendable
     @inlinable
-    public func deleteRun(_ input: DeleteRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRunResult {
+    public func deleteRun(_ input: DeleteRunRequest, logger: Logger = .current) async throws -> DeleteRunResult {
         try await self.client.execute(
             operation: "DeleteRun", 
             path: "/", 
@@ -660,7 +660,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func deleteRun(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRunResult {
         let input = DeleteRunRequest(
             arn: arn
@@ -671,7 +671,7 @@ public struct DeviceFarm: AWSService {
     ///  Deletes a Selenium testing project and all content generated under it. You cannot delete a project if it has active sessions.  You cannot undo this operation.
     @Sendable
     @inlinable
-    public func deleteTestGridProject(_ input: DeleteTestGridProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTestGridProjectResult {
+    public func deleteTestGridProject(_ input: DeleteTestGridProjectRequest, logger: Logger = .current) async throws -> DeleteTestGridProjectResult {
         try await self.client.execute(
             operation: "DeleteTestGridProject", 
             path: "/", 
@@ -689,7 +689,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func deleteTestGridProject(
         projectArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTestGridProjectResult {
         let input = DeleteTestGridProjectRequest(
             projectArn: projectArn
@@ -700,7 +700,7 @@ public struct DeviceFarm: AWSService {
     /// Deletes an upload given the upload ARN.
     @Sendable
     @inlinable
-    public func deleteUpload(_ input: DeleteUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUploadResult {
+    public func deleteUpload(_ input: DeleteUploadRequest, logger: Logger = .current) async throws -> DeleteUploadResult {
         try await self.client.execute(
             operation: "DeleteUpload", 
             path: "/", 
@@ -718,7 +718,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func deleteUpload(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUploadResult {
         let input = DeleteUploadRequest(
             arn: arn
@@ -729,7 +729,7 @@ public struct DeviceFarm: AWSService {
     /// Deletes a configuration for your Amazon Virtual Private Cloud (VPC) endpoint.
     @Sendable
     @inlinable
-    public func deleteVPCEConfiguration(_ input: DeleteVPCEConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVPCEConfigurationResult {
+    public func deleteVPCEConfiguration(_ input: DeleteVPCEConfigurationRequest, logger: Logger = .current) async throws -> DeleteVPCEConfigurationResult {
         try await self.client.execute(
             operation: "DeleteVPCEConfiguration", 
             path: "/", 
@@ -747,7 +747,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func deleteVPCEConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVPCEConfigurationResult {
         let input = DeleteVPCEConfigurationRequest(
             arn: arn
@@ -758,7 +758,7 @@ public struct DeviceFarm: AWSService {
     /// Returns the number of unmetered iOS or unmetered Android devices that have been purchased by the account.
     @Sendable
     @inlinable
-    public func getAccountSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSettingsResult {
+    public func getAccountSettings(logger: Logger = .current) async throws -> GetAccountSettingsResult {
         try await self.client.execute(
             operation: "GetAccountSettings", 
             path: "/", 
@@ -771,7 +771,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about a unique device type.
     @Sendable
     @inlinable
-    public func getDevice(_ input: GetDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeviceResult {
+    public func getDevice(_ input: GetDeviceRequest, logger: Logger = .current) async throws -> GetDeviceResult {
         try await self.client.execute(
             operation: "GetDevice", 
             path: "/", 
@@ -789,7 +789,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getDevice(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeviceResult {
         let input = GetDeviceRequest(
             arn: arn
@@ -800,7 +800,7 @@ public struct DeviceFarm: AWSService {
     /// Returns information about a device instance that belongs to a private device fleet.
     @Sendable
     @inlinable
-    public func getDeviceInstance(_ input: GetDeviceInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeviceInstanceResult {
+    public func getDeviceInstance(_ input: GetDeviceInstanceRequest, logger: Logger = .current) async throws -> GetDeviceInstanceResult {
         try await self.client.execute(
             operation: "GetDeviceInstance", 
             path: "/", 
@@ -818,7 +818,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getDeviceInstance(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeviceInstanceResult {
         let input = GetDeviceInstanceRequest(
             arn: arn
@@ -829,7 +829,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about a device pool.
     @Sendable
     @inlinable
-    public func getDevicePool(_ input: GetDevicePoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDevicePoolResult {
+    public func getDevicePool(_ input: GetDevicePoolRequest, logger: Logger = .current) async throws -> GetDevicePoolResult {
         try await self.client.execute(
             operation: "GetDevicePool", 
             path: "/", 
@@ -847,7 +847,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getDevicePool(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDevicePoolResult {
         let input = GetDevicePoolRequest(
             arn: arn
@@ -858,7 +858,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about compatibility with a device pool.
     @Sendable
     @inlinable
-    public func getDevicePoolCompatibility(_ input: GetDevicePoolCompatibilityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDevicePoolCompatibilityResult {
+    public func getDevicePoolCompatibility(_ input: GetDevicePoolCompatibilityRequest, logger: Logger = .current) async throws -> GetDevicePoolCompatibilityResult {
         try await self.client.execute(
             operation: "GetDevicePoolCompatibility", 
             path: "/", 
@@ -886,7 +886,7 @@ public struct DeviceFarm: AWSService {
         projectArn: String? = nil,
         test: ScheduleRunTest? = nil,
         testType: TestType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDevicePoolCompatibilityResult {
         let input = GetDevicePoolCompatibilityRequest(
             appArn: appArn, 
@@ -902,7 +902,7 @@ public struct DeviceFarm: AWSService {
     /// Returns information about the specified instance profile.
     @Sendable
     @inlinable
-    public func getInstanceProfile(_ input: GetInstanceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceProfileResult {
+    public func getInstanceProfile(_ input: GetInstanceProfileRequest, logger: Logger = .current) async throws -> GetInstanceProfileResult {
         try await self.client.execute(
             operation: "GetInstanceProfile", 
             path: "/", 
@@ -920,7 +920,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getInstanceProfile(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceProfileResult {
         let input = GetInstanceProfileRequest(
             arn: arn
@@ -931,7 +931,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about a job.
     @Sendable
     @inlinable
-    public func getJob(_ input: GetJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobResult {
+    public func getJob(_ input: GetJobRequest, logger: Logger = .current) async throws -> GetJobResult {
         try await self.client.execute(
             operation: "GetJob", 
             path: "/", 
@@ -949,7 +949,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getJob(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobResult {
         let input = GetJobRequest(
             arn: arn
@@ -960,7 +960,7 @@ public struct DeviceFarm: AWSService {
     /// Returns information about a network profile.
     @Sendable
     @inlinable
-    public func getNetworkProfile(_ input: GetNetworkProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkProfileResult {
+    public func getNetworkProfile(_ input: GetNetworkProfileRequest, logger: Logger = .current) async throws -> GetNetworkProfileResult {
         try await self.client.execute(
             operation: "GetNetworkProfile", 
             path: "/", 
@@ -978,7 +978,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getNetworkProfile(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkProfileResult {
         let input = GetNetworkProfileRequest(
             arn: arn
@@ -989,7 +989,7 @@ public struct DeviceFarm: AWSService {
     /// Gets the current status and future status of all offerings purchased by an AWS account. The response indicates how many offerings are currently available and the offerings that will be available in the next period. The API returns a NotEligible error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact aws-devicefarm-support@amazon.com.
     @Sendable
     @inlinable
-    public func getOfferingStatus(_ input: GetOfferingStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOfferingStatusResult {
+    public func getOfferingStatus(_ input: GetOfferingStatusRequest, logger: Logger = .current) async throws -> GetOfferingStatusResult {
         try await self.client.execute(
             operation: "GetOfferingStatus", 
             path: "/", 
@@ -1007,7 +1007,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getOfferingStatus(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOfferingStatusResult {
         let input = GetOfferingStatusRequest(
             nextToken: nextToken
@@ -1018,7 +1018,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about a project.
     @Sendable
     @inlinable
-    public func getProject(_ input: GetProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProjectResult {
+    public func getProject(_ input: GetProjectRequest, logger: Logger = .current) async throws -> GetProjectResult {
         try await self.client.execute(
             operation: "GetProject", 
             path: "/", 
@@ -1036,7 +1036,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getProject(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProjectResult {
         let input = GetProjectRequest(
             arn: arn
@@ -1047,7 +1047,7 @@ public struct DeviceFarm: AWSService {
     /// Returns a link to a currently running remote access session.
     @Sendable
     @inlinable
-    public func getRemoteAccessSession(_ input: GetRemoteAccessSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRemoteAccessSessionResult {
+    public func getRemoteAccessSession(_ input: GetRemoteAccessSessionRequest, logger: Logger = .current) async throws -> GetRemoteAccessSessionResult {
         try await self.client.execute(
             operation: "GetRemoteAccessSession", 
             path: "/", 
@@ -1065,7 +1065,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getRemoteAccessSession(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRemoteAccessSessionResult {
         let input = GetRemoteAccessSessionRequest(
             arn: arn
@@ -1076,7 +1076,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about a run.
     @Sendable
     @inlinable
-    public func getRun(_ input: GetRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRunResult {
+    public func getRun(_ input: GetRunRequest, logger: Logger = .current) async throws -> GetRunResult {
         try await self.client.execute(
             operation: "GetRun", 
             path: "/", 
@@ -1094,7 +1094,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getRun(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRunResult {
         let input = GetRunRequest(
             arn: arn
@@ -1105,7 +1105,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about a suite.
     @Sendable
     @inlinable
-    public func getSuite(_ input: GetSuiteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSuiteResult {
+    public func getSuite(_ input: GetSuiteRequest, logger: Logger = .current) async throws -> GetSuiteResult {
         try await self.client.execute(
             operation: "GetSuite", 
             path: "/", 
@@ -1123,7 +1123,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getSuite(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSuiteResult {
         let input = GetSuiteRequest(
             arn: arn
@@ -1134,7 +1134,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about a test.
     @Sendable
     @inlinable
-    public func getTest(_ input: GetTestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTestResult {
+    public func getTest(_ input: GetTestRequest, logger: Logger = .current) async throws -> GetTestResult {
         try await self.client.execute(
             operation: "GetTest", 
             path: "/", 
@@ -1152,7 +1152,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getTest(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTestResult {
         let input = GetTestRequest(
             arn: arn
@@ -1163,7 +1163,7 @@ public struct DeviceFarm: AWSService {
     /// Retrieves information about a Selenium testing project.
     @Sendable
     @inlinable
-    public func getTestGridProject(_ input: GetTestGridProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTestGridProjectResult {
+    public func getTestGridProject(_ input: GetTestGridProjectRequest, logger: Logger = .current) async throws -> GetTestGridProjectResult {
         try await self.client.execute(
             operation: "GetTestGridProject", 
             path: "/", 
@@ -1181,7 +1181,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getTestGridProject(
         projectArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTestGridProjectResult {
         let input = GetTestGridProjectRequest(
             projectArn: projectArn
@@ -1192,7 +1192,7 @@ public struct DeviceFarm: AWSService {
     /// A session is an instance of a browser created through a RemoteWebDriver with the URL from  CreateTestGridUrlResult. You can use the following to look up sessions:   The session ARN.   The project ARN and a session ID.
     @Sendable
     @inlinable
-    public func getTestGridSession(_ input: GetTestGridSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTestGridSessionResult {
+    public func getTestGridSession(_ input: GetTestGridSessionRequest, logger: Logger = .current) async throws -> GetTestGridSessionResult {
         try await self.client.execute(
             operation: "GetTestGridSession", 
             path: "/", 
@@ -1214,7 +1214,7 @@ public struct DeviceFarm: AWSService {
         projectArn: String? = nil,
         sessionArn: String? = nil,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTestGridSessionResult {
         let input = GetTestGridSessionRequest(
             projectArn: projectArn, 
@@ -1227,7 +1227,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about an upload.
     @Sendable
     @inlinable
-    public func getUpload(_ input: GetUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUploadResult {
+    public func getUpload(_ input: GetUploadRequest, logger: Logger = .current) async throws -> GetUploadResult {
         try await self.client.execute(
             operation: "GetUpload", 
             path: "/", 
@@ -1245,7 +1245,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getUpload(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUploadResult {
         let input = GetUploadRequest(
             arn: arn
@@ -1256,7 +1256,7 @@ public struct DeviceFarm: AWSService {
     /// Returns information about the configuration settings for your Amazon Virtual Private Cloud (VPC) endpoint.
     @Sendable
     @inlinable
-    public func getVPCEConfiguration(_ input: GetVPCEConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVPCEConfigurationResult {
+    public func getVPCEConfiguration(_ input: GetVPCEConfigurationRequest, logger: Logger = .current) async throws -> GetVPCEConfigurationResult {
         try await self.client.execute(
             operation: "GetVPCEConfiguration", 
             path: "/", 
@@ -1274,7 +1274,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func getVPCEConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVPCEConfigurationResult {
         let input = GetVPCEConfigurationRequest(
             arn: arn
@@ -1285,7 +1285,7 @@ public struct DeviceFarm: AWSService {
     /// Installs an application to the device in a remote access session. For Android applications, the file must be in .apk format. For iOS applications, the file must be in .ipa format.
     @Sendable
     @inlinable
-    public func installToRemoteAccessSession(_ input: InstallToRemoteAccessSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InstallToRemoteAccessSessionResult {
+    public func installToRemoteAccessSession(_ input: InstallToRemoteAccessSessionRequest, logger: Logger = .current) async throws -> InstallToRemoteAccessSessionResult {
         try await self.client.execute(
             operation: "InstallToRemoteAccessSession", 
             path: "/", 
@@ -1305,7 +1305,7 @@ public struct DeviceFarm: AWSService {
     public func installToRemoteAccessSession(
         appArn: String,
         remoteAccessSessionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InstallToRemoteAccessSessionResult {
         let input = InstallToRemoteAccessSessionRequest(
             appArn: appArn, 
@@ -1317,7 +1317,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about artifacts.
     @Sendable
     @inlinable
-    public func listArtifacts(_ input: ListArtifactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListArtifactsResult {
+    public func listArtifacts(_ input: ListArtifactsRequest, logger: Logger = .current) async throws -> ListArtifactsResult {
         try await self.client.execute(
             operation: "ListArtifacts", 
             path: "/", 
@@ -1339,7 +1339,7 @@ public struct DeviceFarm: AWSService {
         arn: String,
         nextToken: String? = nil,
         type: ArtifactCategory,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListArtifactsResult {
         let input = ListArtifactsRequest(
             arn: arn, 
@@ -1352,7 +1352,7 @@ public struct DeviceFarm: AWSService {
     /// Returns information about the private device instances associated with one or more AWS accounts.
     @Sendable
     @inlinable
-    public func listDeviceInstances(_ input: ListDeviceInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeviceInstancesResult {
+    public func listDeviceInstances(_ input: ListDeviceInstancesRequest, logger: Logger = .current) async throws -> ListDeviceInstancesResult {
         try await self.client.execute(
             operation: "ListDeviceInstances", 
             path: "/", 
@@ -1372,7 +1372,7 @@ public struct DeviceFarm: AWSService {
     public func listDeviceInstances(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeviceInstancesResult {
         let input = ListDeviceInstancesRequest(
             maxResults: maxResults, 
@@ -1384,7 +1384,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about device pools.
     @Sendable
     @inlinable
-    public func listDevicePools(_ input: ListDevicePoolsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevicePoolsResult {
+    public func listDevicePools(_ input: ListDevicePoolsRequest, logger: Logger = .current) async throws -> ListDevicePoolsResult {
         try await self.client.execute(
             operation: "ListDevicePools", 
             path: "/", 
@@ -1406,7 +1406,7 @@ public struct DeviceFarm: AWSService {
         arn: String,
         nextToken: String? = nil,
         type: DevicePoolType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevicePoolsResult {
         let input = ListDevicePoolsRequest(
             arn: arn, 
@@ -1419,7 +1419,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about unique device types.
     @Sendable
     @inlinable
-    public func listDevices(_ input: ListDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevicesResult {
+    public func listDevices(_ input: ListDevicesRequest, logger: Logger = .current) async throws -> ListDevicesResult {
         try await self.client.execute(
             operation: "ListDevices", 
             path: "/", 
@@ -1441,7 +1441,7 @@ public struct DeviceFarm: AWSService {
         arn: String? = nil,
         filters: [DeviceFilter]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevicesResult {
         let input = ListDevicesRequest(
             arn: arn, 
@@ -1454,7 +1454,7 @@ public struct DeviceFarm: AWSService {
     /// Returns information about all the instance profiles in an AWS account.
     @Sendable
     @inlinable
-    public func listInstanceProfiles(_ input: ListInstanceProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstanceProfilesResult {
+    public func listInstanceProfiles(_ input: ListInstanceProfilesRequest, logger: Logger = .current) async throws -> ListInstanceProfilesResult {
         try await self.client.execute(
             operation: "ListInstanceProfiles", 
             path: "/", 
@@ -1474,7 +1474,7 @@ public struct DeviceFarm: AWSService {
     public func listInstanceProfiles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstanceProfilesResult {
         let input = ListInstanceProfilesRequest(
             maxResults: maxResults, 
@@ -1486,7 +1486,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about jobs for a given test run.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResult {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResult {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/", 
@@ -1506,7 +1506,7 @@ public struct DeviceFarm: AWSService {
     public func listJobs(
         arn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResult {
         let input = ListJobsRequest(
             arn: arn, 
@@ -1518,7 +1518,7 @@ public struct DeviceFarm: AWSService {
     /// Returns the list of available network profiles.
     @Sendable
     @inlinable
-    public func listNetworkProfiles(_ input: ListNetworkProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkProfilesResult {
+    public func listNetworkProfiles(_ input: ListNetworkProfilesRequest, logger: Logger = .current) async throws -> ListNetworkProfilesResult {
         try await self.client.execute(
             operation: "ListNetworkProfiles", 
             path: "/", 
@@ -1540,7 +1540,7 @@ public struct DeviceFarm: AWSService {
         arn: String,
         nextToken: String? = nil,
         type: NetworkProfileType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkProfilesResult {
         let input = ListNetworkProfilesRequest(
             arn: arn, 
@@ -1553,7 +1553,7 @@ public struct DeviceFarm: AWSService {
     /// Returns a list of offering promotions. Each offering promotion record contains the ID and description of the promotion. The API returns a NotEligible error if the caller is not permitted to invoke the operation. Contact aws-devicefarm-support@amazon.com if you must be able to invoke this operation.
     @Sendable
     @inlinable
-    public func listOfferingPromotions(_ input: ListOfferingPromotionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOfferingPromotionsResult {
+    public func listOfferingPromotions(_ input: ListOfferingPromotionsRequest, logger: Logger = .current) async throws -> ListOfferingPromotionsResult {
         try await self.client.execute(
             operation: "ListOfferingPromotions", 
             path: "/", 
@@ -1571,7 +1571,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func listOfferingPromotions(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOfferingPromotionsResult {
         let input = ListOfferingPromotionsRequest(
             nextToken: nextToken
@@ -1582,7 +1582,7 @@ public struct DeviceFarm: AWSService {
     /// Returns a list of all historical purchases, renewals, and system renewal transactions for an AWS account. The list is paginated and ordered by a descending timestamp (most recent transactions are first). The API returns a NotEligible error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact aws-devicefarm-support@amazon.com.
     @Sendable
     @inlinable
-    public func listOfferingTransactions(_ input: ListOfferingTransactionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOfferingTransactionsResult {
+    public func listOfferingTransactions(_ input: ListOfferingTransactionsRequest, logger: Logger = .current) async throws -> ListOfferingTransactionsResult {
         try await self.client.execute(
             operation: "ListOfferingTransactions", 
             path: "/", 
@@ -1600,7 +1600,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func listOfferingTransactions(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOfferingTransactionsResult {
         let input = ListOfferingTransactionsRequest(
             nextToken: nextToken
@@ -1611,7 +1611,7 @@ public struct DeviceFarm: AWSService {
     /// Returns a list of products or offerings that the user can manage through the API. Each offering record indicates the recurring price per unit and the frequency for that offering. The API returns a NotEligible error if the user is not permitted to invoke the operation.  If you must be able to invoke this operation, contact aws-devicefarm-support@amazon.com.
     @Sendable
     @inlinable
-    public func listOfferings(_ input: ListOfferingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOfferingsResult {
+    public func listOfferings(_ input: ListOfferingsRequest, logger: Logger = .current) async throws -> ListOfferingsResult {
         try await self.client.execute(
             operation: "ListOfferings", 
             path: "/", 
@@ -1629,7 +1629,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func listOfferings(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOfferingsResult {
         let input = ListOfferingsRequest(
             nextToken: nextToken
@@ -1640,7 +1640,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about projects.
     @Sendable
     @inlinable
-    public func listProjects(_ input: ListProjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectsResult {
+    public func listProjects(_ input: ListProjectsRequest, logger: Logger = .current) async throws -> ListProjectsResult {
         try await self.client.execute(
             operation: "ListProjects", 
             path: "/", 
@@ -1660,7 +1660,7 @@ public struct DeviceFarm: AWSService {
     public func listProjects(
         arn: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectsResult {
         let input = ListProjectsRequest(
             arn: arn, 
@@ -1672,7 +1672,7 @@ public struct DeviceFarm: AWSService {
     /// Returns a list of all currently running remote access sessions.
     @Sendable
     @inlinable
-    public func listRemoteAccessSessions(_ input: ListRemoteAccessSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRemoteAccessSessionsResult {
+    public func listRemoteAccessSessions(_ input: ListRemoteAccessSessionsRequest, logger: Logger = .current) async throws -> ListRemoteAccessSessionsResult {
         try await self.client.execute(
             operation: "ListRemoteAccessSessions", 
             path: "/", 
@@ -1692,7 +1692,7 @@ public struct DeviceFarm: AWSService {
     public func listRemoteAccessSessions(
         arn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRemoteAccessSessionsResult {
         let input = ListRemoteAccessSessionsRequest(
             arn: arn, 
@@ -1704,7 +1704,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about runs, given an AWS Device Farm project ARN.
     @Sendable
     @inlinable
-    public func listRuns(_ input: ListRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRunsResult {
+    public func listRuns(_ input: ListRunsRequest, logger: Logger = .current) async throws -> ListRunsResult {
         try await self.client.execute(
             operation: "ListRuns", 
             path: "/", 
@@ -1724,7 +1724,7 @@ public struct DeviceFarm: AWSService {
     public func listRuns(
         arn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRunsResult {
         let input = ListRunsRequest(
             arn: arn, 
@@ -1736,7 +1736,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about samples, given an AWS Device Farm job ARN.  Device Farm does not support performance data samples during test executions.
     @Sendable
     @inlinable
-    public func listSamples(_ input: ListSamplesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSamplesResult {
+    public func listSamples(_ input: ListSamplesRequest, logger: Logger = .current) async throws -> ListSamplesResult {
         try await self.client.execute(
             operation: "ListSamples", 
             path: "/", 
@@ -1756,7 +1756,7 @@ public struct DeviceFarm: AWSService {
     public func listSamples(
         arn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSamplesResult {
         let input = ListSamplesRequest(
             arn: arn, 
@@ -1768,7 +1768,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about test suites for a given job.
     @Sendable
     @inlinable
-    public func listSuites(_ input: ListSuitesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSuitesResult {
+    public func listSuites(_ input: ListSuitesRequest, logger: Logger = .current) async throws -> ListSuitesResult {
         try await self.client.execute(
             operation: "ListSuites", 
             path: "/", 
@@ -1788,7 +1788,7 @@ public struct DeviceFarm: AWSService {
     public func listSuites(
         arn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSuitesResult {
         let input = ListSuitesRequest(
             arn: arn, 
@@ -1800,7 +1800,7 @@ public struct DeviceFarm: AWSService {
     /// List the tags for an AWS Device Farm resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1818,7 +1818,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -1829,7 +1829,7 @@ public struct DeviceFarm: AWSService {
     /// Gets a list of all Selenium testing projects in your account.
     @Sendable
     @inlinable
-    public func listTestGridProjects(_ input: ListTestGridProjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestGridProjectsResult {
+    public func listTestGridProjects(_ input: ListTestGridProjectsRequest, logger: Logger = .current) async throws -> ListTestGridProjectsResult {
         try await self.client.execute(
             operation: "ListTestGridProjects", 
             path: "/", 
@@ -1849,7 +1849,7 @@ public struct DeviceFarm: AWSService {
     public func listTestGridProjects(
         maxResult: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestGridProjectsResult {
         let input = ListTestGridProjectsRequest(
             maxResult: maxResult, 
@@ -1861,7 +1861,7 @@ public struct DeviceFarm: AWSService {
     /// Returns a list of the actions taken in a TestGridSession.
     @Sendable
     @inlinable
-    public func listTestGridSessionActions(_ input: ListTestGridSessionActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestGridSessionActionsResult {
+    public func listTestGridSessionActions(_ input: ListTestGridSessionActionsRequest, logger: Logger = .current) async throws -> ListTestGridSessionActionsResult {
         try await self.client.execute(
             operation: "ListTestGridSessionActions", 
             path: "/", 
@@ -1883,7 +1883,7 @@ public struct DeviceFarm: AWSService {
         maxResult: Int? = nil,
         nextToken: String? = nil,
         sessionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestGridSessionActionsResult {
         let input = ListTestGridSessionActionsRequest(
             maxResult: maxResult, 
@@ -1896,7 +1896,7 @@ public struct DeviceFarm: AWSService {
     /// Retrieves a list of artifacts created during the session.
     @Sendable
     @inlinable
-    public func listTestGridSessionArtifacts(_ input: ListTestGridSessionArtifactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestGridSessionArtifactsResult {
+    public func listTestGridSessionArtifacts(_ input: ListTestGridSessionArtifactsRequest, logger: Logger = .current) async throws -> ListTestGridSessionArtifactsResult {
         try await self.client.execute(
             operation: "ListTestGridSessionArtifacts", 
             path: "/", 
@@ -1920,7 +1920,7 @@ public struct DeviceFarm: AWSService {
         nextToken: String? = nil,
         sessionArn: String,
         type: TestGridSessionArtifactCategory? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestGridSessionArtifactsResult {
         let input = ListTestGridSessionArtifactsRequest(
             maxResult: maxResult, 
@@ -1934,7 +1934,7 @@ public struct DeviceFarm: AWSService {
     /// Retrieves a list of sessions for a TestGridProject.
     @Sendable
     @inlinable
-    public func listTestGridSessions(_ input: ListTestGridSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestGridSessionsResult {
+    public func listTestGridSessions(_ input: ListTestGridSessionsRequest, logger: Logger = .current) async throws -> ListTestGridSessionsResult {
         try await self.client.execute(
             operation: "ListTestGridSessions", 
             path: "/", 
@@ -1966,7 +1966,7 @@ public struct DeviceFarm: AWSService {
         nextToken: String? = nil,
         projectArn: String,
         status: TestGridSessionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestGridSessionsResult {
         let input = ListTestGridSessionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -1984,7 +1984,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about tests in a given test suite.
     @Sendable
     @inlinable
-    public func listTests(_ input: ListTestsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestsResult {
+    public func listTests(_ input: ListTestsRequest, logger: Logger = .current) async throws -> ListTestsResult {
         try await self.client.execute(
             operation: "ListTests", 
             path: "/", 
@@ -2004,7 +2004,7 @@ public struct DeviceFarm: AWSService {
     public func listTests(
         arn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestsResult {
         let input = ListTestsRequest(
             arn: arn, 
@@ -2016,7 +2016,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about unique problems, such as exceptions or crashes. Unique problems are defined as a single instance of an error across a run, job, or suite. For example, if a call in your application consistently raises an exception (OutOfBoundsException in MyActivity.java:386), ListUniqueProblems returns a single entry instead of many individual entries for that exception.
     @Sendable
     @inlinable
-    public func listUniqueProblems(_ input: ListUniqueProblemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUniqueProblemsResult {
+    public func listUniqueProblems(_ input: ListUniqueProblemsRequest, logger: Logger = .current) async throws -> ListUniqueProblemsResult {
         try await self.client.execute(
             operation: "ListUniqueProblems", 
             path: "/", 
@@ -2036,7 +2036,7 @@ public struct DeviceFarm: AWSService {
     public func listUniqueProblems(
         arn: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUniqueProblemsResult {
         let input = ListUniqueProblemsRequest(
             arn: arn, 
@@ -2048,7 +2048,7 @@ public struct DeviceFarm: AWSService {
     /// Gets information about uploads, given an AWS Device Farm project ARN.
     @Sendable
     @inlinable
-    public func listUploads(_ input: ListUploadsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUploadsResult {
+    public func listUploads(_ input: ListUploadsRequest, logger: Logger = .current) async throws -> ListUploadsResult {
         try await self.client.execute(
             operation: "ListUploads", 
             path: "/", 
@@ -2070,7 +2070,7 @@ public struct DeviceFarm: AWSService {
         arn: String,
         nextToken: String? = nil,
         type: UploadType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUploadsResult {
         let input = ListUploadsRequest(
             arn: arn, 
@@ -2083,7 +2083,7 @@ public struct DeviceFarm: AWSService {
     /// Returns information about all Amazon Virtual Private Cloud (VPC) endpoint configurations in the AWS account.
     @Sendable
     @inlinable
-    public func listVPCEConfigurations(_ input: ListVPCEConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVPCEConfigurationsResult {
+    public func listVPCEConfigurations(_ input: ListVPCEConfigurationsRequest, logger: Logger = .current) async throws -> ListVPCEConfigurationsResult {
         try await self.client.execute(
             operation: "ListVPCEConfigurations", 
             path: "/", 
@@ -2103,7 +2103,7 @@ public struct DeviceFarm: AWSService {
     public func listVPCEConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVPCEConfigurationsResult {
         let input = ListVPCEConfigurationsRequest(
             maxResults: maxResults, 
@@ -2115,7 +2115,7 @@ public struct DeviceFarm: AWSService {
     /// Immediately purchases offerings for an AWS account. Offerings renew with the latest total purchased quantity for an offering, unless the renewal was overridden. The API returns a NotEligible error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact aws-devicefarm-support@amazon.com.
     @Sendable
     @inlinable
-    public func purchaseOffering(_ input: PurchaseOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PurchaseOfferingResult {
+    public func purchaseOffering(_ input: PurchaseOfferingRequest, logger: Logger = .current) async throws -> PurchaseOfferingResult {
         try await self.client.execute(
             operation: "PurchaseOffering", 
             path: "/", 
@@ -2137,7 +2137,7 @@ public struct DeviceFarm: AWSService {
         offeringId: String,
         offeringPromotionId: String? = nil,
         quantity: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PurchaseOfferingResult {
         let input = PurchaseOfferingRequest(
             offeringId: offeringId, 
@@ -2150,7 +2150,7 @@ public struct DeviceFarm: AWSService {
     /// Explicitly sets the quantity of devices to renew for an offering, starting from the effectiveDate of the next period. The API returns a NotEligible error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact aws-devicefarm-support@amazon.com.
     @Sendable
     @inlinable
-    public func renewOffering(_ input: RenewOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RenewOfferingResult {
+    public func renewOffering(_ input: RenewOfferingRequest, logger: Logger = .current) async throws -> RenewOfferingResult {
         try await self.client.execute(
             operation: "RenewOffering", 
             path: "/", 
@@ -2170,7 +2170,7 @@ public struct DeviceFarm: AWSService {
     public func renewOffering(
         offeringId: String,
         quantity: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RenewOfferingResult {
         let input = RenewOfferingRequest(
             offeringId: offeringId, 
@@ -2182,7 +2182,7 @@ public struct DeviceFarm: AWSService {
     /// Schedules a run.
     @Sendable
     @inlinable
-    public func scheduleRun(_ input: ScheduleRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ScheduleRunResult {
+    public func scheduleRun(_ input: ScheduleRunRequest, logger: Logger = .current) async throws -> ScheduleRunResult {
         try await self.client.execute(
             operation: "ScheduleRun", 
             path: "/", 
@@ -2214,7 +2214,7 @@ public struct DeviceFarm: AWSService {
         name: String? = nil,
         projectArn: String,
         test: ScheduleRunTest,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ScheduleRunResult {
         let input = ScheduleRunRequest(
             appArn: appArn, 
@@ -2232,7 +2232,7 @@ public struct DeviceFarm: AWSService {
     /// Initiates a stop request for the current job. AWS Device Farm immediately stops the job on the device where tests have not started. You are not billed for this device. On the device where tests have started, setup suite and teardown suite tests run to completion on the device. You are billed for setup, teardown, and any tests that were in progress or already completed.
     @Sendable
     @inlinable
-    public func stopJob(_ input: StopJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopJobResult {
+    public func stopJob(_ input: StopJobRequest, logger: Logger = .current) async throws -> StopJobResult {
         try await self.client.execute(
             operation: "StopJob", 
             path: "/", 
@@ -2250,7 +2250,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func stopJob(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopJobResult {
         let input = StopJobRequest(
             arn: arn
@@ -2261,7 +2261,7 @@ public struct DeviceFarm: AWSService {
     /// Ends a specified remote access session.
     @Sendable
     @inlinable
-    public func stopRemoteAccessSession(_ input: StopRemoteAccessSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopRemoteAccessSessionResult {
+    public func stopRemoteAccessSession(_ input: StopRemoteAccessSessionRequest, logger: Logger = .current) async throws -> StopRemoteAccessSessionResult {
         try await self.client.execute(
             operation: "StopRemoteAccessSession", 
             path: "/", 
@@ -2279,7 +2279,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func stopRemoteAccessSession(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopRemoteAccessSessionResult {
         let input = StopRemoteAccessSessionRequest(
             arn: arn
@@ -2290,7 +2290,7 @@ public struct DeviceFarm: AWSService {
     /// Initiates a stop request for the current test run. AWS Device Farm immediately stops the run on devices where tests have not started. You are not billed for these devices. On devices where tests have started executing, setup suite and teardown suite tests run to completion on those devices. You are billed for setup, teardown, and any tests that were in progress or already completed.
     @Sendable
     @inlinable
-    public func stopRun(_ input: StopRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopRunResult {
+    public func stopRun(_ input: StopRunRequest, logger: Logger = .current) async throws -> StopRunResult {
         try await self.client.execute(
             operation: "StopRun", 
             path: "/", 
@@ -2308,7 +2308,7 @@ public struct DeviceFarm: AWSService {
     @inlinable
     public func stopRun(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopRunResult {
         let input = StopRunRequest(
             arn: arn
@@ -2319,7 +2319,7 @@ public struct DeviceFarm: AWSService {
     /// Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2339,7 +2339,7 @@ public struct DeviceFarm: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -2351,7 +2351,7 @@ public struct DeviceFarm: AWSService {
     /// Deletes the specified tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2371,7 +2371,7 @@ public struct DeviceFarm: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -2383,7 +2383,7 @@ public struct DeviceFarm: AWSService {
     /// Updates information about a private device instance.
     @Sendable
     @inlinable
-    public func updateDeviceInstance(_ input: UpdateDeviceInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeviceInstanceResult {
+    public func updateDeviceInstance(_ input: UpdateDeviceInstanceRequest, logger: Logger = .current) async throws -> UpdateDeviceInstanceResult {
         try await self.client.execute(
             operation: "UpdateDeviceInstance", 
             path: "/", 
@@ -2405,7 +2405,7 @@ public struct DeviceFarm: AWSService {
         arn: String,
         labels: [String]? = nil,
         profileArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDeviceInstanceResult {
         let input = UpdateDeviceInstanceRequest(
             arn: arn, 
@@ -2418,7 +2418,7 @@ public struct DeviceFarm: AWSService {
     /// Modifies the name, description, and rules in a device pool given the attributes and the pool ARN. Rule updates are all-or-nothing, meaning they can only be updated as a whole (or not at all).
     @Sendable
     @inlinable
-    public func updateDevicePool(_ input: UpdateDevicePoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDevicePoolResult {
+    public func updateDevicePool(_ input: UpdateDevicePoolRequest, logger: Logger = .current) async throws -> UpdateDevicePoolResult {
         try await self.client.execute(
             operation: "UpdateDevicePool", 
             path: "/", 
@@ -2446,7 +2446,7 @@ public struct DeviceFarm: AWSService {
         maxDevices: Int? = nil,
         name: String? = nil,
         rules: [Rule]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDevicePoolResult {
         let input = UpdateDevicePoolRequest(
             arn: arn, 
@@ -2462,7 +2462,7 @@ public struct DeviceFarm: AWSService {
     /// Updates information about an existing private device instance profile.
     @Sendable
     @inlinable
-    public func updateInstanceProfile(_ input: UpdateInstanceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInstanceProfileResult {
+    public func updateInstanceProfile(_ input: UpdateInstanceProfileRequest, logger: Logger = .current) async throws -> UpdateInstanceProfileResult {
         try await self.client.execute(
             operation: "UpdateInstanceProfile", 
             path: "/", 
@@ -2490,7 +2490,7 @@ public struct DeviceFarm: AWSService {
         name: String? = nil,
         packageCleanup: Bool? = nil,
         rebootAfterUse: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInstanceProfileResult {
         let input = UpdateInstanceProfileRequest(
             arn: arn, 
@@ -2506,7 +2506,7 @@ public struct DeviceFarm: AWSService {
     /// Updates the network profile.
     @Sendable
     @inlinable
-    public func updateNetworkProfile(_ input: UpdateNetworkProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNetworkProfileResult {
+    public func updateNetworkProfile(_ input: UpdateNetworkProfileRequest, logger: Logger = .current) async throws -> UpdateNetworkProfileResult {
         try await self.client.execute(
             operation: "UpdateNetworkProfile", 
             path: "/", 
@@ -2546,7 +2546,7 @@ public struct DeviceFarm: AWSService {
         uplinkDelayMs: Int64? = nil,
         uplinkJitterMs: Int64? = nil,
         uplinkLossPercent: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNetworkProfileResult {
         let input = UpdateNetworkProfileRequest(
             arn: arn, 
@@ -2568,7 +2568,7 @@ public struct DeviceFarm: AWSService {
     /// Modifies the specified project name, given the project ARN and a new name.
     @Sendable
     @inlinable
-    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectResult {
+    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = .current) async throws -> UpdateProjectResult {
         try await self.client.execute(
             operation: "UpdateProject", 
             path: "/", 
@@ -2596,7 +2596,7 @@ public struct DeviceFarm: AWSService {
         executionRoleArn: String? = nil,
         name: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProjectResult {
         let input = UpdateProjectRequest(
             arn: arn, 
@@ -2612,7 +2612,7 @@ public struct DeviceFarm: AWSService {
     /// Change details of a project.
     @Sendable
     @inlinable
-    public func updateTestGridProject(_ input: UpdateTestGridProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTestGridProjectResult {
+    public func updateTestGridProject(_ input: UpdateTestGridProjectRequest, logger: Logger = .current) async throws -> UpdateTestGridProjectResult {
         try await self.client.execute(
             operation: "UpdateTestGridProject", 
             path: "/", 
@@ -2636,7 +2636,7 @@ public struct DeviceFarm: AWSService {
         name: String? = nil,
         projectArn: String,
         vpcConfig: TestGridVpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTestGridProjectResult {
         let input = UpdateTestGridProjectRequest(
             description: description, 
@@ -2650,7 +2650,7 @@ public struct DeviceFarm: AWSService {
     /// Updates an uploaded test spec.
     @Sendable
     @inlinable
-    public func updateUpload(_ input: UpdateUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUploadResult {
+    public func updateUpload(_ input: UpdateUploadRequest, logger: Logger = .current) async throws -> UpdateUploadResult {
         try await self.client.execute(
             operation: "UpdateUpload", 
             path: "/", 
@@ -2674,7 +2674,7 @@ public struct DeviceFarm: AWSService {
         contentType: String? = nil,
         editContent: Bool? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUploadResult {
         let input = UpdateUploadRequest(
             arn: arn, 
@@ -2688,7 +2688,7 @@ public struct DeviceFarm: AWSService {
     /// Updates information about an Amazon Virtual Private Cloud (VPC) endpoint configuration.
     @Sendable
     @inlinable
-    public func updateVPCEConfiguration(_ input: UpdateVPCEConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVPCEConfigurationResult {
+    public func updateVPCEConfiguration(_ input: UpdateVPCEConfigurationRequest, logger: Logger = .current) async throws -> UpdateVPCEConfigurationResult {
         try await self.client.execute(
             operation: "UpdateVPCEConfiguration", 
             path: "/", 
@@ -2714,7 +2714,7 @@ public struct DeviceFarm: AWSService {
         vpceConfigurationDescription: String? = nil,
         vpceConfigurationName: String? = nil,
         vpceServiceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVPCEConfigurationResult {
         let input = UpdateVPCEConfigurationRequest(
             arn: arn, 
@@ -2748,7 +2748,7 @@ extension DeviceFarm {
     @inlinable
     public func getOfferingStatusPaginator(
         _ input: GetOfferingStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetOfferingStatusRequest, GetOfferingStatusResult> {
         return .init(
             input: input,
@@ -2764,7 +2764,7 @@ extension DeviceFarm {
     ///   - logger: Logger used for logging
     @inlinable
     public func getOfferingStatusPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetOfferingStatusRequest, GetOfferingStatusResult> {
         let input = GetOfferingStatusRequest(
         )
@@ -2779,7 +2779,7 @@ extension DeviceFarm {
     @inlinable
     public func listArtifactsPaginator(
         _ input: ListArtifactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListArtifactsRequest, ListArtifactsResult> {
         return .init(
             input: input,
@@ -2799,7 +2799,7 @@ extension DeviceFarm {
     public func listArtifactsPaginator(
         arn: String,
         type: ArtifactCategory,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListArtifactsRequest, ListArtifactsResult> {
         let input = ListArtifactsRequest(
             arn: arn, 
@@ -2816,7 +2816,7 @@ extension DeviceFarm {
     @inlinable
     public func listDevicePoolsPaginator(
         _ input: ListDevicePoolsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevicePoolsRequest, ListDevicePoolsResult> {
         return .init(
             input: input,
@@ -2836,7 +2836,7 @@ extension DeviceFarm {
     public func listDevicePoolsPaginator(
         arn: String,
         type: DevicePoolType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevicePoolsRequest, ListDevicePoolsResult> {
         let input = ListDevicePoolsRequest(
             arn: arn, 
@@ -2853,7 +2853,7 @@ extension DeviceFarm {
     @inlinable
     public func listDevicesPaginator(
         _ input: ListDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevicesRequest, ListDevicesResult> {
         return .init(
             input: input,
@@ -2873,7 +2873,7 @@ extension DeviceFarm {
     public func listDevicesPaginator(
         arn: String? = nil,
         filters: [DeviceFilter]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevicesRequest, ListDevicesResult> {
         let input = ListDevicesRequest(
             arn: arn, 
@@ -2890,7 +2890,7 @@ extension DeviceFarm {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResult> {
         return .init(
             input: input,
@@ -2908,7 +2908,7 @@ extension DeviceFarm {
     @inlinable
     public func listJobsPaginator(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResult> {
         let input = ListJobsRequest(
             arn: arn
@@ -2924,7 +2924,7 @@ extension DeviceFarm {
     @inlinable
     public func listOfferingTransactionsPaginator(
         _ input: ListOfferingTransactionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOfferingTransactionsRequest, ListOfferingTransactionsResult> {
         return .init(
             input: input,
@@ -2940,7 +2940,7 @@ extension DeviceFarm {
     ///   - logger: Logger used for logging
     @inlinable
     public func listOfferingTransactionsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOfferingTransactionsRequest, ListOfferingTransactionsResult> {
         let input = ListOfferingTransactionsRequest(
         )
@@ -2955,7 +2955,7 @@ extension DeviceFarm {
     @inlinable
     public func listOfferingsPaginator(
         _ input: ListOfferingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOfferingsRequest, ListOfferingsResult> {
         return .init(
             input: input,
@@ -2971,7 +2971,7 @@ extension DeviceFarm {
     ///   - logger: Logger used for logging
     @inlinable
     public func listOfferingsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOfferingsRequest, ListOfferingsResult> {
         let input = ListOfferingsRequest(
         )
@@ -2986,7 +2986,7 @@ extension DeviceFarm {
     @inlinable
     public func listProjectsPaginator(
         _ input: ListProjectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResult> {
         return .init(
             input: input,
@@ -3004,7 +3004,7 @@ extension DeviceFarm {
     @inlinable
     public func listProjectsPaginator(
         arn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResult> {
         let input = ListProjectsRequest(
             arn: arn
@@ -3020,7 +3020,7 @@ extension DeviceFarm {
     @inlinable
     public func listRunsPaginator(
         _ input: ListRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRunsRequest, ListRunsResult> {
         return .init(
             input: input,
@@ -3038,7 +3038,7 @@ extension DeviceFarm {
     @inlinable
     public func listRunsPaginator(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRunsRequest, ListRunsResult> {
         let input = ListRunsRequest(
             arn: arn
@@ -3054,7 +3054,7 @@ extension DeviceFarm {
     @inlinable
     public func listSamplesPaginator(
         _ input: ListSamplesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSamplesRequest, ListSamplesResult> {
         return .init(
             input: input,
@@ -3072,7 +3072,7 @@ extension DeviceFarm {
     @inlinable
     public func listSamplesPaginator(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSamplesRequest, ListSamplesResult> {
         let input = ListSamplesRequest(
             arn: arn
@@ -3088,7 +3088,7 @@ extension DeviceFarm {
     @inlinable
     public func listSuitesPaginator(
         _ input: ListSuitesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSuitesRequest, ListSuitesResult> {
         return .init(
             input: input,
@@ -3106,7 +3106,7 @@ extension DeviceFarm {
     @inlinable
     public func listSuitesPaginator(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSuitesRequest, ListSuitesResult> {
         let input = ListSuitesRequest(
             arn: arn
@@ -3122,7 +3122,7 @@ extension DeviceFarm {
     @inlinable
     public func listTestGridProjectsPaginator(
         _ input: ListTestGridProjectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestGridProjectsRequest, ListTestGridProjectsResult> {
         return .init(
             input: input,
@@ -3140,7 +3140,7 @@ extension DeviceFarm {
     @inlinable
     public func listTestGridProjectsPaginator(
         maxResult: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestGridProjectsRequest, ListTestGridProjectsResult> {
         let input = ListTestGridProjectsRequest(
             maxResult: maxResult
@@ -3156,7 +3156,7 @@ extension DeviceFarm {
     @inlinable
     public func listTestGridSessionActionsPaginator(
         _ input: ListTestGridSessionActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestGridSessionActionsRequest, ListTestGridSessionActionsResult> {
         return .init(
             input: input,
@@ -3176,7 +3176,7 @@ extension DeviceFarm {
     public func listTestGridSessionActionsPaginator(
         maxResult: Int? = nil,
         sessionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestGridSessionActionsRequest, ListTestGridSessionActionsResult> {
         let input = ListTestGridSessionActionsRequest(
             maxResult: maxResult, 
@@ -3193,7 +3193,7 @@ extension DeviceFarm {
     @inlinable
     public func listTestGridSessionArtifactsPaginator(
         _ input: ListTestGridSessionArtifactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestGridSessionArtifactsRequest, ListTestGridSessionArtifactsResult> {
         return .init(
             input: input,
@@ -3215,7 +3215,7 @@ extension DeviceFarm {
         maxResult: Int? = nil,
         sessionArn: String,
         type: TestGridSessionArtifactCategory? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestGridSessionArtifactsRequest, ListTestGridSessionArtifactsResult> {
         let input = ListTestGridSessionArtifactsRequest(
             maxResult: maxResult, 
@@ -3233,7 +3233,7 @@ extension DeviceFarm {
     @inlinable
     public func listTestGridSessionsPaginator(
         _ input: ListTestGridSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestGridSessionsRequest, ListTestGridSessionsResult> {
         return .init(
             input: input,
@@ -3263,7 +3263,7 @@ extension DeviceFarm {
         maxResult: Int? = nil,
         projectArn: String,
         status: TestGridSessionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestGridSessionsRequest, ListTestGridSessionsResult> {
         let input = ListTestGridSessionsRequest(
             creationTimeAfter: creationTimeAfter, 
@@ -3285,7 +3285,7 @@ extension DeviceFarm {
     @inlinable
     public func listTestsPaginator(
         _ input: ListTestsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestsRequest, ListTestsResult> {
         return .init(
             input: input,
@@ -3303,7 +3303,7 @@ extension DeviceFarm {
     @inlinable
     public func listTestsPaginator(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestsRequest, ListTestsResult> {
         let input = ListTestsRequest(
             arn: arn
@@ -3319,7 +3319,7 @@ extension DeviceFarm {
     @inlinable
     public func listUniqueProblemsPaginator(
         _ input: ListUniqueProblemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUniqueProblemsRequest, ListUniqueProblemsResult> {
         return .init(
             input: input,
@@ -3337,7 +3337,7 @@ extension DeviceFarm {
     @inlinable
     public func listUniqueProblemsPaginator(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUniqueProblemsRequest, ListUniqueProblemsResult> {
         let input = ListUniqueProblemsRequest(
             arn: arn
@@ -3353,7 +3353,7 @@ extension DeviceFarm {
     @inlinable
     public func listUploadsPaginator(
         _ input: ListUploadsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUploadsRequest, ListUploadsResult> {
         return .init(
             input: input,
@@ -3373,7 +3373,7 @@ extension DeviceFarm {
     public func listUploadsPaginator(
         arn: String,
         type: UploadType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUploadsRequest, ListUploadsResult> {
         let input = ListUploadsRequest(
             arn: arn, 

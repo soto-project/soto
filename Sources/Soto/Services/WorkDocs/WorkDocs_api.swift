@@ -128,7 +128,7 @@ public struct WorkDocs: AWSService {
     /// Aborts the upload of the specified document version that was previously initiated by InitiateDocumentVersionUpload. The client should make this call only when it no longer intends to upload the document version, or fails to do so.
     @Sendable
     @inlinable
-    public func abortDocumentVersionUpload(_ input: AbortDocumentVersionUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func abortDocumentVersionUpload(_ input: AbortDocumentVersionUploadRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AbortDocumentVersionUpload", 
             path: "/api/v1/documents/{DocumentId}/versions/{VersionId}", 
@@ -150,7 +150,7 @@ public struct WorkDocs: AWSService {
         authenticationToken: String? = nil,
         documentId: String,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AbortDocumentVersionUploadRequest(
             authenticationToken: authenticationToken, 
@@ -163,7 +163,7 @@ public struct WorkDocs: AWSService {
     /// Activates the specified user. Only active users can access Amazon WorkDocs.
     @Sendable
     @inlinable
-    public func activateUser(_ input: ActivateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateUserResponse {
+    public func activateUser(_ input: ActivateUserRequest, logger: Logger = .current) async throws -> ActivateUserResponse {
         try await self.client.execute(
             operation: "ActivateUser", 
             path: "/api/v1/users/{UserId}/activation", 
@@ -183,7 +183,7 @@ public struct WorkDocs: AWSService {
     public func activateUser(
         authenticationToken: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateUserResponse {
         let input = ActivateUserRequest(
             authenticationToken: authenticationToken, 
@@ -195,7 +195,7 @@ public struct WorkDocs: AWSService {
     /// Creates a set of permissions for the specified folder or document. The resource permissions are overwritten if the principals already have different permissions.
     @Sendable
     @inlinable
-    public func addResourcePermissions(_ input: AddResourcePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddResourcePermissionsResponse {
+    public func addResourcePermissions(_ input: AddResourcePermissionsRequest, logger: Logger = .current) async throws -> AddResourcePermissionsResponse {
         try await self.client.execute(
             operation: "AddResourcePermissions", 
             path: "/api/v1/resources/{ResourceId}/permissions", 
@@ -219,7 +219,7 @@ public struct WorkDocs: AWSService {
         notificationOptions: NotificationOptions? = nil,
         principals: [SharePrincipal],
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddResourcePermissionsResponse {
         let input = AddResourcePermissionsRequest(
             authenticationToken: authenticationToken, 
@@ -233,7 +233,7 @@ public struct WorkDocs: AWSService {
     /// Adds a new comment to the specified document version.
     @Sendable
     @inlinable
-    public func createComment(_ input: CreateCommentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCommentResponse {
+    public func createComment(_ input: CreateCommentRequest, logger: Logger = .current) async throws -> CreateCommentResponse {
         try await self.client.execute(
             operation: "CreateComment", 
             path: "/api/v1/documents/{DocumentId}/versions/{VersionId}/comment", 
@@ -265,7 +265,7 @@ public struct WorkDocs: AWSService {
         threadId: String? = nil,
         versionId: String,
         visibility: CommentVisibilityType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCommentResponse {
         let input = CreateCommentRequest(
             authenticationToken: authenticationToken, 
@@ -283,7 +283,7 @@ public struct WorkDocs: AWSService {
     /// Adds one or more custom properties to the specified resource (a folder, document, or version).
     @Sendable
     @inlinable
-    public func createCustomMetadata(_ input: CreateCustomMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomMetadataResponse {
+    public func createCustomMetadata(_ input: CreateCustomMetadataRequest, logger: Logger = .current) async throws -> CreateCustomMetadataResponse {
         try await self.client.execute(
             operation: "CreateCustomMetadata", 
             path: "/api/v1/resources/{ResourceId}/customMetadata", 
@@ -307,7 +307,7 @@ public struct WorkDocs: AWSService {
         customMetadata: [String: String],
         resourceId: String,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomMetadataResponse {
         let input = CreateCustomMetadataRequest(
             authenticationToken: authenticationToken, 
@@ -321,7 +321,7 @@ public struct WorkDocs: AWSService {
     /// Creates a folder with the specified name and parent folder.
     @Sendable
     @inlinable
-    public func createFolder(_ input: CreateFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFolderResponse {
+    public func createFolder(_ input: CreateFolderRequest, logger: Logger = .current) async throws -> CreateFolderResponse {
         try await self.client.execute(
             operation: "CreateFolder", 
             path: "/api/v1/folders", 
@@ -343,7 +343,7 @@ public struct WorkDocs: AWSService {
         authenticationToken: String? = nil,
         name: String? = nil,
         parentFolderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFolderResponse {
         let input = CreateFolderRequest(
             authenticationToken: authenticationToken, 
@@ -356,7 +356,7 @@ public struct WorkDocs: AWSService {
     /// Adds the specified list of labels to the given resource (a document or folder)
     @Sendable
     @inlinable
-    public func createLabels(_ input: CreateLabelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLabelsResponse {
+    public func createLabels(_ input: CreateLabelsRequest, logger: Logger = .current) async throws -> CreateLabelsResponse {
         try await self.client.execute(
             operation: "CreateLabels", 
             path: "/api/v1/resources/{ResourceId}/labels", 
@@ -378,7 +378,7 @@ public struct WorkDocs: AWSService {
         authenticationToken: String? = nil,
         labels: [String],
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLabelsResponse {
         let input = CreateLabelsRequest(
             authenticationToken: authenticationToken, 
@@ -391,7 +391,7 @@ public struct WorkDocs: AWSService {
     /// Configure Amazon WorkDocs to use Amazon SNS notifications. The endpoint receives a confirmation message, and must confirm the subscription. For more information, see Setting up notifications for an IAM user or role in the Amazon WorkDocs Developer Guide.
     @Sendable
     @inlinable
-    public func createNotificationSubscription(_ input: CreateNotificationSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotificationSubscriptionResponse {
+    public func createNotificationSubscription(_ input: CreateNotificationSubscriptionRequest, logger: Logger = .current) async throws -> CreateNotificationSubscriptionResponse {
         try await self.client.execute(
             operation: "CreateNotificationSubscription", 
             path: "/api/v1/organizations/{OrganizationId}/subscriptions", 
@@ -415,7 +415,7 @@ public struct WorkDocs: AWSService {
         organizationId: String,
         protocol: SubscriptionProtocolType,
         subscriptionType: SubscriptionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotificationSubscriptionResponse {
         let input = CreateNotificationSubscriptionRequest(
             endpoint: endpoint, 
@@ -429,7 +429,7 @@ public struct WorkDocs: AWSService {
     /// Creates a user in a Simple AD or Microsoft AD directory. The status of a newly created user is "ACTIVE". New users can access Amazon WorkDocs.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/api/v1/users", 
@@ -463,7 +463,7 @@ public struct WorkDocs: AWSService {
         surname: String,
         timeZoneId: String? = nil,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             authenticationToken: authenticationToken, 
@@ -482,7 +482,7 @@ public struct WorkDocs: AWSService {
     /// Deactivates the specified user, which revokes the user's access to Amazon WorkDocs.
     @Sendable
     @inlinable
-    public func deactivateUser(_ input: DeactivateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deactivateUser(_ input: DeactivateUserRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeactivateUser", 
             path: "/api/v1/users/{UserId}/activation", 
@@ -502,7 +502,7 @@ public struct WorkDocs: AWSService {
     public func deactivateUser(
         authenticationToken: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeactivateUserRequest(
             authenticationToken: authenticationToken, 
@@ -514,7 +514,7 @@ public struct WorkDocs: AWSService {
     /// Deletes the specified comment from the document version.
     @Sendable
     @inlinable
-    public func deleteComment(_ input: DeleteCommentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteComment(_ input: DeleteCommentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteComment", 
             path: "/api/v1/documents/{DocumentId}/versions/{VersionId}/comment/{CommentId}", 
@@ -538,7 +538,7 @@ public struct WorkDocs: AWSService {
         commentId: String,
         documentId: String,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCommentRequest(
             authenticationToken: authenticationToken, 
@@ -552,7 +552,7 @@ public struct WorkDocs: AWSService {
     /// Deletes custom metadata from the specified resource.
     @Sendable
     @inlinable
-    public func deleteCustomMetadata(_ input: DeleteCustomMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomMetadataResponse {
+    public func deleteCustomMetadata(_ input: DeleteCustomMetadataRequest, logger: Logger = .current) async throws -> DeleteCustomMetadataResponse {
         try await self.client.execute(
             operation: "DeleteCustomMetadata", 
             path: "/api/v1/resources/{ResourceId}/customMetadata", 
@@ -578,7 +578,7 @@ public struct WorkDocs: AWSService {
         keys: [String]? = nil,
         resourceId: String,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomMetadataResponse {
         let input = DeleteCustomMetadataRequest(
             authenticationToken: authenticationToken, 
@@ -593,7 +593,7 @@ public struct WorkDocs: AWSService {
     /// Permanently deletes the specified document and its associated metadata.
     @Sendable
     @inlinable
-    public func deleteDocument(_ input: DeleteDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDocument(_ input: DeleteDocumentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDocument", 
             path: "/api/v1/documents/{DocumentId}", 
@@ -613,7 +613,7 @@ public struct WorkDocs: AWSService {
     public func deleteDocument(
         authenticationToken: String? = nil,
         documentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDocumentRequest(
             authenticationToken: authenticationToken, 
@@ -625,7 +625,7 @@ public struct WorkDocs: AWSService {
     /// Deletes a specific version of a document.
     @Sendable
     @inlinable
-    public func deleteDocumentVersion(_ input: DeleteDocumentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDocumentVersion(_ input: DeleteDocumentVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDocumentVersion", 
             path: "/api/v1/documentVersions/{DocumentId}/versions/{VersionId}", 
@@ -649,7 +649,7 @@ public struct WorkDocs: AWSService {
         deletePriorVersions: Bool = false,
         documentId: String,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDocumentVersionRequest(
             authenticationToken: authenticationToken, 
@@ -663,7 +663,7 @@ public struct WorkDocs: AWSService {
     /// Permanently deletes the specified folder and its contents.
     @Sendable
     @inlinable
-    public func deleteFolder(_ input: DeleteFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFolder(_ input: DeleteFolderRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFolder", 
             path: "/api/v1/folders/{FolderId}", 
@@ -683,7 +683,7 @@ public struct WorkDocs: AWSService {
     public func deleteFolder(
         authenticationToken: String? = nil,
         folderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFolderRequest(
             authenticationToken: authenticationToken, 
@@ -695,7 +695,7 @@ public struct WorkDocs: AWSService {
     /// Deletes the contents of the specified folder.
     @Sendable
     @inlinable
-    public func deleteFolderContents(_ input: DeleteFolderContentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFolderContents(_ input: DeleteFolderContentsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFolderContents", 
             path: "/api/v1/folders/{FolderId}/contents", 
@@ -715,7 +715,7 @@ public struct WorkDocs: AWSService {
     public func deleteFolderContents(
         authenticationToken: String? = nil,
         folderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFolderContentsRequest(
             authenticationToken: authenticationToken, 
@@ -727,7 +727,7 @@ public struct WorkDocs: AWSService {
     /// Deletes the specified list of labels from a resource.
     @Sendable
     @inlinable
-    public func deleteLabels(_ input: DeleteLabelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLabelsResponse {
+    public func deleteLabels(_ input: DeleteLabelsRequest, logger: Logger = .current) async throws -> DeleteLabelsResponse {
         try await self.client.execute(
             operation: "DeleteLabels", 
             path: "/api/v1/resources/{ResourceId}/labels", 
@@ -751,7 +751,7 @@ public struct WorkDocs: AWSService {
         deleteAll: Bool? = nil,
         labels: [String]? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLabelsResponse {
         let input = DeleteLabelsRequest(
             authenticationToken: authenticationToken, 
@@ -765,7 +765,7 @@ public struct WorkDocs: AWSService {
     /// Deletes the specified subscription from the specified organization.
     @Sendable
     @inlinable
-    public func deleteNotificationSubscription(_ input: DeleteNotificationSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteNotificationSubscription(_ input: DeleteNotificationSubscriptionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteNotificationSubscription", 
             path: "/api/v1/organizations/{OrganizationId}/subscriptions/{SubscriptionId}", 
@@ -785,7 +785,7 @@ public struct WorkDocs: AWSService {
     public func deleteNotificationSubscription(
         organizationId: String,
         subscriptionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteNotificationSubscriptionRequest(
             organizationId: organizationId, 
@@ -797,7 +797,7 @@ public struct WorkDocs: AWSService {
     /// Deletes the specified user from a Simple AD or Microsoft AD directory.  Deleting a user immediately and permanently deletes all content in that user's folder structure. Site retention policies do NOT apply to this type of deletion.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/api/v1/users/{UserId}", 
@@ -817,7 +817,7 @@ public struct WorkDocs: AWSService {
     public func deleteUser(
         authenticationToken: String? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUserRequest(
             authenticationToken: authenticationToken, 
@@ -829,7 +829,7 @@ public struct WorkDocs: AWSService {
     /// Describes the user activities in a specified time period.
     @Sendable
     @inlinable
-    public func describeActivities(_ input: DescribeActivitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeActivitiesResponse {
+    public func describeActivities(_ input: DescribeActivitiesRequest, logger: Logger = .current) async throws -> DescribeActivitiesResponse {
         try await self.client.execute(
             operation: "DescribeActivities", 
             path: "/api/v1/activities", 
@@ -865,7 +865,7 @@ public struct WorkDocs: AWSService {
         resourceId: String? = nil,
         startTime: Date? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeActivitiesResponse {
         let input = DescribeActivitiesRequest(
             activityTypes: activityTypes, 
@@ -885,7 +885,7 @@ public struct WorkDocs: AWSService {
     /// List all the comments for the specified document version.
     @Sendable
     @inlinable
-    public func describeComments(_ input: DescribeCommentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCommentsResponse {
+    public func describeComments(_ input: DescribeCommentsRequest, logger: Logger = .current) async throws -> DescribeCommentsResponse {
         try await self.client.execute(
             operation: "DescribeComments", 
             path: "/api/v1/documents/{DocumentId}/versions/{VersionId}/comments", 
@@ -911,7 +911,7 @@ public struct WorkDocs: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCommentsResponse {
         let input = DescribeCommentsRequest(
             authenticationToken: authenticationToken, 
@@ -926,7 +926,7 @@ public struct WorkDocs: AWSService {
     /// Retrieves the document versions for the specified document. By default, only active versions are returned.
     @Sendable
     @inlinable
-    public func describeDocumentVersions(_ input: DescribeDocumentVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDocumentVersionsResponse {
+    public func describeDocumentVersions(_ input: DescribeDocumentVersionsRequest, logger: Logger = .current) async throws -> DescribeDocumentVersionsResponse {
         try await self.client.execute(
             operation: "DescribeDocumentVersions", 
             path: "/api/v1/documents/{DocumentId}/versions", 
@@ -954,7 +954,7 @@ public struct WorkDocs: AWSService {
         include: String? = nil,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDocumentVersionsResponse {
         let input = DescribeDocumentVersionsRequest(
             authenticationToken: authenticationToken, 
@@ -970,7 +970,7 @@ public struct WorkDocs: AWSService {
     /// Describes the contents of the specified folder, including its documents and subfolders. By default, Amazon WorkDocs returns the first 100 active document and folder metadata items. If there are more results, the response includes a marker that you can use to request the next set of results. You can also request initialized documents.
     @Sendable
     @inlinable
-    public func describeFolderContents(_ input: DescribeFolderContentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFolderContentsResponse {
+    public func describeFolderContents(_ input: DescribeFolderContentsRequest, logger: Logger = .current) async throws -> DescribeFolderContentsResponse {
         try await self.client.execute(
             operation: "DescribeFolderContents", 
             path: "/api/v1/folders/{FolderId}/contents", 
@@ -1002,7 +1002,7 @@ public struct WorkDocs: AWSService {
         order: OrderType? = nil,
         sort: ResourceSortType? = nil,
         type: FolderContentType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFolderContentsResponse {
         let input = DescribeFolderContentsRequest(
             authenticationToken: authenticationToken, 
@@ -1020,7 +1020,7 @@ public struct WorkDocs: AWSService {
     /// Describes the groups specified by the query. Groups are defined by the underlying Active Directory.
     @Sendable
     @inlinable
-    public func describeGroups(_ input: DescribeGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGroupsResponse {
+    public func describeGroups(_ input: DescribeGroupsRequest, logger: Logger = .current) async throws -> DescribeGroupsResponse {
         try await self.client.execute(
             operation: "DescribeGroups", 
             path: "/api/v1/groups", 
@@ -1046,7 +1046,7 @@ public struct WorkDocs: AWSService {
         marker: String? = nil,
         organizationId: String? = nil,
         searchQuery: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGroupsResponse {
         let input = DescribeGroupsRequest(
             authenticationToken: authenticationToken, 
@@ -1061,7 +1061,7 @@ public struct WorkDocs: AWSService {
     /// Lists the specified notification subscriptions.
     @Sendable
     @inlinable
-    public func describeNotificationSubscriptions(_ input: DescribeNotificationSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotificationSubscriptionsResponse {
+    public func describeNotificationSubscriptions(_ input: DescribeNotificationSubscriptionsRequest, logger: Logger = .current) async throws -> DescribeNotificationSubscriptionsResponse {
         try await self.client.execute(
             operation: "DescribeNotificationSubscriptions", 
             path: "/api/v1/organizations/{OrganizationId}/subscriptions", 
@@ -1083,7 +1083,7 @@ public struct WorkDocs: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotificationSubscriptionsResponse {
         let input = DescribeNotificationSubscriptionsRequest(
             limit: limit, 
@@ -1096,7 +1096,7 @@ public struct WorkDocs: AWSService {
     /// Describes the permissions of a specified resource.
     @Sendable
     @inlinable
-    public func describeResourcePermissions(_ input: DescribeResourcePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourcePermissionsResponse {
+    public func describeResourcePermissions(_ input: DescribeResourcePermissionsRequest, logger: Logger = .current) async throws -> DescribeResourcePermissionsResponse {
         try await self.client.execute(
             operation: "DescribeResourcePermissions", 
             path: "/api/v1/resources/{ResourceId}/permissions", 
@@ -1122,7 +1122,7 @@ public struct WorkDocs: AWSService {
         marker: String? = nil,
         principalId: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourcePermissionsResponse {
         let input = DescribeResourcePermissionsRequest(
             authenticationToken: authenticationToken, 
@@ -1137,7 +1137,7 @@ public struct WorkDocs: AWSService {
     /// Describes the current user's special folders; the RootFolder and the RecycleBin. RootFolder is the root of user's files and folders and RecycleBin is the root of recycled items. This is not a valid action for SigV4 (administrative API) clients. This action requires an authentication token. To get an authentication token, register an application with Amazon WorkDocs. For more information, see Authentication and Access Control for User Applications in the Amazon WorkDocs Developer Guide.
     @Sendable
     @inlinable
-    public func describeRootFolders(_ input: DescribeRootFoldersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRootFoldersResponse {
+    public func describeRootFolders(_ input: DescribeRootFoldersRequest, logger: Logger = .current) async throws -> DescribeRootFoldersResponse {
         try await self.client.execute(
             operation: "DescribeRootFolders", 
             path: "/api/v1/me/root", 
@@ -1159,7 +1159,7 @@ public struct WorkDocs: AWSService {
         authenticationToken: String,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRootFoldersResponse {
         let input = DescribeRootFoldersRequest(
             authenticationToken: authenticationToken, 
@@ -1172,7 +1172,7 @@ public struct WorkDocs: AWSService {
     /// Describes the specified users. You can describe all users or filter the results (for example, by status or organization). By default, Amazon WorkDocs returns the first 24 active or pending users. If there are more results, the response includes a marker that you can use to request the next set of results.
     @Sendable
     @inlinable
-    public func describeUsers(_ input: DescribeUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUsersResponse {
+    public func describeUsers(_ input: DescribeUsersRequest, logger: Logger = .current) async throws -> DescribeUsersResponse {
         try await self.client.execute(
             operation: "DescribeUsers", 
             path: "/api/v1/users", 
@@ -1208,7 +1208,7 @@ public struct WorkDocs: AWSService {
         query: String? = nil,
         sort: UserSortType? = nil,
         userIds: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUsersResponse {
         let input = DescribeUsersRequest(
             authenticationToken: authenticationToken, 
@@ -1228,7 +1228,7 @@ public struct WorkDocs: AWSService {
     /// Retrieves details of the current user for whom the authentication token was generated. This is not a valid action for SigV4 (administrative API) clients. This action requires an authentication token. To get an authentication token, register an application with Amazon WorkDocs. For more information, see Authentication and Access Control for User Applications in the Amazon WorkDocs Developer Guide.
     @Sendable
     @inlinable
-    public func getCurrentUser(_ input: GetCurrentUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCurrentUserResponse {
+    public func getCurrentUser(_ input: GetCurrentUserRequest, logger: Logger = .current) async throws -> GetCurrentUserResponse {
         try await self.client.execute(
             operation: "GetCurrentUser", 
             path: "/api/v1/me", 
@@ -1246,7 +1246,7 @@ public struct WorkDocs: AWSService {
     @inlinable
     public func getCurrentUser(
         authenticationToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCurrentUserResponse {
         let input = GetCurrentUserRequest(
             authenticationToken: authenticationToken
@@ -1257,7 +1257,7 @@ public struct WorkDocs: AWSService {
     /// Retrieves details of a document.
     @Sendable
     @inlinable
-    public func getDocument(_ input: GetDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDocumentResponse {
+    public func getDocument(_ input: GetDocumentRequest, logger: Logger = .current) async throws -> GetDocumentResponse {
         try await self.client.execute(
             operation: "GetDocument", 
             path: "/api/v1/documents/{DocumentId}", 
@@ -1279,7 +1279,7 @@ public struct WorkDocs: AWSService {
         authenticationToken: String? = nil,
         documentId: String,
         includeCustomMetadata: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDocumentResponse {
         let input = GetDocumentRequest(
             authenticationToken: authenticationToken, 
@@ -1292,7 +1292,7 @@ public struct WorkDocs: AWSService {
     /// Retrieves the path information (the hierarchy from the root folder) for the requested document. By default, Amazon WorkDocs returns a maximum of 100 levels upwards from the requested document and only includes the IDs of the parent folders in the path. You can limit the maximum number of levels. You can also request the names of the parent folders.
     @Sendable
     @inlinable
-    public func getDocumentPath(_ input: GetDocumentPathRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDocumentPathResponse {
+    public func getDocumentPath(_ input: GetDocumentPathRequest, logger: Logger = .current) async throws -> GetDocumentPathResponse {
         try await self.client.execute(
             operation: "GetDocumentPath", 
             path: "/api/v1/documents/{DocumentId}/path", 
@@ -1318,7 +1318,7 @@ public struct WorkDocs: AWSService {
         fields: String? = nil,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDocumentPathResponse {
         let input = GetDocumentPathRequest(
             authenticationToken: authenticationToken, 
@@ -1333,7 +1333,7 @@ public struct WorkDocs: AWSService {
     /// Retrieves version metadata for the specified document.
     @Sendable
     @inlinable
-    public func getDocumentVersion(_ input: GetDocumentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDocumentVersionResponse {
+    public func getDocumentVersion(_ input: GetDocumentVersionRequest, logger: Logger = .current) async throws -> GetDocumentVersionResponse {
         try await self.client.execute(
             operation: "GetDocumentVersion", 
             path: "/api/v1/documents/{DocumentId}/versions/{VersionId}", 
@@ -1359,7 +1359,7 @@ public struct WorkDocs: AWSService {
         fields: String? = nil,
         includeCustomMetadata: Bool? = nil,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDocumentVersionResponse {
         let input = GetDocumentVersionRequest(
             authenticationToken: authenticationToken, 
@@ -1374,7 +1374,7 @@ public struct WorkDocs: AWSService {
     /// Retrieves the metadata of the specified folder.
     @Sendable
     @inlinable
-    public func getFolder(_ input: GetFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFolderResponse {
+    public func getFolder(_ input: GetFolderRequest, logger: Logger = .current) async throws -> GetFolderResponse {
         try await self.client.execute(
             operation: "GetFolder", 
             path: "/api/v1/folders/{FolderId}", 
@@ -1396,7 +1396,7 @@ public struct WorkDocs: AWSService {
         authenticationToken: String? = nil,
         folderId: String,
         includeCustomMetadata: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFolderResponse {
         let input = GetFolderRequest(
             authenticationToken: authenticationToken, 
@@ -1409,7 +1409,7 @@ public struct WorkDocs: AWSService {
     /// Retrieves the path information (the hierarchy from the root folder) for the specified folder. By default, Amazon WorkDocs returns a maximum of 100 levels upwards from the requested folder and only includes the IDs of the parent folders in the path. You can limit the maximum number of levels. You can also request the parent folder names.
     @Sendable
     @inlinable
-    public func getFolderPath(_ input: GetFolderPathRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFolderPathResponse {
+    public func getFolderPath(_ input: GetFolderPathRequest, logger: Logger = .current) async throws -> GetFolderPathResponse {
         try await self.client.execute(
             operation: "GetFolderPath", 
             path: "/api/v1/folders/{FolderId}/path", 
@@ -1435,7 +1435,7 @@ public struct WorkDocs: AWSService {
         folderId: String,
         limit: Int? = nil,
         marker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFolderPathResponse {
         let input = GetFolderPathRequest(
             authenticationToken: authenticationToken, 
@@ -1450,7 +1450,7 @@ public struct WorkDocs: AWSService {
     /// Retrieves a collection of resources, including folders and documents. The only CollectionType supported is SHARED_WITH_ME.
     @Sendable
     @inlinable
-    public func getResources(_ input: GetResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcesResponse {
+    public func getResources(_ input: GetResourcesRequest, logger: Logger = .current) async throws -> GetResourcesResponse {
         try await self.client.execute(
             operation: "GetResources", 
             path: "/api/v1/resources", 
@@ -1476,7 +1476,7 @@ public struct WorkDocs: AWSService {
         limit: Int? = nil,
         marker: String? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcesResponse {
         let input = GetResourcesRequest(
             authenticationToken: authenticationToken, 
@@ -1491,7 +1491,7 @@ public struct WorkDocs: AWSService {
     /// Creates a new document object and version object. The client specifies the parent folder ID and name of the document to upload. The ID is optionally specified when creating a new version of an existing document. This is the first step to upload a document. Next, upload the document to the URL returned from the call, and then call UpdateDocumentVersion. To cancel the document upload, call AbortDocumentVersionUpload.
     @Sendable
     @inlinable
-    public func initiateDocumentVersionUpload(_ input: InitiateDocumentVersionUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InitiateDocumentVersionUploadResponse {
+    public func initiateDocumentVersionUpload(_ input: InitiateDocumentVersionUploadRequest, logger: Logger = .current) async throws -> InitiateDocumentVersionUploadResponse {
         try await self.client.execute(
             operation: "InitiateDocumentVersionUpload", 
             path: "/api/v1/documents", 
@@ -1523,7 +1523,7 @@ public struct WorkDocs: AWSService {
         id: String? = nil,
         name: String? = nil,
         parentFolderId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InitiateDocumentVersionUploadResponse {
         let input = InitiateDocumentVersionUploadRequest(
             authenticationToken: authenticationToken, 
@@ -1541,7 +1541,7 @@ public struct WorkDocs: AWSService {
     /// Removes all the permissions from the specified resource.
     @Sendable
     @inlinable
-    public func removeAllResourcePermissions(_ input: RemoveAllResourcePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeAllResourcePermissions(_ input: RemoveAllResourcePermissionsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveAllResourcePermissions", 
             path: "/api/v1/resources/{ResourceId}/permissions", 
@@ -1561,7 +1561,7 @@ public struct WorkDocs: AWSService {
     public func removeAllResourcePermissions(
         authenticationToken: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveAllResourcePermissionsRequest(
             authenticationToken: authenticationToken, 
@@ -1573,7 +1573,7 @@ public struct WorkDocs: AWSService {
     /// Removes the permission for the specified principal from the specified resource.
     @Sendable
     @inlinable
-    public func removeResourcePermission(_ input: RemoveResourcePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeResourcePermission(_ input: RemoveResourcePermissionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveResourcePermission", 
             path: "/api/v1/resources/{ResourceId}/permissions/{PrincipalId}", 
@@ -1597,7 +1597,7 @@ public struct WorkDocs: AWSService {
         principalId: String,
         principalType: PrincipalType? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveResourcePermissionRequest(
             authenticationToken: authenticationToken, 
@@ -1611,7 +1611,7 @@ public struct WorkDocs: AWSService {
     /// Recovers a deleted version of an Amazon WorkDocs document.
     @Sendable
     @inlinable
-    public func restoreDocumentVersions(_ input: RestoreDocumentVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func restoreDocumentVersions(_ input: RestoreDocumentVersionsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RestoreDocumentVersions", 
             path: "/api/v1/documentVersions/restore/{DocumentId}", 
@@ -1631,7 +1631,7 @@ public struct WorkDocs: AWSService {
     public func restoreDocumentVersions(
         authenticationToken: String? = nil,
         documentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RestoreDocumentVersionsRequest(
             authenticationToken: authenticationToken, 
@@ -1643,7 +1643,7 @@ public struct WorkDocs: AWSService {
     /// Searches metadata and the content of folders, documents, document versions, and comments.
     @Sendable
     @inlinable
-    public func searchResources(_ input: SearchResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchResourcesResponse {
+    public func searchResources(_ input: SearchResourcesRequest, logger: Logger = .current) async throws -> SearchResourcesResponse {
         try await self.client.execute(
             operation: "SearchResources", 
             path: "/api/v1/search", 
@@ -1677,7 +1677,7 @@ public struct WorkDocs: AWSService {
         organizationId: String? = nil,
         queryScopes: [SearchQueryScopeType]? = nil,
         queryText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchResourcesResponse {
         let input = SearchResourcesRequest(
             additionalResponseFields: additionalResponseFields, 
@@ -1696,7 +1696,7 @@ public struct WorkDocs: AWSService {
     /// Updates the specified attributes of a document. The user must have access to both the document and its parent folder, if applicable.
     @Sendable
     @inlinable
-    public func updateDocument(_ input: UpdateDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateDocument(_ input: UpdateDocumentRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateDocument", 
             path: "/api/v1/documents/{DocumentId}", 
@@ -1722,7 +1722,7 @@ public struct WorkDocs: AWSService {
         name: String? = nil,
         parentFolderId: String? = nil,
         resourceState: ResourceStateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateDocumentRequest(
             authenticationToken: authenticationToken, 
@@ -1737,7 +1737,7 @@ public struct WorkDocs: AWSService {
     /// Changes the status of the document version to ACTIVE.  Amazon WorkDocs also sets its document container to ACTIVE. This is the last step in a document upload, after the client uploads the document to an S3-presigned URL returned by InitiateDocumentVersionUpload.
     @Sendable
     @inlinable
-    public func updateDocumentVersion(_ input: UpdateDocumentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateDocumentVersion(_ input: UpdateDocumentVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateDocumentVersion", 
             path: "/api/v1/documents/{DocumentId}/versions/{VersionId}", 
@@ -1761,7 +1761,7 @@ public struct WorkDocs: AWSService {
         documentId: String,
         versionId: String,
         versionStatus: DocumentVersionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateDocumentVersionRequest(
             authenticationToken: authenticationToken, 
@@ -1775,7 +1775,7 @@ public struct WorkDocs: AWSService {
     /// Updates the specified attributes of the specified folder. The user must have access to both the folder and its parent folder, if applicable.
     @Sendable
     @inlinable
-    public func updateFolder(_ input: UpdateFolderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateFolder(_ input: UpdateFolderRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateFolder", 
             path: "/api/v1/folders/{FolderId}", 
@@ -1801,7 +1801,7 @@ public struct WorkDocs: AWSService {
         name: String? = nil,
         parentFolderId: String? = nil,
         resourceState: ResourceStateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateFolderRequest(
             authenticationToken: authenticationToken, 
@@ -1816,7 +1816,7 @@ public struct WorkDocs: AWSService {
     /// Updates the specified attributes of the specified user, and grants or revokes administrative privileges to the Amazon WorkDocs site.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/api/v1/users/{UserId}", 
@@ -1850,7 +1850,7 @@ public struct WorkDocs: AWSService {
         timeZoneId: String? = nil,
         type: UserType? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             authenticationToken: authenticationToken, 
@@ -1888,7 +1888,7 @@ extension WorkDocs {
     @inlinable
     public func describeActivitiesPaginator(
         _ input: DescribeActivitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeActivitiesRequest, DescribeActivitiesResponse> {
         return .init(
             input: input,
@@ -1922,7 +1922,7 @@ extension WorkDocs {
         resourceId: String? = nil,
         startTime: Date? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeActivitiesRequest, DescribeActivitiesResponse> {
         let input = DescribeActivitiesRequest(
             activityTypes: activityTypes, 
@@ -1946,7 +1946,7 @@ extension WorkDocs {
     @inlinable
     public func describeCommentsPaginator(
         _ input: DescribeCommentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCommentsRequest, DescribeCommentsResponse> {
         return .init(
             input: input,
@@ -1970,7 +1970,7 @@ extension WorkDocs {
         documentId: String,
         limit: Int? = nil,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCommentsRequest, DescribeCommentsResponse> {
         let input = DescribeCommentsRequest(
             authenticationToken: authenticationToken, 
@@ -1989,7 +1989,7 @@ extension WorkDocs {
     @inlinable
     public func describeDocumentVersionsPaginator(
         _ input: DescribeDocumentVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDocumentVersionsRequest, DescribeDocumentVersionsResponse> {
         return .init(
             input: input,
@@ -2015,7 +2015,7 @@ extension WorkDocs {
         fields: String? = nil,
         include: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDocumentVersionsRequest, DescribeDocumentVersionsResponse> {
         let input = DescribeDocumentVersionsRequest(
             authenticationToken: authenticationToken, 
@@ -2035,7 +2035,7 @@ extension WorkDocs {
     @inlinable
     public func describeFolderContentsPaginator(
         _ input: DescribeFolderContentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeFolderContentsRequest, DescribeFolderContentsResponse> {
         return .init(
             input: input,
@@ -2065,7 +2065,7 @@ extension WorkDocs {
         order: OrderType? = nil,
         sort: ResourceSortType? = nil,
         type: FolderContentType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeFolderContentsRequest, DescribeFolderContentsResponse> {
         let input = DescribeFolderContentsRequest(
             authenticationToken: authenticationToken, 
@@ -2087,7 +2087,7 @@ extension WorkDocs {
     @inlinable
     public func describeGroupsPaginator(
         _ input: DescribeGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeGroupsRequest, DescribeGroupsResponse> {
         return .init(
             input: input,
@@ -2111,7 +2111,7 @@ extension WorkDocs {
         limit: Int? = nil,
         organizationId: String? = nil,
         searchQuery: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeGroupsRequest, DescribeGroupsResponse> {
         let input = DescribeGroupsRequest(
             authenticationToken: authenticationToken, 
@@ -2130,7 +2130,7 @@ extension WorkDocs {
     @inlinable
     public func describeNotificationSubscriptionsPaginator(
         _ input: DescribeNotificationSubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeNotificationSubscriptionsRequest, DescribeNotificationSubscriptionsResponse> {
         return .init(
             input: input,
@@ -2150,7 +2150,7 @@ extension WorkDocs {
     public func describeNotificationSubscriptionsPaginator(
         limit: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeNotificationSubscriptionsRequest, DescribeNotificationSubscriptionsResponse> {
         let input = DescribeNotificationSubscriptionsRequest(
             limit: limit, 
@@ -2167,7 +2167,7 @@ extension WorkDocs {
     @inlinable
     public func describeResourcePermissionsPaginator(
         _ input: DescribeResourcePermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeResourcePermissionsRequest, DescribeResourcePermissionsResponse> {
         return .init(
             input: input,
@@ -2191,7 +2191,7 @@ extension WorkDocs {
         limit: Int? = nil,
         principalId: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeResourcePermissionsRequest, DescribeResourcePermissionsResponse> {
         let input = DescribeResourcePermissionsRequest(
             authenticationToken: authenticationToken, 
@@ -2210,7 +2210,7 @@ extension WorkDocs {
     @inlinable
     public func describeRootFoldersPaginator(
         _ input: DescribeRootFoldersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRootFoldersRequest, DescribeRootFoldersResponse> {
         return .init(
             input: input,
@@ -2230,7 +2230,7 @@ extension WorkDocs {
     public func describeRootFoldersPaginator(
         authenticationToken: String,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRootFoldersRequest, DescribeRootFoldersResponse> {
         let input = DescribeRootFoldersRequest(
             authenticationToken: authenticationToken, 
@@ -2247,7 +2247,7 @@ extension WorkDocs {
     @inlinable
     public func describeUsersPaginator(
         _ input: DescribeUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeUsersRequest, DescribeUsersResponse> {
         return .init(
             input: input,
@@ -2281,7 +2281,7 @@ extension WorkDocs {
         query: String? = nil,
         sort: UserSortType? = nil,
         userIds: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeUsersRequest, DescribeUsersResponse> {
         let input = DescribeUsersRequest(
             authenticationToken: authenticationToken, 
@@ -2305,7 +2305,7 @@ extension WorkDocs {
     @inlinable
     public func searchResourcesPaginator(
         _ input: SearchResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchResourcesRequest, SearchResourcesResponse> {
         return .init(
             input: input,
@@ -2337,7 +2337,7 @@ extension WorkDocs {
         organizationId: String? = nil,
         queryScopes: [SearchQueryScopeType]? = nil,
         queryText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchResourcesRequest, SearchResourcesResponse> {
         let input = SearchResourcesRequest(
             additionalResponseFields: additionalResponseFields, 

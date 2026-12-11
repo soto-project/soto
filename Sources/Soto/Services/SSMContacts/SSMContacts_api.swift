@@ -130,7 +130,7 @@ public struct SSMContacts: AWSService {
     /// Used to acknowledge an engagement to a contact channel during an incident.
     @Sendable
     @inlinable
-    public func acceptPage(_ input: AcceptPageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptPageResult {
+    public func acceptPage(_ input: AcceptPageRequest, logger: Logger = .current) async throws -> AcceptPageResult {
         try await self.client.execute(
             operation: "AcceptPage", 
             path: "/", 
@@ -158,7 +158,7 @@ public struct SSMContacts: AWSService {
         contactChannelId: String? = nil,
         note: String? = nil,
         pageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptPageResult {
         let input = AcceptPageRequest(
             acceptCode: acceptCode, 
@@ -174,7 +174,7 @@ public struct SSMContacts: AWSService {
     /// Activates a contact's contact channel. Incident Manager can't engage a contact until the contact channel has been activated.
     @Sendable
     @inlinable
-    public func activateContactChannel(_ input: ActivateContactChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateContactChannelResult {
+    public func activateContactChannel(_ input: ActivateContactChannelRequest, logger: Logger = .current) async throws -> ActivateContactChannelResult {
         try await self.client.execute(
             operation: "ActivateContactChannel", 
             path: "/", 
@@ -194,7 +194,7 @@ public struct SSMContacts: AWSService {
     public func activateContactChannel(
         activationCode: String,
         contactChannelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateContactChannelResult {
         let input = ActivateContactChannelRequest(
             activationCode: activationCode, 
@@ -206,7 +206,7 @@ public struct SSMContacts: AWSService {
     /// Contacts are either the contacts that Incident Manager engages during an incident or the escalation plans that Incident Manager uses to engage contacts in phases during an incident.
     @Sendable
     @inlinable
-    public func createContact(_ input: CreateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactResult {
+    public func createContact(_ input: CreateContactRequest, logger: Logger = .current) async throws -> CreateContactResult {
         try await self.client.execute(
             operation: "CreateContact", 
             path: "/", 
@@ -234,7 +234,7 @@ public struct SSMContacts: AWSService {
         plan: Plan,
         tags: [Tag]? = nil,
         type: ContactType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactResult {
         let input = CreateContactRequest(
             alias: alias, 
@@ -250,7 +250,7 @@ public struct SSMContacts: AWSService {
     /// A contact channel is the method that Incident Manager uses to engage your contact.
     @Sendable
     @inlinable
-    public func createContactChannel(_ input: CreateContactChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactChannelResult {
+    public func createContactChannel(_ input: CreateContactChannelRequest, logger: Logger = .current) async throws -> CreateContactChannelResult {
         try await self.client.execute(
             operation: "CreateContactChannel", 
             path: "/", 
@@ -278,7 +278,7 @@ public struct SSMContacts: AWSService {
         idempotencyToken: String? = CreateContactChannelRequest.idempotencyToken(),
         name: String,
         type: ChannelType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactChannelResult {
         let input = CreateContactChannelRequest(
             contactId: contactId, 
@@ -294,7 +294,7 @@ public struct SSMContacts: AWSService {
     /// Creates a rotation in an on-call schedule.
     @Sendable
     @inlinable
-    public func createRotation(_ input: CreateRotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRotationResult {
+    public func createRotation(_ input: CreateRotationRequest, logger: Logger = .current) async throws -> CreateRotationResult {
         try await self.client.execute(
             operation: "CreateRotation", 
             path: "/", 
@@ -324,7 +324,7 @@ public struct SSMContacts: AWSService {
         startTime: Date? = nil,
         tags: [Tag]? = nil,
         timeZoneId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRotationResult {
         let input = CreateRotationRequest(
             contactIds: contactIds, 
@@ -341,7 +341,7 @@ public struct SSMContacts: AWSService {
     /// Creates an override for a rotation in an on-call schedule.
     @Sendable
     @inlinable
-    public func createRotationOverride(_ input: CreateRotationOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRotationOverrideResult {
+    public func createRotationOverride(_ input: CreateRotationOverrideRequest, logger: Logger = .current) async throws -> CreateRotationOverrideResult {
         try await self.client.execute(
             operation: "CreateRotationOverride", 
             path: "/", 
@@ -367,7 +367,7 @@ public struct SSMContacts: AWSService {
         newContactIds: [String],
         rotationId: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRotationOverrideResult {
         let input = CreateRotationOverrideRequest(
             endTime: endTime, 
@@ -382,7 +382,7 @@ public struct SSMContacts: AWSService {
     /// To no longer receive Incident Manager engagements to a contact channel, you can deactivate the channel.
     @Sendable
     @inlinable
-    public func deactivateContactChannel(_ input: DeactivateContactChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeactivateContactChannelResult {
+    public func deactivateContactChannel(_ input: DeactivateContactChannelRequest, logger: Logger = .current) async throws -> DeactivateContactChannelResult {
         try await self.client.execute(
             operation: "DeactivateContactChannel", 
             path: "/", 
@@ -400,7 +400,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func deactivateContactChannel(
         contactChannelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeactivateContactChannelResult {
         let input = DeactivateContactChannelRequest(
             contactChannelId: contactChannelId
@@ -411,7 +411,7 @@ public struct SSMContacts: AWSService {
     /// To remove a contact from Incident Manager, you can delete the contact. However, deleting a contact does not remove it from escalation plans and related response plans. Deleting an escalation plan also does not remove it from all related response plans. To modify an escalation plan, we recommend using the UpdateContact action to specify a different existing contact.
     @Sendable
     @inlinable
-    public func deleteContact(_ input: DeleteContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactResult {
+    public func deleteContact(_ input: DeleteContactRequest, logger: Logger = .current) async throws -> DeleteContactResult {
         try await self.client.execute(
             operation: "DeleteContact", 
             path: "/", 
@@ -429,7 +429,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func deleteContact(
         contactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactResult {
         let input = DeleteContactRequest(
             contactId: contactId
@@ -440,7 +440,7 @@ public struct SSMContacts: AWSService {
     /// To stop receiving engagements on a contact channel, you can delete the channel from a contact. Deleting the contact channel does not remove it from the contact's engagement plan, but the stage that includes the channel will be ignored. If you delete the only contact channel for a contact, you'll no longer be able to engage that contact during an incident.
     @Sendable
     @inlinable
-    public func deleteContactChannel(_ input: DeleteContactChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactChannelResult {
+    public func deleteContactChannel(_ input: DeleteContactChannelRequest, logger: Logger = .current) async throws -> DeleteContactChannelResult {
         try await self.client.execute(
             operation: "DeleteContactChannel", 
             path: "/", 
@@ -458,7 +458,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func deleteContactChannel(
         contactChannelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactChannelResult {
         let input = DeleteContactChannelRequest(
             contactChannelId: contactChannelId
@@ -469,7 +469,7 @@ public struct SSMContacts: AWSService {
     /// Deletes a rotation from the system. If a rotation belongs to more than one on-call schedule, this operation deletes it from all of them.
     @Sendable
     @inlinable
-    public func deleteRotation(_ input: DeleteRotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRotationResult {
+    public func deleteRotation(_ input: DeleteRotationRequest, logger: Logger = .current) async throws -> DeleteRotationResult {
         try await self.client.execute(
             operation: "DeleteRotation", 
             path: "/", 
@@ -487,7 +487,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func deleteRotation(
         rotationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRotationResult {
         let input = DeleteRotationRequest(
             rotationId: rotationId
@@ -498,7 +498,7 @@ public struct SSMContacts: AWSService {
     /// Deletes an existing override for an on-call rotation.
     @Sendable
     @inlinable
-    public func deleteRotationOverride(_ input: DeleteRotationOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRotationOverrideResult {
+    public func deleteRotationOverride(_ input: DeleteRotationOverrideRequest, logger: Logger = .current) async throws -> DeleteRotationOverrideResult {
         try await self.client.execute(
             operation: "DeleteRotationOverride", 
             path: "/", 
@@ -518,7 +518,7 @@ public struct SSMContacts: AWSService {
     public func deleteRotationOverride(
         rotationId: String,
         rotationOverrideId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRotationOverrideResult {
         let input = DeleteRotationOverrideRequest(
             rotationId: rotationId, 
@@ -530,7 +530,7 @@ public struct SSMContacts: AWSService {
     /// Incident Manager uses engagements to engage contacts and escalation plans during an incident. Use this command to describe the engagement that occurred during an incident.
     @Sendable
     @inlinable
-    public func describeEngagement(_ input: DescribeEngagementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEngagementResult {
+    public func describeEngagement(_ input: DescribeEngagementRequest, logger: Logger = .current) async throws -> DescribeEngagementResult {
         try await self.client.execute(
             operation: "DescribeEngagement", 
             path: "/", 
@@ -548,7 +548,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func describeEngagement(
         engagementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEngagementResult {
         let input = DescribeEngagementRequest(
             engagementId: engagementId
@@ -559,7 +559,7 @@ public struct SSMContacts: AWSService {
     /// Lists details of the engagement to a contact channel.
     @Sendable
     @inlinable
-    public func describePage(_ input: DescribePageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePageResult {
+    public func describePage(_ input: DescribePageRequest, logger: Logger = .current) async throws -> DescribePageResult {
         try await self.client.execute(
             operation: "DescribePage", 
             path: "/", 
@@ -577,7 +577,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func describePage(
         pageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePageResult {
         let input = DescribePageRequest(
             pageId: pageId
@@ -588,7 +588,7 @@ public struct SSMContacts: AWSService {
     /// Retrieves information about the specified contact or escalation plan.
     @Sendable
     @inlinable
-    public func getContact(_ input: GetContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactResult {
+    public func getContact(_ input: GetContactRequest, logger: Logger = .current) async throws -> GetContactResult {
         try await self.client.execute(
             operation: "GetContact", 
             path: "/", 
@@ -606,7 +606,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func getContact(
         contactId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactResult {
         let input = GetContactRequest(
             contactId: contactId
@@ -617,7 +617,7 @@ public struct SSMContacts: AWSService {
     /// List details about a specific contact channel.
     @Sendable
     @inlinable
-    public func getContactChannel(_ input: GetContactChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactChannelResult {
+    public func getContactChannel(_ input: GetContactChannelRequest, logger: Logger = .current) async throws -> GetContactChannelResult {
         try await self.client.execute(
             operation: "GetContactChannel", 
             path: "/", 
@@ -635,7 +635,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func getContactChannel(
         contactChannelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactChannelResult {
         let input = GetContactChannelRequest(
             contactChannelId: contactChannelId
@@ -646,7 +646,7 @@ public struct SSMContacts: AWSService {
     /// Retrieves the resource policies attached to the specified contact or escalation plan.
     @Sendable
     @inlinable
-    public func getContactPolicy(_ input: GetContactPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactPolicyResult {
+    public func getContactPolicy(_ input: GetContactPolicyRequest, logger: Logger = .current) async throws -> GetContactPolicyResult {
         try await self.client.execute(
             operation: "GetContactPolicy", 
             path: "/", 
@@ -664,7 +664,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func getContactPolicy(
         contactArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactPolicyResult {
         let input = GetContactPolicyRequest(
             contactArn: contactArn
@@ -675,7 +675,7 @@ public struct SSMContacts: AWSService {
     /// Retrieves information about an on-call rotation.
     @Sendable
     @inlinable
-    public func getRotation(_ input: GetRotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRotationResult {
+    public func getRotation(_ input: GetRotationRequest, logger: Logger = .current) async throws -> GetRotationResult {
         try await self.client.execute(
             operation: "GetRotation", 
             path: "/", 
@@ -693,7 +693,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func getRotation(
         rotationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRotationResult {
         let input = GetRotationRequest(
             rotationId: rotationId
@@ -704,7 +704,7 @@ public struct SSMContacts: AWSService {
     /// Retrieves information about an override to an on-call rotation.
     @Sendable
     @inlinable
-    public func getRotationOverride(_ input: GetRotationOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRotationOverrideResult {
+    public func getRotationOverride(_ input: GetRotationOverrideRequest, logger: Logger = .current) async throws -> GetRotationOverrideResult {
         try await self.client.execute(
             operation: "GetRotationOverride", 
             path: "/", 
@@ -724,7 +724,7 @@ public struct SSMContacts: AWSService {
     public func getRotationOverride(
         rotationId: String,
         rotationOverrideId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRotationOverrideResult {
         let input = GetRotationOverrideRequest(
             rotationId: rotationId, 
@@ -736,7 +736,7 @@ public struct SSMContacts: AWSService {
     /// Lists all contact channels for the specified contact.
     @Sendable
     @inlinable
-    public func listContactChannels(_ input: ListContactChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactChannelsResult {
+    public func listContactChannels(_ input: ListContactChannelsRequest, logger: Logger = .current) async throws -> ListContactChannelsResult {
         try await self.client.execute(
             operation: "ListContactChannels", 
             path: "/", 
@@ -758,7 +758,7 @@ public struct SSMContacts: AWSService {
         contactId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactChannelsResult {
         let input = ListContactChannelsRequest(
             contactId: contactId, 
@@ -771,7 +771,7 @@ public struct SSMContacts: AWSService {
     /// Lists all contacts and escalation plans in Incident Manager.
     @Sendable
     @inlinable
-    public func listContacts(_ input: ListContactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactsResult {
+    public func listContacts(_ input: ListContactsRequest, logger: Logger = .current) async throws -> ListContactsResult {
         try await self.client.execute(
             operation: "ListContacts", 
             path: "/", 
@@ -795,7 +795,7 @@ public struct SSMContacts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: ContactType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactsResult {
         let input = ListContactsRequest(
             aliasPrefix: aliasPrefix, 
@@ -809,7 +809,7 @@ public struct SSMContacts: AWSService {
     /// Lists all engagements that have happened in an incident.
     @Sendable
     @inlinable
-    public func listEngagements(_ input: ListEngagementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEngagementsResult {
+    public func listEngagements(_ input: ListEngagementsRequest, logger: Logger = .current) async throws -> ListEngagementsResult {
         try await self.client.execute(
             operation: "ListEngagements", 
             path: "/", 
@@ -833,7 +833,7 @@ public struct SSMContacts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         timeRangeValue: TimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEngagementsResult {
         let input = ListEngagementsRequest(
             incidentId: incidentId, 
@@ -847,7 +847,7 @@ public struct SSMContacts: AWSService {
     /// Lists all of the engagements to contact channels that have been acknowledged.
     @Sendable
     @inlinable
-    public func listPageReceipts(_ input: ListPageReceiptsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPageReceiptsResult {
+    public func listPageReceipts(_ input: ListPageReceiptsRequest, logger: Logger = .current) async throws -> ListPageReceiptsResult {
         try await self.client.execute(
             operation: "ListPageReceipts", 
             path: "/", 
@@ -869,7 +869,7 @@ public struct SSMContacts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPageReceiptsResult {
         let input = ListPageReceiptsRequest(
             maxResults: maxResults, 
@@ -882,7 +882,7 @@ public struct SSMContacts: AWSService {
     /// Returns the resolution path of an engagement. For example, the escalation plan engaged in an incident might target an on-call schedule that includes several contacts in a rotation, but just one contact on-call when the incident starts. The resolution path indicates the hierarchy of escalation plan > on-call schedule > contact.
     @Sendable
     @inlinable
-    public func listPageResolutions(_ input: ListPageResolutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPageResolutionsResult {
+    public func listPageResolutions(_ input: ListPageResolutionsRequest, logger: Logger = .current) async throws -> ListPageResolutionsResult {
         try await self.client.execute(
             operation: "ListPageResolutions", 
             path: "/", 
@@ -902,7 +902,7 @@ public struct SSMContacts: AWSService {
     public func listPageResolutions(
         nextToken: String? = nil,
         pageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPageResolutionsResult {
         let input = ListPageResolutionsRequest(
             nextToken: nextToken, 
@@ -914,7 +914,7 @@ public struct SSMContacts: AWSService {
     /// Lists the engagements to a contact's contact channels.
     @Sendable
     @inlinable
-    public func listPagesByContact(_ input: ListPagesByContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPagesByContactResult {
+    public func listPagesByContact(_ input: ListPagesByContactRequest, logger: Logger = .current) async throws -> ListPagesByContactResult {
         try await self.client.execute(
             operation: "ListPagesByContact", 
             path: "/", 
@@ -936,7 +936,7 @@ public struct SSMContacts: AWSService {
         contactId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPagesByContactResult {
         let input = ListPagesByContactRequest(
             contactId: contactId, 
@@ -949,7 +949,7 @@ public struct SSMContacts: AWSService {
     /// Lists the engagements to contact channels that occurred by engaging a contact.
     @Sendable
     @inlinable
-    public func listPagesByEngagement(_ input: ListPagesByEngagementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPagesByEngagementResult {
+    public func listPagesByEngagement(_ input: ListPagesByEngagementRequest, logger: Logger = .current) async throws -> ListPagesByEngagementResult {
         try await self.client.execute(
             operation: "ListPagesByEngagement", 
             path: "/", 
@@ -971,7 +971,7 @@ public struct SSMContacts: AWSService {
         engagementId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPagesByEngagementResult {
         let input = ListPagesByEngagementRequest(
             engagementId: engagementId, 
@@ -984,7 +984,7 @@ public struct SSMContacts: AWSService {
     /// Returns a list of shifts based on rotation configuration parameters.  The Incident Manager primarily uses this operation to populate the Preview calendar. It is not typically run by end users.
     @Sendable
     @inlinable
-    public func listPreviewRotationShifts(_ input: ListPreviewRotationShiftsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPreviewRotationShiftsResult {
+    public func listPreviewRotationShifts(_ input: ListPreviewRotationShiftsRequest, logger: Logger = .current) async throws -> ListPreviewRotationShiftsResult {
         try await self.client.execute(
             operation: "ListPreviewRotationShifts", 
             path: "/", 
@@ -1018,7 +1018,7 @@ public struct SSMContacts: AWSService {
         rotationStartTime: Date? = nil,
         startTime: Date? = nil,
         timeZoneId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPreviewRotationShiftsResult {
         let input = ListPreviewRotationShiftsRequest(
             endTime: endTime, 
@@ -1037,7 +1037,7 @@ public struct SSMContacts: AWSService {
     /// Retrieves a list of overrides currently specified for an on-call rotation.
     @Sendable
     @inlinable
-    public func listRotationOverrides(_ input: ListRotationOverridesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRotationOverridesResult {
+    public func listRotationOverrides(_ input: ListRotationOverridesRequest, logger: Logger = .current) async throws -> ListRotationOverridesResult {
         try await self.client.execute(
             operation: "ListRotationOverrides", 
             path: "/", 
@@ -1063,7 +1063,7 @@ public struct SSMContacts: AWSService {
         nextToken: String? = nil,
         rotationId: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRotationOverridesResult {
         let input = ListRotationOverridesRequest(
             endTime: endTime, 
@@ -1078,7 +1078,7 @@ public struct SSMContacts: AWSService {
     /// Returns a list of shifts generated by an existing rotation in the system.
     @Sendable
     @inlinable
-    public func listRotationShifts(_ input: ListRotationShiftsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRotationShiftsResult {
+    public func listRotationShifts(_ input: ListRotationShiftsRequest, logger: Logger = .current) async throws -> ListRotationShiftsResult {
         try await self.client.execute(
             operation: "ListRotationShifts", 
             path: "/", 
@@ -1104,7 +1104,7 @@ public struct SSMContacts: AWSService {
         nextToken: String? = nil,
         rotationId: String,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRotationShiftsResult {
         let input = ListRotationShiftsRequest(
             endTime: endTime, 
@@ -1119,7 +1119,7 @@ public struct SSMContacts: AWSService {
     /// Retrieves a list of on-call rotations.
     @Sendable
     @inlinable
-    public func listRotations(_ input: ListRotationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRotationsResult {
+    public func listRotations(_ input: ListRotationsRequest, logger: Logger = .current) async throws -> ListRotationsResult {
         try await self.client.execute(
             operation: "ListRotations", 
             path: "/", 
@@ -1141,7 +1141,7 @@ public struct SSMContacts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         rotationNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRotationsResult {
         let input = ListRotationsRequest(
             maxResults: maxResults, 
@@ -1154,7 +1154,7 @@ public struct SSMContacts: AWSService {
     /// Lists the tags of a contact, escalation plan, rotation, or on-call schedule.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResult {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResult {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1172,7 +1172,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResult {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -1183,7 +1183,7 @@ public struct SSMContacts: AWSService {
     /// Adds a resource policy to the specified contact or escalation plan. The resource policy is used to share the contact or escalation plan using Resource Access Manager (RAM). For more information about cross-account sharing, see Setting up cross-account functionality.
     @Sendable
     @inlinable
-    public func putContactPolicy(_ input: PutContactPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutContactPolicyResult {
+    public func putContactPolicy(_ input: PutContactPolicyRequest, logger: Logger = .current) async throws -> PutContactPolicyResult {
         try await self.client.execute(
             operation: "PutContactPolicy", 
             path: "/", 
@@ -1203,7 +1203,7 @@ public struct SSMContacts: AWSService {
     public func putContactPolicy(
         contactArn: String,
         policy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutContactPolicyResult {
         let input = PutContactPolicyRequest(
             contactArn: contactArn, 
@@ -1215,7 +1215,7 @@ public struct SSMContacts: AWSService {
     /// Sends an activation code to a contact channel. The contact can use this code to activate the contact channel in the console or with the ActivateChannel operation. Incident Manager can't engage a contact channel until it has been activated.
     @Sendable
     @inlinable
-    public func sendActivationCode(_ input: SendActivationCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendActivationCodeResult {
+    public func sendActivationCode(_ input: SendActivationCodeRequest, logger: Logger = .current) async throws -> SendActivationCodeResult {
         try await self.client.execute(
             operation: "SendActivationCode", 
             path: "/", 
@@ -1233,7 +1233,7 @@ public struct SSMContacts: AWSService {
     @inlinable
     public func sendActivationCode(
         contactChannelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendActivationCodeResult {
         let input = SendActivationCodeRequest(
             contactChannelId: contactChannelId
@@ -1244,7 +1244,7 @@ public struct SSMContacts: AWSService {
     /// Starts an engagement to a contact or escalation plan. The engagement engages each contact specified in the incident.
     @Sendable
     @inlinable
-    public func startEngagement(_ input: StartEngagementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartEngagementResult {
+    public func startEngagement(_ input: StartEngagementRequest, logger: Logger = .current) async throws -> StartEngagementResult {
         try await self.client.execute(
             operation: "StartEngagement", 
             path: "/", 
@@ -1276,7 +1276,7 @@ public struct SSMContacts: AWSService {
         publicSubject: String? = nil,
         sender: String,
         subject: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartEngagementResult {
         let input = StartEngagementRequest(
             contactId: contactId, 
@@ -1294,7 +1294,7 @@ public struct SSMContacts: AWSService {
     /// Stops an engagement before it finishes the final stage of the escalation plan or engagement plan. Further contacts aren't engaged.
     @Sendable
     @inlinable
-    public func stopEngagement(_ input: StopEngagementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopEngagementResult {
+    public func stopEngagement(_ input: StopEngagementRequest, logger: Logger = .current) async throws -> StopEngagementResult {
         try await self.client.execute(
             operation: "StopEngagement", 
             path: "/", 
@@ -1314,7 +1314,7 @@ public struct SSMContacts: AWSService {
     public func stopEngagement(
         engagementId: String,
         reason: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopEngagementResult {
         let input = StopEngagementRequest(
             engagementId: engagementId, 
@@ -1326,7 +1326,7 @@ public struct SSMContacts: AWSService {
     /// Tags a contact or escalation plan. You can tag only contacts and escalation plans in the first region of your replication set.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResult {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResult {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1346,7 +1346,7 @@ public struct SSMContacts: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResult {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1358,7 +1358,7 @@ public struct SSMContacts: AWSService {
     /// Removes tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResult {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResult {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1378,7 +1378,7 @@ public struct SSMContacts: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResult {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1390,7 +1390,7 @@ public struct SSMContacts: AWSService {
     /// Updates the contact or escalation plan specified.
     @Sendable
     @inlinable
-    public func updateContact(_ input: UpdateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactResult {
+    public func updateContact(_ input: UpdateContactRequest, logger: Logger = .current) async throws -> UpdateContactResult {
         try await self.client.execute(
             operation: "UpdateContact", 
             path: "/", 
@@ -1412,7 +1412,7 @@ public struct SSMContacts: AWSService {
         contactId: String,
         displayName: String? = nil,
         plan: Plan? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactResult {
         let input = UpdateContactRequest(
             contactId: contactId, 
@@ -1425,7 +1425,7 @@ public struct SSMContacts: AWSService {
     /// Updates a contact's contact channel.
     @Sendable
     @inlinable
-    public func updateContactChannel(_ input: UpdateContactChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactChannelResult {
+    public func updateContactChannel(_ input: UpdateContactChannelRequest, logger: Logger = .current) async throws -> UpdateContactChannelResult {
         try await self.client.execute(
             operation: "UpdateContactChannel", 
             path: "/", 
@@ -1447,7 +1447,7 @@ public struct SSMContacts: AWSService {
         contactChannelId: String,
         deliveryAddress: ContactChannelAddress? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactChannelResult {
         let input = UpdateContactChannelRequest(
             contactChannelId: contactChannelId, 
@@ -1460,7 +1460,7 @@ public struct SSMContacts: AWSService {
     /// Updates the information specified for an on-call rotation.
     @Sendable
     @inlinable
-    public func updateRotation(_ input: UpdateRotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRotationResult {
+    public func updateRotation(_ input: UpdateRotationRequest, logger: Logger = .current) async throws -> UpdateRotationResult {
         try await self.client.execute(
             operation: "UpdateRotation", 
             path: "/", 
@@ -1486,7 +1486,7 @@ public struct SSMContacts: AWSService {
         rotationId: String,
         startTime: Date? = nil,
         timeZoneId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRotationResult {
         let input = UpdateRotationRequest(
             contactIds: contactIds, 
@@ -1520,7 +1520,7 @@ extension SSMContacts {
     @inlinable
     public func listContactChannelsPaginator(
         _ input: ListContactChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactChannelsRequest, ListContactChannelsResult> {
         return .init(
             input: input,
@@ -1540,7 +1540,7 @@ extension SSMContacts {
     public func listContactChannelsPaginator(
         contactId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactChannelsRequest, ListContactChannelsResult> {
         let input = ListContactChannelsRequest(
             contactId: contactId, 
@@ -1557,7 +1557,7 @@ extension SSMContacts {
     @inlinable
     public func listContactsPaginator(
         _ input: ListContactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactsRequest, ListContactsResult> {
         return .init(
             input: input,
@@ -1579,7 +1579,7 @@ extension SSMContacts {
         aliasPrefix: String? = nil,
         maxResults: Int? = nil,
         type: ContactType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactsRequest, ListContactsResult> {
         let input = ListContactsRequest(
             aliasPrefix: aliasPrefix, 
@@ -1597,7 +1597,7 @@ extension SSMContacts {
     @inlinable
     public func listEngagementsPaginator(
         _ input: ListEngagementsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEngagementsRequest, ListEngagementsResult> {
         return .init(
             input: input,
@@ -1619,7 +1619,7 @@ extension SSMContacts {
         incidentId: String? = nil,
         maxResults: Int? = nil,
         timeRangeValue: TimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEngagementsRequest, ListEngagementsResult> {
         let input = ListEngagementsRequest(
             incidentId: incidentId, 
@@ -1637,7 +1637,7 @@ extension SSMContacts {
     @inlinable
     public func listPageReceiptsPaginator(
         _ input: ListPageReceiptsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPageReceiptsRequest, ListPageReceiptsResult> {
         return .init(
             input: input,
@@ -1657,7 +1657,7 @@ extension SSMContacts {
     public func listPageReceiptsPaginator(
         maxResults: Int? = nil,
         pageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPageReceiptsRequest, ListPageReceiptsResult> {
         let input = ListPageReceiptsRequest(
             maxResults: maxResults, 
@@ -1674,7 +1674,7 @@ extension SSMContacts {
     @inlinable
     public func listPageResolutionsPaginator(
         _ input: ListPageResolutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPageResolutionsRequest, ListPageResolutionsResult> {
         return .init(
             input: input,
@@ -1692,7 +1692,7 @@ extension SSMContacts {
     @inlinable
     public func listPageResolutionsPaginator(
         pageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPageResolutionsRequest, ListPageResolutionsResult> {
         let input = ListPageResolutionsRequest(
             pageId: pageId
@@ -1708,7 +1708,7 @@ extension SSMContacts {
     @inlinable
     public func listPagesByContactPaginator(
         _ input: ListPagesByContactRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPagesByContactRequest, ListPagesByContactResult> {
         return .init(
             input: input,
@@ -1728,7 +1728,7 @@ extension SSMContacts {
     public func listPagesByContactPaginator(
         contactId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPagesByContactRequest, ListPagesByContactResult> {
         let input = ListPagesByContactRequest(
             contactId: contactId, 
@@ -1745,7 +1745,7 @@ extension SSMContacts {
     @inlinable
     public func listPagesByEngagementPaginator(
         _ input: ListPagesByEngagementRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPagesByEngagementRequest, ListPagesByEngagementResult> {
         return .init(
             input: input,
@@ -1765,7 +1765,7 @@ extension SSMContacts {
     public func listPagesByEngagementPaginator(
         engagementId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPagesByEngagementRequest, ListPagesByEngagementResult> {
         let input = ListPagesByEngagementRequest(
             engagementId: engagementId, 
@@ -1782,7 +1782,7 @@ extension SSMContacts {
     @inlinable
     public func listPreviewRotationShiftsPaginator(
         _ input: ListPreviewRotationShiftsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPreviewRotationShiftsRequest, ListPreviewRotationShiftsResult> {
         return .init(
             input: input,
@@ -1814,7 +1814,7 @@ extension SSMContacts {
         rotationStartTime: Date? = nil,
         startTime: Date? = nil,
         timeZoneId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPreviewRotationShiftsRequest, ListPreviewRotationShiftsResult> {
         let input = ListPreviewRotationShiftsRequest(
             endTime: endTime, 
@@ -1837,7 +1837,7 @@ extension SSMContacts {
     @inlinable
     public func listRotationOverridesPaginator(
         _ input: ListRotationOverridesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRotationOverridesRequest, ListRotationOverridesResult> {
         return .init(
             input: input,
@@ -1861,7 +1861,7 @@ extension SSMContacts {
         maxResults: Int? = nil,
         rotationId: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRotationOverridesRequest, ListRotationOverridesResult> {
         let input = ListRotationOverridesRequest(
             endTime: endTime, 
@@ -1880,7 +1880,7 @@ extension SSMContacts {
     @inlinable
     public func listRotationShiftsPaginator(
         _ input: ListRotationShiftsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRotationShiftsRequest, ListRotationShiftsResult> {
         return .init(
             input: input,
@@ -1904,7 +1904,7 @@ extension SSMContacts {
         maxResults: Int? = nil,
         rotationId: String,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRotationShiftsRequest, ListRotationShiftsResult> {
         let input = ListRotationShiftsRequest(
             endTime: endTime, 
@@ -1923,7 +1923,7 @@ extension SSMContacts {
     @inlinable
     public func listRotationsPaginator(
         _ input: ListRotationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRotationsRequest, ListRotationsResult> {
         return .init(
             input: input,
@@ -1943,7 +1943,7 @@ extension SSMContacts {
     public func listRotationsPaginator(
         maxResults: Int? = nil,
         rotationNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRotationsRequest, ListRotationsResult> {
         let input = ListRotationsRequest(
             maxResults: maxResults, 

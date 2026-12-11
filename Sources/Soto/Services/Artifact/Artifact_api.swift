@@ -120,7 +120,7 @@ public struct Artifact: AWSService {
     /// Create a new compliance inquiry.
     @Sendable
     @inlinable
-    public func createComplianceInquiry(_ input: CreateComplianceInquiryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComplianceInquiryResponse {
+    public func createComplianceInquiry(_ input: CreateComplianceInquiryRequest, logger: Logger = .current) async throws -> CreateComplianceInquiryResponse {
         try await self.client.execute(
             operation: "CreateComplianceInquiry", 
             path: "/v1/compliance-inquiry/create", 
@@ -146,7 +146,7 @@ public struct Artifact: AWSService {
         name: String,
         supportMode: InquirySupportMode? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComplianceInquiryResponse {
         let input = CreateComplianceInquiryRequest(
             clientToken: clientToken, 
@@ -161,7 +161,7 @@ public struct Artifact: AWSService {
     /// Export a compliance inquiry report.
     @Sendable
     @inlinable
-    public func exportComplianceInquiry(_ input: ExportComplianceInquiryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportComplianceInquiryResponse {
+    public func exportComplianceInquiry(_ input: ExportComplianceInquiryRequest, logger: Logger = .current) async throws -> ExportComplianceInquiryResponse {
         try await self.client.execute(
             operation: "ExportComplianceInquiry", 
             path: "/v1/compliance-inquiry/export", 
@@ -183,7 +183,7 @@ public struct Artifact: AWSService {
         complianceInquiryId: String,
         includeCitations: Bool? = nil,
         queryIdentifiers: [Int]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportComplianceInquiryResponse {
         let input = ExportComplianceInquiryRequest(
             complianceInquiryId: complianceInquiryId, 
@@ -196,7 +196,7 @@ public struct Artifact: AWSService {
     /// Get the account settings for Artifact.
     @Sendable
     @inlinable
-    public func getAccountSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSettingsResponse {
+    public func getAccountSettings(logger: Logger = .current) async throws -> GetAccountSettingsResponse {
         try await self.client.execute(
             operation: "GetAccountSettings", 
             path: "/v1/account-settings/get", 
@@ -209,7 +209,7 @@ public struct Artifact: AWSService {
     /// Get the metadata for a single compliance inquiry.
     @Sendable
     @inlinable
-    public func getComplianceInquiryMetadata(_ input: GetComplianceInquiryMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComplianceInquiryMetadataResponse {
+    public func getComplianceInquiryMetadata(_ input: GetComplianceInquiryMetadataRequest, logger: Logger = .current) async throws -> GetComplianceInquiryMetadataResponse {
         try await self.client.execute(
             operation: "GetComplianceInquiryMetadata", 
             path: "/v1/compliance-inquiry/getMetadata", 
@@ -227,7 +227,7 @@ public struct Artifact: AWSService {
     @inlinable
     public func getComplianceInquiryMetadata(
         complianceInquiryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComplianceInquiryMetadataResponse {
         let input = GetComplianceInquiryMetadataRequest(
             complianceInquiryId: complianceInquiryId
@@ -238,7 +238,7 @@ public struct Artifact: AWSService {
     /// Get the content for a single report.
     @Sendable
     @inlinable
-    public func getReport(_ input: GetReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReportResponse {
+    public func getReport(_ input: GetReportRequest, logger: Logger = .current) async throws -> GetReportResponse {
         try await self.client.execute(
             operation: "GetReport", 
             path: "/v1/report/get", 
@@ -260,7 +260,7 @@ public struct Artifact: AWSService {
         reportId: String,
         reportVersion: Int64? = nil,
         termToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReportResponse {
         let input = GetReportRequest(
             reportId: reportId, 
@@ -273,7 +273,7 @@ public struct Artifact: AWSService {
     /// Get the metadata for a single report.
     @Sendable
     @inlinable
-    public func getReportMetadata(_ input: GetReportMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReportMetadataResponse {
+    public func getReportMetadata(_ input: GetReportMetadataRequest, logger: Logger = .current) async throws -> GetReportMetadataResponse {
         try await self.client.execute(
             operation: "GetReportMetadata", 
             path: "/v1/report/getMetadata", 
@@ -293,7 +293,7 @@ public struct Artifact: AWSService {
     public func getReportMetadata(
         reportId: String,
         reportVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReportMetadataResponse {
         let input = GetReportMetadataRequest(
             reportId: reportId, 
@@ -305,7 +305,7 @@ public struct Artifact: AWSService {
     /// Get the Term content associated with a single report.
     @Sendable
     @inlinable
-    public func getTermForReport(_ input: GetTermForReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTermForReportResponse {
+    public func getTermForReport(_ input: GetTermForReportRequest, logger: Logger = .current) async throws -> GetTermForReportResponse {
         try await self.client.execute(
             operation: "GetTermForReport", 
             path: "/v1/report/getTermForReport", 
@@ -325,7 +325,7 @@ public struct Artifact: AWSService {
     public func getTermForReport(
         reportId: String,
         reportVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTermForReportResponse {
         let input = GetTermForReportRequest(
             reportId: reportId, 
@@ -337,7 +337,7 @@ public struct Artifact: AWSService {
     /// List available compliance inquiries.
     @Sendable
     @inlinable
-    public func listComplianceInquiries(_ input: ListComplianceInquiriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComplianceInquiriesResponse {
+    public func listComplianceInquiries(_ input: ListComplianceInquiriesRequest, logger: Logger = .current) async throws -> ListComplianceInquiriesResponse {
         try await self.client.execute(
             operation: "ListComplianceInquiries", 
             path: "/v1/compliance-inquiry/list", 
@@ -357,7 +357,7 @@ public struct Artifact: AWSService {
     public func listComplianceInquiries(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComplianceInquiriesResponse {
         let input = ListComplianceInquiriesRequest(
             maxResults: maxResults, 
@@ -369,7 +369,7 @@ public struct Artifact: AWSService {
     /// List queries within a compliance inquiry.
     @Sendable
     @inlinable
-    public func listComplianceInquiryQueries(_ input: ListComplianceInquiryQueriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComplianceInquiryQueriesResponse {
+    public func listComplianceInquiryQueries(_ input: ListComplianceInquiryQueriesRequest, logger: Logger = .current) async throws -> ListComplianceInquiryQueriesResponse {
         try await self.client.execute(
             operation: "ListComplianceInquiryQueries", 
             path: "/v1/compliance-inquiry/listQueries", 
@@ -391,7 +391,7 @@ public struct Artifact: AWSService {
         complianceInquiryId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComplianceInquiryQueriesResponse {
         let input = ListComplianceInquiryQueriesRequest(
             complianceInquiryId: complianceInquiryId, 
@@ -404,7 +404,7 @@ public struct Artifact: AWSService {
     /// List active customer-agreements applicable to calling identity.
     @Sendable
     @inlinable
-    public func listCustomerAgreements(_ input: ListCustomerAgreementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomerAgreementsResponse {
+    public func listCustomerAgreements(_ input: ListCustomerAgreementsRequest, logger: Logger = .current) async throws -> ListCustomerAgreementsResponse {
         try await self.client.execute(
             operation: "ListCustomerAgreements", 
             path: "/v1/customer-agreement/list", 
@@ -424,7 +424,7 @@ public struct Artifact: AWSService {
     public func listCustomerAgreements(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomerAgreementsResponse {
         let input = ListCustomerAgreementsRequest(
             maxResults: maxResults, 
@@ -436,7 +436,7 @@ public struct Artifact: AWSService {
     /// List available report versions for a given report.
     @Sendable
     @inlinable
-    public func listReportVersions(_ input: ListReportVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReportVersionsResponse {
+    public func listReportVersions(_ input: ListReportVersionsRequest, logger: Logger = .current) async throws -> ListReportVersionsResponse {
         try await self.client.execute(
             operation: "ListReportVersions", 
             path: "/v1/report/listVersions", 
@@ -458,7 +458,7 @@ public struct Artifact: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReportVersionsResponse {
         let input = ListReportVersionsRequest(
             maxResults: maxResults, 
@@ -471,7 +471,7 @@ public struct Artifact: AWSService {
     /// List available reports.
     @Sendable
     @inlinable
-    public func listReports(_ input: ListReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReportsResponse {
+    public func listReports(_ input: ListReportsRequest, logger: Logger = .current) async throws -> ListReportsResponse {
         try await self.client.execute(
             operation: "ListReports", 
             path: "/v1/report/list", 
@@ -491,7 +491,7 @@ public struct Artifact: AWSService {
     public func listReports(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReportsResponse {
         let input = ListReportsRequest(
             maxResults: maxResults, 
@@ -503,7 +503,7 @@ public struct Artifact: AWSService {
     /// List tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -521,7 +521,7 @@ public struct Artifact: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -532,7 +532,7 @@ public struct Artifact: AWSService {
     /// Put the account settings for Artifact.
     @Sendable
     @inlinable
-    public func putAccountSettings(_ input: PutAccountSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountSettingsResponse {
+    public func putAccountSettings(_ input: PutAccountSettingsRequest, logger: Logger = .current) async throws -> PutAccountSettingsResponse {
         try await self.client.execute(
             operation: "PutAccountSettings", 
             path: "/v1/account-settings/put", 
@@ -550,7 +550,7 @@ public struct Artifact: AWSService {
     @inlinable
     public func putAccountSettings(
         notificationSubscriptionStatus: NotificationSubscriptionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountSettingsResponse {
         let input = PutAccountSettingsRequest(
             notificationSubscriptionStatus: notificationSubscriptionStatus
@@ -561,7 +561,7 @@ public struct Artifact: AWSService {
     /// Submits feedback on a compliance inquiry response.
     @Sendable
     @inlinable
-    public func putComplianceInquiryFeedback(_ input: PutComplianceInquiryFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutComplianceInquiryFeedbackResponse {
+    public func putComplianceInquiryFeedback(_ input: PutComplianceInquiryFeedbackRequest, logger: Logger = .current) async throws -> PutComplianceInquiryFeedbackResponse {
         try await self.client.execute(
             operation: "PutComplianceInquiryFeedback", 
             path: "/v1/compliance-inquiry/putFeedback", 
@@ -591,7 +591,7 @@ public struct Artifact: AWSService {
         rating: FeedbackRating,
         reasonCodes: [FeedbackReasonCode]? = nil,
         responseRevisionId: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutComplianceInquiryFeedbackResponse {
         let input = PutComplianceInquiryFeedbackRequest(
             clientToken: clientToken, 
@@ -608,7 +608,7 @@ public struct Artifact: AWSService {
     /// Add tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -628,7 +628,7 @@ public struct Artifact: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -640,7 +640,7 @@ public struct Artifact: AWSService {
     /// Remove tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -660,7 +660,7 @@ public struct Artifact: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -691,7 +691,7 @@ extension Artifact {
     @inlinable
     public func listComplianceInquiriesPaginator(
         _ input: ListComplianceInquiriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComplianceInquiriesRequest, ListComplianceInquiriesResponse> {
         return .init(
             input: input,
@@ -709,7 +709,7 @@ extension Artifact {
     @inlinable
     public func listComplianceInquiriesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComplianceInquiriesRequest, ListComplianceInquiriesResponse> {
         let input = ListComplianceInquiriesRequest(
             maxResults: maxResults
@@ -725,7 +725,7 @@ extension Artifact {
     @inlinable
     public func listComplianceInquiryQueriesPaginator(
         _ input: ListComplianceInquiryQueriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComplianceInquiryQueriesRequest, ListComplianceInquiryQueriesResponse> {
         return .init(
             input: input,
@@ -745,7 +745,7 @@ extension Artifact {
     public func listComplianceInquiryQueriesPaginator(
         complianceInquiryId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComplianceInquiryQueriesRequest, ListComplianceInquiryQueriesResponse> {
         let input = ListComplianceInquiryQueriesRequest(
             complianceInquiryId: complianceInquiryId, 
@@ -762,7 +762,7 @@ extension Artifact {
     @inlinable
     public func listCustomerAgreementsPaginator(
         _ input: ListCustomerAgreementsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomerAgreementsRequest, ListCustomerAgreementsResponse> {
         return .init(
             input: input,
@@ -780,7 +780,7 @@ extension Artifact {
     @inlinable
     public func listCustomerAgreementsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomerAgreementsRequest, ListCustomerAgreementsResponse> {
         let input = ListCustomerAgreementsRequest(
             maxResults: maxResults
@@ -796,7 +796,7 @@ extension Artifact {
     @inlinable
     public func listReportVersionsPaginator(
         _ input: ListReportVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReportVersionsRequest, ListReportVersionsResponse> {
         return .init(
             input: input,
@@ -816,7 +816,7 @@ extension Artifact {
     public func listReportVersionsPaginator(
         maxResults: Int? = nil,
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReportVersionsRequest, ListReportVersionsResponse> {
         let input = ListReportVersionsRequest(
             maxResults: maxResults, 
@@ -833,7 +833,7 @@ extension Artifact {
     @inlinable
     public func listReportsPaginator(
         _ input: ListReportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReportsRequest, ListReportsResponse> {
         return .init(
             input: input,
@@ -851,7 +851,7 @@ extension Artifact {
     @inlinable
     public func listReportsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReportsRequest, ListReportsResponse> {
         let input = ListReportsRequest(
             maxResults: maxResults

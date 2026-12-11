@@ -182,7 +182,7 @@ public struct CloudControl: AWSService {
     /// Cancels the specified resource operation request. For more information, see Canceling resource operation requests in the Amazon Web Services Cloud Control API User Guide. Only resource operations requests with a status of PENDING or IN_PROGRESS can be canceled.
     @Sendable
     @inlinable
-    public func cancelResourceRequest(_ input: CancelResourceRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelResourceRequestOutput {
+    public func cancelResourceRequest(_ input: CancelResourceRequestInput, logger: Logger = .current) async throws -> CancelResourceRequestOutput {
         try await self.client.execute(
             operation: "CancelResourceRequest", 
             path: "/", 
@@ -200,7 +200,7 @@ public struct CloudControl: AWSService {
     @inlinable
     public func cancelResourceRequest(
         requestToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelResourceRequestOutput {
         let input = CancelResourceRequestInput(
             requestToken: requestToken
@@ -211,7 +211,7 @@ public struct CloudControl: AWSService {
     /// Creates the specified resource. For more information, see Creating a resource in the Amazon Web Services Cloud Control API User Guide. After you have initiated a resource creation request, you can monitor the progress of your request by calling GetResourceRequestStatus using the RequestToken of the ProgressEvent type returned by CreateResource.
     @Sendable
     @inlinable
-    public func createResource(_ input: CreateResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceOutput {
+    public func createResource(_ input: CreateResourceInput, logger: Logger = .current) async throws -> CreateResourceOutput {
         try await self.client.execute(
             operation: "CreateResource", 
             path: "/", 
@@ -237,7 +237,7 @@ public struct CloudControl: AWSService {
         roleArn: String? = nil,
         typeName: String,
         typeVersionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceOutput {
         let input = CreateResourceInput(
             clientToken: clientToken, 
@@ -252,7 +252,7 @@ public struct CloudControl: AWSService {
     /// Deletes the specified resource. For details, see Deleting a resource in the Amazon Web Services Cloud Control API User Guide. After you have initiated a resource deletion request, you can monitor the progress of your request by calling GetResourceRequestStatus using the RequestToken of the ProgressEvent returned by DeleteResource.
     @Sendable
     @inlinable
-    public func deleteResource(_ input: DeleteResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceOutput {
+    public func deleteResource(_ input: DeleteResourceInput, logger: Logger = .current) async throws -> DeleteResourceOutput {
         try await self.client.execute(
             operation: "DeleteResource", 
             path: "/", 
@@ -278,7 +278,7 @@ public struct CloudControl: AWSService {
         roleArn: String? = nil,
         typeName: String,
         typeVersionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourceOutput {
         let input = DeleteResourceInput(
             clientToken: clientToken, 
@@ -293,7 +293,7 @@ public struct CloudControl: AWSService {
     /// Returns information about the current state of the specified resource. For details, see Reading a resource's current state. You can use this action to return information about an existing resource in your account and Amazon Web Services Region, whether those resources were provisioned using Cloud Control API.
     @Sendable
     @inlinable
-    public func getResource(_ input: GetResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceOutput {
+    public func getResource(_ input: GetResourceInput, logger: Logger = .current) async throws -> GetResourceOutput {
         try await self.client.execute(
             operation: "GetResource", 
             path: "/", 
@@ -317,7 +317,7 @@ public struct CloudControl: AWSService {
         roleArn: String? = nil,
         typeName: String,
         typeVersionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceOutput {
         let input = GetResourceInput(
             identifier: identifier, 
@@ -331,7 +331,7 @@ public struct CloudControl: AWSService {
     /// Returns the current status of a resource operation request. For more information, see Tracking the progress of resource operation requests in the Amazon Web Services Cloud Control API User Guide.
     @Sendable
     @inlinable
-    public func getResourceRequestStatus(_ input: GetResourceRequestStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceRequestStatusOutput {
+    public func getResourceRequestStatus(_ input: GetResourceRequestStatusInput, logger: Logger = .current) async throws -> GetResourceRequestStatusOutput {
         try await self.client.execute(
             operation: "GetResourceRequestStatus", 
             path: "/", 
@@ -349,7 +349,7 @@ public struct CloudControl: AWSService {
     @inlinable
     public func getResourceRequestStatus(
         requestToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceRequestStatusOutput {
         let input = GetResourceRequestStatusInput(
             requestToken: requestToken
@@ -360,7 +360,7 @@ public struct CloudControl: AWSService {
     /// Returns existing resource operation requests. This includes requests of all status types. For more information, see Listing active resource operation requests in the Amazon Web Services Cloud Control API User Guide.  Resource operation requests expire after 7 days.
     @Sendable
     @inlinable
-    public func listResourceRequests(_ input: ListResourceRequestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceRequestsOutput {
+    public func listResourceRequests(_ input: ListResourceRequestsInput, logger: Logger = .current) async throws -> ListResourceRequestsOutput {
         try await self.client.execute(
             operation: "ListResourceRequests", 
             path: "/", 
@@ -382,7 +382,7 @@ public struct CloudControl: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceRequestStatusFilter: ResourceRequestStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceRequestsOutput {
         let input = ListResourceRequestsInput(
             maxResults: maxResults, 
@@ -395,7 +395,7 @@ public struct CloudControl: AWSService {
     /// Returns information about the specified resources. For more information, see Discovering resources in the Amazon Web Services Cloud Control API User Guide. You can use this action to return information about existing resources in your account and Amazon Web Services Region, whether those resources were provisioned using Cloud Control API.
     @Sendable
     @inlinable
-    public func listResources(_ input: ListResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesOutput {
+    public func listResources(_ input: ListResourcesInput, logger: Logger = .current) async throws -> ListResourcesOutput {
         try await self.client.execute(
             operation: "ListResources", 
             path: "/", 
@@ -423,7 +423,7 @@ public struct CloudControl: AWSService {
         roleArn: String? = nil,
         typeName: String,
         typeVersionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcesOutput {
         let input = ListResourcesInput(
             maxResults: maxResults, 
@@ -439,7 +439,7 @@ public struct CloudControl: AWSService {
     /// Updates the specified property values in the resource. You specify your resource property updates as a list of patch operations contained in a JSON patch document that adheres to the  RFC 6902 - JavaScript Object Notation (JSON) Patch standard. For details on how Cloud Control API performs resource update operations, see Updating a resource in the Amazon Web Services Cloud Control API User Guide. After you have initiated a resource update request, you can monitor the progress of your request by calling GetResourceRequestStatus using the RequestToken of the ProgressEvent returned by UpdateResource. For more information about the properties of a specific resource, refer to the related topic for the resource in the Resource and property types reference in the CloudFormation Users Guide.
     @Sendable
     @inlinable
-    public func updateResource(_ input: UpdateResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceOutput {
+    public func updateResource(_ input: UpdateResourceInput, logger: Logger = .current) async throws -> UpdateResourceOutput {
         try await self.client.execute(
             operation: "UpdateResource", 
             path: "/", 
@@ -467,7 +467,7 @@ public struct CloudControl: AWSService {
         roleArn: String? = nil,
         typeName: String,
         typeVersionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceOutput {
         let input = UpdateResourceInput(
             clientToken: clientToken, 
@@ -502,7 +502,7 @@ extension CloudControl {
     @inlinable
     public func listResourceRequestsPaginator(
         _ input: ListResourceRequestsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceRequestsInput, ListResourceRequestsOutput> {
         return .init(
             input: input,
@@ -522,7 +522,7 @@ extension CloudControl {
     public func listResourceRequestsPaginator(
         maxResults: Int? = nil,
         resourceRequestStatusFilter: ResourceRequestStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceRequestsInput, ListResourceRequestsOutput> {
         let input = ListResourceRequestsInput(
             maxResults: maxResults, 
@@ -539,7 +539,7 @@ extension CloudControl {
     @inlinable
     public func listResourcesPaginator(
         _ input: ListResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcesInput, ListResourcesOutput> {
         return .init(
             input: input,
@@ -565,7 +565,7 @@ extension CloudControl {
         roleArn: String? = nil,
         typeName: String,
         typeVersionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcesInput, ListResourcesOutput> {
         let input = ListResourcesInput(
             maxResults: maxResults, 
@@ -616,7 +616,7 @@ extension CloudControl {
     public func waitUntilResourceRequestSuccess(
         _ input: GetResourceRequestStatusInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetResourceRequestStatusInput, _>(
             acceptors: [
@@ -637,7 +637,7 @@ extension CloudControl {
     @inlinable
     public func waitUntilResourceRequestSuccess(
         requestToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetResourceRequestStatusInput(
             requestToken: requestToken

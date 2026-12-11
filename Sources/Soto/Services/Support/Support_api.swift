@@ -137,7 +137,7 @@ public struct Support: AWSService {
     /// Adds one or more attachments to an attachment set.  An attachment set is a temporary container for attachments that you add to a case or case communication. The set is available for 1 hour after it's created. The expiryTime returned in the response is when the set expires.     You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func addAttachmentsToSet(_ input: AddAttachmentsToSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddAttachmentsToSetResponse {
+    public func addAttachmentsToSet(_ input: AddAttachmentsToSetRequest, logger: Logger = .current) async throws -> AddAttachmentsToSetResponse {
         try await self.client.execute(
             operation: "AddAttachmentsToSet", 
             path: "/", 
@@ -159,7 +159,7 @@ public struct Support: AWSService {
         attachments: [Attachment],
         attachmentSetId: String? = nil,
         dryRun: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddAttachmentsToSetResponse {
         let input = AddAttachmentsToSetRequest(
             attachments: attachments, 
@@ -172,7 +172,7 @@ public struct Support: AWSService {
     /// Adds additional customer communication to a Amazon Web Services Support case. Use the caseId parameter to identify the case to which to add communication. To list a set of email addresses to copy on the communication, use the ccEmailAddresses parameter. The communicationBody value contains the text of the communication. To attach files larger than 5 MB to the communication, use the uploadIds parameter.  Amazon Web Services Support automatically redacts sensitive information from support cases to protect your data. The following information is replaced with [REDACTED_BY_Amazon Web Services] and is not stored:   Amazon Web Services secret keys - The complete key is replaced. Example: [REDACTED_BY_Amazon Web Services]    Private keys - The complete key is replaced. Example: [REDACTED_BY_Amazon Web Services]    Credit card numbers - The number is redacted, but the last 4 digits remain. Example: [REDACTED_BY_Amazon Web Services]-7016    This sensitive information is never required by Amazon Web Services Support.     You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func addCommunicationToCase(_ input: AddCommunicationToCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddCommunicationToCaseResponse {
+    public func addCommunicationToCase(_ input: AddCommunicationToCaseRequest, logger: Logger = .current) async throws -> AddCommunicationToCaseResponse {
         try await self.client.execute(
             operation: "AddCommunicationToCase", 
             path: "/", 
@@ -200,7 +200,7 @@ public struct Support: AWSService {
         communicationBody: String,
         dryRun: Bool? = nil,
         uploadIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddCommunicationToCaseResponse {
         let input = AddCommunicationToCaseRequest(
             attachmentSetId: attachmentSetId, 
@@ -216,7 +216,7 @@ public struct Support: AWSService {
     /// Completes an attachment upload that was started with GetAttachmentUploadLinks. After you upload a part of the file to its presigned Amazon S3 URL, call CompleteAttachmentUpload with the partIndex and eTag of that part. You can include one part per call, or multiple parts in a single call. After CompleteAttachmentUpload has been called for every part of the file, the service processes the upload asynchronously. The attachment-ready status might not be reflected immediately. Use DescribeAttachmentUploadStatus to poll for the uploadStatus to become attachment-ready before passing the uploadId to CreateCase or AddCommunicationToCase.
     @Sendable
     @inlinable
-    public func completeAttachmentUpload(_ input: CompleteAttachmentUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteAttachmentUploadResponse {
+    public func completeAttachmentUpload(_ input: CompleteAttachmentUploadRequest, logger: Logger = .current) async throws -> CompleteAttachmentUploadResponse {
         try await self.client.execute(
             operation: "CompleteAttachmentUpload", 
             path: "/", 
@@ -238,7 +238,7 @@ public struct Support: AWSService {
         completedUploads: [CompletedUpload],
         dryRun: Bool? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteAttachmentUploadResponse {
         let input = CompleteAttachmentUploadRequest(
             completedUploads: completedUploads, 
@@ -251,7 +251,7 @@ public struct Support: AWSService {
     /// Creates a case in the Amazon Web Services Support Center. This operation is similar to how you create a case in the Amazon Web Services Support Center Create Case page. The Amazon Web Services Support API doesn't support requesting service limit increases. You can submit a service limit increase in the following ways:    Submit a request from the Amazon Web Services Support Center Create Case page.   Use the Service Quotas RequestServiceQuotaIncrease operation.    Amazon Web Services Support automatically redacts sensitive information from support cases to protect your data. The following information is replaced with [REDACTED_BY_Amazon Web Services] and is not stored:   Amazon Web Services secret keys - The complete key is replaced. Example: [REDACTED_BY_Amazon Web Services]    Private keys - The complete key is replaced. Example: [REDACTED_BY_Amazon Web Services]    Credit card numbers - The number is redacted, but the last 4 digits remain. Example: [REDACTED_BY_Amazon Web Services]-7016    This sensitive information is never required by Amazon Web Services Support.  A successful CreateCase request returns a Amazon Web Services Support case number. You can use the DescribeCases operation and specify the case number to get existing Amazon Web Services Support cases. After you create a case, use the AddCommunicationToCase operation to add additional communication or attachments to an existing case. The caseId is separate from the displayId that appears in the Amazon Web Services Support Center. Use the DescribeCases operation to get the displayId.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func createCase(_ input: CreateCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCaseResponse {
+    public func createCase(_ input: CreateCaseRequest, logger: Logger = .current) async throws -> CreateCaseResponse {
         try await self.client.execute(
             operation: "CreateCase", 
             path: "/", 
@@ -289,7 +289,7 @@ public struct Support: AWSService {
         severityCode: String? = nil,
         subject: String,
         uploadIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCaseResponse {
         let input = CreateCaseRequest(
             attachmentSetId: attachmentSetId, 
@@ -310,7 +310,7 @@ public struct Support: AWSService {
     /// Returns the attachment that has the specified ID. Attachments can include screenshots, error logs, or other files that describe your issue. Attachment IDs are generated by the case management system when you add an attachment to a case or case communication. Attachment IDs are returned in the AttachmentDetails objects that are returned by the DescribeCommunications operation.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.      DescribeAttachment can't return attachments larger than 5 MB. If the specified attachmentId refers to an attachment larger than 5 MB, the request fails with InvalidParameterValueException. To download an attachment of any size, including attachments larger than 5 MB, use GetAttachmentDownloadLink. GetAttachmentDownloadLink returns an Amazon S3 presigned URL that you can use to download the attachment directly.
     @Sendable
     @inlinable
-    public func describeAttachment(_ input: DescribeAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAttachmentResponse {
+    public func describeAttachment(_ input: DescribeAttachmentRequest, logger: Logger = .current) async throws -> DescribeAttachmentResponse {
         try await self.client.execute(
             operation: "DescribeAttachment", 
             path: "/", 
@@ -330,7 +330,7 @@ public struct Support: AWSService {
     public func describeAttachment(
         attachmentId: String,
         dryRun: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAttachmentResponse {
         let input = DescribeAttachmentRequest(
             attachmentId: attachmentId, 
@@ -342,7 +342,7 @@ public struct Support: AWSService {
     /// Returns the current status, file name, and progress of a multipart attachment upload that was started with GetAttachmentUploadLinks. Use this operation to track where an upload is in the workflow. While parts are still being uploaded and reported through CompleteAttachmentUpload, the uploadStatus is attachment-not-ready and uploadProgress reports the total number of parts and how many have been completed so far. After every part has been reported and the service finishes processing the upload asynchronously, the uploadStatus becomes attachment-ready and the uploadId can be attached to a case through CreateCase or AddCommunicationToCase.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func describeAttachmentUploadStatus(_ input: DescribeAttachmentUploadStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAttachmentUploadStatusResponse {
+    public func describeAttachmentUploadStatus(_ input: DescribeAttachmentUploadStatusRequest, logger: Logger = .current) async throws -> DescribeAttachmentUploadStatusResponse {
         try await self.client.execute(
             operation: "DescribeAttachmentUploadStatus", 
             path: "/", 
@@ -362,7 +362,7 @@ public struct Support: AWSService {
     public func describeAttachmentUploadStatus(
         dryRun: Bool? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAttachmentUploadStatusResponse {
         let input = DescribeAttachmentUploadStatusRequest(
             dryRun: dryRun, 
@@ -374,7 +374,7 @@ public struct Support: AWSService {
     /// Returns a list of cases that you specify by passing one or more case IDs. You can use the afterTime and beforeTime parameters to filter the cases by date. You can set values for the includeResolvedCases and includeCommunications parameters to specify how much information to return. The response returns the following in JSON format:   One or more CaseDetails data types.   One or more nextToken values, which specify where to paginate the returned records represented by the CaseDetails objects.   Case data is available for 24 months after creation. If a case was created more than 24 months ago, a request might return an error.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.     Each Communication returned by this operation includes attachment information in two fields:    attachmentSet: returns only attachments that are 5 MB or smaller. Attachments larger than 5 MB are not included in this field.    attachments: returns all attachments regardless of size.   Amazon Web Services recommends that you use the attachments field and download each attachment with GetAttachmentDownloadLink, which supports attachments of any size. The attachmentSet field and DescribeAttachment return only attachments that are 5 MB or smaller.
     @Sendable
     @inlinable
-    public func describeCases(_ input: DescribeCasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCasesResponse {
+    public func describeCases(_ input: DescribeCasesRequest, logger: Logger = .current) async throws -> DescribeCasesResponse {
         try await self.client.execute(
             operation: "DescribeCases", 
             path: "/", 
@@ -410,7 +410,7 @@ public struct Support: AWSService {
         language: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCasesResponse {
         let input = DescribeCasesRequest(
             afterTime: afterTime, 
@@ -430,7 +430,7 @@ public struct Support: AWSService {
     /// Returns communications and attachments for one or more support cases. Use the afterTime and beforeTime parameters to filter by date. You can use the caseId parameter to restrict the results to a specific case. Case data is available for 24 months after creation. If a case was created more than 24 months ago, a request for data might cause an error. You can use the maxResults and nextToken parameters to control the pagination of the results. Set maxResults to the number of cases that you want to display on each page, and use nextToken to specify the resumption of pagination.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.     Each Communication returned by this operation includes attachment information in two fields:    attachmentSet: returns only attachments that are 5 MB or smaller. Attachments larger than 5 MB are not included in this field.    attachments: returns all attachments regardless of size.   Amazon Web Services recommends that you use the attachments field and download each attachment with GetAttachmentDownloadLink, which supports attachments of any size. The attachmentSet field and DescribeAttachment return only attachments that are 5 MB or smaller.
     @Sendable
     @inlinable
-    public func describeCommunications(_ input: DescribeCommunicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCommunicationsResponse {
+    public func describeCommunications(_ input: DescribeCommunicationsRequest, logger: Logger = .current) async throws -> DescribeCommunicationsResponse {
         try await self.client.execute(
             operation: "DescribeCommunications", 
             path: "/", 
@@ -458,7 +458,7 @@ public struct Support: AWSService {
         dryRun: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCommunicationsResponse {
         let input = DescribeCommunicationsRequest(
             afterTime: afterTime, 
@@ -474,7 +474,7 @@ public struct Support: AWSService {
     /// Returns a list of CreateCaseOption types along with the  corresponding supported hours and language availability. You can specify the language categoryCode,  issueType and serviceCode used to retrieve the CreateCaseOptions.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func describeCreateCaseOptions(_ input: DescribeCreateCaseOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCreateCaseOptionsResponse {
+    public func describeCreateCaseOptions(_ input: DescribeCreateCaseOptionsRequest, logger: Logger = .current) async throws -> DescribeCreateCaseOptionsResponse {
         try await self.client.execute(
             operation: "DescribeCreateCaseOptions", 
             path: "/", 
@@ -500,7 +500,7 @@ public struct Support: AWSService {
         issueType: String,
         language: String,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCreateCaseOptionsResponse {
         let input = DescribeCreateCaseOptionsRequest(
             categoryCode: categoryCode, 
@@ -515,7 +515,7 @@ public struct Support: AWSService {
     /// Returns the current list of Amazon Web Services services and a list of service categories for each service. You then use service names and categories in your CreateCase requests. Each Amazon Web Services service has its own set of categories. The service codes and category codes correspond to the values that appear in the Service and Category lists on the Amazon Web Services Support Center Create Case page. The values in those fields don't necessarily match the service codes and categories returned by the DescribeServices operation. Always use the service codes and categories that the DescribeServices operation returns, so that you have the most recent set of service and category codes.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func describeServices(_ input: DescribeServicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServicesResponse {
+    public func describeServices(_ input: DescribeServicesRequest, logger: Logger = .current) async throws -> DescribeServicesResponse {
         try await self.client.execute(
             operation: "DescribeServices", 
             path: "/", 
@@ -537,7 +537,7 @@ public struct Support: AWSService {
         dryRun: Bool? = nil,
         language: String? = nil,
         serviceCodeList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServicesResponse {
         let input = DescribeServicesRequest(
             dryRun: dryRun, 
@@ -550,7 +550,7 @@ public struct Support: AWSService {
     /// Returns the list of severity levels that you can assign to a support case. The severity level for a case is also a field in the CaseDetails data type that you include for a CreateCase request.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func describeSeverityLevels(_ input: DescribeSeverityLevelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSeverityLevelsResponse {
+    public func describeSeverityLevels(_ input: DescribeSeverityLevelsRequest, logger: Logger = .current) async throws -> DescribeSeverityLevelsResponse {
         try await self.client.execute(
             operation: "DescribeSeverityLevels", 
             path: "/", 
@@ -570,7 +570,7 @@ public struct Support: AWSService {
     public func describeSeverityLevels(
         dryRun: Bool? = nil,
         language: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSeverityLevelsResponse {
         let input = DescribeSeverityLevelsRequest(
             dryRun: dryRun, 
@@ -582,7 +582,7 @@ public struct Support: AWSService {
     /// Returns a list of supported languages for a specified categoryCode,  issueType and serviceCode. The returned supported languages will  include a ISO 639-1 code for the language, and the language display name.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func describeSupportedLanguages(_ input: DescribeSupportedLanguagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSupportedLanguagesResponse {
+    public func describeSupportedLanguages(_ input: DescribeSupportedLanguagesRequest, logger: Logger = .current) async throws -> DescribeSupportedLanguagesResponse {
         try await self.client.execute(
             operation: "DescribeSupportedLanguages", 
             path: "/", 
@@ -606,7 +606,7 @@ public struct Support: AWSService {
         dryRun: Bool? = nil,
         issueType: String,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSupportedLanguagesResponse {
         let input = DescribeSupportedLanguagesRequest(
             categoryCode: categoryCode, 
@@ -623,7 +623,7 @@ public struct Support: AWSService {
     /// API in the Amazon Web Services Support User Guide.
     @Sendable
     @inlinable
-    public func describeTrustedAdvisorCheckRefreshStatuses(_ input: DescribeTrustedAdvisorCheckRefreshStatusesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrustedAdvisorCheckRefreshStatusesResponse {
+    public func describeTrustedAdvisorCheckRefreshStatuses(_ input: DescribeTrustedAdvisorCheckRefreshStatusesRequest, logger: Logger = .current) async throws -> DescribeTrustedAdvisorCheckRefreshStatusesResponse {
         try await self.client.execute(
             operation: "DescribeTrustedAdvisorCheckRefreshStatuses", 
             path: "/", 
@@ -644,7 +644,7 @@ public struct Support: AWSService {
     @inlinable
     public func describeTrustedAdvisorCheckRefreshStatuses(
         checkIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrustedAdvisorCheckRefreshStatusesResponse {
         let input = DescribeTrustedAdvisorCheckRefreshStatusesRequest(
             checkIds: checkIds
@@ -658,7 +658,7 @@ public struct Support: AWSService {
     /// API in the Amazon Web Services Support User Guide.
     @Sendable
     @inlinable
-    public func describeTrustedAdvisorCheckResult(_ input: DescribeTrustedAdvisorCheckResultRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrustedAdvisorCheckResultResponse {
+    public func describeTrustedAdvisorCheckResult(_ input: DescribeTrustedAdvisorCheckResultRequest, logger: Logger = .current) async throws -> DescribeTrustedAdvisorCheckResultResponse {
         try await self.client.execute(
             operation: "DescribeTrustedAdvisorCheckResult", 
             path: "/", 
@@ -681,7 +681,7 @@ public struct Support: AWSService {
     public func describeTrustedAdvisorCheckResult(
         checkId: String,
         language: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrustedAdvisorCheckResultResponse {
         let input = DescribeTrustedAdvisorCheckResultRequest(
             checkId: checkId, 
@@ -696,7 +696,7 @@ public struct Support: AWSService {
     /// API in the Amazon Web Services Support User Guide.  Understanding the Trusted Advisor Resources processed value  The Resources processed value, resourcesProcessed, usually shows both flagged resources (those with warnings or errors) and resources in good standing (ok status resources). However, some checks report flagged resources only. To understand what a specific check reports, review the detailed check information in the Trusted Advisor check reference. If you see a Green criterion listed in the Alert criteria, then the check reports all resources. If there's no Green criterion listed in the Alert criteria, then the check reports only flagged resources. For example, the Amazon EC2 Reserved Instance optimization check (cX3c2R1chu) doesn't list a Green criterion in the Alert criteria. So, this check only reports flagged resources.
     @Sendable
     @inlinable
-    public func describeTrustedAdvisorCheckSummaries(_ input: DescribeTrustedAdvisorCheckSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrustedAdvisorCheckSummariesResponse {
+    public func describeTrustedAdvisorCheckSummaries(_ input: DescribeTrustedAdvisorCheckSummariesRequest, logger: Logger = .current) async throws -> DescribeTrustedAdvisorCheckSummariesResponse {
         try await self.client.execute(
             operation: "DescribeTrustedAdvisorCheckSummaries", 
             path: "/", 
@@ -717,7 +717,7 @@ public struct Support: AWSService {
     @inlinable
     public func describeTrustedAdvisorCheckSummaries(
         checkIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrustedAdvisorCheckSummariesResponse {
         let input = DescribeTrustedAdvisorCheckSummariesRequest(
             checkIds: checkIds
@@ -731,7 +731,7 @@ public struct Support: AWSService {
     /// API in the Amazon Web Services Support User Guide.
     @Sendable
     @inlinable
-    public func describeTrustedAdvisorChecks(_ input: DescribeTrustedAdvisorChecksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrustedAdvisorChecksResponse {
+    public func describeTrustedAdvisorChecks(_ input: DescribeTrustedAdvisorChecksRequest, logger: Logger = .current) async throws -> DescribeTrustedAdvisorChecksResponse {
         try await self.client.execute(
             operation: "DescribeTrustedAdvisorChecks", 
             path: "/", 
@@ -752,7 +752,7 @@ public struct Support: AWSService {
     @inlinable
     public func describeTrustedAdvisorChecks(
         language: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrustedAdvisorChecksResponse {
         let input = DescribeTrustedAdvisorChecksRequest(
             language: language
@@ -763,7 +763,7 @@ public struct Support: AWSService {
     /// Returns a presigned download URL for an attachment that is associated with a case communication. The download link works for an attachment of any size, including attachments added through AddAttachmentsToSet and attachments uploaded through GetAttachmentUploadLinks. The download URL is time-limited and expires at the date and time indicated in the downloadUrl response field. Download the attachment from the URL before it expires.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func getAttachmentDownloadLink(_ input: GetAttachmentDownloadLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAttachmentDownloadLinkResponse {
+    public func getAttachmentDownloadLink(_ input: GetAttachmentDownloadLinkRequest, logger: Logger = .current) async throws -> GetAttachmentDownloadLinkResponse {
         try await self.client.execute(
             operation: "GetAttachmentDownloadLink", 
             path: "/", 
@@ -783,7 +783,7 @@ public struct Support: AWSService {
     public func getAttachmentDownloadLink(
         attachmentId: String,
         dryRun: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAttachmentDownloadLinkResponse {
         let input = GetAttachmentDownloadLinkRequest(
             attachmentId: attachmentId, 
@@ -795,7 +795,7 @@ public struct Support: AWSService {
     /// Returns one or more presigned upload URLs for uploading a large file attachment to a support case by using a multipart upload workflow. The maximum file size that you can upload with this workflow is 150 MB, and parts can be up to 100 MB each. Initiate a new upload by providing fileName and fileSizeBytes; the response returns a unique uploadId, the part size, the total number of parts, and a list of presigned upload URLs for the requested range of parts. A maximum of 10 upload URLs are returned per call. To retrieve more upload URLs for an upload that's already in progress, call GetAttachmentUploadLinks again with the existing uploadId and a new uploadRange. Upload each part to its presigned URL by using HTTP PUT and capture the ETag from the response. After you upload all parts, call CompleteAttachmentUpload with the uploadId and the list of part indexes and ETags to finalize the upload. You can then attach the upload to a case by passing the uploadId in the uploadIds parameter of CreateCase or AddCommunicationToCase. To monitor progress before completion, call DescribeAttachmentUploadStatus.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func getAttachmentUploadLinks(_ input: GetAttachmentUploadLinksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAttachmentUploadLinksResponse {
+    public func getAttachmentUploadLinks(_ input: GetAttachmentUploadLinksRequest, logger: Logger = .current) async throws -> GetAttachmentUploadLinksResponse {
         try await self.client.execute(
             operation: "GetAttachmentUploadLinks", 
             path: "/", 
@@ -821,7 +821,7 @@ public struct Support: AWSService {
         fileSizeBytes: Int64? = nil,
         uploadId: String? = nil,
         uploadRange: UploadRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAttachmentUploadLinksResponse {
         let input = GetAttachmentUploadLinksRequest(
             dryRun: dryRun, 
@@ -839,7 +839,7 @@ public struct Support: AWSService {
     /// API in the Amazon Web Services Support User Guide.
     @Sendable
     @inlinable
-    public func refreshTrustedAdvisorCheck(_ input: RefreshTrustedAdvisorCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RefreshTrustedAdvisorCheckResponse {
+    public func refreshTrustedAdvisorCheck(_ input: RefreshTrustedAdvisorCheckRequest, logger: Logger = .current) async throws -> RefreshTrustedAdvisorCheckResponse {
         try await self.client.execute(
             operation: "RefreshTrustedAdvisorCheck", 
             path: "/", 
@@ -860,7 +860,7 @@ public struct Support: AWSService {
     @inlinable
     public func refreshTrustedAdvisorCheck(
         checkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RefreshTrustedAdvisorCheckResponse {
         let input = RefreshTrustedAdvisorCheckRequest(
             checkId: checkId
@@ -871,7 +871,7 @@ public struct Support: AWSService {
     /// Resolves a support case. This operation takes a caseId and returns the initial and final state of the case.    You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.   If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the SubscriptionRequiredException error message appears. For information about changing your support plan, see Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func resolveCase(_ input: ResolveCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResolveCaseResponse {
+    public func resolveCase(_ input: ResolveCaseRequest, logger: Logger = .current) async throws -> ResolveCaseResponse {
         try await self.client.execute(
             operation: "ResolveCase", 
             path: "/", 
@@ -891,7 +891,7 @@ public struct Support: AWSService {
     public func resolveCase(
         caseId: String? = nil,
         dryRun: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResolveCaseResponse {
         let input = ResolveCaseRequest(
             caseId: caseId, 
@@ -922,7 +922,7 @@ extension Support {
     @inlinable
     public func describeCasesPaginator(
         _ input: DescribeCasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCasesRequest, DescribeCasesResponse> {
         return .init(
             input: input,
@@ -956,7 +956,7 @@ extension Support {
         includeResolvedCases: Bool? = nil,
         language: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCasesRequest, DescribeCasesResponse> {
         let input = DescribeCasesRequest(
             afterTime: afterTime, 
@@ -980,7 +980,7 @@ extension Support {
     @inlinable
     public func describeCommunicationsPaginator(
         _ input: DescribeCommunicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCommunicationsRequest, DescribeCommunicationsResponse> {
         return .init(
             input: input,
@@ -1006,7 +1006,7 @@ extension Support {
         caseId: String,
         dryRun: Bool? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCommunicationsRequest, DescribeCommunicationsResponse> {
         let input = DescribeCommunicationsRequest(
             afterTime: afterTime, 

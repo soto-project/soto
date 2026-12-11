@@ -158,7 +158,7 @@ public struct Translate: AWSService {
     /// Creates a parallel data resource in Amazon Translate by importing an input file from Amazon S3. Parallel data files contain examples that show how you want segments of text to be translated. By adding parallel data, you can influence the style, tone, and word choice in your translation output.
     @Sendable
     @inlinable
-    public func createParallelData(_ input: CreateParallelDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateParallelDataResponse {
+    public func createParallelData(_ input: CreateParallelDataRequest, logger: Logger = .current) async throws -> CreateParallelDataResponse {
         try await self.client.execute(
             operation: "CreateParallelData", 
             path: "/", 
@@ -186,7 +186,7 @@ public struct Translate: AWSService {
         name: String,
         parallelDataConfig: ParallelDataConfig,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateParallelDataResponse {
         let input = CreateParallelDataRequest(
             clientToken: clientToken, 
@@ -202,7 +202,7 @@ public struct Translate: AWSService {
     /// Deletes a parallel data resource in Amazon Translate.
     @Sendable
     @inlinable
-    public func deleteParallelData(_ input: DeleteParallelDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteParallelDataResponse {
+    public func deleteParallelData(_ input: DeleteParallelDataRequest, logger: Logger = .current) async throws -> DeleteParallelDataResponse {
         try await self.client.execute(
             operation: "DeleteParallelData", 
             path: "/", 
@@ -220,7 +220,7 @@ public struct Translate: AWSService {
     @inlinable
     public func deleteParallelData(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteParallelDataResponse {
         let input = DeleteParallelDataRequest(
             name: name
@@ -231,7 +231,7 @@ public struct Translate: AWSService {
     /// A synchronous action that deletes a custom terminology.
     @Sendable
     @inlinable
-    public func deleteTerminology(_ input: DeleteTerminologyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTerminology(_ input: DeleteTerminologyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTerminology", 
             path: "/", 
@@ -249,7 +249,7 @@ public struct Translate: AWSService {
     @inlinable
     public func deleteTerminology(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTerminologyRequest(
             name: name
@@ -260,7 +260,7 @@ public struct Translate: AWSService {
     /// Gets the properties associated with an asynchronous batch translation job including name, ID, status, source and target languages, input/output S3 buckets, and so on.
     @Sendable
     @inlinable
-    public func describeTextTranslationJob(_ input: DescribeTextTranslationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTextTranslationJobResponse {
+    public func describeTextTranslationJob(_ input: DescribeTextTranslationJobRequest, logger: Logger = .current) async throws -> DescribeTextTranslationJobResponse {
         try await self.client.execute(
             operation: "DescribeTextTranslationJob", 
             path: "/", 
@@ -278,7 +278,7 @@ public struct Translate: AWSService {
     @inlinable
     public func describeTextTranslationJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTextTranslationJobResponse {
         let input = DescribeTextTranslationJobRequest(
             jobId: jobId
@@ -289,7 +289,7 @@ public struct Translate: AWSService {
     /// Provides information about a parallel data resource.
     @Sendable
     @inlinable
-    public func getParallelData(_ input: GetParallelDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetParallelDataResponse {
+    public func getParallelData(_ input: GetParallelDataRequest, logger: Logger = .current) async throws -> GetParallelDataResponse {
         try await self.client.execute(
             operation: "GetParallelData", 
             path: "/", 
@@ -307,7 +307,7 @@ public struct Translate: AWSService {
     @inlinable
     public func getParallelData(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetParallelDataResponse {
         let input = GetParallelDataRequest(
             name: name
@@ -318,7 +318,7 @@ public struct Translate: AWSService {
     /// Retrieves a custom terminology.
     @Sendable
     @inlinable
-    public func getTerminology(_ input: GetTerminologyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTerminologyResponse {
+    public func getTerminology(_ input: GetTerminologyRequest, logger: Logger = .current) async throws -> GetTerminologyResponse {
         try await self.client.execute(
             operation: "GetTerminology", 
             path: "/", 
@@ -338,7 +338,7 @@ public struct Translate: AWSService {
     public func getTerminology(
         name: String,
         terminologyDataFormat: TerminologyDataFormat? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTerminologyResponse {
         let input = GetTerminologyRequest(
             name: name, 
@@ -350,7 +350,7 @@ public struct Translate: AWSService {
     /// Creates or updates a custom terminology, depending on whether one already exists for the given terminology name. Importing a terminology with the same name as an existing one will merge the terminologies based on the chosen merge strategy. The only supported merge strategy is OVERWRITE, where the imported terminology overwrites the existing terminology of the same name. If you import a terminology that overwrites an existing one, the new terminology takes up to 10 minutes to fully propagate. After that, translations have access to the new terminology.
     @Sendable
     @inlinable
-    public func importTerminology(_ input: ImportTerminologyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportTerminologyResponse {
+    public func importTerminology(_ input: ImportTerminologyRequest, logger: Logger = .current) async throws -> ImportTerminologyResponse {
         try await self.client.execute(
             operation: "ImportTerminology", 
             path: "/", 
@@ -378,7 +378,7 @@ public struct Translate: AWSService {
         name: String,
         tags: [Tag]? = nil,
         terminologyData: TerminologyData,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportTerminologyResponse {
         let input = ImportTerminologyRequest(
             description: description, 
@@ -394,7 +394,7 @@ public struct Translate: AWSService {
     /// Provides a list of languages (RFC-5646 codes and names) that Amazon Translate supports.
     @Sendable
     @inlinable
-    public func listLanguages(_ input: ListLanguagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLanguagesResponse {
+    public func listLanguages(_ input: ListLanguagesRequest, logger: Logger = .current) async throws -> ListLanguagesResponse {
         try await self.client.execute(
             operation: "ListLanguages", 
             path: "/", 
@@ -416,7 +416,7 @@ public struct Translate: AWSService {
         displayLanguageCode: DisplayLanguageCode? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLanguagesResponse {
         let input = ListLanguagesRequest(
             displayLanguageCode: displayLanguageCode, 
@@ -429,7 +429,7 @@ public struct Translate: AWSService {
     /// Provides a list of your parallel data resources in Amazon Translate.
     @Sendable
     @inlinable
-    public func listParallelData(_ input: ListParallelDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListParallelDataResponse {
+    public func listParallelData(_ input: ListParallelDataRequest, logger: Logger = .current) async throws -> ListParallelDataResponse {
         try await self.client.execute(
             operation: "ListParallelData", 
             path: "/", 
@@ -449,7 +449,7 @@ public struct Translate: AWSService {
     public func listParallelData(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListParallelDataResponse {
         let input = ListParallelDataRequest(
             maxResults: maxResults, 
@@ -461,7 +461,7 @@ public struct Translate: AWSService {
     /// Lists all tags associated with a given Amazon Translate resource. For more information, see  Tagging your resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -479,7 +479,7 @@ public struct Translate: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -490,7 +490,7 @@ public struct Translate: AWSService {
     /// Provides a list of custom terminologies associated with your account.
     @Sendable
     @inlinable
-    public func listTerminologies(_ input: ListTerminologiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTerminologiesResponse {
+    public func listTerminologies(_ input: ListTerminologiesRequest, logger: Logger = .current) async throws -> ListTerminologiesResponse {
         try await self.client.execute(
             operation: "ListTerminologies", 
             path: "/", 
@@ -510,7 +510,7 @@ public struct Translate: AWSService {
     public func listTerminologies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTerminologiesResponse {
         let input = ListTerminologiesRequest(
             maxResults: maxResults, 
@@ -522,7 +522,7 @@ public struct Translate: AWSService {
     /// Gets a list of the batch translation jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listTextTranslationJobs(_ input: ListTextTranslationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTextTranslationJobsResponse {
+    public func listTextTranslationJobs(_ input: ListTextTranslationJobsRequest, logger: Logger = .current) async throws -> ListTextTranslationJobsResponse {
         try await self.client.execute(
             operation: "ListTextTranslationJobs", 
             path: "/", 
@@ -544,7 +544,7 @@ public struct Translate: AWSService {
         filter: TextTranslationJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTextTranslationJobsResponse {
         let input = ListTextTranslationJobsRequest(
             filter: filter, 
@@ -558,7 +558,7 @@ public struct Translate: AWSService {
     ///  Batch translation jobs can be described with the DescribeTextTranslationJob operation, listed with the ListTextTranslationJobs operation, and stopped with the StopTextTranslationJob operation.
     @Sendable
     @inlinable
-    public func startTextTranslationJob(_ input: StartTextTranslationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTextTranslationJobResponse {
+    public func startTextTranslationJob(_ input: StartTextTranslationJobRequest, logger: Logger = .current) async throws -> StartTextTranslationJobResponse {
         try await self.client.execute(
             operation: "StartTextTranslationJob", 
             path: "/", 
@@ -595,7 +595,7 @@ public struct Translate: AWSService {
         sourceLanguageCode: String,
         targetLanguageCodes: [String],
         terminologyNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTextTranslationJobResponse {
         let input = StartTextTranslationJobRequest(
             clientToken: clientToken, 
@@ -615,7 +615,7 @@ public struct Translate: AWSService {
     /// Stops an asynchronous batch translation job that is in progress. If the job's state is IN_PROGRESS, the job will be marked for termination and put into the STOP_REQUESTED state. If the job completes before it can be stopped, it is put into the COMPLETED state. Otherwise, the job is put into the STOPPED state. Asynchronous batch translation jobs are started with the StartTextTranslationJob operation. You can use the DescribeTextTranslationJob or ListTextTranslationJobs operations to get a batch translation job's JobId.
     @Sendable
     @inlinable
-    public func stopTextTranslationJob(_ input: StopTextTranslationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTextTranslationJobResponse {
+    public func stopTextTranslationJob(_ input: StopTextTranslationJobRequest, logger: Logger = .current) async throws -> StopTextTranslationJobResponse {
         try await self.client.execute(
             operation: "StopTextTranslationJob", 
             path: "/", 
@@ -633,7 +633,7 @@ public struct Translate: AWSService {
     @inlinable
     public func stopTextTranslationJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopTextTranslationJobResponse {
         let input = StopTextTranslationJobRequest(
             jobId: jobId
@@ -644,7 +644,7 @@ public struct Translate: AWSService {
     /// Associates a specific tag with a resource. A tag is a key-value pair that adds as a metadata to a resource. For more information, see  Tagging your resources.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -664,7 +664,7 @@ public struct Translate: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -676,7 +676,7 @@ public struct Translate: AWSService {
     /// Translates the input document from the source language to the target language.     This synchronous operation supports text, HTML, or Word documents as the input document.  TranslateDocument supports translations from English to any supported language,  and from any supported language to English. Therefore, specify either the source language code or the target language code as “en” (English).   If you set the Formality parameter, the request will fail if the target language does  not support formality. For a list of target languages that support formality, see Setting formality.
     @Sendable
     @inlinable
-    public func translateDocument(_ input: TranslateDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TranslateDocumentResponse {
+    public func translateDocument(_ input: TranslateDocumentRequest, logger: Logger = .current) async throws -> TranslateDocumentResponse {
         try await self.client.execute(
             operation: "TranslateDocument", 
             path: "/", 
@@ -702,7 +702,7 @@ public struct Translate: AWSService {
         sourceLanguageCode: String,
         targetLanguageCode: String,
         terminologyNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TranslateDocumentResponse {
         let input = TranslateDocumentRequest(
             document: document, 
@@ -717,7 +717,7 @@ public struct Translate: AWSService {
     /// Translates input text from the source language to the target language. For a list of available languages and language codes, see Supported languages.
     @Sendable
     @inlinable
-    public func translateText(_ input: TranslateTextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TranslateTextResponse {
+    public func translateText(_ input: TranslateTextRequest, logger: Logger = .current) async throws -> TranslateTextResponse {
         try await self.client.execute(
             operation: "TranslateText", 
             path: "/", 
@@ -743,7 +743,7 @@ public struct Translate: AWSService {
         targetLanguageCode: String,
         terminologyNames: [String]? = nil,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TranslateTextResponse {
         let input = TranslateTextRequest(
             settings: settings, 
@@ -758,7 +758,7 @@ public struct Translate: AWSService {
     /// Removes a specific tag associated with an Amazon Translate resource. For more information, see  Tagging your resources.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -778,7 +778,7 @@ public struct Translate: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -790,7 +790,7 @@ public struct Translate: AWSService {
     /// Updates a previously created parallel data resource by importing a new input file from Amazon S3.
     @Sendable
     @inlinable
-    public func updateParallelData(_ input: UpdateParallelDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateParallelDataResponse {
+    public func updateParallelData(_ input: UpdateParallelDataRequest, logger: Logger = .current) async throws -> UpdateParallelDataResponse {
         try await self.client.execute(
             operation: "UpdateParallelData", 
             path: "/", 
@@ -814,7 +814,7 @@ public struct Translate: AWSService {
         description: String? = nil,
         name: String,
         parallelDataConfig: ParallelDataConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateParallelDataResponse {
         let input = UpdateParallelDataRequest(
             clientToken: clientToken, 
@@ -847,7 +847,7 @@ extension Translate {
     @inlinable
     public func listLanguagesPaginator(
         _ input: ListLanguagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLanguagesRequest, ListLanguagesResponse> {
         return .init(
             input: input,
@@ -867,7 +867,7 @@ extension Translate {
     public func listLanguagesPaginator(
         displayLanguageCode: DisplayLanguageCode? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLanguagesRequest, ListLanguagesResponse> {
         let input = ListLanguagesRequest(
             displayLanguageCode: displayLanguageCode, 
@@ -884,7 +884,7 @@ extension Translate {
     @inlinable
     public func listParallelDataPaginator(
         _ input: ListParallelDataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListParallelDataRequest, ListParallelDataResponse> {
         return .init(
             input: input,
@@ -902,7 +902,7 @@ extension Translate {
     @inlinable
     public func listParallelDataPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListParallelDataRequest, ListParallelDataResponse> {
         let input = ListParallelDataRequest(
             maxResults: maxResults
@@ -918,7 +918,7 @@ extension Translate {
     @inlinable
     public func listTerminologiesPaginator(
         _ input: ListTerminologiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTerminologiesRequest, ListTerminologiesResponse> {
         return .init(
             input: input,
@@ -936,7 +936,7 @@ extension Translate {
     @inlinable
     public func listTerminologiesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTerminologiesRequest, ListTerminologiesResponse> {
         let input = ListTerminologiesRequest(
             maxResults: maxResults
@@ -952,7 +952,7 @@ extension Translate {
     @inlinable
     public func listTextTranslationJobsPaginator(
         _ input: ListTextTranslationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTextTranslationJobsRequest, ListTextTranslationJobsResponse> {
         return .init(
             input: input,
@@ -972,7 +972,7 @@ extension Translate {
     public func listTextTranslationJobsPaginator(
         filter: TextTranslationJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTextTranslationJobsRequest, ListTextTranslationJobsResponse> {
         let input = ListTextTranslationJobsRequest(
             filter: filter, 

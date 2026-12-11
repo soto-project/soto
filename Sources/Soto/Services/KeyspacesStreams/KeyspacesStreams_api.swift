@@ -122,7 +122,7 @@ public struct KeyspacesStreams: AWSService {
     /// Retrieves data records from a specified shard in an Amazon Keyspaces data stream. This operation returns a collection of data records from the shard, including the primary key columns and information about modifications made to the captured table data. Each record represents a single data modification in the Amazon Keyspaces table and includes metadata about when the change occurred.
     @Sendable
     @inlinable
-    public func getRecords(_ input: GetRecordsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecordsOutput {
+    public func getRecords(_ input: GetRecordsInput, logger: Logger = .current) async throws -> GetRecordsOutput {
         try await self.client.execute(
             operation: "GetRecords", 
             path: "/", 
@@ -142,7 +142,7 @@ public struct KeyspacesStreams: AWSService {
     public func getRecords(
         maxResults: Int? = nil,
         shardIterator: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecordsOutput {
         let input = GetRecordsInput(
             maxResults: maxResults, 
@@ -154,7 +154,7 @@ public struct KeyspacesStreams: AWSService {
     /// Returns a shard iterator that serves as a bookmark for reading data from a specific position in an Amazon Keyspaces data stream's shard. The shard iterator specifies the shard position from which to start reading data records sequentially. You can specify whether to begin reading at the latest record, the oldest record, or at a particular sequence number within the shard.
     @Sendable
     @inlinable
-    public func getShardIterator(_ input: GetShardIteratorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetShardIteratorOutput {
+    public func getShardIterator(_ input: GetShardIteratorInput, logger: Logger = .current) async throws -> GetShardIteratorOutput {
         try await self.client.execute(
             operation: "GetShardIterator", 
             path: "/", 
@@ -178,7 +178,7 @@ public struct KeyspacesStreams: AWSService {
         shardId: String,
         shardIteratorType: ShardIteratorType,
         streamArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetShardIteratorOutput {
         let input = GetShardIteratorInput(
             sequenceNumber: sequenceNumber, 
@@ -192,7 +192,7 @@ public struct KeyspacesStreams: AWSService {
     /// Returns detailed information about a specific data capture stream for an Amazon Keyspaces table. The information includes the stream's Amazon Resource Name (ARN), creation time, current status, retention period, shard composition, and associated table details. This operation helps you monitor and manage the configuration of your Amazon Keyspaces data streams.
     @Sendable
     @inlinable
-    public func getStream(_ input: GetStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStreamOutput {
+    public func getStream(_ input: GetStreamInput, logger: Logger = .current) async throws -> GetStreamOutput {
         try await self.client.execute(
             operation: "GetStream", 
             path: "/", 
@@ -216,7 +216,7 @@ public struct KeyspacesStreams: AWSService {
         nextToken: String? = nil,
         shardFilter: ShardFilter? = nil,
         streamArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStreamOutput {
         let input = GetStreamInput(
             maxResults: maxResults, 
@@ -230,7 +230,7 @@ public struct KeyspacesStreams: AWSService {
     /// Returns a list of all data capture streams associated with your Amazon Keyspaces account or for a specific keyspace or table. The response includes information such as stream ARNs, table associations, creation timestamps, and current status. This operation helps you discover and manage all active data streams in your Amazon Keyspaces environment.
     @Sendable
     @inlinable
-    public func listStreams(_ input: ListStreamsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamsOutput {
+    public func listStreams(_ input: ListStreamsInput, logger: Logger = .current) async throws -> ListStreamsOutput {
         try await self.client.execute(
             operation: "ListStreams", 
             path: "/", 
@@ -254,7 +254,7 @@ public struct KeyspacesStreams: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tableName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamsOutput {
         let input = ListStreamsInput(
             keyspaceName: keyspaceName, 
@@ -287,7 +287,7 @@ extension KeyspacesStreams {
     @inlinable
     public func getStreamPaginator(
         _ input: GetStreamInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetStreamInput, GetStreamOutput> {
         return .init(
             input: input,
@@ -309,7 +309,7 @@ extension KeyspacesStreams {
         maxResults: Int? = nil,
         shardFilter: ShardFilter? = nil,
         streamArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetStreamInput, GetStreamOutput> {
         let input = GetStreamInput(
             maxResults: maxResults, 
@@ -327,7 +327,7 @@ extension KeyspacesStreams {
     @inlinable
     public func listStreamsPaginator(
         _ input: ListStreamsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamsInput, ListStreamsOutput> {
         return .init(
             input: input,
@@ -349,7 +349,7 @@ extension KeyspacesStreams {
         keyspaceName: String? = nil,
         maxResults: Int? = nil,
         tableName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamsInput, ListStreamsOutput> {
         let input = ListStreamsInput(
             keyspaceName: keyspaceName, 

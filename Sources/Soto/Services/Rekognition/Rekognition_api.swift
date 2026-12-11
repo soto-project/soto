@@ -158,7 +158,7 @@ public struct Rekognition: AWSService {
     /// Associates one or more faces with an existing UserID. Takes an array of FaceIds. Each FaceId that are present in the FaceIds list is associated with the provided UserID. The number of FaceIds that can be used as input in a single request is limited to 100. Note that the total number of faces that can be associated with a single UserID is also limited to 100. Once a UserID has 100 faces associated with it, no additional faces can be added. If more API calls are made after the limit is reached, a ServiceQuotaExceededException will result. The UserMatchThreshold parameter specifies the minimum user match confidence required for the face to be associated with a UserID that has at least one FaceID already associated. This ensures that the FaceIds are associated with the right UserID. The value ranges from 0-100 and default value is 75.  If successful, an array of AssociatedFace objects containing the associated FaceIds is returned. If a given face is already associated with the given UserID, it will be ignored and will not be returned in the response. If a given face is already associated to a different UserID, isn't found in the collection, doesn’t meet the UserMatchThreshold, or there are already 100 faces associated with the UserID, it will be returned as part of an array of UnsuccessfulFaceAssociations.  The UserStatus reflects the status of an operation which updates a UserID representation with a list of given faces. The UserStatus can be:    ACTIVE - All associations or disassociations of FaceID(s) for a UserID are complete.   CREATED - A UserID has been created, but has no FaceID(s) associated with it.   UPDATING - A UserID is being updated and there are current associations or disassociations of FaceID(s) taking place.
     @Sendable
     @inlinable
-    public func associateFaces(_ input: AssociateFacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateFacesResponse {
+    public func associateFaces(_ input: AssociateFacesRequest, logger: Logger = .current) async throws -> AssociateFacesResponse {
         try await self.client.execute(
             operation: "AssociateFaces", 
             path: "/", 
@@ -184,7 +184,7 @@ public struct Rekognition: AWSService {
         faceIds: [String],
         userId: String,
         userMatchThreshold: Float? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateFacesResponse {
         let input = AssociateFacesRequest(
             clientRequestToken: clientRequestToken, 
@@ -199,7 +199,7 @@ public struct Rekognition: AWSService {
     /// Compares a face in the source input image with each of the 100 largest faces detected in the target input image.  If the source image contains multiple faces, the service detects the largest face and compares it with each face detected in the target image.   CompareFaces uses machine learning algorithms, which are probabilistic. A false negative is an incorrect prediction that a face in the target image has a low similarity confidence score when compared to the face in the source image. To reduce the probability of false negatives, we recommend that you compare the target image against multiple source images. If you plan to use CompareFaces to make a decision that impacts an individual's rights, privacy, or access to services, we recommend that you pass the result to a human for review and further validation before taking action.  You pass the input and target images either as base64-encoded image bytes or as references to images in an Amazon S3 bucket. If you use the AWS CLI to call Amazon Rekognition operations, passing image bytes isn't supported. The image must be formatted as a PNG or JPEG file.  In response, the operation returns an array of face matches ordered by similarity score in descending order. For each face match, the response provides a bounding box of the face, facial landmarks, pose details (pitch, roll, and yaw), quality (brightness and sharpness), and confidence value (indicating the level of confidence that the bounding box contains a face). The response also provides a similarity score, which indicates how closely the faces match.   By default, only faces with a similarity score of greater than or equal to 80% are returned in the response. You can change this value by specifying the SimilarityThreshold parameter.   CompareFaces also returns an array of faces that don't match the source image. For each face, it returns a bounding box, confidence value, landmarks, pose details, and quality. The response also returns information about the face in the source image, including the bounding box of the face and confidence value. The QualityFilter input parameter allows you to filter out detected faces that don’t meet a required quality bar. The quality bar is based on a variety of common use cases. Use QualityFilter to set the quality bar by specifying LOW, MEDIUM, or HIGH. If you do not want to filter detected faces, specify NONE. The default value is NONE.  If the image doesn't contain Exif metadata, CompareFaces returns orientation information for the source and target images. Use these values to display the images with the correct image orientation. If no faces are detected in the source or target images, CompareFaces returns an InvalidParameterException error.   This is a stateless API operation. That is, data returned by this operation doesn't persist.  For an example, see Comparing Faces in Images in the Amazon Rekognition Developer Guide. This operation requires permissions to perform the rekognition:CompareFaces action.
     @Sendable
     @inlinable
-    public func compareFaces(_ input: CompareFacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompareFacesResponse {
+    public func compareFaces(_ input: CompareFacesRequest, logger: Logger = .current) async throws -> CompareFacesResponse {
         try await self.client.execute(
             operation: "CompareFaces", 
             path: "/", 
@@ -223,7 +223,7 @@ public struct Rekognition: AWSService {
         similarityThreshold: Float? = nil,
         sourceImage: Image,
         targetImage: Image,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompareFacesResponse {
         let input = CompareFacesRequest(
             qualityFilter: qualityFilter, 
@@ -237,7 +237,7 @@ public struct Rekognition: AWSService {
     ///  This operation applies only to Amazon Rekognition Custom Labels.  Copies a version of an Amazon Rekognition Custom Labels model from a source project to a destination project. The source and destination projects can be in different AWS accounts but must be in the same AWS Region. You can't copy a model to another AWS service.   To copy a model version to a different AWS account, you need to create a resource-based policy known as a project policy. You attach the project policy to the source project by calling PutProjectPolicy. The project policy gives permission to copy the model version from a trusting AWS account to a trusted account. For more information creating and attaching a project policy, see Attaching a project policy (SDK) in the Amazon Rekognition Custom Labels Developer Guide.  If you are copying a model version to a project in the same AWS account, you don't need to create a project policy.  Copying project versions is supported only for Custom Labels models.  To copy a model, the destination project, source project, and source model version must already exist.  Copying a model version takes a while to complete. To get the current status, call DescribeProjectVersions and check the value of Status in the ProjectVersionDescription object. The copy operation has finished when the value of Status is COPYING_COMPLETED. This operation requires permissions to perform the rekognition:CopyProjectVersion action.
     @Sendable
     @inlinable
-    public func copyProjectVersion(_ input: CopyProjectVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyProjectVersionResponse {
+    public func copyProjectVersion(_ input: CopyProjectVersionRequest, logger: Logger = .current) async throws -> CopyProjectVersionResponse {
         try await self.client.execute(
             operation: "CopyProjectVersion", 
             path: "/", 
@@ -267,7 +267,7 @@ public struct Rekognition: AWSService {
         sourceProjectVersionArn: String,
         tags: [String: String]? = nil,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyProjectVersionResponse {
         let input = CopyProjectVersionRequest(
             destinationProjectArn: destinationProjectArn, 
@@ -284,7 +284,7 @@ public struct Rekognition: AWSService {
     /// Creates a collection in an AWS Region. You can add faces to the collection using the IndexFaces operation.  For example, you might create collections, one for each of your application users. A user can then index faces using the IndexFaces operation and persist results in a specific collection. Then, a user can search the collection for faces in the user-specific container.  When you create a collection, it is associated with the latest version of the face model version.  Collection names are case-sensitive.  This operation requires permissions to perform the rekognition:CreateCollection action. If you want to tag your collection, you also require permission to perform the rekognition:TagResource operation.
     @Sendable
     @inlinable
-    public func createCollection(_ input: CreateCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCollectionResponse {
+    public func createCollection(_ input: CreateCollectionRequest, logger: Logger = .current) async throws -> CreateCollectionResponse {
         try await self.client.execute(
             operation: "CreateCollection", 
             path: "/", 
@@ -304,7 +304,7 @@ public struct Rekognition: AWSService {
     public func createCollection(
         collectionId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCollectionResponse {
         let input = CreateCollectionRequest(
             collectionId: collectionId, 
@@ -317,7 +317,7 @@ public struct Rekognition: AWSService {
     /// and check for the presence of errors lists in the JSON Lines. Dataset creation fails if a terminal error occurs (Status = CREATE_FAILED).  Currently, you can't access the terminal error information.   For more information, see Creating dataset in the Amazon Rekognition Custom Labels Developer Guide. This operation requires permissions to perform the rekognition:CreateDataset action. If you want to copy an existing dataset, you also require permission to perform the rekognition:ListDatasetEntries action.
     @Sendable
     @inlinable
-    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetResponse {
+    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = .current) async throws -> CreateDatasetResponse {
         try await self.client.execute(
             operation: "CreateDataset", 
             path: "/", 
@@ -342,7 +342,7 @@ public struct Rekognition: AWSService {
         datasetType: DatasetType,
         projectArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetResponse {
         let input = CreateDatasetRequest(
             datasetSource: datasetSource, 
@@ -356,7 +356,7 @@ public struct Rekognition: AWSService {
     /// This API operation initiates a Face Liveness session. It returns a SessionId, which you can use to start streaming Face Liveness video and get the results for a Face Liveness session.  You can use the OutputConfig option in the Settings parameter to provide an Amazon S3 bucket location. The Amazon S3 bucket stores reference images and audit images. If no Amazon S3 bucket is defined, raw bytes are sent instead.  You can use AuditImagesLimit to limit the number of audit images returned when GetFaceLivenessSessionResults is called. This number is between 0 and 4. By default, it is set to 0. The limit is best effort and based on the duration of the selfie-video.  You can use the ChallengePreferences option in the Settings parameter to choose between the  'FaceMovementAndLightChallenge' or FaceMovementChallenge' settings. See the  Shared Responsibility  page for details on guidance for which setting to choose between these two settings depending on  your use case and preferences. This parameter is optional and if no parameter is provided, then  the 'FaceMovementAndLightChallenge' settings is applied by default.
     @Sendable
     @inlinable
-    public func createFaceLivenessSession(_ input: CreateFaceLivenessSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFaceLivenessSessionResponse {
+    public func createFaceLivenessSession(_ input: CreateFaceLivenessSessionRequest, logger: Logger = .current) async throws -> CreateFaceLivenessSessionResponse {
         try await self.client.execute(
             operation: "CreateFaceLivenessSession", 
             path: "/", 
@@ -378,7 +378,7 @@ public struct Rekognition: AWSService {
         clientRequestToken: String? = nil,
         kmsKeyId: String? = nil,
         settings: CreateFaceLivenessSessionRequestSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFaceLivenessSessionResponse {
         let input = CreateFaceLivenessSessionRequest(
             clientRequestToken: clientRequestToken, 
@@ -391,7 +391,7 @@ public struct Rekognition: AWSService {
     /// Creates a new Amazon Rekognition project. A project is a group of resources (datasets, model versions) that you use to create and manage a Amazon Rekognition Custom Labels Model or custom adapter. You can specify a feature to create the project with, if no feature is specified then Custom Labels is used by default. For adapters, you can also choose whether or not to have the project auto update by using the AutoUpdate argument. This operation requires permissions to perform the rekognition:CreateProject action.
     @Sendable
     @inlinable
-    public func createProject(_ input: CreateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectResponse {
+    public func createProject(_ input: CreateProjectRequest, logger: Logger = .current) async throws -> CreateProjectResponse {
         try await self.client.execute(
             operation: "CreateProject", 
             path: "/", 
@@ -415,7 +415,7 @@ public struct Rekognition: AWSService {
         feature: CustomizationFeature? = nil,
         projectName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectResponse {
         let input = CreateProjectRequest(
             autoUpdate: autoUpdate, 
@@ -429,7 +429,7 @@ public struct Rekognition: AWSService {
     /// Creates a new version of Amazon Rekognition project (like a Custom Labels model or a custom adapter) and begins training. Models and adapters are managed as part of a Rekognition project. The response from CreateProjectVersion is an Amazon Resource Name (ARN) for the project version.  The FeatureConfig operation argument allows you to configure specific model or adapter settings. You can provide a description to the project version by using the VersionDescription argment. Training can take a while to complete. You can get the current status by calling DescribeProjectVersions. Training completed successfully if the value of the Status field is TRAINING_COMPLETED. Once training has successfully completed, call DescribeProjectVersions to get the training results and evaluate the model. This operation requires permissions to perform the rekognition:CreateProjectVersion action.   The following applies only to projects with Amazon Rekognition Custom Labels as the chosen feature:  You can train a model in a project that doesn't have associated datasets by specifying manifest files in the TrainingData and TestingData fields.  If you open the console after training a model with manifest files, Amazon Rekognition Custom Labels creates the datasets for you using the most recent manifest files. You can no longer train a model version for the project by specifying manifest files.  Instead of training with a project without associated datasets, we recommend that you use the manifest files to create training and test datasets for the project.
     @Sendable
     @inlinable
-    public func createProjectVersion(_ input: CreateProjectVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectVersionResponse {
+    public func createProjectVersion(_ input: CreateProjectVersionRequest, logger: Logger = .current) async throws -> CreateProjectVersionResponse {
         try await self.client.execute(
             operation: "CreateProjectVersion", 
             path: "/", 
@@ -463,7 +463,7 @@ public struct Rekognition: AWSService {
         trainingData: TrainingData? = nil,
         versionDescription: String? = nil,
         versionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectVersionResponse {
         let input = CreateProjectVersionRequest(
             featureConfig: featureConfig, 
@@ -483,7 +483,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.   Creates an Amazon Rekognition stream processor that you can use to detect and recognize faces or to detect labels in a streaming video. Amazon Rekognition Video is a consumer of live video from Amazon Kinesis Video Streams. There are two different settings for stream processors in Amazon Rekognition: detecting faces and detecting labels.   If you are creating a stream processor for detecting faces, you provide as input a Kinesis video stream (Input) and a Kinesis data stream (Output) stream for receiving the output. You must use the FaceSearch option in Settings, specifying the collection that contains the faces you want to recognize. After you have finished analyzing a streaming video, use StopStreamProcessor to stop processing.   If you are creating a stream processor to detect labels, you provide as input a Kinesis video stream (Input), Amazon S3 bucket information (Output), and an Amazon SNS topic ARN (NotificationChannel). You can also provide a KMS key ID to encrypt the data sent to your Amazon S3 bucket. You specify what you want to detect by using the ConnectedHome option in settings, and selecting one of the following: PERSON, PET, PACKAGE, ALL You can also specify where in the frame you want Amazon Rekognition to monitor with RegionsOfInterest. When you run the StartStreamProcessor operation on a label detection stream processor, you input start and stop information to determine the length of the processing time.    Use Name to assign an identifier for the stream processor. You use Name to manage the stream processor. For example, you can start processing the source video by calling StartStreamProcessor with the Name field.  This operation requires permissions to perform the rekognition:CreateStreamProcessor action. If you want to tag your stream processor, you also require permission to perform the rekognition:TagResource operation.
     @Sendable
     @inlinable
-    public func createStreamProcessor(_ input: CreateStreamProcessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStreamProcessorResponse {
+    public func createStreamProcessor(_ input: CreateStreamProcessorRequest, logger: Logger = .current) async throws -> CreateStreamProcessorResponse {
         try await self.client.execute(
             operation: "CreateStreamProcessor", 
             path: "/", 
@@ -520,7 +520,7 @@ public struct Rekognition: AWSService {
         roleArn: String,
         settings: StreamProcessorSettings,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStreamProcessorResponse {
         let input = CreateStreamProcessorRequest(
             dataSharingPreference: dataSharingPreference, 
@@ -540,7 +540,7 @@ public struct Rekognition: AWSService {
     /// Creates a new User within a collection specified by CollectionId. Takes UserId as a parameter, which is a user provided ID which should be unique within the collection. The provided UserId will alias the system generated UUID to make the UserId more user friendly.  Uses a ClientToken, an idempotency token that ensures a call to CreateUser completes only once. If the value is not supplied, the AWS SDK generates an idempotency token for the requests. This prevents retries after a network error results from making multiple CreateUser calls.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/", 
@@ -562,7 +562,7 @@ public struct Rekognition: AWSService {
         clientRequestToken: String? = CreateUserRequest.idempotencyToken(),
         collectionId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             clientRequestToken: clientRequestToken, 
@@ -575,7 +575,7 @@ public struct Rekognition: AWSService {
     /// Deletes the specified collection. Note that this operation removes all faces in the collection. For an example, see Deleting a collection. This operation requires permissions to perform the rekognition:DeleteCollection action.
     @Sendable
     @inlinable
-    public func deleteCollection(_ input: DeleteCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCollectionResponse {
+    public func deleteCollection(_ input: DeleteCollectionRequest, logger: Logger = .current) async throws -> DeleteCollectionResponse {
         try await self.client.execute(
             operation: "DeleteCollection", 
             path: "/", 
@@ -593,7 +593,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func deleteCollection(
         collectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCollectionResponse {
         let input = DeleteCollectionRequest(
             collectionId: collectionId
@@ -605,7 +605,7 @@ public struct Rekognition: AWSService {
     ///  You can't delete a dataset while it is creating (Status =  CREATE_IN_PROGRESS) or if the dataset is updating (Status =  UPDATE_IN_PROGRESS). This operation requires permissions to perform the rekognition:DeleteDataset action.
     @Sendable
     @inlinable
-    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatasetResponse {
+    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = .current) async throws -> DeleteDatasetResponse {
         try await self.client.execute(
             operation: "DeleteDataset", 
             path: "/", 
@@ -624,7 +624,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func deleteDataset(
         datasetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDatasetResponse {
         let input = DeleteDatasetRequest(
             datasetArn: datasetArn
@@ -635,7 +635,7 @@ public struct Rekognition: AWSService {
     /// Deletes faces from a collection. You specify a collection ID and an array of face IDs to remove from the collection. This operation requires permissions to perform the rekognition:DeleteFaces action.
     @Sendable
     @inlinable
-    public func deleteFaces(_ input: DeleteFacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFacesResponse {
+    public func deleteFaces(_ input: DeleteFacesRequest, logger: Logger = .current) async throws -> DeleteFacesResponse {
         try await self.client.execute(
             operation: "DeleteFaces", 
             path: "/", 
@@ -655,7 +655,7 @@ public struct Rekognition: AWSService {
     public func deleteFaces(
         collectionId: String,
         faceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFacesResponse {
         let input = DeleteFacesRequest(
             collectionId: collectionId, 
@@ -667,7 +667,7 @@ public struct Rekognition: AWSService {
     /// Deletes a Amazon Rekognition project. To delete a project you must first delete all models or adapters associated with the project. To delete a model or adapter, see DeleteProjectVersion.  DeleteProject is an asynchronous operation. To check if the project is deleted, call DescribeProjects. The project is deleted when the project no longer appears in the response. Be aware that deleting a given project will also delete any ProjectPolicies associated with that project. This operation requires permissions to perform the rekognition:DeleteProject action.
     @Sendable
     @inlinable
-    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectResponse {
+    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = .current) async throws -> DeleteProjectResponse {
         try await self.client.execute(
             operation: "DeleteProject", 
             path: "/", 
@@ -685,7 +685,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func deleteProject(
         projectArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectResponse {
         let input = DeleteProjectRequest(
             projectArn: projectArn
@@ -696,7 +696,7 @@ public struct Rekognition: AWSService {
     ///  This operation applies only to Amazon Rekognition Custom Labels.  Deletes an existing project policy. To get a list of project policies attached to a project, call ListProjectPolicies. To attach a project policy to a project, call PutProjectPolicy. This operation requires permissions to perform the rekognition:DeleteProjectPolicy action.
     @Sendable
     @inlinable
-    public func deleteProjectPolicy(_ input: DeleteProjectPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectPolicyResponse {
+    public func deleteProjectPolicy(_ input: DeleteProjectPolicyRequest, logger: Logger = .current) async throws -> DeleteProjectPolicyResponse {
         try await self.client.execute(
             operation: "DeleteProjectPolicy", 
             path: "/", 
@@ -718,7 +718,7 @@ public struct Rekognition: AWSService {
         policyName: String,
         policyRevisionId: String? = nil,
         projectArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectPolicyResponse {
         let input = DeleteProjectPolicyRequest(
             policyName: policyName, 
@@ -731,7 +731,7 @@ public struct Rekognition: AWSService {
     /// Deletes a Rekognition project model or project version, like a Amazon Rekognition Custom Labels model or a custom adapter. You can't delete a project version if it is running or if it is training. To check the status of a project version, use the Status field returned from DescribeProjectVersions. To stop a project version call StopProjectVersion. If the project version is training, wait until it finishes. This operation requires permissions to perform the rekognition:DeleteProjectVersion action.
     @Sendable
     @inlinable
-    public func deleteProjectVersion(_ input: DeleteProjectVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectVersionResponse {
+    public func deleteProjectVersion(_ input: DeleteProjectVersionRequest, logger: Logger = .current) async throws -> DeleteProjectVersionResponse {
         try await self.client.execute(
             operation: "DeleteProjectVersion", 
             path: "/", 
@@ -749,7 +749,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func deleteProjectVersion(
         projectVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectVersionResponse {
         let input = DeleteProjectVersionRequest(
             projectVersionArn: projectVersionArn
@@ -761,7 +761,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.   Deletes the stream processor identified by Name. You assign the value for Name when you create the stream processor with CreateStreamProcessor. You might not be able to use the same name for a stream processor for a few seconds after calling DeleteStreamProcessor.
     @Sendable
     @inlinable
-    public func deleteStreamProcessor(_ input: DeleteStreamProcessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStreamProcessorResponse {
+    public func deleteStreamProcessor(_ input: DeleteStreamProcessorRequest, logger: Logger = .current) async throws -> DeleteStreamProcessorResponse {
         try await self.client.execute(
             operation: "DeleteStreamProcessor", 
             path: "/", 
@@ -780,7 +780,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func deleteStreamProcessor(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteStreamProcessorResponse {
         let input = DeleteStreamProcessorRequest(
             name: name
@@ -791,7 +791,7 @@ public struct Rekognition: AWSService {
     /// Deletes the specified UserID within the collection. Faces that are associated with the UserID are disassociated from the UserID before deleting the specified UserID. If the specified Collection or UserID is already deleted or not found, a ResourceNotFoundException will be thrown. If the action is successful with a 200 response, an empty HTTP body is returned.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserResponse {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws -> DeleteUserResponse {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/", 
@@ -813,7 +813,7 @@ public struct Rekognition: AWSService {
         clientRequestToken: String? = DeleteUserRequest.idempotencyToken(),
         collectionId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserResponse {
         let input = DeleteUserRequest(
             clientRequestToken: clientRequestToken, 
@@ -826,7 +826,7 @@ public struct Rekognition: AWSService {
     /// Describes the specified collection. You can use DescribeCollection to get information, such as the number of faces indexed into a collection and the version of the model used by the collection for face detection. For more information, see Describing a Collection in the  Amazon Rekognition Developer Guide.
     @Sendable
     @inlinable
-    public func describeCollection(_ input: DescribeCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCollectionResponse {
+    public func describeCollection(_ input: DescribeCollectionRequest, logger: Logger = .current) async throws -> DescribeCollectionResponse {
         try await self.client.execute(
             operation: "DescribeCollection", 
             path: "/", 
@@ -844,7 +844,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func describeCollection(
         collectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCollectionResponse {
         let input = DescribeCollectionRequest(
             collectionId: collectionId
@@ -858,7 +858,7 @@ public struct Rekognition: AWSService {
     ///  This operation requires permissions to perform the rekognition:DescribeDataset action.
     @Sendable
     @inlinable
-    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetResponse {
+    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = .current) async throws -> DescribeDatasetResponse {
         try await self.client.execute(
             operation: "DescribeDataset", 
             path: "/", 
@@ -879,7 +879,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func describeDataset(
         datasetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetResponse {
         let input = DescribeDatasetRequest(
             datasetArn: datasetArn
@@ -890,7 +890,7 @@ public struct Rekognition: AWSService {
     /// Lists and describes the versions of an Amazon Rekognition project. You can specify up to 10 model or adapter versions in ProjectVersionArns. If you don't specify a value, descriptions for all model/adapter versions in the project are returned. This operation requires permissions to perform the rekognition:DescribeProjectVersions action.
     @Sendable
     @inlinable
-    public func describeProjectVersions(_ input: DescribeProjectVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProjectVersionsResponse {
+    public func describeProjectVersions(_ input: DescribeProjectVersionsRequest, logger: Logger = .current) async throws -> DescribeProjectVersionsResponse {
         try await self.client.execute(
             operation: "DescribeProjectVersions", 
             path: "/", 
@@ -914,7 +914,7 @@ public struct Rekognition: AWSService {
         nextToken: String? = nil,
         projectArn: String,
         versionNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProjectVersionsResponse {
         let input = DescribeProjectVersionsRequest(
             maxResults: maxResults, 
@@ -928,7 +928,7 @@ public struct Rekognition: AWSService {
     /// Gets information about your Rekognition projects. This operation requires permissions to perform the rekognition:DescribeProjects action.
     @Sendable
     @inlinable
-    public func describeProjects(_ input: DescribeProjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProjectsResponse {
+    public func describeProjects(_ input: DescribeProjectsRequest, logger: Logger = .current) async throws -> DescribeProjectsResponse {
         try await self.client.execute(
             operation: "DescribeProjects", 
             path: "/", 
@@ -952,7 +952,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         projectNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProjectsResponse {
         let input = DescribeProjectsRequest(
             features: features, 
@@ -967,7 +967,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.   Provides information about a stream processor created by CreateStreamProcessor. You can get information about the input and output streams, the input parameters for the face recognition being performed, and the current status of the stream processor.
     @Sendable
     @inlinable
-    public func describeStreamProcessor(_ input: DescribeStreamProcessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStreamProcessorResponse {
+    public func describeStreamProcessor(_ input: DescribeStreamProcessorRequest, logger: Logger = .current) async throws -> DescribeStreamProcessorResponse {
         try await self.client.execute(
             operation: "DescribeStreamProcessor", 
             path: "/", 
@@ -986,7 +986,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func describeStreamProcessor(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeStreamProcessorResponse {
         let input = DescribeStreamProcessorRequest(
             name: name
@@ -998,7 +998,7 @@ public struct Rekognition: AWSService {
     ///  The value of MinConfidence maps to the assumed threshold values created during training. For more information, see Assumed threshold in the Amazon Rekognition Custom Labels Developer Guide.  Amazon Rekognition Custom Labels metrics expresses an assumed threshold as a floating point value between 0-1. The range of MinConfidence normalizes the threshold value to a percentage value (0-100). Confidence responses from DetectCustomLabels are also returned as a percentage.  You can use MinConfidence to change the precision and recall or your model.  For more information, see  Analyzing an image in the Amazon Rekognition Custom Labels Developer Guide.  If you don't specify a value for MinConfidence,  DetectCustomLabels returns labels based on the assumed threshold of each label. This is a stateless API operation. That is, the operation does not persist any data. This operation requires permissions to perform the rekognition:DetectCustomLabels action.  For more information, see  Analyzing an image in the Amazon Rekognition Custom Labels Developer Guide.
     @Sendable
     @inlinable
-    public func detectCustomLabels(_ input: DetectCustomLabelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectCustomLabelsResponse {
+    public func detectCustomLabels(_ input: DetectCustomLabelsRequest, logger: Logger = .current) async throws -> DetectCustomLabelsResponse {
         try await self.client.execute(
             operation: "DetectCustomLabels", 
             path: "/", 
@@ -1023,7 +1023,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         minConfidence: Float? = nil,
         projectVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectCustomLabelsResponse {
         let input = DetectCustomLabelsRequest(
             image: image, 
@@ -1037,7 +1037,7 @@ public struct Rekognition: AWSService {
     /// Detects faces within an image that is provided as input.  DetectFaces detects the 100 largest faces in the image. For each face detected, the operation returns face details. These details include a bounding box of the face, a confidence value (that the bounding box contains a face), and a fixed set of attributes such as facial landmarks (for example, coordinates of eye and mouth), pose, presence of facial occlusion, and so on. The face-detection algorithm is most effective on frontal faces. For non-frontal or obscured faces, the algorithm might not detect the faces or might detect faces with lower confidence.  You pass the input image either as base64-encoded image bytes or as a reference to an image in an Amazon S3 bucket. If you use the AWS CLI to call Amazon Rekognition operations, passing image bytes is not supported. The image must be either a PNG or JPEG formatted file.   This is a stateless API operation. That is, the operation does not persist any data.  This operation requires permissions to perform the rekognition:DetectFaces action.
     @Sendable
     @inlinable
-    public func detectFaces(_ input: DetectFacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectFacesResponse {
+    public func detectFaces(_ input: DetectFacesRequest, logger: Logger = .current) async throws -> DetectFacesResponse {
         try await self.client.execute(
             operation: "DetectFaces", 
             path: "/", 
@@ -1057,7 +1057,7 @@ public struct Rekognition: AWSService {
     public func detectFaces(
         attributes: [Attribute]? = nil,
         image: Image,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectFacesResponse {
         let input = DetectFacesRequest(
             attributes: attributes, 
@@ -1069,7 +1069,7 @@ public struct Rekognition: AWSService {
     /// Detects instances of real-world entities within an image (JPEG or PNG) provided as input. This includes objects like flower, tree, and table; events like wedding, graduation, and birthday party; and concepts like landscape, evening, and nature.  For an example, see Analyzing images stored in an Amazon S3 bucket in the Amazon Rekognition Developer Guide. You pass the input image as base64-encoded image bytes or as a reference to an image in an Amazon S3 bucket. If you use the AWS CLI to call Amazon Rekognition operations, passing image bytes is not supported. The image must be either a PNG or JPEG formatted file.   Optional Parameters  You can specify one or both of the GENERAL_LABELS and IMAGE_PROPERTIES feature types when calling the DetectLabels API. Including GENERAL_LABELS will ensure the response includes the labels detected in the input image, while including IMAGE_PROPERTIES will ensure the response includes information about the image quality and color. When using GENERAL_LABELS and/or IMAGE_PROPERTIES you can provide filtering criteria to the Settings parameter. You can filter with sets of individual labels or with label categories. You can specify inclusive filters, exclusive filters, or a combination of inclusive and exclusive filters. For more information on filtering see Detecting Labels in an Image. When getting labels, you can specify MinConfidence to control the confidence threshold for the labels returned. The default is 55%. You can also add the MaxLabels parameter to limit the number of labels returned. The default and upper limit is 1000 labels. These arguments are only valid when supplying GENERAL_LABELS as a feature type.  Response Elements  For each object, scene, and concept the API returns one or more labels. The API returns the following types of information about labels:   Name - The name of the detected label.    Confidence - The level of confidence in the label assigned to a detected object.    Parents - The ancestor labels for a detected label. DetectLabels returns a hierarchical taxonomy of detected labels. For example, a detected car might be assigned the label car. The label car has two parent labels: Vehicle (its parent) and Transportation (its grandparent). The response includes the all ancestors for a label, where every ancestor is a unique label. In the previous example, Car, Vehicle, and Transportation are returned as unique labels in the response.    Aliases - Possible Aliases for the label.    Categories - The label categories that the detected label belongs to.    BoundingBox — Bounding boxes are described for all instances of detected common object labels, returned in an array of Instance objects. An Instance object contains a BoundingBox object, describing the location of the label on the input image. It also includes the confidence for the accuracy of the detected bounding box.    The API returns the following information regarding the image, as part of the ImageProperties structure:   Quality - Information about the Sharpness, Brightness, and Contrast of the input image, scored between 0 to 100. Image quality is returned for the entire image, as well as the background and the foreground.    Dominant Color - An array of the dominant colors in the image.    Foreground - Information about the sharpness, brightness, and dominant colors of the input image’s foreground.    Background - Information about the sharpness, brightness, and dominant colors of the input image’s background.   The list of returned labels will include at least one label for every detected object, along with information about that label. In the following example, suppose the input image has a lighthouse, the sea, and a rock. The response includes all three labels, one for each object, as well as the confidence in the label:  {Name: lighthouse, Confidence: 98.4629}   {Name: rock,Confidence: 79.2097}   {Name: sea,Confidence: 75.061}  The list of labels can include multiple labels for the same object. For example, if the input image shows a flower (for example, a tulip), the operation might return the following three labels.   {Name: flower,Confidence: 99.0562}   {Name: plant,Confidence: 99.0562}   {Name: tulip,Confidence: 99.0562}  In this example, the detection algorithm more precisely identifies the flower as a tulip.  If the object detected is a person, the operation doesn't provide the same facial details that the DetectFaces operation provides.  This is a stateless API operation that doesn't return any data. This operation requires permissions to perform the rekognition:DetectLabels action.
     @Sendable
     @inlinable
-    public func detectLabels(_ input: DetectLabelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectLabelsResponse {
+    public func detectLabels(_ input: DetectLabelsRequest, logger: Logger = .current) async throws -> DetectLabelsResponse {
         try await self.client.execute(
             operation: "DetectLabels", 
             path: "/", 
@@ -1095,7 +1095,7 @@ public struct Rekognition: AWSService {
         maxLabels: Int? = nil,
         minConfidence: Float? = nil,
         settings: DetectLabelsSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectLabelsResponse {
         let input = DetectLabelsRequest(
             features: features, 
@@ -1110,7 +1110,7 @@ public struct Rekognition: AWSService {
     /// Detects unsafe content in a specified JPEG or PNG format image. Use DetectModerationLabels to moderate images depending on your requirements. For example, you might want to filter images that contain nudity, but not images containing suggestive content. To filter images, use the labels returned by DetectModerationLabels to determine which types of content are appropriate. For information about moderation labels, see Detecting Unsafe Content in the Amazon Rekognition Developer Guide. You pass the input image either as base64-encoded image bytes or as a reference to an image in an Amazon S3 bucket. If you use the AWS CLI to call Amazon Rekognition operations, passing image bytes is not supported. The image must be either a PNG or JPEG formatted file.  You can specify an adapter to use when retrieving label predictions by providing a ProjectVersionArn to the ProjectVersion argument.
     @Sendable
     @inlinable
-    public func detectModerationLabels(_ input: DetectModerationLabelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectModerationLabelsResponse {
+    public func detectModerationLabels(_ input: DetectModerationLabelsRequest, logger: Logger = .current) async throws -> DetectModerationLabelsResponse {
         try await self.client.execute(
             operation: "DetectModerationLabels", 
             path: "/", 
@@ -1134,7 +1134,7 @@ public struct Rekognition: AWSService {
         image: Image,
         minConfidence: Float? = nil,
         projectVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectModerationLabelsResponse {
         let input = DetectModerationLabelsRequest(
             humanLoopConfig: humanLoopConfig, 
@@ -1148,7 +1148,7 @@ public struct Rekognition: AWSService {
     /// Detects Personal Protective Equipment (PPE) worn by people detected in an image. Amazon Rekognition can detect the  following types of PPE.   Face cover   Hand cover   Head cover   You pass the input image as base64-encoded image bytes or as a reference to an image in an Amazon S3 bucket. The image must be either a PNG or JPG formatted file.   DetectProtectiveEquipment detects PPE worn by up to 15 persons detected in an image. For each person detected in the image the API returns an array of body parts (face, head, left-hand, right-hand). For each body part, an array of detected items of PPE is returned, including an indicator of whether or not the PPE covers the body part. The API returns the confidence it has in each detection (person, PPE, body part and body part coverage). It also returns a bounding box (BoundingBox) for each detected  person and each detected item of PPE.  You can optionally request a summary of detected PPE items with the SummarizationAttributes input parameter. The summary provides the following information.    The persons detected as wearing all of the types of PPE that you specify.   The persons detected as not wearing all of the types PPE that you specify.   The persons detected where PPE adornment could not be determined.    This is a stateless API operation. That is, the operation does not persist any data. This operation requires permissions to perform the rekognition:DetectProtectiveEquipment action.
     @Sendable
     @inlinable
-    public func detectProtectiveEquipment(_ input: DetectProtectiveEquipmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectProtectiveEquipmentResponse {
+    public func detectProtectiveEquipment(_ input: DetectProtectiveEquipmentRequest, logger: Logger = .current) async throws -> DetectProtectiveEquipmentResponse {
         try await self.client.execute(
             operation: "DetectProtectiveEquipment", 
             path: "/", 
@@ -1168,7 +1168,7 @@ public struct Rekognition: AWSService {
     public func detectProtectiveEquipment(
         image: Image,
         summarizationAttributes: ProtectiveEquipmentSummarizationAttributes? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectProtectiveEquipmentResponse {
         let input = DetectProtectiveEquipmentRequest(
             image: image, 
@@ -1180,7 +1180,7 @@ public struct Rekognition: AWSService {
     /// Detects text in the input image and converts it into machine-readable text. Pass the input image as base64-encoded image bytes or as a reference to an image in an Amazon S3 bucket. If you use the AWS CLI to call Amazon Rekognition operations, you must pass it as a reference to an image in an Amazon S3 bucket. For the AWS CLI, passing image bytes is not supported. The image must be either a .png or .jpeg formatted file.  The DetectText operation returns text in an array of TextDetection elements, TextDetections. Each TextDetection element provides information about a single word or line of text that was detected in the image.  A word is one or more script characters that are not separated by spaces. DetectText can detect up to 100 words in an image. A line is a string of equally spaced words. A line isn't necessarily a complete sentence. For example, a driver's license number is detected as a line. A line ends when there is no aligned text after it. Also, a line ends when there is a large gap between words, relative to the length of the words. This means, depending on the gap between words, Amazon Rekognition may detect multiple lines in text aligned in the same direction. Periods don't represent the end of a line. If a sentence spans multiple lines, the DetectText operation returns multiple lines. To determine whether a TextDetection element is a line of text or a word, use the TextDetection object Type field.  To be detected, text must be within +/- 90 degrees orientation of the horizontal axis. For more information, see Detecting text in the Amazon Rekognition Developer Guide.
     @Sendable
     @inlinable
-    public func detectText(_ input: DetectTextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectTextResponse {
+    public func detectText(_ input: DetectTextRequest, logger: Logger = .current) async throws -> DetectTextResponse {
         try await self.client.execute(
             operation: "DetectText", 
             path: "/", 
@@ -1200,7 +1200,7 @@ public struct Rekognition: AWSService {
     public func detectText(
         filters: DetectTextFilters? = nil,
         image: Image,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectTextResponse {
         let input = DetectTextRequest(
             filters: filters, 
@@ -1212,7 +1212,7 @@ public struct Rekognition: AWSService {
     /// Removes the association between a Face supplied in an array of FaceIds and the User. If the User is not present already, then a ResourceNotFound exception is thrown. If successful, an array of faces that are disassociated from the User is returned. If a given face is already disassociated from the given UserID, it will be ignored and not be returned in the response. If a given face is already associated with a different User or not found in the collection it will be returned as part of UnsuccessfulDisassociations. You can remove 1 - 100 face IDs from a user at one time.
     @Sendable
     @inlinable
-    public func disassociateFaces(_ input: DisassociateFacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFacesResponse {
+    public func disassociateFaces(_ input: DisassociateFacesRequest, logger: Logger = .current) async throws -> DisassociateFacesResponse {
         try await self.client.execute(
             operation: "DisassociateFaces", 
             path: "/", 
@@ -1236,7 +1236,7 @@ public struct Rekognition: AWSService {
         collectionId: String,
         faceIds: [String],
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFacesResponse {
         let input = DisassociateFacesRequest(
             clientRequestToken: clientRequestToken, 
@@ -1250,7 +1250,7 @@ public struct Rekognition: AWSService {
     ///  This operation applies only to Amazon Rekognition Custom Labels.  Distributes the entries (images) in a training dataset across the training dataset and the test dataset for a project. DistributeDatasetEntries moves 20% of the training dataset images to the test dataset. An entry is a JSON Line that describes an image.  You supply the Amazon Resource Names (ARN) of a project's training dataset and test dataset.  The training dataset must contain the images that you want to split. The test dataset  must be empty. The datasets must belong to the same project. To create training and test datasets for a project, call CreateDataset. Distributing a dataset takes a while to complete. To check the status call DescribeDataset. The operation is complete when the Status field for the training dataset and the test dataset is UPDATE_COMPLETE.  If the dataset split fails, the value of Status is UPDATE_FAILED. This operation requires permissions to perform the rekognition:DistributeDatasetEntries action.
     @Sendable
     @inlinable
-    public func distributeDatasetEntries(_ input: DistributeDatasetEntriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DistributeDatasetEntriesResponse {
+    public func distributeDatasetEntries(_ input: DistributeDatasetEntriesRequest, logger: Logger = .current) async throws -> DistributeDatasetEntriesResponse {
         try await self.client.execute(
             operation: "DistributeDatasetEntries", 
             path: "/", 
@@ -1268,7 +1268,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func distributeDatasetEntries(
         datasets: [DistributeDataset],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DistributeDatasetEntriesResponse {
         let input = DistributeDatasetEntriesRequest(
             datasets: datasets
@@ -1279,7 +1279,7 @@ public struct Rekognition: AWSService {
     /// Gets the name and additional information about a celebrity based on their Amazon Rekognition ID. The additional information is returned as an array of URLs. If there is no additional information about the celebrity, this list is empty. For more information, see Getting information about a celebrity in the Amazon Rekognition Developer Guide. This operation requires permissions to perform the rekognition:GetCelebrityInfo action.
     @Sendable
     @inlinable
-    public func getCelebrityInfo(_ input: GetCelebrityInfoRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCelebrityInfoResponse {
+    public func getCelebrityInfo(_ input: GetCelebrityInfoRequest, logger: Logger = .current) async throws -> GetCelebrityInfoResponse {
         try await self.client.execute(
             operation: "GetCelebrityInfo", 
             path: "/", 
@@ -1297,7 +1297,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func getCelebrityInfo(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCelebrityInfoResponse {
         let input = GetCelebrityInfoRequest(
             id: id
@@ -1308,7 +1308,7 @@ public struct Rekognition: AWSService {
     /// Gets the celebrity recognition results for a Amazon Rekognition Video analysis started by StartCelebrityRecognition. Celebrity recognition in a video is an asynchronous operation. Analysis is started by a call to StartCelebrityRecognition which returns a job identifier (JobId).  When the celebrity recognition operation finishes, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic registered in the initial call to StartCelebrityRecognition. To get the results of the celebrity recognition analysis, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call GetCelebrityDetection and pass the job identifier (JobId) from the initial call to StartCelebrityDetection.  For more information, see Working With Stored Videos in the Amazon Rekognition Developer Guide.  GetCelebrityRecognition returns detected celebrities and the time(s) they are detected in an array (Celebrities) of CelebrityRecognition objects. Each CelebrityRecognition contains information about the celebrity in a CelebrityDetail object and the time, Timestamp, the celebrity was detected.  This CelebrityDetail object stores information about the detected celebrity's face attributes, a face bounding box, known gender, the celebrity's name, and a confidence estimate.   GetCelebrityRecognition only returns the default facial attributes (BoundingBox, Confidence, Landmarks, Pose, and Quality). The BoundingBox field only applies to the detected face instance. The other facial attributes listed in the Face object of the following response syntax are not returned. For more information, see FaceDetail in the Amazon Rekognition Developer Guide.   By default, the Celebrities array is sorted by time (milliseconds from the start of the video). You can also sort the array by celebrity by specifying the value ID in the SortBy input parameter. The CelebrityDetail object includes the celebrity identifer and additional information urls. If you don't store the additional information urls, you can get them later by calling GetCelebrityInfo with the celebrity identifer. No information is returned for faces not recognized as celebrities. Use MaxResults parameter to limit the number of labels returned. If there are more results than specified in MaxResults, the value of NextToken in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call GetCelebrityDetection and populate the NextToken request parameter with the token value returned from the previous call to GetCelebrityRecognition.
     @Sendable
     @inlinable
-    public func getCelebrityRecognition(_ input: GetCelebrityRecognitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCelebrityRecognitionResponse {
+    public func getCelebrityRecognition(_ input: GetCelebrityRecognitionRequest, logger: Logger = .current) async throws -> GetCelebrityRecognitionResponse {
         try await self.client.execute(
             operation: "GetCelebrityRecognition", 
             path: "/", 
@@ -1332,7 +1332,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: CelebrityRecognitionSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCelebrityRecognitionResponse {
         let input = GetCelebrityRecognitionRequest(
             jobId: jobId, 
@@ -1346,7 +1346,7 @@ public struct Rekognition: AWSService {
     /// Gets the inappropriate, unwanted, or offensive content analysis results for a Amazon Rekognition Video analysis started by StartContentModeration. For a list of moderation labels in Amazon Rekognition, see Using the image and video moderation APIs. Amazon Rekognition Video inappropriate or offensive content detection in a stored video is an asynchronous operation. You start analysis by calling StartContentModeration which returns a job identifier (JobId). When analysis finishes, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic registered in the initial call to StartContentModeration. To get the results of the content analysis, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call  GetContentModeration and pass the job identifier (JobId) from the initial call to StartContentModeration.  For more information, see Working with Stored Videos in the Amazon Rekognition Devlopers Guide.  GetContentModeration returns detected inappropriate, unwanted, or offensive content moderation labels, and the time they are detected, in an array, ModerationLabels, of ContentModerationDetection objects.  By default, the moderated labels are returned sorted by time, in milliseconds from the start of the video. You can also sort them by moderated label by specifying NAME for the SortBy input parameter.  Since video analysis can return a large number of results, use the MaxResults parameter to limit the number of labels returned in a single call to GetContentModeration. If there are more results than specified in MaxResults, the value of NextToken in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call GetContentModeration and populate the NextToken request parameter with the value of NextToken returned from the previous call to GetContentModeration. For more information, see moderating content in the Amazon Rekognition Developer Guide.
     @Sendable
     @inlinable
-    public func getContentModeration(_ input: GetContentModerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContentModerationResponse {
+    public func getContentModeration(_ input: GetContentModerationRequest, logger: Logger = .current) async throws -> GetContentModerationResponse {
         try await self.client.execute(
             operation: "GetContentModeration", 
             path: "/", 
@@ -1372,7 +1372,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: ContentModerationSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContentModerationResponse {
         let input = GetContentModerationRequest(
             aggregateBy: aggregateBy, 
@@ -1387,7 +1387,7 @@ public struct Rekognition: AWSService {
     /// Gets face detection results for a Amazon Rekognition Video analysis started by StartFaceDetection. Face detection with Amazon Rekognition Video is an asynchronous operation. You start face detection by calling StartFaceDetection which returns a job identifier (JobId). When the face detection operation finishes, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic registered in the initial call to StartFaceDetection. To get the results of the face detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call  GetFaceDetection and pass the job identifier (JobId) from the initial call to StartFaceDetection.  GetFaceDetection returns an array of detected faces (Faces) sorted by the time the faces were detected.  Use MaxResults parameter to limit the number of labels returned. If there are more results than specified in MaxResults, the value of NextToken in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call GetFaceDetection and populate the NextToken request parameter with the token value returned from the previous call to GetFaceDetection. Note that for the GetFaceDetection operation, the returned values for FaceOccluded and EyeDirection will always be "null".
     @Sendable
     @inlinable
-    public func getFaceDetection(_ input: GetFaceDetectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFaceDetectionResponse {
+    public func getFaceDetection(_ input: GetFaceDetectionRequest, logger: Logger = .current) async throws -> GetFaceDetectionResponse {
         try await self.client.execute(
             operation: "GetFaceDetection", 
             path: "/", 
@@ -1409,7 +1409,7 @@ public struct Rekognition: AWSService {
         jobId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFaceDetectionResponse {
         let input = GetFaceDetectionRequest(
             jobId: jobId, 
@@ -1422,7 +1422,7 @@ public struct Rekognition: AWSService {
     /// Retrieves the results of a specific Face Liveness session. It requires the sessionId as input, which was created using CreateFaceLivenessSession. Returns the corresponding Face Liveness confidence score, a reference image that includes a face bounding box, and audit images that also contain face bounding boxes. The Face Liveness confidence score ranges from 0 to 100.  The number of audit images returned by GetFaceLivenessSessionResults is defined by the AuditImagesLimit paramater when calling CreateFaceLivenessSession. Reference images are always returned when possible. For a session that has completed, the response can also include a Feedback list describing conditions that were detected in the selfie-video, such as low lighting or an obstructed face, and Metadata about the client that streamed the session.
     @Sendable
     @inlinable
-    public func getFaceLivenessSessionResults(_ input: GetFaceLivenessSessionResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFaceLivenessSessionResultsResponse {
+    public func getFaceLivenessSessionResults(_ input: GetFaceLivenessSessionResultsRequest, logger: Logger = .current) async throws -> GetFaceLivenessSessionResultsResponse {
         try await self.client.execute(
             operation: "GetFaceLivenessSessionResults", 
             path: "/", 
@@ -1440,7 +1440,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func getFaceLivenessSessionResults(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFaceLivenessSessionResultsResponse {
         let input = GetFaceLivenessSessionResultsRequest(
             sessionId: sessionId
@@ -1451,7 +1451,7 @@ public struct Rekognition: AWSService {
     /// Gets the face search results for Amazon Rekognition Video face search started by StartFaceSearch. The search returns faces in a collection that match the faces of persons detected in a video. It also includes the time(s) that faces are matched in the video. Face search in a video is an asynchronous operation. You start face search by calling to StartFaceSearch which returns a job identifier (JobId). When the search operation finishes, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic registered in the initial call to StartFaceSearch. To get the search results, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call  GetFaceSearch and pass the job identifier (JobId) from the initial call to StartFaceSearch. For more information, see Searching Faces in a Collection in the Amazon Rekognition Developer Guide. The search results are retured in an array, Persons, of PersonMatch objects. EachPersonMatch element contains details about the matching faces in the input collection, person information (facial attributes, bounding boxes, and person identifer) for the matched person, and the time the person was matched in the video.   GetFaceSearch only returns the default   facial attributes (BoundingBox, Confidence,  Landmarks, Pose, and Quality). The other facial attributes listed in the Face object of the following response syntax are not returned. For more information, see FaceDetail in the Amazon Rekognition Developer Guide.   By default, the Persons array is sorted by the time, in milliseconds from the start of the video, persons are matched. You can also sort by persons by specifying INDEX for the SORTBY input parameter.
     @Sendable
     @inlinable
-    public func getFaceSearch(_ input: GetFaceSearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFaceSearchResponse {
+    public func getFaceSearch(_ input: GetFaceSearchRequest, logger: Logger = .current) async throws -> GetFaceSearchResponse {
         try await self.client.execute(
             operation: "GetFaceSearch", 
             path: "/", 
@@ -1475,7 +1475,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: FaceSearchSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFaceSearchResponse {
         let input = GetFaceSearchRequest(
             jobId: jobId, 
@@ -1489,7 +1489,7 @@ public struct Rekognition: AWSService {
     /// Gets the label detection results of a Amazon Rekognition Video analysis started by StartLabelDetection.   The label detection operation is started by a call to StartLabelDetection which returns a job identifier (JobId). When the label detection operation finishes, Amazon Rekognition publishes a completion status to the Amazon Simple Notification Service topic registered in the initial call to StartlabelDetection.  To get the results of the label detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call GetLabelDetection and pass the job identifier (JobId) from the initial call to StartLabelDetection.  GetLabelDetection returns an array of detected labels (Labels) sorted by the time the labels were detected. You can also sort by the label name by specifying NAME for the SortBy input parameter.  If there is no NAME specified, the default sort is by timestamp. You can select how results are aggregated by using the AggregateBy input parameter. The default aggregation method is TIMESTAMPS. You can also aggregate by SEGMENTS, which aggregates all instances of labels detected in a given segment.  The returned Labels array may include the following attributes:   Name - The name of the detected label.   Confidence - The level of confidence in the label assigned to a detected object.    Parents - The ancestor labels for a detected label. GetLabelDetection returns a hierarchical taxonomy of detected labels. For example, a detected car might be assigned the label car. The label car has two parent labels: Vehicle (its parent) and Transportation (its grandparent). The response includes the all ancestors for a label, where every ancestor is a unique label. In the previous example, Car, Vehicle, and Transportation are returned as unique labels in the response.    Aliases - Possible Aliases for the label.    Categories - The label categories that the detected label belongs to.   BoundingBox — Bounding boxes are described for all instances of detected common object labels,  returned in an array of Instance objects. An Instance object contains a BoundingBox object, describing  the location of the label on the input image. It also includes the confidence for the accuracy of the detected bounding box.   Timestamp - Time, in milliseconds from the start of the video, that the label was detected. For aggregation by SEGMENTS,  the StartTimestampMillis, EndTimestampMillis, and DurationMillis structures are what define a segment. Although the “Timestamp” structure is still returned with each label, its value is set to be the same as StartTimestampMillis.   Timestamp and Bounding box information are returned for detected Instances, only if aggregation is done by TIMESTAMPS. If aggregating by SEGMENTS, information about detected instances isn’t returned.  The version of the label model used for the detection is also returned.  Note DominantColors isn't returned for Instances, although it is shown as part of the response in the sample seen below.  Use MaxResults parameter to limit the number of labels returned. If there are more results than specified in MaxResults, the value of NextToken in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call GetlabelDetection and populate the NextToken request parameter with the token value returned from the previous call to GetLabelDetection. If you are retrieving results while using the Amazon Simple Notification Service, note that you will receive an "ERROR" notification if the job encounters an issue.
     @Sendable
     @inlinable
-    public func getLabelDetection(_ input: GetLabelDetectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLabelDetectionResponse {
+    public func getLabelDetection(_ input: GetLabelDetectionRequest, logger: Logger = .current) async throws -> GetLabelDetectionResponse {
         try await self.client.execute(
             operation: "GetLabelDetection", 
             path: "/", 
@@ -1515,7 +1515,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: LabelDetectionSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLabelDetectionResponse {
         let input = GetLabelDetectionRequest(
             aggregateBy: aggregateBy, 
@@ -1531,7 +1531,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.   Retrieves the results for a given media analysis job.  Takes a JobId returned by StartMediaAnalysisJob.
     @Sendable
     @inlinable
-    public func getMediaAnalysisJob(_ input: GetMediaAnalysisJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMediaAnalysisJobResponse {
+    public func getMediaAnalysisJob(_ input: GetMediaAnalysisJobRequest, logger: Logger = .current) async throws -> GetMediaAnalysisJobResponse {
         try await self.client.execute(
             operation: "GetMediaAnalysisJob", 
             path: "/", 
@@ -1550,7 +1550,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func getMediaAnalysisJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMediaAnalysisJobResponse {
         let input = GetMediaAnalysisJobRequest(
             jobId: jobId
@@ -1561,7 +1561,7 @@ public struct Rekognition: AWSService {
     ///   End of support notice: On October 31, 2025, AWS will discontinue support for Amazon Rekognition People Pathing. After October 31, 2025, you will no longer be able to use the Rekognition People Pathing capability. For more information, visit this blog post.  Gets the path tracking results of a Amazon Rekognition Video analysis started by StartPersonTracking. The person path tracking operation is started by a call to StartPersonTracking which returns a job identifier (JobId). When the operation finishes, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic registered in the initial call to StartPersonTracking. To get the results of the person path tracking operation, first check  that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call  GetPersonTracking and pass the job identifier (JobId) from the initial call to StartPersonTracking.  GetPersonTracking returns an array, Persons, of tracked persons and the time(s) their  paths were tracked in the video.    GetPersonTracking only returns the default   facial attributes (BoundingBox, Confidence,  Landmarks, Pose, and Quality). The other facial attributes listed in the Face object of the following response syntax are not returned.  For more information, see FaceDetail in the Amazon Rekognition Developer Guide.  By default, the array is sorted by the time(s) a person's path is tracked in the video. You can sort by tracked persons by specifying INDEX for the SortBy input parameter. Use the MaxResults parameter to limit the number of items returned. If there are more results than specified in MaxResults, the value of NextToken in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call GetPersonTracking and populate the NextToken request parameter with the token value returned from the previous call to GetPersonTracking.
     @Sendable
     @inlinable
-    public func getPersonTracking(_ input: GetPersonTrackingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPersonTrackingResponse {
+    public func getPersonTracking(_ input: GetPersonTrackingRequest, logger: Logger = .current) async throws -> GetPersonTrackingResponse {
         try await self.client.execute(
             operation: "GetPersonTracking", 
             path: "/", 
@@ -1585,7 +1585,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortBy: PersonTrackingSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPersonTrackingResponse {
         let input = GetPersonTrackingRequest(
             jobId: jobId, 
@@ -1599,7 +1599,7 @@ public struct Rekognition: AWSService {
     /// Gets the segment detection results of a Amazon Rekognition Video analysis started by StartSegmentDetection. Segment detection with Amazon Rekognition Video is an asynchronous operation. You start segment detection by  calling StartSegmentDetection which returns a job identifier (JobId). When the segment detection operation finishes, Amazon Rekognition publishes a completion status to the Amazon Simple Notification Service topic registered in the initial call to StartSegmentDetection. To get the results of the segment detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED.  if so, call GetSegmentDetection and pass the job identifier (JobId) from the initial call of StartSegmentDetection.  GetSegmentDetection returns detected segments in an array (Segments) of SegmentDetection objects. Segments is sorted by the segment types  specified in the SegmentTypes input parameter of StartSegmentDetection.  Each element of the array includes the detected segment, the precentage confidence in the acuracy  of the detected segment, the type of the segment, and the frame in which the segment was detected. Use SelectedSegmentTypes to find out the type of segment detection requested in the  call to StartSegmentDetection. Use the MaxResults parameter to limit the number of segment detections returned. If there are more results than  specified in MaxResults, the value of NextToken in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call GetSegmentDetection and populate the NextToken request parameter with the token value returned from the previous  call to GetSegmentDetection. For more information, see Detecting video segments in stored video in the Amazon Rekognition Developer Guide.
     @Sendable
     @inlinable
-    public func getSegmentDetection(_ input: GetSegmentDetectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSegmentDetectionResponse {
+    public func getSegmentDetection(_ input: GetSegmentDetectionRequest, logger: Logger = .current) async throws -> GetSegmentDetectionResponse {
         try await self.client.execute(
             operation: "GetSegmentDetection", 
             path: "/", 
@@ -1621,7 +1621,7 @@ public struct Rekognition: AWSService {
         jobId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSegmentDetectionResponse {
         let input = GetSegmentDetectionRequest(
             jobId: jobId, 
@@ -1634,7 +1634,7 @@ public struct Rekognition: AWSService {
     /// Gets the text detection results of a Amazon Rekognition Video analysis started by StartTextDetection. Text detection with Amazon Rekognition Video is an asynchronous operation. You start text detection by  calling StartTextDetection which returns a job identifier (JobId) When the text detection operation finishes, Amazon Rekognition publishes a completion status to the Amazon Simple Notification Service topic registered in the initial call to StartTextDetection. To get the results of the text detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED.  if so, call GetTextDetection and pass the job identifier (JobId) from the initial call of StartLabelDetection.  GetTextDetection returns an array of detected text (TextDetections) sorted by  the time the text was detected, up to 100 words per frame of video. Each element of the array includes the detected text, the precentage confidence in the acuracy  of the detected text, the time the text was detected, bounding box information for where the text was located, and unique identifiers for words and their lines. Use MaxResults parameter to limit the number of text detections returned. If there are more results than  specified in MaxResults, the value of NextToken in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call GetTextDetection and populate the NextToken request parameter with the token value returned from the previous  call to GetTextDetection.
     @Sendable
     @inlinable
-    public func getTextDetection(_ input: GetTextDetectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTextDetectionResponse {
+    public func getTextDetection(_ input: GetTextDetectionRequest, logger: Logger = .current) async throws -> GetTextDetectionResponse {
         try await self.client.execute(
             operation: "GetTextDetection", 
             path: "/", 
@@ -1656,7 +1656,7 @@ public struct Rekognition: AWSService {
         jobId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTextDetectionResponse {
         let input = GetTextDetectionRequest(
             jobId: jobId, 
@@ -1669,7 +1669,7 @@ public struct Rekognition: AWSService {
     /// Detects faces in the input image and adds them to the specified collection.  Amazon Rekognition doesn't save the actual faces that are detected. Instead, the underlying detection algorithm first detects the faces in the input image. For each face, the algorithm extracts facial features into a feature vector, and stores it in the backend database. Amazon Rekognition uses feature vectors when it performs face match and search operations using the SearchFaces and SearchFacesByImage operations. For more information, see Adding faces to a collection in the Amazon Rekognition Developer Guide. To get the number of faces in a collection, call DescribeCollection.  If you're using version 1.0 of the face detection model, IndexFaces indexes the 15 largest faces in the input image. Later versions of the face detection model index the 100 largest faces in the input image.  If you're using version 4 or later of the face model, image orientation information is not returned in the OrientationCorrection field.  To determine which version of the model you're using, call DescribeCollection and supply the collection ID. You can also get the model version from the value of FaceModelVersion in the response from IndexFaces  For more information, see Model Versioning in the Amazon Rekognition Developer Guide. If you provide the optional ExternalImageId for the input image you provided, Amazon Rekognition associates this ID with all faces that it detects. When you call the ListFaces operation, the response returns the external ID. You can use this external image ID to create a client-side index to associate the faces with each image. You can then use the index to find all faces in an image. You can specify the maximum number of faces to index with the MaxFaces input parameter. This is useful when you want to index the largest faces in an image and don't want to index smaller faces, such as those belonging to people standing in the background. The QualityFilter input parameter allows you to filter out detected faces that don’t meet a required quality bar. The quality bar is based on a variety of common use cases. By default, IndexFaces chooses the quality bar that's used to filter faces. You can also explicitly choose the quality bar. Use QualityFilter, to set the quality bar by specifying LOW, MEDIUM, or HIGH. If you do not want to filter detected faces, specify NONE.   To use quality filtering, you need a collection associated with version 3 of the face model or higher. To get the version of the face model associated with a collection, call DescribeCollection.   Information about faces detected in an image, but not indexed, is returned in an array of UnindexedFace objects, UnindexedFaces. Faces aren't indexed for reasons such as:   The number of faces detected exceeds the value of the MaxFaces request parameter.   The face is too small compared to the image dimensions.   The face is too blurry.   The image is too dark.   The face has an extreme pose.   The face doesn’t have enough detail to be suitable for face search.   In response, the IndexFaces operation returns an array of metadata for all detected faces, FaceRecords. This includes:    The bounding box, BoundingBox, of the detected face.    A confidence value, Confidence, which indicates the confidence that the bounding box contains a face.   A face ID, FaceId, assigned by the service for each face that's detected and stored.   An image ID, ImageId, assigned by the service for the input image.   If you request ALL or specific facial attributes (e.g., FACE_OCCLUDED) by using the detectionAttributes parameter, Amazon Rekognition returns detailed facial attributes, such as facial landmarks (for example, location of eye and mouth), facial occlusion, and other facial attributes. If you provide the same image, specify the same collection, and use the same external ID in the IndexFaces operation, Amazon Rekognition doesn't save duplicate face metadata.  The input image is passed either as base64-encoded image bytes, or as a reference to an image in an Amazon S3 bucket. If you use the AWS CLI to call Amazon Rekognition operations, passing image bytes isn't supported. The image must be formatted as a PNG or JPEG file.  This operation requires permissions to perform the rekognition:IndexFaces action.
     @Sendable
     @inlinable
-    public func indexFaces(_ input: IndexFacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IndexFacesResponse {
+    public func indexFaces(_ input: IndexFacesRequest, logger: Logger = .current) async throws -> IndexFacesResponse {
         try await self.client.execute(
             operation: "IndexFaces", 
             path: "/", 
@@ -1697,7 +1697,7 @@ public struct Rekognition: AWSService {
         image: Image,
         maxFaces: Int? = nil,
         qualityFilter: QualityFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IndexFacesResponse {
         let input = IndexFacesRequest(
             collectionId: collectionId, 
@@ -1713,7 +1713,7 @@ public struct Rekognition: AWSService {
     /// Returns list of collection IDs in your account. If the result is truncated, the response also provides a NextToken that you can use in the subsequent request to fetch the next set of collection IDs. For an example, see Listing collections in the Amazon Rekognition Developer Guide. This operation requires permissions to perform the rekognition:ListCollections action.
     @Sendable
     @inlinable
-    public func listCollections(_ input: ListCollectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollectionsResponse {
+    public func listCollections(_ input: ListCollectionsRequest, logger: Logger = .current) async throws -> ListCollectionsResponse {
         try await self.client.execute(
             operation: "ListCollections", 
             path: "/", 
@@ -1733,7 +1733,7 @@ public struct Rekognition: AWSService {
     public func listCollections(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollectionsResponse {
         let input = ListCollectionsRequest(
             maxResults: maxResults, 
@@ -1750,7 +1750,7 @@ public struct Rekognition: AWSService {
     ///  This operation requires permissions to perform the rekognition:ListDatasetEntries action.
     @Sendable
     @inlinable
-    public func listDatasetEntries(_ input: ListDatasetEntriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetEntriesResponse {
+    public func listDatasetEntries(_ input: ListDatasetEntriesRequest, logger: Logger = .current) async throws -> ListDatasetEntriesResponse {
         try await self.client.execute(
             operation: "ListDatasetEntries", 
             path: "/", 
@@ -1785,7 +1785,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sourceRefContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetEntriesResponse {
         let input = ListDatasetEntriesRequest(
             containsLabels: containsLabels, 
@@ -1803,7 +1803,7 @@ public struct Rekognition: AWSService {
     ///   Lists the labels in a dataset. Amazon Rekognition Custom Labels uses labels to describe images. For more information, see Labeling images in the Amazon Rekognition Custom Labels Developer Guide.
     @Sendable
     @inlinable
-    public func listDatasetLabels(_ input: ListDatasetLabelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetLabelsResponse {
+    public func listDatasetLabels(_ input: ListDatasetLabelsRequest, logger: Logger = .current) async throws -> ListDatasetLabelsResponse {
         try await self.client.execute(
             operation: "ListDatasetLabels", 
             path: "/", 
@@ -1826,7 +1826,7 @@ public struct Rekognition: AWSService {
         datasetArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetLabelsResponse {
         let input = ListDatasetLabelsRequest(
             datasetArn: datasetArn, 
@@ -1839,7 +1839,7 @@ public struct Rekognition: AWSService {
     /// Returns metadata for faces in the specified collection. This metadata includes information such as the bounding box coordinates, the confidence (that the bounding box contains a face), and face ID. For an example, see Listing Faces in a Collection in the Amazon Rekognition Developer Guide. This operation requires permissions to perform the rekognition:ListFaces action.
     @Sendable
     @inlinable
-    public func listFaces(_ input: ListFacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFacesResponse {
+    public func listFaces(_ input: ListFacesRequest, logger: Logger = .current) async throws -> ListFacesResponse {
         try await self.client.execute(
             operation: "ListFaces", 
             path: "/", 
@@ -1865,7 +1865,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFacesResponse {
         let input = ListFacesRequest(
             collectionId: collectionId, 
@@ -1881,7 +1881,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.   Returns a list of media analysis jobs. Results are sorted by CreationTimestamp in descending order.
     @Sendable
     @inlinable
-    public func listMediaAnalysisJobs(_ input: ListMediaAnalysisJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMediaAnalysisJobsResponse {
+    public func listMediaAnalysisJobs(_ input: ListMediaAnalysisJobsRequest, logger: Logger = .current) async throws -> ListMediaAnalysisJobsResponse {
         try await self.client.execute(
             operation: "ListMediaAnalysisJobs", 
             path: "/", 
@@ -1902,7 +1902,7 @@ public struct Rekognition: AWSService {
     public func listMediaAnalysisJobs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMediaAnalysisJobsResponse {
         let input = ListMediaAnalysisJobsRequest(
             maxResults: maxResults, 
@@ -1914,7 +1914,7 @@ public struct Rekognition: AWSService {
     ///  This operation applies only to Amazon Rekognition Custom Labels.  Gets a list of the project policies attached to a project. To attach a project policy to a project, call PutProjectPolicy. To remove a project policy from a project, call DeleteProjectPolicy. This operation requires permissions to perform the rekognition:ListProjectPolicies action.
     @Sendable
     @inlinable
-    public func listProjectPolicies(_ input: ListProjectPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectPoliciesResponse {
+    public func listProjectPolicies(_ input: ListProjectPoliciesRequest, logger: Logger = .current) async throws -> ListProjectPoliciesResponse {
         try await self.client.execute(
             operation: "ListProjectPolicies", 
             path: "/", 
@@ -1936,7 +1936,7 @@ public struct Rekognition: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         projectArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectPoliciesResponse {
         let input = ListProjectPoliciesRequest(
             maxResults: maxResults, 
@@ -1950,7 +1950,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.   Gets a list of stream processors that you have created with CreateStreamProcessor.
     @Sendable
     @inlinable
-    public func listStreamProcessors(_ input: ListStreamProcessorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamProcessorsResponse {
+    public func listStreamProcessors(_ input: ListStreamProcessorsRequest, logger: Logger = .current) async throws -> ListStreamProcessorsResponse {
         try await self.client.execute(
             operation: "ListStreamProcessors", 
             path: "/", 
@@ -1971,7 +1971,7 @@ public struct Rekognition: AWSService {
     public func listStreamProcessors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamProcessorsResponse {
         let input = ListStreamProcessorsRequest(
             maxResults: maxResults, 
@@ -1983,7 +1983,7 @@ public struct Rekognition: AWSService {
     ///  Returns a list of tags in an Amazon Rekognition collection, stream processor, or Custom Labels model.  This operation requires permissions to perform the rekognition:ListTagsForResource action.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2001,7 +2001,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2012,7 +2012,7 @@ public struct Rekognition: AWSService {
     /// Returns metadata of the User such as UserID in the specified collection. Anonymous User (to reserve faces without any identity) is not returned as part of this request. The results are sorted by system generated primary key ID. If the response is truncated, NextToken is returned in the response that can be used in the subsequent request to retrieve the next set of identities.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/", 
@@ -2034,7 +2034,7 @@ public struct Rekognition: AWSService {
         collectionId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             collectionId: collectionId, 
@@ -2047,7 +2047,7 @@ public struct Rekognition: AWSService {
     ///  This operation applies only to Amazon Rekognition Custom Labels.  Attaches a project policy to a Amazon Rekognition Custom Labels project in a trusting AWS account. A project policy specifies that a trusted AWS account can copy a model version from a trusting AWS account to a project in the trusted AWS account. To copy a model version you use the CopyProjectVersion operation. Only applies to Custom Labels projects. For more information about the format of a project policy document, see Attaching a project policy (SDK) in the Amazon Rekognition Custom Labels Developer Guide.  The response from PutProjectPolicy is a revision ID for the project policy. You can attach multiple project policies to a project. You can also update an existing project policy by specifying the policy revision ID of the existing policy. To remove a project policy from a project, call DeleteProjectPolicy. To get a list of project policies attached to a project, call ListProjectPolicies.  You copy a model version by calling CopyProjectVersion. This operation requires permissions to perform the rekognition:PutProjectPolicy action.
     @Sendable
     @inlinable
-    public func putProjectPolicy(_ input: PutProjectPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutProjectPolicyResponse {
+    public func putProjectPolicy(_ input: PutProjectPolicyRequest, logger: Logger = .current) async throws -> PutProjectPolicyResponse {
         try await self.client.execute(
             operation: "PutProjectPolicy", 
             path: "/", 
@@ -2071,7 +2071,7 @@ public struct Rekognition: AWSService {
         policyName: String,
         policyRevisionId: String? = nil,
         projectArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutProjectPolicyResponse {
         let input = PutProjectPolicyRequest(
             policyDocument: policyDocument, 
@@ -2085,7 +2085,7 @@ public struct Rekognition: AWSService {
     /// Returns an array of celebrities recognized in the input image. For more information, see Recognizing celebrities in the Amazon Rekognition Developer Guide.   RecognizeCelebrities returns the 64 largest faces in the image. It lists the recognized celebrities in the CelebrityFaces array and any unrecognized faces in the UnrecognizedFaces array. RecognizeCelebrities doesn't return celebrities whose faces aren't among the largest 64 faces in the image. For each celebrity recognized, RecognizeCelebrities returns a Celebrity object. The Celebrity object contains the celebrity name, ID, URL links to additional information, match confidence, and a ComparedFace object that you can use to locate the celebrity's face on the image. Amazon Rekognition doesn't retain information about which images a celebrity has been recognized in. Your application must store this information and use the Celebrity ID property as a unique identifier for the celebrity. If you don't store the celebrity name or additional information URLs returned by RecognizeCelebrities, you will need the ID to identify the celebrity in a call to the GetCelebrityInfo operation. You pass the input image either as base64-encoded image bytes or as a reference to an image in an Amazon S3 bucket. If you use the AWS CLI to call Amazon Rekognition operations, passing image bytes is not supported. The image must be either a PNG or JPEG formatted file.  For an example, see Recognizing celebrities in an image in the Amazon Rekognition Developer Guide. This operation requires permissions to perform the rekognition:RecognizeCelebrities operation.
     @Sendable
     @inlinable
-    public func recognizeCelebrities(_ input: RecognizeCelebritiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RecognizeCelebritiesResponse {
+    public func recognizeCelebrities(_ input: RecognizeCelebritiesRequest, logger: Logger = .current) async throws -> RecognizeCelebritiesResponse {
         try await self.client.execute(
             operation: "RecognizeCelebrities", 
             path: "/", 
@@ -2103,7 +2103,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func recognizeCelebrities(
         image: Image,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RecognizeCelebritiesResponse {
         let input = RecognizeCelebritiesRequest(
             image: image
@@ -2114,7 +2114,7 @@ public struct Rekognition: AWSService {
     /// For a given input face ID, searches for matching faces in the collection the face belongs to. You get a face ID when you add a face to the collection using the IndexFaces operation. The operation compares the features of the input face with faces in the specified collection.   You can also search faces without indexing faces by using the SearchFacesByImage operation.  The operation response returns an array of faces that match, ordered by similarity score with the highest similarity first. More specifically, it is an array of metadata for each face match that is found. Along with the metadata, the response also includes a confidence value for each face match, indicating the confidence that the specific face matches the input face.  For an example, see Searching for a face using its face ID in the Amazon Rekognition Developer Guide. This operation requires permissions to perform the rekognition:SearchFaces action.
     @Sendable
     @inlinable
-    public func searchFaces(_ input: SearchFacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchFacesResponse {
+    public func searchFaces(_ input: SearchFacesRequest, logger: Logger = .current) async throws -> SearchFacesResponse {
         try await self.client.execute(
             operation: "SearchFaces", 
             path: "/", 
@@ -2138,7 +2138,7 @@ public struct Rekognition: AWSService {
         faceId: String,
         faceMatchThreshold: Float? = nil,
         maxFaces: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchFacesResponse {
         let input = SearchFacesRequest(
             collectionId: collectionId, 
@@ -2152,7 +2152,7 @@ public struct Rekognition: AWSService {
     /// For a given input image, first detects the largest face in the image, and then searches the specified collection for matching faces. The operation compares the features of the input face with faces in the specified collection.   To search for all faces in an input image, you might first call the IndexFaces operation, and then use the face IDs returned in subsequent calls to the SearchFaces operation.  You can also call the DetectFaces operation and use the bounding boxes in the response to make face crops, which then you can pass in to the SearchFacesByImage operation.   You pass the input image either as base64-encoded image bytes or as a reference to an image in an Amazon S3 bucket. If you use the AWS CLI to call Amazon Rekognition operations, passing image bytes is not supported. The image must be either a PNG or JPEG formatted file.  The response returns an array of faces that match, ordered by similarity score with the highest similarity first. More specifically, it is an array of metadata for each face match found. Along with the metadata, the response also includes a similarity indicating how similar the face is to the input face. In the response, the operation also returns the bounding box (and a confidence level that the bounding box contains a face) of the face that Amazon Rekognition used for the input image.  If no faces are detected in the input image, SearchFacesByImage returns an InvalidParameterException error.  For an example, Searching for a Face Using an Image in the Amazon Rekognition Developer Guide. The QualityFilter input parameter allows you to filter out detected faces that don’t meet a required quality bar. The quality bar is based on a variety of common use cases. Use QualityFilter to set the quality bar for filtering by specifying LOW, MEDIUM, or HIGH. If you do not want to filter detected faces, specify NONE. The default value is NONE.  To use quality filtering, you need a collection associated with version 3 of the face model or higher. To get the version of the face model associated with a collection, call DescribeCollection.   This operation requires permissions to perform the rekognition:SearchFacesByImage action.
     @Sendable
     @inlinable
-    public func searchFacesByImage(_ input: SearchFacesByImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchFacesByImageResponse {
+    public func searchFacesByImage(_ input: SearchFacesByImageRequest, logger: Logger = .current) async throws -> SearchFacesByImageResponse {
         try await self.client.execute(
             operation: "SearchFacesByImage", 
             path: "/", 
@@ -2178,7 +2178,7 @@ public struct Rekognition: AWSService {
         image: Image,
         maxFaces: Int? = nil,
         qualityFilter: QualityFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchFacesByImageResponse {
         let input = SearchFacesByImageRequest(
             collectionId: collectionId, 
@@ -2193,7 +2193,7 @@ public struct Rekognition: AWSService {
     /// Searches for UserIDs within a collection based on a FaceId or UserId. This API can be used to find the closest UserID (with a highest similarity) to associate a face. The request must be provided with either FaceId or UserId. The operation returns an array of UserID that match the FaceId or UserId, ordered by similarity score with the highest similarity first.
     @Sendable
     @inlinable
-    public func searchUsers(_ input: SearchUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchUsersResponse {
+    public func searchUsers(_ input: SearchUsersRequest, logger: Logger = .current) async throws -> SearchUsersResponse {
         try await self.client.execute(
             operation: "SearchUsers", 
             path: "/", 
@@ -2219,7 +2219,7 @@ public struct Rekognition: AWSService {
         maxUsers: Int? = nil,
         userId: String? = nil,
         userMatchThreshold: Float? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchUsersResponse {
         let input = SearchUsersRequest(
             collectionId: collectionId, 
@@ -2234,7 +2234,7 @@ public struct Rekognition: AWSService {
     /// Searches for UserIDs using a supplied image. It first detects the largest face in the image, and then searches a specified collection for matching UserIDs.  The operation returns an array of UserIDs that match the face in the supplied image, ordered by similarity score with the highest similarity first. It also returns a bounding box for the face found in the input image.  Information about faces detected in the supplied image, but not used for the search, is returned in an array of UnsearchedFace objects. If no valid face is detected in the image, the response will contain an empty UserMatches list and no SearchedFace object.
     @Sendable
     @inlinable
-    public func searchUsersByImage(_ input: SearchUsersByImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchUsersByImageResponse {
+    public func searchUsersByImage(_ input: SearchUsersByImageRequest, logger: Logger = .current) async throws -> SearchUsersByImageResponse {
         try await self.client.execute(
             operation: "SearchUsersByImage", 
             path: "/", 
@@ -2260,7 +2260,7 @@ public struct Rekognition: AWSService {
         maxUsers: Int? = nil,
         qualityFilter: QualityFilter? = nil,
         userMatchThreshold: Float? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchUsersByImageResponse {
         let input = SearchUsersByImageRequest(
             collectionId: collectionId, 
@@ -2275,7 +2275,7 @@ public struct Rekognition: AWSService {
     /// Starts asynchronous recognition of celebrities in a stored video. Amazon Rekognition Video can detect celebrities in a video must be stored in an Amazon S3 bucket. Use Video to specify the bucket name and the filename of the video. StartCelebrityRecognition returns a job identifier (JobId) which you use to get the results of the analysis. When celebrity recognition analysis is finished, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic that you specify in NotificationChannel. To get the results of the celebrity recognition analysis, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call  GetCelebrityRecognition and pass the job identifier (JobId) from the initial call to StartCelebrityRecognition.  For more information, see Recognizing celebrities in the Amazon Rekognition Developer Guide.
     @Sendable
     @inlinable
-    public func startCelebrityRecognition(_ input: StartCelebrityRecognitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCelebrityRecognitionResponse {
+    public func startCelebrityRecognition(_ input: StartCelebrityRecognitionRequest, logger: Logger = .current) async throws -> StartCelebrityRecognitionResponse {
         try await self.client.execute(
             operation: "StartCelebrityRecognition", 
             path: "/", 
@@ -2299,7 +2299,7 @@ public struct Rekognition: AWSService {
         jobTag: String? = nil,
         notificationChannel: NotificationChannel? = nil,
         video: Video,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCelebrityRecognitionResponse {
         let input = StartCelebrityRecognitionRequest(
             clientRequestToken: clientRequestToken, 
@@ -2313,7 +2313,7 @@ public struct Rekognition: AWSService {
     ///  Starts asynchronous detection of inappropriate, unwanted, or offensive content in a stored video. For a list of moderation labels in Amazon Rekognition, see Using the image and video moderation APIs. Amazon Rekognition Video can moderate content in a video stored in an Amazon S3 bucket. Use Video to specify the bucket name and the filename of the video. StartContentModeration returns a job identifier (JobId) which you use to get the results of the analysis. When content analysis is finished, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic that you specify in NotificationChannel. To get the results of the content analysis, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call GetContentModeration and pass the job identifier (JobId) from the initial call to StartContentModeration.  For more information, see Moderating content in the Amazon Rekognition Developer Guide.
     @Sendable
     @inlinable
-    public func startContentModeration(_ input: StartContentModerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartContentModerationResponse {
+    public func startContentModeration(_ input: StartContentModerationRequest, logger: Logger = .current) async throws -> StartContentModerationResponse {
         try await self.client.execute(
             operation: "StartContentModeration", 
             path: "/", 
@@ -2339,7 +2339,7 @@ public struct Rekognition: AWSService {
         minConfidence: Float? = nil,
         notificationChannel: NotificationChannel? = nil,
         video: Video,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartContentModerationResponse {
         let input = StartContentModerationRequest(
             clientRequestToken: clientRequestToken, 
@@ -2354,7 +2354,7 @@ public struct Rekognition: AWSService {
     /// Starts asynchronous detection of faces in a stored video. Amazon Rekognition Video can detect faces in a video stored in an Amazon S3 bucket. Use Video to specify the bucket name and the filename of the video. StartFaceDetection returns a job identifier (JobId) that you use to get the results of the operation. When face detection is finished, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic that you specify in NotificationChannel. To get the results of the face detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call  GetFaceDetection and pass the job identifier (JobId) from the initial call to StartFaceDetection. For more information, see Detecting faces in a stored video in the  Amazon Rekognition Developer Guide.
     @Sendable
     @inlinable
-    public func startFaceDetection(_ input: StartFaceDetectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFaceDetectionResponse {
+    public func startFaceDetection(_ input: StartFaceDetectionRequest, logger: Logger = .current) async throws -> StartFaceDetectionResponse {
         try await self.client.execute(
             operation: "StartFaceDetection", 
             path: "/", 
@@ -2380,7 +2380,7 @@ public struct Rekognition: AWSService {
         jobTag: String? = nil,
         notificationChannel: NotificationChannel? = nil,
         video: Video,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFaceDetectionResponse {
         let input = StartFaceDetectionRequest(
             clientRequestToken: clientRequestToken, 
@@ -2395,7 +2395,7 @@ public struct Rekognition: AWSService {
     /// Starts the asynchronous search for faces in a collection that match the faces of persons detected in a stored video. The video must be stored in an Amazon S3 bucket. Use Video to specify the bucket name and the filename of the video. StartFaceSearch returns a job identifier (JobId) which you use to get the search results once the search has completed. When searching is finished, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic that you specify in NotificationChannel. To get the search results, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call GetFaceSearch and pass the job identifier (JobId) from the initial call to StartFaceSearch. For more information, see Searching stored videos for faces.
     @Sendable
     @inlinable
-    public func startFaceSearch(_ input: StartFaceSearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFaceSearchResponse {
+    public func startFaceSearch(_ input: StartFaceSearchRequest, logger: Logger = .current) async throws -> StartFaceSearchResponse {
         try await self.client.execute(
             operation: "StartFaceSearch", 
             path: "/", 
@@ -2423,7 +2423,7 @@ public struct Rekognition: AWSService {
         jobTag: String? = nil,
         notificationChannel: NotificationChannel? = nil,
         video: Video,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFaceSearchResponse {
         let input = StartFaceSearchRequest(
             clientRequestToken: clientRequestToken, 
@@ -2439,7 +2439,7 @@ public struct Rekognition: AWSService {
     /// Starts asynchronous detection of labels in a stored video. Amazon Rekognition Video can detect labels in a video. Labels are instances of real-world entities. This includes objects like flower, tree, and table; events like wedding, graduation, and birthday party; concepts like landscape, evening, and nature; and activities like a person getting out of a car or a person skiing. The video must be stored in an Amazon S3 bucket. Use Video to specify the bucket name and the filename of the video. StartLabelDetection returns a job identifier (JobId) which you use to get the results of the operation. When label detection is finished, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic that you specify in NotificationChannel. To get the results of the label detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call  GetLabelDetection and pass the job identifier (JobId) from the initial call to StartLabelDetection.  Optional Parameters   StartLabelDetection has the GENERAL_LABELS Feature applied by default.  This feature allows you to provide filtering criteria to the Settings parameter. You can filter with sets of individual labels or with label categories. You can specify inclusive filters, exclusive filters, or a combination of inclusive and exclusive filters. For more information on filtering, see Detecting labels in a video. You can specify MinConfidence to control the confidence threshold for the labels returned. The default is 50.
     @Sendable
     @inlinable
-    public func startLabelDetection(_ input: StartLabelDetectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartLabelDetectionResponse {
+    public func startLabelDetection(_ input: StartLabelDetectionRequest, logger: Logger = .current) async throws -> StartLabelDetectionResponse {
         try await self.client.execute(
             operation: "StartLabelDetection", 
             path: "/", 
@@ -2469,7 +2469,7 @@ public struct Rekognition: AWSService {
         notificationChannel: NotificationChannel? = nil,
         settings: LabelDetectionSettings? = nil,
         video: Video,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartLabelDetectionResponse {
         let input = StartLabelDetectionRequest(
             clientRequestToken: clientRequestToken, 
@@ -2487,7 +2487,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.   Initiates a new media analysis job. Accepts a manifest file in an Amazon S3 bucket. The output is a manifest file and a summary of the manifest stored in the Amazon S3 bucket.
     @Sendable
     @inlinable
-    public func startMediaAnalysisJob(_ input: StartMediaAnalysisJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMediaAnalysisJobResponse {
+    public func startMediaAnalysisJob(_ input: StartMediaAnalysisJobRequest, logger: Logger = .current) async throws -> StartMediaAnalysisJobResponse {
         try await self.client.execute(
             operation: "StartMediaAnalysisJob", 
             path: "/", 
@@ -2516,7 +2516,7 @@ public struct Rekognition: AWSService {
         kmsKeyId: String? = nil,
         operationsConfig: MediaAnalysisOperationsConfig,
         outputConfig: MediaAnalysisOutputConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMediaAnalysisJobResponse {
         let input = StartMediaAnalysisJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2532,7 +2532,7 @@ public struct Rekognition: AWSService {
     ///   End of support notice: On October 31, 2025, AWS will discontinue support for Amazon Rekognition People Pathing. After October 31, 2025, you will no longer be able to use the Rekognition People Pathing capability. For more information, visit this blog post.  Starts the asynchronous tracking of a person's path in a stored video. Amazon Rekognition Video can track the path of people in a video stored in an Amazon S3 bucket. Use Video to specify the bucket name and the filename of the video. StartPersonTracking returns a job identifier (JobId) which you use to get the results of the operation. When label detection is finished, Amazon Rekognition publishes a completion status to the Amazon Simple Notification Service topic that you specify in NotificationChannel.  To get the results of the person detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call  GetPersonTracking and pass the job identifier (JobId) from the initial call to StartPersonTracking.
     @Sendable
     @inlinable
-    public func startPersonTracking(_ input: StartPersonTrackingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPersonTrackingResponse {
+    public func startPersonTracking(_ input: StartPersonTrackingRequest, logger: Logger = .current) async throws -> StartPersonTrackingResponse {
         try await self.client.execute(
             operation: "StartPersonTracking", 
             path: "/", 
@@ -2556,7 +2556,7 @@ public struct Rekognition: AWSService {
         jobTag: String? = nil,
         notificationChannel: NotificationChannel? = nil,
         video: Video,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPersonTrackingResponse {
         let input = StartPersonTrackingRequest(
             clientRequestToken: clientRequestToken, 
@@ -2570,7 +2570,7 @@ public struct Rekognition: AWSService {
     ///  This operation applies only to Amazon Rekognition Custom Labels.  Starts the running of the version of a model. Starting a model takes a while to complete. To check the current state of the model, use DescribeProjectVersions.  Once the model is running, you can detect custom labels in new images by calling  DetectCustomLabels.  You are charged for the amount of time that the model is running. To stop a running model, call StopProjectVersion.  This operation requires permissions to perform the  rekognition:StartProjectVersion action.
     @Sendable
     @inlinable
-    public func startProjectVersion(_ input: StartProjectVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartProjectVersionResponse {
+    public func startProjectVersion(_ input: StartProjectVersionRequest, logger: Logger = .current) async throws -> StartProjectVersionResponse {
         try await self.client.execute(
             operation: "StartProjectVersion", 
             path: "/", 
@@ -2592,7 +2592,7 @@ public struct Rekognition: AWSService {
         maxInferenceUnits: Int? = nil,
         minInferenceUnits: Int,
         projectVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartProjectVersionResponse {
         let input = StartProjectVersionRequest(
             maxInferenceUnits: maxInferenceUnits, 
@@ -2605,7 +2605,7 @@ public struct Rekognition: AWSService {
     /// Starts asynchronous detection of segment detection in a stored video. Amazon Rekognition Video can detect segments in a video stored in an Amazon S3 bucket. Use Video to specify the bucket name and  the filename of the video. StartSegmentDetection returns a job identifier (JobId) which you use to get  the results of the operation. When segment detection is finished, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic that you specify in NotificationChannel. You can use the Filters (StartSegmentDetectionFilters)  input parameter to specify the minimum detection confidence returned in the response.  Within Filters, use ShotFilter (StartShotDetectionFilter) to filter detected shots. Use  TechnicalCueFilter (StartTechnicalCueDetectionFilter) to filter technical cues.  To get the results of the segment detection operation, first check that the status value published to the Amazon SNS  topic is SUCCEEDED. if so, call GetSegmentDetection and pass the job identifier (JobId)  from the initial call to StartSegmentDetection.  For more information, see Detecting video segments in stored video in the Amazon Rekognition Developer Guide.
     @Sendable
     @inlinable
-    public func startSegmentDetection(_ input: StartSegmentDetectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSegmentDetectionResponse {
+    public func startSegmentDetection(_ input: StartSegmentDetectionRequest, logger: Logger = .current) async throws -> StartSegmentDetectionResponse {
         try await self.client.execute(
             operation: "StartSegmentDetection", 
             path: "/", 
@@ -2633,7 +2633,7 @@ public struct Rekognition: AWSService {
         notificationChannel: NotificationChannel? = nil,
         segmentTypes: [SegmentType],
         video: Video,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSegmentDetectionResponse {
         let input = StartSegmentDetectionRequest(
             clientRequestToken: clientRequestToken, 
@@ -2650,7 +2650,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.   Starts processing a stream processor. You create a stream processor by calling CreateStreamProcessor. To tell StartStreamProcessor which stream processor to start, use the value of the Name field specified in the call to CreateStreamProcessor. If you are using a label detection stream processor to detect labels, you need to provide a Start selector and a Stop selector to determine the length of the stream processing time.
     @Sendable
     @inlinable
-    public func startStreamProcessor(_ input: StartStreamProcessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartStreamProcessorResponse {
+    public func startStreamProcessor(_ input: StartStreamProcessorRequest, logger: Logger = .current) async throws -> StartStreamProcessorResponse {
         try await self.client.execute(
             operation: "StartStreamProcessor", 
             path: "/", 
@@ -2673,7 +2673,7 @@ public struct Rekognition: AWSService {
         name: String,
         startSelector: StreamProcessingStartSelector? = nil,
         stopSelector: StreamProcessingStopSelector? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartStreamProcessorResponse {
         let input = StartStreamProcessorRequest(
             name: name, 
@@ -2686,7 +2686,7 @@ public struct Rekognition: AWSService {
     /// Starts asynchronous detection of text in a stored video. Amazon Rekognition Video can detect text in a video stored in an Amazon S3 bucket. Use Video to specify the bucket name and  the filename of the video. StartTextDetection returns a job identifier (JobId) which you use to get  the results of the operation. When text detection is finished, Amazon Rekognition Video publishes a completion status to the Amazon Simple Notification Service topic that you specify in NotificationChannel. To get the results of the text detection operation, first check that the status value published to the Amazon SNS  topic is SUCCEEDED. if so, call GetTextDetection and pass the job identifier (JobId)  from the initial call to StartTextDetection.
     @Sendable
     @inlinable
-    public func startTextDetection(_ input: StartTextDetectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTextDetectionResponse {
+    public func startTextDetection(_ input: StartTextDetectionRequest, logger: Logger = .current) async throws -> StartTextDetectionResponse {
         try await self.client.execute(
             operation: "StartTextDetection", 
             path: "/", 
@@ -2712,7 +2712,7 @@ public struct Rekognition: AWSService {
         jobTag: String? = nil,
         notificationChannel: NotificationChannel? = nil,
         video: Video,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTextDetectionResponse {
         let input = StartTextDetectionRequest(
             clientRequestToken: clientRequestToken, 
@@ -2727,7 +2727,7 @@ public struct Rekognition: AWSService {
     ///  This operation applies only to Amazon Rekognition Custom Labels.  Stops a running model. The operation might take a while to complete. To check the current status, call DescribeProjectVersions. Only applies to Custom Labels projects. This operation requires permissions to perform the rekognition:StopProjectVersion action.
     @Sendable
     @inlinable
-    public func stopProjectVersion(_ input: StopProjectVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopProjectVersionResponse {
+    public func stopProjectVersion(_ input: StopProjectVersionRequest, logger: Logger = .current) async throws -> StopProjectVersionResponse {
         try await self.client.execute(
             operation: "StopProjectVersion", 
             path: "/", 
@@ -2745,7 +2745,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func stopProjectVersion(
         projectVersionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopProjectVersionResponse {
         let input = StopProjectVersionRequest(
             projectVersionArn: projectVersionArn
@@ -2757,7 +2757,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.   Stops a running stream processor that was created by CreateStreamProcessor.
     @Sendable
     @inlinable
-    public func stopStreamProcessor(_ input: StopStreamProcessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopStreamProcessorResponse {
+    public func stopStreamProcessor(_ input: StopStreamProcessorRequest, logger: Logger = .current) async throws -> StopStreamProcessorResponse {
         try await self.client.execute(
             operation: "StopStreamProcessor", 
             path: "/", 
@@ -2776,7 +2776,7 @@ public struct Rekognition: AWSService {
     @inlinable
     public func stopStreamProcessor(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopStreamProcessorResponse {
         let input = StopStreamProcessorRequest(
             name: name
@@ -2787,7 +2787,7 @@ public struct Rekognition: AWSService {
     ///  Adds one or more key-value tags to an Amazon Rekognition collection, stream processor, or Custom Labels model. For more information, see Tagging AWS Resources.  This operation requires permissions to perform the rekognition:TagResource action.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2807,7 +2807,7 @@ public struct Rekognition: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2819,7 +2819,7 @@ public struct Rekognition: AWSService {
     ///  Removes one or more tags from an Amazon Rekognition collection, stream processor, or Custom Labels model.  This operation requires permissions to perform the rekognition:UntagResource action.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2839,7 +2839,7 @@ public struct Rekognition: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2852,7 +2852,7 @@ public struct Rekognition: AWSService {
     /// than 5MB.  UpdateDatasetEntries returns immediatly, but the dataset update might take a while to complete. Use DescribeDataset to check the  current status. The dataset updated successfully if the value of Status is UPDATE_COMPLETE.  To check if any non-terminal errors occured, call ListDatasetEntries and check for the presence of errors lists in the JSON Lines. Dataset update fails if a terminal error occurs (Status = UPDATE_FAILED).  Currently, you can't access the terminal error information from the Amazon Rekognition Custom Labels SDK.  This operation requires permissions to perform the rekognition:UpdateDatasetEntries action.
     @Sendable
     @inlinable
-    public func updateDatasetEntries(_ input: UpdateDatasetEntriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDatasetEntriesResponse {
+    public func updateDatasetEntries(_ input: UpdateDatasetEntriesRequest, logger: Logger = .current) async throws -> UpdateDatasetEntriesResponse {
         try await self.client.execute(
             operation: "UpdateDatasetEntries", 
             path: "/", 
@@ -2873,7 +2873,7 @@ public struct Rekognition: AWSService {
     public func updateDatasetEntries(
         changes: DatasetChanges,
         datasetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDatasetEntriesResponse {
         let input = UpdateDatasetEntriesRequest(
             changes: changes, 
@@ -2886,7 +2886,7 @@ public struct Rekognition: AWSService {
     /// Rekognition feature availability changes.  This change does not impact the availability of other Amazon Rekognition features.    Allows you to update a stream processor. You can change some settings and regions of interest and delete certain parameters.
     @Sendable
     @inlinable
-    public func updateStreamProcessor(_ input: UpdateStreamProcessorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStreamProcessorResponse {
+    public func updateStreamProcessor(_ input: UpdateStreamProcessorRequest, logger: Logger = .current) async throws -> UpdateStreamProcessorResponse {
         try await self.client.execute(
             operation: "UpdateStreamProcessor", 
             path: "/", 
@@ -2913,7 +2913,7 @@ public struct Rekognition: AWSService {
         parametersToDelete: [StreamProcessorParameterToDelete]? = nil,
         regionsOfInterestForUpdate: [RegionOfInterest]? = nil,
         settingsForUpdate: StreamProcessorSettingsForUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStreamProcessorResponse {
         let input = UpdateStreamProcessorRequest(
             dataSharingPreferenceForUpdate: dataSharingPreferenceForUpdate, 
@@ -2947,7 +2947,7 @@ extension Rekognition {
     @inlinable
     public func describeProjectVersionsPaginator(
         _ input: DescribeProjectVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeProjectVersionsRequest, DescribeProjectVersionsResponse> {
         return .init(
             input: input,
@@ -2969,7 +2969,7 @@ extension Rekognition {
         maxResults: Int? = nil,
         projectArn: String,
         versionNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeProjectVersionsRequest, DescribeProjectVersionsResponse> {
         let input = DescribeProjectVersionsRequest(
             maxResults: maxResults, 
@@ -2987,7 +2987,7 @@ extension Rekognition {
     @inlinable
     public func describeProjectsPaginator(
         _ input: DescribeProjectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeProjectsRequest, DescribeProjectsResponse> {
         return .init(
             input: input,
@@ -3009,7 +3009,7 @@ extension Rekognition {
         features: [CustomizationFeature]? = nil,
         maxResults: Int? = nil,
         projectNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeProjectsRequest, DescribeProjectsResponse> {
         let input = DescribeProjectsRequest(
             features: features, 
@@ -3027,7 +3027,7 @@ extension Rekognition {
     @inlinable
     public func getCelebrityRecognitionPaginator(
         _ input: GetCelebrityRecognitionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCelebrityRecognitionRequest, GetCelebrityRecognitionResponse> {
         return .init(
             input: input,
@@ -3049,7 +3049,7 @@ extension Rekognition {
         jobId: String,
         maxResults: Int? = nil,
         sortBy: CelebrityRecognitionSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCelebrityRecognitionRequest, GetCelebrityRecognitionResponse> {
         let input = GetCelebrityRecognitionRequest(
             jobId: jobId, 
@@ -3067,7 +3067,7 @@ extension Rekognition {
     @inlinable
     public func getContentModerationPaginator(
         _ input: GetContentModerationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetContentModerationRequest, GetContentModerationResponse> {
         return .init(
             input: input,
@@ -3091,7 +3091,7 @@ extension Rekognition {
         jobId: String,
         maxResults: Int? = nil,
         sortBy: ContentModerationSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetContentModerationRequest, GetContentModerationResponse> {
         let input = GetContentModerationRequest(
             aggregateBy: aggregateBy, 
@@ -3110,7 +3110,7 @@ extension Rekognition {
     @inlinable
     public func getFaceDetectionPaginator(
         _ input: GetFaceDetectionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetFaceDetectionRequest, GetFaceDetectionResponse> {
         return .init(
             input: input,
@@ -3130,7 +3130,7 @@ extension Rekognition {
     public func getFaceDetectionPaginator(
         jobId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetFaceDetectionRequest, GetFaceDetectionResponse> {
         let input = GetFaceDetectionRequest(
             jobId: jobId, 
@@ -3147,7 +3147,7 @@ extension Rekognition {
     @inlinable
     public func getFaceSearchPaginator(
         _ input: GetFaceSearchRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetFaceSearchRequest, GetFaceSearchResponse> {
         return .init(
             input: input,
@@ -3169,7 +3169,7 @@ extension Rekognition {
         jobId: String,
         maxResults: Int? = nil,
         sortBy: FaceSearchSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetFaceSearchRequest, GetFaceSearchResponse> {
         let input = GetFaceSearchRequest(
             jobId: jobId, 
@@ -3187,7 +3187,7 @@ extension Rekognition {
     @inlinable
     public func getLabelDetectionPaginator(
         _ input: GetLabelDetectionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetLabelDetectionRequest, GetLabelDetectionResponse> {
         return .init(
             input: input,
@@ -3211,7 +3211,7 @@ extension Rekognition {
         jobId: String,
         maxResults: Int? = nil,
         sortBy: LabelDetectionSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetLabelDetectionRequest, GetLabelDetectionResponse> {
         let input = GetLabelDetectionRequest(
             aggregateBy: aggregateBy, 
@@ -3230,7 +3230,7 @@ extension Rekognition {
     @inlinable
     public func getPersonTrackingPaginator(
         _ input: GetPersonTrackingRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetPersonTrackingRequest, GetPersonTrackingResponse> {
         return .init(
             input: input,
@@ -3252,7 +3252,7 @@ extension Rekognition {
         jobId: String,
         maxResults: Int? = nil,
         sortBy: PersonTrackingSortBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetPersonTrackingRequest, GetPersonTrackingResponse> {
         let input = GetPersonTrackingRequest(
             jobId: jobId, 
@@ -3270,7 +3270,7 @@ extension Rekognition {
     @inlinable
     public func getSegmentDetectionPaginator(
         _ input: GetSegmentDetectionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSegmentDetectionRequest, GetSegmentDetectionResponse> {
         return .init(
             input: input,
@@ -3290,7 +3290,7 @@ extension Rekognition {
     public func getSegmentDetectionPaginator(
         jobId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSegmentDetectionRequest, GetSegmentDetectionResponse> {
         let input = GetSegmentDetectionRequest(
             jobId: jobId, 
@@ -3307,7 +3307,7 @@ extension Rekognition {
     @inlinable
     public func getTextDetectionPaginator(
         _ input: GetTextDetectionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTextDetectionRequest, GetTextDetectionResponse> {
         return .init(
             input: input,
@@ -3327,7 +3327,7 @@ extension Rekognition {
     public func getTextDetectionPaginator(
         jobId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTextDetectionRequest, GetTextDetectionResponse> {
         let input = GetTextDetectionRequest(
             jobId: jobId, 
@@ -3344,7 +3344,7 @@ extension Rekognition {
     @inlinable
     public func listCollectionsPaginator(
         _ input: ListCollectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollectionsRequest, ListCollectionsResponse> {
         return .init(
             input: input,
@@ -3362,7 +3362,7 @@ extension Rekognition {
     @inlinable
     public func listCollectionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollectionsRequest, ListCollectionsResponse> {
         let input = ListCollectionsRequest(
             maxResults: maxResults
@@ -3378,7 +3378,7 @@ extension Rekognition {
     @inlinable
     public func listDatasetEntriesPaginator(
         _ input: ListDatasetEntriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetEntriesRequest, ListDatasetEntriesResponse> {
         return .init(
             input: input,
@@ -3406,7 +3406,7 @@ extension Rekognition {
         labeled: Bool? = nil,
         maxResults: Int? = nil,
         sourceRefContains: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetEntriesRequest, ListDatasetEntriesResponse> {
         let input = ListDatasetEntriesRequest(
             containsLabels: containsLabels, 
@@ -3427,7 +3427,7 @@ extension Rekognition {
     @inlinable
     public func listDatasetLabelsPaginator(
         _ input: ListDatasetLabelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetLabelsRequest, ListDatasetLabelsResponse> {
         return .init(
             input: input,
@@ -3447,7 +3447,7 @@ extension Rekognition {
     public func listDatasetLabelsPaginator(
         datasetArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetLabelsRequest, ListDatasetLabelsResponse> {
         let input = ListDatasetLabelsRequest(
             datasetArn: datasetArn, 
@@ -3464,7 +3464,7 @@ extension Rekognition {
     @inlinable
     public func listFacesPaginator(
         _ input: ListFacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFacesRequest, ListFacesResponse> {
         return .init(
             input: input,
@@ -3488,7 +3488,7 @@ extension Rekognition {
         faceIds: [String]? = nil,
         maxResults: Int? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFacesRequest, ListFacesResponse> {
         let input = ListFacesRequest(
             collectionId: collectionId, 
@@ -3507,7 +3507,7 @@ extension Rekognition {
     @inlinable
     public func listMediaAnalysisJobsPaginator(
         _ input: ListMediaAnalysisJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMediaAnalysisJobsRequest, ListMediaAnalysisJobsResponse> {
         return .init(
             input: input,
@@ -3525,7 +3525,7 @@ extension Rekognition {
     @inlinable
     public func listMediaAnalysisJobsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMediaAnalysisJobsRequest, ListMediaAnalysisJobsResponse> {
         let input = ListMediaAnalysisJobsRequest(
             maxResults: maxResults
@@ -3541,7 +3541,7 @@ extension Rekognition {
     @inlinable
     public func listProjectPoliciesPaginator(
         _ input: ListProjectPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectPoliciesRequest, ListProjectPoliciesResponse> {
         return .init(
             input: input,
@@ -3561,7 +3561,7 @@ extension Rekognition {
     public func listProjectPoliciesPaginator(
         maxResults: Int? = nil,
         projectArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectPoliciesRequest, ListProjectPoliciesResponse> {
         let input = ListProjectPoliciesRequest(
             maxResults: maxResults, 
@@ -3578,7 +3578,7 @@ extension Rekognition {
     @inlinable
     public func listStreamProcessorsPaginator(
         _ input: ListStreamProcessorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamProcessorsRequest, ListStreamProcessorsResponse> {
         return .init(
             input: input,
@@ -3596,7 +3596,7 @@ extension Rekognition {
     @inlinable
     public func listStreamProcessorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamProcessorsRequest, ListStreamProcessorsResponse> {
         let input = ListStreamProcessorsRequest(
             maxResults: maxResults
@@ -3612,7 +3612,7 @@ extension Rekognition {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -3632,7 +3632,7 @@ extension Rekognition {
     public func listUsersPaginator(
         collectionId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             collectionId: collectionId, 
@@ -3865,7 +3865,7 @@ extension Rekognition {
     public func waitUntilProjectVersionRunning(
         _ input: DescribeProjectVersionsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeProjectVersionsRequest, _>(
             acceptors: [
@@ -3891,7 +3891,7 @@ extension Rekognition {
         nextToken: String? = nil,
         projectArn: String,
         versionNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeProjectVersionsRequest(
             maxResults: maxResults, 
@@ -3911,7 +3911,7 @@ extension Rekognition {
     public func waitUntilProjectVersionTrainingCompleted(
         _ input: DescribeProjectVersionsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeProjectVersionsRequest, _>(
             acceptors: [
@@ -3937,7 +3937,7 @@ extension Rekognition {
         nextToken: String? = nil,
         projectArn: String,
         versionNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeProjectVersionsRequest(
             maxResults: maxResults, 

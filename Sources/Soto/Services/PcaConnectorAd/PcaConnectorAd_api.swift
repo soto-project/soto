@@ -120,7 +120,7 @@ public struct PcaConnectorAd: AWSService {
     /// Creates a connector between Amazon Web Services Private CA and an Active Directory. You must specify the private CA, directory ID, and security groups.
     @Sendable
     @inlinable
-    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorResponse {
+    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = .current) async throws -> CreateConnectorResponse {
         try await self.client.execute(
             operation: "CreateConnector", 
             path: "/connectors", 
@@ -146,7 +146,7 @@ public struct PcaConnectorAd: AWSService {
         directoryId: String,
         tags: [String: String]? = nil,
         vpcInformation: VpcInformation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectorResponse {
         let input = CreateConnectorRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -161,7 +161,7 @@ public struct PcaConnectorAd: AWSService {
     /// Creates a directory registration that authorizes communication between Amazon Web Services Private CA and an Active Directory
     @Sendable
     @inlinable
-    public func createDirectoryRegistration(_ input: CreateDirectoryRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDirectoryRegistrationResponse {
+    public func createDirectoryRegistration(_ input: CreateDirectoryRegistrationRequest, logger: Logger = .current) async throws -> CreateDirectoryRegistrationResponse {
         try await self.client.execute(
             operation: "CreateDirectoryRegistration", 
             path: "/directoryRegistrations", 
@@ -183,7 +183,7 @@ public struct PcaConnectorAd: AWSService {
         clientToken: String? = CreateDirectoryRegistrationRequest.idempotencyToken(),
         directoryId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDirectoryRegistrationResponse {
         let input = CreateDirectoryRegistrationRequest(
             clientToken: clientToken, 
@@ -196,7 +196,7 @@ public struct PcaConnectorAd: AWSService {
     /// Creates a service principal name (SPN) for the service account in Active Directory. Kerberos authentication uses SPNs to associate a service instance with a service sign-in account.
     @Sendable
     @inlinable
-    public func createServicePrincipalName(_ input: CreateServicePrincipalNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createServicePrincipalName(_ input: CreateServicePrincipalNameRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateServicePrincipalName", 
             path: "/directoryRegistrations/{DirectoryRegistrationArn}/servicePrincipalNames/{ConnectorArn}", 
@@ -218,7 +218,7 @@ public struct PcaConnectorAd: AWSService {
         clientToken: String? = CreateServicePrincipalNameRequest.idempotencyToken(),
         connectorArn: String,
         directoryRegistrationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateServicePrincipalNameRequest(
             clientToken: clientToken, 
@@ -231,7 +231,7 @@ public struct PcaConnectorAd: AWSService {
     /// Creates an Active Directory compatible certificate template. The connectors issues certificates using these templates based on the requester’s Active Directory group membership.
     @Sendable
     @inlinable
-    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateResponse {
+    public func createTemplate(_ input: CreateTemplateRequest, logger: Logger = .current) async throws -> CreateTemplateResponse {
         try await self.client.execute(
             operation: "CreateTemplate", 
             path: "/templates", 
@@ -257,7 +257,7 @@ public struct PcaConnectorAd: AWSService {
         definition: TemplateDefinition,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateResponse {
         let input = CreateTemplateRequest(
             clientToken: clientToken, 
@@ -272,7 +272,7 @@ public struct PcaConnectorAd: AWSService {
     /// Create a group access control entry. Allow or deny Active Directory groups from enrolling and/or autoenrolling with the template based on the group security identifiers (SIDs).
     @Sendable
     @inlinable
-    public func createTemplateGroupAccessControlEntry(_ input: CreateTemplateGroupAccessControlEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createTemplateGroupAccessControlEntry(_ input: CreateTemplateGroupAccessControlEntryRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateTemplateGroupAccessControlEntry", 
             path: "/templates/{TemplateArn}/accessControlEntries", 
@@ -298,7 +298,7 @@ public struct PcaConnectorAd: AWSService {
         groupDisplayName: String,
         groupSecurityIdentifier: String,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateTemplateGroupAccessControlEntryRequest(
             accessRights: accessRights, 
@@ -313,7 +313,7 @@ public struct PcaConnectorAd: AWSService {
     /// Deletes a connector for Active Directory. You must provide the Amazon Resource Name (ARN) of the connector that you want to delete. You can find the ARN by calling the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors action. Deleting a connector does not deregister your directory with Amazon Web Services Private CA. You can deregister your directory by calling the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration action.
     @Sendable
     @inlinable
-    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnector", 
             path: "/connectors/{ConnectorArn}", 
@@ -331,7 +331,7 @@ public struct PcaConnectorAd: AWSService {
     @inlinable
     public func deleteConnector(
         connectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectorRequest(
             connectorArn: connectorArn
@@ -342,7 +342,7 @@ public struct PcaConnectorAd: AWSService {
     /// Deletes a directory registration. Deleting a directory registration deauthorizes Amazon Web Services Private CA with the directory.
     @Sendable
     @inlinable
-    public func deleteDirectoryRegistration(_ input: DeleteDirectoryRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDirectoryRegistration(_ input: DeleteDirectoryRegistrationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDirectoryRegistration", 
             path: "/directoryRegistrations/{DirectoryRegistrationArn}", 
@@ -360,7 +360,7 @@ public struct PcaConnectorAd: AWSService {
     @inlinable
     public func deleteDirectoryRegistration(
         directoryRegistrationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDirectoryRegistrationRequest(
             directoryRegistrationArn: directoryRegistrationArn
@@ -371,7 +371,7 @@ public struct PcaConnectorAd: AWSService {
     /// Deletes the service principal name (SPN) used by a connector to authenticate with your Active Directory.
     @Sendable
     @inlinable
-    public func deleteServicePrincipalName(_ input: DeleteServicePrincipalNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteServicePrincipalName(_ input: DeleteServicePrincipalNameRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteServicePrincipalName", 
             path: "/directoryRegistrations/{DirectoryRegistrationArn}/servicePrincipalNames/{ConnectorArn}", 
@@ -391,7 +391,7 @@ public struct PcaConnectorAd: AWSService {
     public func deleteServicePrincipalName(
         connectorArn: String,
         directoryRegistrationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteServicePrincipalNameRequest(
             connectorArn: connectorArn, 
@@ -403,7 +403,7 @@ public struct PcaConnectorAd: AWSService {
     /// Deletes a template. Certificates issued using the template are still valid until they are revoked or expired.
     @Sendable
     @inlinable
-    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTemplate", 
             path: "/templates/{TemplateArn}", 
@@ -421,7 +421,7 @@ public struct PcaConnectorAd: AWSService {
     @inlinable
     public func deleteTemplate(
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTemplateRequest(
             templateArn: templateArn
@@ -432,7 +432,7 @@ public struct PcaConnectorAd: AWSService {
     /// Deletes a group access control entry.
     @Sendable
     @inlinable
-    public func deleteTemplateGroupAccessControlEntry(_ input: DeleteTemplateGroupAccessControlEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTemplateGroupAccessControlEntry(_ input: DeleteTemplateGroupAccessControlEntryRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTemplateGroupAccessControlEntry", 
             path: "/templates/{TemplateArn}/accessControlEntries/{GroupSecurityIdentifier}", 
@@ -452,7 +452,7 @@ public struct PcaConnectorAd: AWSService {
     public func deleteTemplateGroupAccessControlEntry(
         groupSecurityIdentifier: String,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTemplateGroupAccessControlEntryRequest(
             groupSecurityIdentifier: groupSecurityIdentifier, 
@@ -464,7 +464,7 @@ public struct PcaConnectorAd: AWSService {
     /// Lists information about your connector. You specify the connector on input by its ARN (Amazon Resource Name).
     @Sendable
     @inlinable
-    public func getConnector(_ input: GetConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectorResponse {
+    public func getConnector(_ input: GetConnectorRequest, logger: Logger = .current) async throws -> GetConnectorResponse {
         try await self.client.execute(
             operation: "GetConnector", 
             path: "/connectors/{ConnectorArn}", 
@@ -482,7 +482,7 @@ public struct PcaConnectorAd: AWSService {
     @inlinable
     public func getConnector(
         connectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectorResponse {
         let input = GetConnectorRequest(
             connectorArn: connectorArn
@@ -493,7 +493,7 @@ public struct PcaConnectorAd: AWSService {
     /// A structure that contains information about your directory registration.
     @Sendable
     @inlinable
-    public func getDirectoryRegistration(_ input: GetDirectoryRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDirectoryRegistrationResponse {
+    public func getDirectoryRegistration(_ input: GetDirectoryRegistrationRequest, logger: Logger = .current) async throws -> GetDirectoryRegistrationResponse {
         try await self.client.execute(
             operation: "GetDirectoryRegistration", 
             path: "/directoryRegistrations/{DirectoryRegistrationArn}", 
@@ -511,7 +511,7 @@ public struct PcaConnectorAd: AWSService {
     @inlinable
     public func getDirectoryRegistration(
         directoryRegistrationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDirectoryRegistrationResponse {
         let input = GetDirectoryRegistrationRequest(
             directoryRegistrationArn: directoryRegistrationArn
@@ -522,7 +522,7 @@ public struct PcaConnectorAd: AWSService {
     /// Lists the service principal name that the connector uses to authenticate with Active Directory.
     @Sendable
     @inlinable
-    public func getServicePrincipalName(_ input: GetServicePrincipalNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServicePrincipalNameResponse {
+    public func getServicePrincipalName(_ input: GetServicePrincipalNameRequest, logger: Logger = .current) async throws -> GetServicePrincipalNameResponse {
         try await self.client.execute(
             operation: "GetServicePrincipalName", 
             path: "/directoryRegistrations/{DirectoryRegistrationArn}/servicePrincipalNames/{ConnectorArn}", 
@@ -542,7 +542,7 @@ public struct PcaConnectorAd: AWSService {
     public func getServicePrincipalName(
         connectorArn: String,
         directoryRegistrationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServicePrincipalNameResponse {
         let input = GetServicePrincipalNameRequest(
             connectorArn: connectorArn, 
@@ -554,7 +554,7 @@ public struct PcaConnectorAd: AWSService {
     /// Retrieves a certificate template that the connector uses to issue certificates from a private CA.
     @Sendable
     @inlinable
-    public func getTemplate(_ input: GetTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateResponse {
+    public func getTemplate(_ input: GetTemplateRequest, logger: Logger = .current) async throws -> GetTemplateResponse {
         try await self.client.execute(
             operation: "GetTemplate", 
             path: "/templates/{TemplateArn}", 
@@ -572,7 +572,7 @@ public struct PcaConnectorAd: AWSService {
     @inlinable
     public func getTemplate(
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateResponse {
         let input = GetTemplateRequest(
             templateArn: templateArn
@@ -583,7 +583,7 @@ public struct PcaConnectorAd: AWSService {
     /// Retrieves the group access control entries for a template.
     @Sendable
     @inlinable
-    public func getTemplateGroupAccessControlEntry(_ input: GetTemplateGroupAccessControlEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateGroupAccessControlEntryResponse {
+    public func getTemplateGroupAccessControlEntry(_ input: GetTemplateGroupAccessControlEntryRequest, logger: Logger = .current) async throws -> GetTemplateGroupAccessControlEntryResponse {
         try await self.client.execute(
             operation: "GetTemplateGroupAccessControlEntry", 
             path: "/templates/{TemplateArn}/accessControlEntries/{GroupSecurityIdentifier}", 
@@ -603,7 +603,7 @@ public struct PcaConnectorAd: AWSService {
     public func getTemplateGroupAccessControlEntry(
         groupSecurityIdentifier: String,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateGroupAccessControlEntryResponse {
         let input = GetTemplateGroupAccessControlEntryRequest(
             groupSecurityIdentifier: groupSecurityIdentifier, 
@@ -615,7 +615,7 @@ public struct PcaConnectorAd: AWSService {
     /// Lists the connectors that you created by using the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector action.
     @Sendable
     @inlinable
-    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsResponse {
+    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = .current) async throws -> ListConnectorsResponse {
         try await self.client.execute(
             operation: "ListConnectors", 
             path: "/connectors", 
@@ -635,7 +635,7 @@ public struct PcaConnectorAd: AWSService {
     public func listConnectors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsResponse {
         let input = ListConnectorsRequest(
             maxResults: maxResults, 
@@ -647,7 +647,7 @@ public struct PcaConnectorAd: AWSService {
     /// Lists the directory registrations that you created by using the https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration action.
     @Sendable
     @inlinable
-    public func listDirectoryRegistrations(_ input: ListDirectoryRegistrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDirectoryRegistrationsResponse {
+    public func listDirectoryRegistrations(_ input: ListDirectoryRegistrationsRequest, logger: Logger = .current) async throws -> ListDirectoryRegistrationsResponse {
         try await self.client.execute(
             operation: "ListDirectoryRegistrations", 
             path: "/directoryRegistrations", 
@@ -667,7 +667,7 @@ public struct PcaConnectorAd: AWSService {
     public func listDirectoryRegistrations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDirectoryRegistrationsResponse {
         let input = ListDirectoryRegistrationsRequest(
             maxResults: maxResults, 
@@ -679,7 +679,7 @@ public struct PcaConnectorAd: AWSService {
     /// Lists the service principal names that the connector uses to authenticate with Active Directory.
     @Sendable
     @inlinable
-    public func listServicePrincipalNames(_ input: ListServicePrincipalNamesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicePrincipalNamesResponse {
+    public func listServicePrincipalNames(_ input: ListServicePrincipalNamesRequest, logger: Logger = .current) async throws -> ListServicePrincipalNamesResponse {
         try await self.client.execute(
             operation: "ListServicePrincipalNames", 
             path: "/directoryRegistrations/{DirectoryRegistrationArn}/servicePrincipalNames", 
@@ -701,7 +701,7 @@ public struct PcaConnectorAd: AWSService {
         directoryRegistrationArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicePrincipalNamesResponse {
         let input = ListServicePrincipalNamesRequest(
             directoryRegistrationArn: directoryRegistrationArn, 
@@ -714,7 +714,7 @@ public struct PcaConnectorAd: AWSService {
     /// Lists the tags, if any, that are associated with your resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -732,7 +732,7 @@ public struct PcaConnectorAd: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -743,7 +743,7 @@ public struct PcaConnectorAd: AWSService {
     /// Lists group access control entries you created.
     @Sendable
     @inlinable
-    public func listTemplateGroupAccessControlEntries(_ input: ListTemplateGroupAccessControlEntriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplateGroupAccessControlEntriesResponse {
+    public func listTemplateGroupAccessControlEntries(_ input: ListTemplateGroupAccessControlEntriesRequest, logger: Logger = .current) async throws -> ListTemplateGroupAccessControlEntriesResponse {
         try await self.client.execute(
             operation: "ListTemplateGroupAccessControlEntries", 
             path: "/templates/{TemplateArn}/accessControlEntries", 
@@ -765,7 +765,7 @@ public struct PcaConnectorAd: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplateGroupAccessControlEntriesResponse {
         let input = ListTemplateGroupAccessControlEntriesRequest(
             maxResults: maxResults, 
@@ -778,7 +778,7 @@ public struct PcaConnectorAd: AWSService {
     /// Lists the templates, if any, that are associated with a connector.
     @Sendable
     @inlinable
-    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplatesResponse {
+    public func listTemplates(_ input: ListTemplatesRequest, logger: Logger = .current) async throws -> ListTemplatesResponse {
         try await self.client.execute(
             operation: "ListTemplates", 
             path: "/templates", 
@@ -800,7 +800,7 @@ public struct PcaConnectorAd: AWSService {
         connectorArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplatesResponse {
         let input = ListTemplatesRequest(
             connectorArn: connectorArn, 
@@ -813,7 +813,7 @@ public struct PcaConnectorAd: AWSService {
     /// Adds one or more tags to your resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -833,7 +833,7 @@ public struct PcaConnectorAd: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -845,7 +845,7 @@ public struct PcaConnectorAd: AWSService {
     /// Removes one or more tags from your resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -865,7 +865,7 @@ public struct PcaConnectorAd: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -877,7 +877,7 @@ public struct PcaConnectorAd: AWSService {
     /// Update template configuration to define the information included in certificates.
     @Sendable
     @inlinable
-    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateTemplate(_ input: UpdateTemplateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateTemplate", 
             path: "/templates/{TemplateArn}", 
@@ -899,7 +899,7 @@ public struct PcaConnectorAd: AWSService {
         definition: TemplateDefinition? = nil,
         reenrollAllCertificateHolders: Bool? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateTemplateRequest(
             definition: definition, 
@@ -912,7 +912,7 @@ public struct PcaConnectorAd: AWSService {
     /// Update a group access control entry you created using CreateTemplateGroupAccessControlEntry.
     @Sendable
     @inlinable
-    public func updateTemplateGroupAccessControlEntry(_ input: UpdateTemplateGroupAccessControlEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateTemplateGroupAccessControlEntry(_ input: UpdateTemplateGroupAccessControlEntryRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateTemplateGroupAccessControlEntry", 
             path: "/templates/{TemplateArn}/accessControlEntries/{GroupSecurityIdentifier}", 
@@ -936,7 +936,7 @@ public struct PcaConnectorAd: AWSService {
         groupDisplayName: String? = nil,
         groupSecurityIdentifier: String,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateTemplateGroupAccessControlEntryRequest(
             accessRights: accessRights, 
@@ -969,7 +969,7 @@ extension PcaConnectorAd {
     @inlinable
     public func listConnectorsPaginator(
         _ input: ListConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         return .init(
             input: input,
@@ -987,7 +987,7 @@ extension PcaConnectorAd {
     @inlinable
     public func listConnectorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         let input = ListConnectorsRequest(
             maxResults: maxResults
@@ -1003,7 +1003,7 @@ extension PcaConnectorAd {
     @inlinable
     public func listDirectoryRegistrationsPaginator(
         _ input: ListDirectoryRegistrationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDirectoryRegistrationsRequest, ListDirectoryRegistrationsResponse> {
         return .init(
             input: input,
@@ -1021,7 +1021,7 @@ extension PcaConnectorAd {
     @inlinable
     public func listDirectoryRegistrationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDirectoryRegistrationsRequest, ListDirectoryRegistrationsResponse> {
         let input = ListDirectoryRegistrationsRequest(
             maxResults: maxResults
@@ -1037,7 +1037,7 @@ extension PcaConnectorAd {
     @inlinable
     public func listServicePrincipalNamesPaginator(
         _ input: ListServicePrincipalNamesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicePrincipalNamesRequest, ListServicePrincipalNamesResponse> {
         return .init(
             input: input,
@@ -1057,7 +1057,7 @@ extension PcaConnectorAd {
     public func listServicePrincipalNamesPaginator(
         directoryRegistrationArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicePrincipalNamesRequest, ListServicePrincipalNamesResponse> {
         let input = ListServicePrincipalNamesRequest(
             directoryRegistrationArn: directoryRegistrationArn, 
@@ -1074,7 +1074,7 @@ extension PcaConnectorAd {
     @inlinable
     public func listTemplateGroupAccessControlEntriesPaginator(
         _ input: ListTemplateGroupAccessControlEntriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplateGroupAccessControlEntriesRequest, ListTemplateGroupAccessControlEntriesResponse> {
         return .init(
             input: input,
@@ -1094,7 +1094,7 @@ extension PcaConnectorAd {
     public func listTemplateGroupAccessControlEntriesPaginator(
         maxResults: Int? = nil,
         templateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplateGroupAccessControlEntriesRequest, ListTemplateGroupAccessControlEntriesResponse> {
         let input = ListTemplateGroupAccessControlEntriesRequest(
             maxResults: maxResults, 
@@ -1111,7 +1111,7 @@ extension PcaConnectorAd {
     @inlinable
     public func listTemplatesPaginator(
         _ input: ListTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplatesRequest, ListTemplatesResponse> {
         return .init(
             input: input,
@@ -1131,7 +1131,7 @@ extension PcaConnectorAd {
     public func listTemplatesPaginator(
         connectorArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplatesRequest, ListTemplatesResponse> {
         let input = ListTemplatesRequest(
             connectorArn: connectorArn, 

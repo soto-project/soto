@@ -121,7 +121,7 @@ public struct BackupGateway: AWSService {
     /// Associates a backup gateway with your server. After you complete the association process, you can back up and restore your VMs through the gateway.
     @Sendable
     @inlinable
-    public func associateGatewayToServer(_ input: AssociateGatewayToServerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateGatewayToServerOutput {
+    public func associateGatewayToServer(_ input: AssociateGatewayToServerInput, logger: Logger = .current) async throws -> AssociateGatewayToServerOutput {
         try await self.client.execute(
             operation: "AssociateGatewayToServer", 
             path: "/", 
@@ -141,7 +141,7 @@ public struct BackupGateway: AWSService {
     public func associateGatewayToServer(
         gatewayArn: String,
         serverArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateGatewayToServerOutput {
         let input = AssociateGatewayToServerInput(
             gatewayArn: gatewayArn, 
@@ -153,7 +153,7 @@ public struct BackupGateway: AWSService {
     /// Creates a backup gateway. After you create a gateway, you can associate it with a server using the AssociateGatewayToServer operation.
     @Sendable
     @inlinable
-    public func createGateway(_ input: CreateGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGatewayOutput {
+    public func createGateway(_ input: CreateGatewayInput, logger: Logger = .current) async throws -> CreateGatewayOutput {
         try await self.client.execute(
             operation: "CreateGateway", 
             path: "/", 
@@ -177,7 +177,7 @@ public struct BackupGateway: AWSService {
         gatewayDisplayName: String,
         gatewayType: GatewayType,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGatewayOutput {
         let input = CreateGatewayInput(
             activationKey: activationKey, 
@@ -191,7 +191,7 @@ public struct BackupGateway: AWSService {
     /// Deletes a backup gateway.
     @Sendable
     @inlinable
-    public func deleteGateway(_ input: DeleteGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGatewayOutput {
+    public func deleteGateway(_ input: DeleteGatewayInput, logger: Logger = .current) async throws -> DeleteGatewayOutput {
         try await self.client.execute(
             operation: "DeleteGateway", 
             path: "/", 
@@ -209,7 +209,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func deleteGateway(
         gatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGatewayOutput {
         let input = DeleteGatewayInput(
             gatewayArn: gatewayArn
@@ -220,7 +220,7 @@ public struct BackupGateway: AWSService {
     /// Deletes a hypervisor.
     @Sendable
     @inlinable
-    public func deleteHypervisor(_ input: DeleteHypervisorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHypervisorOutput {
+    public func deleteHypervisor(_ input: DeleteHypervisorInput, logger: Logger = .current) async throws -> DeleteHypervisorOutput {
         try await self.client.execute(
             operation: "DeleteHypervisor", 
             path: "/", 
@@ -238,7 +238,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func deleteHypervisor(
         hypervisorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHypervisorOutput {
         let input = DeleteHypervisorInput(
             hypervisorArn: hypervisorArn
@@ -249,7 +249,7 @@ public struct BackupGateway: AWSService {
     /// Disassociates a backup gateway from the specified server. After the disassociation process finishes, the gateway can no longer access the virtual machines on the server.
     @Sendable
     @inlinable
-    public func disassociateGatewayFromServer(_ input: DisassociateGatewayFromServerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateGatewayFromServerOutput {
+    public func disassociateGatewayFromServer(_ input: DisassociateGatewayFromServerInput, logger: Logger = .current) async throws -> DisassociateGatewayFromServerOutput {
         try await self.client.execute(
             operation: "DisassociateGatewayFromServer", 
             path: "/", 
@@ -267,7 +267,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func disassociateGatewayFromServer(
         gatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateGatewayFromServerOutput {
         let input = DisassociateGatewayFromServerInput(
             gatewayArn: gatewayArn
@@ -278,7 +278,7 @@ public struct BackupGateway: AWSService {
     /// Retrieves the bandwidth rate limit schedule for a specified gateway. By default, gateways do not have bandwidth rate limit schedules, which means no bandwidth rate limiting is in effect. Use this to get a gateway's bandwidth rate limit schedule.
     @Sendable
     @inlinable
-    public func getBandwidthRateLimitSchedule(_ input: GetBandwidthRateLimitScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBandwidthRateLimitScheduleOutput {
+    public func getBandwidthRateLimitSchedule(_ input: GetBandwidthRateLimitScheduleInput, logger: Logger = .current) async throws -> GetBandwidthRateLimitScheduleOutput {
         try await self.client.execute(
             operation: "GetBandwidthRateLimitSchedule", 
             path: "/", 
@@ -296,7 +296,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func getBandwidthRateLimitSchedule(
         gatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBandwidthRateLimitScheduleOutput {
         let input = GetBandwidthRateLimitScheduleInput(
             gatewayArn: gatewayArn
@@ -307,7 +307,7 @@ public struct BackupGateway: AWSService {
     /// By providing the ARN (Amazon Resource Name), this API returns the gateway.
     @Sendable
     @inlinable
-    public func getGateway(_ input: GetGatewayInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGatewayOutput {
+    public func getGateway(_ input: GetGatewayInput, logger: Logger = .current) async throws -> GetGatewayOutput {
         try await self.client.execute(
             operation: "GetGateway", 
             path: "/", 
@@ -325,7 +325,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func getGateway(
         gatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGatewayOutput {
         let input = GetGatewayInput(
             gatewayArn: gatewayArn
@@ -336,7 +336,7 @@ public struct BackupGateway: AWSService {
     /// This action requests information about the specified hypervisor to which the gateway will connect. A hypervisor is hardware, software, or firmware that creates and manages virtual machines, and allocates resources to them.
     @Sendable
     @inlinable
-    public func getHypervisor(_ input: GetHypervisorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHypervisorOutput {
+    public func getHypervisor(_ input: GetHypervisorInput, logger: Logger = .current) async throws -> GetHypervisorOutput {
         try await self.client.execute(
             operation: "GetHypervisor", 
             path: "/", 
@@ -354,7 +354,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func getHypervisor(
         hypervisorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHypervisorOutput {
         let input = GetHypervisorInput(
             hypervisorArn: hypervisorArn
@@ -365,7 +365,7 @@ public struct BackupGateway: AWSService {
     /// This action retrieves the property mappings for the specified hypervisor. A hypervisor property mapping displays the relationship of entity properties available from the hypervisor to the properties available in Amazon Web Services.
     @Sendable
     @inlinable
-    public func getHypervisorPropertyMappings(_ input: GetHypervisorPropertyMappingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHypervisorPropertyMappingsOutput {
+    public func getHypervisorPropertyMappings(_ input: GetHypervisorPropertyMappingsInput, logger: Logger = .current) async throws -> GetHypervisorPropertyMappingsOutput {
         try await self.client.execute(
             operation: "GetHypervisorPropertyMappings", 
             path: "/", 
@@ -383,7 +383,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func getHypervisorPropertyMappings(
         hypervisorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHypervisorPropertyMappingsOutput {
         let input = GetHypervisorPropertyMappingsInput(
             hypervisorArn: hypervisorArn
@@ -394,7 +394,7 @@ public struct BackupGateway: AWSService {
     /// By providing the ARN (Amazon Resource Name), this API returns the virtual machine.
     @Sendable
     @inlinable
-    public func getVirtualMachine(_ input: GetVirtualMachineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVirtualMachineOutput {
+    public func getVirtualMachine(_ input: GetVirtualMachineInput, logger: Logger = .current) async throws -> GetVirtualMachineOutput {
         try await self.client.execute(
             operation: "GetVirtualMachine", 
             path: "/", 
@@ -412,7 +412,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func getVirtualMachine(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVirtualMachineOutput {
         let input = GetVirtualMachineInput(
             resourceArn: resourceArn
@@ -423,7 +423,7 @@ public struct BackupGateway: AWSService {
     /// Connect to a hypervisor by importing its configuration.
     @Sendable
     @inlinable
-    public func importHypervisorConfiguration(_ input: ImportHypervisorConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportHypervisorConfigurationOutput {
+    public func importHypervisorConfiguration(_ input: ImportHypervisorConfigurationInput, logger: Logger = .current) async throws -> ImportHypervisorConfigurationOutput {
         try await self.client.execute(
             operation: "ImportHypervisorConfiguration", 
             path: "/", 
@@ -451,7 +451,7 @@ public struct BackupGateway: AWSService {
         password: String? = nil,
         tags: [Tag]? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportHypervisorConfigurationOutput {
         let input = ImportHypervisorConfigurationInput(
             host: host, 
@@ -467,7 +467,7 @@ public struct BackupGateway: AWSService {
     /// Lists backup gateways owned by an Amazon Web Services account in an Amazon Web Services Region. The returned list is ordered by gateway Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func listGateways(_ input: ListGatewaysInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewaysOutput {
+    public func listGateways(_ input: ListGatewaysInput, logger: Logger = .current) async throws -> ListGatewaysOutput {
         try await self.client.execute(
             operation: "ListGateways", 
             path: "/", 
@@ -487,7 +487,7 @@ public struct BackupGateway: AWSService {
     public func listGateways(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewaysOutput {
         let input = ListGatewaysInput(
             maxResults: maxResults, 
@@ -499,7 +499,7 @@ public struct BackupGateway: AWSService {
     /// Lists your hypervisors.
     @Sendable
     @inlinable
-    public func listHypervisors(_ input: ListHypervisorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHypervisorsOutput {
+    public func listHypervisors(_ input: ListHypervisorsInput, logger: Logger = .current) async throws -> ListHypervisorsOutput {
         try await self.client.execute(
             operation: "ListHypervisors", 
             path: "/", 
@@ -519,7 +519,7 @@ public struct BackupGateway: AWSService {
     public func listHypervisors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHypervisorsOutput {
         let input = ListHypervisorsInput(
             maxResults: maxResults, 
@@ -531,7 +531,7 @@ public struct BackupGateway: AWSService {
     /// Lists the tags applied to the resource identified by its Amazon Resource Name (ARN).
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -549,7 +549,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -560,7 +560,7 @@ public struct BackupGateway: AWSService {
     /// Lists your virtual machines.
     @Sendable
     @inlinable
-    public func listVirtualMachines(_ input: ListVirtualMachinesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVirtualMachinesOutput {
+    public func listVirtualMachines(_ input: ListVirtualMachinesInput, logger: Logger = .current) async throws -> ListVirtualMachinesOutput {
         try await self.client.execute(
             operation: "ListVirtualMachines", 
             path: "/", 
@@ -582,7 +582,7 @@ public struct BackupGateway: AWSService {
         hypervisorArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVirtualMachinesOutput {
         let input = ListVirtualMachinesInput(
             hypervisorArn: hypervisorArn, 
@@ -595,7 +595,7 @@ public struct BackupGateway: AWSService {
     /// This action sets the bandwidth rate limit schedule for a specified gateway. By default, gateways do not have a bandwidth rate limit schedule, which means no bandwidth rate limiting is in effect. Use this to initiate a gateway's bandwidth rate limit schedule.
     @Sendable
     @inlinable
-    public func putBandwidthRateLimitSchedule(_ input: PutBandwidthRateLimitScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutBandwidthRateLimitScheduleOutput {
+    public func putBandwidthRateLimitSchedule(_ input: PutBandwidthRateLimitScheduleInput, logger: Logger = .current) async throws -> PutBandwidthRateLimitScheduleOutput {
         try await self.client.execute(
             operation: "PutBandwidthRateLimitSchedule", 
             path: "/", 
@@ -615,7 +615,7 @@ public struct BackupGateway: AWSService {
     public func putBandwidthRateLimitSchedule(
         bandwidthRateLimitIntervals: [BandwidthRateLimitInterval],
         gatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutBandwidthRateLimitScheduleOutput {
         let input = PutBandwidthRateLimitScheduleInput(
             bandwidthRateLimitIntervals: bandwidthRateLimitIntervals, 
@@ -627,7 +627,7 @@ public struct BackupGateway: AWSService {
     /// This action sets the property mappings for the specified hypervisor. A hypervisor property mapping displays the relationship of entity properties available from the hypervisor to the properties available in Amazon Web Services.
     @Sendable
     @inlinable
-    public func putHypervisorPropertyMappings(_ input: PutHypervisorPropertyMappingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutHypervisorPropertyMappingsOutput {
+    public func putHypervisorPropertyMappings(_ input: PutHypervisorPropertyMappingsInput, logger: Logger = .current) async throws -> PutHypervisorPropertyMappingsOutput {
         try await self.client.execute(
             operation: "PutHypervisorPropertyMappings", 
             path: "/", 
@@ -649,7 +649,7 @@ public struct BackupGateway: AWSService {
         hypervisorArn: String,
         iamRoleArn: String,
         vmwareToAwsTagMappings: [VmwareToAwsTagMapping],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutHypervisorPropertyMappingsOutput {
         let input = PutHypervisorPropertyMappingsInput(
             hypervisorArn: hypervisorArn, 
@@ -662,7 +662,7 @@ public struct BackupGateway: AWSService {
     /// Set the maintenance start time for a gateway.
     @Sendable
     @inlinable
-    public func putMaintenanceStartTime(_ input: PutMaintenanceStartTimeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutMaintenanceStartTimeOutput {
+    public func putMaintenanceStartTime(_ input: PutMaintenanceStartTimeInput, logger: Logger = .current) async throws -> PutMaintenanceStartTimeOutput {
         try await self.client.execute(
             operation: "PutMaintenanceStartTime", 
             path: "/", 
@@ -688,7 +688,7 @@ public struct BackupGateway: AWSService {
         gatewayArn: String,
         hourOfDay: Int,
         minuteOfHour: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutMaintenanceStartTimeOutput {
         let input = PutMaintenanceStartTimeInput(
             dayOfMonth: dayOfMonth, 
@@ -703,7 +703,7 @@ public struct BackupGateway: AWSService {
     /// This action sends a request to sync metadata across the specified virtual machines.
     @Sendable
     @inlinable
-    public func startVirtualMachinesMetadataSync(_ input: StartVirtualMachinesMetadataSyncInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartVirtualMachinesMetadataSyncOutput {
+    public func startVirtualMachinesMetadataSync(_ input: StartVirtualMachinesMetadataSyncInput, logger: Logger = .current) async throws -> StartVirtualMachinesMetadataSyncOutput {
         try await self.client.execute(
             operation: "StartVirtualMachinesMetadataSync", 
             path: "/", 
@@ -721,7 +721,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func startVirtualMachinesMetadataSync(
         hypervisorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartVirtualMachinesMetadataSyncOutput {
         let input = StartVirtualMachinesMetadataSyncInput(
             hypervisorArn: hypervisorArn
@@ -732,7 +732,7 @@ public struct BackupGateway: AWSService {
     /// Tag the resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -752,7 +752,7 @@ public struct BackupGateway: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceARN: resourceARN, 
@@ -764,7 +764,7 @@ public struct BackupGateway: AWSService {
     /// Tests your hypervisor configuration to validate that backup gateway can connect with the hypervisor and its resources.
     @Sendable
     @inlinable
-    public func testHypervisorConfiguration(_ input: TestHypervisorConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TestHypervisorConfigurationOutput {
+    public func testHypervisorConfiguration(_ input: TestHypervisorConfigurationInput, logger: Logger = .current) async throws -> TestHypervisorConfigurationOutput {
         try await self.client.execute(
             operation: "TestHypervisorConfiguration", 
             path: "/", 
@@ -788,7 +788,7 @@ public struct BackupGateway: AWSService {
         host: String,
         password: String? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestHypervisorConfigurationOutput {
         let input = TestHypervisorConfigurationInput(
             gatewayArn: gatewayArn, 
@@ -802,7 +802,7 @@ public struct BackupGateway: AWSService {
     /// Removes tags from the resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -822,7 +822,7 @@ public struct BackupGateway: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceARN: resourceARN, 
@@ -834,7 +834,7 @@ public struct BackupGateway: AWSService {
     /// Updates a gateway's name. Specify which gateway to update using the Amazon Resource Name (ARN) of the gateway in your request.
     @Sendable
     @inlinable
-    public func updateGatewayInformation(_ input: UpdateGatewayInformationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewayInformationOutput {
+    public func updateGatewayInformation(_ input: UpdateGatewayInformationInput, logger: Logger = .current) async throws -> UpdateGatewayInformationOutput {
         try await self.client.execute(
             operation: "UpdateGatewayInformation", 
             path: "/", 
@@ -854,7 +854,7 @@ public struct BackupGateway: AWSService {
     public func updateGatewayInformation(
         gatewayArn: String,
         gatewayDisplayName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewayInformationOutput {
         let input = UpdateGatewayInformationInput(
             gatewayArn: gatewayArn, 
@@ -866,7 +866,7 @@ public struct BackupGateway: AWSService {
     /// Updates the gateway virtual machine (VM) software. The request immediately triggers the software update.  When you make this request, you get a 200 OK success response immediately. However, it might take some time for the update to complete.
     @Sendable
     @inlinable
-    public func updateGatewaySoftwareNow(_ input: UpdateGatewaySoftwareNowInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewaySoftwareNowOutput {
+    public func updateGatewaySoftwareNow(_ input: UpdateGatewaySoftwareNowInput, logger: Logger = .current) async throws -> UpdateGatewaySoftwareNowOutput {
         try await self.client.execute(
             operation: "UpdateGatewaySoftwareNow", 
             path: "/", 
@@ -884,7 +884,7 @@ public struct BackupGateway: AWSService {
     @inlinable
     public func updateGatewaySoftwareNow(
         gatewayArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewaySoftwareNowOutput {
         let input = UpdateGatewaySoftwareNowInput(
             gatewayArn: gatewayArn
@@ -895,7 +895,7 @@ public struct BackupGateway: AWSService {
     /// Updates a hypervisor metadata, including its host, username, and password. Specify which hypervisor to update using the Amazon Resource Name (ARN) of the hypervisor in your request.
     @Sendable
     @inlinable
-    public func updateHypervisor(_ input: UpdateHypervisorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHypervisorOutput {
+    public func updateHypervisor(_ input: UpdateHypervisorInput, logger: Logger = .current) async throws -> UpdateHypervisorOutput {
         try await self.client.execute(
             operation: "UpdateHypervisor", 
             path: "/", 
@@ -923,7 +923,7 @@ public struct BackupGateway: AWSService {
         name: String? = nil,
         password: String? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHypervisorOutput {
         let input = UpdateHypervisorInput(
             host: host, 

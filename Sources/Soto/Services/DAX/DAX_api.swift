@@ -122,7 +122,7 @@ public struct DAX: AWSService {
     /// Creates a DAX cluster. All nodes in the cluster run the same DAX caching software.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResponse {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResponse {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/", 
@@ -168,7 +168,7 @@ public struct DAX: AWSService {
         sseSpecification: SSESpecification? = nil,
         subnetGroupName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResponse {
         let input = CreateClusterRequest(
             availabilityZones: availabilityZones, 
@@ -193,7 +193,7 @@ public struct DAX: AWSService {
     /// Creates a new parameter group. A parameter group is a collection of parameters that you apply to all of the nodes in a DAX cluster.
     @Sendable
     @inlinable
-    public func createParameterGroup(_ input: CreateParameterGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateParameterGroupResponse {
+    public func createParameterGroup(_ input: CreateParameterGroupRequest, logger: Logger = .current) async throws -> CreateParameterGroupResponse {
         try await self.client.execute(
             operation: "CreateParameterGroup", 
             path: "/", 
@@ -213,7 +213,7 @@ public struct DAX: AWSService {
     public func createParameterGroup(
         description: String? = nil,
         parameterGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateParameterGroupResponse {
         let input = CreateParameterGroupRequest(
             description: description, 
@@ -225,7 +225,7 @@ public struct DAX: AWSService {
     /// Creates a new subnet group.
     @Sendable
     @inlinable
-    public func createSubnetGroup(_ input: CreateSubnetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubnetGroupResponse {
+    public func createSubnetGroup(_ input: CreateSubnetGroupRequest, logger: Logger = .current) async throws -> CreateSubnetGroupResponse {
         try await self.client.execute(
             operation: "CreateSubnetGroup", 
             path: "/", 
@@ -247,7 +247,7 @@ public struct DAX: AWSService {
         description: String? = nil,
         subnetGroupName: String,
         subnetIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubnetGroupResponse {
         let input = CreateSubnetGroupRequest(
             description: description, 
@@ -260,7 +260,7 @@ public struct DAX: AWSService {
     /// Removes one or more nodes from a DAX cluster.  You cannot use DecreaseReplicationFactor to remove the last node in a DAX cluster. If you need to do this, use DeleteCluster instead.
     @Sendable
     @inlinable
-    public func decreaseReplicationFactor(_ input: DecreaseReplicationFactorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DecreaseReplicationFactorResponse {
+    public func decreaseReplicationFactor(_ input: DecreaseReplicationFactorRequest, logger: Logger = .current) async throws -> DecreaseReplicationFactorResponse {
         try await self.client.execute(
             operation: "DecreaseReplicationFactor", 
             path: "/", 
@@ -284,7 +284,7 @@ public struct DAX: AWSService {
         clusterName: String,
         newReplicationFactor: Int = 0,
         nodeIdsToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DecreaseReplicationFactorResponse {
         let input = DecreaseReplicationFactorRequest(
             availabilityZones: availabilityZones, 
@@ -298,7 +298,7 @@ public struct DAX: AWSService {
     /// Deletes a previously provisioned DAX cluster. DeleteCluster deletes all associated nodes, node endpoints and the DAX cluster itself. When you receive a successful response from this action, DAX immediately begins deleting the cluster; you cannot cancel or revert this action.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResponse {
+    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = .current) async throws -> DeleteClusterResponse {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/", 
@@ -316,7 +316,7 @@ public struct DAX: AWSService {
     @inlinable
     public func deleteCluster(
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResponse {
         let input = DeleteClusterRequest(
             clusterName: clusterName
@@ -327,7 +327,7 @@ public struct DAX: AWSService {
     /// Deletes the specified parameter group. You cannot delete a parameter group if it is associated with any DAX clusters.
     @Sendable
     @inlinable
-    public func deleteParameterGroup(_ input: DeleteParameterGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteParameterGroupResponse {
+    public func deleteParameterGroup(_ input: DeleteParameterGroupRequest, logger: Logger = .current) async throws -> DeleteParameterGroupResponse {
         try await self.client.execute(
             operation: "DeleteParameterGroup", 
             path: "/", 
@@ -345,7 +345,7 @@ public struct DAX: AWSService {
     @inlinable
     public func deleteParameterGroup(
         parameterGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteParameterGroupResponse {
         let input = DeleteParameterGroupRequest(
             parameterGroupName: parameterGroupName
@@ -356,7 +356,7 @@ public struct DAX: AWSService {
     /// Deletes a subnet group.  You cannot delete a subnet group if it is associated with any DAX clusters.
     @Sendable
     @inlinable
-    public func deleteSubnetGroup(_ input: DeleteSubnetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSubnetGroupResponse {
+    public func deleteSubnetGroup(_ input: DeleteSubnetGroupRequest, logger: Logger = .current) async throws -> DeleteSubnetGroupResponse {
         try await self.client.execute(
             operation: "DeleteSubnetGroup", 
             path: "/", 
@@ -374,7 +374,7 @@ public struct DAX: AWSService {
     @inlinable
     public func deleteSubnetGroup(
         subnetGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSubnetGroupResponse {
         let input = DeleteSubnetGroupRequest(
             subnetGroupName: subnetGroupName
@@ -385,7 +385,7 @@ public struct DAX: AWSService {
     /// Returns information about all provisioned DAX clusters if no cluster identifier is specified, or about a specific DAX cluster if a cluster identifier is supplied. If the cluster is in the CREATING state, only cluster level information will be displayed until all of the nodes are successfully provisioned. If the cluster is in the DELETING state, only cluster level information will be displayed. If nodes are currently being added to the DAX cluster, node endpoint information and creation time for the additional nodes will not be displayed until they are completely provisioned. When the DAX cluster state is available, the cluster is ready for use. If nodes are currently being removed from the DAX cluster, no endpoint information for the removed nodes is displayed.
     @Sendable
     @inlinable
-    public func describeClusters(_ input: DescribeClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClustersResponse {
+    public func describeClusters(_ input: DescribeClustersRequest, logger: Logger = .current) async throws -> DescribeClustersResponse {
         try await self.client.execute(
             operation: "DescribeClusters", 
             path: "/", 
@@ -407,7 +407,7 @@ public struct DAX: AWSService {
         clusterNames: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClustersResponse {
         let input = DescribeClustersRequest(
             clusterNames: clusterNames, 
@@ -420,7 +420,7 @@ public struct DAX: AWSService {
     /// Returns the default system parameter information for the DAX caching software.
     @Sendable
     @inlinable
-    public func describeDefaultParameters(_ input: DescribeDefaultParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDefaultParametersResponse {
+    public func describeDefaultParameters(_ input: DescribeDefaultParametersRequest, logger: Logger = .current) async throws -> DescribeDefaultParametersResponse {
         try await self.client.execute(
             operation: "DescribeDefaultParameters", 
             path: "/", 
@@ -440,7 +440,7 @@ public struct DAX: AWSService {
     public func describeDefaultParameters(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDefaultParametersResponse {
         let input = DescribeDefaultParametersRequest(
             maxResults: maxResults, 
@@ -452,7 +452,7 @@ public struct DAX: AWSService {
     /// Returns events related to DAX clusters and parameter groups. You can obtain events specific to a particular DAX cluster or parameter group by providing the name as a parameter. By default, only the events occurring within the last 24 hours are returned; however, you can retrieve up to 14 days' worth of events if necessary.
     @Sendable
     @inlinable
-    public func describeEvents(_ input: DescribeEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventsResponse {
+    public func describeEvents(_ input: DescribeEventsRequest, logger: Logger = .current) async throws -> DescribeEventsResponse {
         try await self.client.execute(
             operation: "DescribeEvents", 
             path: "/", 
@@ -482,7 +482,7 @@ public struct DAX: AWSService {
         sourceName: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventsResponse {
         let input = DescribeEventsRequest(
             duration: duration, 
@@ -499,7 +499,7 @@ public struct DAX: AWSService {
     /// Returns a list of parameter group descriptions. If a parameter group name is specified, the list will contain only the descriptions for that group.
     @Sendable
     @inlinable
-    public func describeParameterGroups(_ input: DescribeParameterGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeParameterGroupsResponse {
+    public func describeParameterGroups(_ input: DescribeParameterGroupsRequest, logger: Logger = .current) async throws -> DescribeParameterGroupsResponse {
         try await self.client.execute(
             operation: "DescribeParameterGroups", 
             path: "/", 
@@ -521,7 +521,7 @@ public struct DAX: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         parameterGroupNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeParameterGroupsResponse {
         let input = DescribeParameterGroupsRequest(
             maxResults: maxResults, 
@@ -534,7 +534,7 @@ public struct DAX: AWSService {
     /// Returns the detailed parameter list for a particular parameter group.
     @Sendable
     @inlinable
-    public func describeParameters(_ input: DescribeParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeParametersResponse {
+    public func describeParameters(_ input: DescribeParametersRequest, logger: Logger = .current) async throws -> DescribeParametersResponse {
         try await self.client.execute(
             operation: "DescribeParameters", 
             path: "/", 
@@ -558,7 +558,7 @@ public struct DAX: AWSService {
         nextToken: String? = nil,
         parameterGroupName: String,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeParametersResponse {
         let input = DescribeParametersRequest(
             maxResults: maxResults, 
@@ -572,7 +572,7 @@ public struct DAX: AWSService {
     /// Returns a list of subnet group descriptions. If a subnet group name is specified, the list will contain only the description of that group.
     @Sendable
     @inlinable
-    public func describeSubnetGroups(_ input: DescribeSubnetGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSubnetGroupsResponse {
+    public func describeSubnetGroups(_ input: DescribeSubnetGroupsRequest, logger: Logger = .current) async throws -> DescribeSubnetGroupsResponse {
         try await self.client.execute(
             operation: "DescribeSubnetGroups", 
             path: "/", 
@@ -594,7 +594,7 @@ public struct DAX: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         subnetGroupNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSubnetGroupsResponse {
         let input = DescribeSubnetGroupsRequest(
             maxResults: maxResults, 
@@ -607,7 +607,7 @@ public struct DAX: AWSService {
     /// Adds one or more nodes to a DAX cluster.
     @Sendable
     @inlinable
-    public func increaseReplicationFactor(_ input: IncreaseReplicationFactorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IncreaseReplicationFactorResponse {
+    public func increaseReplicationFactor(_ input: IncreaseReplicationFactorRequest, logger: Logger = .current) async throws -> IncreaseReplicationFactorResponse {
         try await self.client.execute(
             operation: "IncreaseReplicationFactor", 
             path: "/", 
@@ -629,7 +629,7 @@ public struct DAX: AWSService {
         availabilityZones: [String]? = nil,
         clusterName: String,
         newReplicationFactor: Int = 0,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IncreaseReplicationFactorResponse {
         let input = IncreaseReplicationFactorRequest(
             availabilityZones: availabilityZones, 
@@ -642,7 +642,7 @@ public struct DAX: AWSService {
     /// List all of the tags for a DAX cluster. You can call ListTags up to 10 times per second, per account.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/", 
@@ -662,7 +662,7 @@ public struct DAX: AWSService {
     public func listTags(
         nextToken: String? = nil,
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             nextToken: nextToken, 
@@ -674,7 +674,7 @@ public struct DAX: AWSService {
     /// Reboots a single node of a DAX cluster. The reboot action takes place as soon as possible. During the reboot, the node status is set to REBOOTING.   RebootNode restarts the DAX engine process and does not remove the contents of the cache.
     @Sendable
     @inlinable
-    public func rebootNode(_ input: RebootNodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootNodeResponse {
+    public func rebootNode(_ input: RebootNodeRequest, logger: Logger = .current) async throws -> RebootNodeResponse {
         try await self.client.execute(
             operation: "RebootNode", 
             path: "/", 
@@ -694,7 +694,7 @@ public struct DAX: AWSService {
     public func rebootNode(
         clusterName: String,
         nodeId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootNodeResponse {
         let input = RebootNodeRequest(
             clusterName: clusterName, 
@@ -706,7 +706,7 @@ public struct DAX: AWSService {
     /// Associates a set of tags with a DAX resource. You can call TagResource up to 5 times per second, per account.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -726,7 +726,7 @@ public struct DAX: AWSService {
     public func tagResource(
         resourceName: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceName: resourceName, 
@@ -738,7 +738,7 @@ public struct DAX: AWSService {
     /// Removes the association of tags from a DAX resource. You can call UntagResource up to 5 times per second, per account.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -758,7 +758,7 @@ public struct DAX: AWSService {
     public func untagResource(
         resourceName: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceName: resourceName, 
@@ -770,7 +770,7 @@ public struct DAX: AWSService {
     /// Modifies the settings for a DAX cluster. You can use this action to change one or more cluster configuration parameters by specifying the parameters and the new values.
     @Sendable
     @inlinable
-    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterResponse {
+    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = .current) async throws -> UpdateClusterResponse {
         try await self.client.execute(
             operation: "UpdateCluster", 
             path: "/", 
@@ -800,7 +800,7 @@ public struct DAX: AWSService {
         parameterGroupName: String? = nil,
         preferredMaintenanceWindow: String? = nil,
         securityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterResponse {
         let input = UpdateClusterRequest(
             clusterName: clusterName, 
@@ -817,7 +817,7 @@ public struct DAX: AWSService {
     /// Modifies the parameters of a parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs.
     @Sendable
     @inlinable
-    public func updateParameterGroup(_ input: UpdateParameterGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateParameterGroupResponse {
+    public func updateParameterGroup(_ input: UpdateParameterGroupRequest, logger: Logger = .current) async throws -> UpdateParameterGroupResponse {
         try await self.client.execute(
             operation: "UpdateParameterGroup", 
             path: "/", 
@@ -837,7 +837,7 @@ public struct DAX: AWSService {
     public func updateParameterGroup(
         parameterGroupName: String,
         parameterNameValues: [ParameterNameValue],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateParameterGroupResponse {
         let input = UpdateParameterGroupRequest(
             parameterGroupName: parameterGroupName, 
@@ -849,7 +849,7 @@ public struct DAX: AWSService {
     /// Modifies an existing subnet group.
     @Sendable
     @inlinable
-    public func updateSubnetGroup(_ input: UpdateSubnetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubnetGroupResponse {
+    public func updateSubnetGroup(_ input: UpdateSubnetGroupRequest, logger: Logger = .current) async throws -> UpdateSubnetGroupResponse {
         try await self.client.execute(
             operation: "UpdateSubnetGroup", 
             path: "/", 
@@ -871,7 +871,7 @@ public struct DAX: AWSService {
         description: String? = nil,
         subnetGroupName: String,
         subnetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubnetGroupResponse {
         let input = UpdateSubnetGroupRequest(
             description: description, 

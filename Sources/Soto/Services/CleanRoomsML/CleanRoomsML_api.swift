@@ -120,7 +120,7 @@ public struct CleanRoomsML: AWSService {
     /// Submits a request to cancel the trained model job.
     @Sendable
     @inlinable
-    public func cancelTrainedModel(_ input: CancelTrainedModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelTrainedModel(_ input: CancelTrainedModelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelTrainedModel", 
             path: "/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}", 
@@ -142,7 +142,7 @@ public struct CleanRoomsML: AWSService {
         membershipIdentifier: String,
         trainedModelArn: String,
         versionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelTrainedModelRequest(
             membershipIdentifier: membershipIdentifier, 
@@ -155,7 +155,7 @@ public struct CleanRoomsML: AWSService {
     /// Submits a request to cancel a trained model inference job.
     @Sendable
     @inlinable
-    public func cancelTrainedModelInferenceJob(_ input: CancelTrainedModelInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelTrainedModelInferenceJob(_ input: CancelTrainedModelInferenceJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelTrainedModelInferenceJob", 
             path: "/memberships/{membershipIdentifier}/trained-model-inference-jobs/{trainedModelInferenceJobArn}", 
@@ -175,7 +175,7 @@ public struct CleanRoomsML: AWSService {
     public func cancelTrainedModelInferenceJob(
         membershipIdentifier: String,
         trainedModelInferenceJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelTrainedModelInferenceJobRequest(
             membershipIdentifier: membershipIdentifier, 
@@ -187,7 +187,7 @@ public struct CleanRoomsML: AWSService {
     /// Defines the information necessary to create an audience model. An audience model is a machine learning model that Clean Rooms ML trains to measure similarity between users. Clean Rooms ML manages training and storing the audience model. The audience model can be used in multiple calls to the StartAudienceGenerationJob API.
     @Sendable
     @inlinable
-    public func createAudienceModel(_ input: CreateAudienceModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAudienceModelResponse {
+    public func createAudienceModel(_ input: CreateAudienceModelRequest, logger: Logger = .current) async throws -> CreateAudienceModelResponse {
         try await self.client.execute(
             operation: "CreateAudienceModel", 
             path: "/audience-model", 
@@ -217,7 +217,7 @@ public struct CleanRoomsML: AWSService {
         trainingDataEndTime: Date? = nil,
         trainingDatasetArn: String,
         trainingDataStartTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAudienceModelResponse {
         let input = CreateAudienceModelRequest(
             description: description, 
@@ -234,7 +234,7 @@ public struct CleanRoomsML: AWSService {
     /// Defines the information necessary to create a configured audience model.
     @Sendable
     @inlinable
-    public func createConfiguredAudienceModel(_ input: CreateConfiguredAudienceModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfiguredAudienceModelResponse {
+    public func createConfiguredAudienceModel(_ input: CreateConfiguredAudienceModelRequest, logger: Logger = .current) async throws -> CreateConfiguredAudienceModelResponse {
         try await self.client.execute(
             operation: "CreateConfiguredAudienceModel", 
             path: "/configured-audience-model", 
@@ -268,7 +268,7 @@ public struct CleanRoomsML: AWSService {
         outputConfig: ConfiguredAudienceModelOutputConfig,
         sharedAudienceMetrics: [SharedAudienceMetrics],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfiguredAudienceModelResponse {
         let input = CreateConfiguredAudienceModelRequest(
             audienceModelArn: audienceModelArn, 
@@ -287,7 +287,7 @@ public struct CleanRoomsML: AWSService {
     /// Creates a configured model algorithm using a container image stored in an ECR repository.
     @Sendable
     @inlinable
-    public func createConfiguredModelAlgorithm(_ input: CreateConfiguredModelAlgorithmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfiguredModelAlgorithmResponse {
+    public func createConfiguredModelAlgorithm(_ input: CreateConfiguredModelAlgorithmRequest, logger: Logger = .current) async throws -> CreateConfiguredModelAlgorithmResponse {
         try await self.client.execute(
             operation: "CreateConfiguredModelAlgorithm", 
             path: "/configured-model-algorithms", 
@@ -317,7 +317,7 @@ public struct CleanRoomsML: AWSService {
         roleArn: String,
         tags: [String: String]? = nil,
         trainingContainerConfig: ContainerConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfiguredModelAlgorithmResponse {
         let input = CreateConfiguredModelAlgorithmRequest(
             description: description, 
@@ -334,7 +334,7 @@ public struct CleanRoomsML: AWSService {
     /// Associates a configured model algorithm to a collaboration for use by any member of the collaboration.
     @Sendable
     @inlinable
-    public func createConfiguredModelAlgorithmAssociation(_ input: CreateConfiguredModelAlgorithmAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfiguredModelAlgorithmAssociationResponse {
+    public func createConfiguredModelAlgorithmAssociation(_ input: CreateConfiguredModelAlgorithmAssociationRequest, logger: Logger = .current) async throws -> CreateConfiguredModelAlgorithmAssociationResponse {
         try await self.client.execute(
             operation: "CreateConfiguredModelAlgorithmAssociation", 
             path: "/memberships/{membershipIdentifier}/configured-model-algorithm-associations", 
@@ -362,7 +362,7 @@ public struct CleanRoomsML: AWSService {
         name: String,
         privacyConfiguration: PrivacyConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfiguredModelAlgorithmAssociationResponse {
         let input = CreateConfiguredModelAlgorithmAssociationRequest(
             configuredModelAlgorithmArn: configuredModelAlgorithmArn, 
@@ -378,7 +378,7 @@ public struct CleanRoomsML: AWSService {
     /// Provides the information to create an ML input channel. An ML input channel is the result of a query that can be used for ML modeling.
     @Sendable
     @inlinable
-    public func createMLInputChannel(_ input: CreateMLInputChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMLInputChannelResponse {
+    public func createMLInputChannel(_ input: CreateMLInputChannelRequest, logger: Logger = .current) async throws -> CreateMLInputChannelResponse {
         try await self.client.execute(
             operation: "CreateMLInputChannel", 
             path: "/memberships/{membershipIdentifier}/ml-input-channels", 
@@ -412,7 +412,7 @@ public struct CleanRoomsML: AWSService {
         payerConfiguration: PayerConfiguration? = nil,
         retentionInDays: Int,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMLInputChannelResponse {
         let input = CreateMLInputChannelRequest(
             configuredModelAlgorithmAssociations: configuredModelAlgorithmAssociations, 
@@ -431,7 +431,7 @@ public struct CleanRoomsML: AWSService {
     /// Creates a trained model from an associated configured model algorithm using data from any member of the collaboration.
     @Sendable
     @inlinable
-    public func createTrainedModel(_ input: CreateTrainedModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrainedModelResponse {
+    public func createTrainedModel(_ input: CreateTrainedModelRequest, logger: Logger = .current) async throws -> CreateTrainedModelResponse {
         try await self.client.execute(
             operation: "CreateTrainedModel", 
             path: "/memberships/{membershipIdentifier}/trained-models", 
@@ -475,7 +475,7 @@ public struct CleanRoomsML: AWSService {
         stoppingCondition: StoppingCondition? = nil,
         tags: [String: String]? = nil,
         trainingInputMode: TrainingInputMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrainedModelResponse {
         let input = CreateTrainedModelRequest(
             configuredModelAlgorithmAssociationArn: configuredModelAlgorithmAssociationArn, 
@@ -499,7 +499,7 @@ public struct CleanRoomsML: AWSService {
     /// Defines the information necessary to create a training dataset. In Clean Rooms ML, the TrainingDataset is metadata that points to a Glue table, which is read only during AudienceModel creation.
     @Sendable
     @inlinable
-    public func createTrainingDataset(_ input: CreateTrainingDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrainingDatasetResponse {
+    public func createTrainingDataset(_ input: CreateTrainingDatasetRequest, logger: Logger = .current) async throws -> CreateTrainingDatasetResponse {
         try await self.client.execute(
             operation: "CreateTrainingDataset", 
             path: "/training-dataset", 
@@ -525,7 +525,7 @@ public struct CleanRoomsML: AWSService {
         roleArn: String,
         tags: [String: String]? = nil,
         trainingData: [Dataset],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrainingDatasetResponse {
         let input = CreateTrainingDatasetRequest(
             description: description, 
@@ -540,7 +540,7 @@ public struct CleanRoomsML: AWSService {
     /// Deletes the specified audience generation job, and removes all data associated with the job.
     @Sendable
     @inlinable
-    public func deleteAudienceGenerationJob(_ input: DeleteAudienceGenerationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAudienceGenerationJob(_ input: DeleteAudienceGenerationJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAudienceGenerationJob", 
             path: "/audience-generation-job/{audienceGenerationJobArn}", 
@@ -558,7 +558,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func deleteAudienceGenerationJob(
         audienceGenerationJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAudienceGenerationJobRequest(
             audienceGenerationJobArn: audienceGenerationJobArn
@@ -569,7 +569,7 @@ public struct CleanRoomsML: AWSService {
     /// Specifies an audience model that you want to delete. You can't delete an audience model if there are any configured audience models that depend on the audience model.
     @Sendable
     @inlinable
-    public func deleteAudienceModel(_ input: DeleteAudienceModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAudienceModel(_ input: DeleteAudienceModelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAudienceModel", 
             path: "/audience-model/{audienceModelArn}", 
@@ -587,7 +587,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func deleteAudienceModel(
         audienceModelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAudienceModelRequest(
             audienceModelArn: audienceModelArn
@@ -598,7 +598,7 @@ public struct CleanRoomsML: AWSService {
     /// Deletes the specified configured audience model. You can't delete a configured audience model if there are any lookalike models that use the configured audience model. If you delete a configured audience model, it will be removed from any collaborations that it is associated to.
     @Sendable
     @inlinable
-    public func deleteConfiguredAudienceModel(_ input: DeleteConfiguredAudienceModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfiguredAudienceModel(_ input: DeleteConfiguredAudienceModelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfiguredAudienceModel", 
             path: "/configured-audience-model/{configuredAudienceModelArn}", 
@@ -616,7 +616,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func deleteConfiguredAudienceModel(
         configuredAudienceModelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfiguredAudienceModelRequest(
             configuredAudienceModelArn: configuredAudienceModelArn
@@ -627,7 +627,7 @@ public struct CleanRoomsML: AWSService {
     /// Deletes the specified configured audience model policy.
     @Sendable
     @inlinable
-    public func deleteConfiguredAudienceModelPolicy(_ input: DeleteConfiguredAudienceModelPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfiguredAudienceModelPolicy(_ input: DeleteConfiguredAudienceModelPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfiguredAudienceModelPolicy", 
             path: "/configured-audience-model/{configuredAudienceModelArn}/policy", 
@@ -645,7 +645,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func deleteConfiguredAudienceModelPolicy(
         configuredAudienceModelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfiguredAudienceModelPolicyRequest(
             configuredAudienceModelArn: configuredAudienceModelArn
@@ -656,7 +656,7 @@ public struct CleanRoomsML: AWSService {
     /// Deletes a configured model algorithm.
     @Sendable
     @inlinable
-    public func deleteConfiguredModelAlgorithm(_ input: DeleteConfiguredModelAlgorithmRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfiguredModelAlgorithm(_ input: DeleteConfiguredModelAlgorithmRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfiguredModelAlgorithm", 
             path: "/configured-model-algorithms/{configuredModelAlgorithmArn}", 
@@ -674,7 +674,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func deleteConfiguredModelAlgorithm(
         configuredModelAlgorithmArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfiguredModelAlgorithmRequest(
             configuredModelAlgorithmArn: configuredModelAlgorithmArn
@@ -685,7 +685,7 @@ public struct CleanRoomsML: AWSService {
     /// Deletes a configured model algorithm association.
     @Sendable
     @inlinable
-    public func deleteConfiguredModelAlgorithmAssociation(_ input: DeleteConfiguredModelAlgorithmAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfiguredModelAlgorithmAssociation(_ input: DeleteConfiguredModelAlgorithmAssociationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfiguredModelAlgorithmAssociation", 
             path: "/memberships/{membershipIdentifier}/configured-model-algorithm-associations/{configuredModelAlgorithmAssociationArn}", 
@@ -705,7 +705,7 @@ public struct CleanRoomsML: AWSService {
     public func deleteConfiguredModelAlgorithmAssociation(
         configuredModelAlgorithmAssociationArn: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfiguredModelAlgorithmAssociationRequest(
             configuredModelAlgorithmAssociationArn: configuredModelAlgorithmAssociationArn, 
@@ -717,7 +717,7 @@ public struct CleanRoomsML: AWSService {
     /// Deletes a ML modeling configuration.
     @Sendable
     @inlinable
-    public func deleteMLConfiguration(_ input: DeleteMLConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMLConfiguration(_ input: DeleteMLConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMLConfiguration", 
             path: "/memberships/{membershipIdentifier}/ml-configurations", 
@@ -735,7 +735,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func deleteMLConfiguration(
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMLConfigurationRequest(
             membershipIdentifier: membershipIdentifier
@@ -746,7 +746,7 @@ public struct CleanRoomsML: AWSService {
     /// Provides the information necessary to delete an ML input channel.
     @Sendable
     @inlinable
-    public func deleteMLInputChannelData(_ input: DeleteMLInputChannelDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMLInputChannelData(_ input: DeleteMLInputChannelDataRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMLInputChannelData", 
             path: "/memberships/{membershipIdentifier}/ml-input-channels/{mlInputChannelArn}", 
@@ -766,7 +766,7 @@ public struct CleanRoomsML: AWSService {
     public func deleteMLInputChannelData(
         membershipIdentifier: String,
         mlInputChannelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMLInputChannelDataRequest(
             membershipIdentifier: membershipIdentifier, 
@@ -778,7 +778,7 @@ public struct CleanRoomsML: AWSService {
     /// Deletes the model artifacts stored by the service.
     @Sendable
     @inlinable
-    public func deleteTrainedModelOutput(_ input: DeleteTrainedModelOutputRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTrainedModelOutput(_ input: DeleteTrainedModelOutputRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTrainedModelOutput", 
             path: "/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}", 
@@ -800,7 +800,7 @@ public struct CleanRoomsML: AWSService {
         membershipIdentifier: String,
         trainedModelArn: String,
         versionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTrainedModelOutputRequest(
             membershipIdentifier: membershipIdentifier, 
@@ -813,7 +813,7 @@ public struct CleanRoomsML: AWSService {
     /// Specifies a training dataset that you want to delete. You can't delete a training dataset if there are any audience models that depend on the training dataset. In Clean Rooms ML, the TrainingDataset is metadata that points to a Glue table, which is read only during AudienceModel creation. This action deletes the metadata.
     @Sendable
     @inlinable
-    public func deleteTrainingDataset(_ input: DeleteTrainingDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTrainingDataset(_ input: DeleteTrainingDatasetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTrainingDataset", 
             path: "/training-dataset/{trainingDatasetArn}", 
@@ -831,7 +831,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func deleteTrainingDataset(
         trainingDatasetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTrainingDatasetRequest(
             trainingDatasetArn: trainingDatasetArn
@@ -842,7 +842,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about an audience generation job.
     @Sendable
     @inlinable
-    public func getAudienceGenerationJob(_ input: GetAudienceGenerationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAudienceGenerationJobResponse {
+    public func getAudienceGenerationJob(_ input: GetAudienceGenerationJobRequest, logger: Logger = .current) async throws -> GetAudienceGenerationJobResponse {
         try await self.client.execute(
             operation: "GetAudienceGenerationJob", 
             path: "/audience-generation-job/{audienceGenerationJobArn}", 
@@ -860,7 +860,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func getAudienceGenerationJob(
         audienceGenerationJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAudienceGenerationJobResponse {
         let input = GetAudienceGenerationJobRequest(
             audienceGenerationJobArn: audienceGenerationJobArn
@@ -871,7 +871,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about an audience model
     @Sendable
     @inlinable
-    public func getAudienceModel(_ input: GetAudienceModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAudienceModelResponse {
+    public func getAudienceModel(_ input: GetAudienceModelRequest, logger: Logger = .current) async throws -> GetAudienceModelResponse {
         try await self.client.execute(
             operation: "GetAudienceModel", 
             path: "/audience-model/{audienceModelArn}", 
@@ -889,7 +889,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func getAudienceModel(
         audienceModelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAudienceModelResponse {
         let input = GetAudienceModelRequest(
             audienceModelArn: audienceModelArn
@@ -900,7 +900,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about the configured model algorithm association in a collaboration.
     @Sendable
     @inlinable
-    public func getCollaborationConfiguredModelAlgorithmAssociation(_ input: GetCollaborationConfiguredModelAlgorithmAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCollaborationConfiguredModelAlgorithmAssociationResponse {
+    public func getCollaborationConfiguredModelAlgorithmAssociation(_ input: GetCollaborationConfiguredModelAlgorithmAssociationRequest, logger: Logger = .current) async throws -> GetCollaborationConfiguredModelAlgorithmAssociationResponse {
         try await self.client.execute(
             operation: "GetCollaborationConfiguredModelAlgorithmAssociation", 
             path: "/collaborations/{collaborationIdentifier}/configured-model-algorithm-associations/{configuredModelAlgorithmAssociationArn}", 
@@ -920,7 +920,7 @@ public struct CleanRoomsML: AWSService {
     public func getCollaborationConfiguredModelAlgorithmAssociation(
         collaborationIdentifier: String,
         configuredModelAlgorithmAssociationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCollaborationConfiguredModelAlgorithmAssociationResponse {
         let input = GetCollaborationConfiguredModelAlgorithmAssociationRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -932,7 +932,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a specific ML input channel in a collaboration.
     @Sendable
     @inlinable
-    public func getCollaborationMLInputChannel(_ input: GetCollaborationMLInputChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCollaborationMLInputChannelResponse {
+    public func getCollaborationMLInputChannel(_ input: GetCollaborationMLInputChannelRequest, logger: Logger = .current) async throws -> GetCollaborationMLInputChannelResponse {
         try await self.client.execute(
             operation: "GetCollaborationMLInputChannel", 
             path: "/collaborations/{collaborationIdentifier}/ml-input-channels/{mlInputChannelArn}", 
@@ -952,7 +952,7 @@ public struct CleanRoomsML: AWSService {
     public func getCollaborationMLInputChannel(
         collaborationIdentifier: String,
         mlInputChannelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCollaborationMLInputChannelResponse {
         let input = GetCollaborationMLInputChannelRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -964,7 +964,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a trained model in a collaboration.
     @Sendable
     @inlinable
-    public func getCollaborationTrainedModel(_ input: GetCollaborationTrainedModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCollaborationTrainedModelResponse {
+    public func getCollaborationTrainedModel(_ input: GetCollaborationTrainedModelRequest, logger: Logger = .current) async throws -> GetCollaborationTrainedModelResponse {
         try await self.client.execute(
             operation: "GetCollaborationTrainedModel", 
             path: "/collaborations/{collaborationIdentifier}/trained-models/{trainedModelArn}", 
@@ -986,7 +986,7 @@ public struct CleanRoomsML: AWSService {
         collaborationIdentifier: String,
         trainedModelArn: String,
         versionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCollaborationTrainedModelResponse {
         let input = GetCollaborationTrainedModelRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -999,7 +999,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a specified configured audience model.
     @Sendable
     @inlinable
-    public func getConfiguredAudienceModel(_ input: GetConfiguredAudienceModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfiguredAudienceModelResponse {
+    public func getConfiguredAudienceModel(_ input: GetConfiguredAudienceModelRequest, logger: Logger = .current) async throws -> GetConfiguredAudienceModelResponse {
         try await self.client.execute(
             operation: "GetConfiguredAudienceModel", 
             path: "/configured-audience-model/{configuredAudienceModelArn}", 
@@ -1017,7 +1017,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func getConfiguredAudienceModel(
         configuredAudienceModelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfiguredAudienceModelResponse {
         let input = GetConfiguredAudienceModelRequest(
             configuredAudienceModelArn: configuredAudienceModelArn
@@ -1028,7 +1028,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a configured audience model policy.
     @Sendable
     @inlinable
-    public func getConfiguredAudienceModelPolicy(_ input: GetConfiguredAudienceModelPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfiguredAudienceModelPolicyResponse {
+    public func getConfiguredAudienceModelPolicy(_ input: GetConfiguredAudienceModelPolicyRequest, logger: Logger = .current) async throws -> GetConfiguredAudienceModelPolicyResponse {
         try await self.client.execute(
             operation: "GetConfiguredAudienceModelPolicy", 
             path: "/configured-audience-model/{configuredAudienceModelArn}/policy", 
@@ -1046,7 +1046,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func getConfiguredAudienceModelPolicy(
         configuredAudienceModelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfiguredAudienceModelPolicyResponse {
         let input = GetConfiguredAudienceModelPolicyRequest(
             configuredAudienceModelArn: configuredAudienceModelArn
@@ -1057,7 +1057,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a configured model algorithm.
     @Sendable
     @inlinable
-    public func getConfiguredModelAlgorithm(_ input: GetConfiguredModelAlgorithmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfiguredModelAlgorithmResponse {
+    public func getConfiguredModelAlgorithm(_ input: GetConfiguredModelAlgorithmRequest, logger: Logger = .current) async throws -> GetConfiguredModelAlgorithmResponse {
         try await self.client.execute(
             operation: "GetConfiguredModelAlgorithm", 
             path: "/configured-model-algorithms/{configuredModelAlgorithmArn}", 
@@ -1075,7 +1075,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func getConfiguredModelAlgorithm(
         configuredModelAlgorithmArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfiguredModelAlgorithmResponse {
         let input = GetConfiguredModelAlgorithmRequest(
             configuredModelAlgorithmArn: configuredModelAlgorithmArn
@@ -1086,7 +1086,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a configured model algorithm association.
     @Sendable
     @inlinable
-    public func getConfiguredModelAlgorithmAssociation(_ input: GetConfiguredModelAlgorithmAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfiguredModelAlgorithmAssociationResponse {
+    public func getConfiguredModelAlgorithmAssociation(_ input: GetConfiguredModelAlgorithmAssociationRequest, logger: Logger = .current) async throws -> GetConfiguredModelAlgorithmAssociationResponse {
         try await self.client.execute(
             operation: "GetConfiguredModelAlgorithmAssociation", 
             path: "/memberships/{membershipIdentifier}/configured-model-algorithm-associations/{configuredModelAlgorithmAssociationArn}", 
@@ -1106,7 +1106,7 @@ public struct CleanRoomsML: AWSService {
     public func getConfiguredModelAlgorithmAssociation(
         configuredModelAlgorithmAssociationArn: String,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfiguredModelAlgorithmAssociationResponse {
         let input = GetConfiguredModelAlgorithmAssociationRequest(
             configuredModelAlgorithmAssociationArn: configuredModelAlgorithmAssociationArn, 
@@ -1118,7 +1118,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a specific ML configuration.
     @Sendable
     @inlinable
-    public func getMLConfiguration(_ input: GetMLConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLConfigurationResponse {
+    public func getMLConfiguration(_ input: GetMLConfigurationRequest, logger: Logger = .current) async throws -> GetMLConfigurationResponse {
         try await self.client.execute(
             operation: "GetMLConfiguration", 
             path: "/memberships/{membershipIdentifier}/ml-configurations", 
@@ -1136,7 +1136,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func getMLConfiguration(
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLConfigurationResponse {
         let input = GetMLConfigurationRequest(
             membershipIdentifier: membershipIdentifier
@@ -1147,7 +1147,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about an ML input channel.
     @Sendable
     @inlinable
-    public func getMLInputChannel(_ input: GetMLInputChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLInputChannelResponse {
+    public func getMLInputChannel(_ input: GetMLInputChannelRequest, logger: Logger = .current) async throws -> GetMLInputChannelResponse {
         try await self.client.execute(
             operation: "GetMLInputChannel", 
             path: "/memberships/{membershipIdentifier}/ml-input-channels/{mlInputChannelArn}", 
@@ -1167,7 +1167,7 @@ public struct CleanRoomsML: AWSService {
     public func getMLInputChannel(
         membershipIdentifier: String,
         mlInputChannelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLInputChannelResponse {
         let input = GetMLInputChannelRequest(
             membershipIdentifier: membershipIdentifier, 
@@ -1179,7 +1179,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a trained model.
     @Sendable
     @inlinable
-    public func getTrainedModel(_ input: GetTrainedModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrainedModelResponse {
+    public func getTrainedModel(_ input: GetTrainedModelRequest, logger: Logger = .current) async throws -> GetTrainedModelResponse {
         try await self.client.execute(
             operation: "GetTrainedModel", 
             path: "/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}", 
@@ -1201,7 +1201,7 @@ public struct CleanRoomsML: AWSService {
         membershipIdentifier: String,
         trainedModelArn: String,
         versionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrainedModelResponse {
         let input = GetTrainedModelRequest(
             membershipIdentifier: membershipIdentifier, 
@@ -1214,7 +1214,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a trained model inference job.
     @Sendable
     @inlinable
-    public func getTrainedModelInferenceJob(_ input: GetTrainedModelInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrainedModelInferenceJobResponse {
+    public func getTrainedModelInferenceJob(_ input: GetTrainedModelInferenceJobRequest, logger: Logger = .current) async throws -> GetTrainedModelInferenceJobResponse {
         try await self.client.execute(
             operation: "GetTrainedModelInferenceJob", 
             path: "/memberships/{membershipIdentifier}/trained-model-inference-jobs/{trainedModelInferenceJobArn}", 
@@ -1234,7 +1234,7 @@ public struct CleanRoomsML: AWSService {
     public func getTrainedModelInferenceJob(
         membershipIdentifier: String,
         trainedModelInferenceJobArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrainedModelInferenceJobResponse {
         let input = GetTrainedModelInferenceJobRequest(
             membershipIdentifier: membershipIdentifier, 
@@ -1246,7 +1246,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns information about a training dataset.
     @Sendable
     @inlinable
-    public func getTrainingDataset(_ input: GetTrainingDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrainingDatasetResponse {
+    public func getTrainingDataset(_ input: GetTrainingDatasetRequest, logger: Logger = .current) async throws -> GetTrainingDatasetResponse {
         try await self.client.execute(
             operation: "GetTrainingDataset", 
             path: "/training-dataset/{trainingDatasetArn}", 
@@ -1264,7 +1264,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func getTrainingDataset(
         trainingDatasetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrainingDatasetResponse {
         let input = GetTrainingDatasetRequest(
             trainingDatasetArn: trainingDatasetArn
@@ -1275,7 +1275,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of the audience export jobs.
     @Sendable
     @inlinable
-    public func listAudienceExportJobs(_ input: ListAudienceExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAudienceExportJobsResponse {
+    public func listAudienceExportJobs(_ input: ListAudienceExportJobsRequest, logger: Logger = .current) async throws -> ListAudienceExportJobsResponse {
         try await self.client.execute(
             operation: "ListAudienceExportJobs", 
             path: "/audience-export-job", 
@@ -1297,7 +1297,7 @@ public struct CleanRoomsML: AWSService {
         audienceGenerationJobArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAudienceExportJobsResponse {
         let input = ListAudienceExportJobsRequest(
             audienceGenerationJobArn: audienceGenerationJobArn, 
@@ -1310,7 +1310,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of audience generation jobs.
     @Sendable
     @inlinable
-    public func listAudienceGenerationJobs(_ input: ListAudienceGenerationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAudienceGenerationJobsResponse {
+    public func listAudienceGenerationJobs(_ input: ListAudienceGenerationJobsRequest, logger: Logger = .current) async throws -> ListAudienceGenerationJobsResponse {
         try await self.client.execute(
             operation: "ListAudienceGenerationJobs", 
             path: "/audience-generation-job", 
@@ -1334,7 +1334,7 @@ public struct CleanRoomsML: AWSService {
         configuredAudienceModelArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAudienceGenerationJobsResponse {
         let input = ListAudienceGenerationJobsRequest(
             collaborationId: collaborationId, 
@@ -1348,7 +1348,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of audience models.
     @Sendable
     @inlinable
-    public func listAudienceModels(_ input: ListAudienceModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAudienceModelsResponse {
+    public func listAudienceModels(_ input: ListAudienceModelsRequest, logger: Logger = .current) async throws -> ListAudienceModelsResponse {
         try await self.client.execute(
             operation: "ListAudienceModels", 
             path: "/audience-model", 
@@ -1368,7 +1368,7 @@ public struct CleanRoomsML: AWSService {
     public func listAudienceModels(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAudienceModelsResponse {
         let input = ListAudienceModelsRequest(
             maxResults: maxResults, 
@@ -1380,7 +1380,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of the configured model algorithm associations in a collaboration.
     @Sendable
     @inlinable
-    public func listCollaborationConfiguredModelAlgorithmAssociations(_ input: ListCollaborationConfiguredModelAlgorithmAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationConfiguredModelAlgorithmAssociationsResponse {
+    public func listCollaborationConfiguredModelAlgorithmAssociations(_ input: ListCollaborationConfiguredModelAlgorithmAssociationsRequest, logger: Logger = .current) async throws -> ListCollaborationConfiguredModelAlgorithmAssociationsResponse {
         try await self.client.execute(
             operation: "ListCollaborationConfiguredModelAlgorithmAssociations", 
             path: "/collaborations/{collaborationIdentifier}/configured-model-algorithm-associations", 
@@ -1402,7 +1402,7 @@ public struct CleanRoomsML: AWSService {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationConfiguredModelAlgorithmAssociationsResponse {
         let input = ListCollaborationConfiguredModelAlgorithmAssociationsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -1415,7 +1415,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of the ML input channels in a collaboration.
     @Sendable
     @inlinable
-    public func listCollaborationMLInputChannels(_ input: ListCollaborationMLInputChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationMLInputChannelsResponse {
+    public func listCollaborationMLInputChannels(_ input: ListCollaborationMLInputChannelsRequest, logger: Logger = .current) async throws -> ListCollaborationMLInputChannelsResponse {
         try await self.client.execute(
             operation: "ListCollaborationMLInputChannels", 
             path: "/collaborations/{collaborationIdentifier}/ml-input-channels", 
@@ -1437,7 +1437,7 @@ public struct CleanRoomsML: AWSService {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationMLInputChannelsResponse {
         let input = ListCollaborationMLInputChannelsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -1450,7 +1450,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of the export jobs for a trained model in a collaboration.
     @Sendable
     @inlinable
-    public func listCollaborationTrainedModelExportJobs(_ input: ListCollaborationTrainedModelExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationTrainedModelExportJobsResponse {
+    public func listCollaborationTrainedModelExportJobs(_ input: ListCollaborationTrainedModelExportJobsRequest, logger: Logger = .current) async throws -> ListCollaborationTrainedModelExportJobsResponse {
         try await self.client.execute(
             operation: "ListCollaborationTrainedModelExportJobs", 
             path: "/collaborations/{collaborationIdentifier}/trained-models/{trainedModelArn}/export-jobs", 
@@ -1476,7 +1476,7 @@ public struct CleanRoomsML: AWSService {
         nextToken: String? = nil,
         trainedModelArn: String,
         trainedModelVersionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationTrainedModelExportJobsResponse {
         let input = ListCollaborationTrainedModelExportJobsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -1491,7 +1491,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of trained model inference jobs in a specified collaboration.
     @Sendable
     @inlinable
-    public func listCollaborationTrainedModelInferenceJobs(_ input: ListCollaborationTrainedModelInferenceJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationTrainedModelInferenceJobsResponse {
+    public func listCollaborationTrainedModelInferenceJobs(_ input: ListCollaborationTrainedModelInferenceJobsRequest, logger: Logger = .current) async throws -> ListCollaborationTrainedModelInferenceJobsResponse {
         try await self.client.execute(
             operation: "ListCollaborationTrainedModelInferenceJobs", 
             path: "/collaborations/{collaborationIdentifier}/trained-model-inference-jobs", 
@@ -1517,7 +1517,7 @@ public struct CleanRoomsML: AWSService {
         nextToken: String? = nil,
         trainedModelArn: String? = nil,
         trainedModelVersionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationTrainedModelInferenceJobsResponse {
         let input = ListCollaborationTrainedModelInferenceJobsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -1532,7 +1532,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of the trained models in a collaboration.
     @Sendable
     @inlinable
-    public func listCollaborationTrainedModels(_ input: ListCollaborationTrainedModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCollaborationTrainedModelsResponse {
+    public func listCollaborationTrainedModels(_ input: ListCollaborationTrainedModelsRequest, logger: Logger = .current) async throws -> ListCollaborationTrainedModelsResponse {
         try await self.client.execute(
             operation: "ListCollaborationTrainedModels", 
             path: "/collaborations/{collaborationIdentifier}/trained-models", 
@@ -1554,7 +1554,7 @@ public struct CleanRoomsML: AWSService {
         collaborationIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCollaborationTrainedModelsResponse {
         let input = ListCollaborationTrainedModelsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -1567,7 +1567,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of the configured audience models.
     @Sendable
     @inlinable
-    public func listConfiguredAudienceModels(_ input: ListConfiguredAudienceModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfiguredAudienceModelsResponse {
+    public func listConfiguredAudienceModels(_ input: ListConfiguredAudienceModelsRequest, logger: Logger = .current) async throws -> ListConfiguredAudienceModelsResponse {
         try await self.client.execute(
             operation: "ListConfiguredAudienceModels", 
             path: "/configured-audience-model", 
@@ -1587,7 +1587,7 @@ public struct CleanRoomsML: AWSService {
     public func listConfiguredAudienceModels(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfiguredAudienceModelsResponse {
         let input = ListConfiguredAudienceModelsRequest(
             maxResults: maxResults, 
@@ -1599,7 +1599,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of configured model algorithm associations.
     @Sendable
     @inlinable
-    public func listConfiguredModelAlgorithmAssociations(_ input: ListConfiguredModelAlgorithmAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfiguredModelAlgorithmAssociationsResponse {
+    public func listConfiguredModelAlgorithmAssociations(_ input: ListConfiguredModelAlgorithmAssociationsRequest, logger: Logger = .current) async throws -> ListConfiguredModelAlgorithmAssociationsResponse {
         try await self.client.execute(
             operation: "ListConfiguredModelAlgorithmAssociations", 
             path: "/memberships/{membershipIdentifier}/configured-model-algorithm-associations", 
@@ -1621,7 +1621,7 @@ public struct CleanRoomsML: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfiguredModelAlgorithmAssociationsResponse {
         let input = ListConfiguredModelAlgorithmAssociationsRequest(
             maxResults: maxResults, 
@@ -1634,7 +1634,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of configured model algorithms.
     @Sendable
     @inlinable
-    public func listConfiguredModelAlgorithms(_ input: ListConfiguredModelAlgorithmsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfiguredModelAlgorithmsResponse {
+    public func listConfiguredModelAlgorithms(_ input: ListConfiguredModelAlgorithmsRequest, logger: Logger = .current) async throws -> ListConfiguredModelAlgorithmsResponse {
         try await self.client.execute(
             operation: "ListConfiguredModelAlgorithms", 
             path: "/configured-model-algorithms", 
@@ -1654,7 +1654,7 @@ public struct CleanRoomsML: AWSService {
     public func listConfiguredModelAlgorithms(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfiguredModelAlgorithmsResponse {
         let input = ListConfiguredModelAlgorithmsRequest(
             maxResults: maxResults, 
@@ -1666,7 +1666,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of ML input channels.
     @Sendable
     @inlinable
-    public func listMLInputChannels(_ input: ListMLInputChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMLInputChannelsResponse {
+    public func listMLInputChannels(_ input: ListMLInputChannelsRequest, logger: Logger = .current) async throws -> ListMLInputChannelsResponse {
         try await self.client.execute(
             operation: "ListMLInputChannels", 
             path: "/memberships/{membershipIdentifier}/ml-input-channels", 
@@ -1688,7 +1688,7 @@ public struct CleanRoomsML: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMLInputChannelsResponse {
         let input = ListMLInputChannelsRequest(
             maxResults: maxResults, 
@@ -1701,7 +1701,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of tags for a provided resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1719,7 +1719,7 @@ public struct CleanRoomsML: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1730,7 +1730,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of trained model inference jobs that match the request parameters.
     @Sendable
     @inlinable
-    public func listTrainedModelInferenceJobs(_ input: ListTrainedModelInferenceJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrainedModelInferenceJobsResponse {
+    public func listTrainedModelInferenceJobs(_ input: ListTrainedModelInferenceJobsRequest, logger: Logger = .current) async throws -> ListTrainedModelInferenceJobsResponse {
         try await self.client.execute(
             operation: "ListTrainedModelInferenceJobs", 
             path: "/memberships/{membershipIdentifier}/trained-model-inference-jobs", 
@@ -1756,7 +1756,7 @@ public struct CleanRoomsML: AWSService {
         nextToken: String? = nil,
         trainedModelArn: String? = nil,
         trainedModelVersionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrainedModelInferenceJobsResponse {
         let input = ListTrainedModelInferenceJobsRequest(
             maxResults: maxResults, 
@@ -1771,7 +1771,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of trained model versions for a specified trained model. This operation allows you to view all versions of a trained model, including information about their status and creation details. You can use this to track the evolution of your trained models and select specific versions for inference or further training.
     @Sendable
     @inlinable
-    public func listTrainedModelVersions(_ input: ListTrainedModelVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrainedModelVersionsResponse {
+    public func listTrainedModelVersions(_ input: ListTrainedModelVersionsRequest, logger: Logger = .current) async throws -> ListTrainedModelVersionsResponse {
         try await self.client.execute(
             operation: "ListTrainedModelVersions", 
             path: "/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}/versions", 
@@ -1797,7 +1797,7 @@ public struct CleanRoomsML: AWSService {
         nextToken: String? = nil,
         status: TrainedModelStatus? = nil,
         trainedModelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrainedModelVersionsResponse {
         let input = ListTrainedModelVersionsRequest(
             maxResults: maxResults, 
@@ -1812,7 +1812,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of trained models.
     @Sendable
     @inlinable
-    public func listTrainedModels(_ input: ListTrainedModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrainedModelsResponse {
+    public func listTrainedModels(_ input: ListTrainedModelsRequest, logger: Logger = .current) async throws -> ListTrainedModelsResponse {
         try await self.client.execute(
             operation: "ListTrainedModels", 
             path: "/memberships/{membershipIdentifier}/trained-models", 
@@ -1834,7 +1834,7 @@ public struct CleanRoomsML: AWSService {
         maxResults: Int? = nil,
         membershipIdentifier: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrainedModelsResponse {
         let input = ListTrainedModelsRequest(
             maxResults: maxResults, 
@@ -1847,7 +1847,7 @@ public struct CleanRoomsML: AWSService {
     /// Returns a list of training datasets.
     @Sendable
     @inlinable
-    public func listTrainingDatasets(_ input: ListTrainingDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrainingDatasetsResponse {
+    public func listTrainingDatasets(_ input: ListTrainingDatasetsRequest, logger: Logger = .current) async throws -> ListTrainingDatasetsResponse {
         try await self.client.execute(
             operation: "ListTrainingDatasets", 
             path: "/training-dataset", 
@@ -1867,7 +1867,7 @@ public struct CleanRoomsML: AWSService {
     public func listTrainingDatasets(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrainingDatasetsResponse {
         let input = ListTrainingDatasetsRequest(
             maxResults: maxResults, 
@@ -1879,7 +1879,7 @@ public struct CleanRoomsML: AWSService {
     /// Create or update the resource policy for a configured audience model.
     @Sendable
     @inlinable
-    public func putConfiguredAudienceModelPolicy(_ input: PutConfiguredAudienceModelPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfiguredAudienceModelPolicyResponse {
+    public func putConfiguredAudienceModelPolicy(_ input: PutConfiguredAudienceModelPolicyRequest, logger: Logger = .current) async throws -> PutConfiguredAudienceModelPolicyResponse {
         try await self.client.execute(
             operation: "PutConfiguredAudienceModelPolicy", 
             path: "/configured-audience-model/{configuredAudienceModelArn}/policy", 
@@ -1903,7 +1903,7 @@ public struct CleanRoomsML: AWSService {
         configuredAudienceModelPolicy: String,
         policyExistenceCondition: PolicyExistenceCondition? = nil,
         previousPolicyHash: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfiguredAudienceModelPolicyResponse {
         let input = PutConfiguredAudienceModelPolicyRequest(
             configuredAudienceModelArn: configuredAudienceModelArn, 
@@ -1917,7 +1917,7 @@ public struct CleanRoomsML: AWSService {
     /// Assigns information about an ML configuration.
     @Sendable
     @inlinable
-    public func putMLConfiguration(_ input: PutMLConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putMLConfiguration(_ input: PutMLConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutMLConfiguration", 
             path: "/memberships/{membershipIdentifier}/ml-configurations", 
@@ -1937,7 +1937,7 @@ public struct CleanRoomsML: AWSService {
     public func putMLConfiguration(
         defaultOutputLocation: MLOutputConfiguration,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutMLConfigurationRequest(
             defaultOutputLocation: defaultOutputLocation, 
@@ -1949,7 +1949,7 @@ public struct CleanRoomsML: AWSService {
     /// Export an audience of a specified size after you have generated an audience.
     @Sendable
     @inlinable
-    public func startAudienceExportJob(_ input: StartAudienceExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startAudienceExportJob(_ input: StartAudienceExportJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartAudienceExportJob", 
             path: "/audience-export-job", 
@@ -1973,7 +1973,7 @@ public struct CleanRoomsML: AWSService {
         audienceSize: AudienceSize,
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartAudienceExportJobRequest(
             audienceGenerationJobArn: audienceGenerationJobArn, 
@@ -1987,7 +1987,7 @@ public struct CleanRoomsML: AWSService {
     /// Information necessary to start the audience generation job.
     @Sendable
     @inlinable
-    public func startAudienceGenerationJob(_ input: StartAudienceGenerationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAudienceGenerationJobResponse {
+    public func startAudienceGenerationJob(_ input: StartAudienceGenerationJobRequest, logger: Logger = .current) async throws -> StartAudienceGenerationJobResponse {
         try await self.client.execute(
             operation: "StartAudienceGenerationJob", 
             path: "/audience-generation-job", 
@@ -2017,7 +2017,7 @@ public struct CleanRoomsML: AWSService {
         name: String,
         seedAudience: AudienceGenerationJobDataSource,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartAudienceGenerationJobResponse {
         let input = StartAudienceGenerationJobRequest(
             collaborationId: collaborationId, 
@@ -2034,7 +2034,7 @@ public struct CleanRoomsML: AWSService {
     /// Provides the information necessary to start a trained model export job.
     @Sendable
     @inlinable
-    public func startTrainedModelExportJob(_ input: StartTrainedModelExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startTrainedModelExportJob(_ input: StartTrainedModelExportJobRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartTrainedModelExportJob", 
             path: "/memberships/{membershipIdentifier}/trained-models/{trainedModelArn}/export-jobs", 
@@ -2062,7 +2062,7 @@ public struct CleanRoomsML: AWSService {
         outputConfiguration: TrainedModelExportOutputConfiguration,
         trainedModelArn: String,
         trainedModelVersionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartTrainedModelExportJobRequest(
             description: description, 
@@ -2078,7 +2078,7 @@ public struct CleanRoomsML: AWSService {
     /// Defines the information necessary to begin a trained model inference job.
     @Sendable
     @inlinable
-    public func startTrainedModelInferenceJob(_ input: StartTrainedModelInferenceJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTrainedModelInferenceJobResponse {
+    public func startTrainedModelInferenceJob(_ input: StartTrainedModelInferenceJobRequest, logger: Logger = .current) async throws -> StartTrainedModelInferenceJobResponse {
         try await self.client.execute(
             operation: "StartTrainedModelInferenceJob", 
             path: "/memberships/{membershipIdentifier}/trained-model-inference-jobs", 
@@ -2122,7 +2122,7 @@ public struct CleanRoomsML: AWSService {
         tags: [String: String]? = nil,
         trainedModelArn: String,
         trainedModelVersionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTrainedModelInferenceJobResponse {
         let input = StartTrainedModelInferenceJobRequest(
             configuredModelAlgorithmAssociationArn: configuredModelAlgorithmAssociationArn, 
@@ -2146,7 +2146,7 @@ public struct CleanRoomsML: AWSService {
     /// Adds metadata tags to a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -2166,7 +2166,7 @@ public struct CleanRoomsML: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2178,7 +2178,7 @@ public struct CleanRoomsML: AWSService {
     /// Removes metadata tags from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -2198,7 +2198,7 @@ public struct CleanRoomsML: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2210,7 +2210,7 @@ public struct CleanRoomsML: AWSService {
     /// Provides the information necessary to update a configured audience model. Updates that impact audience generation jobs take effect when a new job starts, but do not impact currently running jobs.
     @Sendable
     @inlinable
-    public func updateConfiguredAudienceModel(_ input: UpdateConfiguredAudienceModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfiguredAudienceModelResponse {
+    public func updateConfiguredAudienceModel(_ input: UpdateConfiguredAudienceModelRequest, logger: Logger = .current) async throws -> UpdateConfiguredAudienceModelResponse {
         try await self.client.execute(
             operation: "UpdateConfiguredAudienceModel", 
             path: "/configured-audience-model/{configuredAudienceModelArn}", 
@@ -2240,7 +2240,7 @@ public struct CleanRoomsML: AWSService {
         minMatchingSeedSize: Int? = nil,
         outputConfig: ConfiguredAudienceModelOutputConfig? = nil,
         sharedAudienceMetrics: [SharedAudienceMetrics]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfiguredAudienceModelResponse {
         let input = UpdateConfiguredAudienceModelRequest(
             audienceModelArn: audienceModelArn, 
@@ -2276,7 +2276,7 @@ extension CleanRoomsML {
     @inlinable
     public func listAudienceExportJobsPaginator(
         _ input: ListAudienceExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAudienceExportJobsRequest, ListAudienceExportJobsResponse> {
         return .init(
             input: input,
@@ -2296,7 +2296,7 @@ extension CleanRoomsML {
     public func listAudienceExportJobsPaginator(
         audienceGenerationJobArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAudienceExportJobsRequest, ListAudienceExportJobsResponse> {
         let input = ListAudienceExportJobsRequest(
             audienceGenerationJobArn: audienceGenerationJobArn, 
@@ -2313,7 +2313,7 @@ extension CleanRoomsML {
     @inlinable
     public func listAudienceGenerationJobsPaginator(
         _ input: ListAudienceGenerationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAudienceGenerationJobsRequest, ListAudienceGenerationJobsResponse> {
         return .init(
             input: input,
@@ -2335,7 +2335,7 @@ extension CleanRoomsML {
         collaborationId: String? = nil,
         configuredAudienceModelArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAudienceGenerationJobsRequest, ListAudienceGenerationJobsResponse> {
         let input = ListAudienceGenerationJobsRequest(
             collaborationId: collaborationId, 
@@ -2353,7 +2353,7 @@ extension CleanRoomsML {
     @inlinable
     public func listAudienceModelsPaginator(
         _ input: ListAudienceModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAudienceModelsRequest, ListAudienceModelsResponse> {
         return .init(
             input: input,
@@ -2371,7 +2371,7 @@ extension CleanRoomsML {
     @inlinable
     public func listAudienceModelsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAudienceModelsRequest, ListAudienceModelsResponse> {
         let input = ListAudienceModelsRequest(
             maxResults: maxResults
@@ -2387,7 +2387,7 @@ extension CleanRoomsML {
     @inlinable
     public func listCollaborationConfiguredModelAlgorithmAssociationsPaginator(
         _ input: ListCollaborationConfiguredModelAlgorithmAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationConfiguredModelAlgorithmAssociationsRequest, ListCollaborationConfiguredModelAlgorithmAssociationsResponse> {
         return .init(
             input: input,
@@ -2407,7 +2407,7 @@ extension CleanRoomsML {
     public func listCollaborationConfiguredModelAlgorithmAssociationsPaginator(
         collaborationIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationConfiguredModelAlgorithmAssociationsRequest, ListCollaborationConfiguredModelAlgorithmAssociationsResponse> {
         let input = ListCollaborationConfiguredModelAlgorithmAssociationsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2424,7 +2424,7 @@ extension CleanRoomsML {
     @inlinable
     public func listCollaborationMLInputChannelsPaginator(
         _ input: ListCollaborationMLInputChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationMLInputChannelsRequest, ListCollaborationMLInputChannelsResponse> {
         return .init(
             input: input,
@@ -2444,7 +2444,7 @@ extension CleanRoomsML {
     public func listCollaborationMLInputChannelsPaginator(
         collaborationIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationMLInputChannelsRequest, ListCollaborationMLInputChannelsResponse> {
         let input = ListCollaborationMLInputChannelsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2461,7 +2461,7 @@ extension CleanRoomsML {
     @inlinable
     public func listCollaborationTrainedModelExportJobsPaginator(
         _ input: ListCollaborationTrainedModelExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationTrainedModelExportJobsRequest, ListCollaborationTrainedModelExportJobsResponse> {
         return .init(
             input: input,
@@ -2485,7 +2485,7 @@ extension CleanRoomsML {
         maxResults: Int? = nil,
         trainedModelArn: String,
         trainedModelVersionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationTrainedModelExportJobsRequest, ListCollaborationTrainedModelExportJobsResponse> {
         let input = ListCollaborationTrainedModelExportJobsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2504,7 +2504,7 @@ extension CleanRoomsML {
     @inlinable
     public func listCollaborationTrainedModelInferenceJobsPaginator(
         _ input: ListCollaborationTrainedModelInferenceJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationTrainedModelInferenceJobsRequest, ListCollaborationTrainedModelInferenceJobsResponse> {
         return .init(
             input: input,
@@ -2528,7 +2528,7 @@ extension CleanRoomsML {
         maxResults: Int? = nil,
         trainedModelArn: String? = nil,
         trainedModelVersionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationTrainedModelInferenceJobsRequest, ListCollaborationTrainedModelInferenceJobsResponse> {
         let input = ListCollaborationTrainedModelInferenceJobsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2547,7 +2547,7 @@ extension CleanRoomsML {
     @inlinable
     public func listCollaborationTrainedModelsPaginator(
         _ input: ListCollaborationTrainedModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCollaborationTrainedModelsRequest, ListCollaborationTrainedModelsResponse> {
         return .init(
             input: input,
@@ -2567,7 +2567,7 @@ extension CleanRoomsML {
     public func listCollaborationTrainedModelsPaginator(
         collaborationIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCollaborationTrainedModelsRequest, ListCollaborationTrainedModelsResponse> {
         let input = ListCollaborationTrainedModelsRequest(
             collaborationIdentifier: collaborationIdentifier, 
@@ -2584,7 +2584,7 @@ extension CleanRoomsML {
     @inlinable
     public func listConfiguredAudienceModelsPaginator(
         _ input: ListConfiguredAudienceModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfiguredAudienceModelsRequest, ListConfiguredAudienceModelsResponse> {
         return .init(
             input: input,
@@ -2602,7 +2602,7 @@ extension CleanRoomsML {
     @inlinable
     public func listConfiguredAudienceModelsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfiguredAudienceModelsRequest, ListConfiguredAudienceModelsResponse> {
         let input = ListConfiguredAudienceModelsRequest(
             maxResults: maxResults
@@ -2618,7 +2618,7 @@ extension CleanRoomsML {
     @inlinable
     public func listConfiguredModelAlgorithmAssociationsPaginator(
         _ input: ListConfiguredModelAlgorithmAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfiguredModelAlgorithmAssociationsRequest, ListConfiguredModelAlgorithmAssociationsResponse> {
         return .init(
             input: input,
@@ -2638,7 +2638,7 @@ extension CleanRoomsML {
     public func listConfiguredModelAlgorithmAssociationsPaginator(
         maxResults: Int? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfiguredModelAlgorithmAssociationsRequest, ListConfiguredModelAlgorithmAssociationsResponse> {
         let input = ListConfiguredModelAlgorithmAssociationsRequest(
             maxResults: maxResults, 
@@ -2655,7 +2655,7 @@ extension CleanRoomsML {
     @inlinable
     public func listConfiguredModelAlgorithmsPaginator(
         _ input: ListConfiguredModelAlgorithmsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfiguredModelAlgorithmsRequest, ListConfiguredModelAlgorithmsResponse> {
         return .init(
             input: input,
@@ -2673,7 +2673,7 @@ extension CleanRoomsML {
     @inlinable
     public func listConfiguredModelAlgorithmsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfiguredModelAlgorithmsRequest, ListConfiguredModelAlgorithmsResponse> {
         let input = ListConfiguredModelAlgorithmsRequest(
             maxResults: maxResults
@@ -2689,7 +2689,7 @@ extension CleanRoomsML {
     @inlinable
     public func listMLInputChannelsPaginator(
         _ input: ListMLInputChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMLInputChannelsRequest, ListMLInputChannelsResponse> {
         return .init(
             input: input,
@@ -2709,7 +2709,7 @@ extension CleanRoomsML {
     public func listMLInputChannelsPaginator(
         maxResults: Int? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMLInputChannelsRequest, ListMLInputChannelsResponse> {
         let input = ListMLInputChannelsRequest(
             maxResults: maxResults, 
@@ -2726,7 +2726,7 @@ extension CleanRoomsML {
     @inlinable
     public func listTrainedModelInferenceJobsPaginator(
         _ input: ListTrainedModelInferenceJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrainedModelInferenceJobsRequest, ListTrainedModelInferenceJobsResponse> {
         return .init(
             input: input,
@@ -2750,7 +2750,7 @@ extension CleanRoomsML {
         membershipIdentifier: String,
         trainedModelArn: String? = nil,
         trainedModelVersionIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrainedModelInferenceJobsRequest, ListTrainedModelInferenceJobsResponse> {
         let input = ListTrainedModelInferenceJobsRequest(
             maxResults: maxResults, 
@@ -2769,7 +2769,7 @@ extension CleanRoomsML {
     @inlinable
     public func listTrainedModelVersionsPaginator(
         _ input: ListTrainedModelVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrainedModelVersionsRequest, ListTrainedModelVersionsResponse> {
         return .init(
             input: input,
@@ -2793,7 +2793,7 @@ extension CleanRoomsML {
         membershipIdentifier: String,
         status: TrainedModelStatus? = nil,
         trainedModelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrainedModelVersionsRequest, ListTrainedModelVersionsResponse> {
         let input = ListTrainedModelVersionsRequest(
             maxResults: maxResults, 
@@ -2812,7 +2812,7 @@ extension CleanRoomsML {
     @inlinable
     public func listTrainedModelsPaginator(
         _ input: ListTrainedModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrainedModelsRequest, ListTrainedModelsResponse> {
         return .init(
             input: input,
@@ -2832,7 +2832,7 @@ extension CleanRoomsML {
     public func listTrainedModelsPaginator(
         maxResults: Int? = nil,
         membershipIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrainedModelsRequest, ListTrainedModelsResponse> {
         let input = ListTrainedModelsRequest(
             maxResults: maxResults, 
@@ -2849,7 +2849,7 @@ extension CleanRoomsML {
     @inlinable
     public func listTrainingDatasetsPaginator(
         _ input: ListTrainingDatasetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrainingDatasetsRequest, ListTrainingDatasetsResponse> {
         return .init(
             input: input,
@@ -2867,7 +2867,7 @@ extension CleanRoomsML {
     @inlinable
     public func listTrainingDatasetsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrainingDatasetsRequest, ListTrainingDatasetsResponse> {
         let input = ListTrainingDatasetsRequest(
             maxResults: maxResults

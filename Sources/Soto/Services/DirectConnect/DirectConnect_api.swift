@@ -135,7 +135,7 @@ public struct DirectConnect: AWSService {
     /// Accepts a proposal request to attach a virtual private gateway or transit gateway to a Direct Connect gateway.
     @Sendable
     @inlinable
-    public func acceptDirectConnectGatewayAssociationProposal(_ input: AcceptDirectConnectGatewayAssociationProposalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptDirectConnectGatewayAssociationProposalResult {
+    public func acceptDirectConnectGatewayAssociationProposal(_ input: AcceptDirectConnectGatewayAssociationProposalRequest, logger: Logger = .current) async throws -> AcceptDirectConnectGatewayAssociationProposalResult {
         try await self.client.execute(
             operation: "AcceptDirectConnectGatewayAssociationProposal", 
             path: "/", 
@@ -159,7 +159,7 @@ public struct DirectConnect: AWSService {
         directConnectGatewayId: String,
         overrideAllowedPrefixesToDirectConnectGateway: [RouteFilterPrefix]? = nil,
         proposalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptDirectConnectGatewayAssociationProposalResult {
         let input = AcceptDirectConnectGatewayAssociationProposalRequest(
             associatedGatewayOwnerAccount: associatedGatewayOwnerAccount, 
@@ -173,7 +173,7 @@ public struct DirectConnect: AWSService {
     ///  Deprecated. Use AllocateHostedConnection instead.  Creates a hosted connection on an interconnect. Allocates a VLAN number and a specified amount of bandwidth for use by a hosted connection on the specified interconnect.  Intended for use by Direct Connect Partners only.
     @Sendable
     @inlinable
-    public func allocateConnectionOnInterconnect(_ input: AllocateConnectionOnInterconnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connection {
+    public func allocateConnectionOnInterconnect(_ input: AllocateConnectionOnInterconnectRequest, logger: Logger = .current) async throws -> Connection {
         try await self.client.execute(
             operation: "AllocateConnectionOnInterconnect", 
             path: "/", 
@@ -199,7 +199,7 @@ public struct DirectConnect: AWSService {
         interconnectId: String,
         ownerAccount: String,
         vlan: Int = 0,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connection {
         let input = AllocateConnectionOnInterconnectRequest(
             bandwidth: bandwidth, 
@@ -214,7 +214,7 @@ public struct DirectConnect: AWSService {
     /// Creates a hosted connection on the specified interconnect or a link aggregation group (LAG) of interconnects. Allocates a VLAN number and a specified amount of capacity (bandwidth) for use by a hosted connection on the specified interconnect or LAG of interconnects.  Amazon Web Services polices the hosted connection for the specified capacity and the Direct Connect Partner must also police the hosted connection for the specified capacity.  Intended for use by Direct Connect Partners only.
     @Sendable
     @inlinable
-    public func allocateHostedConnection(_ input: AllocateHostedConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connection {
+    public func allocateHostedConnection(_ input: AllocateHostedConnectionRequest, logger: Logger = .current) async throws -> Connection {
         try await self.client.execute(
             operation: "AllocateHostedConnection", 
             path: "/", 
@@ -242,7 +242,7 @@ public struct DirectConnect: AWSService {
         ownerAccount: String,
         tags: [Tag]? = nil,
         vlan: Int = 0,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connection {
         let input = AllocateHostedConnectionRequest(
             bandwidth: bandwidth, 
@@ -258,7 +258,7 @@ public struct DirectConnect: AWSService {
     /// Provisions a private virtual interface to be owned by the specified Amazon Web Services account. Virtual interfaces created using this action must be confirmed by the owner using ConfirmPrivateVirtualInterface.  Until then, the virtual interface is in the Confirming state and is not available to handle traffic.
     @Sendable
     @inlinable
-    public func allocatePrivateVirtualInterface(_ input: AllocatePrivateVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VirtualInterface {
+    public func allocatePrivateVirtualInterface(_ input: AllocatePrivateVirtualInterfaceRequest, logger: Logger = .current) async throws -> VirtualInterface {
         try await self.client.execute(
             operation: "AllocatePrivateVirtualInterface", 
             path: "/", 
@@ -280,7 +280,7 @@ public struct DirectConnect: AWSService {
         connectionId: String,
         newPrivateVirtualInterfaceAllocation: NewPrivateVirtualInterfaceAllocation,
         ownerAccount: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VirtualInterface {
         let input = AllocatePrivateVirtualInterfaceRequest(
             connectionId: connectionId, 
@@ -293,7 +293,7 @@ public struct DirectConnect: AWSService {
     /// Provisions a public virtual interface to be owned by the specified Amazon Web Services account. The owner of a connection calls this function to provision a public virtual interface to be owned by the specified Amazon Web Services account. Virtual interfaces created using this function must be confirmed by the owner using ConfirmPublicVirtualInterface. Until this step has been completed, the virtual interface is in the confirming state and is not available to handle traffic. When creating an IPv6 public virtual interface, omit the Amazon address and customer address. IPv6 addresses are automatically assigned from the Amazon pool of IPv6 addresses; you cannot specify custom IPv6 addresses.
     @Sendable
     @inlinable
-    public func allocatePublicVirtualInterface(_ input: AllocatePublicVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VirtualInterface {
+    public func allocatePublicVirtualInterface(_ input: AllocatePublicVirtualInterfaceRequest, logger: Logger = .current) async throws -> VirtualInterface {
         try await self.client.execute(
             operation: "AllocatePublicVirtualInterface", 
             path: "/", 
@@ -315,7 +315,7 @@ public struct DirectConnect: AWSService {
         connectionId: String,
         newPublicVirtualInterfaceAllocation: NewPublicVirtualInterfaceAllocation,
         ownerAccount: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VirtualInterface {
         let input = AllocatePublicVirtualInterfaceRequest(
             connectionId: connectionId, 
@@ -328,7 +328,7 @@ public struct DirectConnect: AWSService {
     /// Provisions a transit virtual interface to be owned by the specified Amazon Web Services account. Use this type of interface to connect a transit gateway to your Direct Connect gateway. The owner of a connection provisions a transit virtual interface to be owned by the specified Amazon Web Services account. After you create a transit virtual interface, it must be confirmed by the owner using ConfirmTransitVirtualInterface. Until this step has been completed, the transit virtual interface is in the requested state and is not available to handle traffic.
     @Sendable
     @inlinable
-    public func allocateTransitVirtualInterface(_ input: AllocateTransitVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AllocateTransitVirtualInterfaceResult {
+    public func allocateTransitVirtualInterface(_ input: AllocateTransitVirtualInterfaceRequest, logger: Logger = .current) async throws -> AllocateTransitVirtualInterfaceResult {
         try await self.client.execute(
             operation: "AllocateTransitVirtualInterface", 
             path: "/", 
@@ -350,7 +350,7 @@ public struct DirectConnect: AWSService {
         connectionId: String,
         newTransitVirtualInterfaceAllocation: NewTransitVirtualInterfaceAllocation,
         ownerAccount: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AllocateTransitVirtualInterfaceResult {
         let input = AllocateTransitVirtualInterfaceRequest(
             connectionId: connectionId, 
@@ -363,7 +363,7 @@ public struct DirectConnect: AWSService {
     /// Associates an existing connection with a link aggregation group (LAG). The connection is interrupted and re-established as a member of the LAG (connectivity to Amazon Web Services is interrupted). The connection must be hosted on the same Direct Connect endpoint as the LAG, and its  bandwidth must match the bandwidth for the LAG. You can re-associate a connection that's  currently associated with a different LAG; however, if removing the connection would cause  the original LAG to fall below its setting for minimum number of operational connections,  the request fails. Any virtual interfaces that are directly associated with the connection are automatically re-associated with the LAG. If the connection was originally associated with a different LAG, the virtual interfaces remain associated with the original LAG. For interconnects, any hosted connections are automatically re-associated with the LAG. If the interconnect was originally associated with a different LAG, the hosted connections remain associated with the original LAG.
     @Sendable
     @inlinable
-    public func associateConnectionWithLag(_ input: AssociateConnectionWithLagRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connection {
+    public func associateConnectionWithLag(_ input: AssociateConnectionWithLagRequest, logger: Logger = .current) async throws -> Connection {
         try await self.client.execute(
             operation: "AssociateConnectionWithLag", 
             path: "/", 
@@ -383,7 +383,7 @@ public struct DirectConnect: AWSService {
     public func associateConnectionWithLag(
         connectionId: String,
         lagId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connection {
         let input = AssociateConnectionWithLagRequest(
             connectionId: connectionId, 
@@ -395,7 +395,7 @@ public struct DirectConnect: AWSService {
     /// Associates one or more connections with the specified resiliency group. This operation is atomic: either all of the specified connections are associated, or the operation fails and no changes are made.
     @Sendable
     @inlinable
-    public func associateConnectionsToResiliencyGroup(_ input: AssociateConnectionsToResiliencyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateConnectionsToResiliencyGroupResult {
+    public func associateConnectionsToResiliencyGroup(_ input: AssociateConnectionsToResiliencyGroupRequest, logger: Logger = .current) async throws -> AssociateConnectionsToResiliencyGroupResult {
         try await self.client.execute(
             operation: "AssociateConnectionsToResiliencyGroup", 
             path: "/", 
@@ -417,7 +417,7 @@ public struct DirectConnect: AWSService {
         clientToken: String? = nil,
         connectionIdentifiers: [String],
         resiliencyGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateConnectionsToResiliencyGroupResult {
         let input = AssociateConnectionsToResiliencyGroupRequest(
             clientToken: clientToken, 
@@ -430,7 +430,7 @@ public struct DirectConnect: AWSService {
     /// Associates a hosted connection and its virtual interfaces with a link aggregation group (LAG) or interconnect. If the target interconnect or LAG has an existing hosted connection with a conflicting VLAN number or IP address, the operation fails. This action temporarily interrupts the hosted connection's connectivity to Amazon Web Services  as it is being migrated.  Intended for use by Direct Connect Partners only.
     @Sendable
     @inlinable
-    public func associateHostedConnection(_ input: AssociateHostedConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connection {
+    public func associateHostedConnection(_ input: AssociateHostedConnectionRequest, logger: Logger = .current) async throws -> Connection {
         try await self.client.execute(
             operation: "AssociateHostedConnection", 
             path: "/", 
@@ -450,7 +450,7 @@ public struct DirectConnect: AWSService {
     public func associateHostedConnection(
         connectionId: String,
         parentConnectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connection {
         let input = AssociateHostedConnectionRequest(
             connectionId: connectionId, 
@@ -462,7 +462,7 @@ public struct DirectConnect: AWSService {
     /// Associates a MAC Security (MACsec) Connection Key Name (CKN)/ Connectivity Association Key (CAK) pair with a Direct Connect connection. You must supply either the secretARN, or the CKN/CAK (ckn and cak) pair in the request. For information about MAC Security (MACsec) key considerations, see  MACsec pre-shared CKN/CAK key considerations  in the Direct Connect User Guide.
     @Sendable
     @inlinable
-    public func associateMacSecKey(_ input: AssociateMacSecKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateMacSecKeyResponse {
+    public func associateMacSecKey(_ input: AssociateMacSecKeyRequest, logger: Logger = .current) async throws -> AssociateMacSecKeyResponse {
         try await self.client.execute(
             operation: "AssociateMacSecKey", 
             path: "/", 
@@ -486,7 +486,7 @@ public struct DirectConnect: AWSService {
         ckn: String? = nil,
         connectionId: String,
         secretARN: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateMacSecKeyResponse {
         let input = AssociateMacSecKeyRequest(
             cak: cak, 
@@ -500,7 +500,7 @@ public struct DirectConnect: AWSService {
     /// Associates a virtual interface with a specified link aggregation group (LAG) or connection. Connectivity to Amazon Web Services is temporarily interrupted as the virtual interface is being migrated. If the target connection or LAG has an associated virtual interface with a conflicting VLAN number or a conflicting IP address, the operation fails. Virtual interfaces associated with a hosted connection cannot be associated with a LAG; hosted connections must be migrated along with their virtual interfaces using AssociateHostedConnection. To reassociate a virtual interface to a new connection or LAG, the requester must own either the virtual interface itself or the connection to which the virtual interface is currently associated. Additionally, the requester must own the connection or LAG for the association.
     @Sendable
     @inlinable
-    public func associateVirtualInterface(_ input: AssociateVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VirtualInterface {
+    public func associateVirtualInterface(_ input: AssociateVirtualInterfaceRequest, logger: Logger = .current) async throws -> VirtualInterface {
         try await self.client.execute(
             operation: "AssociateVirtualInterface", 
             path: "/", 
@@ -520,7 +520,7 @@ public struct DirectConnect: AWSService {
     public func associateVirtualInterface(
         connectionId: String,
         virtualInterfaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VirtualInterface {
         let input = AssociateVirtualInterfaceRequest(
             connectionId: connectionId, 
@@ -532,7 +532,7 @@ public struct DirectConnect: AWSService {
     /// Confirms the creation of the specified hosted connection on an interconnect. Upon creation, the hosted connection is initially in the Ordering state, and  remains in this state until the owner confirms creation of the hosted connection.
     @Sendable
     @inlinable
-    public func confirmConnection(_ input: ConfirmConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfirmConnectionResponse {
+    public func confirmConnection(_ input: ConfirmConnectionRequest, logger: Logger = .current) async throws -> ConfirmConnectionResponse {
         try await self.client.execute(
             operation: "ConfirmConnection", 
             path: "/", 
@@ -550,7 +550,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func confirmConnection(
         connectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfirmConnectionResponse {
         let input = ConfirmConnectionRequest(
             connectionId: connectionId
@@ -561,7 +561,7 @@ public struct DirectConnect: AWSService {
     ///  The confirmation of the terms of agreement when creating the connection/link aggregation group (LAG).
     @Sendable
     @inlinable
-    public func confirmCustomerAgreement(_ input: ConfirmCustomerAgreementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfirmCustomerAgreementResponse {
+    public func confirmCustomerAgreement(_ input: ConfirmCustomerAgreementRequest, logger: Logger = .current) async throws -> ConfirmCustomerAgreementResponse {
         try await self.client.execute(
             operation: "ConfirmCustomerAgreement", 
             path: "/", 
@@ -579,7 +579,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func confirmCustomerAgreement(
         agreementName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfirmCustomerAgreementResponse {
         let input = ConfirmCustomerAgreementRequest(
             agreementName: agreementName
@@ -590,7 +590,7 @@ public struct DirectConnect: AWSService {
     /// Accepts ownership of a private virtual interface created by another Amazon Web Services account. After the virtual interface owner makes this call, the virtual interface is created and attached to the specified virtual private gateway or Direct Connect gateway, and is made available to handle traffic.
     @Sendable
     @inlinable
-    public func confirmPrivateVirtualInterface(_ input: ConfirmPrivateVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfirmPrivateVirtualInterfaceResponse {
+    public func confirmPrivateVirtualInterface(_ input: ConfirmPrivateVirtualInterfaceRequest, logger: Logger = .current) async throws -> ConfirmPrivateVirtualInterfaceResponse {
         try await self.client.execute(
             operation: "ConfirmPrivateVirtualInterface", 
             path: "/", 
@@ -612,7 +612,7 @@ public struct DirectConnect: AWSService {
         directConnectGatewayId: String? = nil,
         virtualGatewayId: String? = nil,
         virtualInterfaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfirmPrivateVirtualInterfaceResponse {
         let input = ConfirmPrivateVirtualInterfaceRequest(
             directConnectGatewayId: directConnectGatewayId, 
@@ -625,7 +625,7 @@ public struct DirectConnect: AWSService {
     /// Accepts ownership of a public virtual interface created by another Amazon Web Services account. After the virtual interface owner makes this call, the specified virtual interface is  created and made available to handle traffic.
     @Sendable
     @inlinable
-    public func confirmPublicVirtualInterface(_ input: ConfirmPublicVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfirmPublicVirtualInterfaceResponse {
+    public func confirmPublicVirtualInterface(_ input: ConfirmPublicVirtualInterfaceRequest, logger: Logger = .current) async throws -> ConfirmPublicVirtualInterfaceResponse {
         try await self.client.execute(
             operation: "ConfirmPublicVirtualInterface", 
             path: "/", 
@@ -643,7 +643,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func confirmPublicVirtualInterface(
         virtualInterfaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfirmPublicVirtualInterfaceResponse {
         let input = ConfirmPublicVirtualInterfaceRequest(
             virtualInterfaceId: virtualInterfaceId
@@ -654,7 +654,7 @@ public struct DirectConnect: AWSService {
     /// Accepts ownership of a transit virtual interface created by another Amazon Web Services account. After the owner of the transit virtual interface makes this call, the specified transit virtual interface is created and made available to handle traffic.
     @Sendable
     @inlinable
-    public func confirmTransitVirtualInterface(_ input: ConfirmTransitVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfirmTransitVirtualInterfaceResponse {
+    public func confirmTransitVirtualInterface(_ input: ConfirmTransitVirtualInterfaceRequest, logger: Logger = .current) async throws -> ConfirmTransitVirtualInterfaceResponse {
         try await self.client.execute(
             operation: "ConfirmTransitVirtualInterface", 
             path: "/", 
@@ -674,7 +674,7 @@ public struct DirectConnect: AWSService {
     public func confirmTransitVirtualInterface(
         directConnectGatewayId: String,
         virtualInterfaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfirmTransitVirtualInterfaceResponse {
         let input = ConfirmTransitVirtualInterfaceRequest(
             directConnectGatewayId: directConnectGatewayId, 
@@ -686,7 +686,7 @@ public struct DirectConnect: AWSService {
     /// Creates a BGP peer on the specified virtual interface. You must create a BGP peer for the corresponding address family (IPv4/IPv6) in order to access Amazon Web Services resources that also use that address family. If logical redundancy is not supported by the connection, interconnect, or LAG, the BGP peer cannot  be in the same address family as an existing BGP peer on the virtual interface. When creating a IPv6 BGP peer, omit the Amazon address and customer address. IPv6 addresses are automatically assigned from the Amazon pool of IPv6 addresses; you cannot specify custom IPv6 addresses.  If you let Amazon Web Services auto-assign IPv4 addresses, a /30 CIDR will be allocated from 169.254.0.0/16. Amazon Web Services does not recommend this option if you intend to use the customer router peer IP address as the source and destination for traffic. Instead you should use RFC 1918 or other addressing, and specify the address yourself. For more information about RFC 1918 see  Address Allocation for Private Internets.  For a public virtual interface, the Autonomous System Number (ASN) must be private or already on the allow list for the virtual interface.
     @Sendable
     @inlinable
-    public func createBGPPeer(_ input: CreateBGPPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBGPPeerResponse {
+    public func createBGPPeer(_ input: CreateBGPPeerRequest, logger: Logger = .current) async throws -> CreateBGPPeerResponse {
         try await self.client.execute(
             operation: "CreateBGPPeer", 
             path: "/", 
@@ -706,7 +706,7 @@ public struct DirectConnect: AWSService {
     public func createBGPPeer(
         newBGPPeer: NewBGPPeer? = nil,
         virtualInterfaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBGPPeerResponse {
         let input = CreateBGPPeerRequest(
             newBGPPeer: newBGPPeer, 
@@ -718,7 +718,7 @@ public struct DirectConnect: AWSService {
     /// Creates a connection between a customer network and a specific Direct Connect location. A connection links your internal network to an Direct Connect location over a standard Ethernet fiber-optic  cable. One end of the cable is connected to your router, the other to an Direct Connect router. To find the locations for your Region, use DescribeLocations. You can automatically add the new connection to a link aggregation group (LAG) by specifying a LAG ID in the request. This ensures that the new connection is allocated on the same Direct Connect endpoint that hosts the specified LAG. If there are no available ports on the endpoint,  the request fails and no connection is created.
     @Sendable
     @inlinable
-    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connection {
+    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = .current) async throws -> Connection {
         try await self.client.execute(
             operation: "CreateConnection", 
             path: "/", 
@@ -750,7 +750,7 @@ public struct DirectConnect: AWSService {
         providerName: String? = nil,
         requestMACSec: Bool? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connection {
         let input = CreateConnectionRequest(
             bandwidth: bandwidth, 
@@ -768,7 +768,7 @@ public struct DirectConnect: AWSService {
     /// Creates a Direct Connect gateway, which is an intermediate object that enables you to connect a set  of virtual interfaces and virtual private gateways. A Direct Connect gateway is global and visible in any  Amazon Web Services Region after it is created. The virtual interfaces and virtual private gateways that  are connected through a Direct Connect gateway can be in different Amazon Web Services Regions. This enables you to connect to a VPC in any Region, regardless of the Region in which the virtual interfaces are located, and pass traffic between them.
     @Sendable
     @inlinable
-    public func createDirectConnectGateway(_ input: CreateDirectConnectGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDirectConnectGatewayResult {
+    public func createDirectConnectGateway(_ input: CreateDirectConnectGatewayRequest, logger: Logger = .current) async throws -> CreateDirectConnectGatewayResult {
         try await self.client.execute(
             operation: "CreateDirectConnectGateway", 
             path: "/", 
@@ -790,7 +790,7 @@ public struct DirectConnect: AWSService {
         amazonSideAsn: Int64? = nil,
         directConnectGatewayName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDirectConnectGatewayResult {
         let input = CreateDirectConnectGatewayRequest(
             amazonSideAsn: amazonSideAsn, 
@@ -803,7 +803,7 @@ public struct DirectConnect: AWSService {
     /// Creates an association between a Direct Connect gateway and a virtual private gateway. The virtual private gateway must be attached to a VPC and must not be associated with another Direct Connect gateway.
     @Sendable
     @inlinable
-    public func createDirectConnectGatewayAssociation(_ input: CreateDirectConnectGatewayAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDirectConnectGatewayAssociationResult {
+    public func createDirectConnectGatewayAssociation(_ input: CreateDirectConnectGatewayAssociationRequest, logger: Logger = .current) async throws -> CreateDirectConnectGatewayAssociationResult {
         try await self.client.execute(
             operation: "CreateDirectConnectGatewayAssociation", 
             path: "/", 
@@ -827,7 +827,7 @@ public struct DirectConnect: AWSService {
         directConnectGatewayId: String,
         gatewayId: String? = nil,
         virtualGatewayId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDirectConnectGatewayAssociationResult {
         let input = CreateDirectConnectGatewayAssociationRequest(
             addAllowedPrefixesToDirectConnectGateway: addAllowedPrefixesToDirectConnectGateway, 
@@ -841,7 +841,7 @@ public struct DirectConnect: AWSService {
     /// Creates a proposal to associate the specified virtual private gateway or transit gateway with the specified Direct Connect gateway. You can associate a Direct Connect gateway and virtual private gateway or transit gateway that is owned by any Amazon Web Services account.
     @Sendable
     @inlinable
-    public func createDirectConnectGatewayAssociationProposal(_ input: CreateDirectConnectGatewayAssociationProposalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDirectConnectGatewayAssociationProposalResult {
+    public func createDirectConnectGatewayAssociationProposal(_ input: CreateDirectConnectGatewayAssociationProposalRequest, logger: Logger = .current) async throws -> CreateDirectConnectGatewayAssociationProposalResult {
         try await self.client.execute(
             operation: "CreateDirectConnectGatewayAssociationProposal", 
             path: "/", 
@@ -867,7 +867,7 @@ public struct DirectConnect: AWSService {
         directConnectGatewayOwnerAccount: String,
         gatewayId: String,
         removeAllowedPrefixesToDirectConnectGateway: [RouteFilterPrefix]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDirectConnectGatewayAssociationProposalResult {
         let input = CreateDirectConnectGatewayAssociationProposalRequest(
             addAllowedPrefixesToDirectConnectGateway: addAllowedPrefixesToDirectConnectGateway, 
@@ -882,7 +882,7 @@ public struct DirectConnect: AWSService {
     /// Creates an interconnect between an Direct Connect Partner's network and a specific Direct Connect location. An interconnect is a connection that is capable of hosting other connections. The  Direct Connect Partner can use an interconnect to provide Direct Connect hosted connections to customers through their own network services. Like a standard connection, an interconnect links the partner's network to an Direct Connect location over a standard Ethernet fiber-optic cable. One end is connected to the partner's router, the other to an Direct Connect router. You can automatically add the new interconnect to a link aggregation group (LAG) by specifying a LAG ID in the request. This ensures that the new interconnect is allocated on the same Direct Connect endpoint that hosts the specified LAG. If there are no available ports on the  endpoint, the request fails and no interconnect is created. For each end customer, the Direct Connect Partner provisions a connection on their interconnect by calling AllocateHostedConnection. The end customer can then connect to Amazon Web Services resources by creating a virtual interface on their connection, using the VLAN assigned to them by the Direct Connect Partner.  Intended for use by Direct Connect Partners only.
     @Sendable
     @inlinable
-    public func createInterconnect(_ input: CreateInterconnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Interconnect {
+    public func createInterconnect(_ input: CreateInterconnectRequest, logger: Logger = .current) async throws -> Interconnect {
         try await self.client.execute(
             operation: "CreateInterconnect", 
             path: "/", 
@@ -912,7 +912,7 @@ public struct DirectConnect: AWSService {
         providerName: String? = nil,
         requestMACSec: Bool? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Interconnect {
         let input = CreateInterconnectRequest(
             bandwidth: bandwidth, 
@@ -929,7 +929,7 @@ public struct DirectConnect: AWSService {
     /// Creates a link aggregation group (LAG) with the specified number of bundled physical dedicated connections between the customer network and a specific Direct Connect location. A LAG is a logical interface that uses the Link Aggregation Control Protocol (LACP) to aggregate multiple interfaces, enabling you to treat them as a single  interface. All connections in a LAG must use the same bandwidth (either 1Gbps, 10Gbps, 100Gbps, or 400Gbps) and must terminate at the same Direct Connect endpoint. You can have up to 10 dedicated connections per location. Regardless of this limit, if you request more connections for the LAG than Direct Connect can allocate on a single endpoint, no LAG is created.. You can specify an existing physical dedicated connection or interconnect to include in the LAG (which counts towards the total number of connections). Doing so interrupts the current physical dedicated connection, and re-establishes them as a member of the LAG. The LAG will be created on the same Direct Connect endpoint to which the dedicated connection terminates. Any virtual interfaces associated with the dedicated connection are automatically disassociated and re-associated with the LAG. The connection ID does not change. If the Amazon Web Services account used to create a LAG is a registered Direct Connect Partner, the LAG is  automatically enabled to host sub-connections. For a LAG owned by a partner, any associated virtual  interfaces cannot be directly configured.
     @Sendable
     @inlinable
-    public func createLag(_ input: CreateLagRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Lag {
+    public func createLag(_ input: CreateLagRequest, logger: Logger = .current) async throws -> Lag {
         try await self.client.execute(
             operation: "CreateLag", 
             path: "/", 
@@ -965,7 +965,7 @@ public struct DirectConnect: AWSService {
         providerName: String? = nil,
         requestMACSec: Bool? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Lag {
         let input = CreateLagRequest(
             billingMode: billingMode, 
@@ -985,7 +985,7 @@ public struct DirectConnect: AWSService {
     /// Creates a private virtual interface. A virtual interface is the VLAN that transports Direct Connect traffic. A private virtual interface can be connected to either a Direct Connect gateway or a Virtual Private Gateway (VGW). Connecting the private virtual interface to a Direct Connect gateway enables the possibility for connecting to multiple  VPCs, including VPCs in different Amazon Web Services Regions. Connecting the private virtual interface  to a VGW only provides access to a single VPC within the same Region. Setting the MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying physical connection if it wasn't updated to support jumbo frames. Updating  the connection disrupts network connectivity for all virtual interfaces associated with  the connection for up to 30 seconds. To check whether your connection supports jumbo  frames, call DescribeConnections. To check whether your virtual  interface supports jumbo frames, call DescribeVirtualInterfaces.
     @Sendable
     @inlinable
-    public func createPrivateVirtualInterface(_ input: CreatePrivateVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VirtualInterface {
+    public func createPrivateVirtualInterface(_ input: CreatePrivateVirtualInterfaceRequest, logger: Logger = .current) async throws -> VirtualInterface {
         try await self.client.execute(
             operation: "CreatePrivateVirtualInterface", 
             path: "/", 
@@ -1005,7 +1005,7 @@ public struct DirectConnect: AWSService {
     public func createPrivateVirtualInterface(
         connectionId: String,
         newPrivateVirtualInterface: NewPrivateVirtualInterface,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VirtualInterface {
         let input = CreatePrivateVirtualInterfaceRequest(
             connectionId: connectionId, 
@@ -1017,7 +1017,7 @@ public struct DirectConnect: AWSService {
     /// Creates a public virtual interface. A virtual interface is the VLAN that transports Direct Connect traffic. A public virtual interface supports sending traffic to public services of Amazon Web Services such as Amazon S3. When creating an IPv6 public virtual interface (addressFamily is ipv6), leave the customer and amazon address fields blank to use auto-assigned IPv6 space. Custom IPv6 addresses are not supported.
     @Sendable
     @inlinable
-    public func createPublicVirtualInterface(_ input: CreatePublicVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VirtualInterface {
+    public func createPublicVirtualInterface(_ input: CreatePublicVirtualInterfaceRequest, logger: Logger = .current) async throws -> VirtualInterface {
         try await self.client.execute(
             operation: "CreatePublicVirtualInterface", 
             path: "/", 
@@ -1037,7 +1037,7 @@ public struct DirectConnect: AWSService {
     public func createPublicVirtualInterface(
         connectionId: String,
         newPublicVirtualInterface: NewPublicVirtualInterface,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VirtualInterface {
         let input = CreatePublicVirtualInterfaceRequest(
             connectionId: connectionId, 
@@ -1049,7 +1049,7 @@ public struct DirectConnect: AWSService {
     /// Creates a resiliency group. A resiliency group lets you group Direct Connect connections together and manage them as a single unit to meet a target resiliency model.
     @Sendable
     @inlinable
-    public func createResiliencyGroup(_ input: CreateResiliencyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResiliencyGroupResult {
+    public func createResiliencyGroup(_ input: CreateResiliencyGroupRequest, logger: Logger = .current) async throws -> CreateResiliencyGroupResult {
         try await self.client.execute(
             operation: "CreateResiliencyGroup", 
             path: "/", 
@@ -1073,7 +1073,7 @@ public struct DirectConnect: AWSService {
         intendedResiliencyModel: ResiliencyModel,
         resiliencyGroupName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResiliencyGroupResult {
         let input = CreateResiliencyGroupRequest(
             clientToken: clientToken, 
@@ -1087,7 +1087,7 @@ public struct DirectConnect: AWSService {
     /// Creates a transit virtual interface. A transit virtual interface should be used to access one or more transit gateways associated with Direct Connect gateways. A transit virtual interface enables the connection of multiple VPCs attached to a transit gateway to a Direct Connect gateway.  If you associate your transit gateway with one or more Direct Connect gateways, the Autonomous System Number (ASN) used by the transit gateway and the Direct Connect gateway must be different. For example, if you use the default ASN 64512 for both your the transit gateway and Direct Connect gateway, the association request fails.  A jumbo MTU value must be either 1500 or 8500. No other values will be accepted. Setting the MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying physical connection if it wasn't updated to support jumbo frames. Updating the connection disrupts network connectivity for all virtual interfaces associated with the connection for up to 30 seconds. To check whether your connection supports jumbo frames, call DescribeConnections. To check whether your virtual interface supports jumbo frames, call DescribeVirtualInterfaces.
     @Sendable
     @inlinable
-    public func createTransitVirtualInterface(_ input: CreateTransitVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTransitVirtualInterfaceResult {
+    public func createTransitVirtualInterface(_ input: CreateTransitVirtualInterfaceRequest, logger: Logger = .current) async throws -> CreateTransitVirtualInterfaceResult {
         try await self.client.execute(
             operation: "CreateTransitVirtualInterface", 
             path: "/", 
@@ -1107,7 +1107,7 @@ public struct DirectConnect: AWSService {
     public func createTransitVirtualInterface(
         connectionId: String,
         newTransitVirtualInterface: NewTransitVirtualInterface,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTransitVirtualInterfaceResult {
         let input = CreateTransitVirtualInterfaceRequest(
             connectionId: connectionId, 
@@ -1119,7 +1119,7 @@ public struct DirectConnect: AWSService {
     /// Deletes the specified BGP peer on the specified virtual interface with the specified customer address and ASN. You cannot delete the last BGP peer from a virtual interface.
     @Sendable
     @inlinable
-    public func deleteBGPPeer(_ input: DeleteBGPPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBGPPeerResponse {
+    public func deleteBGPPeer(_ input: DeleteBGPPeerRequest, logger: Logger = .current) async throws -> DeleteBGPPeerResponse {
         try await self.client.execute(
             operation: "DeleteBGPPeer", 
             path: "/", 
@@ -1145,7 +1145,7 @@ public struct DirectConnect: AWSService {
         bgpPeerId: String? = nil,
         customerAddress: String? = nil,
         virtualInterfaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBGPPeerResponse {
         let input = DeleteBGPPeerRequest(
             asn: asn, 
@@ -1160,7 +1160,7 @@ public struct DirectConnect: AWSService {
     /// Deletes the specified connection. Deleting a connection only stops the Direct Connect port hour and data transfer charges.  If you are partnering with any third parties to connect with the Direct Connect location,  you must cancel your service with them separately.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connection {
+    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = .current) async throws -> Connection {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/", 
@@ -1178,7 +1178,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func deleteConnection(
         connectionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connection {
         let input = DeleteConnectionRequest(
             connectionId: connectionId
@@ -1189,7 +1189,7 @@ public struct DirectConnect: AWSService {
     /// Deletes the specified Direct Connect gateway. You must first delete all virtual interfaces that are attached to the Direct Connect gateway and disassociate all virtual private gateways associated  with the Direct Connect gateway.
     @Sendable
     @inlinable
-    public func deleteDirectConnectGateway(_ input: DeleteDirectConnectGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDirectConnectGatewayResult {
+    public func deleteDirectConnectGateway(_ input: DeleteDirectConnectGatewayRequest, logger: Logger = .current) async throws -> DeleteDirectConnectGatewayResult {
         try await self.client.execute(
             operation: "DeleteDirectConnectGateway", 
             path: "/", 
@@ -1207,7 +1207,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func deleteDirectConnectGateway(
         directConnectGatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDirectConnectGatewayResult {
         let input = DeleteDirectConnectGatewayRequest(
             directConnectGatewayId: directConnectGatewayId
@@ -1218,7 +1218,7 @@ public struct DirectConnect: AWSService {
     /// Deletes the association between the specified Direct Connect gateway and virtual private gateway. We recommend that you specify the associationID to delete the association. Alternatively, if you own virtual gateway and a Direct Connect gateway association, you can specify the virtualGatewayId and directConnectGatewayId to delete an association.
     @Sendable
     @inlinable
-    public func deleteDirectConnectGatewayAssociation(_ input: DeleteDirectConnectGatewayAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDirectConnectGatewayAssociationResult {
+    public func deleteDirectConnectGatewayAssociation(_ input: DeleteDirectConnectGatewayAssociationRequest, logger: Logger = .current) async throws -> DeleteDirectConnectGatewayAssociationResult {
         try await self.client.execute(
             operation: "DeleteDirectConnectGatewayAssociation", 
             path: "/", 
@@ -1240,7 +1240,7 @@ public struct DirectConnect: AWSService {
         associationId: String? = nil,
         directConnectGatewayId: String? = nil,
         virtualGatewayId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDirectConnectGatewayAssociationResult {
         let input = DeleteDirectConnectGatewayAssociationRequest(
             associationId: associationId, 
@@ -1253,7 +1253,7 @@ public struct DirectConnect: AWSService {
     /// Deletes the association proposal request between the specified Direct Connect gateway and virtual private gateway or transit gateway.
     @Sendable
     @inlinable
-    public func deleteDirectConnectGatewayAssociationProposal(_ input: DeleteDirectConnectGatewayAssociationProposalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDirectConnectGatewayAssociationProposalResult {
+    public func deleteDirectConnectGatewayAssociationProposal(_ input: DeleteDirectConnectGatewayAssociationProposalRequest, logger: Logger = .current) async throws -> DeleteDirectConnectGatewayAssociationProposalResult {
         try await self.client.execute(
             operation: "DeleteDirectConnectGatewayAssociationProposal", 
             path: "/", 
@@ -1271,7 +1271,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func deleteDirectConnectGatewayAssociationProposal(
         proposalId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDirectConnectGatewayAssociationProposalResult {
         let input = DeleteDirectConnectGatewayAssociationProposalRequest(
             proposalId: proposalId
@@ -1282,7 +1282,7 @@ public struct DirectConnect: AWSService {
     /// Deletes the specified interconnect.  Intended for use by Direct Connect Partners only.
     @Sendable
     @inlinable
-    public func deleteInterconnect(_ input: DeleteInterconnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInterconnectResponse {
+    public func deleteInterconnect(_ input: DeleteInterconnectRequest, logger: Logger = .current) async throws -> DeleteInterconnectResponse {
         try await self.client.execute(
             operation: "DeleteInterconnect", 
             path: "/", 
@@ -1300,7 +1300,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func deleteInterconnect(
         interconnectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInterconnectResponse {
         let input = DeleteInterconnectRequest(
             interconnectId: interconnectId
@@ -1311,7 +1311,7 @@ public struct DirectConnect: AWSService {
     /// Deletes the specified link aggregation group (LAG). You cannot delete a LAG if it has active virtual interfaces or hosted connections.
     @Sendable
     @inlinable
-    public func deleteLag(_ input: DeleteLagRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Lag {
+    public func deleteLag(_ input: DeleteLagRequest, logger: Logger = .current) async throws -> Lag {
         try await self.client.execute(
             operation: "DeleteLag", 
             path: "/", 
@@ -1329,7 +1329,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func deleteLag(
         lagId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Lag {
         let input = DeleteLagRequest(
             lagId: lagId
@@ -1340,7 +1340,7 @@ public struct DirectConnect: AWSService {
     /// Deletes the specified resiliency group. Deletion is asynchronous: the resiliency group transitions through the deleting state before it reaches the deleted state. The response returns the resiliency group so you can observe its current state without a subsequent GetResiliencyGroup call.
     @Sendable
     @inlinable
-    public func deleteResiliencyGroup(_ input: DeleteResiliencyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResiliencyGroupResult {
+    public func deleteResiliencyGroup(_ input: DeleteResiliencyGroupRequest, logger: Logger = .current) async throws -> DeleteResiliencyGroupResult {
         try await self.client.execute(
             operation: "DeleteResiliencyGroup", 
             path: "/", 
@@ -1358,7 +1358,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func deleteResiliencyGroup(
         resiliencyGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResiliencyGroupResult {
         let input = DeleteResiliencyGroupRequest(
             resiliencyGroupId: resiliencyGroupId
@@ -1369,7 +1369,7 @@ public struct DirectConnect: AWSService {
     /// Deletes a virtual interface.
     @Sendable
     @inlinable
-    public func deleteVirtualInterface(_ input: DeleteVirtualInterfaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualInterfaceResponse {
+    public func deleteVirtualInterface(_ input: DeleteVirtualInterfaceRequest, logger: Logger = .current) async throws -> DeleteVirtualInterfaceResponse {
         try await self.client.execute(
             operation: "DeleteVirtualInterface", 
             path: "/", 
@@ -1387,7 +1387,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func deleteVirtualInterface(
         virtualInterfaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVirtualInterfaceResponse {
         let input = DeleteVirtualInterfaceRequest(
             virtualInterfaceId: virtualInterfaceId
@@ -1398,7 +1398,7 @@ public struct DirectConnect: AWSService {
     ///  Deprecated. Use DescribeLoa instead.  Gets the LOA-CFA for a connection. The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that your APN partner or service provider uses when establishing your cross connect to Amazon Web Services at the colocation facility. For more information, see Requesting Cross Connects at Direct Connect Locations in the Direct Connect User Guide.
     @Sendable
     @inlinable
-    public func describeConnectionLoa(_ input: DescribeConnectionLoaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectionLoaResponse {
+    public func describeConnectionLoa(_ input: DescribeConnectionLoaRequest, logger: Logger = .current) async throws -> DescribeConnectionLoaResponse {
         try await self.client.execute(
             operation: "DescribeConnectionLoa", 
             path: "/", 
@@ -1420,7 +1420,7 @@ public struct DirectConnect: AWSService {
         connectionId: String,
         loaContentType: LoaContentType? = nil,
         providerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectionLoaResponse {
         let input = DescribeConnectionLoaRequest(
             connectionId: connectionId, 
@@ -1433,7 +1433,7 @@ public struct DirectConnect: AWSService {
     /// Displays the specified connection or all connections in this Region.
     @Sendable
     @inlinable
-    public func describeConnections(_ input: DescribeConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connections {
+    public func describeConnections(_ input: DescribeConnectionsRequest, logger: Logger = .current) async throws -> Connections {
         try await self.client.execute(
             operation: "DescribeConnections", 
             path: "/", 
@@ -1455,7 +1455,7 @@ public struct DirectConnect: AWSService {
         connectionId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connections {
         let input = DescribeConnectionsRequest(
             connectionId: connectionId, 
@@ -1468,7 +1468,7 @@ public struct DirectConnect: AWSService {
     ///  Deprecated. Use DescribeHostedConnections instead.  Lists the connections that have been provisioned on the specified interconnect.  Intended for use by Direct Connect Partners only.
     @Sendable
     @inlinable
-    public func describeConnectionsOnInterconnect(_ input: DescribeConnectionsOnInterconnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connections {
+    public func describeConnectionsOnInterconnect(_ input: DescribeConnectionsOnInterconnectRequest, logger: Logger = .current) async throws -> Connections {
         try await self.client.execute(
             operation: "DescribeConnectionsOnInterconnect", 
             path: "/", 
@@ -1486,7 +1486,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func describeConnectionsOnInterconnect(
         interconnectId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connections {
         let input = DescribeConnectionsOnInterconnectRequest(
             interconnectId: interconnectId
@@ -1497,7 +1497,7 @@ public struct DirectConnect: AWSService {
     /// Get and view a list of customer agreements, along with their signed status and whether the customer is an NNIPartner, NNIPartnerV2, or a nonPartner.
     @Sendable
     @inlinable
-    public func describeCustomerMetadata(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomerMetadataResponse {
+    public func describeCustomerMetadata(logger: Logger = .current) async throws -> DescribeCustomerMetadataResponse {
         try await self.client.execute(
             operation: "DescribeCustomerMetadata", 
             path: "/", 
@@ -1510,7 +1510,7 @@ public struct DirectConnect: AWSService {
     /// Describes one or more association proposals for connection between a virtual private gateway or transit gateway and a Direct Connect gateway.
     @Sendable
     @inlinable
-    public func describeDirectConnectGatewayAssociationProposals(_ input: DescribeDirectConnectGatewayAssociationProposalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDirectConnectGatewayAssociationProposalsResult {
+    public func describeDirectConnectGatewayAssociationProposals(_ input: DescribeDirectConnectGatewayAssociationProposalsRequest, logger: Logger = .current) async throws -> DescribeDirectConnectGatewayAssociationProposalsResult {
         try await self.client.execute(
             operation: "DescribeDirectConnectGatewayAssociationProposals", 
             path: "/", 
@@ -1536,7 +1536,7 @@ public struct DirectConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         proposalId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDirectConnectGatewayAssociationProposalsResult {
         let input = DescribeDirectConnectGatewayAssociationProposalsRequest(
             associatedGatewayId: associatedGatewayId, 
@@ -1551,7 +1551,7 @@ public struct DirectConnect: AWSService {
     /// Lists the associations between your Direct Connect gateways and virtual private gateways and transit gateways. You must specify one of the following:   A Direct Connect gateway The response contains all virtual private gateways and transit gateways associated with the Direct Connect gateway.   A virtual private gateway The response contains the Direct Connect gateway.   A transit gateway The response contains the Direct Connect gateway.   A Direct Connect gateway and a virtual private gateway The response contains the association between the Direct Connect gateway and virtual private gateway.   A Direct Connect gateway and a transit gateway The response contains the association between the Direct Connect gateway and transit gateway.   A Direct Connect gateway and a virtual private gateway The response contains the association between the Direct Connect gateway and virtual private gateway.   A Direct Connect gateway association to a Cloud WAN core network The response contains the Cloud WAN core network ID that the Direct Connect gateway is associated to.
     @Sendable
     @inlinable
-    public func describeDirectConnectGatewayAssociations(_ input: DescribeDirectConnectGatewayAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDirectConnectGatewayAssociationsResult {
+    public func describeDirectConnectGatewayAssociations(_ input: DescribeDirectConnectGatewayAssociationsRequest, logger: Logger = .current) async throws -> DescribeDirectConnectGatewayAssociationsResult {
         try await self.client.execute(
             operation: "DescribeDirectConnectGatewayAssociations", 
             path: "/", 
@@ -1579,7 +1579,7 @@ public struct DirectConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         virtualGatewayId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDirectConnectGatewayAssociationsResult {
         let input = DescribeDirectConnectGatewayAssociationsRequest(
             associatedGatewayId: associatedGatewayId, 
@@ -1595,7 +1595,7 @@ public struct DirectConnect: AWSService {
     /// Lists the attachments between your Direct Connect gateways and virtual interfaces. You must specify a Direct Connect gateway, a virtual interface, or both. If you specify a Direct Connect gateway, the response contains  all virtual interfaces attached to the Direct Connect gateway. If you specify a virtual interface, the  response contains all Direct Connect gateways attached to the virtual interface. If you specify both,  the response contains the attachment between the Direct Connect gateway and the virtual interface.
     @Sendable
     @inlinable
-    public func describeDirectConnectGatewayAttachments(_ input: DescribeDirectConnectGatewayAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDirectConnectGatewayAttachmentsResult {
+    public func describeDirectConnectGatewayAttachments(_ input: DescribeDirectConnectGatewayAttachmentsRequest, logger: Logger = .current) async throws -> DescribeDirectConnectGatewayAttachmentsResult {
         try await self.client.execute(
             operation: "DescribeDirectConnectGatewayAttachments", 
             path: "/", 
@@ -1619,7 +1619,7 @@ public struct DirectConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         virtualInterfaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDirectConnectGatewayAttachmentsResult {
         let input = DescribeDirectConnectGatewayAttachmentsRequest(
             directConnectGatewayId: directConnectGatewayId, 
@@ -1633,7 +1633,7 @@ public struct DirectConnect: AWSService {
     /// Lists all your Direct Connect gateways or only the specified Direct Connect gateway. Deleted Direct Connect gateways are not returned.
     @Sendable
     @inlinable
-    public func describeDirectConnectGateways(_ input: DescribeDirectConnectGatewaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDirectConnectGatewaysResult {
+    public func describeDirectConnectGateways(_ input: DescribeDirectConnectGatewaysRequest, logger: Logger = .current) async throws -> DescribeDirectConnectGatewaysResult {
         try await self.client.execute(
             operation: "DescribeDirectConnectGateways", 
             path: "/", 
@@ -1655,7 +1655,7 @@ public struct DirectConnect: AWSService {
         directConnectGatewayId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDirectConnectGatewaysResult {
         let input = DescribeDirectConnectGatewaysRequest(
             directConnectGatewayId: directConnectGatewayId, 
@@ -1668,7 +1668,7 @@ public struct DirectConnect: AWSService {
     /// Lists the hosted connections that have been provisioned on the specified interconnect or link aggregation group (LAG).  Intended for use by Direct Connect Partners only.
     @Sendable
     @inlinable
-    public func describeHostedConnections(_ input: DescribeHostedConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connections {
+    public func describeHostedConnections(_ input: DescribeHostedConnectionsRequest, logger: Logger = .current) async throws -> Connections {
         try await self.client.execute(
             operation: "DescribeHostedConnections", 
             path: "/", 
@@ -1690,7 +1690,7 @@ public struct DirectConnect: AWSService {
         connectionId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connections {
         let input = DescribeHostedConnectionsRequest(
             connectionId: connectionId, 
@@ -1703,7 +1703,7 @@ public struct DirectConnect: AWSService {
     ///  Deprecated. Use DescribeLoa instead.  Gets the LOA-CFA for the specified interconnect. The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that is used when establishing your cross connect to Amazon Web Services at the colocation facility. For more information, see Requesting Cross Connects at Direct Connect Locations in the Direct Connect User Guide.
     @Sendable
     @inlinable
-    public func describeInterconnectLoa(_ input: DescribeInterconnectLoaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInterconnectLoaResponse {
+    public func describeInterconnectLoa(_ input: DescribeInterconnectLoaRequest, logger: Logger = .current) async throws -> DescribeInterconnectLoaResponse {
         try await self.client.execute(
             operation: "DescribeInterconnectLoa", 
             path: "/", 
@@ -1725,7 +1725,7 @@ public struct DirectConnect: AWSService {
         interconnectId: String,
         loaContentType: LoaContentType? = nil,
         providerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInterconnectLoaResponse {
         let input = DescribeInterconnectLoaRequest(
             interconnectId: interconnectId, 
@@ -1738,7 +1738,7 @@ public struct DirectConnect: AWSService {
     /// Lists the interconnects owned by the Amazon Web Services account or only the specified interconnect.
     @Sendable
     @inlinable
-    public func describeInterconnects(_ input: DescribeInterconnectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Interconnects {
+    public func describeInterconnects(_ input: DescribeInterconnectsRequest, logger: Logger = .current) async throws -> Interconnects {
         try await self.client.execute(
             operation: "DescribeInterconnects", 
             path: "/", 
@@ -1760,7 +1760,7 @@ public struct DirectConnect: AWSService {
         interconnectId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Interconnects {
         let input = DescribeInterconnectsRequest(
             interconnectId: interconnectId, 
@@ -1773,7 +1773,7 @@ public struct DirectConnect: AWSService {
     /// Describes all your link aggregation groups (LAG) or the specified LAG.
     @Sendable
     @inlinable
-    public func describeLags(_ input: DescribeLagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Lags {
+    public func describeLags(_ input: DescribeLagsRequest, logger: Logger = .current) async throws -> Lags {
         try await self.client.execute(
             operation: "DescribeLags", 
             path: "/", 
@@ -1795,7 +1795,7 @@ public struct DirectConnect: AWSService {
         lagId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Lags {
         let input = DescribeLagsRequest(
             lagId: lagId, 
@@ -1808,7 +1808,7 @@ public struct DirectConnect: AWSService {
     /// Gets the LOA-CFA for a connection, interconnect, or link aggregation group (LAG). The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that is used when establishing  your cross connect to Amazon Web Services at the colocation facility. For more information, see Requesting Cross Connects at Direct Connect Locations in the Direct Connect User Guide.
     @Sendable
     @inlinable
-    public func describeLoa(_ input: DescribeLoaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Loa {
+    public func describeLoa(_ input: DescribeLoaRequest, logger: Logger = .current) async throws -> Loa {
         try await self.client.execute(
             operation: "DescribeLoa", 
             path: "/", 
@@ -1830,7 +1830,7 @@ public struct DirectConnect: AWSService {
         connectionId: String,
         loaContentType: LoaContentType? = nil,
         providerName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Loa {
         let input = DescribeLoaRequest(
             connectionId: connectionId, 
@@ -1843,7 +1843,7 @@ public struct DirectConnect: AWSService {
     /// Lists the Direct Connect locations in the current Amazon Web Services Region. These are the locations that can be selected when calling CreateConnection or CreateInterconnect.
     @Sendable
     @inlinable
-    public func describeLocations(logger: Logger = AWSClient.loggingDisabled) async throws -> Locations {
+    public func describeLocations(logger: Logger = .current) async throws -> Locations {
         try await self.client.execute(
             operation: "DescribeLocations", 
             path: "/", 
@@ -1856,7 +1856,7 @@ public struct DirectConnect: AWSService {
     ///  Details about the router.
     @Sendable
     @inlinable
-    public func describeRouterConfiguration(_ input: DescribeRouterConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRouterConfigurationResponse {
+    public func describeRouterConfiguration(_ input: DescribeRouterConfigurationRequest, logger: Logger = .current) async throws -> DescribeRouterConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeRouterConfiguration", 
             path: "/", 
@@ -1876,7 +1876,7 @@ public struct DirectConnect: AWSService {
     public func describeRouterConfiguration(
         routerTypeIdentifier: String? = nil,
         virtualInterfaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRouterConfigurationResponse {
         let input = DescribeRouterConfigurationRequest(
             routerTypeIdentifier: routerTypeIdentifier, 
@@ -1888,7 +1888,7 @@ public struct DirectConnect: AWSService {
     /// Describes the tags associated with the specified Direct Connect resources.
     @Sendable
     @inlinable
-    public func describeTags(_ input: DescribeTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagsResponse {
+    public func describeTags(_ input: DescribeTagsRequest, logger: Logger = .current) async throws -> DescribeTagsResponse {
         try await self.client.execute(
             operation: "DescribeTags", 
             path: "/", 
@@ -1906,7 +1906,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func describeTags(
         resourceArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTagsResponse {
         let input = DescribeTagsRequest(
             resourceArns: resourceArns
@@ -1917,7 +1917,7 @@ public struct DirectConnect: AWSService {
     ///  Deprecated. Use DescribeVpnGateways instead. See DescribeVPNGateways in the Amazon Elastic Compute Cloud API Reference.  Lists the virtual private gateways owned by the Amazon Web Services account. You can create one or more Direct Connect private virtual interfaces linked to a virtual private gateway.
     @Sendable
     @inlinable
-    public func describeVirtualGateways(logger: Logger = AWSClient.loggingDisabled) async throws -> VirtualGateways {
+    public func describeVirtualGateways(logger: Logger = .current) async throws -> VirtualGateways {
         try await self.client.execute(
             operation: "DescribeVirtualGateways", 
             path: "/", 
@@ -1930,7 +1930,7 @@ public struct DirectConnect: AWSService {
     /// Displays all virtual interfaces for an Amazon Web Services account. Virtual interfaces deleted fewer than 15 minutes before you make the request are also returned. If you specify a connection ID, only the virtual interfaces associated with the connection are returned. If you specify a virtual interface ID, then only a single virtual interface is returned. A virtual interface (VLAN) transmits the traffic between the Direct Connect location and the customer network.   If you're using an asn, the response includes the ASN value in both the asn and asnLong fields.   If you're using asnLong, the response returns a value of 0 (zero) for the asn attribute because it exceeds the highest ASN value of 2,147,483,647 that it can support
     @Sendable
     @inlinable
-    public func describeVirtualInterfaces(_ input: DescribeVirtualInterfacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VirtualInterfaces {
+    public func describeVirtualInterfaces(_ input: DescribeVirtualInterfacesRequest, logger: Logger = .current) async throws -> VirtualInterfaces {
         try await self.client.execute(
             operation: "DescribeVirtualInterfaces", 
             path: "/", 
@@ -1954,7 +1954,7 @@ public struct DirectConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         virtualInterfaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VirtualInterfaces {
         let input = DescribeVirtualInterfacesRequest(
             connectionId: connectionId, 
@@ -1968,7 +1968,7 @@ public struct DirectConnect: AWSService {
     /// Disassociates a connection from a link aggregation group (LAG). The connection is interrupted and re-established as a standalone connection (the connection is not deleted; to delete the connection, use the DeleteConnection request). If the LAG has associated virtual interfaces or hosted connections, they remain associated with the LAG. A disassociated connection owned by an Direct Connect Partner is  automatically converted to an interconnect. If disassociating the connection would cause the LAG to fall below its setting for minimum number of operational connections, the request fails, except when it's the last member of the LAG. If all connections are disassociated, the LAG continues to exist as an empty LAG with no physical connections.
     @Sendable
     @inlinable
-    public func disassociateConnectionFromLag(_ input: DisassociateConnectionFromLagRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connection {
+    public func disassociateConnectionFromLag(_ input: DisassociateConnectionFromLagRequest, logger: Logger = .current) async throws -> Connection {
         try await self.client.execute(
             operation: "DisassociateConnectionFromLag", 
             path: "/", 
@@ -1988,7 +1988,7 @@ public struct DirectConnect: AWSService {
     public func disassociateConnectionFromLag(
         connectionId: String,
         lagId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connection {
         let input = DisassociateConnectionFromLagRequest(
             connectionId: connectionId, 
@@ -2000,7 +2000,7 @@ public struct DirectConnect: AWSService {
     /// Disassociates one or more connections from the specified resiliency group. This operation is atomic: either all of the specified connections are disassociated, or the operation fails and no changes are made.
     @Sendable
     @inlinable
-    public func disassociateConnectionsFromResiliencyGroup(_ input: DisassociateConnectionsFromResiliencyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateConnectionsFromResiliencyGroupResult {
+    public func disassociateConnectionsFromResiliencyGroup(_ input: DisassociateConnectionsFromResiliencyGroupRequest, logger: Logger = .current) async throws -> DisassociateConnectionsFromResiliencyGroupResult {
         try await self.client.execute(
             operation: "DisassociateConnectionsFromResiliencyGroup", 
             path: "/", 
@@ -2022,7 +2022,7 @@ public struct DirectConnect: AWSService {
         clientToken: String? = nil,
         connectionIdentifiers: [String],
         resiliencyGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateConnectionsFromResiliencyGroupResult {
         let input = DisassociateConnectionsFromResiliencyGroupRequest(
             clientToken: clientToken, 
@@ -2035,7 +2035,7 @@ public struct DirectConnect: AWSService {
     /// Removes the association between a MAC Security (MACsec) security key and a Direct Connect connection.
     @Sendable
     @inlinable
-    public func disassociateMacSecKey(_ input: DisassociateMacSecKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMacSecKeyResponse {
+    public func disassociateMacSecKey(_ input: DisassociateMacSecKeyRequest, logger: Logger = .current) async throws -> DisassociateMacSecKeyResponse {
         try await self.client.execute(
             operation: "DisassociateMacSecKey", 
             path: "/", 
@@ -2055,7 +2055,7 @@ public struct DirectConnect: AWSService {
     public func disassociateMacSecKey(
         connectionId: String,
         secretARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMacSecKeyResponse {
         let input = DisassociateMacSecKeyRequest(
             connectionId: connectionId, 
@@ -2067,7 +2067,7 @@ public struct DirectConnect: AWSService {
     /// Gets information about the specified resiliency group.
     @Sendable
     @inlinable
-    public func getResiliencyGroup(_ input: GetResiliencyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResiliencyGroupResult {
+    public func getResiliencyGroup(_ input: GetResiliencyGroupRequest, logger: Logger = .current) async throws -> GetResiliencyGroupResult {
         try await self.client.execute(
             operation: "GetResiliencyGroup", 
             path: "/", 
@@ -2085,7 +2085,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func getResiliencyGroup(
         resiliencyGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResiliencyGroupResult {
         let input = GetResiliencyGroupRequest(
             resiliencyGroupId: resiliencyGroupId
@@ -2096,7 +2096,7 @@ public struct DirectConnect: AWSService {
     /// Lists the connection associations for the specified resiliency group.
     @Sendable
     @inlinable
-    public func listResiliencyGroupAssociations(_ input: ListResiliencyGroupAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResiliencyGroupAssociationsResult {
+    public func listResiliencyGroupAssociations(_ input: ListResiliencyGroupAssociationsRequest, logger: Logger = .current) async throws -> ListResiliencyGroupAssociationsResult {
         try await self.client.execute(
             operation: "ListResiliencyGroupAssociations", 
             path: "/", 
@@ -2118,7 +2118,7 @@ public struct DirectConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resiliencyGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResiliencyGroupAssociationsResult {
         let input = ListResiliencyGroupAssociationsRequest(
             maxResults: maxResults, 
@@ -2131,7 +2131,7 @@ public struct DirectConnect: AWSService {
     /// Lists the resiliency groups owned by your Amazon Web Services account in the current Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listResiliencyGroups(_ input: ListResiliencyGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResiliencyGroupsResult {
+    public func listResiliencyGroups(_ input: ListResiliencyGroupsRequest, logger: Logger = .current) async throws -> ListResiliencyGroupsResult {
         try await self.client.execute(
             operation: "ListResiliencyGroups", 
             path: "/", 
@@ -2151,7 +2151,7 @@ public struct DirectConnect: AWSService {
     public func listResiliencyGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResiliencyGroupsResult {
         let input = ListResiliencyGroupsRequest(
             maxResults: maxResults, 
@@ -2163,7 +2163,7 @@ public struct DirectConnect: AWSService {
     /// Lists the routes for the specified virtual interface. Use the routeDirection filter to control which routes are returned:    accepted: routes received from the customer network over the virtual interface.    advertised: routes advertised to the customer network over the virtual interface.
     @Sendable
     @inlinable
-    public func listVirtualInterfaceRoutes(_ input: ListVirtualInterfaceRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVirtualInterfaceRoutesResponse {
+    public func listVirtualInterfaceRoutes(_ input: ListVirtualInterfaceRoutesRequest, logger: Logger = .current) async throws -> ListVirtualInterfaceRoutesResponse {
         try await self.client.execute(
             operation: "ListVirtualInterfaceRoutes", 
             path: "/", 
@@ -2187,7 +2187,7 @@ public struct DirectConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         virtualInterfaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVirtualInterfaceRoutesResponse {
         let input = ListVirtualInterfaceRoutesRequest(
             filters: filters, 
@@ -2201,7 +2201,7 @@ public struct DirectConnect: AWSService {
     /// Lists the virtual interface failover test history.
     @Sendable
     @inlinable
-    public func listVirtualInterfaceTestHistory(_ input: ListVirtualInterfaceTestHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVirtualInterfaceTestHistoryResponse {
+    public func listVirtualInterfaceTestHistory(_ input: ListVirtualInterfaceTestHistoryRequest, logger: Logger = .current) async throws -> ListVirtualInterfaceTestHistoryResponse {
         try await self.client.execute(
             operation: "ListVirtualInterfaceTestHistory", 
             path: "/", 
@@ -2229,7 +2229,7 @@ public struct DirectConnect: AWSService {
         status: String? = nil,
         testId: String? = nil,
         virtualInterfaceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVirtualInterfaceTestHistoryResponse {
         let input = ListVirtualInterfaceTestHistoryRequest(
             bgpPeers: bgpPeers, 
@@ -2245,7 +2245,7 @@ public struct DirectConnect: AWSService {
     /// Starts the virtual interface failover test that verifies your configuration meets your resiliency requirements by placing the BGP peering session in the DOWN state. You can then send traffic to verify that there are no outages. You can run the test on public, private, transit, and hosted virtual interfaces. You can use ListVirtualInterfaceTestHistory to view the virtual interface test history. If you need to stop the test before the test interval completes, use StopBgpFailoverTest.
     @Sendable
     @inlinable
-    public func startBgpFailoverTest(_ input: StartBgpFailoverTestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBgpFailoverTestResponse {
+    public func startBgpFailoverTest(_ input: StartBgpFailoverTestRequest, logger: Logger = .current) async throws -> StartBgpFailoverTestResponse {
         try await self.client.execute(
             operation: "StartBgpFailoverTest", 
             path: "/", 
@@ -2267,7 +2267,7 @@ public struct DirectConnect: AWSService {
         bgpPeers: [String]? = nil,
         testDurationInMinutes: Int? = nil,
         virtualInterfaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBgpFailoverTestResponse {
         let input = StartBgpFailoverTestRequest(
             bgpPeers: bgpPeers, 
@@ -2280,7 +2280,7 @@ public struct DirectConnect: AWSService {
     /// Stops the virtual interface failover test.
     @Sendable
     @inlinable
-    public func stopBgpFailoverTest(_ input: StopBgpFailoverTestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopBgpFailoverTestResponse {
+    public func stopBgpFailoverTest(_ input: StopBgpFailoverTestRequest, logger: Logger = .current) async throws -> StopBgpFailoverTestResponse {
         try await self.client.execute(
             operation: "StopBgpFailoverTest", 
             path: "/", 
@@ -2298,7 +2298,7 @@ public struct DirectConnect: AWSService {
     @inlinable
     public func stopBgpFailoverTest(
         virtualInterfaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopBgpFailoverTestResponse {
         let input = StopBgpFailoverTestRequest(
             virtualInterfaceId: virtualInterfaceId
@@ -2309,7 +2309,7 @@ public struct DirectConnect: AWSService {
     /// Adds the specified tags to the specified Direct Connect resource. Each resource can have a maximum of 50 tags. Each tag consists of a key and an optional value. If a tag with the same key is already associated with the resource, this action updates its value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2329,7 +2329,7 @@ public struct DirectConnect: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2341,7 +2341,7 @@ public struct DirectConnect: AWSService {
     /// Removes one or more tags from the specified Direct Connect resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2361,7 +2361,7 @@ public struct DirectConnect: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2373,7 +2373,7 @@ public struct DirectConnect: AWSService {
     /// Updates the Direct Connect connection configuration. You can update the following parameters for a connection:   The connection name   The connection's MAC Security (MACsec) encryption mode.
     @Sendable
     @inlinable
-    public func updateConnection(_ input: UpdateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Connection {
+    public func updateConnection(_ input: UpdateConnectionRequest, logger: Logger = .current) async throws -> Connection {
         try await self.client.execute(
             operation: "UpdateConnection", 
             path: "/", 
@@ -2395,7 +2395,7 @@ public struct DirectConnect: AWSService {
         connectionId: String,
         connectionName: String? = nil,
         encryptionMode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Connection {
         let input = UpdateConnectionRequest(
             connectionId: connectionId, 
@@ -2408,7 +2408,7 @@ public struct DirectConnect: AWSService {
     /// Updates the billing mode for the specified Direct Connect connections. You can update the billing mode for up to 200 connections in a single request.
     @Sendable
     @inlinable
-    public func updateConnectionsBillingMode(_ input: UpdateConnectionsBillingModeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionsBillingModeResponse {
+    public func updateConnectionsBillingMode(_ input: UpdateConnectionsBillingModeRequest, logger: Logger = .current) async throws -> UpdateConnectionsBillingModeResponse {
         try await self.client.execute(
             operation: "UpdateConnectionsBillingMode", 
             path: "/", 
@@ -2428,7 +2428,7 @@ public struct DirectConnect: AWSService {
     public func updateConnectionsBillingMode(
         billingMode: RequestBillingMode,
         connectionIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionsBillingModeResponse {
         let input = UpdateConnectionsBillingModeRequest(
             billingMode: billingMode, 
@@ -2440,7 +2440,7 @@ public struct DirectConnect: AWSService {
     /// Updates the name of a current Direct Connect gateway.
     @Sendable
     @inlinable
-    public func updateDirectConnectGateway(_ input: UpdateDirectConnectGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDirectConnectGatewayResponse {
+    public func updateDirectConnectGateway(_ input: UpdateDirectConnectGatewayRequest, logger: Logger = .current) async throws -> UpdateDirectConnectGatewayResponse {
         try await self.client.execute(
             operation: "UpdateDirectConnectGateway", 
             path: "/", 
@@ -2460,7 +2460,7 @@ public struct DirectConnect: AWSService {
     public func updateDirectConnectGateway(
         directConnectGatewayId: String,
         newDirectConnectGatewayName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDirectConnectGatewayResponse {
         let input = UpdateDirectConnectGatewayRequest(
             directConnectGatewayId: directConnectGatewayId, 
@@ -2472,7 +2472,7 @@ public struct DirectConnect: AWSService {
     /// Updates the specified attributes of the Direct Connect gateway association. Add or remove prefixes from the association.
     @Sendable
     @inlinable
-    public func updateDirectConnectGatewayAssociation(_ input: UpdateDirectConnectGatewayAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDirectConnectGatewayAssociationResult {
+    public func updateDirectConnectGatewayAssociation(_ input: UpdateDirectConnectGatewayAssociationRequest, logger: Logger = .current) async throws -> UpdateDirectConnectGatewayAssociationResult {
         try await self.client.execute(
             operation: "UpdateDirectConnectGatewayAssociation", 
             path: "/", 
@@ -2494,7 +2494,7 @@ public struct DirectConnect: AWSService {
         addAllowedPrefixesToDirectConnectGateway: [RouteFilterPrefix]? = nil,
         associationId: String? = nil,
         removeAllowedPrefixesToDirectConnectGateway: [RouteFilterPrefix]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDirectConnectGatewayAssociationResult {
         let input = UpdateDirectConnectGatewayAssociationRequest(
             addAllowedPrefixesToDirectConnectGateway: addAllowedPrefixesToDirectConnectGateway, 
@@ -2507,7 +2507,7 @@ public struct DirectConnect: AWSService {
     /// Updates the attributes of the specified link aggregation group (LAG). You can update the following LAG attributes:   The name of the LAG.   The value for the minimum number of connections that must be operational for the LAG itself to be operational.    The LAG's MACsec encryption mode. Amazon Web Services assigns this value to each connection which is part of the LAG.   The tags    If you adjust the threshold value for the minimum number of operational connections, ensure that the new value does not cause the LAG to fall below the threshold and become non-operational.
     @Sendable
     @inlinable
-    public func updateLag(_ input: UpdateLagRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Lag {
+    public func updateLag(_ input: UpdateLagRequest, logger: Logger = .current) async throws -> Lag {
         try await self.client.execute(
             operation: "UpdateLag", 
             path: "/", 
@@ -2531,7 +2531,7 @@ public struct DirectConnect: AWSService {
         lagId: String,
         lagName: String? = nil,
         minimumLinks: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Lag {
         let input = UpdateLagRequest(
             encryptionMode: encryptionMode, 
@@ -2545,7 +2545,7 @@ public struct DirectConnect: AWSService {
     /// Updates the name of the specified resiliency group.
     @Sendable
     @inlinable
-    public func updateResiliencyGroup(_ input: UpdateResiliencyGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResiliencyGroupResult {
+    public func updateResiliencyGroup(_ input: UpdateResiliencyGroupRequest, logger: Logger = .current) async throws -> UpdateResiliencyGroupResult {
         try await self.client.execute(
             operation: "UpdateResiliencyGroup", 
             path: "/", 
@@ -2567,7 +2567,7 @@ public struct DirectConnect: AWSService {
         clientToken: String? = nil,
         resiliencyGroupId: String,
         resiliencyGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResiliencyGroupResult {
         let input = UpdateResiliencyGroupRequest(
             clientToken: clientToken, 
@@ -2580,7 +2580,7 @@ public struct DirectConnect: AWSService {
     /// Updates the specified attributes of the specified virtual private interface. Setting the MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying physical connection if it wasn't updated to support jumbo frames. Updating  the connection disrupts network connectivity for all virtual interfaces associated with  the connection for up to 30 seconds. To check whether your connection supports jumbo  frames, call DescribeConnections. To check whether your virtual  interface supports jumbo frames, call DescribeVirtualInterfaces.
     @Sendable
     @inlinable
-    public func updateVirtualInterfaceAttributes(_ input: UpdateVirtualInterfaceAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VirtualInterface {
+    public func updateVirtualInterfaceAttributes(_ input: UpdateVirtualInterfaceAttributesRequest, logger: Logger = .current) async throws -> VirtualInterface {
         try await self.client.execute(
             operation: "UpdateVirtualInterfaceAttributes", 
             path: "/", 
@@ -2610,7 +2610,7 @@ public struct DirectConnect: AWSService {
         rateLimit: String? = nil,
         virtualInterfaceId: String,
         virtualInterfaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VirtualInterface {
         let input = UpdateVirtualInterfaceAttributesRequest(
             enableSiteLink: enableSiteLink, 

@@ -136,7 +136,7 @@ public struct SagemakerJobRuntime: AWSService {
     /// eligible for reward submission via the UpdateReward operation.
     @Sendable
     @inlinable
-    public func completeRollout(_ input: CompleteRolloutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteRolloutResponse {
+    public func completeRollout(_ input: CompleteRolloutRequest, logger: Logger = .current) async throws -> CompleteRolloutResponse {
         try await self.client.execute(
             operation: "CompleteRollout", 
             path: "/complete-rollout", 
@@ -162,7 +162,7 @@ public struct SagemakerJobRuntime: AWSService {
         jobArn: String,
         status: CompletionStatus? = nil,
         trajectoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteRolloutResponse {
         let input = CompleteRolloutRequest(
             clientToken: clientToken, 
@@ -178,7 +178,7 @@ public struct SagemakerJobRuntime: AWSService {
     /// Each turn (prompt and response) is captured for later use.
     @Sendable
     @inlinable
-    public func sample(_ input: SampleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SampleResponse {
+    public func sample(_ input: SampleRequest, logger: Logger = .current) async throws -> SampleResponse {
         try await self.client.execute(
             operation: "Sample", 
             path: "/sample", 
@@ -202,7 +202,7 @@ public struct SagemakerJobRuntime: AWSService {
         body: AWSHTTPBody,
         jobArn: String,
         trajectoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SampleResponse {
         let input = SampleRequest(
             body: body, 
@@ -217,7 +217,7 @@ public struct SagemakerJobRuntime: AWSService {
     /// for later use.
     @Sendable
     @inlinable
-    public func sampleWithResponseStream(_ input: SampleWithResponseStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SampleWithResponseStreamResponse {
+    public func sampleWithResponseStream(_ input: SampleWithResponseStreamRequest, logger: Logger = .current) async throws -> SampleWithResponseStreamResponse {
         try await self.client.execute(
             operation: "SampleWithResponseStream", 
             path: "/sample-with-response-stream", 
@@ -241,7 +241,7 @@ public struct SagemakerJobRuntime: AWSService {
         body: AWSHTTPBody,
         jobArn: String,
         trajectoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SampleWithResponseStreamResponse {
         let input = SampleWithResponseStreamRequest(
             body: body, 
@@ -256,7 +256,7 @@ public struct SagemakerJobRuntime: AWSService {
     /// operation after CompleteRollout to provide the computed reward scores.
     @Sendable
     @inlinable
-    public func updateReward(_ input: UpdateRewardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRewardResponse {
+    public func updateReward(_ input: UpdateRewardRequest, logger: Logger = .current) async throws -> UpdateRewardResponse {
         try await self.client.execute(
             operation: "UpdateReward", 
             path: "/update-reward", 
@@ -282,7 +282,7 @@ public struct SagemakerJobRuntime: AWSService {
         jobArn: String,
         rewards: [Double],
         trajectoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRewardResponse {
         let input = UpdateRewardRequest(
             clientToken: clientToken, 

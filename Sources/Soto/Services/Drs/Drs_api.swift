@@ -131,7 +131,7 @@ public struct Drs: AWSService {
     /// Associate a Source Network to an existing CloudFormation Stack and modify launch templates to use this network. Can be used for reverting to previously deployed CloudFormation stacks.
     @Sendable
     @inlinable
-    public func associateSourceNetworkStack(_ input: AssociateSourceNetworkStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSourceNetworkStackResponse {
+    public func associateSourceNetworkStack(_ input: AssociateSourceNetworkStackRequest, logger: Logger = .current) async throws -> AssociateSourceNetworkStackResponse {
         try await self.client.execute(
             operation: "AssociateSourceNetworkStack", 
             path: "/AssociateSourceNetworkStack", 
@@ -151,7 +151,7 @@ public struct Drs: AWSService {
     public func associateSourceNetworkStack(
         cfnStackName: String,
         sourceNetworkID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSourceNetworkStackResponse {
         let input = AssociateSourceNetworkStackRequest(
             cfnStackName: cfnStackName, 
@@ -163,7 +163,7 @@ public struct Drs: AWSService {
     /// Cancels an in-progress Recovery Plan execution. Remaining steps are skipped.
     @Sendable
     @inlinable
-    public func cancelRecoveryPlanExecution(_ input: CancelRecoveryPlanExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelRecoveryPlanExecutionResponse {
+    public func cancelRecoveryPlanExecution(_ input: CancelRecoveryPlanExecutionRequest, logger: Logger = .current) async throws -> CancelRecoveryPlanExecutionResponse {
         try await self.client.execute(
             operation: "CancelRecoveryPlanExecution", 
             path: "/CancelRecoveryPlanExecution", 
@@ -181,7 +181,7 @@ public struct Drs: AWSService {
     @inlinable
     public func cancelRecoveryPlanExecution(
         recoveryPlanExecutionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelRecoveryPlanExecutionResponse {
         let input = CancelRecoveryPlanExecutionRequest(
             recoveryPlanExecutionArn: recoveryPlanExecutionArn
@@ -192,7 +192,7 @@ public struct Drs: AWSService {
     /// Create an extended source server in the target Account based on the source server in staging account.
     @Sendable
     @inlinable
-    public func createExtendedSourceServer(_ input: CreateExtendedSourceServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExtendedSourceServerResponse {
+    public func createExtendedSourceServer(_ input: CreateExtendedSourceServerRequest, logger: Logger = .current) async throws -> CreateExtendedSourceServerResponse {
         try await self.client.execute(
             operation: "CreateExtendedSourceServer", 
             path: "/CreateExtendedSourceServer", 
@@ -212,7 +212,7 @@ public struct Drs: AWSService {
     public func createExtendedSourceServer(
         sourceServerArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExtendedSourceServerResponse {
         let input = CreateExtendedSourceServerRequest(
             sourceServerArn: sourceServerArn, 
@@ -224,7 +224,7 @@ public struct Drs: AWSService {
     /// Creates a new Launch Configuration Template.
     @Sendable
     @inlinable
-    public func createLaunchConfigurationTemplate(_ input: CreateLaunchConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLaunchConfigurationTemplateResponse {
+    public func createLaunchConfigurationTemplate(_ input: CreateLaunchConfigurationTemplateRequest, logger: Logger = .current) async throws -> CreateLaunchConfigurationTemplateResponse {
         try await self.client.execute(
             operation: "CreateLaunchConfigurationTemplate", 
             path: "/CreateLaunchConfigurationTemplate", 
@@ -260,7 +260,7 @@ public struct Drs: AWSService {
         recoveryMode: RecoveryMode? = nil,
         tags: [String: String]? = nil,
         targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLaunchConfigurationTemplateResponse {
         let input = CreateLaunchConfigurationTemplateRequest(
             copyPrivateIp: copyPrivateIp, 
@@ -280,7 +280,7 @@ public struct Drs: AWSService {
     /// Creates a Recovery Plan to orchestrate multi-server disaster recovery.
     @Sendable
     @inlinable
-    public func createRecoveryPlan(_ input: CreateRecoveryPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecoveryPlanResponse {
+    public func createRecoveryPlan(_ input: CreateRecoveryPlanRequest, logger: Logger = .current) async throws -> CreateRecoveryPlanResponse {
         try await self.client.execute(
             operation: "CreateRecoveryPlan", 
             path: "/CreateRecoveryPlan", 
@@ -304,7 +304,7 @@ public struct Drs: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecoveryPlanResponse {
         let input = CreateRecoveryPlanRequest(
             clientToken: clientToken, 
@@ -318,7 +318,7 @@ public struct Drs: AWSService {
     /// Creates a step in a Recovery Plan. A step is either SERVER type (servers to recover in parallel) or WAIT type (timed pause between steps).
     @Sendable
     @inlinable
-    public func createRecoveryPlanStep(_ input: CreateRecoveryPlanStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecoveryPlanStepResponse {
+    public func createRecoveryPlanStep(_ input: CreateRecoveryPlanStepRequest, logger: Logger = .current) async throws -> CreateRecoveryPlanStepResponse {
         try await self.client.execute(
             operation: "CreateRecoveryPlanStep", 
             path: "/CreateRecoveryPlanStep", 
@@ -344,7 +344,7 @@ public struct Drs: AWSService {
         recoveryPlanArn: String,
         stepName: String,
         stepOrder: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecoveryPlanStepResponse {
         let input = CreateRecoveryPlanStepRequest(
             clientToken: clientToken, 
@@ -359,7 +359,7 @@ public struct Drs: AWSService {
     /// Creates a new ReplicationConfigurationTemplate.
     @Sendable
     @inlinable
-    public func createReplicationConfigurationTemplate(_ input: CreateReplicationConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicationConfigurationTemplate {
+    public func createReplicationConfigurationTemplate(_ input: CreateReplicationConfigurationTemplateRequest, logger: Logger = .current) async throws -> ReplicationConfigurationTemplate {
         try await self.client.execute(
             operation: "CreateReplicationConfigurationTemplate", 
             path: "/CreateReplicationConfigurationTemplate", 
@@ -407,7 +407,7 @@ public struct Drs: AWSService {
         stagingAreaTags: [String: String],
         tags: [String: String]? = nil,
         useDedicatedReplicationServer: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicationConfigurationTemplate {
         let input = CreateReplicationConfigurationTemplateRequest(
             associateDefaultSecurityGroup: associateDefaultSecurityGroup, 
@@ -433,7 +433,7 @@ public struct Drs: AWSService {
     /// Create a new Source Network resource for a provided VPC ID.
     @Sendable
     @inlinable
-    public func createSourceNetwork(_ input: CreateSourceNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSourceNetworkResponse {
+    public func createSourceNetwork(_ input: CreateSourceNetworkRequest, logger: Logger = .current) async throws -> CreateSourceNetworkResponse {
         try await self.client.execute(
             operation: "CreateSourceNetwork", 
             path: "/CreateSourceNetwork", 
@@ -457,7 +457,7 @@ public struct Drs: AWSService {
         originRegion: String,
         tags: [String: String]? = nil,
         vpcID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSourceNetworkResponse {
         let input = CreateSourceNetworkRequest(
             originAccountID: originAccountID, 
@@ -471,7 +471,7 @@ public struct Drs: AWSService {
     /// Deletes a single Job by ID.
     @Sendable
     @inlinable
-    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJobResponse {
+    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = .current) async throws -> DeleteJobResponse {
         try await self.client.execute(
             operation: "DeleteJob", 
             path: "/DeleteJob", 
@@ -489,7 +489,7 @@ public struct Drs: AWSService {
     @inlinable
     public func deleteJob(
         jobID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJobResponse {
         let input = DeleteJobRequest(
             jobID: jobID
@@ -500,7 +500,7 @@ public struct Drs: AWSService {
     /// Deletes a resource launch action.
     @Sendable
     @inlinable
-    public func deleteLaunchAction(_ input: DeleteLaunchActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLaunchActionResponse {
+    public func deleteLaunchAction(_ input: DeleteLaunchActionRequest, logger: Logger = .current) async throws -> DeleteLaunchActionResponse {
         try await self.client.execute(
             operation: "DeleteLaunchAction", 
             path: "/DeleteLaunchAction", 
@@ -520,7 +520,7 @@ public struct Drs: AWSService {
     public func deleteLaunchAction(
         actionId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLaunchActionResponse {
         let input = DeleteLaunchActionRequest(
             actionId: actionId, 
@@ -532,7 +532,7 @@ public struct Drs: AWSService {
     /// Deletes a single Launch Configuration Template by ID.
     @Sendable
     @inlinable
-    public func deleteLaunchConfigurationTemplate(_ input: DeleteLaunchConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLaunchConfigurationTemplateResponse {
+    public func deleteLaunchConfigurationTemplate(_ input: DeleteLaunchConfigurationTemplateRequest, logger: Logger = .current) async throws -> DeleteLaunchConfigurationTemplateResponse {
         try await self.client.execute(
             operation: "DeleteLaunchConfigurationTemplate", 
             path: "/DeleteLaunchConfigurationTemplate", 
@@ -550,7 +550,7 @@ public struct Drs: AWSService {
     @inlinable
     public func deleteLaunchConfigurationTemplate(
         launchConfigurationTemplateID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLaunchConfigurationTemplateResponse {
         let input = DeleteLaunchConfigurationTemplateRequest(
             launchConfigurationTemplateID: launchConfigurationTemplateID
@@ -561,7 +561,7 @@ public struct Drs: AWSService {
     /// Deletes a single Recovery Instance by ID. This deletes the Recovery Instance resource from Elastic Disaster Recovery. The Recovery Instance must be disconnected first in order to delete it.
     @Sendable
     @inlinable
-    public func deleteRecoveryInstance(_ input: DeleteRecoveryInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRecoveryInstance(_ input: DeleteRecoveryInstanceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRecoveryInstance", 
             path: "/DeleteRecoveryInstance", 
@@ -579,7 +579,7 @@ public struct Drs: AWSService {
     @inlinable
     public func deleteRecoveryInstance(
         recoveryInstanceID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRecoveryInstanceRequest(
             recoveryInstanceID: recoveryInstanceID
@@ -590,7 +590,7 @@ public struct Drs: AWSService {
     /// Deletes a Recovery Plan. Cannot delete a plan that has an execution in a non-terminal status (CREATED, IN_PROGRESS).
     @Sendable
     @inlinable
-    public func deleteRecoveryPlan(_ input: DeleteRecoveryPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecoveryPlanResponse {
+    public func deleteRecoveryPlan(_ input: DeleteRecoveryPlanRequest, logger: Logger = .current) async throws -> DeleteRecoveryPlanResponse {
         try await self.client.execute(
             operation: "DeleteRecoveryPlan", 
             path: "/DeleteRecoveryPlan", 
@@ -608,7 +608,7 @@ public struct Drs: AWSService {
     @inlinable
     public func deleteRecoveryPlan(
         recoveryPlanArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecoveryPlanResponse {
         let input = DeleteRecoveryPlanRequest(
             recoveryPlanArn: recoveryPlanArn
@@ -619,7 +619,7 @@ public struct Drs: AWSService {
     /// Deletes a Recovery Plan execution record. Must be in a terminal status.
     @Sendable
     @inlinable
-    public func deleteRecoveryPlanExecution(_ input: DeleteRecoveryPlanExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecoveryPlanExecutionResponse {
+    public func deleteRecoveryPlanExecution(_ input: DeleteRecoveryPlanExecutionRequest, logger: Logger = .current) async throws -> DeleteRecoveryPlanExecutionResponse {
         try await self.client.execute(
             operation: "DeleteRecoveryPlanExecution", 
             path: "/DeleteRecoveryPlanExecution", 
@@ -637,7 +637,7 @@ public struct Drs: AWSService {
     @inlinable
     public func deleteRecoveryPlanExecution(
         recoveryPlanExecutionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecoveryPlanExecutionResponse {
         let input = DeleteRecoveryPlanExecutionRequest(
             recoveryPlanExecutionArn: recoveryPlanExecutionArn
@@ -648,7 +648,7 @@ public struct Drs: AWSService {
     /// Deletes a step from a Recovery Plan.
     @Sendable
     @inlinable
-    public func deleteRecoveryPlanStep(_ input: DeleteRecoveryPlanStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRecoveryPlanStepResponse {
+    public func deleteRecoveryPlanStep(_ input: DeleteRecoveryPlanStepRequest, logger: Logger = .current) async throws -> DeleteRecoveryPlanStepResponse {
         try await self.client.execute(
             operation: "DeleteRecoveryPlanStep", 
             path: "/DeleteRecoveryPlanStep", 
@@ -666,7 +666,7 @@ public struct Drs: AWSService {
     @inlinable
     public func deleteRecoveryPlanStep(
         recoveryPlanStepArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRecoveryPlanStepResponse {
         let input = DeleteRecoveryPlanStepRequest(
             recoveryPlanStepArn: recoveryPlanStepArn
@@ -677,7 +677,7 @@ public struct Drs: AWSService {
     /// Deletes a single Replication Configuration Template by ID
     @Sendable
     @inlinable
-    public func deleteReplicationConfigurationTemplate(_ input: DeleteReplicationConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicationConfigurationTemplateResponse {
+    public func deleteReplicationConfigurationTemplate(_ input: DeleteReplicationConfigurationTemplateRequest, logger: Logger = .current) async throws -> DeleteReplicationConfigurationTemplateResponse {
         try await self.client.execute(
             operation: "DeleteReplicationConfigurationTemplate", 
             path: "/DeleteReplicationConfigurationTemplate", 
@@ -695,7 +695,7 @@ public struct Drs: AWSService {
     @inlinable
     public func deleteReplicationConfigurationTemplate(
         replicationConfigurationTemplateID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicationConfigurationTemplateResponse {
         let input = DeleteReplicationConfigurationTemplateRequest(
             replicationConfigurationTemplateID: replicationConfigurationTemplateID
@@ -706,7 +706,7 @@ public struct Drs: AWSService {
     /// Delete Source Network resource.
     @Sendable
     @inlinable
-    public func deleteSourceNetwork(_ input: DeleteSourceNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSourceNetworkResponse {
+    public func deleteSourceNetwork(_ input: DeleteSourceNetworkRequest, logger: Logger = .current) async throws -> DeleteSourceNetworkResponse {
         try await self.client.execute(
             operation: "DeleteSourceNetwork", 
             path: "/DeleteSourceNetwork", 
@@ -724,7 +724,7 @@ public struct Drs: AWSService {
     @inlinable
     public func deleteSourceNetwork(
         sourceNetworkID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSourceNetworkResponse {
         let input = DeleteSourceNetworkRequest(
             sourceNetworkID: sourceNetworkID
@@ -735,7 +735,7 @@ public struct Drs: AWSService {
     /// Deletes a single Source Server by ID. The Source Server must be disconnected first.
     @Sendable
     @inlinable
-    public func deleteSourceServer(_ input: DeleteSourceServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSourceServerResponse {
+    public func deleteSourceServer(_ input: DeleteSourceServerRequest, logger: Logger = .current) async throws -> DeleteSourceServerResponse {
         try await self.client.execute(
             operation: "DeleteSourceServer", 
             path: "/DeleteSourceServer", 
@@ -753,7 +753,7 @@ public struct Drs: AWSService {
     @inlinable
     public func deleteSourceServer(
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSourceServerResponse {
         let input = DeleteSourceServerRequest(
             sourceServerID: sourceServerID
@@ -764,7 +764,7 @@ public struct Drs: AWSService {
     /// Retrieves a detailed Job log with pagination.
     @Sendable
     @inlinable
-    public func describeJobLogItems(_ input: DescribeJobLogItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobLogItemsResponse {
+    public func describeJobLogItems(_ input: DescribeJobLogItemsRequest, logger: Logger = .current) async throws -> DescribeJobLogItemsResponse {
         try await self.client.execute(
             operation: "DescribeJobLogItems", 
             path: "/DescribeJobLogItems", 
@@ -786,7 +786,7 @@ public struct Drs: AWSService {
         jobID: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobLogItemsResponse {
         let input = DescribeJobLogItemsRequest(
             jobID: jobID, 
@@ -799,7 +799,7 @@ public struct Drs: AWSService {
     /// Returns a list of Jobs. Use the JobsID and fromDate and toDate filters to limit which jobs are returned. The response is sorted by creationDataTime - latest date first. Jobs are created by the StartRecovery, TerminateRecoveryInstances and StartFailbackLaunch APIs. Jobs are also created by DiagnosticLaunch and TerminateDiagnosticInstances, which are APIs available only to *Support* and only used in response to relevant support tickets.
     @Sendable
     @inlinable
-    public func describeJobs(_ input: DescribeJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobsResponse {
+    public func describeJobs(_ input: DescribeJobsRequest, logger: Logger = .current) async throws -> DescribeJobsResponse {
         try await self.client.execute(
             operation: "DescribeJobs", 
             path: "/DescribeJobs", 
@@ -821,7 +821,7 @@ public struct Drs: AWSService {
         filters: DescribeJobsRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobsResponse {
         let input = DescribeJobsRequest(
             filters: filters, 
@@ -834,7 +834,7 @@ public struct Drs: AWSService {
     /// Lists all Launch Configuration Templates, filtered by Launch Configuration Template IDs
     @Sendable
     @inlinable
-    public func describeLaunchConfigurationTemplates(_ input: DescribeLaunchConfigurationTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLaunchConfigurationTemplatesResponse {
+    public func describeLaunchConfigurationTemplates(_ input: DescribeLaunchConfigurationTemplatesRequest, logger: Logger = .current) async throws -> DescribeLaunchConfigurationTemplatesResponse {
         try await self.client.execute(
             operation: "DescribeLaunchConfigurationTemplates", 
             path: "/DescribeLaunchConfigurationTemplates", 
@@ -856,7 +856,7 @@ public struct Drs: AWSService {
         launchConfigurationTemplateIDs: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLaunchConfigurationTemplatesResponse {
         let input = DescribeLaunchConfigurationTemplatesRequest(
             launchConfigurationTemplateIDs: launchConfigurationTemplateIDs, 
@@ -869,7 +869,7 @@ public struct Drs: AWSService {
     /// Lists all Recovery Instances or multiple Recovery Instances by ID.
     @Sendable
     @inlinable
-    public func describeRecoveryInstances(_ input: DescribeRecoveryInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRecoveryInstancesResponse {
+    public func describeRecoveryInstances(_ input: DescribeRecoveryInstancesRequest, logger: Logger = .current) async throws -> DescribeRecoveryInstancesResponse {
         try await self.client.execute(
             operation: "DescribeRecoveryInstances", 
             path: "/DescribeRecoveryInstances", 
@@ -891,7 +891,7 @@ public struct Drs: AWSService {
         filters: DescribeRecoveryInstancesRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRecoveryInstancesResponse {
         let input = DescribeRecoveryInstancesRequest(
             filters: filters, 
@@ -904,7 +904,7 @@ public struct Drs: AWSService {
     /// Lists all Recovery Snapshots for a single Source Server.
     @Sendable
     @inlinable
-    public func describeRecoverySnapshots(_ input: DescribeRecoverySnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRecoverySnapshotsResponse {
+    public func describeRecoverySnapshots(_ input: DescribeRecoverySnapshotsRequest, logger: Logger = .current) async throws -> DescribeRecoverySnapshotsResponse {
         try await self.client.execute(
             operation: "DescribeRecoverySnapshots", 
             path: "/DescribeRecoverySnapshots", 
@@ -930,7 +930,7 @@ public struct Drs: AWSService {
         nextToken: String? = nil,
         order: RecoverySnapshotsOrder? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRecoverySnapshotsResponse {
         let input = DescribeRecoverySnapshotsRequest(
             filters: filters, 
@@ -945,7 +945,7 @@ public struct Drs: AWSService {
     /// Lists all ReplicationConfigurationTemplates, filtered by Source Server IDs.
     @Sendable
     @inlinable
-    public func describeReplicationConfigurationTemplates(_ input: DescribeReplicationConfigurationTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicationConfigurationTemplatesResponse {
+    public func describeReplicationConfigurationTemplates(_ input: DescribeReplicationConfigurationTemplatesRequest, logger: Logger = .current) async throws -> DescribeReplicationConfigurationTemplatesResponse {
         try await self.client.execute(
             operation: "DescribeReplicationConfigurationTemplates", 
             path: "/DescribeReplicationConfigurationTemplates", 
@@ -967,7 +967,7 @@ public struct Drs: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         replicationConfigurationTemplateIDs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicationConfigurationTemplatesResponse {
         let input = DescribeReplicationConfigurationTemplatesRequest(
             maxResults: maxResults, 
@@ -980,7 +980,7 @@ public struct Drs: AWSService {
     /// Lists all Source Networks or multiple Source Networks filtered by ID.
     @Sendable
     @inlinable
-    public func describeSourceNetworks(_ input: DescribeSourceNetworksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSourceNetworksResponse {
+    public func describeSourceNetworks(_ input: DescribeSourceNetworksRequest, logger: Logger = .current) async throws -> DescribeSourceNetworksResponse {
         try await self.client.execute(
             operation: "DescribeSourceNetworks", 
             path: "/DescribeSourceNetworks", 
@@ -1002,7 +1002,7 @@ public struct Drs: AWSService {
         filters: DescribeSourceNetworksRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSourceNetworksResponse {
         let input = DescribeSourceNetworksRequest(
             filters: filters, 
@@ -1015,7 +1015,7 @@ public struct Drs: AWSService {
     /// Lists all Source Servers or multiple Source Servers filtered by ID.
     @Sendable
     @inlinable
-    public func describeSourceServers(_ input: DescribeSourceServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSourceServersResponse {
+    public func describeSourceServers(_ input: DescribeSourceServersRequest, logger: Logger = .current) async throws -> DescribeSourceServersResponse {
         try await self.client.execute(
             operation: "DescribeSourceServers", 
             path: "/DescribeSourceServers", 
@@ -1037,7 +1037,7 @@ public struct Drs: AWSService {
         filters: DescribeSourceServersRequestFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSourceServersResponse {
         let input = DescribeSourceServersRequest(
             filters: filters, 
@@ -1050,7 +1050,7 @@ public struct Drs: AWSService {
     /// Disconnect a Recovery Instance from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Recovery Instance will be terminated / deleted within 90 minutes. If the agent on the Recovery Instance has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the Recovery Instance will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.
     @Sendable
     @inlinable
-    public func disconnectRecoveryInstance(_ input: DisconnectRecoveryInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disconnectRecoveryInstance(_ input: DisconnectRecoveryInstanceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisconnectRecoveryInstance", 
             path: "/DisconnectRecoveryInstance", 
@@ -1068,7 +1068,7 @@ public struct Drs: AWSService {
     @inlinable
     public func disconnectRecoveryInstance(
         recoveryInstanceID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisconnectRecoveryInstanceRequest(
             recoveryInstanceID: recoveryInstanceID
@@ -1079,7 +1079,7 @@ public struct Drs: AWSService {
     /// Disconnects a specific Source Server from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Source Server will be terminated / deleted within 90 minutes. You cannot disconnect a Source Server if it has a Recovery Instance. If the agent on the Source Server has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.
     @Sendable
     @inlinable
-    public func disconnectSourceServer(_ input: DisconnectSourceServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func disconnectSourceServer(_ input: DisconnectSourceServerRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "DisconnectSourceServer", 
             path: "/DisconnectSourceServer", 
@@ -1097,7 +1097,7 @@ public struct Drs: AWSService {
     @inlinable
     public func disconnectSourceServer(
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = DisconnectSourceServerRequest(
             sourceServerID: sourceServerID
@@ -1108,7 +1108,7 @@ public struct Drs: AWSService {
     /// Export the Source Network CloudFormation template to an S3 bucket.
     @Sendable
     @inlinable
-    public func exportSourceNetworkCfnTemplate(_ input: ExportSourceNetworkCfnTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportSourceNetworkCfnTemplateResponse {
+    public func exportSourceNetworkCfnTemplate(_ input: ExportSourceNetworkCfnTemplateRequest, logger: Logger = .current) async throws -> ExportSourceNetworkCfnTemplateResponse {
         try await self.client.execute(
             operation: "ExportSourceNetworkCfnTemplate", 
             path: "/ExportSourceNetworkCfnTemplate", 
@@ -1126,7 +1126,7 @@ public struct Drs: AWSService {
     @inlinable
     public func exportSourceNetworkCfnTemplate(
         sourceNetworkID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportSourceNetworkCfnTemplateResponse {
         let input = ExportSourceNetworkCfnTemplateRequest(
             sourceNetworkID: sourceNetworkID
@@ -1137,7 +1137,7 @@ public struct Drs: AWSService {
     /// Lists all Failback ReplicationConfigurations, filtered by Recovery Instance ID.
     @Sendable
     @inlinable
-    public func getFailbackReplicationConfiguration(_ input: GetFailbackReplicationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFailbackReplicationConfigurationResponse {
+    public func getFailbackReplicationConfiguration(_ input: GetFailbackReplicationConfigurationRequest, logger: Logger = .current) async throws -> GetFailbackReplicationConfigurationResponse {
         try await self.client.execute(
             operation: "GetFailbackReplicationConfiguration", 
             path: "/GetFailbackReplicationConfiguration", 
@@ -1155,7 +1155,7 @@ public struct Drs: AWSService {
     @inlinable
     public func getFailbackReplicationConfiguration(
         recoveryInstanceID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFailbackReplicationConfigurationResponse {
         let input = GetFailbackReplicationConfigurationRequest(
             recoveryInstanceID: recoveryInstanceID
@@ -1166,7 +1166,7 @@ public struct Drs: AWSService {
     /// Gets a LaunchConfiguration, filtered by Source Server IDs.
     @Sendable
     @inlinable
-    public func getLaunchConfiguration(_ input: GetLaunchConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LaunchConfiguration {
+    public func getLaunchConfiguration(_ input: GetLaunchConfigurationRequest, logger: Logger = .current) async throws -> LaunchConfiguration {
         try await self.client.execute(
             operation: "GetLaunchConfiguration", 
             path: "/GetLaunchConfiguration", 
@@ -1184,7 +1184,7 @@ public struct Drs: AWSService {
     @inlinable
     public func getLaunchConfiguration(
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LaunchConfiguration {
         let input = GetLaunchConfigurationRequest(
             sourceServerID: sourceServerID
@@ -1195,7 +1195,7 @@ public struct Drs: AWSService {
     /// Gets a Recovery Plan by ARN.
     @Sendable
     @inlinable
-    public func getRecoveryPlan(_ input: GetRecoveryPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecoveryPlanResponse {
+    public func getRecoveryPlan(_ input: GetRecoveryPlanRequest, logger: Logger = .current) async throws -> GetRecoveryPlanResponse {
         try await self.client.execute(
             operation: "GetRecoveryPlan", 
             path: "/GetRecoveryPlan", 
@@ -1213,7 +1213,7 @@ public struct Drs: AWSService {
     @inlinable
     public func getRecoveryPlan(
         recoveryPlanArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecoveryPlanResponse {
         let input = GetRecoveryPlanRequest(
             recoveryPlanArn: recoveryPlanArn
@@ -1224,7 +1224,7 @@ public struct Drs: AWSService {
     /// Gets the details of a Recovery Plan execution.
     @Sendable
     @inlinable
-    public func getRecoveryPlanExecution(_ input: GetRecoveryPlanExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecoveryPlanExecutionResponse {
+    public func getRecoveryPlanExecution(_ input: GetRecoveryPlanExecutionRequest, logger: Logger = .current) async throws -> GetRecoveryPlanExecutionResponse {
         try await self.client.execute(
             operation: "GetRecoveryPlanExecution", 
             path: "/GetRecoveryPlanExecution", 
@@ -1242,7 +1242,7 @@ public struct Drs: AWSService {
     @inlinable
     public func getRecoveryPlanExecution(
         recoveryPlanExecutionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecoveryPlanExecutionResponse {
         let input = GetRecoveryPlanExecutionRequest(
             recoveryPlanExecutionArn: recoveryPlanExecutionArn
@@ -1253,7 +1253,7 @@ public struct Drs: AWSService {
     /// Gets the details of a step within a Recovery Plan execution.
     @Sendable
     @inlinable
-    public func getRecoveryPlanExecutionStep(_ input: GetRecoveryPlanExecutionStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecoveryPlanExecutionStepResponse {
+    public func getRecoveryPlanExecutionStep(_ input: GetRecoveryPlanExecutionStepRequest, logger: Logger = .current) async throws -> GetRecoveryPlanExecutionStepResponse {
         try await self.client.execute(
             operation: "GetRecoveryPlanExecutionStep", 
             path: "/GetRecoveryPlanExecutionStep", 
@@ -1271,7 +1271,7 @@ public struct Drs: AWSService {
     @inlinable
     public func getRecoveryPlanExecutionStep(
         recoveryPlanExecutionStepArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecoveryPlanExecutionStepResponse {
         let input = GetRecoveryPlanExecutionStepRequest(
             recoveryPlanExecutionStepArn: recoveryPlanExecutionStepArn
@@ -1282,7 +1282,7 @@ public struct Drs: AWSService {
     /// Gets a Recovery Plan step by ARN.
     @Sendable
     @inlinable
-    public func getRecoveryPlanStep(_ input: GetRecoveryPlanStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecoveryPlanStepResponse {
+    public func getRecoveryPlanStep(_ input: GetRecoveryPlanStepRequest, logger: Logger = .current) async throws -> GetRecoveryPlanStepResponse {
         try await self.client.execute(
             operation: "GetRecoveryPlanStep", 
             path: "/GetRecoveryPlanStep", 
@@ -1300,7 +1300,7 @@ public struct Drs: AWSService {
     @inlinable
     public func getRecoveryPlanStep(
         recoveryPlanStepArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecoveryPlanStepResponse {
         let input = GetRecoveryPlanStepRequest(
             recoveryPlanStepArn: recoveryPlanStepArn
@@ -1311,7 +1311,7 @@ public struct Drs: AWSService {
     /// Gets a ReplicationConfiguration, filtered by Source Server ID.
     @Sendable
     @inlinable
-    public func getReplicationConfiguration(_ input: GetReplicationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicationConfiguration {
+    public func getReplicationConfiguration(_ input: GetReplicationConfigurationRequest, logger: Logger = .current) async throws -> ReplicationConfiguration {
         try await self.client.execute(
             operation: "GetReplicationConfiguration", 
             path: "/GetReplicationConfiguration", 
@@ -1329,7 +1329,7 @@ public struct Drs: AWSService {
     @inlinable
     public func getReplicationConfiguration(
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicationConfiguration {
         let input = GetReplicationConfigurationRequest(
             sourceServerID: sourceServerID
@@ -1340,7 +1340,7 @@ public struct Drs: AWSService {
     /// Initialize Elastic Disaster Recovery.
     @Sendable
     @inlinable
-    public func initializeService(logger: Logger = AWSClient.loggingDisabled) async throws -> InitializeServiceResponse {
+    public func initializeService(logger: Logger = .current) async throws -> InitializeServiceResponse {
         try await self.client.execute(
             operation: "InitializeService", 
             path: "/InitializeService", 
@@ -1353,7 +1353,7 @@ public struct Drs: AWSService {
     /// Returns a list of source servers on a staging account that are extensible, which means that: a. The source server is not already extended into this Account. b. The source server on the Account we’re reading from is not an extension of another source server.
     @Sendable
     @inlinable
-    public func listExtensibleSourceServers(_ input: ListExtensibleSourceServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExtensibleSourceServersResponse {
+    public func listExtensibleSourceServers(_ input: ListExtensibleSourceServersRequest, logger: Logger = .current) async throws -> ListExtensibleSourceServersResponse {
         try await self.client.execute(
             operation: "ListExtensibleSourceServers", 
             path: "/ListExtensibleSourceServers", 
@@ -1375,7 +1375,7 @@ public struct Drs: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         stagingAccountID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExtensibleSourceServersResponse {
         let input = ListExtensibleSourceServersRequest(
             maxResults: maxResults, 
@@ -1388,7 +1388,7 @@ public struct Drs: AWSService {
     /// Lists resource launch actions.
     @Sendable
     @inlinable
-    public func listLaunchActions(_ input: ListLaunchActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLaunchActionsResponse {
+    public func listLaunchActions(_ input: ListLaunchActionsRequest, logger: Logger = .current) async throws -> ListLaunchActionsResponse {
         try await self.client.execute(
             operation: "ListLaunchActions", 
             path: "/ListLaunchActions", 
@@ -1412,7 +1412,7 @@ public struct Drs: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLaunchActionsResponse {
         let input = ListLaunchActionsRequest(
             filters: filters, 
@@ -1426,7 +1426,7 @@ public struct Drs: AWSService {
     /// Lists all steps within a Recovery Plan execution.
     @Sendable
     @inlinable
-    public func listRecoveryPlanExecutionSteps(_ input: ListRecoveryPlanExecutionStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecoveryPlanExecutionStepsResponse {
+    public func listRecoveryPlanExecutionSteps(_ input: ListRecoveryPlanExecutionStepsRequest, logger: Logger = .current) async throws -> ListRecoveryPlanExecutionStepsResponse {
         try await self.client.execute(
             operation: "ListRecoveryPlanExecutionSteps", 
             path: "/ListRecoveryPlanExecutionSteps", 
@@ -1450,7 +1450,7 @@ public struct Drs: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         recoveryPlanExecutionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecoveryPlanExecutionStepsResponse {
         let input = ListRecoveryPlanExecutionStepsRequest(
             filter: filter, 
@@ -1464,7 +1464,7 @@ public struct Drs: AWSService {
     /// Lists executions of Recovery Plans, optionally filtered by plan or status.
     @Sendable
     @inlinable
-    public func listRecoveryPlanExecutions(_ input: ListRecoveryPlanExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecoveryPlanExecutionsResponse {
+    public func listRecoveryPlanExecutions(_ input: ListRecoveryPlanExecutionsRequest, logger: Logger = .current) async throws -> ListRecoveryPlanExecutionsResponse {
         try await self.client.execute(
             operation: "ListRecoveryPlanExecutions", 
             path: "/ListRecoveryPlanExecutions", 
@@ -1488,7 +1488,7 @@ public struct Drs: AWSService {
         nextToken: String? = nil,
         recoveryPlanArn: String? = nil,
         status: RecoveryPlanExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecoveryPlanExecutionsResponse {
         let input = ListRecoveryPlanExecutionsRequest(
             maxResults: maxResults, 
@@ -1502,7 +1502,7 @@ public struct Drs: AWSService {
     /// Lists all steps in a Recovery Plan.
     @Sendable
     @inlinable
-    public func listRecoveryPlanSteps(_ input: ListRecoveryPlanStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecoveryPlanStepsResponse {
+    public func listRecoveryPlanSteps(_ input: ListRecoveryPlanStepsRequest, logger: Logger = .current) async throws -> ListRecoveryPlanStepsResponse {
         try await self.client.execute(
             operation: "ListRecoveryPlanSteps", 
             path: "/ListRecoveryPlanSteps", 
@@ -1524,7 +1524,7 @@ public struct Drs: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         recoveryPlanArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecoveryPlanStepsResponse {
         let input = ListRecoveryPlanStepsRequest(
             maxResults: maxResults, 
@@ -1537,7 +1537,7 @@ public struct Drs: AWSService {
     /// Lists all Recovery Plans in the account.
     @Sendable
     @inlinable
-    public func listRecoveryPlans(_ input: ListRecoveryPlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecoveryPlansResponse {
+    public func listRecoveryPlans(_ input: ListRecoveryPlansRequest, logger: Logger = .current) async throws -> ListRecoveryPlansResponse {
         try await self.client.execute(
             operation: "ListRecoveryPlans", 
             path: "/ListRecoveryPlans", 
@@ -1557,7 +1557,7 @@ public struct Drs: AWSService {
     public func listRecoveryPlans(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecoveryPlansResponse {
         let input = ListRecoveryPlansRequest(
             maxResults: maxResults, 
@@ -1569,7 +1569,7 @@ public struct Drs: AWSService {
     /// Returns an array of staging accounts for existing extended source servers.
     @Sendable
     @inlinable
-    public func listStagingAccounts(_ input: ListStagingAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStagingAccountsResponse {
+    public func listStagingAccounts(_ input: ListStagingAccountsRequest, logger: Logger = .current) async throws -> ListStagingAccountsResponse {
         try await self.client.execute(
             operation: "ListStagingAccounts", 
             path: "/ListStagingAccounts", 
@@ -1589,7 +1589,7 @@ public struct Drs: AWSService {
     public func listStagingAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStagingAccountsResponse {
         let input = ListStagingAccountsRequest(
             maxResults: maxResults, 
@@ -1601,7 +1601,7 @@ public struct Drs: AWSService {
     /// List all tags for your Elastic Disaster Recovery resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1619,7 +1619,7 @@ public struct Drs: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1630,7 +1630,7 @@ public struct Drs: AWSService {
     /// Puts a resource launch action.
     @Sendable
     @inlinable
-    public func putLaunchAction(_ input: PutLaunchActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLaunchActionResponse {
+    public func putLaunchAction(_ input: PutLaunchActionRequest, logger: Logger = .current) async throws -> PutLaunchActionResponse {
         try await self.client.execute(
             operation: "PutLaunchAction", 
             path: "/PutLaunchAction", 
@@ -1668,7 +1668,7 @@ public struct Drs: AWSService {
         order: Int,
         parameters: [String: LaunchActionParameter]? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLaunchActionResponse {
         let input = PutLaunchActionRequest(
             actionCode: actionCode, 
@@ -1689,7 +1689,7 @@ public struct Drs: AWSService {
     /// Reorders steps in a Recovery Plan. Accepts a complete ordered list of step ARNs.
     @Sendable
     @inlinable
-    public func reorderRecoveryPlanSteps(_ input: ReorderRecoveryPlanStepsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReorderRecoveryPlanStepsResponse {
+    public func reorderRecoveryPlanSteps(_ input: ReorderRecoveryPlanStepsRequest, logger: Logger = .current) async throws -> ReorderRecoveryPlanStepsResponse {
         try await self.client.execute(
             operation: "ReorderRecoveryPlanSteps", 
             path: "/ReorderRecoveryPlanSteps", 
@@ -1709,7 +1709,7 @@ public struct Drs: AWSService {
     public func reorderRecoveryPlanSteps(
         orderedStepArns: [String],
         recoveryPlanArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReorderRecoveryPlanStepsResponse {
         let input = ReorderRecoveryPlanStepsRequest(
             orderedStepArns: orderedStepArns, 
@@ -1722,7 +1722,7 @@ public struct Drs: AWSService {
     @available(*, deprecated, message: "WARNING: RetryDataReplication is deprecated")
     @Sendable
     @inlinable
-    public func retryDataReplication(_ input: RetryDataReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
+    public func retryDataReplication(_ input: RetryDataReplicationRequest, logger: Logger = .current) async throws -> SourceServer {
         try await self.client.execute(
             operation: "RetryDataReplication", 
             path: "/RetryDataReplication", 
@@ -1741,7 +1741,7 @@ public struct Drs: AWSService {
     @inlinable
     public func retryDataReplication(
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SourceServer {
         let input = RetryDataReplicationRequest(
             sourceServerID: sourceServerID
@@ -1752,7 +1752,7 @@ public struct Drs: AWSService {
     /// Retries a failed SERVER type execution step.
     @Sendable
     @inlinable
-    public func retryRecoveryPlanExecutionStep(_ input: RetryRecoveryPlanExecutionStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetryRecoveryPlanExecutionStepResponse {
+    public func retryRecoveryPlanExecutionStep(_ input: RetryRecoveryPlanExecutionStepRequest, logger: Logger = .current) async throws -> RetryRecoveryPlanExecutionStepResponse {
         try await self.client.execute(
             operation: "RetryRecoveryPlanExecutionStep", 
             path: "/RetryRecoveryPlanExecutionStep", 
@@ -1770,7 +1770,7 @@ public struct Drs: AWSService {
     @inlinable
     public func retryRecoveryPlanExecutionStep(
         recoveryPlanExecutionStepArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetryRecoveryPlanExecutionStepResponse {
         let input = RetryRecoveryPlanExecutionStepRequest(
             recoveryPlanExecutionStepArn: recoveryPlanExecutionStepArn
@@ -1781,7 +1781,7 @@ public struct Drs: AWSService {
     /// Start replication to origin / target region - applies only to protected instances that originated in EC2. For recovery instances on target region - starts replication back to origin region. For failback instances on origin region - starts replication to target region to re-protect them.
     @Sendable
     @inlinable
-    public func reverseReplication(_ input: ReverseReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReverseReplicationResponse {
+    public func reverseReplication(_ input: ReverseReplicationRequest, logger: Logger = .current) async throws -> ReverseReplicationResponse {
         try await self.client.execute(
             operation: "ReverseReplication", 
             path: "/ReverseReplication", 
@@ -1799,7 +1799,7 @@ public struct Drs: AWSService {
     @inlinable
     public func reverseReplication(
         recoveryInstanceID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReverseReplicationResponse {
         let input = ReverseReplicationRequest(
             recoveryInstanceID: recoveryInstanceID
@@ -1810,7 +1810,7 @@ public struct Drs: AWSService {
     /// Initiates a Job for launching the machine that is being failed back to from the specified Recovery Instance. This will run conversion on the failback client and will reboot your machine, thus completing the failback process.
     @Sendable
     @inlinable
-    public func startFailbackLaunch(_ input: StartFailbackLaunchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFailbackLaunchResponse {
+    public func startFailbackLaunch(_ input: StartFailbackLaunchRequest, logger: Logger = .current) async throws -> StartFailbackLaunchResponse {
         try await self.client.execute(
             operation: "StartFailbackLaunch", 
             path: "/StartFailbackLaunch", 
@@ -1830,7 +1830,7 @@ public struct Drs: AWSService {
     public func startFailbackLaunch(
         recoveryInstanceIDs: [String],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFailbackLaunchResponse {
         let input = StartFailbackLaunchRequest(
             recoveryInstanceIDs: recoveryInstanceIDs, 
@@ -1842,7 +1842,7 @@ public struct Drs: AWSService {
     /// Launches Recovery Instances for the specified Source Servers. For each Source Server you may choose a point in time snapshot to launch from, or use an on demand snapshot.
     @Sendable
     @inlinable
-    public func startRecovery(_ input: StartRecoveryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRecoveryResponse {
+    public func startRecovery(_ input: StartRecoveryRequest, logger: Logger = .current) async throws -> StartRecoveryResponse {
         try await self.client.execute(
             operation: "StartRecovery", 
             path: "/StartRecovery", 
@@ -1864,7 +1864,7 @@ public struct Drs: AWSService {
         isDrill: Bool? = nil,
         sourceServers: [StartRecoveryRequestSourceServer],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRecoveryResponse {
         let input = StartRecoveryRequest(
             isDrill: isDrill, 
@@ -1877,7 +1877,7 @@ public struct Drs: AWSService {
     /// Starts executing a Recovery Plan in DRILL or RECOVERY mode. A plan cannot have more than one execution in a non-terminal status at a time.
     @Sendable
     @inlinable
-    public func startRecoveryPlanExecution(_ input: StartRecoveryPlanExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRecoveryPlanExecutionResponse {
+    public func startRecoveryPlanExecution(_ input: StartRecoveryPlanExecutionRequest, logger: Logger = .current) async throws -> StartRecoveryPlanExecutionResponse {
         try await self.client.execute(
             operation: "StartRecoveryPlanExecution", 
             path: "/StartRecoveryPlanExecution", 
@@ -1903,7 +1903,7 @@ public struct Drs: AWSService {
         recoveryPlanArn: String,
         sourceServers: [RecoveryPlanExecutionSourceServer]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRecoveryPlanExecutionResponse {
         let input = StartRecoveryPlanExecutionRequest(
             clientToken: clientToken, 
@@ -1918,7 +1918,7 @@ public struct Drs: AWSService {
     /// Starts replication for a stopped Source Server. This action would make the Source Server protected again and restart billing for it.
     @Sendable
     @inlinable
-    public func startReplication(_ input: StartReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartReplicationResponse {
+    public func startReplication(_ input: StartReplicationRequest, logger: Logger = .current) async throws -> StartReplicationResponse {
         try await self.client.execute(
             operation: "StartReplication", 
             path: "/StartReplication", 
@@ -1936,7 +1936,7 @@ public struct Drs: AWSService {
     @inlinable
     public func startReplication(
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartReplicationResponse {
         let input = StartReplicationRequest(
             sourceServerID: sourceServerID
@@ -1947,7 +1947,7 @@ public struct Drs: AWSService {
     /// Deploy VPC for the specified Source Network and modify launch templates to use this network. The VPC will be deployed using a dedicated CloudFormation stack.
     @Sendable
     @inlinable
-    public func startSourceNetworkRecovery(_ input: StartSourceNetworkRecoveryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSourceNetworkRecoveryResponse {
+    public func startSourceNetworkRecovery(_ input: StartSourceNetworkRecoveryRequest, logger: Logger = .current) async throws -> StartSourceNetworkRecoveryResponse {
         try await self.client.execute(
             operation: "StartSourceNetworkRecovery", 
             path: "/StartSourceNetworkRecovery", 
@@ -1969,7 +1969,7 @@ public struct Drs: AWSService {
         deployAsNew: Bool? = nil,
         sourceNetworks: [StartSourceNetworkRecoveryRequestNetworkEntry],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSourceNetworkRecoveryResponse {
         let input = StartSourceNetworkRecoveryRequest(
             deployAsNew: deployAsNew, 
@@ -1982,7 +1982,7 @@ public struct Drs: AWSService {
     /// Starts replication for a Source Network. This action would make the Source Network protected.
     @Sendable
     @inlinable
-    public func startSourceNetworkReplication(_ input: StartSourceNetworkReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSourceNetworkReplicationResponse {
+    public func startSourceNetworkReplication(_ input: StartSourceNetworkReplicationRequest, logger: Logger = .current) async throws -> StartSourceNetworkReplicationResponse {
         try await self.client.execute(
             operation: "StartSourceNetworkReplication", 
             path: "/StartSourceNetworkReplication", 
@@ -2000,7 +2000,7 @@ public struct Drs: AWSService {
     @inlinable
     public func startSourceNetworkReplication(
         sourceNetworkID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSourceNetworkReplicationResponse {
         let input = StartSourceNetworkReplicationRequest(
             sourceNetworkID: sourceNetworkID
@@ -2011,7 +2011,7 @@ public struct Drs: AWSService {
     /// Stops the failback process for a specified Recovery Instance. This changes the Failback State of the Recovery Instance back to FAILBACK_NOT_STARTED.
     @Sendable
     @inlinable
-    public func stopFailback(_ input: StopFailbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopFailback(_ input: StopFailbackRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopFailback", 
             path: "/StopFailback", 
@@ -2029,7 +2029,7 @@ public struct Drs: AWSService {
     @inlinable
     public func stopFailback(
         recoveryInstanceID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopFailbackRequest(
             recoveryInstanceID: recoveryInstanceID
@@ -2040,7 +2040,7 @@ public struct Drs: AWSService {
     /// Stops replication for a Source Server. This action would make the Source Server unprotected, delete its existing snapshots and stop billing for it.
     @Sendable
     @inlinable
-    public func stopReplication(_ input: StopReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopReplicationResponse {
+    public func stopReplication(_ input: StopReplicationRequest, logger: Logger = .current) async throws -> StopReplicationResponse {
         try await self.client.execute(
             operation: "StopReplication", 
             path: "/StopReplication", 
@@ -2058,7 +2058,7 @@ public struct Drs: AWSService {
     @inlinable
     public func stopReplication(
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopReplicationResponse {
         let input = StopReplicationRequest(
             sourceServerID: sourceServerID
@@ -2069,7 +2069,7 @@ public struct Drs: AWSService {
     /// Stops replication for a Source Network. This action would make the Source Network unprotected.
     @Sendable
     @inlinable
-    public func stopSourceNetworkReplication(_ input: StopSourceNetworkReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopSourceNetworkReplicationResponse {
+    public func stopSourceNetworkReplication(_ input: StopSourceNetworkReplicationRequest, logger: Logger = .current) async throws -> StopSourceNetworkReplicationResponse {
         try await self.client.execute(
             operation: "StopSourceNetworkReplication", 
             path: "/StopSourceNetworkReplication", 
@@ -2087,7 +2087,7 @@ public struct Drs: AWSService {
     @inlinable
     public func stopSourceNetworkReplication(
         sourceNetworkID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopSourceNetworkReplicationResponse {
         let input = StopSourceNetworkReplicationRequest(
             sourceNetworkID: sourceNetworkID
@@ -2098,7 +2098,7 @@ public struct Drs: AWSService {
     /// Adds or overwrites only the specified tags for the specified Elastic Disaster Recovery resource or resources. When you specify an existing tag key, the value is overwritten with the new value. Each resource can have a maximum of 50 tags. Each tag consists of a key and optional value.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -2118,7 +2118,7 @@ public struct Drs: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2130,7 +2130,7 @@ public struct Drs: AWSService {
     /// Initiates a Job for terminating the EC2 resources associated with the specified Recovery Instances, and then will delete the Recovery Instances from the Elastic Disaster Recovery service.
     @Sendable
     @inlinable
-    public func terminateRecoveryInstances(_ input: TerminateRecoveryInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateRecoveryInstancesResponse {
+    public func terminateRecoveryInstances(_ input: TerminateRecoveryInstancesRequest, logger: Logger = .current) async throws -> TerminateRecoveryInstancesResponse {
         try await self.client.execute(
             operation: "TerminateRecoveryInstances", 
             path: "/TerminateRecoveryInstances", 
@@ -2148,7 +2148,7 @@ public struct Drs: AWSService {
     @inlinable
     public func terminateRecoveryInstances(
         recoveryInstanceIDs: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateRecoveryInstancesResponse {
         let input = TerminateRecoveryInstancesRequest(
             recoveryInstanceIDs: recoveryInstanceIDs
@@ -2159,7 +2159,7 @@ public struct Drs: AWSService {
     /// Deletes the specified set of tags from the specified set of Elastic Disaster Recovery resources.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -2179,7 +2179,7 @@ public struct Drs: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2191,7 +2191,7 @@ public struct Drs: AWSService {
     /// Allows you to update the failback replication configuration of a Recovery Instance by ID.
     @Sendable
     @inlinable
-    public func updateFailbackReplicationConfiguration(_ input: UpdateFailbackReplicationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateFailbackReplicationConfiguration(_ input: UpdateFailbackReplicationConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateFailbackReplicationConfiguration", 
             path: "/UpdateFailbackReplicationConfiguration", 
@@ -2217,7 +2217,7 @@ public struct Drs: AWSService {
         name: String? = nil,
         recoveryInstanceID: String,
         usePrivateIP: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateFailbackReplicationConfigurationRequest(
             bandwidthThrottling: bandwidthThrottling, 
@@ -2232,7 +2232,7 @@ public struct Drs: AWSService {
     /// Updates a LaunchConfiguration by Source Server ID.
     @Sendable
     @inlinable
-    public func updateLaunchConfiguration(_ input: UpdateLaunchConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LaunchConfiguration {
+    public func updateLaunchConfiguration(_ input: UpdateLaunchConfigurationRequest, logger: Logger = .current) async throws -> LaunchConfiguration {
         try await self.client.execute(
             operation: "UpdateLaunchConfiguration", 
             path: "/UpdateLaunchConfiguration", 
@@ -2268,7 +2268,7 @@ public struct Drs: AWSService {
         recoveryMode: RecoveryMode? = nil,
         sourceServerID: String,
         targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LaunchConfiguration {
         let input = UpdateLaunchConfigurationRequest(
             copyPrivateIp: copyPrivateIp, 
@@ -2288,7 +2288,7 @@ public struct Drs: AWSService {
     /// Updates an existing Launch Configuration Template by ID.
     @Sendable
     @inlinable
-    public func updateLaunchConfigurationTemplate(_ input: UpdateLaunchConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLaunchConfigurationTemplateResponse {
+    public func updateLaunchConfigurationTemplate(_ input: UpdateLaunchConfigurationTemplateRequest, logger: Logger = .current) async throws -> UpdateLaunchConfigurationTemplateResponse {
         try await self.client.execute(
             operation: "UpdateLaunchConfigurationTemplate", 
             path: "/UpdateLaunchConfigurationTemplate", 
@@ -2324,7 +2324,7 @@ public struct Drs: AWSService {
         postLaunchEnabled: Bool? = nil,
         recoveryMode: RecoveryMode? = nil,
         targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLaunchConfigurationTemplateResponse {
         let input = UpdateLaunchConfigurationTemplateRequest(
             copyPrivateIp: copyPrivateIp, 
@@ -2344,7 +2344,7 @@ public struct Drs: AWSService {
     /// Updates a Recovery Plan's name or description.
     @Sendable
     @inlinable
-    public func updateRecoveryPlan(_ input: UpdateRecoveryPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecoveryPlanResponse {
+    public func updateRecoveryPlan(_ input: UpdateRecoveryPlanRequest, logger: Logger = .current) async throws -> UpdateRecoveryPlanResponse {
         try await self.client.execute(
             operation: "UpdateRecoveryPlan", 
             path: "/UpdateRecoveryPlan", 
@@ -2366,7 +2366,7 @@ public struct Drs: AWSService {
         description: String? = nil,
         name: String? = nil,
         recoveryPlanArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecoveryPlanResponse {
         let input = UpdateRecoveryPlanRequest(
             description: description, 
@@ -2379,7 +2379,7 @@ public struct Drs: AWSService {
     /// Updates an execution step. Supports two actions: (1) skip a step that is in NOT_STARTED or FAILED status; (2) update the wait duration of a WAIT type step that is in NOT_STARTED status.
     @Sendable
     @inlinable
-    public func updateRecoveryPlanExecutionStep(_ input: UpdateRecoveryPlanExecutionStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecoveryPlanExecutionStepResponse {
+    public func updateRecoveryPlanExecutionStep(_ input: UpdateRecoveryPlanExecutionStepRequest, logger: Logger = .current) async throws -> UpdateRecoveryPlanExecutionStepResponse {
         try await self.client.execute(
             operation: "UpdateRecoveryPlanExecutionStep", 
             path: "/UpdateRecoveryPlanExecutionStep", 
@@ -2403,7 +2403,7 @@ public struct Drs: AWSService {
         servers: [RecoveryPlanServer]? = nil,
         status: RecoveryPlanExecutionStepStatus? = nil,
         waitDurationMinutes: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecoveryPlanExecutionStepResponse {
         let input = UpdateRecoveryPlanExecutionStepRequest(
             recoveryPlanExecutionStepArn: recoveryPlanExecutionStepArn, 
@@ -2417,7 +2417,7 @@ public struct Drs: AWSService {
     /// Updates a Recovery Plan step's name or configuration. Step type is immutable.
     @Sendable
     @inlinable
-    public func updateRecoveryPlanStep(_ input: UpdateRecoveryPlanStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecoveryPlanStepResponse {
+    public func updateRecoveryPlanStep(_ input: UpdateRecoveryPlanStepRequest, logger: Logger = .current) async throws -> UpdateRecoveryPlanStepResponse {
         try await self.client.execute(
             operation: "UpdateRecoveryPlanStep", 
             path: "/UpdateRecoveryPlanStep", 
@@ -2439,7 +2439,7 @@ public struct Drs: AWSService {
         configuration: RecoveryPlanStepConfiguration? = nil,
         recoveryPlanStepArn: String,
         stepName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecoveryPlanStepResponse {
         let input = UpdateRecoveryPlanStepRequest(
             configuration: configuration, 
@@ -2452,7 +2452,7 @@ public struct Drs: AWSService {
     /// Allows you to update a ReplicationConfiguration by Source Server ID.
     @Sendable
     @inlinable
-    public func updateReplicationConfiguration(_ input: UpdateReplicationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicationConfiguration {
+    public func updateReplicationConfiguration(_ input: UpdateReplicationConfigurationRequest, logger: Logger = .current) async throws -> ReplicationConfiguration {
         try await self.client.execute(
             operation: "UpdateReplicationConfiguration", 
             path: "/UpdateReplicationConfiguration", 
@@ -2504,7 +2504,7 @@ public struct Drs: AWSService {
         stagingAreaSubnetId: String? = nil,
         stagingAreaTags: [String: String]? = nil,
         useDedicatedReplicationServer: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicationConfiguration {
         let input = UpdateReplicationConfigurationRequest(
             associateDefaultSecurityGroup: associateDefaultSecurityGroup, 
@@ -2532,7 +2532,7 @@ public struct Drs: AWSService {
     /// Updates a ReplicationConfigurationTemplate by ID.
     @Sendable
     @inlinable
-    public func updateReplicationConfigurationTemplate(_ input: UpdateReplicationConfigurationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReplicationConfigurationTemplate {
+    public func updateReplicationConfigurationTemplate(_ input: UpdateReplicationConfigurationTemplateRequest, logger: Logger = .current) async throws -> ReplicationConfigurationTemplate {
         try await self.client.execute(
             operation: "UpdateReplicationConfigurationTemplate", 
             path: "/UpdateReplicationConfigurationTemplate", 
@@ -2582,7 +2582,7 @@ public struct Drs: AWSService {
         stagingAreaSubnetId: String? = nil,
         stagingAreaTags: [String: String]? = nil,
         useDedicatedReplicationServer: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReplicationConfigurationTemplate {
         let input = UpdateReplicationConfigurationTemplateRequest(
             arn: arn, 
@@ -2628,7 +2628,7 @@ extension Drs {
     @inlinable
     public func describeJobLogItemsPaginator(
         _ input: DescribeJobLogItemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeJobLogItemsRequest, DescribeJobLogItemsResponse> {
         return .init(
             input: input,
@@ -2648,7 +2648,7 @@ extension Drs {
     public func describeJobLogItemsPaginator(
         jobID: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeJobLogItemsRequest, DescribeJobLogItemsResponse> {
         let input = DescribeJobLogItemsRequest(
             jobID: jobID, 
@@ -2665,7 +2665,7 @@ extension Drs {
     @inlinable
     public func describeJobsPaginator(
         _ input: DescribeJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeJobsRequest, DescribeJobsResponse> {
         return .init(
             input: input,
@@ -2685,7 +2685,7 @@ extension Drs {
     public func describeJobsPaginator(
         filters: DescribeJobsRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeJobsRequest, DescribeJobsResponse> {
         let input = DescribeJobsRequest(
             filters: filters, 
@@ -2702,7 +2702,7 @@ extension Drs {
     @inlinable
     public func describeLaunchConfigurationTemplatesPaginator(
         _ input: DescribeLaunchConfigurationTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeLaunchConfigurationTemplatesRequest, DescribeLaunchConfigurationTemplatesResponse> {
         return .init(
             input: input,
@@ -2722,7 +2722,7 @@ extension Drs {
     public func describeLaunchConfigurationTemplatesPaginator(
         launchConfigurationTemplateIDs: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeLaunchConfigurationTemplatesRequest, DescribeLaunchConfigurationTemplatesResponse> {
         let input = DescribeLaunchConfigurationTemplatesRequest(
             launchConfigurationTemplateIDs: launchConfigurationTemplateIDs, 
@@ -2739,7 +2739,7 @@ extension Drs {
     @inlinable
     public func describeRecoveryInstancesPaginator(
         _ input: DescribeRecoveryInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRecoveryInstancesRequest, DescribeRecoveryInstancesResponse> {
         return .init(
             input: input,
@@ -2759,7 +2759,7 @@ extension Drs {
     public func describeRecoveryInstancesPaginator(
         filters: DescribeRecoveryInstancesRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRecoveryInstancesRequest, DescribeRecoveryInstancesResponse> {
         let input = DescribeRecoveryInstancesRequest(
             filters: filters, 
@@ -2776,7 +2776,7 @@ extension Drs {
     @inlinable
     public func describeRecoverySnapshotsPaginator(
         _ input: DescribeRecoverySnapshotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRecoverySnapshotsRequest, DescribeRecoverySnapshotsResponse> {
         return .init(
             input: input,
@@ -2800,7 +2800,7 @@ extension Drs {
         maxResults: Int? = nil,
         order: RecoverySnapshotsOrder? = nil,
         sourceServerID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRecoverySnapshotsRequest, DescribeRecoverySnapshotsResponse> {
         let input = DescribeRecoverySnapshotsRequest(
             filters: filters, 
@@ -2819,7 +2819,7 @@ extension Drs {
     @inlinable
     public func describeReplicationConfigurationTemplatesPaginator(
         _ input: DescribeReplicationConfigurationTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReplicationConfigurationTemplatesRequest, DescribeReplicationConfigurationTemplatesResponse> {
         return .init(
             input: input,
@@ -2839,7 +2839,7 @@ extension Drs {
     public func describeReplicationConfigurationTemplatesPaginator(
         maxResults: Int? = nil,
         replicationConfigurationTemplateIDs: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReplicationConfigurationTemplatesRequest, DescribeReplicationConfigurationTemplatesResponse> {
         let input = DescribeReplicationConfigurationTemplatesRequest(
             maxResults: maxResults, 
@@ -2856,7 +2856,7 @@ extension Drs {
     @inlinable
     public func describeSourceNetworksPaginator(
         _ input: DescribeSourceNetworksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSourceNetworksRequest, DescribeSourceNetworksResponse> {
         return .init(
             input: input,
@@ -2876,7 +2876,7 @@ extension Drs {
     public func describeSourceNetworksPaginator(
         filters: DescribeSourceNetworksRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSourceNetworksRequest, DescribeSourceNetworksResponse> {
         let input = DescribeSourceNetworksRequest(
             filters: filters, 
@@ -2893,7 +2893,7 @@ extension Drs {
     @inlinable
     public func describeSourceServersPaginator(
         _ input: DescribeSourceServersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSourceServersRequest, DescribeSourceServersResponse> {
         return .init(
             input: input,
@@ -2913,7 +2913,7 @@ extension Drs {
     public func describeSourceServersPaginator(
         filters: DescribeSourceServersRequestFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSourceServersRequest, DescribeSourceServersResponse> {
         let input = DescribeSourceServersRequest(
             filters: filters, 
@@ -2930,7 +2930,7 @@ extension Drs {
     @inlinable
     public func listExtensibleSourceServersPaginator(
         _ input: ListExtensibleSourceServersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExtensibleSourceServersRequest, ListExtensibleSourceServersResponse> {
         return .init(
             input: input,
@@ -2950,7 +2950,7 @@ extension Drs {
     public func listExtensibleSourceServersPaginator(
         maxResults: Int? = nil,
         stagingAccountID: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExtensibleSourceServersRequest, ListExtensibleSourceServersResponse> {
         let input = ListExtensibleSourceServersRequest(
             maxResults: maxResults, 
@@ -2967,7 +2967,7 @@ extension Drs {
     @inlinable
     public func listLaunchActionsPaginator(
         _ input: ListLaunchActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLaunchActionsRequest, ListLaunchActionsResponse> {
         return .init(
             input: input,
@@ -2989,7 +2989,7 @@ extension Drs {
         filters: LaunchActionsRequestFilters? = nil,
         maxResults: Int? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLaunchActionsRequest, ListLaunchActionsResponse> {
         let input = ListLaunchActionsRequest(
             filters: filters, 
@@ -3007,7 +3007,7 @@ extension Drs {
     @inlinable
     public func listRecoveryPlanExecutionStepsPaginator(
         _ input: ListRecoveryPlanExecutionStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecoveryPlanExecutionStepsRequest, ListRecoveryPlanExecutionStepsResponse> {
         return .init(
             input: input,
@@ -3029,7 +3029,7 @@ extension Drs {
         filter: ListRecoveryPlanExecutionStepsFilter? = nil,
         maxResults: Int? = nil,
         recoveryPlanExecutionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecoveryPlanExecutionStepsRequest, ListRecoveryPlanExecutionStepsResponse> {
         let input = ListRecoveryPlanExecutionStepsRequest(
             filter: filter, 
@@ -3047,7 +3047,7 @@ extension Drs {
     @inlinable
     public func listRecoveryPlanExecutionsPaginator(
         _ input: ListRecoveryPlanExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecoveryPlanExecutionsRequest, ListRecoveryPlanExecutionsResponse> {
         return .init(
             input: input,
@@ -3069,7 +3069,7 @@ extension Drs {
         maxResults: Int? = nil,
         recoveryPlanArn: String? = nil,
         status: RecoveryPlanExecutionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecoveryPlanExecutionsRequest, ListRecoveryPlanExecutionsResponse> {
         let input = ListRecoveryPlanExecutionsRequest(
             maxResults: maxResults, 
@@ -3087,7 +3087,7 @@ extension Drs {
     @inlinable
     public func listRecoveryPlanStepsPaginator(
         _ input: ListRecoveryPlanStepsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecoveryPlanStepsRequest, ListRecoveryPlanStepsResponse> {
         return .init(
             input: input,
@@ -3107,7 +3107,7 @@ extension Drs {
     public func listRecoveryPlanStepsPaginator(
         maxResults: Int? = nil,
         recoveryPlanArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecoveryPlanStepsRequest, ListRecoveryPlanStepsResponse> {
         let input = ListRecoveryPlanStepsRequest(
             maxResults: maxResults, 
@@ -3124,7 +3124,7 @@ extension Drs {
     @inlinable
     public func listRecoveryPlansPaginator(
         _ input: ListRecoveryPlansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecoveryPlansRequest, ListRecoveryPlansResponse> {
         return .init(
             input: input,
@@ -3142,7 +3142,7 @@ extension Drs {
     @inlinable
     public func listRecoveryPlansPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecoveryPlansRequest, ListRecoveryPlansResponse> {
         let input = ListRecoveryPlansRequest(
             maxResults: maxResults
@@ -3158,7 +3158,7 @@ extension Drs {
     @inlinable
     public func listStagingAccountsPaginator(
         _ input: ListStagingAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStagingAccountsRequest, ListStagingAccountsResponse> {
         return .init(
             input: input,
@@ -3176,7 +3176,7 @@ extension Drs {
     @inlinable
     public func listStagingAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStagingAccountsRequest, ListStagingAccountsResponse> {
         let input = ListStagingAccountsRequest(
             maxResults: maxResults

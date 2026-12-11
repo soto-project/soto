@@ -131,7 +131,7 @@ public struct XRay: AWSService {
     ///  You cannot find traces through this API if Transaction Search is enabled since trace is not indexed in X-Ray.  Retrieves a list of traces specified by ID. Each trace is a collection of segment documents that originates from a single request. Use GetTraceSummaries to get a list of trace IDs.
     @Sendable
     @inlinable
-    public func batchGetTraces(_ input: BatchGetTracesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetTracesResult {
+    public func batchGetTraces(_ input: BatchGetTracesRequest, logger: Logger = .current) async throws -> BatchGetTracesResult {
         try await self.client.execute(
             operation: "BatchGetTraces", 
             path: "/Traces", 
@@ -151,7 +151,7 @@ public struct XRay: AWSService {
     public func batchGetTraces(
         nextToken: String? = nil,
         traceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetTracesResult {
         let input = BatchGetTracesRequest(
             nextToken: nextToken, 
@@ -163,7 +163,7 @@ public struct XRay: AWSService {
     /// Cancels an ongoing trace retrieval job initiated by StartTraceRetrieval using the provided RetrievalToken. A successful cancellation will return an HTTP 200 response.
     @Sendable
     @inlinable
-    public func cancelTraceRetrieval(_ input: CancelTraceRetrievalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelTraceRetrievalResult {
+    public func cancelTraceRetrieval(_ input: CancelTraceRetrievalRequest, logger: Logger = .current) async throws -> CancelTraceRetrievalResult {
         try await self.client.execute(
             operation: "CancelTraceRetrieval", 
             path: "/CancelTraceRetrieval", 
@@ -181,7 +181,7 @@ public struct XRay: AWSService {
     @inlinable
     public func cancelTraceRetrieval(
         retrievalToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelTraceRetrievalResult {
         let input = CancelTraceRetrievalRequest(
             retrievalToken: retrievalToken
@@ -192,7 +192,7 @@ public struct XRay: AWSService {
     /// Creates a group resource with a name and a filter expression.
     @Sendable
     @inlinable
-    public func createGroup(_ input: CreateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupResult {
+    public func createGroup(_ input: CreateGroupRequest, logger: Logger = .current) async throws -> CreateGroupResult {
         try await self.client.execute(
             operation: "CreateGroup", 
             path: "/CreateGroup", 
@@ -216,7 +216,7 @@ public struct XRay: AWSService {
         groupName: String,
         insightsConfiguration: InsightsConfiguration? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupResult {
         let input = CreateGroupRequest(
             filterExpression: filterExpression, 
@@ -230,7 +230,7 @@ public struct XRay: AWSService {
     /// Creates a rule to control sampling behavior for instrumented applications. Services retrieve rules with GetSamplingRules, and evaluate each rule in ascending order of priority for each request. If a rule matches, the service records a trace, borrowing it from the reservoir size. After 10 seconds, the service reports back to X-Ray with GetSamplingTargets to get updated versions of each in-use rule. The updated rule contains a trace quota that the service can use instead of borrowing from the reservoir.
     @Sendable
     @inlinable
-    public func createSamplingRule(_ input: CreateSamplingRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSamplingRuleResult {
+    public func createSamplingRule(_ input: CreateSamplingRuleRequest, logger: Logger = .current) async throws -> CreateSamplingRuleResult {
         try await self.client.execute(
             operation: "CreateSamplingRule", 
             path: "/CreateSamplingRule", 
@@ -250,7 +250,7 @@ public struct XRay: AWSService {
     public func createSamplingRule(
         samplingRule: SamplingRule,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSamplingRuleResult {
         let input = CreateSamplingRuleRequest(
             samplingRule: samplingRule, 
@@ -262,7 +262,7 @@ public struct XRay: AWSService {
     /// Deletes a group resource.
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupResult {
+    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = .current) async throws -> DeleteGroupResult {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/DeleteGroup", 
@@ -282,7 +282,7 @@ public struct XRay: AWSService {
     public func deleteGroup(
         groupARN: String? = nil,
         groupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupResult {
         let input = DeleteGroupRequest(
             groupARN: groupARN, 
@@ -294,7 +294,7 @@ public struct XRay: AWSService {
     /// Deletes a resource policy from the target Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResult {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResult {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/DeleteResourcePolicy", 
@@ -314,7 +314,7 @@ public struct XRay: AWSService {
     public func deleteResourcePolicy(
         policyName: String,
         policyRevisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResult {
         let input = DeleteResourcePolicyRequest(
             policyName: policyName, 
@@ -326,7 +326,7 @@ public struct XRay: AWSService {
     /// Deletes a sampling rule.
     @Sendable
     @inlinable
-    public func deleteSamplingRule(_ input: DeleteSamplingRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSamplingRuleResult {
+    public func deleteSamplingRule(_ input: DeleteSamplingRuleRequest, logger: Logger = .current) async throws -> DeleteSamplingRuleResult {
         try await self.client.execute(
             operation: "DeleteSamplingRule", 
             path: "/DeleteSamplingRule", 
@@ -346,7 +346,7 @@ public struct XRay: AWSService {
     public func deleteSamplingRule(
         ruleARN: String? = nil,
         ruleName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSamplingRuleResult {
         let input = DeleteSamplingRuleRequest(
             ruleARN: ruleARN, 
@@ -358,7 +358,7 @@ public struct XRay: AWSService {
     /// Retrieves the current encryption configuration for X-Ray data.
     @Sendable
     @inlinable
-    public func getEncryptionConfig(logger: Logger = AWSClient.loggingDisabled) async throws -> GetEncryptionConfigResult {
+    public func getEncryptionConfig(logger: Logger = .current) async throws -> GetEncryptionConfigResult {
         try await self.client.execute(
             operation: "GetEncryptionConfig", 
             path: "/EncryptionConfig", 
@@ -371,7 +371,7 @@ public struct XRay: AWSService {
     /// Retrieves group resource details.
     @Sendable
     @inlinable
-    public func getGroup(_ input: GetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupResult {
+    public func getGroup(_ input: GetGroupRequest, logger: Logger = .current) async throws -> GetGroupResult {
         try await self.client.execute(
             operation: "GetGroup", 
             path: "/GetGroup", 
@@ -391,7 +391,7 @@ public struct XRay: AWSService {
     public func getGroup(
         groupARN: String? = nil,
         groupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupResult {
         let input = GetGroupRequest(
             groupARN: groupARN, 
@@ -403,7 +403,7 @@ public struct XRay: AWSService {
     /// Retrieves all active group details.
     @Sendable
     @inlinable
-    public func getGroups(_ input: GetGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupsResult {
+    public func getGroups(_ input: GetGroupsRequest, logger: Logger = .current) async throws -> GetGroupsResult {
         try await self.client.execute(
             operation: "GetGroups", 
             path: "/Groups", 
@@ -421,7 +421,7 @@ public struct XRay: AWSService {
     @inlinable
     public func getGroups(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupsResult {
         let input = GetGroupsRequest(
             nextToken: nextToken
@@ -432,7 +432,7 @@ public struct XRay: AWSService {
     /// Retrieves all indexing rules. Indexing rules are used to determine the server-side sampling rate for spans ingested through the CloudWatchLogs destination and indexed by X-Ray. For more information, see Transaction Search.
     @Sendable
     @inlinable
-    public func getIndexingRules(_ input: GetIndexingRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIndexingRulesResult {
+    public func getIndexingRules(_ input: GetIndexingRulesRequest, logger: Logger = .current) async throws -> GetIndexingRulesResult {
         try await self.client.execute(
             operation: "GetIndexingRules", 
             path: "/GetIndexingRules", 
@@ -450,7 +450,7 @@ public struct XRay: AWSService {
     @inlinable
     public func getIndexingRules(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIndexingRulesResult {
         let input = GetIndexingRulesRequest(
             nextToken: nextToken
@@ -461,7 +461,7 @@ public struct XRay: AWSService {
     /// Retrieves the summary information of an insight. This includes impact to clients and root cause services, the top anomalous services, the category, the state of the insight, and the start and end time of the insight.
     @Sendable
     @inlinable
-    public func getInsight(_ input: GetInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightResult {
+    public func getInsight(_ input: GetInsightRequest, logger: Logger = .current) async throws -> GetInsightResult {
         try await self.client.execute(
             operation: "GetInsight", 
             path: "/Insight", 
@@ -479,7 +479,7 @@ public struct XRay: AWSService {
     @inlinable
     public func getInsight(
         insightId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInsightResult {
         let input = GetInsightRequest(
             insightId: insightId
@@ -490,7 +490,7 @@ public struct XRay: AWSService {
     /// X-Ray reevaluates insights periodically until they're resolved, and records each intermediate state as an event. You can review an insight's events in the Impact Timeline on the Inspect page in the X-Ray console.
     @Sendable
     @inlinable
-    public func getInsightEvents(_ input: GetInsightEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightEventsResult {
+    public func getInsightEvents(_ input: GetInsightEventsRequest, logger: Logger = .current) async throws -> GetInsightEventsResult {
         try await self.client.execute(
             operation: "GetInsightEvents", 
             path: "/InsightEvents", 
@@ -512,7 +512,7 @@ public struct XRay: AWSService {
         insightId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInsightEventsResult {
         let input = GetInsightEventsRequest(
             insightId: insightId, 
@@ -525,7 +525,7 @@ public struct XRay: AWSService {
     /// Retrieves a service graph structure filtered by the specified insight. The service graph is limited to only structural information. For a complete service graph, use this API with the GetServiceGraph API.
     @Sendable
     @inlinable
-    public func getInsightImpactGraph(_ input: GetInsightImpactGraphRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightImpactGraphResult {
+    public func getInsightImpactGraph(_ input: GetInsightImpactGraphRequest, logger: Logger = .current) async throws -> GetInsightImpactGraphResult {
         try await self.client.execute(
             operation: "GetInsightImpactGraph", 
             path: "/InsightImpactGraph", 
@@ -549,7 +549,7 @@ public struct XRay: AWSService {
         insightId: String,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInsightImpactGraphResult {
         let input = GetInsightImpactGraphRequest(
             endTime: endTime, 
@@ -563,7 +563,7 @@ public struct XRay: AWSService {
     /// Retrieves the summaries of all insights in the specified group matching the provided filter values.
     @Sendable
     @inlinable
-    public func getInsightSummaries(_ input: GetInsightSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightSummariesResult {
+    public func getInsightSummaries(_ input: GetInsightSummariesRequest, logger: Logger = .current) async throws -> GetInsightSummariesResult {
         try await self.client.execute(
             operation: "GetInsightSummaries", 
             path: "/InsightSummaries", 
@@ -593,7 +593,7 @@ public struct XRay: AWSService {
         nextToken: String? = nil,
         startTime: Date,
         states: [InsightState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInsightSummariesResult {
         let input = GetInsightSummariesRequest(
             endTime: endTime, 
@@ -611,7 +611,7 @@ public struct XRay: AWSService {
     ///  The trace graph describes services that process incoming requests and any downstream services they call, which may include Amazon Web Services resources, external APIs, or databases. The response is empty until the RetrievalStatus is COMPLETE. Retry the request after the status changes from RUNNING or SCHEDULED to COMPLETE to access the full service graph.  When CloudWatch log is the destination, this API can support cross-account observability and service graph retrieval across linked accounts. For retrieving graphs from X-Ray directly as opposed to the Transaction-Search Log group, see GetTraceGraph.
     @Sendable
     @inlinable
-    public func getRetrievedTracesGraph(_ input: GetRetrievedTracesGraphRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRetrievedTracesGraphResult {
+    public func getRetrievedTracesGraph(_ input: GetRetrievedTracesGraphRequest, logger: Logger = .current) async throws -> GetRetrievedTracesGraphResult {
         try await self.client.execute(
             operation: "GetRetrievedTracesGraph", 
             path: "/GetRetrievedTracesGraph", 
@@ -632,7 +632,7 @@ public struct XRay: AWSService {
     public func getRetrievedTracesGraph(
         nextToken: String? = nil,
         retrievalToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRetrievedTracesGraphResult {
         let input = GetRetrievedTracesGraphRequest(
             nextToken: nextToken, 
@@ -644,7 +644,7 @@ public struct XRay: AWSService {
     /// Retrieves all sampling rules.
     @Sendable
     @inlinable
-    public func getSamplingRules(_ input: GetSamplingRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSamplingRulesResult {
+    public func getSamplingRules(_ input: GetSamplingRulesRequest, logger: Logger = .current) async throws -> GetSamplingRulesResult {
         try await self.client.execute(
             operation: "GetSamplingRules", 
             path: "/GetSamplingRules", 
@@ -662,7 +662,7 @@ public struct XRay: AWSService {
     @inlinable
     public func getSamplingRules(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSamplingRulesResult {
         let input = GetSamplingRulesRequest(
             nextToken: nextToken
@@ -673,7 +673,7 @@ public struct XRay: AWSService {
     /// Retrieves information about recent sampling results for all sampling rules.
     @Sendable
     @inlinable
-    public func getSamplingStatisticSummaries(_ input: GetSamplingStatisticSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSamplingStatisticSummariesResult {
+    public func getSamplingStatisticSummaries(_ input: GetSamplingStatisticSummariesRequest, logger: Logger = .current) async throws -> GetSamplingStatisticSummariesResult {
         try await self.client.execute(
             operation: "GetSamplingStatisticSummaries", 
             path: "/SamplingStatisticSummaries", 
@@ -691,7 +691,7 @@ public struct XRay: AWSService {
     @inlinable
     public func getSamplingStatisticSummaries(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSamplingStatisticSummariesResult {
         let input = GetSamplingStatisticSummariesRequest(
             nextToken: nextToken
@@ -702,7 +702,7 @@ public struct XRay: AWSService {
     /// Requests a sampling quota for rules that the service is using to sample requests.
     @Sendable
     @inlinable
-    public func getSamplingTargets(_ input: GetSamplingTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSamplingTargetsResult {
+    public func getSamplingTargets(_ input: GetSamplingTargetsRequest, logger: Logger = .current) async throws -> GetSamplingTargetsResult {
         try await self.client.execute(
             operation: "GetSamplingTargets", 
             path: "/SamplingTargets", 
@@ -722,7 +722,7 @@ public struct XRay: AWSService {
     public func getSamplingTargets(
         samplingBoostStatisticsDocuments: [SamplingBoostStatisticsDocument]? = nil,
         samplingStatisticsDocuments: [SamplingStatisticsDocument],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSamplingTargetsResult {
         let input = GetSamplingTargetsRequest(
             samplingBoostStatisticsDocuments: samplingBoostStatisticsDocuments, 
@@ -734,7 +734,7 @@ public struct XRay: AWSService {
     /// Retrieves a document that describes services that process incoming requests, and downstream services that they call as a result. Root services process incoming requests and make calls to downstream services. Root services are applications that use the Amazon Web Services X-Ray SDK. Downstream services can be other applications, Amazon Web Services resources, HTTP web APIs, or SQL databases.
     @Sendable
     @inlinable
-    public func getServiceGraph(_ input: GetServiceGraphRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceGraphResult {
+    public func getServiceGraph(_ input: GetServiceGraphRequest, logger: Logger = .current) async throws -> GetServiceGraphResult {
         try await self.client.execute(
             operation: "GetServiceGraph", 
             path: "/ServiceGraph", 
@@ -760,7 +760,7 @@ public struct XRay: AWSService {
         groupName: String? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceGraphResult {
         let input = GetServiceGraphRequest(
             endTime: endTime, 
@@ -775,7 +775,7 @@ public struct XRay: AWSService {
     /// Get an aggregation of service statistics defined by a specific time range.
     @Sendable
     @inlinable
-    public func getTimeSeriesServiceStatistics(_ input: GetTimeSeriesServiceStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTimeSeriesServiceStatisticsResult {
+    public func getTimeSeriesServiceStatistics(_ input: GetTimeSeriesServiceStatisticsRequest, logger: Logger = .current) async throws -> GetTimeSeriesServiceStatisticsResult {
         try await self.client.execute(
             operation: "GetTimeSeriesServiceStatistics", 
             path: "/TimeSeriesServiceStatistics", 
@@ -807,7 +807,7 @@ public struct XRay: AWSService {
         nextToken: String? = nil,
         period: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTimeSeriesServiceStatisticsResult {
         let input = GetTimeSeriesServiceStatisticsRequest(
             endTime: endTime, 
@@ -825,7 +825,7 @@ public struct XRay: AWSService {
     /// Retrieves a service graph for one or more specific trace IDs.
     @Sendable
     @inlinable
-    public func getTraceGraph(_ input: GetTraceGraphRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTraceGraphResult {
+    public func getTraceGraph(_ input: GetTraceGraphRequest, logger: Logger = .current) async throws -> GetTraceGraphResult {
         try await self.client.execute(
             operation: "GetTraceGraph", 
             path: "/TraceGraph", 
@@ -845,7 +845,7 @@ public struct XRay: AWSService {
     public func getTraceGraph(
         nextToken: String? = nil,
         traceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTraceGraphResult {
         let input = GetTraceGraphRequest(
             nextToken: nextToken, 
@@ -857,7 +857,7 @@ public struct XRay: AWSService {
     ///  Retrieves the current destination of data sent to PutTraceSegments and OpenTelemetry protocol (OTLP) endpoint. The Transaction Search feature requires a CloudWatchLogs destination. For more information, see Transaction Search and OpenTelemetry.
     @Sendable
     @inlinable
-    public func getTraceSegmentDestination(logger: Logger = AWSClient.loggingDisabled) async throws -> GetTraceSegmentDestinationResult {
+    public func getTraceSegmentDestination(logger: Logger = .current) async throws -> GetTraceSegmentDestinationResult {
         try await self.client.execute(
             operation: "GetTraceSegmentDestination", 
             path: "/GetTraceSegmentDestination", 
@@ -870,7 +870,7 @@ public struct XRay: AWSService {
     /// Retrieves IDs and annotations for traces available for a specified time frame using an optional filter. To get the full traces, pass the trace IDs to BatchGetTraces. A filter expression can target traced requests that hit specific service nodes or edges, have errors, or come from a known user. For example, the following filter expression targets traces that pass through api.example.com:  service("api.example.com")  This filter expression finds traces that have an annotation named account with the value 12345:  annotation.account = "12345"  For a full list of indexed fields and keywords that you can use in filter expressions, see Use filter expressions in the Amazon Web Services X-Ray Developer Guide.
     @Sendable
     @inlinable
-    public func getTraceSummaries(_ input: GetTraceSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTraceSummariesResult {
+    public func getTraceSummaries(_ input: GetTraceSummariesRequest, logger: Logger = .current) async throws -> GetTraceSummariesResult {
         try await self.client.execute(
             operation: "GetTraceSummaries", 
             path: "/TraceSummaries", 
@@ -900,7 +900,7 @@ public struct XRay: AWSService {
         samplingStrategy: SamplingStrategy? = nil,
         startTime: Date,
         timeRangeType: TimeRangeType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTraceSummariesResult {
         let input = GetTraceSummariesRequest(
             endTime: endTime, 
@@ -917,7 +917,7 @@ public struct XRay: AWSService {
     /// Returns the list of resource policies in the target Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listResourcePolicies(_ input: ListResourcePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcePoliciesResult {
+    public func listResourcePolicies(_ input: ListResourcePoliciesRequest, logger: Logger = .current) async throws -> ListResourcePoliciesResult {
         try await self.client.execute(
             operation: "ListResourcePolicies", 
             path: "/ListResourcePolicies", 
@@ -935,7 +935,7 @@ public struct XRay: AWSService {
     @inlinable
     public func listResourcePolicies(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcePoliciesResult {
         let input = ListResourcePoliciesRequest(
             nextToken: nextToken
@@ -947,7 +947,7 @@ public struct XRay: AWSService {
     ///  This API does not initiate a retrieval process. To start a trace retrieval, use StartTraceRetrieval, which generates the required RetrievalToken.  When the RetrievalStatus is not COMPLETE, the API will return an empty response. Retry the request once the retrieval has completed to access the full list of traces. For cross-account observability, this API can retrieve traces from linked accounts when CloudWatch log is set as the destination across relevant accounts. For more details, see CloudWatch cross-account observability. For retrieving data from X-Ray directly as opposed to the Transaction Search generated log group, see BatchGetTraces.
     @Sendable
     @inlinable
-    public func listRetrievedTraces(_ input: ListRetrievedTracesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRetrievedTracesResult {
+    public func listRetrievedTraces(_ input: ListRetrievedTracesRequest, logger: Logger = .current) async throws -> ListRetrievedTracesResult {
         try await self.client.execute(
             operation: "ListRetrievedTraces", 
             path: "/ListRetrievedTraces", 
@@ -970,7 +970,7 @@ public struct XRay: AWSService {
         nextToken: String? = nil,
         retrievalToken: String,
         traceFormat: TraceFormatType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRetrievedTracesResult {
         let input = ListRetrievedTracesRequest(
             nextToken: nextToken, 
@@ -983,7 +983,7 @@ public struct XRay: AWSService {
     /// Returns a list of tags that are applied to the specified Amazon Web Services X-Ray group or sampling rule.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/ListTagsForResource", 
@@ -1003,7 +1003,7 @@ public struct XRay: AWSService {
     public func listTagsForResource(
         nextToken: String? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             nextToken: nextToken, 
@@ -1015,7 +1015,7 @@ public struct XRay: AWSService {
     /// Updates the encryption configuration for X-Ray data.
     @Sendable
     @inlinable
-    public func putEncryptionConfig(_ input: PutEncryptionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEncryptionConfigResult {
+    public func putEncryptionConfig(_ input: PutEncryptionConfigRequest, logger: Logger = .current) async throws -> PutEncryptionConfigResult {
         try await self.client.execute(
             operation: "PutEncryptionConfig", 
             path: "/PutEncryptionConfig", 
@@ -1035,7 +1035,7 @@ public struct XRay: AWSService {
     public func putEncryptionConfig(
         keyId: String? = nil,
         type: EncryptionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEncryptionConfigResult {
         let input = PutEncryptionConfigRequest(
             keyId: keyId, 
@@ -1047,7 +1047,7 @@ public struct XRay: AWSService {
     ///  Sets the resource policy to grant one or more Amazon Web Services services and accounts permissions to  access X-Ray. Each resource policy will be associated with a specific Amazon Web Services account.  Each Amazon Web Services account can have a maximum of 5 resource policies, and each policy name must be  unique within that account. The maximum size of each resource policy is 5KB.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResult {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResult {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/PutResourcePolicy", 
@@ -1071,7 +1071,7 @@ public struct XRay: AWSService {
         policyDocument: String,
         policyName: String,
         policyRevisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResult {
         let input = PutResourcePolicyRequest(
             bypassPolicyLockoutCheck: bypassPolicyLockoutCheck, 
@@ -1085,7 +1085,7 @@ public struct XRay: AWSService {
     /// Used by the Amazon Web Services X-Ray daemon to upload telemetry.
     @Sendable
     @inlinable
-    public func putTelemetryRecords(_ input: PutTelemetryRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTelemetryRecordsResult {
+    public func putTelemetryRecords(_ input: PutTelemetryRecordsRequest, logger: Logger = .current) async throws -> PutTelemetryRecordsResult {
         try await self.client.execute(
             operation: "PutTelemetryRecords", 
             path: "/TelemetryRecords", 
@@ -1109,7 +1109,7 @@ public struct XRay: AWSService {
         hostname: String? = nil,
         resourceARN: String? = nil,
         telemetryRecords: [TelemetryRecord],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutTelemetryRecordsResult {
         let input = PutTelemetryRecordsRequest(
             ec2InstanceId: ec2InstanceId, 
@@ -1123,7 +1123,7 @@ public struct XRay: AWSService {
     /// Uploads segment documents to Amazon Web Services X-Ray.  A segment document can be a completed segment, an in-progress segment, or an array of subsegments. Segments must include the following fields. For the full segment document schema, see Amazon Web Services X-Ray Segment Documents in the Amazon Web Services X-Ray Developer Guide.  Required segment document fields     name - The name of the service that handled the request.    id - A 64-bit identifier for the segment, unique among segments in the same trace, in 16 hexadecimal digits.    trace_id - A unique identifier that connects all segments and subsegments originating from a single client request.    start_time - Time the segment or subsegment was created, in floating point seconds in epoch time, accurate to milliseconds. For example, 1480615200.010 or 1.480615200010E9.    end_time - Time the segment or subsegment was closed. For example, 1480615200.090 or 1.480615200090E9. Specify either an end_time or in_progress.    in_progress - Set to true instead of specifying an end_time to record that a segment has been started, but is not complete. Send an in-progress segment when your application receives a request that will take a long time to serve, to trace that the request was received. When the response is sent, send the complete segment to overwrite the in-progress segment.   A trace_id consists of three numbers separated by hyphens. For example, 1-58406520-a006649127e371903a2de979. For trace IDs created by an X-Ray SDK, or by Amazon Web Services services  integrated with X-Ray, a trace ID includes:  Trace ID Format    The version number, for instance, 1.   The time of the original request, in Unix epoch time, in 8 hexadecimal digits. For example, 10:00AM December 2nd, 2016 PST in epoch time is 1480615200 seconds, or 58406520 in hexadecimal.   A 96-bit identifier for the trace, globally unique, in 24 hexadecimal digits.    Trace IDs created via OpenTelemetry have a different format based on the  W3C Trace Context specification. A W3C trace ID must be formatted in the X-Ray trace ID format when sending to X-Ray. For example, a W3C trace ID 4efaaf4d1e8720b39541901950019ee5 should be formatted as  1-4efaaf4d-1e8720b39541901950019ee5 when sending to X-Ray. While X-Ray trace IDs include  the original request timestamp in Unix epoch time, this is not required or validated.
     @Sendable
     @inlinable
-    public func putTraceSegments(_ input: PutTraceSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTraceSegmentsResult {
+    public func putTraceSegments(_ input: PutTraceSegmentsRequest, logger: Logger = .current) async throws -> PutTraceSegmentsResult {
         try await self.client.execute(
             operation: "PutTraceSegments", 
             path: "/TraceSegments", 
@@ -1141,7 +1141,7 @@ public struct XRay: AWSService {
     @inlinable
     public func putTraceSegments(
         traceSegmentDocuments: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutTraceSegmentsResult {
         let input = PutTraceSegmentsRequest(
             traceSegmentDocuments: traceSegmentDocuments
@@ -1153,7 +1153,7 @@ public struct XRay: AWSService {
     ///  API returns a RetrievalToken, which can be used with ListRetrievedTraces or GetRetrievedTracesGraph to fetch results. Retrievals will time out after 60 minutes. To execute long time ranges, consider segmenting into multiple retrievals. If you are using CloudWatch cross-account observability, you can use this operation in a monitoring account to retrieve data from a linked source account, as long as both accounts have transaction search enabled. For retrieving data from X-Ray directly as opposed to the Transaction-Search Log group, see BatchGetTraces.
     @Sendable
     @inlinable
-    public func startTraceRetrieval(_ input: StartTraceRetrievalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTraceRetrievalResult {
+    public func startTraceRetrieval(_ input: StartTraceRetrievalRequest, logger: Logger = .current) async throws -> StartTraceRetrievalResult {
         try await self.client.execute(
             operation: "StartTraceRetrieval", 
             path: "/StartTraceRetrieval", 
@@ -1176,7 +1176,7 @@ public struct XRay: AWSService {
         endTime: Date,
         startTime: Date,
         traceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTraceRetrievalResult {
         let input = StartTraceRetrievalRequest(
             endTime: endTime, 
@@ -1189,7 +1189,7 @@ public struct XRay: AWSService {
     /// Applies tags to an existing Amazon Web Services X-Ray group or sampling rule.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/TagResource", 
@@ -1209,7 +1209,7 @@ public struct XRay: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -1221,7 +1221,7 @@ public struct XRay: AWSService {
     /// Removes tags from an Amazon Web Services X-Ray group or sampling rule. You cannot edit or delete system tags (those with an aws: prefix).
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/UntagResource", 
@@ -1241,7 +1241,7 @@ public struct XRay: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1253,7 +1253,7 @@ public struct XRay: AWSService {
     /// Updates a group resource.
     @Sendable
     @inlinable
-    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupResult {
+    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = .current) async throws -> UpdateGroupResult {
         try await self.client.execute(
             operation: "UpdateGroup", 
             path: "/UpdateGroup", 
@@ -1277,7 +1277,7 @@ public struct XRay: AWSService {
         groupARN: String? = nil,
         groupName: String? = nil,
         insightsConfiguration: InsightsConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGroupResult {
         let input = UpdateGroupRequest(
             filterExpression: filterExpression, 
@@ -1292,7 +1292,7 @@ public struct XRay: AWSService {
     ///  Indexing rules are used for determining the sampling rate for spans indexed from CloudWatch Logs. For more information, see Transaction Search.
     @Sendable
     @inlinable
-    public func updateIndexingRule(_ input: UpdateIndexingRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIndexingRuleResult {
+    public func updateIndexingRule(_ input: UpdateIndexingRuleRequest, logger: Logger = .current) async throws -> UpdateIndexingRuleResult {
         try await self.client.execute(
             operation: "UpdateIndexingRule", 
             path: "/UpdateIndexingRule", 
@@ -1313,7 +1313,7 @@ public struct XRay: AWSService {
     public func updateIndexingRule(
         name: String,
         rule: IndexingRuleValueUpdate,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIndexingRuleResult {
         let input = UpdateIndexingRuleRequest(
             name: name, 
@@ -1325,7 +1325,7 @@ public struct XRay: AWSService {
     /// Modifies a sampling rule's configuration.
     @Sendable
     @inlinable
-    public func updateSamplingRule(_ input: UpdateSamplingRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSamplingRuleResult {
+    public func updateSamplingRule(_ input: UpdateSamplingRuleRequest, logger: Logger = .current) async throws -> UpdateSamplingRuleResult {
         try await self.client.execute(
             operation: "UpdateSamplingRule", 
             path: "/UpdateSamplingRule", 
@@ -1343,7 +1343,7 @@ public struct XRay: AWSService {
     @inlinable
     public func updateSamplingRule(
         samplingRuleUpdate: SamplingRuleUpdate,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSamplingRuleResult {
         let input = UpdateSamplingRuleRequest(
             samplingRuleUpdate: samplingRuleUpdate
@@ -1354,7 +1354,7 @@ public struct XRay: AWSService {
     ///  Modifies the destination of data sent to PutTraceSegments. The Transaction Search feature requires the CloudWatchLogs destination. For more information, see Transaction Search.
     @Sendable
     @inlinable
-    public func updateTraceSegmentDestination(_ input: UpdateTraceSegmentDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTraceSegmentDestinationResult {
+    public func updateTraceSegmentDestination(_ input: UpdateTraceSegmentDestinationRequest, logger: Logger = .current) async throws -> UpdateTraceSegmentDestinationResult {
         try await self.client.execute(
             operation: "UpdateTraceSegmentDestination", 
             path: "/UpdateTraceSegmentDestination", 
@@ -1372,7 +1372,7 @@ public struct XRay: AWSService {
     @inlinable
     public func updateTraceSegmentDestination(
         destination: TraceSegmentDestination? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTraceSegmentDestinationResult {
         let input = UpdateTraceSegmentDestinationRequest(
             destination: destination
@@ -1402,7 +1402,7 @@ extension XRay {
     @inlinable
     public func batchGetTracesPaginator(
         _ input: BatchGetTracesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<BatchGetTracesRequest, BatchGetTracesResult> {
         return .init(
             input: input,
@@ -1420,7 +1420,7 @@ extension XRay {
     @inlinable
     public func batchGetTracesPaginator(
         traceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<BatchGetTracesRequest, BatchGetTracesResult> {
         let input = BatchGetTracesRequest(
             traceIds: traceIds
@@ -1436,7 +1436,7 @@ extension XRay {
     @inlinable
     public func getGroupsPaginator(
         _ input: GetGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetGroupsRequest, GetGroupsResult> {
         return .init(
             input: input,
@@ -1452,7 +1452,7 @@ extension XRay {
     ///   - logger: Logger used for logging
     @inlinable
     public func getGroupsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetGroupsRequest, GetGroupsResult> {
         let input = GetGroupsRequest(
         )
@@ -1467,7 +1467,7 @@ extension XRay {
     @inlinable
     public func getInsightEventsPaginator(
         _ input: GetInsightEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetInsightEventsRequest, GetInsightEventsResult> {
         return .init(
             input: input,
@@ -1487,7 +1487,7 @@ extension XRay {
     public func getInsightEventsPaginator(
         insightId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetInsightEventsRequest, GetInsightEventsResult> {
         let input = GetInsightEventsRequest(
             insightId: insightId, 
@@ -1504,7 +1504,7 @@ extension XRay {
     @inlinable
     public func getInsightSummariesPaginator(
         _ input: GetInsightSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetInsightSummariesRequest, GetInsightSummariesResult> {
         return .init(
             input: input,
@@ -1532,7 +1532,7 @@ extension XRay {
         maxResults: Int? = nil,
         startTime: Date,
         states: [InsightState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetInsightSummariesRequest, GetInsightSummariesResult> {
         let input = GetInsightSummariesRequest(
             endTime: endTime, 
@@ -1553,7 +1553,7 @@ extension XRay {
     @inlinable
     public func getSamplingRulesPaginator(
         _ input: GetSamplingRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSamplingRulesRequest, GetSamplingRulesResult> {
         return .init(
             input: input,
@@ -1569,7 +1569,7 @@ extension XRay {
     ///   - logger: Logger used for logging
     @inlinable
     public func getSamplingRulesPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSamplingRulesRequest, GetSamplingRulesResult> {
         let input = GetSamplingRulesRequest(
         )
@@ -1584,7 +1584,7 @@ extension XRay {
     @inlinable
     public func getSamplingStatisticSummariesPaginator(
         _ input: GetSamplingStatisticSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSamplingStatisticSummariesRequest, GetSamplingStatisticSummariesResult> {
         return .init(
             input: input,
@@ -1600,7 +1600,7 @@ extension XRay {
     ///   - logger: Logger used for logging
     @inlinable
     public func getSamplingStatisticSummariesPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSamplingStatisticSummariesRequest, GetSamplingStatisticSummariesResult> {
         let input = GetSamplingStatisticSummariesRequest(
         )
@@ -1615,7 +1615,7 @@ extension XRay {
     @inlinable
     public func getServiceGraphPaginator(
         _ input: GetServiceGraphRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetServiceGraphRequest, GetServiceGraphResult> {
         return .init(
             input: input,
@@ -1639,7 +1639,7 @@ extension XRay {
         groupARN: String? = nil,
         groupName: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetServiceGraphRequest, GetServiceGraphResult> {
         let input = GetServiceGraphRequest(
             endTime: endTime, 
@@ -1658,7 +1658,7 @@ extension XRay {
     @inlinable
     public func getTimeSeriesServiceStatisticsPaginator(
         _ input: GetTimeSeriesServiceStatisticsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTimeSeriesServiceStatisticsRequest, GetTimeSeriesServiceStatisticsResult> {
         return .init(
             input: input,
@@ -1688,7 +1688,7 @@ extension XRay {
         groupName: String? = nil,
         period: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTimeSeriesServiceStatisticsRequest, GetTimeSeriesServiceStatisticsResult> {
         let input = GetTimeSeriesServiceStatisticsRequest(
             endTime: endTime, 
@@ -1710,7 +1710,7 @@ extension XRay {
     @inlinable
     public func getTraceGraphPaginator(
         _ input: GetTraceGraphRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTraceGraphRequest, GetTraceGraphResult> {
         return .init(
             input: input,
@@ -1728,7 +1728,7 @@ extension XRay {
     @inlinable
     public func getTraceGraphPaginator(
         traceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTraceGraphRequest, GetTraceGraphResult> {
         let input = GetTraceGraphRequest(
             traceIds: traceIds
@@ -1744,7 +1744,7 @@ extension XRay {
     @inlinable
     public func getTraceSummariesPaginator(
         _ input: GetTraceSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTraceSummariesRequest, GetTraceSummariesResult> {
         return .init(
             input: input,
@@ -1772,7 +1772,7 @@ extension XRay {
         samplingStrategy: SamplingStrategy? = nil,
         startTime: Date,
         timeRangeType: TimeRangeType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTraceSummariesRequest, GetTraceSummariesResult> {
         let input = GetTraceSummariesRequest(
             endTime: endTime, 
@@ -1793,7 +1793,7 @@ extension XRay {
     @inlinable
     public func listResourcePoliciesPaginator(
         _ input: ListResourcePoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcePoliciesRequest, ListResourcePoliciesResult> {
         return .init(
             input: input,
@@ -1809,7 +1809,7 @@ extension XRay {
     ///   - logger: Logger used for logging
     @inlinable
     public func listResourcePoliciesPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcePoliciesRequest, ListResourcePoliciesResult> {
         let input = ListResourcePoliciesRequest(
         )
@@ -1824,7 +1824,7 @@ extension XRay {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -1842,7 +1842,7 @@ extension XRay {
     @inlinable
     public func listTagsForResourcePaginator(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN

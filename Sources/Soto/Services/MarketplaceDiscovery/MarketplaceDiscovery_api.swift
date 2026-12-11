@@ -121,7 +121,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Provides details about a listing, such as descriptions, badges, categories, pricing model summaries, reviews, and associated products and offers.
     @Sendable
     @inlinable
-    public func getListing(_ input: GetListingInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetListingOutput {
+    public func getListing(_ input: GetListingInput, logger: Logger = .current) async throws -> GetListingOutput {
         try await self.client.execute(
             operation: "GetListing", 
             path: "/2026-02-05/getListing", 
@@ -141,7 +141,7 @@ public struct MarketplaceDiscovery: AWSService {
     public func getListing(
         listingId: String,
         locale: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetListingOutput {
         let input = GetListingInput(
             listingId: listingId, 
@@ -153,7 +153,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Provides details about an offer, such as the pricing model, seller of record, availability dates, badges, and associated products.
     @Sendable
     @inlinable
-    public func getOffer(_ input: GetOfferInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOfferOutput {
+    public func getOffer(_ input: GetOfferInput, logger: Logger = .current) async throws -> GetOfferOutput {
         try await self.client.execute(
             operation: "GetOffer", 
             path: "/2026-02-05/getOffer", 
@@ -173,7 +173,7 @@ public struct MarketplaceDiscovery: AWSService {
     public func getOffer(
         locale: String? = nil,
         offerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOfferOutput {
         let input = GetOfferInput(
             locale: locale, 
@@ -185,7 +185,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Provides details about an offer set, which is a bundle of offers across multiple products. Includes the seller, availability dates, buyer notes, and associated product-offer pairs.
     @Sendable
     @inlinable
-    public func getOfferSet(_ input: GetOfferSetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOfferSetOutput {
+    public func getOfferSet(_ input: GetOfferSetInput, logger: Logger = .current) async throws -> GetOfferSetOutput {
         try await self.client.execute(
             operation: "GetOfferSet", 
             path: "/2026-02-05/getOfferSet", 
@@ -205,7 +205,7 @@ public struct MarketplaceDiscovery: AWSService {
     public func getOfferSet(
         locale: String? = nil,
         offerSetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOfferSetOutput {
         let input = GetOfferSetInput(
             locale: locale, 
@@ -217,7 +217,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Returns the terms attached to an offer, such as pricing terms (usage-based, contract, BYOL, free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms.
     @Sendable
     @inlinable
-    public func getOfferTerms(_ input: GetOfferTermsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOfferTermsOutput {
+    public func getOfferTerms(_ input: GetOfferTermsInput, logger: Logger = .current) async throws -> GetOfferTermsOutput {
         try await self.client.execute(
             operation: "GetOfferTerms", 
             path: "/2026-02-05/getOfferTerms", 
@@ -241,7 +241,7 @@ public struct MarketplaceDiscovery: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         offerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOfferTermsOutput {
         let input = GetOfferTermsInput(
             locale: locale, 
@@ -255,7 +255,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Provides details about a product, such as descriptions, highlights, categories, fulfillment option summaries, promotional media, and seller engagement options.
     @Sendable
     @inlinable
-    public func getProduct(_ input: GetProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProductOutput {
+    public func getProduct(_ input: GetProductInput, logger: Logger = .current) async throws -> GetProductOutput {
         try await self.client.execute(
             operation: "GetProduct", 
             path: "/2026-02-05/getProduct", 
@@ -275,7 +275,7 @@ public struct MarketplaceDiscovery: AWSService {
     public func getProduct(
         locale: String? = nil,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProductOutput {
         let input = GetProductInput(
             locale: locale, 
@@ -287,7 +287,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Returns the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes.
     @Sendable
     @inlinable
-    public func listFulfillmentOptions(_ input: ListFulfillmentOptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFulfillmentOptionsOutput {
+    public func listFulfillmentOptions(_ input: ListFulfillmentOptionsInput, logger: Logger = .current) async throws -> ListFulfillmentOptionsOutput {
         try await self.client.execute(
             operation: "ListFulfillmentOptions", 
             path: "/2026-02-05/listFulfillmentOptions", 
@@ -311,7 +311,7 @@ public struct MarketplaceDiscovery: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFulfillmentOptionsOutput {
         let input = ListFulfillmentOptionsInput(
             locale: locale, 
@@ -325,7 +325,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Returns the purchase options (offers and offer sets) available to the buyer. You can filter results by product, seller, purchase option type, visibility scope, and availability status.  You must include at least one of the following filters in the request: a PRODUCT_ID filter to specify the product for which to retrieve purchase options, or a VISIBILITY_SCOPE filter to retrieve purchase options by visibility.
     @Sendable
     @inlinable
-    public func listPurchaseOptions(_ input: ListPurchaseOptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPurchaseOptionsOutput {
+    public func listPurchaseOptions(_ input: ListPurchaseOptionsInput, logger: Logger = .current) async throws -> ListPurchaseOptionsOutput {
         try await self.client.execute(
             operation: "ListPurchaseOptions", 
             path: "/2026-02-05/listPurchaseOptions", 
@@ -349,7 +349,7 @@ public struct MarketplaceDiscovery: AWSService {
         locale: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPurchaseOptionsOutput {
         let input = ListPurchaseOptionsInput(
             filters: filters, 
@@ -363,7 +363,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Returns available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings.
     @Sendable
     @inlinable
-    public func searchFacets(_ input: SearchFacetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchFacetsOutput {
+    public func searchFacets(_ input: SearchFacetsInput, logger: Logger = .current) async throws -> SearchFacetsOutput {
         try await self.client.execute(
             operation: "SearchFacets", 
             path: "/2026-02-05/searchFacets", 
@@ -389,7 +389,7 @@ public struct MarketplaceDiscovery: AWSService {
         locale: String? = nil,
         nextToken: String? = nil,
         searchText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchFacetsOutput {
         let input = SearchFacetsInput(
             facetTypes: facetTypes, 
@@ -404,7 +404,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Returns a list of product listings based on search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating.
     @Sendable
     @inlinable
-    public func searchListings(_ input: SearchListingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchListingsOutput {
+    public func searchListings(_ input: SearchListingsInput, logger: Logger = .current) async throws -> SearchListingsOutput {
         try await self.client.execute(
             operation: "SearchListings", 
             path: "/2026-02-05/searchListings", 
@@ -434,7 +434,7 @@ public struct MarketplaceDiscovery: AWSService {
         searchText: String? = nil,
         sortBy: SearchListingsSortBy? = nil,
         sortOrder: SearchListingsSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchListingsOutput {
         let input = SearchListingsInput(
             filters: filters, 
@@ -470,7 +470,7 @@ extension MarketplaceDiscovery {
     @inlinable
     public func getOfferTermsPaginator(
         _ input: GetOfferTermsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetOfferTermsInput, GetOfferTermsOutput> {
         return .init(
             input: input,
@@ -492,7 +492,7 @@ extension MarketplaceDiscovery {
         locale: String? = nil,
         maxResults: Int? = nil,
         offerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetOfferTermsInput, GetOfferTermsOutput> {
         let input = GetOfferTermsInput(
             locale: locale, 
@@ -510,7 +510,7 @@ extension MarketplaceDiscovery {
     @inlinable
     public func listFulfillmentOptionsPaginator(
         _ input: ListFulfillmentOptionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFulfillmentOptionsInput, ListFulfillmentOptionsOutput> {
         return .init(
             input: input,
@@ -532,7 +532,7 @@ extension MarketplaceDiscovery {
         locale: String? = nil,
         maxResults: Int? = nil,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFulfillmentOptionsInput, ListFulfillmentOptionsOutput> {
         let input = ListFulfillmentOptionsInput(
             locale: locale, 
@@ -550,7 +550,7 @@ extension MarketplaceDiscovery {
     @inlinable
     public func listPurchaseOptionsPaginator(
         _ input: ListPurchaseOptionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPurchaseOptionsInput, ListPurchaseOptionsOutput> {
         return .init(
             input: input,
@@ -572,7 +572,7 @@ extension MarketplaceDiscovery {
         filters: [PurchaseOptionFilter]? = nil,
         locale: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPurchaseOptionsInput, ListPurchaseOptionsOutput> {
         let input = ListPurchaseOptionsInput(
             filters: filters, 
@@ -590,7 +590,7 @@ extension MarketplaceDiscovery {
     @inlinable
     public func searchFacetsPaginator(
         _ input: SearchFacetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchFacetsInput, SearchFacetsOutput> {
         return .init(
             input: input,
@@ -614,7 +614,7 @@ extension MarketplaceDiscovery {
         filters: [SearchFilter]? = nil,
         locale: String? = nil,
         searchText: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchFacetsInput, SearchFacetsOutput> {
         let input = SearchFacetsInput(
             facetTypes: facetTypes, 
@@ -633,7 +633,7 @@ extension MarketplaceDiscovery {
     @inlinable
     public func searchListingsPaginator(
         _ input: SearchListingsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchListingsInput, SearchListingsOutput> {
         return .init(
             input: input,
@@ -661,7 +661,7 @@ extension MarketplaceDiscovery {
         searchText: String? = nil,
         sortBy: SearchListingsSortBy? = nil,
         sortOrder: SearchListingsSortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchListingsInput, SearchListingsOutput> {
         let input = SearchListingsInput(
             filters: filters, 

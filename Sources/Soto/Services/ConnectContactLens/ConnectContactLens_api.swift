@@ -121,7 +121,7 @@ public struct ConnectContactLens: AWSService {
     /// Provides a list of analysis segments for a real-time analysis session for voice.  Voice data is retained for 24 hours. You must invoke this API during that time.
     @Sendable
     @inlinable
-    public func listRealtimeContactAnalysisSegments(_ input: ListRealtimeContactAnalysisSegmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRealtimeContactAnalysisSegmentsResponse {
+    public func listRealtimeContactAnalysisSegments(_ input: ListRealtimeContactAnalysisSegmentsRequest, logger: Logger = .current) async throws -> ListRealtimeContactAnalysisSegmentsResponse {
         try await self.client.execute(
             operation: "ListRealtimeContactAnalysisSegments", 
             path: "/realtime-contact-analysis/analysis-segments", 
@@ -145,7 +145,7 @@ public struct ConnectContactLens: AWSService {
         instanceId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRealtimeContactAnalysisSegmentsResponse {
         let input = ListRealtimeContactAnalysisSegmentsRequest(
             contactId: contactId, 
@@ -178,7 +178,7 @@ extension ConnectContactLens {
     @inlinable
     public func listRealtimeContactAnalysisSegmentsPaginator(
         _ input: ListRealtimeContactAnalysisSegmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRealtimeContactAnalysisSegmentsRequest, ListRealtimeContactAnalysisSegmentsResponse> {
         return .init(
             input: input,
@@ -200,7 +200,7 @@ extension ConnectContactLens {
         contactId: String? = nil,
         instanceId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRealtimeContactAnalysisSegmentsRequest, ListRealtimeContactAnalysisSegmentsResponse> {
         let input = ListRealtimeContactAnalysisSegmentsRequest(
             contactId: contactId, 

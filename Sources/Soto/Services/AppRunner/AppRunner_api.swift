@@ -130,7 +130,7 @@ public struct AppRunner: AWSService {
     /// Associate your own domain name with the App Runner subdomain URL of your App Runner service. After you call AssociateCustomDomain and receive a successful response, use the information in the CustomDomain record that's returned to add CNAME records to your Domain Name System (DNS). For each mapped domain name, add a mapping to the target App Runner subdomain and one or more certificate validation records. App Runner then performs DNS validation to verify that you own or control the domain name that you associated. App Runner tracks domain validity in a certificate stored in AWS Certificate Manager (ACM).
     @Sendable
     @inlinable
-    public func associateCustomDomain(_ input: AssociateCustomDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateCustomDomainResponse {
+    public func associateCustomDomain(_ input: AssociateCustomDomainRequest, logger: Logger = .current) async throws -> AssociateCustomDomainResponse {
         try await self.client.execute(
             operation: "AssociateCustomDomain", 
             path: "/", 
@@ -152,7 +152,7 @@ public struct AppRunner: AWSService {
         domainName: String,
         enableWWWSubdomain: Bool? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateCustomDomainResponse {
         let input = AssociateCustomDomainRequest(
             domainName: domainName, 
@@ -165,7 +165,7 @@ public struct AppRunner: AWSService {
     /// Create an App Runner automatic scaling configuration resource. App Runner requires this resource when you create or update App Runner services and you require non-default auto scaling settings. You can share an auto scaling configuration across multiple services. Create multiple revisions of a configuration by calling this action multiple times using the same AutoScalingConfigurationName. The call returns incremental AutoScalingConfigurationRevision values. When you create a service and configure an auto scaling configuration resource, the service uses the latest active revision of the auto scaling configuration by default. You can optionally configure the service to use a specific revision. Configure a higher MinSize to increase the spread of your App Runner service over more Availability Zones in the Amazon Web Services Region. The tradeoff is a higher minimal cost. Configure a lower MaxSize to control your cost. The tradeoff is lower responsiveness during peak demand.
     @Sendable
     @inlinable
-    public func createAutoScalingConfiguration(_ input: CreateAutoScalingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAutoScalingConfigurationResponse {
+    public func createAutoScalingConfiguration(_ input: CreateAutoScalingConfigurationRequest, logger: Logger = .current) async throws -> CreateAutoScalingConfigurationResponse {
         try await self.client.execute(
             operation: "CreateAutoScalingConfiguration", 
             path: "/", 
@@ -191,7 +191,7 @@ public struct AppRunner: AWSService {
         maxSize: Int? = nil,
         minSize: Int? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAutoScalingConfigurationResponse {
         let input = CreateAutoScalingConfigurationRequest(
             autoScalingConfigurationName: autoScalingConfigurationName, 
@@ -206,7 +206,7 @@ public struct AppRunner: AWSService {
     /// Create an App Runner connection resource. App Runner requires a connection resource when you create App Runner services that access private repositories from certain third-party providers. You can share a connection across multiple services. A connection resource is needed to access GitHub and Bitbucket repositories. Both require a user interface approval process through the App Runner console before you can use the connection.
     @Sendable
     @inlinable
-    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionResponse {
+    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = .current) async throws -> CreateConnectionResponse {
         try await self.client.execute(
             operation: "CreateConnection", 
             path: "/", 
@@ -228,7 +228,7 @@ public struct AppRunner: AWSService {
         connectionName: String,
         providerType: ProviderType,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionResponse {
         let input = CreateConnectionRequest(
             connectionName: connectionName, 
@@ -241,7 +241,7 @@ public struct AppRunner: AWSService {
     /// Create an App Runner observability configuration resource. App Runner requires this resource when you create or update App Runner services and you want to enable non-default observability features. You can share an observability configuration across multiple services. Create multiple revisions of a configuration by calling this action multiple times using the same ObservabilityConfigurationName. The call returns incremental ObservabilityConfigurationRevision values. When you create a service and configure an observability configuration resource, the service uses the latest active revision of the observability configuration by default. You can optionally configure the service to use a specific revision. The observability configuration resource is designed to configure multiple features (currently one feature, tracing). This action takes optional parameters that describe the configuration of these features (currently one parameter, TraceConfiguration). If you don't specify a feature parameter, App Runner doesn't enable the feature.
     @Sendable
     @inlinable
-    public func createObservabilityConfiguration(_ input: CreateObservabilityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateObservabilityConfigurationResponse {
+    public func createObservabilityConfiguration(_ input: CreateObservabilityConfigurationRequest, logger: Logger = .current) async throws -> CreateObservabilityConfigurationResponse {
         try await self.client.execute(
             operation: "CreateObservabilityConfiguration", 
             path: "/", 
@@ -263,7 +263,7 @@ public struct AppRunner: AWSService {
         observabilityConfigurationName: String,
         tags: [Tag]? = nil,
         traceConfiguration: TraceConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateObservabilityConfigurationResponse {
         let input = CreateObservabilityConfigurationRequest(
             observabilityConfigurationName: observabilityConfigurationName, 
@@ -276,7 +276,7 @@ public struct AppRunner: AWSService {
     /// Create an App Runner service. After the service is created, the action also automatically starts a deployment. This is an asynchronous operation. On a successful call, you can use the returned OperationId and the ListOperations call to track the operation's progress.
     @Sendable
     @inlinable
-    public func createService(_ input: CreateServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceResponse {
+    public func createService(_ input: CreateServiceRequest, logger: Logger = .current) async throws -> CreateServiceResponse {
         try await self.client.execute(
             operation: "CreateService", 
             path: "/", 
@@ -310,7 +310,7 @@ public struct AppRunner: AWSService {
         serviceName: String,
         sourceConfiguration: SourceConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceResponse {
         let input = CreateServiceRequest(
             autoScalingConfigurationArn: autoScalingConfigurationArn, 
@@ -329,7 +329,7 @@ public struct AppRunner: AWSService {
     /// Create an App Runner VPC connector resource. App Runner requires this resource when you want to associate your App Runner service to a custom Amazon Virtual Private Cloud (Amazon VPC).
     @Sendable
     @inlinable
-    public func createVpcConnector(_ input: CreateVpcConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcConnectorResponse {
+    public func createVpcConnector(_ input: CreateVpcConnectorRequest, logger: Logger = .current) async throws -> CreateVpcConnectorResponse {
         try await self.client.execute(
             operation: "CreateVpcConnector", 
             path: "/", 
@@ -353,7 +353,7 @@ public struct AppRunner: AWSService {
         subnets: [String],
         tags: [Tag]? = nil,
         vpcConnectorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcConnectorResponse {
         let input = CreateVpcConnectorRequest(
             securityGroups: securityGroups, 
@@ -367,7 +367,7 @@ public struct AppRunner: AWSService {
     /// Create an App Runner VPC Ingress Connection resource. App Runner requires this resource when you want to associate your App Runner service with an Amazon VPC endpoint.
     @Sendable
     @inlinable
-    public func createVpcIngressConnection(_ input: CreateVpcIngressConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcIngressConnectionResponse {
+    public func createVpcIngressConnection(_ input: CreateVpcIngressConnectionRequest, logger: Logger = .current) async throws -> CreateVpcIngressConnectionResponse {
         try await self.client.execute(
             operation: "CreateVpcIngressConnection", 
             path: "/", 
@@ -391,7 +391,7 @@ public struct AppRunner: AWSService {
         serviceArn: String,
         tags: [Tag]? = nil,
         vpcIngressConnectionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcIngressConnectionResponse {
         let input = CreateVpcIngressConnectionRequest(
             ingressVpcConfiguration: ingressVpcConfiguration, 
@@ -405,7 +405,7 @@ public struct AppRunner: AWSService {
     /// Delete an App Runner automatic scaling configuration resource. You can delete a top level auto scaling configuration, a specific revision of one, or all revisions associated with the top level configuration. You can't delete the default auto scaling configuration or a configuration that's used by one or more App Runner services.
     @Sendable
     @inlinable
-    public func deleteAutoScalingConfiguration(_ input: DeleteAutoScalingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutoScalingConfigurationResponse {
+    public func deleteAutoScalingConfiguration(_ input: DeleteAutoScalingConfigurationRequest, logger: Logger = .current) async throws -> DeleteAutoScalingConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteAutoScalingConfiguration", 
             path: "/", 
@@ -425,7 +425,7 @@ public struct AppRunner: AWSService {
     public func deleteAutoScalingConfiguration(
         autoScalingConfigurationArn: String,
         deleteAllRevisions: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutoScalingConfigurationResponse {
         let input = DeleteAutoScalingConfigurationRequest(
             autoScalingConfigurationArn: autoScalingConfigurationArn, 
@@ -437,7 +437,7 @@ public struct AppRunner: AWSService {
     /// Delete an App Runner connection. You must first ensure that there are no running App Runner services that use this connection. If there are any, the DeleteConnection action fails.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionResponse {
+    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = .current) async throws -> DeleteConnectionResponse {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/", 
@@ -455,7 +455,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func deleteConnection(
         connectionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionResponse {
         let input = DeleteConnectionRequest(
             connectionArn: connectionArn
@@ -466,7 +466,7 @@ public struct AppRunner: AWSService {
     /// Delete an App Runner observability configuration resource. You can delete a specific revision or the latest active revision. You can't delete a configuration that's used by one or more App Runner services.
     @Sendable
     @inlinable
-    public func deleteObservabilityConfiguration(_ input: DeleteObservabilityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteObservabilityConfigurationResponse {
+    public func deleteObservabilityConfiguration(_ input: DeleteObservabilityConfigurationRequest, logger: Logger = .current) async throws -> DeleteObservabilityConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteObservabilityConfiguration", 
             path: "/", 
@@ -484,7 +484,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func deleteObservabilityConfiguration(
         observabilityConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteObservabilityConfigurationResponse {
         let input = DeleteObservabilityConfigurationRequest(
             observabilityConfigurationArn: observabilityConfigurationArn
@@ -495,7 +495,7 @@ public struct AppRunner: AWSService {
     /// Delete an App Runner service. This is an asynchronous operation. On a successful call, you can use the returned OperationId and the ListOperations call to track the operation's progress.  Make sure that you don't have any active VPCIngressConnections associated with the service you want to delete.
     @Sendable
     @inlinable
-    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceResponse {
+    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = .current) async throws -> DeleteServiceResponse {
         try await self.client.execute(
             operation: "DeleteService", 
             path: "/", 
@@ -513,7 +513,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func deleteService(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceResponse {
         let input = DeleteServiceRequest(
             serviceArn: serviceArn
@@ -524,7 +524,7 @@ public struct AppRunner: AWSService {
     /// Delete an App Runner VPC connector resource. You can't delete a connector that's used by one or more App Runner services.
     @Sendable
     @inlinable
-    public func deleteVpcConnector(_ input: DeleteVpcConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVpcConnectorResponse {
+    public func deleteVpcConnector(_ input: DeleteVpcConnectorRequest, logger: Logger = .current) async throws -> DeleteVpcConnectorResponse {
         try await self.client.execute(
             operation: "DeleteVpcConnector", 
             path: "/", 
@@ -542,7 +542,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func deleteVpcConnector(
         vpcConnectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVpcConnectorResponse {
         let input = DeleteVpcConnectorRequest(
             vpcConnectorArn: vpcConnectorArn
@@ -553,7 +553,7 @@ public struct AppRunner: AWSService {
     /// Delete an App Runner VPC Ingress Connection resource that's associated with an App Runner service. The VPC Ingress Connection must be in one of the following states to be deleted:     AVAILABLE     FAILED_CREATION     FAILED_UPDATE     FAILED_DELETION
     @Sendable
     @inlinable
-    public func deleteVpcIngressConnection(_ input: DeleteVpcIngressConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVpcIngressConnectionResponse {
+    public func deleteVpcIngressConnection(_ input: DeleteVpcIngressConnectionRequest, logger: Logger = .current) async throws -> DeleteVpcIngressConnectionResponse {
         try await self.client.execute(
             operation: "DeleteVpcIngressConnection", 
             path: "/", 
@@ -571,7 +571,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func deleteVpcIngressConnection(
         vpcIngressConnectionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVpcIngressConnectionResponse {
         let input = DeleteVpcIngressConnectionRequest(
             vpcIngressConnectionArn: vpcIngressConnectionArn
@@ -582,7 +582,7 @@ public struct AppRunner: AWSService {
     /// Return a full description of an App Runner automatic scaling configuration resource.
     @Sendable
     @inlinable
-    public func describeAutoScalingConfiguration(_ input: DescribeAutoScalingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAutoScalingConfigurationResponse {
+    public func describeAutoScalingConfiguration(_ input: DescribeAutoScalingConfigurationRequest, logger: Logger = .current) async throws -> DescribeAutoScalingConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeAutoScalingConfiguration", 
             path: "/", 
@@ -600,7 +600,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func describeAutoScalingConfiguration(
         autoScalingConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAutoScalingConfigurationResponse {
         let input = DescribeAutoScalingConfigurationRequest(
             autoScalingConfigurationArn: autoScalingConfigurationArn
@@ -611,7 +611,7 @@ public struct AppRunner: AWSService {
     /// Return a description of custom domain names that are associated with an App Runner service.
     @Sendable
     @inlinable
-    public func describeCustomDomains(_ input: DescribeCustomDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomDomainsResponse {
+    public func describeCustomDomains(_ input: DescribeCustomDomainsRequest, logger: Logger = .current) async throws -> DescribeCustomDomainsResponse {
         try await self.client.execute(
             operation: "DescribeCustomDomains", 
             path: "/", 
@@ -633,7 +633,7 @@ public struct AppRunner: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomDomainsResponse {
         let input = DescribeCustomDomainsRequest(
             maxResults: maxResults, 
@@ -646,7 +646,7 @@ public struct AppRunner: AWSService {
     /// Return a full description of an App Runner observability configuration resource.
     @Sendable
     @inlinable
-    public func describeObservabilityConfiguration(_ input: DescribeObservabilityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeObservabilityConfigurationResponse {
+    public func describeObservabilityConfiguration(_ input: DescribeObservabilityConfigurationRequest, logger: Logger = .current) async throws -> DescribeObservabilityConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeObservabilityConfiguration", 
             path: "/", 
@@ -664,7 +664,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func describeObservabilityConfiguration(
         observabilityConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeObservabilityConfigurationResponse {
         let input = DescribeObservabilityConfigurationRequest(
             observabilityConfigurationArn: observabilityConfigurationArn
@@ -675,7 +675,7 @@ public struct AppRunner: AWSService {
     /// Return a full description of an App Runner service.
     @Sendable
     @inlinable
-    public func describeService(_ input: DescribeServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServiceResponse {
+    public func describeService(_ input: DescribeServiceRequest, logger: Logger = .current) async throws -> DescribeServiceResponse {
         try await self.client.execute(
             operation: "DescribeService", 
             path: "/", 
@@ -693,7 +693,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func describeService(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServiceResponse {
         let input = DescribeServiceRequest(
             serviceArn: serviceArn
@@ -704,7 +704,7 @@ public struct AppRunner: AWSService {
     /// Return a description of an App Runner VPC connector resource.
     @Sendable
     @inlinable
-    public func describeVpcConnector(_ input: DescribeVpcConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVpcConnectorResponse {
+    public func describeVpcConnector(_ input: DescribeVpcConnectorRequest, logger: Logger = .current) async throws -> DescribeVpcConnectorResponse {
         try await self.client.execute(
             operation: "DescribeVpcConnector", 
             path: "/", 
@@ -722,7 +722,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func describeVpcConnector(
         vpcConnectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVpcConnectorResponse {
         let input = DescribeVpcConnectorRequest(
             vpcConnectorArn: vpcConnectorArn
@@ -733,7 +733,7 @@ public struct AppRunner: AWSService {
     /// Return a full description of an App Runner VPC Ingress Connection resource.
     @Sendable
     @inlinable
-    public func describeVpcIngressConnection(_ input: DescribeVpcIngressConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVpcIngressConnectionResponse {
+    public func describeVpcIngressConnection(_ input: DescribeVpcIngressConnectionRequest, logger: Logger = .current) async throws -> DescribeVpcIngressConnectionResponse {
         try await self.client.execute(
             operation: "DescribeVpcIngressConnection", 
             path: "/", 
@@ -751,7 +751,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func describeVpcIngressConnection(
         vpcIngressConnectionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVpcIngressConnectionResponse {
         let input = DescribeVpcIngressConnectionRequest(
             vpcIngressConnectionArn: vpcIngressConnectionArn
@@ -762,7 +762,7 @@ public struct AppRunner: AWSService {
     /// Disassociate a custom domain name from an App Runner service. Certificates tracking domain validity are associated with a custom domain and are stored in AWS Certificate Manager (ACM). These certificates aren't deleted as part of this action. App Runner delays certificate deletion for 30 days after a domain is disassociated from your service.
     @Sendable
     @inlinable
-    public func disassociateCustomDomain(_ input: DisassociateCustomDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateCustomDomainResponse {
+    public func disassociateCustomDomain(_ input: DisassociateCustomDomainRequest, logger: Logger = .current) async throws -> DisassociateCustomDomainResponse {
         try await self.client.execute(
             operation: "DisassociateCustomDomain", 
             path: "/", 
@@ -782,7 +782,7 @@ public struct AppRunner: AWSService {
     public func disassociateCustomDomain(
         domainName: String,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateCustomDomainResponse {
         let input = DisassociateCustomDomainRequest(
             domainName: domainName, 
@@ -794,7 +794,7 @@ public struct AppRunner: AWSService {
     /// Returns a list of active App Runner automatic scaling configurations in your Amazon Web Services account. You can query the revisions for a specific configuration name or the revisions for all active configurations in your account. You can optionally query only the latest revision of each requested name. To retrieve a full description of a particular configuration revision, call  and provide one of the ARNs returned by ListAutoScalingConfigurations.
     @Sendable
     @inlinable
-    public func listAutoScalingConfigurations(_ input: ListAutoScalingConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAutoScalingConfigurationsResponse {
+    public func listAutoScalingConfigurations(_ input: ListAutoScalingConfigurationsRequest, logger: Logger = .current) async throws -> ListAutoScalingConfigurationsResponse {
         try await self.client.execute(
             operation: "ListAutoScalingConfigurations", 
             path: "/", 
@@ -818,7 +818,7 @@ public struct AppRunner: AWSService {
         latestOnly: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAutoScalingConfigurationsResponse {
         let input = ListAutoScalingConfigurationsRequest(
             autoScalingConfigurationName: autoScalingConfigurationName, 
@@ -832,7 +832,7 @@ public struct AppRunner: AWSService {
     /// Returns a list of App Runner connections that are associated with your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listConnections(_ input: ListConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectionsResponse {
+    public func listConnections(_ input: ListConnectionsRequest, logger: Logger = .current) async throws -> ListConnectionsResponse {
         try await self.client.execute(
             operation: "ListConnections", 
             path: "/", 
@@ -854,7 +854,7 @@ public struct AppRunner: AWSService {
         connectionName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectionsResponse {
         let input = ListConnectionsRequest(
             connectionName: connectionName, 
@@ -867,7 +867,7 @@ public struct AppRunner: AWSService {
     /// Returns a list of active App Runner observability configurations in your Amazon Web Services account. You can query the revisions for a specific configuration name or the revisions for all active configurations in your account. You can optionally query only the latest revision of each requested name. To retrieve a full description of a particular configuration revision, call  and provide one of the ARNs returned by ListObservabilityConfigurations.
     @Sendable
     @inlinable
-    public func listObservabilityConfigurations(_ input: ListObservabilityConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListObservabilityConfigurationsResponse {
+    public func listObservabilityConfigurations(_ input: ListObservabilityConfigurationsRequest, logger: Logger = .current) async throws -> ListObservabilityConfigurationsResponse {
         try await self.client.execute(
             operation: "ListObservabilityConfigurations", 
             path: "/", 
@@ -891,7 +891,7 @@ public struct AppRunner: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         observabilityConfigurationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListObservabilityConfigurationsResponse {
         let input = ListObservabilityConfigurationsRequest(
             latestOnly: latestOnly, 
@@ -905,7 +905,7 @@ public struct AppRunner: AWSService {
     /// Return a list of operations that occurred on an App Runner service. The resulting list of OperationSummary objects is sorted in reverse chronological order. The first object on the list represents the last started operation.
     @Sendable
     @inlinable
-    public func listOperations(_ input: ListOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOperationsResponse {
+    public func listOperations(_ input: ListOperationsRequest, logger: Logger = .current) async throws -> ListOperationsResponse {
         try await self.client.execute(
             operation: "ListOperations", 
             path: "/", 
@@ -927,7 +927,7 @@ public struct AppRunner: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOperationsResponse {
         let input = ListOperationsRequest(
             maxResults: maxResults, 
@@ -940,7 +940,7 @@ public struct AppRunner: AWSService {
     /// Returns a list of running App Runner services in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesResponse {
+    public func listServices(_ input: ListServicesRequest, logger: Logger = .current) async throws -> ListServicesResponse {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/", 
@@ -960,7 +960,7 @@ public struct AppRunner: AWSService {
     public func listServices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesResponse {
         let input = ListServicesRequest(
             maxResults: maxResults, 
@@ -972,7 +972,7 @@ public struct AppRunner: AWSService {
     /// Returns a list of the associated App Runner services using an auto scaling configuration.
     @Sendable
     @inlinable
-    public func listServicesForAutoScalingConfiguration(_ input: ListServicesForAutoScalingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesForAutoScalingConfigurationResponse {
+    public func listServicesForAutoScalingConfiguration(_ input: ListServicesForAutoScalingConfigurationRequest, logger: Logger = .current) async throws -> ListServicesForAutoScalingConfigurationResponse {
         try await self.client.execute(
             operation: "ListServicesForAutoScalingConfiguration", 
             path: "/", 
@@ -994,7 +994,7 @@ public struct AppRunner: AWSService {
         autoScalingConfigurationArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesForAutoScalingConfigurationResponse {
         let input = ListServicesForAutoScalingConfigurationRequest(
             autoScalingConfigurationArn: autoScalingConfigurationArn, 
@@ -1007,7 +1007,7 @@ public struct AppRunner: AWSService {
     /// List tags that are associated with for an App Runner resource. The response contains a list of tag key-value pairs.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1025,7 +1025,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1036,7 +1036,7 @@ public struct AppRunner: AWSService {
     /// Returns a list of App Runner VPC connectors in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listVpcConnectors(_ input: ListVpcConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcConnectorsResponse {
+    public func listVpcConnectors(_ input: ListVpcConnectorsRequest, logger: Logger = .current) async throws -> ListVpcConnectorsResponse {
         try await self.client.execute(
             operation: "ListVpcConnectors", 
             path: "/", 
@@ -1056,7 +1056,7 @@ public struct AppRunner: AWSService {
     public func listVpcConnectors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcConnectorsResponse {
         let input = ListVpcConnectorsRequest(
             maxResults: maxResults, 
@@ -1068,7 +1068,7 @@ public struct AppRunner: AWSService {
     /// Return a list of App Runner VPC Ingress Connections in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listVpcIngressConnections(_ input: ListVpcIngressConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcIngressConnectionsResponse {
+    public func listVpcIngressConnections(_ input: ListVpcIngressConnectionsRequest, logger: Logger = .current) async throws -> ListVpcIngressConnectionsResponse {
         try await self.client.execute(
             operation: "ListVpcIngressConnections", 
             path: "/", 
@@ -1090,7 +1090,7 @@ public struct AppRunner: AWSService {
         filter: ListVpcIngressConnectionsFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcIngressConnectionsResponse {
         let input = ListVpcIngressConnectionsRequest(
             filter: filter, 
@@ -1103,7 +1103,7 @@ public struct AppRunner: AWSService {
     /// Pause an active App Runner service. App Runner reduces compute capacity for the service to zero and loses state (for example, ephemeral storage is removed). This is an asynchronous operation. On a successful call, you can use the returned OperationId and the ListOperations call to track the operation's progress.
     @Sendable
     @inlinable
-    public func pauseService(_ input: PauseServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PauseServiceResponse {
+    public func pauseService(_ input: PauseServiceRequest, logger: Logger = .current) async throws -> PauseServiceResponse {
         try await self.client.execute(
             operation: "PauseService", 
             path: "/", 
@@ -1121,7 +1121,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func pauseService(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PauseServiceResponse {
         let input = PauseServiceRequest(
             serviceArn: serviceArn
@@ -1132,7 +1132,7 @@ public struct AppRunner: AWSService {
     /// Resume an active App Runner service. App Runner provisions compute capacity for the service. This is an asynchronous operation. On a successful call, you can use the returned OperationId and the ListOperations call to track the operation's progress.
     @Sendable
     @inlinable
-    public func resumeService(_ input: ResumeServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResumeServiceResponse {
+    public func resumeService(_ input: ResumeServiceRequest, logger: Logger = .current) async throws -> ResumeServiceResponse {
         try await self.client.execute(
             operation: "ResumeService", 
             path: "/", 
@@ -1150,7 +1150,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func resumeService(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResumeServiceResponse {
         let input = ResumeServiceRequest(
             serviceArn: serviceArn
@@ -1161,7 +1161,7 @@ public struct AppRunner: AWSService {
     /// Initiate a manual deployment of the latest commit in a source code repository or the latest image in a source image repository to an App Runner service. For a source code repository, App Runner retrieves the commit and builds a Docker image. For a source image repository, App Runner retrieves the latest Docker image. In both cases, App Runner then deploys the new image to your service and starts a new container instance. This is an asynchronous operation. On a successful call, you can use the returned OperationId and the ListOperations call to track the operation's progress.
     @Sendable
     @inlinable
-    public func startDeployment(_ input: StartDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDeploymentResponse {
+    public func startDeployment(_ input: StartDeploymentRequest, logger: Logger = .current) async throws -> StartDeploymentResponse {
         try await self.client.execute(
             operation: "StartDeployment", 
             path: "/", 
@@ -1179,7 +1179,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func startDeployment(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDeploymentResponse {
         let input = StartDeploymentRequest(
             serviceArn: serviceArn
@@ -1190,7 +1190,7 @@ public struct AppRunner: AWSService {
     /// Add tags to, or update the tag values of, an App Runner resource. A tag is a key-value pair.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1210,7 +1210,7 @@ public struct AppRunner: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1222,7 +1222,7 @@ public struct AppRunner: AWSService {
     /// Remove tags from an App Runner resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1242,7 +1242,7 @@ public struct AppRunner: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1254,7 +1254,7 @@ public struct AppRunner: AWSService {
     /// Update an auto scaling configuration to be the default. The existing default auto scaling configuration will be set to non-default automatically.
     @Sendable
     @inlinable
-    public func updateDefaultAutoScalingConfiguration(_ input: UpdateDefaultAutoScalingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDefaultAutoScalingConfigurationResponse {
+    public func updateDefaultAutoScalingConfiguration(_ input: UpdateDefaultAutoScalingConfigurationRequest, logger: Logger = .current) async throws -> UpdateDefaultAutoScalingConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateDefaultAutoScalingConfiguration", 
             path: "/", 
@@ -1272,7 +1272,7 @@ public struct AppRunner: AWSService {
     @inlinable
     public func updateDefaultAutoScalingConfiguration(
         autoScalingConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDefaultAutoScalingConfigurationResponse {
         let input = UpdateDefaultAutoScalingConfigurationRequest(
             autoScalingConfigurationArn: autoScalingConfigurationArn
@@ -1283,7 +1283,7 @@ public struct AppRunner: AWSService {
     /// Update an App Runner service. You can update the source configuration and instance configuration of the service. You can also update the ARN of the auto scaling configuration resource that's associated with the service. However, you can't change the name or the encryption configuration of the service. These can be set only when you create the service. To update the tags applied to your service, use the separate actions TagResource and UntagResource. This is an asynchronous operation. On a successful call, you can use the returned OperationId and the ListOperations call to track the operation's progress.
     @Sendable
     @inlinable
-    public func updateService(_ input: UpdateServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceResponse {
+    public func updateService(_ input: UpdateServiceRequest, logger: Logger = .current) async throws -> UpdateServiceResponse {
         try await self.client.execute(
             operation: "UpdateService", 
             path: "/", 
@@ -1313,7 +1313,7 @@ public struct AppRunner: AWSService {
         observabilityConfiguration: ServiceObservabilityConfiguration? = nil,
         serviceArn: String,
         sourceConfiguration: SourceConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceResponse {
         let input = UpdateServiceRequest(
             autoScalingConfigurationArn: autoScalingConfigurationArn, 
@@ -1330,7 +1330,7 @@ public struct AppRunner: AWSService {
     /// Update an existing App Runner VPC Ingress Connection resource. The VPC Ingress Connection must be in one of the following states to be updated:    AVAILABLE     FAILED_CREATION     FAILED_UPDATE
     @Sendable
     @inlinable
-    public func updateVpcIngressConnection(_ input: UpdateVpcIngressConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVpcIngressConnectionResponse {
+    public func updateVpcIngressConnection(_ input: UpdateVpcIngressConnectionRequest, logger: Logger = .current) async throws -> UpdateVpcIngressConnectionResponse {
         try await self.client.execute(
             operation: "UpdateVpcIngressConnection", 
             path: "/", 
@@ -1350,7 +1350,7 @@ public struct AppRunner: AWSService {
     public func updateVpcIngressConnection(
         ingressVpcConfiguration: IngressVpcConfiguration,
         vpcIngressConnectionArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVpcIngressConnectionResponse {
         let input = UpdateVpcIngressConnectionRequest(
             ingressVpcConfiguration: ingressVpcConfiguration, 
@@ -1381,7 +1381,7 @@ extension AppRunner {
     @inlinable
     public func describeCustomDomainsPaginator(
         _ input: DescribeCustomDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCustomDomainsRequest, DescribeCustomDomainsResponse> {
         return .init(
             input: input,
@@ -1401,7 +1401,7 @@ extension AppRunner {
     public func describeCustomDomainsPaginator(
         maxResults: Int? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCustomDomainsRequest, DescribeCustomDomainsResponse> {
         let input = DescribeCustomDomainsRequest(
             maxResults: maxResults, 
@@ -1418,7 +1418,7 @@ extension AppRunner {
     @inlinable
     public func listAutoScalingConfigurationsPaginator(
         _ input: ListAutoScalingConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAutoScalingConfigurationsRequest, ListAutoScalingConfigurationsResponse> {
         return .init(
             input: input,
@@ -1440,7 +1440,7 @@ extension AppRunner {
         autoScalingConfigurationName: String? = nil,
         latestOnly: Bool? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAutoScalingConfigurationsRequest, ListAutoScalingConfigurationsResponse> {
         let input = ListAutoScalingConfigurationsRequest(
             autoScalingConfigurationName: autoScalingConfigurationName, 
@@ -1458,7 +1458,7 @@ extension AppRunner {
     @inlinable
     public func listConnectionsPaginator(
         _ input: ListConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectionsRequest, ListConnectionsResponse> {
         return .init(
             input: input,
@@ -1478,7 +1478,7 @@ extension AppRunner {
     public func listConnectionsPaginator(
         connectionName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectionsRequest, ListConnectionsResponse> {
         let input = ListConnectionsRequest(
             connectionName: connectionName, 
@@ -1495,7 +1495,7 @@ extension AppRunner {
     @inlinable
     public func listObservabilityConfigurationsPaginator(
         _ input: ListObservabilityConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListObservabilityConfigurationsRequest, ListObservabilityConfigurationsResponse> {
         return .init(
             input: input,
@@ -1517,7 +1517,7 @@ extension AppRunner {
         latestOnly: Bool? = nil,
         maxResults: Int? = nil,
         observabilityConfigurationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListObservabilityConfigurationsRequest, ListObservabilityConfigurationsResponse> {
         let input = ListObservabilityConfigurationsRequest(
             latestOnly: latestOnly, 
@@ -1535,7 +1535,7 @@ extension AppRunner {
     @inlinable
     public func listOperationsPaginator(
         _ input: ListOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOperationsRequest, ListOperationsResponse> {
         return .init(
             input: input,
@@ -1555,7 +1555,7 @@ extension AppRunner {
     public func listOperationsPaginator(
         maxResults: Int? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOperationsRequest, ListOperationsResponse> {
         let input = ListOperationsRequest(
             maxResults: maxResults, 
@@ -1572,7 +1572,7 @@ extension AppRunner {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         return .init(
             input: input,
@@ -1590,7 +1590,7 @@ extension AppRunner {
     @inlinable
     public func listServicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         let input = ListServicesRequest(
             maxResults: maxResults
@@ -1606,7 +1606,7 @@ extension AppRunner {
     @inlinable
     public func listServicesForAutoScalingConfigurationPaginator(
         _ input: ListServicesForAutoScalingConfigurationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesForAutoScalingConfigurationRequest, ListServicesForAutoScalingConfigurationResponse> {
         return .init(
             input: input,
@@ -1626,7 +1626,7 @@ extension AppRunner {
     public func listServicesForAutoScalingConfigurationPaginator(
         autoScalingConfigurationArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesForAutoScalingConfigurationRequest, ListServicesForAutoScalingConfigurationResponse> {
         let input = ListServicesForAutoScalingConfigurationRequest(
             autoScalingConfigurationArn: autoScalingConfigurationArn, 
@@ -1643,7 +1643,7 @@ extension AppRunner {
     @inlinable
     public func listVpcConnectorsPaginator(
         _ input: ListVpcConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVpcConnectorsRequest, ListVpcConnectorsResponse> {
         return .init(
             input: input,
@@ -1661,7 +1661,7 @@ extension AppRunner {
     @inlinable
     public func listVpcConnectorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVpcConnectorsRequest, ListVpcConnectorsResponse> {
         let input = ListVpcConnectorsRequest(
             maxResults: maxResults
@@ -1677,7 +1677,7 @@ extension AppRunner {
     @inlinable
     public func listVpcIngressConnectionsPaginator(
         _ input: ListVpcIngressConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVpcIngressConnectionsRequest, ListVpcIngressConnectionsResponse> {
         return .init(
             input: input,
@@ -1697,7 +1697,7 @@ extension AppRunner {
     public func listVpcIngressConnectionsPaginator(
         filter: ListVpcIngressConnectionsFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVpcIngressConnectionsRequest, ListVpcIngressConnectionsResponse> {
         let input = ListVpcIngressConnectionsRequest(
             filter: filter, 

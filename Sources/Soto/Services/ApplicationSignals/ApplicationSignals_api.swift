@@ -123,7 +123,7 @@ public struct ApplicationSignals: AWSService {
     /// - By ARN list: Delete specific configurations by providing a list of resource ARNs
     @Sendable
     @inlinable
-    public func batchDeleteInstrumentationConfigurations(_ input: BatchDeleteInstrumentationConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteInstrumentationConfigurationsResponse {
+    public func batchDeleteInstrumentationConfigurations(_ input: BatchDeleteInstrumentationConfigurationsRequest, logger: Logger = .current) async throws -> BatchDeleteInstrumentationConfigurationsResponse {
         try await self.client.execute(
             operation: "BatchDeleteInstrumentationConfigurations", 
             path: "/batch-delete-instrumentation-configurations", 
@@ -144,7 +144,7 @@ public struct ApplicationSignals: AWSService {
     @inlinable
     public func batchDeleteInstrumentationConfigurations(
         deletionTarget: BatchDeleteDeletionTarget,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteInstrumentationConfigurationsResponse {
         let input = BatchDeleteInstrumentationConfigurationsRequest(
             deletionTarget: deletionTarget
@@ -155,7 +155,7 @@ public struct ApplicationSignals: AWSService {
     /// Use this operation to retrieve one or more service level objective (SLO) budget reports. An error budget is the amount of time or requests in an unhealthy state that your service can accumulate during an interval before your overall SLO budget health is breached and the SLO is considered to be unmet. For example, an SLO with a threshold of 99.95% and a monthly interval translates to an error budget of 21.9 minutes of downtime in a 30-day month. Budget reports include a health indicator, the attainment value, and remaining budget. For more information about SLO error budgets, see  SLO concepts.
     @Sendable
     @inlinable
-    public func batchGetServiceLevelObjectiveBudgetReport(_ input: BatchGetServiceLevelObjectiveBudgetReportInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetServiceLevelObjectiveBudgetReportOutput {
+    public func batchGetServiceLevelObjectiveBudgetReport(_ input: BatchGetServiceLevelObjectiveBudgetReportInput, logger: Logger = .current) async throws -> BatchGetServiceLevelObjectiveBudgetReportOutput {
         try await self.client.execute(
             operation: "BatchGetServiceLevelObjectiveBudgetReport", 
             path: "/budget-report", 
@@ -175,7 +175,7 @@ public struct ApplicationSignals: AWSService {
     public func batchGetServiceLevelObjectiveBudgetReport(
         sloIds: [String],
         timestamp: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetServiceLevelObjectiveBudgetReportOutput {
         let input = BatchGetServiceLevelObjectiveBudgetReportInput(
             sloIds: sloIds, 
@@ -187,7 +187,7 @@ public struct ApplicationSignals: AWSService {
     /// Add or remove time window exclusions for one or more Service Level Objectives (SLOs).
     @Sendable
     @inlinable
-    public func batchUpdateExclusionWindows(_ input: BatchUpdateExclusionWindowsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateExclusionWindowsOutput {
+    public func batchUpdateExclusionWindows(_ input: BatchUpdateExclusionWindowsInput, logger: Logger = .current) async throws -> BatchUpdateExclusionWindowsOutput {
         try await self.client.execute(
             operation: "BatchUpdateExclusionWindows", 
             path: "/exclusion-windows", 
@@ -209,7 +209,7 @@ public struct ApplicationSignals: AWSService {
         addExclusionWindows: [ExclusionWindow]? = nil,
         removeExclusionWindows: [ExclusionWindow]? = nil,
         sloIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateExclusionWindowsOutput {
         let input = BatchUpdateExclusionWindowsInput(
             addExclusionWindows: addExclusionWindows, 
@@ -222,7 +222,7 @@ public struct ApplicationSignals: AWSService {
     /// Creates a dynamic instrumentation configuration for a specific code or endpoint location within a service and environment. Configurations are immutable after creation. For BREAKPOINT type configurations, they expire after 24 hours unless a shorter expiration is provided. For PROBE type configurations, they persist until explicitly deleted; an expiration cannot be set for PROBE configurations. If a configuration already exists for the same service, environment, signal type, and location, this operation returns a conflict instead of overwriting it. Use attribute filters and capture settings to control where the instrumentation runs and which data is collected.
     @Sendable
     @inlinable
-    public func createInstrumentationConfiguration(_ input: CreateInstrumentationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstrumentationConfigurationResponse {
+    public func createInstrumentationConfiguration(_ input: CreateInstrumentationConfigurationRequest, logger: Logger = .current) async throws -> CreateInstrumentationConfigurationResponse {
         try await self.client.execute(
             operation: "CreateInstrumentationConfiguration", 
             path: "/create-instrumentation-configuration", 
@@ -258,7 +258,7 @@ public struct ApplicationSignals: AWSService {
         service: String,
         signalType: DynamicInstrumentationSignalType,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstrumentationConfigurationResponse {
         let input = CreateInstrumentationConfigurationRequest(
             attributeFilters: attributeFilters, 
@@ -278,7 +278,7 @@ public struct ApplicationSignals: AWSService {
     /// Creates a service level objective (SLO), which can help you ensure that your critical business operations are meeting customer expectations. Use SLOs to set and track specific target levels for the reliability and availability of your applications and services. SLOs use service level indicators (SLIs) to calculate whether the application is performing at the level that you want. Create an SLO to set a target for a service or operation’s availability or latency. CloudWatch measures this target frequently you can find whether it has been breached.  The target performance quality that is defined for an SLO is the attainment goal. You can set SLO targets for your applications that are discovered by Application Signals, using critical metrics such as latency and availability. You can also set SLOs against any CloudWatch metric or math expression that produces a time series.  You can't create an SLO for a service operation that was discovered by Application Signals until after that operation has reported standard metrics to Application Signals.  When you create an SLO, you specify whether it is a period-based SLO or a request-based SLO. Each type of SLO has a different way of evaluating your application's performance against its attainment goal.   A period-based SLO uses defined periods of time within a specified total time interval. For each period of time, Application Signals determines whether the application met its goal. The attainment rate is calculated as the number of good periods/number of total periods. For example, for a period-based SLO, meeting an attainment goal of 99.9% means that within your interval, your application must meet its performance goal during at least 99.9% of the time periods.   A request-based SLO doesn't use pre-defined periods of time. Instead, the SLO measures number of good requests/number of total requests during the interval. At any time, you can find the ratio of good requests to total requests for the interval up to the time stamp that you specify, and measure that ratio against the goal set in your SLO.   After you have created an SLO, you can retrieve error budget reports for it. An error budget is the amount of time or amount of requests that your application can be non-compliant with the SLO's goal, and still have your application meet the goal.   For a period-based SLO, the error budget starts at a number defined by the highest number of periods that can fail to meet the threshold, while still meeting the overall goal. The remaining error budget decreases with every failed period that is recorded. The error budget within one interval can never increase. For example, an SLO with a threshold that 99.95% of requests must be completed under 2000ms every month translates to an error budget of 21.9 minutes of downtime per month.   For a request-based SLO, the remaining error budget is dynamic and can increase or decrease, depending on the ratio of good requests to total requests.   For more information about SLOs, see  Service level objectives (SLOs).  When you perform a CreateServiceLevelObjective operation, Application Signals creates the AWSServiceRoleForCloudWatchApplicationSignals service-linked role, if it doesn't already exist in your account. This service- linked role has the following permissions:    xray:GetServiceGraph     logs:StartQuery     logs:GetQueryResults     cloudwatch:GetMetricData     cloudwatch:ListMetrics     tag:GetResources     autoscaling:DescribeAutoScalingGroups
     @Sendable
     @inlinable
-    public func createServiceLevelObjective(_ input: CreateServiceLevelObjectiveInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceLevelObjectiveOutput {
+    public func createServiceLevelObjective(_ input: CreateServiceLevelObjectiveInput, logger: Logger = .current) async throws -> CreateServiceLevelObjectiveOutput {
         try await self.client.execute(
             operation: "CreateServiceLevelObjective", 
             path: "/slo", 
@@ -312,7 +312,7 @@ public struct ApplicationSignals: AWSService {
         requestBasedSliConfig: RequestBasedServiceLevelIndicatorConfig? = nil,
         sliConfig: ServiceLevelIndicatorConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceLevelObjectiveOutput {
         let input = CreateServiceLevelObjectiveInput(
             autoInvestigationEnabled: autoInvestigationEnabled, 
@@ -331,7 +331,7 @@ public struct ApplicationSignals: AWSService {
     /// Deletes the grouping configuration for this account. This removes all custom grouping attribute definitions that were previously configured.
     @Sendable
     @inlinable
-    public func deleteGroupingConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupingConfigurationOutput {
+    public func deleteGroupingConfiguration(logger: Logger = .current) async throws -> DeleteGroupingConfigurationOutput {
         try await self.client.execute(
             operation: "DeleteGroupingConfiguration", 
             path: "/grouping-configuration", 
@@ -344,7 +344,7 @@ public struct ApplicationSignals: AWSService {
     /// Deletes the specified instrumentation configuration. SDKs remove the instrumentation during their next sync after the configuration is deleted or expires.
     @Sendable
     @inlinable
-    public func deleteInstrumentationConfiguration(_ input: DeleteInstrumentationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInstrumentationConfigurationResponse {
+    public func deleteInstrumentationConfiguration(_ input: DeleteInstrumentationConfigurationRequest, logger: Logger = .current) async throws -> DeleteInstrumentationConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteInstrumentationConfiguration", 
             path: "/delete-instrumentation-configuration", 
@@ -370,7 +370,7 @@ public struct ApplicationSignals: AWSService {
         locationIdentifier: LocationIdentifier,
         service: String,
         signalType: DynamicInstrumentationSignalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInstrumentationConfigurationResponse {
         let input = DeleteInstrumentationConfigurationRequest(
             environment: environment, 
@@ -385,7 +385,7 @@ public struct ApplicationSignals: AWSService {
     /// Deletes the specified service level objective.
     @Sendable
     @inlinable
-    public func deleteServiceLevelObjective(_ input: DeleteServiceLevelObjectiveInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceLevelObjectiveOutput {
+    public func deleteServiceLevelObjective(_ input: DeleteServiceLevelObjectiveInput, logger: Logger = .current) async throws -> DeleteServiceLevelObjectiveOutput {
         try await self.client.execute(
             operation: "DeleteServiceLevelObjective", 
             path: "/slo/{Id}", 
@@ -403,7 +403,7 @@ public struct ApplicationSignals: AWSService {
     @inlinable
     public func deleteServiceLevelObjective(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceLevelObjectiveOutput {
         let input = DeleteServiceLevelObjectiveInput(
             id: id
@@ -414,7 +414,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns the details of a single instrumentation configuration identified by service, environment, signal type, and location. Use this to audit or display configuration details.
     @Sendable
     @inlinable
-    public func getInstrumentationConfiguration(_ input: GetInstrumentationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstrumentationConfigurationResponse {
+    public func getInstrumentationConfiguration(_ input: GetInstrumentationConfigurationRequest, logger: Logger = .current) async throws -> GetInstrumentationConfigurationResponse {
         try await self.client.execute(
             operation: "GetInstrumentationConfiguration", 
             path: "/get-instrumentation-configuration", 
@@ -440,7 +440,7 @@ public struct ApplicationSignals: AWSService {
         locationIdentifier: LocationIdentifier,
         service: String,
         signalType: DynamicInstrumentationSignalType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstrumentationConfigurationResponse {
         let input = GetInstrumentationConfigurationRequest(
             environment: environment, 
@@ -455,7 +455,7 @@ public struct ApplicationSignals: AWSService {
     /// Retrieves the status history for a single instrumentation configuration during a specified time range. The response lists when the configuration was ACTIVE, READY, ERROR, or DISABLED. If no status or time window is provided, the operation defaults to ACTIVE events from the last hour.
     @Sendable
     @inlinable
-    public func getInstrumentationConfigurationStatus(_ input: GetInstrumentationConfigurationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstrumentationConfigurationStatusResponse {
+    public func getInstrumentationConfigurationStatus(_ input: GetInstrumentationConfigurationStatusRequest, logger: Logger = .current) async throws -> GetInstrumentationConfigurationStatusResponse {
         try await self.client.execute(
             operation: "GetInstrumentationConfigurationStatus", 
             path: "/get-instrumentation-configuration-status", 
@@ -491,7 +491,7 @@ public struct ApplicationSignals: AWSService {
         signalType: DynamicInstrumentationSignalType,
         startTime: Date? = nil,
         status: InstrumentationConfigurationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstrumentationConfigurationStatusResponse {
         let input = GetInstrumentationConfigurationStatusRequest(
             endTime: endTime, 
@@ -511,7 +511,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns information about a service discovered by Application Signals.
     @Sendable
     @inlinable
-    public func getService(_ input: GetServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceOutput {
+    public func getService(_ input: GetServiceInput, logger: Logger = .current) async throws -> GetServiceOutput {
         try await self.client.execute(
             operation: "GetService", 
             path: "/service", 
@@ -533,7 +533,7 @@ public struct ApplicationSignals: AWSService {
         endTime: Date,
         keyAttributes: [String: String],
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceOutput {
         let input = GetServiceInput(
             endTime: endTime, 
@@ -546,7 +546,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns information about one SLO created in the account.
     @Sendable
     @inlinable
-    public func getServiceLevelObjective(_ input: GetServiceLevelObjectiveInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceLevelObjectiveOutput {
+    public func getServiceLevelObjective(_ input: GetServiceLevelObjectiveInput, logger: Logger = .current) async throws -> GetServiceLevelObjectiveOutput {
         try await self.client.execute(
             operation: "GetServiceLevelObjective", 
             path: "/slo/{Id}", 
@@ -564,7 +564,7 @@ public struct ApplicationSignals: AWSService {
     @inlinable
     public func getServiceLevelObjective(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceLevelObjectiveOutput {
         let input = GetServiceLevelObjectiveInput(
             id: id
@@ -575,7 +575,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns a list of audit findings that provide automated analysis of service behavior and root cause analysis. These findings help identify the most significant observations about your services, including performance issues, anomalies, and potential problems. The findings are generated using heuristic algorithms based on established troubleshooting patterns.
     @Sendable
     @inlinable
-    public func listAuditFindings(_ input: ListAuditFindingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAuditFindingsOutput {
+    public func listAuditFindings(_ input: ListAuditFindingsInput, logger: Logger = .current) async throws -> ListAuditFindingsOutput {
         try await self.client.execute(
             operation: "ListAuditFindings", 
             path: "/auditFindings", 
@@ -605,7 +605,7 @@ public struct ApplicationSignals: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAuditFindingsOutput {
         let input = ListAuditFindingsInput(
             auditors: auditors, 
@@ -622,7 +622,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns a list of change events for a specific entity, such as deployments, configuration changes, or other state-changing activities. This operation helps track the history of changes that may have affected service performance.
     @Sendable
     @inlinable
-    public func listEntityEvents(_ input: ListEntityEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntityEventsOutput {
+    public func listEntityEvents(_ input: ListEntityEventsInput, logger: Logger = .current) async throws -> ListEntityEventsOutput {
         try await self.client.execute(
             operation: "ListEntityEvents", 
             path: "/events", 
@@ -648,7 +648,7 @@ public struct ApplicationSignals: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntityEventsOutput {
         let input = ListEntityEventsInput(
             endTime: endTime, 
@@ -663,7 +663,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns the current grouping configuration for this account, including all custom grouping attribute definitions that have been configured. These definitions determine how services are logically grouped based on telemetry attributes, Amazon Web Services tags, or predefined mappings.
     @Sendable
     @inlinable
-    public func listGroupingAttributeDefinitions(_ input: ListGroupingAttributeDefinitionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupingAttributeDefinitionsOutput {
+    public func listGroupingAttributeDefinitions(_ input: ListGroupingAttributeDefinitionsInput, logger: Logger = .current) async throws -> ListGroupingAttributeDefinitionsOutput {
         try await self.client.execute(
             operation: "ListGroupingAttributeDefinitions", 
             path: "/grouping-attribute-definitions", 
@@ -685,7 +685,7 @@ public struct ApplicationSignals: AWSService {
         awsAccountId: String? = nil,
         includeLinkedAccounts: Bool? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupingAttributeDefinitionsOutput {
         let input = ListGroupingAttributeDefinitionsInput(
             awsAccountId: awsAccountId, 
@@ -698,7 +698,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns all active instrumentation configurations for a service and environment. SDKs use this operation to sync configurations and apply client-side filters locally. Include the previous SyncedAt value to perform incremental syncs. When no changes are detected, the response sets Changed to false and omits configuration details.
     @Sendable
     @inlinable
-    public func listInstrumentationConfigurations(_ input: ListInstrumentationConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InstrumentationConfigurationsPage {
+    public func listInstrumentationConfigurations(_ input: ListInstrumentationConfigurationsRequest, logger: Logger = .current) async throws -> InstrumentationConfigurationsPage {
         try await self.client.execute(
             operation: "ListInstrumentationConfigurations", 
             path: "/list-instrumentation-configurations", 
@@ -726,7 +726,7 @@ public struct ApplicationSignals: AWSService {
         nextToken: String? = nil,
         service: String,
         syncedAt: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InstrumentationConfigurationsPage {
         let input = ListInstrumentationConfigurationsRequest(
             environment: environment, 
@@ -742,7 +742,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns a list of service dependencies of the service that you specify. A dependency is an infrastructure component that an operation of this service connects with. Dependencies can include Amazon Web Services services, Amazon Web Services resources, and third-party services.
     @Sendable
     @inlinable
-    public func listServiceDependencies(_ input: ListServiceDependenciesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceDependenciesOutput {
+    public func listServiceDependencies(_ input: ListServiceDependenciesInput, logger: Logger = .current) async throws -> ListServiceDependenciesOutput {
         try await self.client.execute(
             operation: "ListServiceDependencies", 
             path: "/service-dependencies", 
@@ -768,7 +768,7 @@ public struct ApplicationSignals: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceDependenciesOutput {
         let input = ListServiceDependenciesInput(
             endTime: endTime, 
@@ -783,7 +783,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns the list of dependents that invoked the specified service during the provided time range. Dependents include other services, CloudWatch Synthetics canaries, and clients that are instrumented with CloudWatch RUM app monitors.
     @Sendable
     @inlinable
-    public func listServiceDependents(_ input: ListServiceDependentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceDependentsOutput {
+    public func listServiceDependents(_ input: ListServiceDependentsInput, logger: Logger = .current) async throws -> ListServiceDependentsOutput {
         try await self.client.execute(
             operation: "ListServiceDependents", 
             path: "/service-dependents", 
@@ -809,7 +809,7 @@ public struct ApplicationSignals: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceDependentsOutput {
         let input = ListServiceDependentsInput(
             endTime: endTime, 
@@ -824,7 +824,7 @@ public struct ApplicationSignals: AWSService {
     /// Retrieves all exclusion windows configured for a specific SLO.
     @Sendable
     @inlinable
-    public func listServiceLevelObjectiveExclusionWindows(_ input: ListServiceLevelObjectiveExclusionWindowsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceLevelObjectiveExclusionWindowsOutput {
+    public func listServiceLevelObjectiveExclusionWindows(_ input: ListServiceLevelObjectiveExclusionWindowsInput, logger: Logger = .current) async throws -> ListServiceLevelObjectiveExclusionWindowsOutput {
         try await self.client.execute(
             operation: "ListServiceLevelObjectiveExclusionWindows", 
             path: "/slo/{Id}/exclusion-windows", 
@@ -846,7 +846,7 @@ public struct ApplicationSignals: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceLevelObjectiveExclusionWindowsOutput {
         let input = ListServiceLevelObjectiveExclusionWindowsInput(
             id: id, 
@@ -859,7 +859,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns a list of SLOs created in this account.
     @Sendable
     @inlinable
-    public func listServiceLevelObjectives(_ input: ListServiceLevelObjectivesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceLevelObjectivesOutput {
+    public func listServiceLevelObjectives(_ input: ListServiceLevelObjectivesInput, logger: Logger = .current) async throws -> ListServiceLevelObjectivesOutput {
         try await self.client.execute(
             operation: "ListServiceLevelObjectives", 
             path: "/slos", 
@@ -893,7 +893,7 @@ public struct ApplicationSignals: AWSService {
         nextToken: String? = nil,
         operationName: String? = nil,
         sloOwnerAwsAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceLevelObjectivesOutput {
         let input = ListServiceLevelObjectivesInput(
             dependencyConfig: dependencyConfig, 
@@ -912,7 +912,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns a list of the operations of this service that have been discovered by Application Signals. Only the operations that were invoked during the specified time range are returned.
     @Sendable
     @inlinable
-    public func listServiceOperations(_ input: ListServiceOperationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceOperationsOutput {
+    public func listServiceOperations(_ input: ListServiceOperationsInput, logger: Logger = .current) async throws -> ListServiceOperationsOutput {
         try await self.client.execute(
             operation: "ListServiceOperations", 
             path: "/service-operations", 
@@ -938,7 +938,7 @@ public struct ApplicationSignals: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceOperationsOutput {
         let input = ListServiceOperationsInput(
             endTime: endTime, 
@@ -953,7 +953,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns information about the last deployment and other change states of services. This API provides visibility into recent changes that may have affected service performance, helping with troubleshooting and change correlation.
     @Sendable
     @inlinable
-    public func listServiceStates(_ input: ListServiceStatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceStatesOutput {
+    public func listServiceStates(_ input: ListServiceStatesInput, logger: Logger = .current) async throws -> ListServiceStatesOutput {
         try await self.client.execute(
             operation: "ListServiceStates", 
             path: "/service/states", 
@@ -983,7 +983,7 @@ public struct ApplicationSignals: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceStatesOutput {
         let input = ListServiceStatesInput(
             attributeFilters: attributeFilters, 
@@ -1000,7 +1000,7 @@ public struct ApplicationSignals: AWSService {
     /// Returns a list of services that have been discovered by Application Signals. A service represents a minimum logical and transactional unit that completes a business function. Services are discovered through Application Signals instrumentation.
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesOutput {
+    public func listServices(_ input: ListServicesInput, logger: Logger = .current) async throws -> ListServicesOutput {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/services", 
@@ -1028,7 +1028,7 @@ public struct ApplicationSignals: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesOutput {
         let input = ListServicesInput(
             awsAccountId: awsAccountId, 
@@ -1044,7 +1044,7 @@ public struct ApplicationSignals: AWSService {
     /// Displays the tags associated with a CloudWatch resource. Tags can be assigned to service level objectives.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -1062,7 +1062,7 @@ public struct ApplicationSignals: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1073,7 +1073,7 @@ public struct ApplicationSignals: AWSService {
     /// Creates or updates the grouping configuration for this account. This operation allows you to define custom grouping attributes that determine how services are logically grouped based on telemetry attributes, Amazon Web Services tags, or predefined mappings. These grouping attributes can then be used to organize and filter services in the Application Signals console and APIs.
     @Sendable
     @inlinable
-    public func putGroupingConfiguration(_ input: PutGroupingConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutGroupingConfigurationOutput {
+    public func putGroupingConfiguration(_ input: PutGroupingConfigurationInput, logger: Logger = .current) async throws -> PutGroupingConfigurationOutput {
         try await self.client.execute(
             operation: "PutGroupingConfiguration", 
             path: "/grouping-configuration", 
@@ -1091,7 +1091,7 @@ public struct ApplicationSignals: AWSService {
     @inlinable
     public func putGroupingConfiguration(
         groupingAttributeDefinitions: [GroupingAttributeDefinition],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutGroupingConfigurationOutput {
         let input = PutGroupingConfigurationInput(
             groupingAttributeDefinitions: groupingAttributeDefinitions
@@ -1102,7 +1102,7 @@ public struct ApplicationSignals: AWSService {
     /// Reports the status of one or more instrumentation configurations from SDK instances. Use this to record when configurations become ready, hit errors, become active, or are disabled by limits. Report READY, ERROR, and DISABLED when the status changes. Report ACTIVE periodically (for example, every minute) while instrumentation is running.
     @Sendable
     @inlinable
-    public func reportInstrumentationConfigurationStatus(_ input: ReportInstrumentationConfigurationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReportInstrumentationConfigurationStatusResponse {
+    public func reportInstrumentationConfigurationStatus(_ input: ReportInstrumentationConfigurationStatusRequest, logger: Logger = .current) async throws -> ReportInstrumentationConfigurationStatusResponse {
         try await self.client.execute(
             operation: "ReportInstrumentationConfigurationStatus", 
             path: "/report-instrumentation-configuration-status", 
@@ -1124,7 +1124,7 @@ public struct ApplicationSignals: AWSService {
         configurations: [InstrumentationConfigurationStatusReport],
         environment: String,
         service: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReportInstrumentationConfigurationStatusResponse {
         let input = ReportInstrumentationConfigurationStatusRequest(
             configurations: configurations, 
@@ -1137,7 +1137,7 @@ public struct ApplicationSignals: AWSService {
     /// Enables this Amazon Web Services account to be able to use CloudWatch Application Signals by creating the AWSServiceRoleForCloudWatchApplicationSignals service-linked role. This service- linked role has the following permissions:    xray:GetServiceGraph     logs:StartQuery     logs:GetQueryResults     cloudwatch:GetMetricData     cloudwatch:ListMetrics     tag:GetResources     autoscaling:DescribeAutoScalingGroups    A service-linked CloudTrail event channel is created to process CloudTrail events and return change event information. This includes last deployment time, userName, eventName, and other event metadata. After completing this step, you still need to instrument your Java and Python applications to send data to Application Signals. For more information, see  Enabling Application Signals.
     @Sendable
     @inlinable
-    public func startDiscovery(logger: Logger = AWSClient.loggingDisabled) async throws -> StartDiscoveryOutput {
+    public func startDiscovery(logger: Logger = .current) async throws -> StartDiscoveryOutput {
         try await self.client.execute(
             operation: "StartDiscovery", 
             path: "/start-discovery", 
@@ -1150,7 +1150,7 @@ public struct ApplicationSignals: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified CloudWatch resource, such as a service level objective. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the TagResource action with an alarm that already has tags. If you specify a new tag key for the alarm, this tag is appended to the list of tags associated with the alarm. If you specify a tag key that is already associated with the alarm, the new tag value that you specify replaces the previous value for that tag. You can associate as many as 50 tags with a CloudWatch resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tag-resource", 
@@ -1170,7 +1170,7 @@ public struct ApplicationSignals: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1182,7 +1182,7 @@ public struct ApplicationSignals: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/untag-resource", 
@@ -1202,7 +1202,7 @@ public struct ApplicationSignals: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1214,7 +1214,7 @@ public struct ApplicationSignals: AWSService {
     /// Updates an existing service level objective (SLO). If you omit parameters, the previous values of those parameters are retained.  You cannot change from a period-based SLO to a request-based SLO, or change from a request-based SLO to a period-based SLO.
     @Sendable
     @inlinable
-    public func updateServiceLevelObjective(_ input: UpdateServiceLevelObjectiveInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceLevelObjectiveOutput {
+    public func updateServiceLevelObjective(_ input: UpdateServiceLevelObjectiveInput, logger: Logger = .current) async throws -> UpdateServiceLevelObjectiveOutput {
         try await self.client.execute(
             operation: "UpdateServiceLevelObjective", 
             path: "/slo/{Id}", 
@@ -1244,7 +1244,7 @@ public struct ApplicationSignals: AWSService {
         id: String,
         requestBasedSliConfig: RequestBasedServiceLevelIndicatorConfig? = nil,
         sliConfig: ServiceLevelIndicatorConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceLevelObjectiveOutput {
         let input = UpdateServiceLevelObjectiveInput(
             autoInvestigationEnabled: autoInvestigationEnabled, 
@@ -1280,7 +1280,7 @@ extension ApplicationSignals {
     @inlinable
     public func getInstrumentationConfigurationStatusPaginator(
         _ input: GetInstrumentationConfigurationStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetInstrumentationConfigurationStatusRequest, GetInstrumentationConfigurationStatusResponse> {
         return .init(
             input: input,
@@ -1314,7 +1314,7 @@ extension ApplicationSignals {
         signalType: DynamicInstrumentationSignalType,
         startTime: Date? = nil,
         status: InstrumentationConfigurationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetInstrumentationConfigurationStatusRequest, GetInstrumentationConfigurationStatusResponse> {
         let input = GetInstrumentationConfigurationStatusRequest(
             endTime: endTime, 
@@ -1338,7 +1338,7 @@ extension ApplicationSignals {
     @inlinable
     public func listEntityEventsPaginator(
         _ input: ListEntityEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntityEventsInput, ListEntityEventsOutput> {
         return .init(
             input: input,
@@ -1362,7 +1362,7 @@ extension ApplicationSignals {
         entity: [String: String],
         maxResults: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntityEventsInput, ListEntityEventsOutput> {
         let input = ListEntityEventsInput(
             endTime: endTime, 
@@ -1381,7 +1381,7 @@ extension ApplicationSignals {
     @inlinable
     public func listInstrumentationConfigurationsPaginator(
         _ input: ListInstrumentationConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstrumentationConfigurationsRequest, InstrumentationConfigurationsPage> {
         return .init(
             input: input,
@@ -1407,7 +1407,7 @@ extension ApplicationSignals {
         maxResults: Int? = nil,
         service: String,
         syncedAt: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstrumentationConfigurationsRequest, InstrumentationConfigurationsPage> {
         let input = ListInstrumentationConfigurationsRequest(
             environment: environment, 
@@ -1427,7 +1427,7 @@ extension ApplicationSignals {
     @inlinable
     public func listServiceDependenciesPaginator(
         _ input: ListServiceDependenciesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceDependenciesInput, ListServiceDependenciesOutput> {
         return .init(
             input: input,
@@ -1451,7 +1451,7 @@ extension ApplicationSignals {
         keyAttributes: [String: String],
         maxResults: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceDependenciesInput, ListServiceDependenciesOutput> {
         let input = ListServiceDependenciesInput(
             endTime: endTime, 
@@ -1470,7 +1470,7 @@ extension ApplicationSignals {
     @inlinable
     public func listServiceDependentsPaginator(
         _ input: ListServiceDependentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceDependentsInput, ListServiceDependentsOutput> {
         return .init(
             input: input,
@@ -1494,7 +1494,7 @@ extension ApplicationSignals {
         keyAttributes: [String: String],
         maxResults: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceDependentsInput, ListServiceDependentsOutput> {
         let input = ListServiceDependentsInput(
             endTime: endTime, 
@@ -1513,7 +1513,7 @@ extension ApplicationSignals {
     @inlinable
     public func listServiceLevelObjectiveExclusionWindowsPaginator(
         _ input: ListServiceLevelObjectiveExclusionWindowsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceLevelObjectiveExclusionWindowsInput, ListServiceLevelObjectiveExclusionWindowsOutput> {
         return .init(
             input: input,
@@ -1533,7 +1533,7 @@ extension ApplicationSignals {
     public func listServiceLevelObjectiveExclusionWindowsPaginator(
         id: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceLevelObjectiveExclusionWindowsInput, ListServiceLevelObjectiveExclusionWindowsOutput> {
         let input = ListServiceLevelObjectiveExclusionWindowsInput(
             id: id, 
@@ -1550,7 +1550,7 @@ extension ApplicationSignals {
     @inlinable
     public func listServiceLevelObjectivesPaginator(
         _ input: ListServiceLevelObjectivesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceLevelObjectivesInput, ListServiceLevelObjectivesOutput> {
         return .init(
             input: input,
@@ -1582,7 +1582,7 @@ extension ApplicationSignals {
         metricSourceTypes: [MetricSourceType]? = nil,
         operationName: String? = nil,
         sloOwnerAwsAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceLevelObjectivesInput, ListServiceLevelObjectivesOutput> {
         let input = ListServiceLevelObjectivesInput(
             dependencyConfig: dependencyConfig, 
@@ -1605,7 +1605,7 @@ extension ApplicationSignals {
     @inlinable
     public func listServiceOperationsPaginator(
         _ input: ListServiceOperationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceOperationsInput, ListServiceOperationsOutput> {
         return .init(
             input: input,
@@ -1629,7 +1629,7 @@ extension ApplicationSignals {
         keyAttributes: [String: String],
         maxResults: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceOperationsInput, ListServiceOperationsOutput> {
         let input = ListServiceOperationsInput(
             endTime: endTime, 
@@ -1648,7 +1648,7 @@ extension ApplicationSignals {
     @inlinable
     public func listServiceStatesPaginator(
         _ input: ListServiceStatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceStatesInput, ListServiceStatesOutput> {
         return .init(
             input: input,
@@ -1676,7 +1676,7 @@ extension ApplicationSignals {
         includeLinkedAccounts: Bool? = nil,
         maxResults: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceStatesInput, ListServiceStatesOutput> {
         let input = ListServiceStatesInput(
             attributeFilters: attributeFilters, 
@@ -1697,7 +1697,7 @@ extension ApplicationSignals {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesInput, ListServicesOutput> {
         return .init(
             input: input,
@@ -1723,7 +1723,7 @@ extension ApplicationSignals {
         includeLinkedAccounts: Bool? = nil,
         maxResults: Int? = nil,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesInput, ListServicesOutput> {
         let input = ListServicesInput(
             awsAccountId: awsAccountId, 

@@ -176,7 +176,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Associates the specified origination identity with a pool. If the origination identity is a phone number and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools. If the origination identity configuration doesn't match the pool's configuration, an error is returned.
     @Sendable
     @inlinable
-    public func associateOriginationIdentity(_ input: AssociateOriginationIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateOriginationIdentityResult {
+    public func associateOriginationIdentity(_ input: AssociateOriginationIdentityRequest, logger: Logger = .current) async throws -> AssociateOriginationIdentityResult {
         try await self.client.execute(
             operation: "AssociateOriginationIdentity", 
             path: "/", 
@@ -200,7 +200,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         isoCountryCode: String? = nil,
         originationIdentity: String,
         poolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateOriginationIdentityResult {
         let input = AssociateOriginationIdentityRequest(
             clientToken: clientToken, 
@@ -214,7 +214,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Associate a protect configuration with a configuration set. This replaces the configuration sets current protect configuration. A configuration set can only be associated with one protect configuration at a time. A protect configuration can be associated with multiple configuration sets.
     @Sendable
     @inlinable
-    public func associateProtectConfiguration(_ input: AssociateProtectConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateProtectConfigurationResult {
+    public func associateProtectConfiguration(_ input: AssociateProtectConfigurationRequest, logger: Logger = .current) async throws -> AssociateProtectConfigurationResult {
         try await self.client.execute(
             operation: "AssociateProtectConfiguration", 
             path: "/", 
@@ -234,7 +234,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func associateProtectConfiguration(
         configurationSetName: String,
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateProtectConfigurationResult {
         let input = AssociateProtectConfigurationRequest(
             configurationSetName: configurationSetName, 
@@ -246,7 +246,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Returns information about a destination phone number, including whether the number type and whether it is valid, the carrier, and more.
     @Sendable
     @inlinable
-    public func carrierLookup(_ input: CarrierLookupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CarrierLookupResult {
+    public func carrierLookup(_ input: CarrierLookupRequest, logger: Logger = .current) async throws -> CarrierLookupResult {
         try await self.client.execute(
             operation: "CarrierLookup", 
             path: "/", 
@@ -264,7 +264,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func carrierLookup(
         phoneNumber: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CarrierLookupResult {
         let input = CarrierLookupRequest(
             phoneNumber: phoneNumber
@@ -275,7 +275,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new configuration set. After you create the configuration set, you can add one or more event destinations to it. A configuration set is a set of rules that you apply to the SMS and voice messages that you send. When you send a message, you can optionally specify a single configuration set.
     @Sendable
     @inlinable
-    public func createConfigurationSet(_ input: CreateConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationSetResult {
+    public func createConfigurationSet(_ input: CreateConfigurationSetRequest, logger: Logger = .current) async throws -> CreateConfigurationSetResult {
         try await self.client.execute(
             operation: "CreateConfigurationSet", 
             path: "/", 
@@ -297,7 +297,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         clientToken: String? = CreateConfigurationSetRequest.idempotencyToken(),
         configurationSetName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationSetResult {
         let input = CreateConfigurationSetRequest(
             clientToken: clientToken, 
@@ -310,7 +310,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new event destination in a configuration set. An event destination is a location where you send message events. The event options are Amazon CloudWatch, Amazon Data Firehose, or Amazon SNS. For example, when a message is delivered successfully, you can send information about that event to an event destination, or send notifications to endpoints that are subscribed to an Amazon SNS topic.  You can only create one event destination at a time. You must provide a value for a single event destination using either CloudWatchLogsDestination, KinesisFirehoseDestination or SnsDestination. If an event destination isn't provided then an exception is returned. Each configuration set can contain between 0 and 5 event destinations. Each event destination can contain a reference to a single destination, such as a CloudWatch or Firehose destination.
     @Sendable
     @inlinable
-    public func createEventDestination(_ input: CreateEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventDestinationResult {
+    public func createEventDestination(_ input: CreateEventDestinationRequest, logger: Logger = .current) async throws -> CreateEventDestinationResult {
         try await self.client.execute(
             operation: "CreateEventDestination", 
             path: "/", 
@@ -340,7 +340,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         kinesisFirehoseDestination: KinesisFirehoseDestination? = nil,
         matchingEventTypes: [EventType],
         snsDestination: SnsDestination? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventDestinationResult {
         let input = CreateEventDestinationRequest(
             clientToken: clientToken, 
@@ -357,7 +357,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new notify configuration for managed messaging. A notify configuration defines the settings for sending templated messages, including the display name, use case, enabled channels, and enabled countries.
     @Sendable
     @inlinable
-    public func createNotifyConfiguration(_ input: CreateNotifyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotifyConfigurationResult {
+    public func createNotifyConfiguration(_ input: CreateNotifyConfigurationRequest, logger: Logger = .current) async throws -> CreateNotifyConfigurationResult {
         try await self.client.execute(
             operation: "CreateNotifyConfiguration", 
             path: "/", 
@@ -391,7 +391,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         poolId: String? = nil,
         tags: [Tag]? = nil,
         useCase: NotifyConfigurationUseCase,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotifyConfigurationResult {
         let input = CreateNotifyConfigurationRequest(
             clientToken: clientToken, 
@@ -410,7 +410,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new opt-out list. If the opt-out list name already exists, an error is returned. An opt-out list is a list of phone numbers that are opted out, meaning you can't send SMS or voice messages to them. If end user replies with the keyword "STOP," an entry for the phone number is added to the opt-out list. In addition to STOP, your recipients can use any supported opt-out keyword, such as CANCEL or OPTOUT. For a list of supported opt-out keywords, see  SMS opt out  in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func createOptOutList(_ input: CreateOptOutListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOptOutListResult {
+    public func createOptOutList(_ input: CreateOptOutListRequest, logger: Logger = .current) async throws -> CreateOptOutListResult {
         try await self.client.execute(
             operation: "CreateOptOutList", 
             path: "/", 
@@ -432,7 +432,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         clientToken: String? = CreateOptOutListRequest.idempotencyToken(),
         optOutListName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOptOutListResult {
         let input = CreateOptOutListRequest(
             clientToken: clientToken, 
@@ -445,7 +445,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new pool and associates the specified origination identity to the pool. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account. The new pool inherits its configuration from the specified origination identity. This includes keywords, message type, opt-out list, two-way configuration, and self-managed opt-out configuration. Deletion protection isn't inherited from the origination identity and defaults to false. If the origination identity is a phone number and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools.
     @Sendable
     @inlinable
-    public func createPool(_ input: CreatePoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePoolResult {
+    public func createPool(_ input: CreatePoolRequest, logger: Logger = .current) async throws -> CreatePoolResult {
         try await self.client.execute(
             operation: "CreatePool", 
             path: "/", 
@@ -473,7 +473,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         messageType: MessageType,
         originationIdentity: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePoolResult {
         let input = CreatePoolRequest(
             clientToken: clientToken, 
@@ -489,7 +489,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Create a new protect configuration. By default all country rule sets for each capability are set to ALLOW. Update the country rule sets using UpdateProtectConfigurationCountryRuleSet. A protect configurations name is stored as a Tag with the key set to Name and value as the name of the protect configuration.
     @Sendable
     @inlinable
-    public func createProtectConfiguration(_ input: CreateProtectConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProtectConfigurationResult {
+    public func createProtectConfiguration(_ input: CreateProtectConfigurationRequest, logger: Logger = .current) async throws -> CreateProtectConfigurationResult {
         try await self.client.execute(
             operation: "CreateProtectConfiguration", 
             path: "/", 
@@ -511,7 +511,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         clientToken: String? = CreateProtectConfigurationRequest.idempotencyToken(),
         deletionProtectionEnabled: Bool? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProtectConfigurationResult {
         let input = CreateProtectConfigurationRequest(
             clientToken: clientToken, 
@@ -524,7 +524,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new RCS agent for sending rich messages through the RCS channel. The RCS agent serves as an origination identity for sending RCS messages to your recipients.
     @Sendable
     @inlinable
-    public func createRcsAgent(_ input: CreateRcsAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRcsAgentResult {
+    public func createRcsAgent(_ input: CreateRcsAgentRequest, logger: Logger = .current) async throws -> CreateRcsAgentResult {
         try await self.client.execute(
             operation: "CreateRcsAgent", 
             path: "/", 
@@ -548,7 +548,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         deletionProtectionEnabled: Bool? = nil,
         optOutListName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRcsAgentResult {
         let input = CreateRcsAgentRequest(
             clientToken: clientToken, 
@@ -562,7 +562,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new registration based on the RegistrationType field.
     @Sendable
     @inlinable
-    public func createRegistration(_ input: CreateRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistrationResult {
+    public func createRegistration(_ input: CreateRegistrationRequest, logger: Logger = .current) async throws -> CreateRegistrationResult {
         try await self.client.execute(
             operation: "CreateRegistration", 
             path: "/", 
@@ -584,7 +584,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         clientToken: String? = CreateRegistrationRequest.idempotencyToken(),
         registrationType: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistrationResult {
         let input = CreateRegistrationRequest(
             clientToken: clientToken, 
@@ -597,7 +597,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Associate the registration with an origination identity such as a phone number or sender ID.
     @Sendable
     @inlinable
-    public func createRegistrationAssociation(_ input: CreateRegistrationAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistrationAssociationResult {
+    public func createRegistrationAssociation(_ input: CreateRegistrationAssociationRequest, logger: Logger = .current) async throws -> CreateRegistrationAssociationResult {
         try await self.client.execute(
             operation: "CreateRegistrationAssociation", 
             path: "/", 
@@ -617,7 +617,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func createRegistrationAssociation(
         registrationId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistrationAssociationResult {
         let input = CreateRegistrationAssociationRequest(
             registrationId: registrationId, 
@@ -629,7 +629,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Create a new registration attachment to use for uploading a file or a URL to a file. The maximum file size is 5MB and valid file extensions are PDF, JPEG and PNG. For example, many sender ID registrations require a signed “letter of authorization” (LOA) to be submitted. Use either AttachmentUrl or AttachmentBody to upload your attachment. If both are specified then an exception is returned.
     @Sendable
     @inlinable
-    public func createRegistrationAttachment(_ input: CreateRegistrationAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistrationAttachmentResult {
+    public func createRegistrationAttachment(_ input: CreateRegistrationAttachmentRequest, logger: Logger = .current) async throws -> CreateRegistrationAttachmentResult {
         try await self.client.execute(
             operation: "CreateRegistrationAttachment", 
             path: "/", 
@@ -653,7 +653,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         attachmentUrl: String? = nil,
         clientToken: String? = CreateRegistrationAttachmentRequest.idempotencyToken(),
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistrationAttachmentResult {
         let input = CreateRegistrationAttachmentRequest(
             attachmentBody: attachmentBody, 
@@ -667,7 +667,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Create a new version of the registration and increase the VersionNumber. The previous version of the registration becomes read-only.
     @Sendable
     @inlinable
-    public func createRegistrationVersion(_ input: CreateRegistrationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistrationVersionResult {
+    public func createRegistrationVersion(_ input: CreateRegistrationVersionRequest, logger: Logger = .current) async throws -> CreateRegistrationVersionResult {
         try await self.client.execute(
             operation: "CreateRegistrationVersion", 
             path: "/", 
@@ -685,7 +685,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func createRegistrationVersion(
         registrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistrationVersionResult {
         let input = CreateRegistrationVersionRequest(
             registrationId: registrationId
@@ -696,7 +696,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// You can only send messages to verified destination numbers when your account is in the sandbox. You can add up to 10 verified destination numbers.
     @Sendable
     @inlinable
-    public func createVerifiedDestinationNumber(_ input: CreateVerifiedDestinationNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVerifiedDestinationNumberResult {
+    public func createVerifiedDestinationNumber(_ input: CreateVerifiedDestinationNumberRequest, logger: Logger = .current) async throws -> CreateVerifiedDestinationNumberResult {
         try await self.client.execute(
             operation: "CreateVerifiedDestinationNumber", 
             path: "/", 
@@ -720,7 +720,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         destinationPhoneNumber: String,
         rcsAgentId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVerifiedDestinationNumberResult {
         let input = CreateVerifiedDestinationNumberRequest(
             clientToken: clientToken, 
@@ -734,7 +734,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Removes the current account default protect configuration.
     @Sendable
     @inlinable
-    public func deleteAccountDefaultProtectConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountDefaultProtectConfigurationResult {
+    public func deleteAccountDefaultProtectConfiguration(logger: Logger = .current) async throws -> DeleteAccountDefaultProtectConfigurationResult {
         try await self.client.execute(
             operation: "DeleteAccountDefaultProtectConfiguration", 
             path: "/", 
@@ -747,7 +747,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing configuration set. A configuration set is a set of rules that you apply to voice and SMS messages that you send. In a configuration set, you can specify a destination for specific types of events related to voice and SMS messages.
     @Sendable
     @inlinable
-    public func deleteConfigurationSet(_ input: DeleteConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationSetResult {
+    public func deleteConfigurationSet(_ input: DeleteConfigurationSetRequest, logger: Logger = .current) async throws -> DeleteConfigurationSetResult {
         try await self.client.execute(
             operation: "DeleteConfigurationSet", 
             path: "/", 
@@ -765,7 +765,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteConfigurationSet(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationSetResult {
         let input = DeleteConfigurationSetRequest(
             configurationSetName: configurationSetName
@@ -776,7 +776,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing default message type on a configuration set.  A message type is a type of messages that you plan to send. If you send account-related messages or time-sensitive messages such as one-time passcodes, choose Transactional. If you plan to send messages that contain marketing material or other promotional content, choose Promotional. This setting applies to your entire Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteDefaultMessageType(_ input: DeleteDefaultMessageTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDefaultMessageTypeResult {
+    public func deleteDefaultMessageType(_ input: DeleteDefaultMessageTypeRequest, logger: Logger = .current) async throws -> DeleteDefaultMessageTypeResult {
         try await self.client.execute(
             operation: "DeleteDefaultMessageType", 
             path: "/", 
@@ -794,7 +794,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteDefaultMessageType(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDefaultMessageTypeResult {
         let input = DeleteDefaultMessageTypeRequest(
             configurationSetName: configurationSetName
@@ -805,7 +805,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing default sender ID on a configuration set. A default sender ID is the identity that appears on recipients' devices when they receive SMS messages. Support for sender ID capabilities varies by country or region.
     @Sendable
     @inlinable
-    public func deleteDefaultSenderId(_ input: DeleteDefaultSenderIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDefaultSenderIdResult {
+    public func deleteDefaultSenderId(_ input: DeleteDefaultSenderIdRequest, logger: Logger = .current) async throws -> DeleteDefaultSenderIdResult {
         try await self.client.execute(
             operation: "DeleteDefaultSenderId", 
             path: "/", 
@@ -823,7 +823,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteDefaultSenderId(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDefaultSenderIdResult {
         let input = DeleteDefaultSenderIdRequest(
             configurationSetName: configurationSetName
@@ -834,7 +834,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing event destination. An event destination is a location where you send response information about the messages that you send. For example, when a message is delivered successfully, you can send information about that event to an Amazon CloudWatch destination, or send notifications to endpoints that are subscribed to an Amazon SNS topic.
     @Sendable
     @inlinable
-    public func deleteEventDestination(_ input: DeleteEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventDestinationResult {
+    public func deleteEventDestination(_ input: DeleteEventDestinationRequest, logger: Logger = .current) async throws -> DeleteEventDestinationResult {
         try await self.client.execute(
             operation: "DeleteEventDestination", 
             path: "/", 
@@ -854,7 +854,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func deleteEventDestination(
         configurationSetName: String,
         eventDestinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventDestinationResult {
         let input = DeleteEventDestinationRequest(
             configurationSetName: configurationSetName, 
@@ -866,7 +866,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing keyword from an origination phone number or pool. A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, End User Messaging SMS responds with a customizable message. Keywords "HELP" and "STOP" can't be deleted or modified.
     @Sendable
     @inlinable
-    public func deleteKeyword(_ input: DeleteKeywordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKeywordResult {
+    public func deleteKeyword(_ input: DeleteKeywordRequest, logger: Logger = .current) async throws -> DeleteKeywordResult {
         try await self.client.execute(
             operation: "DeleteKeyword", 
             path: "/", 
@@ -886,7 +886,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func deleteKeyword(
         keyword: String,
         originationIdentity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKeywordResult {
         let input = DeleteKeywordRequest(
             keyword: keyword, 
@@ -898,7 +898,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an account-level monthly spending limit override for sending multimedia messages (MMS). Deleting a spend limit override will set the EnforcedLimit to equal the MaxLimit, which is controlled by Amazon Web Services. For more information on spend limits (quotas) see Quotas for Server Migration Service in the Server Migration Service User Guide.
     @Sendable
     @inlinable
-    public func deleteMediaMessageSpendLimitOverride(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMediaMessageSpendLimitOverrideResult {
+    public func deleteMediaMessageSpendLimitOverride(logger: Logger = .current) async throws -> DeleteMediaMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "DeleteMediaMessageSpendLimitOverride", 
             path: "/", 
@@ -911,7 +911,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing notify configuration. If deletion protection is enabled, an error is returned.
     @Sendable
     @inlinable
-    public func deleteNotifyConfiguration(_ input: DeleteNotifyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNotifyConfigurationResult {
+    public func deleteNotifyConfiguration(_ input: DeleteNotifyConfigurationRequest, logger: Logger = .current) async throws -> DeleteNotifyConfigurationResult {
         try await self.client.execute(
             operation: "DeleteNotifyConfiguration", 
             path: "/", 
@@ -929,7 +929,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteNotifyConfiguration(
         notifyConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNotifyConfigurationResult {
         let input = DeleteNotifyConfigurationRequest(
             notifyConfigurationId: notifyConfigurationId
@@ -940,7 +940,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an account-level monthly spending limit override for sending notify messages. Deleting a spend limit override will set the EnforcedLimit to equal the MaxLimit, which is controlled by Amazon Web Services. For more information on spend limits (quotas) see Quotas  in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func deleteNotifyMessageSpendLimitOverride(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNotifyMessageSpendLimitOverrideResult {
+    public func deleteNotifyMessageSpendLimitOverride(logger: Logger = .current) async throws -> DeleteNotifyMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "DeleteNotifyMessageSpendLimitOverride", 
             path: "/", 
@@ -953,7 +953,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing opt-out list. All opted out phone numbers in the opt-out list are deleted. If the specified opt-out list name doesn't exist or is in-use by an origination phone number or pool, an error is returned.
     @Sendable
     @inlinable
-    public func deleteOptOutList(_ input: DeleteOptOutListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOptOutListResult {
+    public func deleteOptOutList(_ input: DeleteOptOutListRequest, logger: Logger = .current) async throws -> DeleteOptOutListResult {
         try await self.client.execute(
             operation: "DeleteOptOutList", 
             path: "/", 
@@ -971,7 +971,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteOptOutList(
         optOutListName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOptOutListResult {
         let input = DeleteOptOutListRequest(
             optOutListName: optOutListName
@@ -982,7 +982,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing opted out destination phone number from the specified opt-out list. Each destination phone number can only be deleted once every 30 days. If the specified destination phone number doesn't exist or if the opt-out list doesn't exist, an error is returned.
     @Sendable
     @inlinable
-    public func deleteOptedOutNumber(_ input: DeleteOptedOutNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOptedOutNumberResult {
+    public func deleteOptedOutNumber(_ input: DeleteOptedOutNumberRequest, logger: Logger = .current) async throws -> DeleteOptedOutNumberResult {
         try await self.client.execute(
             operation: "DeleteOptedOutNumber", 
             path: "/", 
@@ -1002,7 +1002,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func deleteOptedOutNumber(
         optedOutNumber: String,
         optOutListName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOptedOutNumberResult {
         let input = DeleteOptedOutNumberRequest(
             optedOutNumber: optedOutNumber, 
@@ -1014,7 +1014,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing pool. Deleting a pool disassociates all origination identities from that pool. If the pool status isn't active or if deletion protection is enabled, an error is returned. A pool is a collection of phone numbers and SenderIds. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deletePool(_ input: DeletePoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePoolResult {
+    public func deletePool(_ input: DeletePoolRequest, logger: Logger = .current) async throws -> DeletePoolResult {
         try await self.client.execute(
             operation: "DeletePool", 
             path: "/", 
@@ -1032,7 +1032,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deletePool(
         poolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePoolResult {
         let input = DeletePoolRequest(
             poolId: poolId
@@ -1043,7 +1043,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Permanently delete the protect configuration. The protect configuration must have deletion protection disabled and must not be associated as the account default protect configuration or associated with a configuration set.
     @Sendable
     @inlinable
-    public func deleteProtectConfiguration(_ input: DeleteProtectConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProtectConfigurationResult {
+    public func deleteProtectConfiguration(_ input: DeleteProtectConfigurationRequest, logger: Logger = .current) async throws -> DeleteProtectConfigurationResult {
         try await self.client.execute(
             operation: "DeleteProtectConfiguration", 
             path: "/", 
@@ -1061,7 +1061,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteProtectConfiguration(
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProtectConfigurationResult {
         let input = DeleteProtectConfigurationRequest(
             protectConfigurationId: protectConfigurationId
@@ -1072,7 +1072,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Permanently delete the protect configuration rule set number override.
     @Sendable
     @inlinable
-    public func deleteProtectConfigurationRuleSetNumberOverride(_ input: DeleteProtectConfigurationRuleSetNumberOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProtectConfigurationRuleSetNumberOverrideResult {
+    public func deleteProtectConfigurationRuleSetNumberOverride(_ input: DeleteProtectConfigurationRuleSetNumberOverrideRequest, logger: Logger = .current) async throws -> DeleteProtectConfigurationRuleSetNumberOverrideResult {
         try await self.client.execute(
             operation: "DeleteProtectConfigurationRuleSetNumberOverride", 
             path: "/", 
@@ -1092,7 +1092,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func deleteProtectConfigurationRuleSetNumberOverride(
         destinationPhoneNumber: String,
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProtectConfigurationRuleSetNumberOverrideResult {
         let input = DeleteProtectConfigurationRuleSetNumberOverrideRequest(
             destinationPhoneNumber: destinationPhoneNumber, 
@@ -1104,7 +1104,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an existing RCS agent. If deletion protection is enabled, an error is returned.
     @Sendable
     @inlinable
-    public func deleteRcsAgent(_ input: DeleteRcsAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRcsAgentResult {
+    public func deleteRcsAgent(_ input: DeleteRcsAgentRequest, logger: Logger = .current) async throws -> DeleteRcsAgentResult {
         try await self.client.execute(
             operation: "DeleteRcsAgent", 
             path: "/", 
@@ -1122,7 +1122,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteRcsAgent(
         rcsAgentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRcsAgentResult {
         let input = DeleteRcsAgentRequest(
             rcsAgentId: rcsAgentId
@@ -1133,7 +1133,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an account-level monthly spending limit override for sending RCS messages. Deleting a spend limit override sets the EnforcedLimit to equal the MaxLimit, which is set by Amazon Web Services.
     @Sendable
     @inlinable
-    public func deleteRcsMessageSpendLimitOverride(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRcsMessageSpendLimitOverrideResult {
+    public func deleteRcsMessageSpendLimitOverride(logger: Logger = .current) async throws -> DeleteRcsMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "DeleteRcsMessageSpendLimitOverride", 
             path: "/", 
@@ -1146,7 +1146,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Permanently delete an existing registration from your account.
     @Sendable
     @inlinable
-    public func deleteRegistration(_ input: DeleteRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistrationResult {
+    public func deleteRegistration(_ input: DeleteRegistrationRequest, logger: Logger = .current) async throws -> DeleteRegistrationResult {
         try await self.client.execute(
             operation: "DeleteRegistration", 
             path: "/", 
@@ -1164,7 +1164,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteRegistration(
         registrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegistrationResult {
         let input = DeleteRegistrationRequest(
             registrationId: registrationId
@@ -1175,7 +1175,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Permanently delete the specified registration attachment.
     @Sendable
     @inlinable
-    public func deleteRegistrationAttachment(_ input: DeleteRegistrationAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistrationAttachmentResult {
+    public func deleteRegistrationAttachment(_ input: DeleteRegistrationAttachmentRequest, logger: Logger = .current) async throws -> DeleteRegistrationAttachmentResult {
         try await self.client.execute(
             operation: "DeleteRegistrationAttachment", 
             path: "/", 
@@ -1193,7 +1193,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteRegistrationAttachment(
         registrationAttachmentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegistrationAttachmentResult {
         let input = DeleteRegistrationAttachmentRequest(
             registrationAttachmentId: registrationAttachmentId
@@ -1204,7 +1204,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Delete the value in a registration form field.
     @Sendable
     @inlinable
-    public func deleteRegistrationFieldValue(_ input: DeleteRegistrationFieldValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistrationFieldValueResult {
+    public func deleteRegistrationFieldValue(_ input: DeleteRegistrationFieldValueRequest, logger: Logger = .current) async throws -> DeleteRegistrationFieldValueResult {
         try await self.client.execute(
             operation: "DeleteRegistrationFieldValue", 
             path: "/", 
@@ -1224,7 +1224,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func deleteRegistrationFieldValue(
         fieldPath: String,
         registrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegistrationFieldValueResult {
         let input = DeleteRegistrationFieldValueRequest(
             fieldPath: fieldPath, 
@@ -1236,7 +1236,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes the resource-based policy document attached to the End User Messaging SMS resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone number.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResult {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResult {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -1254,7 +1254,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResult {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1265,7 +1265,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an account-level monthly spending limit override for sending text messages. Deleting a spend limit override will set the EnforcedLimit to equal the MaxLimit, which is controlled by Amazon Web Services. For more information on spend limits (quotas) see Quotas  in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func deleteTextMessageSpendLimitOverride(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTextMessageSpendLimitOverrideResult {
+    public func deleteTextMessageSpendLimitOverride(logger: Logger = .current) async throws -> DeleteTextMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "DeleteTextMessageSpendLimitOverride", 
             path: "/", 
@@ -1278,7 +1278,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Delete a verified destination phone number.
     @Sendable
     @inlinable
-    public func deleteVerifiedDestinationNumber(_ input: DeleteVerifiedDestinationNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVerifiedDestinationNumberResult {
+    public func deleteVerifiedDestinationNumber(_ input: DeleteVerifiedDestinationNumberRequest, logger: Logger = .current) async throws -> DeleteVerifiedDestinationNumberResult {
         try await self.client.execute(
             operation: "DeleteVerifiedDestinationNumber", 
             path: "/", 
@@ -1296,7 +1296,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func deleteVerifiedDestinationNumber(
         verifiedDestinationNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVerifiedDestinationNumberResult {
         let input = DeleteVerifiedDestinationNumberRequest(
             verifiedDestinationNumberId: verifiedDestinationNumberId
@@ -1307,7 +1307,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Deletes an account level monthly spend limit override for sending voice messages. Deleting a spend limit override sets the EnforcedLimit equal to the MaxLimit, which is controlled by Amazon Web Services. For more information on spending limits (quotas) see Quotas  in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func deleteVoiceMessageSpendLimitOverride(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVoiceMessageSpendLimitOverrideResult {
+    public func deleteVoiceMessageSpendLimitOverride(logger: Logger = .current) async throws -> DeleteVoiceMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "DeleteVoiceMessageSpendLimitOverride", 
             path: "/", 
@@ -1320,7 +1320,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes attributes of your Amazon Web Services account. The supported account attributes include account tier, which indicates whether your account is in the sandbox or production environment. When you're ready to move your account out of the sandbox, create an Amazon Web Services Support case for a service limit increase request. New accounts are placed into an SMS or voice sandbox. The sandbox protects both Amazon Web Services end recipients and SMS or voice recipients from fraud and abuse.
     @Sendable
     @inlinable
-    public func describeAccountAttributes(_ input: DescribeAccountAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountAttributesResult {
+    public func describeAccountAttributes(_ input: DescribeAccountAttributesRequest, logger: Logger = .current) async throws -> DescribeAccountAttributesResult {
         try await self.client.execute(
             operation: "DescribeAccountAttributes", 
             path: "/", 
@@ -1340,7 +1340,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func describeAccountAttributes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountAttributesResult {
         let input = DescribeAccountAttributesRequest(
             maxResults: maxResults, 
@@ -1352,7 +1352,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the current End User Messaging SMS SMS Voice V2 resource quotas for your account. The description for a quota includes the quota name, current usage toward that quota, and the quota's maximum value. When you establish an Amazon Web Services account, the account has initial quotas on the maximum number of configuration sets, opt-out lists, phone numbers, and pools that you can create in a given Region. For more information see Quotas  in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func describeAccountLimits(_ input: DescribeAccountLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountLimitsResult {
+    public func describeAccountLimits(_ input: DescribeAccountLimitsRequest, logger: Logger = .current) async throws -> DescribeAccountLimitsResult {
         try await self.client.execute(
             operation: "DescribeAccountLimits", 
             path: "/", 
@@ -1372,7 +1372,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func describeAccountLimits(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountLimitsResult {
         let input = DescribeAccountLimitsRequest(
             maxResults: maxResults, 
@@ -1384,7 +1384,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the specified configuration sets or all in your account. If you specify configuration set names, the output includes information for only the specified configuration sets. If you specify filters, the output includes information for only those configuration sets that meet the filter criteria. If you don't specify configuration set names or filters, the output includes information for all configuration sets. If you specify a configuration set name that isn't valid, an error is returned.
     @Sendable
     @inlinable
-    public func describeConfigurationSets(_ input: DescribeConfigurationSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationSetsResult {
+    public func describeConfigurationSets(_ input: DescribeConfigurationSetsRequest, logger: Logger = .current) async throws -> DescribeConfigurationSetsResult {
         try await self.client.execute(
             operation: "DescribeConfigurationSets", 
             path: "/", 
@@ -1408,7 +1408,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         filters: [ConfigurationSetFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationSetsResult {
         let input = DescribeConfigurationSetsRequest(
             configurationSetNames: configurationSetNames, 
@@ -1422,7 +1422,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the specified keywords or all keywords on your origination phone number or pool. A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, End User Messaging SMS responds with a customizable message. If you specify a keyword that isn't valid, an error is returned.
     @Sendable
     @inlinable
-    public func describeKeywords(_ input: DescribeKeywordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKeywordsResult {
+    public func describeKeywords(_ input: DescribeKeywordsRequest, logger: Logger = .current) async throws -> DescribeKeywordsResult {
         try await self.client.execute(
             operation: "DescribeKeywords", 
             path: "/", 
@@ -1448,7 +1448,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         originationIdentity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeKeywordsResult {
         let input = DescribeKeywordsRequest(
             filters: filters, 
@@ -1463,7 +1463,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the specified notify configurations or all notify configurations in your account. If you specify notify configuration IDs, the output includes information for only the specified notify configurations. If you specify filters, the output includes information for only those notify configurations that meet the filter criteria. If you don't specify notify configuration IDs or filters, the output includes information for all notify configurations. If you specify a notify configuration ID that isn't valid, an error is returned.
     @Sendable
     @inlinable
-    public func describeNotifyConfigurations(_ input: DescribeNotifyConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotifyConfigurationsResult {
+    public func describeNotifyConfigurations(_ input: DescribeNotifyConfigurationsRequest, logger: Logger = .current) async throws -> DescribeNotifyConfigurationsResult {
         try await self.client.execute(
             operation: "DescribeNotifyConfigurations", 
             path: "/", 
@@ -1487,7 +1487,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         notifyConfigurationIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotifyConfigurationsResult {
         let input = DescribeNotifyConfigurationsRequest(
             filters: filters, 
@@ -1501,7 +1501,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the specified notify templates or all notify templates in your account. If you specify template IDs, the output includes information for only the specified notify templates. If you specify filters, the output includes information for only those notify templates that meet the filter criteria. If you don't specify template IDs or filters, the output includes information for all notify templates. If you specify a template ID that isn't valid, an error is returned.
     @Sendable
     @inlinable
-    public func describeNotifyTemplates(_ input: DescribeNotifyTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotifyTemplatesResult {
+    public func describeNotifyTemplates(_ input: DescribeNotifyTemplatesRequest, logger: Logger = .current) async throws -> DescribeNotifyTemplatesResult {
         try await self.client.execute(
             operation: "DescribeNotifyTemplates", 
             path: "/", 
@@ -1525,7 +1525,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotifyTemplatesResult {
         let input = DescribeNotifyTemplatesRequest(
             filters: filters, 
@@ -1539,7 +1539,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the specified opt-out list or all opt-out lists in your account. If you specify opt-out list names, the output includes information for only the specified opt-out lists. Opt-out lists include only those that meet the filter criteria. If you don't specify opt-out list names or filters, the output includes information for all opt-out lists. If you specify an opt-out list name that isn't valid, an error is returned.
     @Sendable
     @inlinable
-    public func describeOptOutLists(_ input: DescribeOptOutListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOptOutListsResult {
+    public func describeOptOutLists(_ input: DescribeOptOutListsRequest, logger: Logger = .current) async throws -> DescribeOptOutListsResult {
         try await self.client.execute(
             operation: "DescribeOptOutLists", 
             path: "/", 
@@ -1563,7 +1563,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         optOutListNames: [String]? = nil,
         owner: Owner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOptOutListsResult {
         let input = DescribeOptOutListsRequest(
             maxResults: maxResults, 
@@ -1577,7 +1577,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the specified opted out destination numbers or all opted out destination numbers in an opt-out list. If you specify opted out numbers, the output includes information for only the specified opted out numbers. If you specify filters, the output includes information for only those opted out numbers that meet the filter criteria. If you don't specify opted out numbers or filters, the output includes information for all opted out destination numbers in your opt-out list. If you specify an opted out number that isn't valid, an exception is returned.
     @Sendable
     @inlinable
-    public func describeOptedOutNumbers(_ input: DescribeOptedOutNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOptedOutNumbersResult {
+    public func describeOptedOutNumbers(_ input: DescribeOptedOutNumbersRequest, logger: Logger = .current) async throws -> DescribeOptedOutNumbersResult {
         try await self.client.execute(
             operation: "DescribeOptedOutNumbers", 
             path: "/", 
@@ -1603,7 +1603,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         optedOutNumbers: [String]? = nil,
         optOutListName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOptedOutNumbersResult {
         let input = DescribeOptedOutNumbersRequest(
             filters: filters, 
@@ -1618,7 +1618,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the specified origination phone number, or all the phone numbers in your account. If you specify phone number IDs, the output includes information for only the specified phone numbers. If you specify filters, the output includes information for only those phone numbers that meet the filter criteria. If you don't specify phone number IDs or filters, the output includes information for all phone numbers. If you specify a phone number ID that isn't valid, an error is returned.
     @Sendable
     @inlinable
-    public func describePhoneNumbers(_ input: DescribePhoneNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePhoneNumbersResult {
+    public func describePhoneNumbers(_ input: DescribePhoneNumbersRequest, logger: Logger = .current) async throws -> DescribePhoneNumbersResult {
         try await self.client.execute(
             operation: "DescribePhoneNumbers", 
             path: "/", 
@@ -1644,7 +1644,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         owner: Owner? = nil,
         phoneNumberIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePhoneNumbersResult {
         let input = DescribePhoneNumbersRequest(
             filters: filters, 
@@ -1659,7 +1659,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified pools or all pools associated with your Amazon Web Services account. If you specify pool IDs, the output includes information for only the specified pools. If you specify filters, the output includes information for only those pools that meet the filter criteria. If you don't specify pool IDs or filters, the output includes information for all pools. If you specify a pool ID that isn't valid, an error is returned. A pool is a collection of phone numbers and SenderIds. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describePools(_ input: DescribePoolsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePoolsResult {
+    public func describePools(_ input: DescribePoolsRequest, logger: Logger = .current) async throws -> DescribePoolsResult {
         try await self.client.execute(
             operation: "DescribePools", 
             path: "/", 
@@ -1685,7 +1685,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         owner: Owner? = nil,
         poolIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePoolsResult {
         let input = DescribePoolsRequest(
             filters: filters, 
@@ -1700,7 +1700,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the protect configurations that match any of filters. If a filter isn’t provided then all protect configurations are returned.
     @Sendable
     @inlinable
-    public func describeProtectConfigurations(_ input: DescribeProtectConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProtectConfigurationsResult {
+    public func describeProtectConfigurations(_ input: DescribeProtectConfigurationsRequest, logger: Logger = .current) async throws -> DescribeProtectConfigurationsResult {
         try await self.client.execute(
             operation: "DescribeProtectConfigurations", 
             path: "/", 
@@ -1724,7 +1724,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         protectConfigurationIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProtectConfigurationsResult {
         let input = DescribeProtectConfigurationsRequest(
             filters: filters, 
@@ -1738,7 +1738,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the per-country launch status of an RCS agent, including carrier-level details for each country.
     @Sendable
     @inlinable
-    public func describeRcsAgentCountryLaunchStatus(_ input: DescribeRcsAgentCountryLaunchStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRcsAgentCountryLaunchStatusResult {
+    public func describeRcsAgentCountryLaunchStatus(_ input: DescribeRcsAgentCountryLaunchStatusRequest, logger: Logger = .current) async throws -> DescribeRcsAgentCountryLaunchStatusResult {
         try await self.client.execute(
             operation: "DescribeRcsAgentCountryLaunchStatus", 
             path: "/", 
@@ -1764,7 +1764,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         rcsAgentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRcsAgentCountryLaunchStatusResult {
         let input = DescribeRcsAgentCountryLaunchStatusRequest(
             filters: filters, 
@@ -1779,7 +1779,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified RCS agents or all RCS agents associated with your Amazon Web Services account. If you specify RCS agent IDs, the output includes information for only the specified RCS agents. If you specify filters, the output includes information for only those RCS agents that meet the filter criteria. If you don't specify RCS agent IDs or filters, the output includes information for all RCS agents.
     @Sendable
     @inlinable
-    public func describeRcsAgents(_ input: DescribeRcsAgentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRcsAgentsResult {
+    public func describeRcsAgents(_ input: DescribeRcsAgentsRequest, logger: Logger = .current) async throws -> DescribeRcsAgentsResult {
         try await self.client.execute(
             operation: "DescribeRcsAgents", 
             path: "/", 
@@ -1805,7 +1805,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         owner: Owner? = nil,
         rcsAgentIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRcsAgentsResult {
         let input = DescribeRcsAgentsRequest(
             filters: filters, 
@@ -1820,7 +1820,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified registration attachments or all registration attachments associated with your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describeRegistrationAttachments(_ input: DescribeRegistrationAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegistrationAttachmentsResult {
+    public func describeRegistrationAttachments(_ input: DescribeRegistrationAttachmentsRequest, logger: Logger = .current) async throws -> DescribeRegistrationAttachmentsResult {
         try await self.client.execute(
             operation: "DescribeRegistrationAttachments", 
             path: "/", 
@@ -1844,7 +1844,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         registrationAttachmentIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegistrationAttachmentsResult {
         let input = DescribeRegistrationAttachmentsRequest(
             filters: filters, 
@@ -1858,7 +1858,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified registration type field definitions. You can use DescribeRegistrationFieldDefinitions to view the requirements for creating, filling out, and submitting each registration type.
     @Sendable
     @inlinable
-    public func describeRegistrationFieldDefinitions(_ input: DescribeRegistrationFieldDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegistrationFieldDefinitionsResult {
+    public func describeRegistrationFieldDefinitions(_ input: DescribeRegistrationFieldDefinitionsRequest, logger: Logger = .current) async throws -> DescribeRegistrationFieldDefinitionsResult {
         try await self.client.execute(
             operation: "DescribeRegistrationFieldDefinitions", 
             path: "/", 
@@ -1884,7 +1884,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         registrationType: String,
         sectionPath: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegistrationFieldDefinitionsResult {
         let input = DescribeRegistrationFieldDefinitionsRequest(
             fieldPaths: fieldPaths, 
@@ -1899,7 +1899,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified registration field values.
     @Sendable
     @inlinable
-    public func describeRegistrationFieldValues(_ input: DescribeRegistrationFieldValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegistrationFieldValuesResult {
+    public func describeRegistrationFieldValues(_ input: DescribeRegistrationFieldValuesRequest, logger: Logger = .current) async throws -> DescribeRegistrationFieldValuesResult {
         try await self.client.execute(
             operation: "DescribeRegistrationFieldValues", 
             path: "/", 
@@ -1927,7 +1927,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         registrationId: String,
         sectionPath: String? = nil,
         versionNumber: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegistrationFieldValuesResult {
         let input = DescribeRegistrationFieldValuesRequest(
             fieldPaths: fieldPaths, 
@@ -1943,7 +1943,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified registration section definitions. You can use DescribeRegistrationSectionDefinitions to view the requirements for creating, filling out, and submitting each registration type.
     @Sendable
     @inlinable
-    public func describeRegistrationSectionDefinitions(_ input: DescribeRegistrationSectionDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegistrationSectionDefinitionsResult {
+    public func describeRegistrationSectionDefinitions(_ input: DescribeRegistrationSectionDefinitionsRequest, logger: Logger = .current) async throws -> DescribeRegistrationSectionDefinitionsResult {
         try await self.client.execute(
             operation: "DescribeRegistrationSectionDefinitions", 
             path: "/", 
@@ -1967,7 +1967,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         registrationType: String,
         sectionPaths: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegistrationSectionDefinitionsResult {
         let input = DescribeRegistrationSectionDefinitionsRequest(
             maxResults: maxResults, 
@@ -1981,7 +1981,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified registration type definitions. You can use DescribeRegistrationTypeDefinitions to view the requirements for creating, filling out, and submitting each registration type.
     @Sendable
     @inlinable
-    public func describeRegistrationTypeDefinitions(_ input: DescribeRegistrationTypeDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegistrationTypeDefinitionsResult {
+    public func describeRegistrationTypeDefinitions(_ input: DescribeRegistrationTypeDefinitionsRequest, logger: Logger = .current) async throws -> DescribeRegistrationTypeDefinitionsResult {
         try await self.client.execute(
             operation: "DescribeRegistrationTypeDefinitions", 
             path: "/", 
@@ -2005,7 +2005,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         registrationTypes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegistrationTypeDefinitionsResult {
         let input = DescribeRegistrationTypeDefinitionsRequest(
             filters: filters, 
@@ -2019,7 +2019,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified registration version.
     @Sendable
     @inlinable
-    public func describeRegistrationVersions(_ input: DescribeRegistrationVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegistrationVersionsResult {
+    public func describeRegistrationVersions(_ input: DescribeRegistrationVersionsRequest, logger: Logger = .current) async throws -> DescribeRegistrationVersionsResult {
         try await self.client.execute(
             operation: "DescribeRegistrationVersions", 
             path: "/", 
@@ -2045,7 +2045,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         registrationId: String,
         versionNumbers: [Int64]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegistrationVersionsResult {
         let input = DescribeRegistrationVersionsRequest(
             filters: filters, 
@@ -2060,7 +2060,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified registrations.
     @Sendable
     @inlinable
-    public func describeRegistrations(_ input: DescribeRegistrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegistrationsResult {
+    public func describeRegistrations(_ input: DescribeRegistrationsRequest, logger: Logger = .current) async throws -> DescribeRegistrationsResult {
         try await self.client.execute(
             operation: "DescribeRegistrations", 
             path: "/", 
@@ -2084,7 +2084,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         registrationIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegistrationsResult {
         let input = DescribeRegistrationsRequest(
             filters: filters, 
@@ -2098,7 +2098,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the specified SenderIds or all SenderIds associated with your Amazon Web Services account. If you specify SenderIds, the output includes information for only the specified SenderIds. If you specify filters, the output includes information for only those SenderIds that meet the filter criteria. If you don't specify SenderIds or filters, the output includes information for all SenderIds. f you specify a sender ID that isn't valid, an error is returned.
     @Sendable
     @inlinable
-    public func describeSenderIds(_ input: DescribeSenderIdsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSenderIdsResult {
+    public func describeSenderIds(_ input: DescribeSenderIdsRequest, logger: Logger = .current) async throws -> DescribeSenderIdsResult {
         try await self.client.execute(
             operation: "DescribeSenderIds", 
             path: "/", 
@@ -2124,7 +2124,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         owner: Owner? = nil,
         senderIds: [SenderIdAndCountry]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSenderIdsResult {
         let input = DescribeSenderIdsRequest(
             filters: filters, 
@@ -2139,7 +2139,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Describes the current monthly spend limits for sending voice and text messages. When you establish an Amazon Web Services account, the account has initial monthly spend limit in a given Region. For more information on increasing your monthly spend limit, see  Requesting increases to your monthly SMS, MMS, or Voice spending quota  in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func describeSpendLimits(_ input: DescribeSpendLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSpendLimitsResult {
+    public func describeSpendLimits(_ input: DescribeSpendLimitsRequest, logger: Logger = .current) async throws -> DescribeSpendLimitsResult {
         try await self.client.execute(
             operation: "DescribeSpendLimits", 
             path: "/", 
@@ -2159,7 +2159,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func describeSpendLimits(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSpendLimitsResult {
         let input = DescribeSpendLimitsRequest(
             maxResults: maxResults, 
@@ -2171,7 +2171,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the specified verified destination numbers.
     @Sendable
     @inlinable
-    public func describeVerifiedDestinationNumbers(_ input: DescribeVerifiedDestinationNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVerifiedDestinationNumbersResult {
+    public func describeVerifiedDestinationNumbers(_ input: DescribeVerifiedDestinationNumbersRequest, logger: Logger = .current) async throws -> DescribeVerifiedDestinationNumbersResult {
         try await self.client.execute(
             operation: "DescribeVerifiedDestinationNumbers", 
             path: "/", 
@@ -2197,7 +2197,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         verifiedDestinationNumberIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVerifiedDestinationNumbersResult {
         let input = DescribeVerifiedDestinationNumbersRequest(
             destinationPhoneNumbers: destinationPhoneNumbers, 
@@ -2212,7 +2212,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Removes the specified origination identity from an existing pool. If the origination identity isn't associated with the specified pool, an error is returned.
     @Sendable
     @inlinable
-    public func disassociateOriginationIdentity(_ input: DisassociateOriginationIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateOriginationIdentityResult {
+    public func disassociateOriginationIdentity(_ input: DisassociateOriginationIdentityRequest, logger: Logger = .current) async throws -> DisassociateOriginationIdentityResult {
         try await self.client.execute(
             operation: "DisassociateOriginationIdentity", 
             path: "/", 
@@ -2236,7 +2236,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         isoCountryCode: String? = nil,
         originationIdentity: String,
         poolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateOriginationIdentityResult {
         let input = DisassociateOriginationIdentityRequest(
             clientToken: clientToken, 
@@ -2250,7 +2250,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Disassociate a protect configuration from a configuration set.
     @Sendable
     @inlinable
-    public func disassociateProtectConfiguration(_ input: DisassociateProtectConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateProtectConfigurationResult {
+    public func disassociateProtectConfiguration(_ input: DisassociateProtectConfigurationRequest, logger: Logger = .current) async throws -> DisassociateProtectConfigurationResult {
         try await self.client.execute(
             operation: "DisassociateProtectConfiguration", 
             path: "/", 
@@ -2270,7 +2270,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func disassociateProtectConfiguration(
         configurationSetName: String,
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateProtectConfigurationResult {
         let input = DisassociateProtectConfigurationRequest(
             configurationSetName: configurationSetName, 
@@ -2282,7 +2282,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Discard the current version of the registration.
     @Sendable
     @inlinable
-    public func discardRegistrationVersion(_ input: DiscardRegistrationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DiscardRegistrationVersionResult {
+    public func discardRegistrationVersion(_ input: DiscardRegistrationVersionRequest, logger: Logger = .current) async throws -> DiscardRegistrationVersionResult {
         try await self.client.execute(
             operation: "DiscardRegistrationVersion", 
             path: "/", 
@@ -2300,7 +2300,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func discardRegistrationVersion(
         registrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DiscardRegistrationVersionResult {
         let input = DiscardRegistrationVersionRequest(
             registrationId: registrationId
@@ -2311,7 +2311,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieve the CountryRuleSet for the specified NumberCapability from a protect configuration.
     @Sendable
     @inlinable
-    public func getProtectConfigurationCountryRuleSet(_ input: GetProtectConfigurationCountryRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProtectConfigurationCountryRuleSetResult {
+    public func getProtectConfigurationCountryRuleSet(_ input: GetProtectConfigurationCountryRuleSetRequest, logger: Logger = .current) async throws -> GetProtectConfigurationCountryRuleSetResult {
         try await self.client.execute(
             operation: "GetProtectConfigurationCountryRuleSet", 
             path: "/", 
@@ -2331,7 +2331,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func getProtectConfigurationCountryRuleSet(
         numberCapability: NumberCapability,
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProtectConfigurationCountryRuleSetResult {
         let input = GetProtectConfigurationCountryRuleSetRequest(
             numberCapability: numberCapability, 
@@ -2343,7 +2343,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieves the JSON text of the resource-based policy document attached to the End User Messaging SMS resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone number.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResult {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResult {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -2361,7 +2361,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResult {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -2375,7 +2375,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// ResourceNotFoundException is thrown only for invalid RegistrationId (campaign not found).
     @Sendable
     @inlinable
-    public func listAvailablePhoneNumbers(_ input: ListAvailablePhoneNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailablePhoneNumbersResult {
+    public func listAvailablePhoneNumbers(_ input: ListAvailablePhoneNumbersRequest, logger: Logger = .current) async throws -> ListAvailablePhoneNumbersResult {
         try await self.client.execute(
             operation: "ListAvailablePhoneNumbers", 
             path: "/", 
@@ -2408,7 +2408,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         numberPreference: [NumberPreferenceItem]? = nil,
         numberType: SearchableNumberType,
         registrationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAvailablePhoneNumbersResult {
         let input = ListAvailablePhoneNumbersRequest(
             isoCountryCode: isoCountryCode, 
@@ -2425,7 +2425,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Lists countries that support notify messaging. You can optionally filter by channel, use case, or tier.
     @Sendable
     @inlinable
-    public func listNotifyCountries(_ input: ListNotifyCountriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotifyCountriesResult {
+    public func listNotifyCountries(_ input: ListNotifyCountriesRequest, logger: Logger = .current) async throws -> ListNotifyCountriesResult {
         try await self.client.execute(
             operation: "ListNotifyCountries", 
             path: "/", 
@@ -2451,7 +2451,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         nextToken: String? = nil,
         tier: NotifyConfigurationTier? = nil,
         useCases: [NotifyConfigurationUseCase]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotifyCountriesResult {
         let input = ListNotifyCountriesRequest(
             channels: channels, 
@@ -2466,7 +2466,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Lists all associated origination identities in your pool. If you specify filters, the output includes information for only those origination identities that meet the filter criteria.
     @Sendable
     @inlinable
-    public func listPoolOriginationIdentities(_ input: ListPoolOriginationIdentitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoolOriginationIdentitiesResult {
+    public func listPoolOriginationIdentities(_ input: ListPoolOriginationIdentitiesRequest, logger: Logger = .current) async throws -> ListPoolOriginationIdentitiesResult {
         try await self.client.execute(
             operation: "ListPoolOriginationIdentities", 
             path: "/", 
@@ -2490,7 +2490,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         poolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoolOriginationIdentitiesResult {
         let input = ListPoolOriginationIdentitiesRequest(
             filters: filters, 
@@ -2504,7 +2504,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieve all of the protect configuration rule set number overrides that match the filters.
     @Sendable
     @inlinable
-    public func listProtectConfigurationRuleSetNumberOverrides(_ input: ListProtectConfigurationRuleSetNumberOverridesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProtectConfigurationRuleSetNumberOverridesResult {
+    public func listProtectConfigurationRuleSetNumberOverrides(_ input: ListProtectConfigurationRuleSetNumberOverridesRequest, logger: Logger = .current) async throws -> ListProtectConfigurationRuleSetNumberOverridesResult {
         try await self.client.execute(
             operation: "ListProtectConfigurationRuleSetNumberOverrides", 
             path: "/", 
@@ -2528,7 +2528,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProtectConfigurationRuleSetNumberOverridesResult {
         let input = ListProtectConfigurationRuleSetNumberOverridesRequest(
             filters: filters, 
@@ -2542,7 +2542,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Retrieve all of the origination identities that are associated with a registration.
     @Sendable
     @inlinable
-    public func listRegistrationAssociations(_ input: ListRegistrationAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegistrationAssociationsResult {
+    public func listRegistrationAssociations(_ input: ListRegistrationAssociationsRequest, logger: Logger = .current) async throws -> ListRegistrationAssociationsResult {
         try await self.client.execute(
             operation: "ListRegistrationAssociations", 
             path: "/", 
@@ -2566,7 +2566,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         registrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegistrationAssociationsResult {
         let input = ListRegistrationAssociationsRequest(
             filters: filters, 
@@ -2580,7 +2580,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// List all tags associated with a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResult {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResult {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2598,7 +2598,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResult {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2609,7 +2609,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates or updates a keyword configuration on an origination phone number or pool.  A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, End User Messaging SMS responds with a customizable message. If you specify a keyword that isn't valid, an error is returned.
     @Sendable
     @inlinable
-    public func putKeyword(_ input: PutKeywordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutKeywordResult {
+    public func putKeyword(_ input: PutKeywordRequest, logger: Logger = .current) async throws -> PutKeywordResult {
         try await self.client.execute(
             operation: "PutKeyword", 
             path: "/", 
@@ -2633,7 +2633,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         keywordAction: KeywordAction? = nil,
         keywordMessage: String,
         originationIdentity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutKeywordResult {
         let input = PutKeywordRequest(
             keyword: keyword, 
@@ -2647,7 +2647,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Set the MessageFeedbackStatus as RECEIVED or FAILED for the passed in MessageId.  If you use message feedback then you must update message feedback record. When you receive a signal that a user has received the message you must use PutMessageFeedback to set the message feedback record as RECEIVED; Otherwise, an hour after the message feedback record is set to FAILED.
     @Sendable
     @inlinable
-    public func putMessageFeedback(_ input: PutMessageFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutMessageFeedbackResult {
+    public func putMessageFeedback(_ input: PutMessageFeedbackRequest, logger: Logger = .current) async throws -> PutMessageFeedbackResult {
         try await self.client.execute(
             operation: "PutMessageFeedback", 
             path: "/", 
@@ -2667,7 +2667,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func putMessageFeedback(
         messageFeedbackStatus: MessageFeedbackStatus,
         messageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutMessageFeedbackResult {
         let input = PutMessageFeedbackRequest(
             messageFeedbackStatus: messageFeedbackStatus, 
@@ -2679,7 +2679,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates an opted out destination phone number in the opt-out list. If the destination phone number isn't valid or if the specified opt-out list doesn't exist, an error is returned.
     @Sendable
     @inlinable
-    public func putOptedOutNumber(_ input: PutOptedOutNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutOptedOutNumberResult {
+    public func putOptedOutNumber(_ input: PutOptedOutNumberRequest, logger: Logger = .current) async throws -> PutOptedOutNumberResult {
         try await self.client.execute(
             operation: "PutOptedOutNumber", 
             path: "/", 
@@ -2699,7 +2699,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func putOptedOutNumber(
         optedOutNumber: String,
         optOutListName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutOptedOutNumberResult {
         let input = PutOptedOutNumberRequest(
             optedOutNumber: optedOutNumber, 
@@ -2711,7 +2711,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Create or update a phone number rule override and associate it with a protect configuration.
     @Sendable
     @inlinable
-    public func putProtectConfigurationRuleSetNumberOverride(_ input: PutProtectConfigurationRuleSetNumberOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutProtectConfigurationRuleSetNumberOverrideResult {
+    public func putProtectConfigurationRuleSetNumberOverride(_ input: PutProtectConfigurationRuleSetNumberOverrideRequest, logger: Logger = .current) async throws -> PutProtectConfigurationRuleSetNumberOverrideResult {
         try await self.client.execute(
             operation: "PutProtectConfigurationRuleSetNumberOverride", 
             path: "/", 
@@ -2737,7 +2737,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         destinationPhoneNumber: String,
         expirationTimestamp: Date? = nil,
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutProtectConfigurationRuleSetNumberOverrideResult {
         let input = PutProtectConfigurationRuleSetNumberOverrideRequest(
             action: action, 
@@ -2752,7 +2752,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates or updates a field value for a registration.
     @Sendable
     @inlinable
-    public func putRegistrationFieldValue(_ input: PutRegistrationFieldValueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRegistrationFieldValueResult {
+    public func putRegistrationFieldValue(_ input: PutRegistrationFieldValueRequest, logger: Logger = .current) async throws -> PutRegistrationFieldValueResult {
         try await self.client.execute(
             operation: "PutRegistrationFieldValue", 
             path: "/", 
@@ -2778,7 +2778,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         registrationId: String,
         selectChoices: [String]? = nil,
         textValue: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRegistrationFieldValueResult {
         let input = PutRegistrationFieldValueRequest(
             fieldPath: fieldPath, 
@@ -2793,7 +2793,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Attaches a resource-based policy to a End User Messaging SMS resource(phone number, sender Id, phone poll, or opt-out list) that is used for sharing the resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone number. For more information about resource-based policies, see Working with shared resources in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResult {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResult {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -2813,7 +2813,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResult {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -2825,7 +2825,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Releases an existing origination phone number in your account. Once released, a phone number is no longer available for sending messages. If the origination phone number has deletion protection enabled or is associated with a pool, an error is returned.
     @Sendable
     @inlinable
-    public func releasePhoneNumber(_ input: ReleasePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReleasePhoneNumberResult {
+    public func releasePhoneNumber(_ input: ReleasePhoneNumberRequest, logger: Logger = .current) async throws -> ReleasePhoneNumberResult {
         try await self.client.execute(
             operation: "ReleasePhoneNumber", 
             path: "/", 
@@ -2843,7 +2843,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func releasePhoneNumber(
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReleasePhoneNumberResult {
         let input = ReleasePhoneNumberRequest(
             phoneNumberId: phoneNumberId
@@ -2854,7 +2854,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Releases an existing sender ID in your account.
     @Sendable
     @inlinable
-    public func releaseSenderId(_ input: ReleaseSenderIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReleaseSenderIdResult {
+    public func releaseSenderId(_ input: ReleaseSenderIdRequest, logger: Logger = .current) async throws -> ReleaseSenderIdResult {
         try await self.client.execute(
             operation: "ReleaseSenderId", 
             path: "/", 
@@ -2874,7 +2874,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func releaseSenderId(
         isoCountryCode: String,
         senderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReleaseSenderIdResult {
         let input = ReleaseSenderIdRequest(
             isoCountryCode: isoCountryCode, 
@@ -2886,7 +2886,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Request an origination phone number for use in your account. For more information on phone number request see Request a phone number in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func requestPhoneNumber(_ input: RequestPhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RequestPhoneNumberResult {
+    public func requestPhoneNumber(_ input: RequestPhoneNumberRequest, logger: Logger = .current) async throws -> RequestPhoneNumberResult {
         try await self.client.execute(
             operation: "RequestPhoneNumber", 
             path: "/", 
@@ -2926,7 +2926,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         poolId: String? = nil,
         registrationId: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RequestPhoneNumberResult {
         let input = RequestPhoneNumberRequest(
             clientToken: clientToken, 
@@ -2948,7 +2948,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Request a new sender ID that doesn't require registration.
     @Sendable
     @inlinable
-    public func requestSenderId(_ input: RequestSenderIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RequestSenderIdResult {
+    public func requestSenderId(_ input: RequestSenderIdRequest, logger: Logger = .current) async throws -> RequestSenderIdResult {
         try await self.client.execute(
             operation: "RequestSenderId", 
             path: "/", 
@@ -2976,7 +2976,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         messageTypes: [MessageType]? = nil,
         senderId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RequestSenderIdResult {
         let input = RequestSenderIdRequest(
             clientToken: clientToken, 
@@ -2992,7 +2992,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Before you can send test messages to a verified destination phone number you need to opt-in the verified destination phone number. Creates a new text message with a verification code and send it to a verified destination phone number. Once you have the verification code use VerifyDestinationNumber to opt-in the verified destination phone number to receive messages.
     @Sendable
     @inlinable
-    public func sendDestinationNumberVerificationCode(_ input: SendDestinationNumberVerificationCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendDestinationNumberVerificationCodeResult {
+    public func sendDestinationNumberVerificationCode(_ input: SendDestinationNumberVerificationCodeRequest, logger: Logger = .current) async throws -> SendDestinationNumberVerificationCodeResult {
         try await self.client.execute(
             operation: "SendDestinationNumberVerificationCode", 
             path: "/", 
@@ -3022,7 +3022,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         originationIdentity: String? = nil,
         verificationChannel: VerificationChannel,
         verifiedDestinationNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendDestinationNumberVerificationCodeResult {
         let input = SendDestinationNumberVerificationCodeRequest(
             configurationSetName: configurationSetName, 
@@ -3039,7 +3039,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new multimedia message (MMS) and sends it to a recipient's phone number.
     @Sendable
     @inlinable
-    public func sendMediaMessage(_ input: SendMediaMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendMediaMessageResult {
+    public func sendMediaMessage(_ input: SendMediaMessageRequest, logger: Logger = .current) async throws -> SendMediaMessageResult {
         try await self.client.execute(
             operation: "SendMediaMessage", 
             path: "/", 
@@ -3077,7 +3077,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         originationIdentity: String,
         protectConfigurationId: String? = nil,
         timeToLive: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendMediaMessageResult {
         let input = SendMediaMessageRequest(
             configurationSetName: configurationSetName, 
@@ -3098,7 +3098,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sends a templated text message through a notify configuration to a recipient's phone number.
     @Sendable
     @inlinable
-    public func sendNotifyTextMessage(_ input: SendNotifyTextMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendNotifyTextMessageResult {
+    public func sendNotifyTextMessage(_ input: SendNotifyTextMessageRequest, logger: Logger = .current) async throws -> SendNotifyTextMessageResult {
         try await self.client.execute(
             operation: "SendNotifyTextMessage", 
             path: "/", 
@@ -3132,7 +3132,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         templateId: String? = nil,
         templateVariables: [String: String],
         timeToLive: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendNotifyTextMessageResult {
         let input = SendNotifyTextMessageRequest(
             configurationSetName: configurationSetName, 
@@ -3151,7 +3151,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sends a templated voice message through a notify configuration to a recipient's phone number.
     @Sendable
     @inlinable
-    public func sendNotifyVoiceMessage(_ input: SendNotifyVoiceMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendNotifyVoiceMessageResult {
+    public func sendNotifyVoiceMessage(_ input: SendNotifyVoiceMessageRequest, logger: Logger = .current) async throws -> SendNotifyVoiceMessageResult {
         try await self.client.execute(
             operation: "SendNotifyVoiceMessage", 
             path: "/", 
@@ -3187,7 +3187,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         templateVariables: [String: String],
         timeToLive: Int? = nil,
         voiceId: VoiceId? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendNotifyVoiceMessageResult {
         let input = SendNotifyVoiceMessageRequest(
             configurationSetName: configurationSetName, 
@@ -3207,7 +3207,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new RCS message and sends it to a recipient's phone number. RCS messages support rich content including text, files, rich cards, and carousels with interactive suggested actions.
     @Sendable
     @inlinable
-    public func sendRcsMessage(_ input: SendRcsMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendRcsMessageResult {
+    public func sendRcsMessage(_ input: SendRcsMessageRequest, logger: Logger = .current) async throws -> SendRcsMessageResult {
         try await self.client.execute(
             operation: "SendRcsMessage", 
             path: "/", 
@@ -3247,7 +3247,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         protectConfigurationId: String? = nil,
         rcsMessageContent: RcsMessageContent? = nil,
         timeToLive: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendRcsMessageResult {
         let input = SendRcsMessageRequest(
             configurationSetName: configurationSetName, 
@@ -3269,7 +3269,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Creates a new text message and sends it to a recipient's phone number. SendTextMessage only sends an SMS message to one recipient each time it is invoked. SMS throughput limits are measured in Message Parts per Second (MPS). Your MPS limit depends on the destination country of your messages, as well as the type of phone number (origination number) that you use to send the message. For more information about MPS, see Message Parts per Second (MPS) limits in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func sendTextMessage(_ input: SendTextMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendTextMessageResult {
+    public func sendTextMessage(_ input: SendTextMessageRequest, logger: Logger = .current) async throws -> SendTextMessageResult {
         try await self.client.execute(
             operation: "SendTextMessage", 
             path: "/", 
@@ -3311,7 +3311,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         originationIdentity: String? = nil,
         protectConfigurationId: String? = nil,
         timeToLive: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendTextMessageResult {
         let input = SendTextMessageRequest(
             configurationSetName: configurationSetName, 
@@ -3334,7 +3334,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Allows you to send a request that sends a voice message. This operation uses Amazon Polly to convert a text script into a voice message.
     @Sendable
     @inlinable
-    public func sendVoiceMessage(_ input: SendVoiceMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendVoiceMessageResult {
+    public func sendVoiceMessage(_ input: SendVoiceMessageRequest, logger: Logger = .current) async throws -> SendVoiceMessageResult {
         try await self.client.execute(
             operation: "SendVoiceMessage", 
             path: "/", 
@@ -3374,7 +3374,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         protectConfigurationId: String? = nil,
         timeToLive: Int? = nil,
         voiceId: VoiceId? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendVoiceMessageResult {
         let input = SendVoiceMessageRequest(
             configurationSetName: configurationSetName, 
@@ -3396,7 +3396,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Set a protect configuration as your account default. You can only have one account default protect configuration at a time. The current account default protect configuration is replaced with the provided protect configuration.
     @Sendable
     @inlinable
-    public func setAccountDefaultProtectConfiguration(_ input: SetAccountDefaultProtectConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetAccountDefaultProtectConfigurationResult {
+    public func setAccountDefaultProtectConfiguration(_ input: SetAccountDefaultProtectConfigurationRequest, logger: Logger = .current) async throws -> SetAccountDefaultProtectConfigurationResult {
         try await self.client.execute(
             operation: "SetAccountDefaultProtectConfiguration", 
             path: "/", 
@@ -3414,7 +3414,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func setAccountDefaultProtectConfiguration(
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetAccountDefaultProtectConfigurationResult {
         let input = SetAccountDefaultProtectConfigurationRequest(
             protectConfigurationId: protectConfigurationId
@@ -3425,7 +3425,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sets a configuration set's default for message feedback.
     @Sendable
     @inlinable
-    public func setDefaultMessageFeedbackEnabled(_ input: SetDefaultMessageFeedbackEnabledRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetDefaultMessageFeedbackEnabledResult {
+    public func setDefaultMessageFeedbackEnabled(_ input: SetDefaultMessageFeedbackEnabledRequest, logger: Logger = .current) async throws -> SetDefaultMessageFeedbackEnabledResult {
         try await self.client.execute(
             operation: "SetDefaultMessageFeedbackEnabled", 
             path: "/", 
@@ -3445,7 +3445,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func setDefaultMessageFeedbackEnabled(
         configurationSetName: String,
         messageFeedbackEnabled: Bool,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetDefaultMessageFeedbackEnabledResult {
         let input = SetDefaultMessageFeedbackEnabledRequest(
             configurationSetName: configurationSetName, 
@@ -3457,7 +3457,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sets the default message type on a configuration set. Choose the category of SMS messages that you plan to send from this account. If you send account-related messages or time-sensitive messages such as one-time passcodes, choose Transactional. If you plan to send messages that contain marketing material or other promotional content, choose Promotional. This setting applies to your entire Amazon Web Services account.
     @Sendable
     @inlinable
-    public func setDefaultMessageType(_ input: SetDefaultMessageTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetDefaultMessageTypeResult {
+    public func setDefaultMessageType(_ input: SetDefaultMessageTypeRequest, logger: Logger = .current) async throws -> SetDefaultMessageTypeResult {
         try await self.client.execute(
             operation: "SetDefaultMessageType", 
             path: "/", 
@@ -3477,7 +3477,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func setDefaultMessageType(
         configurationSetName: String,
         messageType: MessageType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetDefaultMessageTypeResult {
         let input = SetDefaultMessageTypeRequest(
             configurationSetName: configurationSetName, 
@@ -3489,7 +3489,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sets default sender ID on a configuration set. When sending a text message to a destination country that supports sender IDs, the default sender ID on the configuration set specified will be used if no dedicated origination phone numbers or registered sender IDs are available in your account.
     @Sendable
     @inlinable
-    public func setDefaultSenderId(_ input: SetDefaultSenderIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetDefaultSenderIdResult {
+    public func setDefaultSenderId(_ input: SetDefaultSenderIdRequest, logger: Logger = .current) async throws -> SetDefaultSenderIdResult {
         try await self.client.execute(
             operation: "SetDefaultSenderId", 
             path: "/", 
@@ -3509,7 +3509,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func setDefaultSenderId(
         configurationSetName: String,
         senderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetDefaultSenderIdResult {
         let input = SetDefaultSenderIdRequest(
             configurationSetName: configurationSetName, 
@@ -3521,7 +3521,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sets an account level monthly spend limit override for sending MMS messages. The requested spend limit must be less than or equal to the MaxLimit, which is set by Amazon Web Services.
     @Sendable
     @inlinable
-    public func setMediaMessageSpendLimitOverride(_ input: SetMediaMessageSpendLimitOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetMediaMessageSpendLimitOverrideResult {
+    public func setMediaMessageSpendLimitOverride(_ input: SetMediaMessageSpendLimitOverrideRequest, logger: Logger = .current) async throws -> SetMediaMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "SetMediaMessageSpendLimitOverride", 
             path: "/", 
@@ -3539,7 +3539,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func setMediaMessageSpendLimitOverride(
         monthlyLimit: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetMediaMessageSpendLimitOverrideResult {
         let input = SetMediaMessageSpendLimitOverrideRequest(
             monthlyLimit: monthlyLimit
@@ -3550,7 +3550,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sets an account level monthly spend limit override for sending notify messages. The requested spend limit must be less than or equal to the MaxLimit, which is set by Amazon Web Services.
     @Sendable
     @inlinable
-    public func setNotifyMessageSpendLimitOverride(_ input: SetNotifyMessageSpendLimitOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetNotifyMessageSpendLimitOverrideResult {
+    public func setNotifyMessageSpendLimitOverride(_ input: SetNotifyMessageSpendLimitOverrideRequest, logger: Logger = .current) async throws -> SetNotifyMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "SetNotifyMessageSpendLimitOverride", 
             path: "/", 
@@ -3568,7 +3568,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func setNotifyMessageSpendLimitOverride(
         monthlyLimit: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetNotifyMessageSpendLimitOverrideResult {
         let input = SetNotifyMessageSpendLimitOverrideRequest(
             monthlyLimit: monthlyLimit
@@ -3579,7 +3579,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sets an account level monthly spend limit override for sending RCS messages. The requested spend limit must be less than or equal to the MaxLimit, which is set by Amazon Web Services.
     @Sendable
     @inlinable
-    public func setRcsMessageSpendLimitOverride(_ input: SetRcsMessageSpendLimitOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetRcsMessageSpendLimitOverrideResult {
+    public func setRcsMessageSpendLimitOverride(_ input: SetRcsMessageSpendLimitOverrideRequest, logger: Logger = .current) async throws -> SetRcsMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "SetRcsMessageSpendLimitOverride", 
             path: "/", 
@@ -3597,7 +3597,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func setRcsMessageSpendLimitOverride(
         monthlyLimit: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetRcsMessageSpendLimitOverrideResult {
         let input = SetRcsMessageSpendLimitOverrideRequest(
             monthlyLimit: monthlyLimit
@@ -3608,7 +3608,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sets an account level monthly spend limit override for sending text messages. The requested spend limit must be less than or equal to the MaxLimit, which is set by Amazon Web Services.
     @Sendable
     @inlinable
-    public func setTextMessageSpendLimitOverride(_ input: SetTextMessageSpendLimitOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetTextMessageSpendLimitOverrideResult {
+    public func setTextMessageSpendLimitOverride(_ input: SetTextMessageSpendLimitOverrideRequest, logger: Logger = .current) async throws -> SetTextMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "SetTextMessageSpendLimitOverride", 
             path: "/", 
@@ -3626,7 +3626,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func setTextMessageSpendLimitOverride(
         monthlyLimit: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetTextMessageSpendLimitOverrideResult {
         let input = SetTextMessageSpendLimitOverrideRequest(
             monthlyLimit: monthlyLimit
@@ -3637,7 +3637,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Sets an account level monthly spend limit override for sending voice messages. The requested spend limit must be less than or equal to the MaxLimit, which is set by Amazon Web Services.
     @Sendable
     @inlinable
-    public func setVoiceMessageSpendLimitOverride(_ input: SetVoiceMessageSpendLimitOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetVoiceMessageSpendLimitOverrideResult {
+    public func setVoiceMessageSpendLimitOverride(_ input: SetVoiceMessageSpendLimitOverrideRequest, logger: Logger = .current) async throws -> SetVoiceMessageSpendLimitOverrideResult {
         try await self.client.execute(
             operation: "SetVoiceMessageSpendLimitOverride", 
             path: "/", 
@@ -3655,7 +3655,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     @inlinable
     public func setVoiceMessageSpendLimitOverride(
         monthlyLimit: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetVoiceMessageSpendLimitOverrideResult {
         let input = SetVoiceMessageSpendLimitOverrideRequest(
             monthlyLimit: monthlyLimit
@@ -3666,7 +3666,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Submit the specified registration for review and approval.
     @Sendable
     @inlinable
-    public func submitRegistrationVersion(_ input: SubmitRegistrationVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubmitRegistrationVersionResult {
+    public func submitRegistrationVersion(_ input: SubmitRegistrationVersionRequest, logger: Logger = .current) async throws -> SubmitRegistrationVersionResult {
         try await self.client.execute(
             operation: "SubmitRegistrationVersion", 
             path: "/", 
@@ -3686,7 +3686,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func submitRegistrationVersion(
         awsReview: Bool? = nil,
         registrationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubmitRegistrationVersionResult {
         let input = SubmitRegistrationVersionRequest(
             awsReview: awsReview, 
@@ -3698,7 +3698,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Adds or overwrites only the specified tags for the specified resource. When you specify an existing tag key, the value is overwritten with the new value. Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see Tags  in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResult {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResult {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -3718,7 +3718,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResult {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3730,7 +3730,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Removes the association of the specified tags from a resource. For more information on tags see Tags  in the End User Messaging SMS User Guide.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResult {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResult {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -3750,7 +3750,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResult {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3762,7 +3762,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Updates an existing event destination in a configuration set. You can update the IAM role ARN for CloudWatch Logs and Firehose. You can also enable or disable the event destination. You may want to update an event destination to change its matching event types or updating the destination resource ARN. You can't change an event destination's type between CloudWatch Logs, Firehose, and Amazon SNS.
     @Sendable
     @inlinable
-    public func updateEventDestination(_ input: UpdateEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventDestinationResult {
+    public func updateEventDestination(_ input: UpdateEventDestinationRequest, logger: Logger = .current) async throws -> UpdateEventDestinationResult {
         try await self.client.execute(
             operation: "UpdateEventDestination", 
             path: "/", 
@@ -3792,7 +3792,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         kinesisFirehoseDestination: KinesisFirehoseDestination? = nil,
         matchingEventTypes: [EventType]? = nil,
         snsDestination: SnsDestination? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventDestinationResult {
         let input = UpdateEventDestinationRequest(
             cloudWatchLogsDestination: cloudWatchLogsDestination, 
@@ -3809,7 +3809,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Updates an existing notify configuration. You can update the default template, pool association, enabled channels, enabled countries, and deletion protection settings.
     @Sendable
     @inlinable
-    public func updateNotifyConfiguration(_ input: UpdateNotifyConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotifyConfigurationResult {
+    public func updateNotifyConfiguration(_ input: UpdateNotifyConfigurationRequest, logger: Logger = .current) async throws -> UpdateNotifyConfigurationResult {
         try await self.client.execute(
             operation: "UpdateNotifyConfiguration", 
             path: "/", 
@@ -3837,7 +3837,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         enabledCountries: [String]? = nil,
         notifyConfigurationId: String,
         poolId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotifyConfigurationResult {
         let input = UpdateNotifyConfigurationRequest(
             defaultTemplateId: defaultTemplateId, 
@@ -3853,7 +3853,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Updates the configuration of an existing origination phone number. You can update the opt-out list, enable or disable two-way messaging, change the TwoWayChannelArn, enable or disable self-managed opt-outs, and enable or disable deletion protection. If the origination phone number is associated with a pool, an error is returned.
     @Sendable
     @inlinable
-    public func updatePhoneNumber(_ input: UpdatePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePhoneNumberResult {
+    public func updatePhoneNumber(_ input: UpdatePhoneNumberRequest, logger: Logger = .current) async throws -> UpdatePhoneNumberResult {
         try await self.client.execute(
             operation: "UpdatePhoneNumber", 
             path: "/", 
@@ -3885,7 +3885,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         twoWayChannelArn: String? = nil,
         twoWayChannelRole: String? = nil,
         twoWayEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePhoneNumberResult {
         let input = UpdatePhoneNumberRequest(
             deletionProtectionEnabled: deletionProtectionEnabled, 
@@ -3903,7 +3903,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Updates the configuration of an existing pool. You can update the opt-out list, enable or disable two-way messaging, change the TwoWayChannelArn, enable or disable self-managed opt-outs, enable or disable deletion protection, and enable or disable shared routes.
     @Sendable
     @inlinable
-    public func updatePool(_ input: UpdatePoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePoolResult {
+    public func updatePool(_ input: UpdatePoolRequest, logger: Logger = .current) async throws -> UpdatePoolResult {
         try await self.client.execute(
             operation: "UpdatePool", 
             path: "/", 
@@ -3935,7 +3935,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         twoWayChannelArn: String? = nil,
         twoWayChannelRole: String? = nil,
         twoWayEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePoolResult {
         let input = UpdatePoolRequest(
             deletionProtectionEnabled: deletionProtectionEnabled, 
@@ -3953,7 +3953,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Update the setting for an existing protect configuration.
     @Sendable
     @inlinable
-    public func updateProtectConfiguration(_ input: UpdateProtectConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProtectConfigurationResult {
+    public func updateProtectConfiguration(_ input: UpdateProtectConfigurationRequest, logger: Logger = .current) async throws -> UpdateProtectConfigurationResult {
         try await self.client.execute(
             operation: "UpdateProtectConfiguration", 
             path: "/", 
@@ -3973,7 +3973,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func updateProtectConfiguration(
         deletionProtectionEnabled: Bool? = nil,
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProtectConfigurationResult {
         let input = UpdateProtectConfigurationRequest(
             deletionProtectionEnabled: deletionProtectionEnabled, 
@@ -3985,7 +3985,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Update a country rule set to ALLOW, BLOCK, MONITOR, or FILTER messages to be sent to the specified destination counties. You can update one or multiple countries at a time. The updates are only applied to the specified NumberCapability type.
     @Sendable
     @inlinable
-    public func updateProtectConfigurationCountryRuleSet(_ input: UpdateProtectConfigurationCountryRuleSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProtectConfigurationCountryRuleSetResult {
+    public func updateProtectConfigurationCountryRuleSet(_ input: UpdateProtectConfigurationCountryRuleSetRequest, logger: Logger = .current) async throws -> UpdateProtectConfigurationCountryRuleSetResult {
         try await self.client.execute(
             operation: "UpdateProtectConfigurationCountryRuleSet", 
             path: "/", 
@@ -4007,7 +4007,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         countryRuleSetUpdates: [String: ProtectConfigurationCountryRuleSetInformation],
         numberCapability: NumberCapability,
         protectConfigurationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProtectConfigurationCountryRuleSetResult {
         let input = UpdateProtectConfigurationCountryRuleSetRequest(
             countryRuleSetUpdates: countryRuleSetUpdates, 
@@ -4020,7 +4020,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Updates the configuration of an existing RCS agent. You can update the opt-out list, deletion protection, two-way messaging settings, and self-managed opt-outs configuration.
     @Sendable
     @inlinable
-    public func updateRcsAgent(_ input: UpdateRcsAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRcsAgentResult {
+    public func updateRcsAgent(_ input: UpdateRcsAgentRequest, logger: Logger = .current) async throws -> UpdateRcsAgentResult {
         try await self.client.execute(
             operation: "UpdateRcsAgent", 
             path: "/", 
@@ -4058,7 +4058,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         twoWayMediaS3KeyPrefix: String? = nil,
         twoWayMediaS3Role: String? = nil,
         twoWayRcsEventsEnabled: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRcsAgentResult {
         let input = UpdateRcsAgentRequest(
             deletionProtectionEnabled: deletionProtectionEnabled, 
@@ -4079,7 +4079,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Updates the configuration of an existing sender ID.
     @Sendable
     @inlinable
-    public func updateSenderId(_ input: UpdateSenderIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSenderIdResult {
+    public func updateSenderId(_ input: UpdateSenderIdRequest, logger: Logger = .current) async throws -> UpdateSenderIdResult {
         try await self.client.execute(
             operation: "UpdateSenderId", 
             path: "/", 
@@ -4101,7 +4101,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         deletionProtectionEnabled: Bool? = nil,
         isoCountryCode: String,
         senderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSenderIdResult {
         let input = UpdateSenderIdRequest(
             deletionProtectionEnabled: deletionProtectionEnabled, 
@@ -4114,7 +4114,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Use the verification code that was received by the verified destination phone number to opt-in the verified destination phone number to receive more messages.
     @Sendable
     @inlinable
-    public func verifyDestinationNumber(_ input: VerifyDestinationNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyDestinationNumberResult {
+    public func verifyDestinationNumber(_ input: VerifyDestinationNumberRequest, logger: Logger = .current) async throws -> VerifyDestinationNumberResult {
         try await self.client.execute(
             operation: "VerifyDestinationNumber", 
             path: "/", 
@@ -4134,7 +4134,7 @@ public struct PinpointSMSVoiceV2: AWSService {
     public func verifyDestinationNumber(
         verificationCode: String,
         verifiedDestinationNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyDestinationNumberResult {
         let input = VerifyDestinationNumberRequest(
             verificationCode: verificationCode, 

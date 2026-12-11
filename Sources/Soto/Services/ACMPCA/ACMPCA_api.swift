@@ -134,7 +134,7 @@ public struct ACMPCA: AWSService {
     /// Creates a root or subordinate private certificate authority (CA). You must specify the CA configuration, an optional configuration for Online Certificate Status Protocol (OCSP) and/or a certificate revocation list (CRL), the CA type, and an optional idempotency token to avoid accidental creation of multiple CAs. The CA configuration specifies the name of the algorithm and key size to be used to create the CA private key, the type of signing algorithm that the CA uses, and X.500 subject information. The OCSP configuration can optionally specify a custom URL for the OCSP responder. The CRL configuration specifies the CRL expiration period in days (the validity period of the CRL), the Amazon S3 bucket that will contain the CRL, and a CNAME alias for the S3 bucket that is included in certificates issued by the CA. If successful, this action returns the Amazon Resource Name (ARN) of the CA.  Both Amazon Web Services Private CA and the IAM principal must have permission to write to the S3 bucket that you specify. If the IAM principal making the call does not have permission to write to the bucket, then an exception is thrown. For more information, see Access policies for CRLs in Amazon S3.  Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with encryption. For more information, see Encrypting Your CRLs.
     @Sendable
     @inlinable
-    public func createCertificateAuthority(_ input: CreateCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCertificateAuthorityResponse {
+    public func createCertificateAuthority(_ input: CreateCertificateAuthorityRequest, logger: Logger = .current) async throws -> CreateCertificateAuthorityResponse {
         try await self.client.execute(
             operation: "CreateCertificateAuthority", 
             path: "/", 
@@ -164,7 +164,7 @@ public struct ACMPCA: AWSService {
         revocationConfiguration: RevocationConfiguration? = nil,
         tags: [Tag]? = nil,
         usageMode: CertificateAuthorityUsageMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCertificateAuthorityResponse {
         let input = CreateCertificateAuthorityRequest(
             certificateAuthorityConfiguration: certificateAuthorityConfiguration, 
@@ -181,7 +181,7 @@ public struct ACMPCA: AWSService {
     /// Creates an audit report that lists every time that your CA private key is used to issue a certificate. The IssueCertificate and RevokeCertificate actions use the private key. To save the audit report to your designated Amazon S3 bucket, you must create a bucket policy that grants Amazon Web Services Private CA permission to access and write to it. For an example policy, see Prepare an Amazon S3 bucket for audit reports. Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with encryption. For more information, see Encrypting Your Audit Reports.  You can generate a maximum of one report every 30 minutes.
     @Sendable
     @inlinable
-    public func createCertificateAuthorityAuditReport(_ input: CreateCertificateAuthorityAuditReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCertificateAuthorityAuditReportResponse {
+    public func createCertificateAuthorityAuditReport(_ input: CreateCertificateAuthorityAuditReportRequest, logger: Logger = .current) async throws -> CreateCertificateAuthorityAuditReportResponse {
         try await self.client.execute(
             operation: "CreateCertificateAuthorityAuditReport", 
             path: "/", 
@@ -203,7 +203,7 @@ public struct ACMPCA: AWSService {
         auditReportResponseFormat: AuditReportResponseFormat,
         certificateAuthorityArn: String,
         s3BucketName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCertificateAuthorityAuditReportResponse {
         let input = CreateCertificateAuthorityAuditReportRequest(
             auditReportResponseFormat: auditReportResponseFormat, 
@@ -216,7 +216,7 @@ public struct ACMPCA: AWSService {
     /// Grants one or more permissions on a private CA to the Certificate Manager (ACM) service principal (acm.amazonaws.com). These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon Web Services account as the CA. You can list current permissions with the ListPermissions action and revoke them with the DeletePermission action.  About Permissions    If the private CA and the certificates it issues reside in the same account, you can use CreatePermission to grant permissions for ACM to carry out automatic certificate renewals.   For automatic certificate renewal to succeed, the ACM service principal needs permissions to create, retrieve, and list certificates.   If the private CA and the ACM certificates reside in different accounts, then permissions cannot be used to enable automatic renewals. Instead, the ACM certificate owner must set up a resource-based policy to enable cross-account issuance and renewals. For more information, see Using a Resource Based Policy with Amazon Web Services Private CA.
     @Sendable
     @inlinable
-    public func createPermission(_ input: CreatePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createPermission(_ input: CreatePermissionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreatePermission", 
             path: "/", 
@@ -240,7 +240,7 @@ public struct ACMPCA: AWSService {
         certificateAuthorityArn: String,
         principal: String,
         sourceAccount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreatePermissionRequest(
             actions: actions, 
@@ -254,7 +254,7 @@ public struct ACMPCA: AWSService {
     /// Deletes a private certificate authority (CA). You must provide the Amazon Resource Name (ARN) of the private CA that you want to delete. You can find the ARN by calling the ListCertificateAuthorities action.   Deleting a CA will invalidate other CAs and certificates below it in your CA hierarchy.  Before you can delete a CA that you have created and activated, you must disable it. To do this, call the UpdateCertificateAuthority action and set the CertificateAuthorityStatus parameter to DISABLED.  Additionally, you can delete a CA if you are waiting for it to be created (that is, the status of the CA is CREATING). You can also delete it if the CA has been created but you haven't yet imported the signed certificate into Amazon Web Services Private CA (that is, the status of the CA is PENDING_CERTIFICATE).  When you successfully call DeleteCertificateAuthority, the CA's status changes to DELETED. However, the CA won't be permanently deleted until the restoration period has passed. By default, if you do not set the PermanentDeletionTimeInDays parameter, the CA remains restorable for 30 days. You can set the parameter from 7 to 30 days. The DescribeCertificateAuthority action returns the time remaining in the restoration window of a private CA in the DELETED state. To restore an eligible CA, call the RestoreCertificateAuthority action.  A private CA can be deleted if it is in the PENDING_CERTIFICATE, CREATING, EXPIRED, DISABLED, or FAILED state. To delete a CA in the ACTIVE state, you must first disable it, or else the delete request results in an exception. If you are deleting a private CA in the PENDING_CERTIFICATE or DISABLED state, you can set the length of its restoration period to 7-30 days. The default is 30. During this time, the status is set to DELETED and the CA can be restored. A private CA deleted in the CREATING or FAILED state has no assigned restoration period and cannot be restored.
     @Sendable
     @inlinable
-    public func deleteCertificateAuthority(_ input: DeleteCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCertificateAuthority(_ input: DeleteCertificateAuthorityRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCertificateAuthority", 
             path: "/", 
@@ -274,7 +274,7 @@ public struct ACMPCA: AWSService {
     public func deleteCertificateAuthority(
         certificateAuthorityArn: String,
         permanentDeletionTimeInDays: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCertificateAuthorityRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -286,7 +286,7 @@ public struct ACMPCA: AWSService {
     /// Revokes permissions on a private CA granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com).  These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon Web Services account as the CA. If you revoke these permissions, ACM will no longer renew the affected certificates automatically. Permissions can be granted with the CreatePermission action and listed with the ListPermissions action.   About Permissions    If the private CA and the certificates it issues reside in the same account, you can use CreatePermission to grant permissions for ACM to carry out automatic certificate renewals.   For automatic certificate renewal to succeed, the ACM service principal needs permissions to create, retrieve, and list certificates.   If the private CA and the ACM certificates reside in different accounts, then permissions cannot be used to enable automatic renewals. Instead, the ACM certificate owner must set up a resource-based policy to enable cross-account issuance and renewals. For more information, see Using a Resource Based Policy with Amazon Web Services Private CA.
     @Sendable
     @inlinable
-    public func deletePermission(_ input: DeletePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePermission(_ input: DeletePermissionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePermission", 
             path: "/", 
@@ -308,7 +308,7 @@ public struct ACMPCA: AWSService {
         certificateAuthorityArn: String,
         principal: String,
         sourceAccount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePermissionRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -321,7 +321,7 @@ public struct ACMPCA: AWSService {
     /// Deletes the resource-based policy attached to a private CA. Deletion will remove any access that the policy has granted. If there is no policy attached to the private CA, this action will return successful. If you delete a policy that was applied through Amazon Web Services Resource Access Manager (RAM), the CA will be removed from all shares in which it was included.  The Certificate Manager Service Linked Role that the policy supports is not affected when you delete the policy.  The current policy can be shown with GetPolicy and updated with PutPolicy.  About Policies    A policy grants access on a private CA to an Amazon Web Services customer account, to Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies are under the control of a CA administrator. For more information, see Using a Resource Based Policy with Amazon Web Services Private CA.   A policy permits a user of Certificate Manager (ACM) to issue ACM certificates signed by a CA in another account.   For ACM to manage automatic renewal of these certificates, the ACM user must configure a Service Linked Role (SLR). The SLR allows the ACM service to assume the identity of the user, subject to confirmation against the Amazon Web Services Private CA policy. For more information, see Using a Service Linked Role with ACM.   Updates made in Amazon Web Services Resource Manager (RAM) are reflected in policies. For more information, see Attach a Policy for Cross-Account Access.
     @Sendable
     @inlinable
-    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePolicy", 
             path: "/", 
@@ -339,7 +339,7 @@ public struct ACMPCA: AWSService {
     @inlinable
     public func deletePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePolicyRequest(
             resourceArn: resourceArn
@@ -350,7 +350,7 @@ public struct ACMPCA: AWSService {
     /// Lists information about your private certificate authority (CA) or one that has been shared with you. You specify the private CA on input by its ARN (Amazon Resource Name). The output contains the status of your CA. This can be any of the following:     CREATING - Amazon Web Services Private CA is creating your private certificate authority.    PENDING_CERTIFICATE - The certificate is pending. You must use your Amazon Web Services Private CA-hosted or on-premises root or subordinate CA to sign your private CA CSR and then import it into Amazon Web Services Private CA.     ACTIVE - Your private CA is active.    DISABLED - Your private CA has been disabled.    EXPIRED - Your private CA certificate has expired.    FAILED - Your private CA has failed. Your CA can fail because of problems such a network outage or back-end Amazon Web Services failure or other errors. A failed CA can never return to the pending state. You must create a new CA.     DELETED - Your private CA is within the restoration period, after which it is permanently deleted. The length of time remaining in the CA's restoration period is also included in this action's output.
     @Sendable
     @inlinable
-    public func describeCertificateAuthority(_ input: DescribeCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCertificateAuthorityResponse {
+    public func describeCertificateAuthority(_ input: DescribeCertificateAuthorityRequest, logger: Logger = .current) async throws -> DescribeCertificateAuthorityResponse {
         try await self.client.execute(
             operation: "DescribeCertificateAuthority", 
             path: "/", 
@@ -368,7 +368,7 @@ public struct ACMPCA: AWSService {
     @inlinable
     public func describeCertificateAuthority(
         certificateAuthorityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCertificateAuthorityResponse {
         let input = DescribeCertificateAuthorityRequest(
             certificateAuthorityArn: certificateAuthorityArn
@@ -379,7 +379,7 @@ public struct ACMPCA: AWSService {
     /// Lists information about a specific audit report created by calling the CreateCertificateAuthorityAuditReport action. Audit information is created every time the certificate authority (CA) private key is used. The private key is used when you call the IssueCertificate action or the RevokeCertificate action.
     @Sendable
     @inlinable
-    public func describeCertificateAuthorityAuditReport(_ input: DescribeCertificateAuthorityAuditReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCertificateAuthorityAuditReportResponse {
+    public func describeCertificateAuthorityAuditReport(_ input: DescribeCertificateAuthorityAuditReportRequest, logger: Logger = .current) async throws -> DescribeCertificateAuthorityAuditReportResponse {
         try await self.client.execute(
             operation: "DescribeCertificateAuthorityAuditReport", 
             path: "/", 
@@ -399,7 +399,7 @@ public struct ACMPCA: AWSService {
     public func describeCertificateAuthorityAuditReport(
         auditReportId: String,
         certificateAuthorityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCertificateAuthorityAuditReportResponse {
         let input = DescribeCertificateAuthorityAuditReportRequest(
             auditReportId: auditReportId, 
@@ -411,7 +411,7 @@ public struct ACMPCA: AWSService {
     /// Retrieves a certificate from your private CA or one that has been shared with you. The ARN of the certificate is returned when you call the IssueCertificate action. You must specify both the ARN of your private CA and the ARN of the issued certificate when calling the GetCertificate action. You can retrieve the certificate if it is in the ISSUED, EXPIRED, or REVOKED state. You can call the CreateCertificateAuthorityAuditReport action to create a report that contains information about all of the certificates issued and revoked by your private CA.
     @Sendable
     @inlinable
-    public func getCertificate(_ input: GetCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCertificateResponse {
+    public func getCertificate(_ input: GetCertificateRequest, logger: Logger = .current) async throws -> GetCertificateResponse {
         try await self.client.execute(
             operation: "GetCertificate", 
             path: "/", 
@@ -431,7 +431,7 @@ public struct ACMPCA: AWSService {
     public func getCertificate(
         certificateArn: String,
         certificateAuthorityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCertificateResponse {
         let input = GetCertificateRequest(
             certificateArn: certificateArn, 
@@ -443,7 +443,7 @@ public struct ACMPCA: AWSService {
     /// Retrieves the certificate and certificate chain for your private certificate authority (CA) or one that has been shared with you. Both the certificate and the chain are base64 PEM-encoded. The chain does not include the CA certificate. Each certificate in the chain signs the one before it.
     @Sendable
     @inlinable
-    public func getCertificateAuthorityCertificate(_ input: GetCertificateAuthorityCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCertificateAuthorityCertificateResponse {
+    public func getCertificateAuthorityCertificate(_ input: GetCertificateAuthorityCertificateRequest, logger: Logger = .current) async throws -> GetCertificateAuthorityCertificateResponse {
         try await self.client.execute(
             operation: "GetCertificateAuthorityCertificate", 
             path: "/", 
@@ -461,7 +461,7 @@ public struct ACMPCA: AWSService {
     @inlinable
     public func getCertificateAuthorityCertificate(
         certificateAuthorityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCertificateAuthorityCertificateResponse {
         let input = GetCertificateAuthorityCertificateRequest(
             certificateAuthorityArn: certificateAuthorityArn
@@ -472,7 +472,7 @@ public struct ACMPCA: AWSService {
     /// Retrieves the certificate signing request (CSR) for your private certificate authority (CA). The CSR is created when you call the CreateCertificateAuthority action. Sign the CSR with your Amazon Web Services Private CA-hosted or on-premises root or subordinate CA. Then import the signed certificate back into Amazon Web Services Private CA by calling the ImportCertificateAuthorityCertificate action. The CSR is returned as a base64 PEM-encoded string.
     @Sendable
     @inlinable
-    public func getCertificateAuthorityCsr(_ input: GetCertificateAuthorityCsrRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCertificateAuthorityCsrResponse {
+    public func getCertificateAuthorityCsr(_ input: GetCertificateAuthorityCsrRequest, logger: Logger = .current) async throws -> GetCertificateAuthorityCsrResponse {
         try await self.client.execute(
             operation: "GetCertificateAuthorityCsr", 
             path: "/", 
@@ -490,7 +490,7 @@ public struct ACMPCA: AWSService {
     @inlinable
     public func getCertificateAuthorityCsr(
         certificateAuthorityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCertificateAuthorityCsrResponse {
         let input = GetCertificateAuthorityCsrRequest(
             certificateAuthorityArn: certificateAuthorityArn
@@ -501,7 +501,7 @@ public struct ACMPCA: AWSService {
     /// Retrieves the resource-based policy attached to a private CA. If either the private CA resource or the policy cannot be found, this action returns a ResourceNotFoundException.  The policy can be attached or updated with PutPolicy and removed with DeletePolicy.  About Policies    A policy grants access on a private CA to an Amazon Web Services customer account, to Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies are under the control of a CA administrator. For more information, see Using a Resource Based Policy with Amazon Web Services Private CA.   A policy permits a user of Certificate Manager (ACM) to issue ACM certificates signed by a CA in another account.   For ACM to manage automatic renewal of these certificates, the ACM user must configure a Service Linked Role (SLR). The SLR allows the ACM service to assume the identity of the user, subject to confirmation against the Amazon Web Services Private CA policy. For more information, see Using a Service Linked Role with ACM.   Updates made in Amazon Web Services Resource Manager (RAM) are reflected in policies. For more information, see Attach a Policy for Cross-Account Access.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyResponse {
+    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = .current) async throws -> GetPolicyResponse {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/", 
@@ -519,7 +519,7 @@ public struct ACMPCA: AWSService {
     @inlinable
     public func getPolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyResponse {
         let input = GetPolicyRequest(
             resourceArn: resourceArn
@@ -530,7 +530,7 @@ public struct ACMPCA: AWSService {
     /// Imports a signed private CA certificate into Amazon Web Services Private CA. This action is used when you are using a chain of trust whose root is located outside Amazon Web Services Private CA. Before you can call this action, the following preparations must in place:   In Amazon Web Services Private CA, call the CreateCertificateAuthority action to create the private CA that you plan to back with the imported certificate.   Call the GetCertificateAuthorityCsr action to generate a certificate signing request (CSR).   Sign the CSR using a root or intermediate CA hosted by either an on-premises PKI hierarchy or by a commercial CA.   Create a certificate chain and copy the signed certificate and the certificate chain to your working directory.   Amazon Web Services Private CA supports three scenarios for installing a CA certificate:   Installing a certificate for a root CA hosted by Amazon Web Services Private CA.   Installing a subordinate CA certificate whose parent authority is hosted by Amazon Web Services Private CA.   Installing a subordinate CA certificate whose parent authority is externally hosted.   The following additional requirements apply when you import a CA certificate.   Only a self-signed certificate can be imported as a root CA.   A self-signed certificate cannot be imported as a subordinate CA.   Your certificate chain must not include the private CA certificate that you are importing.   Your root CA must be the last certificate in your chain. The subordinate certificate, if any, that your root CA signed must be next to last. The subordinate certificate signed by the preceding subordinate CA must come next, and so on until your chain is built.    The chain must be PEM-encoded.   The maximum allowed size of a certificate is 32 KB.   The maximum allowed size of a certificate chain is 2 MB.    Enforcement of Critical Constraints  Amazon Web Services Private CA allows the following extensions to be marked critical in the imported CA certificate or chain.   Authority key identifier   Basic constraints (must be marked critical)   Certificate policies   Extended key usage   Inhibit anyPolicy   Issuer alternative name   Key usage   Name constraints   Policy mappings   Subject alternative name   Subject directory attributes   Subject key identifier   Subject information access   Amazon Web Services Private CA rejects the following extensions when they are marked critical in an imported CA certificate or chain.   Authority information access   CRL distribution points   Freshest CRL   Policy constraints   Amazon Web Services Private Certificate Authority will also reject any other extension marked as critical not contained on the preceding list of allowed extensions.
     @Sendable
     @inlinable
-    public func importCertificateAuthorityCertificate(_ input: ImportCertificateAuthorityCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func importCertificateAuthorityCertificate(_ input: ImportCertificateAuthorityCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ImportCertificateAuthorityCertificate", 
             path: "/", 
@@ -552,7 +552,7 @@ public struct ACMPCA: AWSService {
         certificate: AWSBase64Data,
         certificateAuthorityArn: String,
         certificateChain: AWSBase64Data? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ImportCertificateAuthorityCertificateRequest(
             certificate: certificate, 
@@ -565,7 +565,7 @@ public struct ACMPCA: AWSService {
     /// Uses your private certificate authority (CA), or one that has been shared with you, to issue a client certificate. This action returns the Amazon Resource Name (ARN) of the certificate. You can retrieve the certificate by calling the GetCertificate action and specifying the ARN.   You cannot use the ACM ListCertificateAuthorities action to retrieve the ARNs of the certificates that you issue by using Amazon Web Services Private CA.
     @Sendable
     @inlinable
-    public func issueCertificate(_ input: IssueCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> IssueCertificateResponse {
+    public func issueCertificate(_ input: IssueCertificateRequest, logger: Logger = .current) async throws -> IssueCertificateResponse {
         try await self.client.execute(
             operation: "IssueCertificate", 
             path: "/", 
@@ -597,7 +597,7 @@ public struct ACMPCA: AWSService {
         templateArn: String? = nil,
         validity: Validity,
         validityNotBefore: Validity? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> IssueCertificateResponse {
         let input = IssueCertificateRequest(
             apiPassthrough: apiPassthrough, 
@@ -615,7 +615,7 @@ public struct ACMPCA: AWSService {
     /// Lists the private certificate authorities that you created by using the CreateCertificateAuthority action.
     @Sendable
     @inlinable
-    public func listCertificateAuthorities(_ input: ListCertificateAuthoritiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificateAuthoritiesResponse {
+    public func listCertificateAuthorities(_ input: ListCertificateAuthoritiesRequest, logger: Logger = .current) async throws -> ListCertificateAuthoritiesResponse {
         try await self.client.execute(
             operation: "ListCertificateAuthorities", 
             path: "/", 
@@ -637,7 +637,7 @@ public struct ACMPCA: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceOwner: ResourceOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificateAuthoritiesResponse {
         let input = ListCertificateAuthoritiesRequest(
             maxResults: maxResults, 
@@ -650,7 +650,7 @@ public struct ACMPCA: AWSService {
     /// List all permissions on a private CA, if any, granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com).  These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon Web Services account as the CA.  Permissions can be granted with the CreatePermission action and revoked with the DeletePermission action.  About Permissions    If the private CA and the certificates it issues reside in the same account, you can use CreatePermission to grant permissions for ACM to carry out automatic certificate renewals.   For automatic certificate renewal to succeed, the ACM service principal needs permissions to create, retrieve, and list certificates.   If the private CA and the ACM certificates reside in different accounts, then permissions cannot be used to enable automatic renewals. Instead, the ACM certificate owner must set up a resource-based policy to enable cross-account issuance and renewals. For more information, see Using a Resource Based Policy with Amazon Web Services Private CA.
     @Sendable
     @inlinable
-    public func listPermissions(_ input: ListPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPermissionsResponse {
+    public func listPermissions(_ input: ListPermissionsRequest, logger: Logger = .current) async throws -> ListPermissionsResponse {
         try await self.client.execute(
             operation: "ListPermissions", 
             path: "/", 
@@ -672,7 +672,7 @@ public struct ACMPCA: AWSService {
         certificateAuthorityArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPermissionsResponse {
         let input = ListPermissionsRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -685,7 +685,7 @@ public struct ACMPCA: AWSService {
     /// Lists the tags, if any, that are associated with your private CA or one that has been shared with you. Tags are labels that you can use to identify and organize your CAs. Each tag consists of a key and an optional value. Call the TagCertificateAuthority action to add one or more tags to your CA. Call the UntagCertificateAuthority action to remove tags.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/", 
@@ -707,7 +707,7 @@ public struct ACMPCA: AWSService {
         certificateAuthorityArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -720,7 +720,7 @@ public struct ACMPCA: AWSService {
     /// Attaches a resource-based policy to a private CA.  A policy can also be applied by sharing a private CA through Amazon Web Services Resource Access Manager (RAM). For more information, see Attach a Policy for Cross-Account Access. The policy can be displayed with GetPolicy and removed with DeletePolicy.  About Policies    A policy grants access on a private CA to an Amazon Web Services customer account, to Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies are under the control of a CA administrator. For more information, see Using a Resource Based Policy with Amazon Web Services Private CA.   A policy permits a user of Certificate Manager (ACM) to issue ACM certificates signed by a CA in another account.   For ACM to manage automatic renewal of these certificates, the ACM user must configure a Service Linked Role (SLR). The SLR allows the ACM service to assume the identity of the user, subject to confirmation against the Amazon Web Services Private CA policy. For more information, see Using a Service Linked Role with ACM.   Updates made in Amazon Web Services Resource Manager (RAM) are reflected in policies. For more information, see Attach a Policy for Cross-Account Access.
     @Sendable
     @inlinable
-    public func putPolicy(_ input: PutPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putPolicy(_ input: PutPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutPolicy", 
             path: "/", 
@@ -740,7 +740,7 @@ public struct ACMPCA: AWSService {
     public func putPolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutPolicyRequest(
             policy: policy, 
@@ -752,7 +752,7 @@ public struct ACMPCA: AWSService {
     /// Restores a certificate authority (CA) that is in the DELETED state. You can restore a CA during the period that you defined in the PermanentDeletionTimeInDays parameter of the DeleteCertificateAuthority action. Currently, you can specify 7 to 30 days. If you did not specify a PermanentDeletionTimeInDays value, by default you can restore the CA at any time in a 30 day period. You can check the time remaining in the restoration period of a private CA in the DELETED state by calling the DescribeCertificateAuthority or ListCertificateAuthorities actions. The status of a restored CA is set to its pre-deletion status when the RestoreCertificateAuthority action returns. To change its status to ACTIVE, call the UpdateCertificateAuthority action. If the private CA was in the PENDING_CERTIFICATE state at deletion, you must use the ImportCertificateAuthorityCertificate action to import a certificate authority into the private CA before it can be activated. You cannot restore a CA after the restoration period has ended.
     @Sendable
     @inlinable
-    public func restoreCertificateAuthority(_ input: RestoreCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func restoreCertificateAuthority(_ input: RestoreCertificateAuthorityRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RestoreCertificateAuthority", 
             path: "/", 
@@ -770,7 +770,7 @@ public struct ACMPCA: AWSService {
     @inlinable
     public func restoreCertificateAuthority(
         certificateAuthorityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RestoreCertificateAuthorityRequest(
             certificateAuthorityArn: certificateAuthorityArn
@@ -781,7 +781,7 @@ public struct ACMPCA: AWSService {
     /// Revokes a certificate that was issued inside Amazon Web Services Private CA. If you enable a certificate revocation list (CRL) when you create or update your private CA, information about the revoked certificates will be included in the CRL. Amazon Web Services Private CA writes the CRL to an S3 bucket that you specify. A CRL is typically updated approximately 30 minutes after a certificate is revoked. If for any reason the CRL update fails, Amazon Web Services Private CA attempts makes further attempts every 15 minutes. With Amazon CloudWatch, you can create alarms for the metrics CRLGenerated and MisconfiguredCRLBucket. For more information, see Supported CloudWatch Metrics.  Both Amazon Web Services Private CA and the IAM principal must have permission to write to the S3 bucket that you specify. If the IAM principal making the call does not have permission to write to the bucket, then an exception is thrown. For more information, see Access policies for CRLs in Amazon S3.  Amazon Web Services Private CA also writes revocation information to the audit report. For more information, see CreateCertificateAuthorityAuditReport.  You cannot revoke a root CA self-signed certificate.
     @Sendable
     @inlinable
-    public func revokeCertificate(_ input: RevokeCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func revokeCertificate(_ input: RevokeCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RevokeCertificate", 
             path: "/", 
@@ -803,7 +803,7 @@ public struct ACMPCA: AWSService {
         certificateAuthorityArn: String,
         certificateSerial: String,
         revocationReason: RevocationReason,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RevokeCertificateRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -816,7 +816,7 @@ public struct ACMPCA: AWSService {
     /// Adds one or more tags to your private CA. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a key and an optional value. You specify the private CA on input by its Amazon Resource Name (ARN). You specify the tag by using a key-value pair. You can apply a tag to just one private CA if you want to identify a specific characteristic of that CA, or you can apply the same tag to multiple private CAs if you want to filter for a common relationship among those CAs. To remove one or more tags, use the UntagCertificateAuthority action. Call the ListTags action to see what tags are associated with your CA.   To attach tags to a private CA during the creation procedure, a CA administrator must first associate an inline IAM policy with the CreateCertificateAuthority action and explicitly allow tagging. For more information, see Attaching tags to a CA at the time of creation.
     @Sendable
     @inlinable
-    public func tagCertificateAuthority(_ input: TagCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagCertificateAuthority(_ input: TagCertificateAuthorityRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagCertificateAuthority", 
             path: "/", 
@@ -836,7 +836,7 @@ public struct ACMPCA: AWSService {
     public func tagCertificateAuthority(
         certificateAuthorityArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagCertificateAuthorityRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -848,7 +848,7 @@ public struct ACMPCA: AWSService {
     /// Remove one or more tags from your private CA. A tag consists of a key-value pair. If you do not specify the value portion of the tag when calling this action, the tag will be removed regardless of value. If you specify a value, the tag is removed only if it is associated with the specified value. To add tags to a private CA, use the TagCertificateAuthority. Call the ListTags action to see what tags are associated with your CA.
     @Sendable
     @inlinable
-    public func untagCertificateAuthority(_ input: UntagCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagCertificateAuthority(_ input: UntagCertificateAuthorityRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagCertificateAuthority", 
             path: "/", 
@@ -868,7 +868,7 @@ public struct ACMPCA: AWSService {
     public func untagCertificateAuthority(
         certificateAuthorityArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagCertificateAuthorityRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -880,7 +880,7 @@ public struct ACMPCA: AWSService {
     /// Updates the status or configuration of a private certificate authority (CA). Your private CA must be in the ACTIVE or DISABLED state before you can update it. You can disable a private CA that is in the ACTIVE state or make a CA that is in the DISABLED state active again.  Both Amazon Web Services Private CA and the IAM principal must have permission to write to the S3 bucket that you specify. If the IAM principal making the call does not have permission to write to the bucket, then an exception is thrown. For more information, see Access policies for CRLs in Amazon S3.
     @Sendable
     @inlinable
-    public func updateCertificateAuthority(_ input: UpdateCertificateAuthorityRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateCertificateAuthority(_ input: UpdateCertificateAuthorityRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateCertificateAuthority", 
             path: "/", 
@@ -902,7 +902,7 @@ public struct ACMPCA: AWSService {
         certificateAuthorityArn: String,
         revocationConfiguration: RevocationConfiguration? = nil,
         status: CertificateAuthorityStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateCertificateAuthorityRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -934,7 +934,7 @@ extension ACMPCA {
     @inlinable
     public func listCertificateAuthoritiesPaginator(
         _ input: ListCertificateAuthoritiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCertificateAuthoritiesRequest, ListCertificateAuthoritiesResponse> {
         return .init(
             input: input,
@@ -954,7 +954,7 @@ extension ACMPCA {
     public func listCertificateAuthoritiesPaginator(
         maxResults: Int? = nil,
         resourceOwner: ResourceOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCertificateAuthoritiesRequest, ListCertificateAuthoritiesResponse> {
         let input = ListCertificateAuthoritiesRequest(
             maxResults: maxResults, 
@@ -971,7 +971,7 @@ extension ACMPCA {
     @inlinable
     public func listPermissionsPaginator(
         _ input: ListPermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPermissionsRequest, ListPermissionsResponse> {
         return .init(
             input: input,
@@ -991,7 +991,7 @@ extension ACMPCA {
     public func listPermissionsPaginator(
         certificateAuthorityArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPermissionsRequest, ListPermissionsResponse> {
         let input = ListPermissionsRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -1008,7 +1008,7 @@ extension ACMPCA {
     @inlinable
     public func listTagsPaginator(
         _ input: ListTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsRequest, ListTagsResponse> {
         return .init(
             input: input,
@@ -1028,7 +1028,7 @@ extension ACMPCA {
     public func listTagsPaginator(
         certificateAuthorityArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsRequest, ListTagsResponse> {
         let input = ListTagsRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
@@ -1084,7 +1084,7 @@ extension ACMPCA {
     public func waitUntilAuditReportCreated(
         _ input: DescribeCertificateAuthorityAuditReportRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeCertificateAuthorityAuditReportRequest, _>(
             acceptors: [
@@ -1108,7 +1108,7 @@ extension ACMPCA {
     public func waitUntilAuditReportCreated(
         auditReportId: String,
         certificateAuthorityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeCertificateAuthorityAuditReportRequest(
             auditReportId: auditReportId, 
@@ -1126,7 +1126,7 @@ extension ACMPCA {
     public func waitUntilCertificateAuthorityCSRCreated(
         _ input: GetCertificateAuthorityCsrRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetCertificateAuthorityCsrRequest, _>(
             acceptors: [
@@ -1148,7 +1148,7 @@ extension ACMPCA {
     @inlinable
     public func waitUntilCertificateAuthorityCSRCreated(
         certificateAuthorityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetCertificateAuthorityCsrRequest(
             certificateAuthorityArn: certificateAuthorityArn
@@ -1165,7 +1165,7 @@ extension ACMPCA {
     public func waitUntilCertificateIssued(
         _ input: GetCertificateRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetCertificateRequest, _>(
             acceptors: [
@@ -1189,7 +1189,7 @@ extension ACMPCA {
     public func waitUntilCertificateIssued(
         certificateArn: String,
         certificateAuthorityArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetCertificateRequest(
             certificateArn: certificateArn, 

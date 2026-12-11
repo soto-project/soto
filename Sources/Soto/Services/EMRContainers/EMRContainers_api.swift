@@ -132,7 +132,7 @@ public struct EMRContainers: AWSService {
     /// Cancels a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.
     @Sendable
     @inlinable
-    public func cancelJobRun(_ input: CancelJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelJobRunResponse {
+    public func cancelJobRun(_ input: CancelJobRunRequest, logger: Logger = .current) async throws -> CancelJobRunResponse {
         try await self.client.execute(
             operation: "CancelJobRun", 
             path: "/virtualclusters/{virtualClusterId}/jobruns/{id}", 
@@ -152,7 +152,7 @@ public struct EMRContainers: AWSService {
     public func cancelJobRun(
         id: String,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelJobRunResponse {
         let input = CancelJobRunRequest(
             id: id, 
@@ -164,7 +164,7 @@ public struct EMRContainers: AWSService {
     /// Creates a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.
     @Sendable
     @inlinable
-    public func createJobTemplate(_ input: CreateJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobTemplateResponse {
+    public func createJobTemplate(_ input: CreateJobTemplateRequest, logger: Logger = .current) async throws -> CreateJobTemplateResponse {
         try await self.client.execute(
             operation: "CreateJobTemplate", 
             path: "/jobtemplates", 
@@ -190,7 +190,7 @@ public struct EMRContainers: AWSService {
         kmsKeyArn: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobTemplateResponse {
         let input = CreateJobTemplateRequest(
             clientToken: clientToken, 
@@ -205,7 +205,7 @@ public struct EMRContainers: AWSService {
     /// Creates a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.
     @Sendable
     @inlinable
-    public func createManagedEndpoint(_ input: CreateManagedEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateManagedEndpointResponse {
+    public func createManagedEndpoint(_ input: CreateManagedEndpointRequest, logger: Logger = .current) async throws -> CreateManagedEndpointResponse {
         try await self.client.execute(
             operation: "CreateManagedEndpoint", 
             path: "/virtualclusters/{virtualClusterId}/endpoints", 
@@ -239,7 +239,7 @@ public struct EMRContainers: AWSService {
         tags: [String: String]? = nil,
         type: String,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateManagedEndpointResponse {
         let input = CreateManagedEndpointRequest(
             clientToken: clientToken, 
@@ -258,7 +258,7 @@ public struct EMRContainers: AWSService {
     /// Creates a security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster.
     @Sendable
     @inlinable
-    public func createSecurityConfiguration(_ input: CreateSecurityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecurityConfigurationResponse {
+    public func createSecurityConfiguration(_ input: CreateSecurityConfigurationRequest, logger: Logger = .current) async throws -> CreateSecurityConfigurationResponse {
         try await self.client.execute(
             operation: "CreateSecurityConfiguration", 
             path: "/securityconfigurations", 
@@ -284,7 +284,7 @@ public struct EMRContainers: AWSService {
         name: String,
         securityConfigurationData: SecurityConfigurationData,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSecurityConfigurationResponse {
         let input = CreateSecurityConfigurationRequest(
             clientToken: clientToken, 
@@ -299,7 +299,7 @@ public struct EMRContainers: AWSService {
     /// Creates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.
     @Sendable
     @inlinable
-    public func createVirtualCluster(_ input: CreateVirtualClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualClusterResponse {
+    public func createVirtualCluster(_ input: CreateVirtualClusterRequest, logger: Logger = .current) async throws -> CreateVirtualClusterResponse {
         try await self.client.execute(
             operation: "CreateVirtualCluster", 
             path: "/virtualclusters", 
@@ -329,7 +329,7 @@ public struct EMRContainers: AWSService {
         securityConfigurationId: String? = nil,
         sessionEnabled: Bool? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVirtualClusterResponse {
         let input = CreateVirtualClusterRequest(
             clientToken: clientToken, 
@@ -346,7 +346,7 @@ public struct EMRContainers: AWSService {
     /// Deletes a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.
     @Sendable
     @inlinable
-    public func deleteJobTemplate(_ input: DeleteJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJobTemplateResponse {
+    public func deleteJobTemplate(_ input: DeleteJobTemplateRequest, logger: Logger = .current) async throws -> DeleteJobTemplateResponse {
         try await self.client.execute(
             operation: "DeleteJobTemplate", 
             path: "/jobtemplates/{id}", 
@@ -364,7 +364,7 @@ public struct EMRContainers: AWSService {
     @inlinable
     public func deleteJobTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJobTemplateResponse {
         let input = DeleteJobTemplateRequest(
             id: id
@@ -375,7 +375,7 @@ public struct EMRContainers: AWSService {
     /// Deletes a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.
     @Sendable
     @inlinable
-    public func deleteManagedEndpoint(_ input: DeleteManagedEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteManagedEndpointResponse {
+    public func deleteManagedEndpoint(_ input: DeleteManagedEndpointRequest, logger: Logger = .current) async throws -> DeleteManagedEndpointResponse {
         try await self.client.execute(
             operation: "DeleteManagedEndpoint", 
             path: "/virtualclusters/{virtualClusterId}/endpoints/{id}", 
@@ -395,7 +395,7 @@ public struct EMRContainers: AWSService {
     public func deleteManagedEndpoint(
         id: String,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteManagedEndpointResponse {
         let input = DeleteManagedEndpointRequest(
             id: id, 
@@ -407,7 +407,7 @@ public struct EMRContainers: AWSService {
     /// Deletes a security configuration.
     @Sendable
     @inlinable
-    public func deleteSecurityConfiguration(_ input: DeleteSecurityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecurityConfigurationResponse {
+    public func deleteSecurityConfiguration(_ input: DeleteSecurityConfigurationRequest, logger: Logger = .current) async throws -> DeleteSecurityConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteSecurityConfiguration", 
             path: "/securityconfigurations/{id}", 
@@ -425,7 +425,7 @@ public struct EMRContainers: AWSService {
     @inlinable
     public func deleteSecurityConfiguration(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSecurityConfigurationResponse {
         let input = DeleteSecurityConfigurationRequest(
             id: id
@@ -436,7 +436,7 @@ public struct EMRContainers: AWSService {
     /// Deletes a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.
     @Sendable
     @inlinable
-    public func deleteVirtualCluster(_ input: DeleteVirtualClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualClusterResponse {
+    public func deleteVirtualCluster(_ input: DeleteVirtualClusterRequest, logger: Logger = .current) async throws -> DeleteVirtualClusterResponse {
         try await self.client.execute(
             operation: "DeleteVirtualCluster", 
             path: "/virtualclusters/{id}", 
@@ -454,7 +454,7 @@ public struct EMRContainers: AWSService {
     @inlinable
     public func deleteVirtualCluster(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVirtualClusterResponse {
         let input = DeleteVirtualClusterRequest(
             id: id
@@ -465,7 +465,7 @@ public struct EMRContainers: AWSService {
     /// Displays detailed information about a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.
     @Sendable
     @inlinable
-    public func describeJobRun(_ input: DescribeJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobRunResponse {
+    public func describeJobRun(_ input: DescribeJobRunRequest, logger: Logger = .current) async throws -> DescribeJobRunResponse {
         try await self.client.execute(
             operation: "DescribeJobRun", 
             path: "/virtualclusters/{virtualClusterId}/jobruns/{id}", 
@@ -485,7 +485,7 @@ public struct EMRContainers: AWSService {
     public func describeJobRun(
         id: String,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobRunResponse {
         let input = DescribeJobRunRequest(
             id: id, 
@@ -497,7 +497,7 @@ public struct EMRContainers: AWSService {
     /// Displays detailed information about a specified job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.
     @Sendable
     @inlinable
-    public func describeJobTemplate(_ input: DescribeJobTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobTemplateResponse {
+    public func describeJobTemplate(_ input: DescribeJobTemplateRequest, logger: Logger = .current) async throws -> DescribeJobTemplateResponse {
         try await self.client.execute(
             operation: "DescribeJobTemplate", 
             path: "/jobtemplates/{id}", 
@@ -515,7 +515,7 @@ public struct EMRContainers: AWSService {
     @inlinable
     public func describeJobTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobTemplateResponse {
         let input = DescribeJobTemplateRequest(
             id: id
@@ -526,7 +526,7 @@ public struct EMRContainers: AWSService {
     /// Displays detailed information about a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.
     @Sendable
     @inlinable
-    public func describeManagedEndpoint(_ input: DescribeManagedEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeManagedEndpointResponse {
+    public func describeManagedEndpoint(_ input: DescribeManagedEndpointRequest, logger: Logger = .current) async throws -> DescribeManagedEndpointResponse {
         try await self.client.execute(
             operation: "DescribeManagedEndpoint", 
             path: "/virtualclusters/{virtualClusterId}/endpoints/{id}", 
@@ -546,7 +546,7 @@ public struct EMRContainers: AWSService {
     public func describeManagedEndpoint(
         id: String,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeManagedEndpointResponse {
         let input = DescribeManagedEndpointRequest(
             id: id, 
@@ -558,7 +558,7 @@ public struct EMRContainers: AWSService {
     /// Displays detailed information about a specified security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster.
     @Sendable
     @inlinable
-    public func describeSecurityConfiguration(_ input: DescribeSecurityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSecurityConfigurationResponse {
+    public func describeSecurityConfiguration(_ input: DescribeSecurityConfigurationRequest, logger: Logger = .current) async throws -> DescribeSecurityConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeSecurityConfiguration", 
             path: "/securityconfigurations/{id}", 
@@ -576,7 +576,7 @@ public struct EMRContainers: AWSService {
     @inlinable
     public func describeSecurityConfiguration(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSecurityConfigurationResponse {
         let input = DescribeSecurityConfigurationRequest(
             id: id
@@ -587,7 +587,7 @@ public struct EMRContainers: AWSService {
     /// Displays detailed information about a specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.
     @Sendable
     @inlinable
-    public func describeVirtualCluster(_ input: DescribeVirtualClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualClusterResponse {
+    public func describeVirtualCluster(_ input: DescribeVirtualClusterRequest, logger: Logger = .current) async throws -> DescribeVirtualClusterResponse {
         try await self.client.execute(
             operation: "DescribeVirtualCluster", 
             path: "/virtualclusters/{id}", 
@@ -605,7 +605,7 @@ public struct EMRContainers: AWSService {
     @inlinable
     public func describeVirtualCluster(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVirtualClusterResponse {
         let input = DescribeVirtualClusterRequest(
             id: id
@@ -616,7 +616,7 @@ public struct EMRContainers: AWSService {
     /// Generate a session token to connect to a managed endpoint.
     @Sendable
     @inlinable
-    public func getManagedEndpointSessionCredentials(_ input: GetManagedEndpointSessionCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedEndpointSessionCredentialsResponse {
+    public func getManagedEndpointSessionCredentials(_ input: GetManagedEndpointSessionCredentialsRequest, logger: Logger = .current) async throws -> GetManagedEndpointSessionCredentialsResponse {
         try await self.client.execute(
             operation: "GetManagedEndpointSessionCredentials", 
             path: "/virtualclusters/{virtualClusterIdentifier}/endpoints/{endpointIdentifier}/credentials", 
@@ -646,7 +646,7 @@ public struct EMRContainers: AWSService {
         executionRoleArn: String,
         logContext: String? = nil,
         virtualClusterIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedEndpointSessionCredentialsResponse {
         let input = GetManagedEndpointSessionCredentialsRequest(
             clientToken: clientToken, 
@@ -663,7 +663,7 @@ public struct EMRContainers: AWSService {
     /// Lists job runs based on a set of parameters. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.
     @Sendable
     @inlinable
-    public func listJobRuns(_ input: ListJobRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobRunsResponse {
+    public func listJobRuns(_ input: ListJobRunsRequest, logger: Logger = .current) async throws -> ListJobRunsResponse {
         try await self.client.execute(
             operation: "ListJobRuns", 
             path: "/virtualclusters/{virtualClusterId}/jobruns", 
@@ -693,7 +693,7 @@ public struct EMRContainers: AWSService {
         nextToken: String? = nil,
         states: [JobRunState]? = nil,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobRunsResponse {
         let input = ListJobRunsRequest(
             createdAfter: createdAfter, 
@@ -710,7 +710,7 @@ public struct EMRContainers: AWSService {
     /// Lists job templates based on a set of parameters. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.
     @Sendable
     @inlinable
-    public func listJobTemplates(_ input: ListJobTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobTemplatesResponse {
+    public func listJobTemplates(_ input: ListJobTemplatesRequest, logger: Logger = .current) async throws -> ListJobTemplatesResponse {
         try await self.client.execute(
             operation: "ListJobTemplates", 
             path: "/jobtemplates", 
@@ -734,7 +734,7 @@ public struct EMRContainers: AWSService {
         createdBefore: Date? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobTemplatesResponse {
         let input = ListJobTemplatesRequest(
             createdAfter: createdAfter, 
@@ -748,7 +748,7 @@ public struct EMRContainers: AWSService {
     /// Lists managed endpoints based on a set of parameters. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.
     @Sendable
     @inlinable
-    public func listManagedEndpoints(_ input: ListManagedEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedEndpointsResponse {
+    public func listManagedEndpoints(_ input: ListManagedEndpointsRequest, logger: Logger = .current) async throws -> ListManagedEndpointsResponse {
         try await self.client.execute(
             operation: "ListManagedEndpoints", 
             path: "/virtualclusters/{virtualClusterId}/endpoints", 
@@ -778,7 +778,7 @@ public struct EMRContainers: AWSService {
         states: [EndpointState]? = nil,
         types: [String]? = nil,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedEndpointsResponse {
         let input = ListManagedEndpointsRequest(
             createdAfter: createdAfter, 
@@ -795,7 +795,7 @@ public struct EMRContainers: AWSService {
     /// Lists security configurations based on a set of parameters. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster.
     @Sendable
     @inlinable
-    public func listSecurityConfigurations(_ input: ListSecurityConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityConfigurationsResponse {
+    public func listSecurityConfigurations(_ input: ListSecurityConfigurationsRequest, logger: Logger = .current) async throws -> ListSecurityConfigurationsResponse {
         try await self.client.execute(
             operation: "ListSecurityConfigurations", 
             path: "/securityconfigurations", 
@@ -819,7 +819,7 @@ public struct EMRContainers: AWSService {
         createdBefore: Date? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityConfigurationsResponse {
         let input = ListSecurityConfigurationsRequest(
             createdAfter: createdAfter, 
@@ -833,7 +833,7 @@ public struct EMRContainers: AWSService {
     /// Lists the tags assigned to the resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -851,7 +851,7 @@ public struct EMRContainers: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -862,7 +862,7 @@ public struct EMRContainers: AWSService {
     /// Lists information about the specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.
     @Sendable
     @inlinable
-    public func listVirtualClusters(_ input: ListVirtualClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVirtualClustersResponse {
+    public func listVirtualClusters(_ input: ListVirtualClustersRequest, logger: Logger = .current) async throws -> ListVirtualClustersResponse {
         try await self.client.execute(
             operation: "ListVirtualClusters", 
             path: "/virtualclusters", 
@@ -894,7 +894,7 @@ public struct EMRContainers: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         states: [VirtualClusterState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVirtualClustersResponse {
         let input = ListVirtualClustersRequest(
             containerProviderId: containerProviderId, 
@@ -912,7 +912,7 @@ public struct EMRContainers: AWSService {
     /// Starts a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.
     @Sendable
     @inlinable
-    public func startJobRun(_ input: StartJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartJobRunResponse {
+    public func startJobRun(_ input: StartJobRunRequest, logger: Logger = .current) async throws -> StartJobRunResponse {
         try await self.client.execute(
             operation: "StartJobRun", 
             path: "/virtualclusters/{virtualClusterId}/jobruns", 
@@ -950,7 +950,7 @@ public struct EMRContainers: AWSService {
         retryPolicyConfiguration: RetryPolicyConfiguration? = nil,
         tags: [String: String]? = nil,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartJobRunResponse {
         let input = StartJobRunRequest(
             clientToken: clientToken, 
@@ -971,7 +971,7 @@ public struct EMRContainers: AWSService {
     /// Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. For example, you can define a set of tags for your Amazon EMR on EKS clusters to help you track each cluster's owner and stack level. We recommend that you devise a consistent set of tag keys for each resource type. You can then search and filter the resources based on the tags that you add.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -991,7 +991,7 @@ public struct EMRContainers: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1003,7 +1003,7 @@ public struct EMRContainers: AWSService {
     /// Removes tags from resources.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1023,7 +1023,7 @@ public struct EMRContainers: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1035,7 +1035,7 @@ public struct EMRContainers: AWSService {
     /// Updates a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.
     @Sendable
     @inlinable
-    public func updateVirtualCluster(_ input: UpdateVirtualClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVirtualClusterResponse {
+    public func updateVirtualCluster(_ input: UpdateVirtualClusterRequest, logger: Logger = .current) async throws -> UpdateVirtualClusterResponse {
         try await self.client.execute(
             operation: "UpdateVirtualCluster", 
             path: "/virtualclusters/{id}", 
@@ -1057,7 +1057,7 @@ public struct EMRContainers: AWSService {
         clientToken: String = UpdateVirtualClusterRequest.idempotencyToken(),
         id: String,
         schedulerConfiguration: SchedulerConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVirtualClusterResponse {
         let input = UpdateVirtualClusterRequest(
             clientToken: clientToken, 
@@ -1089,7 +1089,7 @@ extension EMRContainers {
     @inlinable
     public func listJobRunsPaginator(
         _ input: ListJobRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobRunsRequest, ListJobRunsResponse> {
         return .init(
             input: input,
@@ -1117,7 +1117,7 @@ extension EMRContainers {
         name: String? = nil,
         states: [JobRunState]? = nil,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobRunsRequest, ListJobRunsResponse> {
         let input = ListJobRunsRequest(
             createdAfter: createdAfter, 
@@ -1138,7 +1138,7 @@ extension EMRContainers {
     @inlinable
     public func listJobTemplatesPaginator(
         _ input: ListJobTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobTemplatesRequest, ListJobTemplatesResponse> {
         return .init(
             input: input,
@@ -1160,7 +1160,7 @@ extension EMRContainers {
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobTemplatesRequest, ListJobTemplatesResponse> {
         let input = ListJobTemplatesRequest(
             createdAfter: createdAfter, 
@@ -1178,7 +1178,7 @@ extension EMRContainers {
     @inlinable
     public func listManagedEndpointsPaginator(
         _ input: ListManagedEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedEndpointsRequest, ListManagedEndpointsResponse> {
         return .init(
             input: input,
@@ -1206,7 +1206,7 @@ extension EMRContainers {
         states: [EndpointState]? = nil,
         types: [String]? = nil,
         virtualClusterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedEndpointsRequest, ListManagedEndpointsResponse> {
         let input = ListManagedEndpointsRequest(
             createdAfter: createdAfter, 
@@ -1227,7 +1227,7 @@ extension EMRContainers {
     @inlinable
     public func listSecurityConfigurationsPaginator(
         _ input: ListSecurityConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityConfigurationsRequest, ListSecurityConfigurationsResponse> {
         return .init(
             input: input,
@@ -1249,7 +1249,7 @@ extension EMRContainers {
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityConfigurationsRequest, ListSecurityConfigurationsResponse> {
         let input = ListSecurityConfigurationsRequest(
             createdAfter: createdAfter, 
@@ -1267,7 +1267,7 @@ extension EMRContainers {
     @inlinable
     public func listVirtualClustersPaginator(
         _ input: ListVirtualClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVirtualClustersRequest, ListVirtualClustersResponse> {
         return .init(
             input: input,
@@ -1297,7 +1297,7 @@ extension EMRContainers {
         eksAccessEntryIntegrated: Bool? = nil,
         maxResults: Int? = nil,
         states: [VirtualClusterState]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVirtualClustersRequest, ListVirtualClustersResponse> {
         let input = ListVirtualClustersRequest(
             containerProviderId: containerProviderId, 

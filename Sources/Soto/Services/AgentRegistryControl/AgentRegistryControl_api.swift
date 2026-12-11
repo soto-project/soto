@@ -121,7 +121,7 @@ public struct AgentRegistryControl: AWSService {
     /// Creates a new registry, a catalog that organizes registry records and defines their discovery authorization and record approval behavior. Creation is asynchronous: the registry begins in the CREATING status and becomes usable once it reaches READY.
     @Sendable
     @inlinable
-    public func createRegistry(_ input: CreateRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistryResponse {
+    public func createRegistry(_ input: CreateRegistryRequest, logger: Logger = .current) async throws -> CreateRegistryResponse {
         try await self.client.execute(
             operation: "CreateRegistry", 
             path: "/registries", 
@@ -155,7 +155,7 @@ public struct AgentRegistryControl: AWSService {
         encryptionConfiguration: EncryptionConfiguration? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistryResponse {
         let input = CreateRegistryRequest(
             approvalConfiguration: approvalConfiguration, 
@@ -174,7 +174,7 @@ public struct AgentRegistryControl: AWSService {
     /// Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. Creation is asynchronous: the record is returned with the CREATING status while it is processed.
     @Sendable
     @inlinable
-    public func createRegistryRecord(_ input: CreateRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistryRecordResponse {
+    public func createRegistryRecord(_ input: CreateRegistryRecordRequest, logger: Logger = .current) async throws -> CreateRegistryRecordResponse {
         try await self.client.execute(
             operation: "CreateRegistryRecord", 
             path: "/registries/{registryId}/records", 
@@ -212,7 +212,7 @@ public struct AgentRegistryControl: AWSService {
         recordVersion: String? = nil,
         registryId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistryRecordResponse {
         let input = CreateRegistryRecordRequest(
             clientToken: clientToken, 
@@ -233,7 +233,7 @@ public struct AgentRegistryControl: AWSService {
     /// Deletes a registry. Deletion is asynchronous: the registry transitions to the DELETING status and is removed along with its registry records.
     @Sendable
     @inlinable
-    public func deleteRegistry(_ input: DeleteRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistryResponse {
+    public func deleteRegistry(_ input: DeleteRegistryRequest, logger: Logger = .current) async throws -> DeleteRegistryResponse {
         try await self.client.execute(
             operation: "DeleteRegistry", 
             path: "/registries/{registryId}", 
@@ -251,7 +251,7 @@ public struct AgentRegistryControl: AWSService {
     @inlinable
     public func deleteRegistry(
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegistryResponse {
         let input = DeleteRegistryRequest(
             registryId: registryId
@@ -262,7 +262,7 @@ public struct AgentRegistryControl: AWSService {
     /// Deletes a registry record
     @Sendable
     @inlinable
-    public func deleteRegistryRecord(_ input: DeleteRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistryRecordResponse {
+    public func deleteRegistryRecord(_ input: DeleteRegistryRecordRequest, logger: Logger = .current) async throws -> DeleteRegistryRecordResponse {
         try await self.client.execute(
             operation: "DeleteRegistryRecord", 
             path: "/registries/{registryId}/records/{recordId}", 
@@ -282,7 +282,7 @@ public struct AgentRegistryControl: AWSService {
     public func deleteRegistryRecord(
         recordId: String,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegistryRecordResponse {
         let input = DeleteRegistryRecordRequest(
             recordId: recordId, 
@@ -294,7 +294,7 @@ public struct AgentRegistryControl: AWSService {
     /// Gets a registry by identifier (ARN or ID)
     @Sendable
     @inlinable
-    public func getRegistry(_ input: GetRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegistryResponse {
+    public func getRegistry(_ input: GetRegistryRequest, logger: Logger = .current) async throws -> GetRegistryResponse {
         try await self.client.execute(
             operation: "GetRegistry", 
             path: "/registries/{registryId}", 
@@ -312,7 +312,7 @@ public struct AgentRegistryControl: AWSService {
     @inlinable
     public func getRegistry(
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegistryResponse {
         let input = GetRegistryRequest(
             registryId: registryId
@@ -323,7 +323,7 @@ public struct AgentRegistryControl: AWSService {
     /// Retrieves the details of a registry record
     @Sendable
     @inlinable
-    public func getRegistryRecord(_ input: GetRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegistryRecordResponse {
+    public func getRegistryRecord(_ input: GetRegistryRecordRequest, logger: Logger = .current) async throws -> GetRegistryRecordResponse {
         try await self.client.execute(
             operation: "GetRegistryRecord", 
             path: "/registries/{registryId}/records/{recordId}", 
@@ -343,7 +343,7 @@ public struct AgentRegistryControl: AWSService {
     public func getRegistryRecord(
         recordId: String,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegistryRecordResponse {
         let input = GetRegistryRecordRequest(
             recordId: recordId, 
@@ -355,7 +355,7 @@ public struct AgentRegistryControl: AWSService {
     /// Lists the registries in the caller's account and Region, with optional filtering by status and discovery authorizer type
     @Sendable
     @inlinable
-    public func listRegistries(_ input: ListRegistriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegistriesResponse {
+    public func listRegistries(_ input: ListRegistriesRequest, logger: Logger = .current) async throws -> ListRegistriesResponse {
         try await self.client.execute(
             operation: "ListRegistries", 
             path: "/registries-list", 
@@ -377,7 +377,7 @@ public struct AgentRegistryControl: AWSService {
         filters: [RegistryFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegistriesResponse {
         let input = ListRegistriesRequest(
             filters: filters, 
@@ -390,7 +390,7 @@ public struct AgentRegistryControl: AWSService {
     /// Lists the registry records within a registry, with optional filtering by name, status, and record type
     @Sendable
     @inlinable
-    public func listRegistryRecords(_ input: ListRegistryRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegistryRecordsResponse {
+    public func listRegistryRecords(_ input: ListRegistryRecordsRequest, logger: Logger = .current) async throws -> ListRegistryRecordsResponse {
         try await self.client.execute(
             operation: "ListRegistryRecords", 
             path: "/registries/{registryId}/records-list", 
@@ -414,7 +414,7 @@ public struct AgentRegistryControl: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegistryRecordsResponse {
         let input = ListRegistryRecordsRequest(
             filters: filters, 
@@ -428,7 +428,7 @@ public struct AgentRegistryControl: AWSService {
     /// Lists the tags associated with the specified Amazon Web Services Agent Registry resource. Returns the current tag key-value pairs on the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn+}", 
@@ -446,7 +446,7 @@ public struct AgentRegistryControl: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -457,7 +457,7 @@ public struct AgentRegistryControl: AWSService {
     /// Submits a DRAFT registry record for approval, moving it into the registry's approval workflow. Depending on the registry's approval configuration, the record is either auto-approved or set to PENDING_APPROVAL for a curator to approve or reject.
     @Sendable
     @inlinable
-    public func submitRegistryRecordForApproval(_ input: SubmitRegistryRecordForApprovalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubmitRegistryRecordForApprovalResponse {
+    public func submitRegistryRecordForApproval(_ input: SubmitRegistryRecordForApprovalRequest, logger: Logger = .current) async throws -> SubmitRegistryRecordForApprovalResponse {
         try await self.client.execute(
             operation: "SubmitRegistryRecordForApproval", 
             path: "/registries/{registryId}/records/{recordId}/submit-for-approval", 
@@ -477,7 +477,7 @@ public struct AgentRegistryControl: AWSService {
     public func submitRegistryRecordForApproval(
         recordId: String,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubmitRegistryRecordForApprovalResponse {
         let input = SubmitRegistryRecordForApprovalRequest(
             recordId: recordId, 
@@ -489,7 +489,7 @@ public struct AgentRegistryControl: AWSService {
     /// Adds or overwrites one or more tags for the specified Amazon Web Services Agent Registry resource. Tags are key-value pairs that you can use to categorize and manage Amazon Web Services resources. If a tag with the same key already exists on the resource, the service replaces its value with the value you specify.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn+}", 
@@ -509,7 +509,7 @@ public struct AgentRegistryControl: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -521,7 +521,7 @@ public struct AgentRegistryControl: AWSService {
     /// Removes one or more tags from the specified Amazon Web Services Agent Registry resource. The operation removes only the tags whose keys you supply; other tags on the resource remain unchanged.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn+}", 
@@ -541,7 +541,7 @@ public struct AgentRegistryControl: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -553,7 +553,7 @@ public struct AgentRegistryControl: AWSService {
     /// Updates an existing registry. This operation uses PATCH semantics: specify only the fields you want to change, and omit the rest to leave them unchanged. Updates are applied asynchronously and the registry transitions to the UPDATING status while they are processed.
     @Sendable
     @inlinable
-    public func updateRegistry(_ input: UpdateRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegistryResponse {
+    public func updateRegistry(_ input: UpdateRegistryRequest, logger: Logger = .current) async throws -> UpdateRegistryResponse {
         try await self.client.execute(
             operation: "UpdateRegistry", 
             path: "/registries/{registryId}", 
@@ -583,7 +583,7 @@ public struct AgentRegistryControl: AWSService {
         discoveryConfiguration: UpdatedDiscoveryConfiguration? = nil,
         name: String? = nil,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegistryResponse {
         let input = UpdateRegistryRequest(
             approvalConfiguration: approvalConfiguration, 
@@ -600,7 +600,7 @@ public struct AgentRegistryControl: AWSService {
     /// Updates a registry record. The update is asynchronous: the record is returned with the UPDATING status while it is processed. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.
     @Sendable
     @inlinable
-    public func updateRegistryRecord(_ input: UpdateRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegistryRecordResponse {
+    public func updateRegistryRecord(_ input: UpdateRegistryRecordRequest, logger: Logger = .current) async throws -> UpdateRegistryRecordResponse {
         try await self.client.execute(
             operation: "UpdateRegistryRecord", 
             path: "/registries/{registryId}/records/{recordId}", 
@@ -638,7 +638,7 @@ public struct AgentRegistryControl: AWSService {
         recordVersion: String? = nil,
         registryId: String,
         triggerSynchronization: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegistryRecordResponse {
         let input = UpdateRegistryRecordRequest(
             customMetadata: customMetadata, 
@@ -659,7 +659,7 @@ public struct AgentRegistryControl: AWSService {
     /// Updates the status of a registry record as part of the registry's curation workflow, for example to approve or reject a record that is pending approval, or to deprecate an approved record so that it is no longer discoverable
     @Sendable
     @inlinable
-    public func updateRegistryRecordStatus(_ input: UpdateRegistryRecordStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegistryRecordStatusResponse {
+    public func updateRegistryRecordStatus(_ input: UpdateRegistryRecordStatusRequest, logger: Logger = .current) async throws -> UpdateRegistryRecordStatusResponse {
         try await self.client.execute(
             operation: "UpdateRegistryRecordStatus", 
             path: "/registries/{registryId}/records/{recordId}/status", 
@@ -683,7 +683,7 @@ public struct AgentRegistryControl: AWSService {
         registryId: String,
         status: RegistryRecordStatus,
         statusReason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegistryRecordStatusResponse {
         let input = UpdateRegistryRecordStatusRequest(
             recordId: recordId, 
@@ -716,7 +716,7 @@ extension AgentRegistryControl {
     @inlinable
     public func listRegistriesPaginator(
         _ input: ListRegistriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegistriesRequest, ListRegistriesResponse> {
         return .init(
             input: input,
@@ -736,7 +736,7 @@ extension AgentRegistryControl {
     public func listRegistriesPaginator(
         filters: [RegistryFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegistriesRequest, ListRegistriesResponse> {
         let input = ListRegistriesRequest(
             filters: filters, 
@@ -753,7 +753,7 @@ extension AgentRegistryControl {
     @inlinable
     public func listRegistryRecordsPaginator(
         _ input: ListRegistryRecordsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegistryRecordsRequest, ListRegistryRecordsResponse> {
         return .init(
             input: input,
@@ -775,7 +775,7 @@ extension AgentRegistryControl {
         filters: [RegistryRecordFilter]? = nil,
         maxResults: Int? = nil,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegistryRecordsRequest, ListRegistryRecordsResponse> {
         let input = ListRegistryRecordsRequest(
             filters: filters, 
@@ -822,7 +822,7 @@ extension AgentRegistryControl {
     public func waitUntilRegistryReady(
         _ input: GetRegistryRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRegistryRequest, _>(
             acceptors: [
@@ -844,7 +844,7 @@ extension AgentRegistryControl {
     @inlinable
     public func waitUntilRegistryReady(
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRegistryRequest(
             registryId: registryId
@@ -861,7 +861,7 @@ extension AgentRegistryControl {
     public func waitUntilRegistryRecordApproved(
         _ input: GetRegistryRecordRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRegistryRecordRequest, _>(
             acceptors: [
@@ -885,7 +885,7 @@ extension AgentRegistryControl {
     public func waitUntilRegistryRecordApproved(
         recordId: String,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRegistryRecordRequest(
             recordId: recordId, 

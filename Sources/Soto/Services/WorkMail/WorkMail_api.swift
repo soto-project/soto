@@ -121,7 +121,7 @@ public struct WorkMail: AWSService {
     /// Adds a member (user or group) to the resource's set of delegates.
     @Sendable
     @inlinable
-    public func associateDelegateToResource(_ input: AssociateDelegateToResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateDelegateToResourceResponse {
+    public func associateDelegateToResource(_ input: AssociateDelegateToResourceRequest, logger: Logger = .current) async throws -> AssociateDelegateToResourceResponse {
         try await self.client.execute(
             operation: "AssociateDelegateToResource", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct WorkMail: AWSService {
         entityId: String,
         organizationId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateDelegateToResourceResponse {
         let input = AssociateDelegateToResourceRequest(
             entityId: entityId, 
@@ -156,7 +156,7 @@ public struct WorkMail: AWSService {
     /// Adds a member (user or group) to the group's set.
     @Sendable
     @inlinable
-    public func associateMemberToGroup(_ input: AssociateMemberToGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateMemberToGroupResponse {
+    public func associateMemberToGroup(_ input: AssociateMemberToGroupRequest, logger: Logger = .current) async throws -> AssociateMemberToGroupResponse {
         try await self.client.execute(
             operation: "AssociateMemberToGroup", 
             path: "/", 
@@ -178,7 +178,7 @@ public struct WorkMail: AWSService {
         groupId: String,
         memberId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateMemberToGroupResponse {
         let input = AssociateMemberToGroupRequest(
             groupId: groupId, 
@@ -191,7 +191,7 @@ public struct WorkMail: AWSService {
     /// Assumes an impersonation role for the given WorkMail organization. This method returns an authentication token you can use to make impersonated calls.
     @Sendable
     @inlinable
-    public func assumeImpersonationRole(_ input: AssumeImpersonationRoleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssumeImpersonationRoleResponse {
+    public func assumeImpersonationRole(_ input: AssumeImpersonationRoleRequest, logger: Logger = .current) async throws -> AssumeImpersonationRoleResponse {
         try await self.client.execute(
             operation: "AssumeImpersonationRole", 
             path: "/", 
@@ -211,7 +211,7 @@ public struct WorkMail: AWSService {
     public func assumeImpersonationRole(
         impersonationRoleId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssumeImpersonationRoleResponse {
         let input = AssumeImpersonationRoleRequest(
             impersonationRoleId: impersonationRoleId, 
@@ -223,7 +223,7 @@ public struct WorkMail: AWSService {
     /// Cancels a mailbox export job.  If the mailbox export job is near completion, it might not be possible to cancel it.
     @Sendable
     @inlinable
-    public func cancelMailboxExportJob(_ input: CancelMailboxExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMailboxExportJobResponse {
+    public func cancelMailboxExportJob(_ input: CancelMailboxExportJobRequest, logger: Logger = .current) async throws -> CancelMailboxExportJobResponse {
         try await self.client.execute(
             operation: "CancelMailboxExportJob", 
             path: "/", 
@@ -245,7 +245,7 @@ public struct WorkMail: AWSService {
         clientToken: String = CancelMailboxExportJobRequest.idempotencyToken(),
         jobId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMailboxExportJobResponse {
         let input = CancelMailboxExportJobRequest(
             clientToken: clientToken, 
@@ -258,7 +258,7 @@ public struct WorkMail: AWSService {
     /// Adds an alias to the set of a given member (user or group) of WorkMail.
     @Sendable
     @inlinable
-    public func createAlias(_ input: CreateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAliasResponse {
+    public func createAlias(_ input: CreateAliasRequest, logger: Logger = .current) async throws -> CreateAliasResponse {
         try await self.client.execute(
             operation: "CreateAlias", 
             path: "/", 
@@ -280,7 +280,7 @@ public struct WorkMail: AWSService {
         alias: String,
         entityId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAliasResponse {
         let input = CreateAliasRequest(
             alias: alias, 
@@ -293,7 +293,7 @@ public struct WorkMail: AWSService {
     /// Creates an AvailabilityConfiguration for the given WorkMail organization and domain.
     @Sendable
     @inlinable
-    public func createAvailabilityConfiguration(_ input: CreateAvailabilityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAvailabilityConfigurationResponse {
+    public func createAvailabilityConfiguration(_ input: CreateAvailabilityConfigurationRequest, logger: Logger = .current) async throws -> CreateAvailabilityConfigurationResponse {
         try await self.client.execute(
             operation: "CreateAvailabilityConfiguration", 
             path: "/", 
@@ -319,7 +319,7 @@ public struct WorkMail: AWSService {
         ewsProvider: EwsAvailabilityProvider? = nil,
         lambdaProvider: LambdaAvailabilityProvider? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAvailabilityConfigurationResponse {
         let input = CreateAvailabilityConfigurationRequest(
             clientToken: clientToken, 
@@ -334,7 +334,7 @@ public struct WorkMail: AWSService {
     /// Creates a group that can be used in WorkMail by calling the RegisterToWorkMail operation.
     @Sendable
     @inlinable
-    public func createGroup(_ input: CreateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupResponse {
+    public func createGroup(_ input: CreateGroupRequest, logger: Logger = .current) async throws -> CreateGroupResponse {
         try await self.client.execute(
             operation: "CreateGroup", 
             path: "/", 
@@ -356,7 +356,7 @@ public struct WorkMail: AWSService {
         hiddenFromGlobalAddressList: Bool? = nil,
         name: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupResponse {
         let input = CreateGroupRequest(
             hiddenFromGlobalAddressList: hiddenFromGlobalAddressList, 
@@ -369,7 +369,7 @@ public struct WorkMail: AWSService {
     ///  Creates the WorkMail application in IAM Identity Center that can be used later in the WorkMail - IdC integration. For more information, see PutIdentityProviderConfiguration. This action does not affect the authentication settings for any WorkMail organizations.
     @Sendable
     @inlinable
-    public func createIdentityCenterApplication(_ input: CreateIdentityCenterApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIdentityCenterApplicationResponse {
+    public func createIdentityCenterApplication(_ input: CreateIdentityCenterApplicationRequest, logger: Logger = .current) async throws -> CreateIdentityCenterApplicationResponse {
         try await self.client.execute(
             operation: "CreateIdentityCenterApplication", 
             path: "/", 
@@ -391,7 +391,7 @@ public struct WorkMail: AWSService {
         clientToken: String? = CreateIdentityCenterApplicationRequest.idempotencyToken(),
         instanceArn: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIdentityCenterApplicationResponse {
         let input = CreateIdentityCenterApplicationRequest(
             clientToken: clientToken, 
@@ -404,7 +404,7 @@ public struct WorkMail: AWSService {
     /// Creates an impersonation role for the given WorkMail organization.  Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries also complete successfully without performing any further actions.
     @Sendable
     @inlinable
-    public func createImpersonationRole(_ input: CreateImpersonationRoleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImpersonationRoleResponse {
+    public func createImpersonationRole(_ input: CreateImpersonationRoleRequest, logger: Logger = .current) async throws -> CreateImpersonationRoleResponse {
         try await self.client.execute(
             operation: "CreateImpersonationRole", 
             path: "/", 
@@ -432,7 +432,7 @@ public struct WorkMail: AWSService {
         organizationId: String,
         rules: [ImpersonationRule],
         type: ImpersonationRoleType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImpersonationRoleResponse {
         let input = CreateImpersonationRoleRequest(
             clientToken: clientToken, 
@@ -448,7 +448,7 @@ public struct WorkMail: AWSService {
     /// Creates a new mobile device access rule for the specified WorkMail organization.
     @Sendable
     @inlinable
-    public func createMobileDeviceAccessRule(_ input: CreateMobileDeviceAccessRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMobileDeviceAccessRuleResponse {
+    public func createMobileDeviceAccessRule(_ input: CreateMobileDeviceAccessRuleRequest, logger: Logger = .current) async throws -> CreateMobileDeviceAccessRuleResponse {
         try await self.client.execute(
             operation: "CreateMobileDeviceAccessRule", 
             path: "/", 
@@ -490,7 +490,7 @@ public struct WorkMail: AWSService {
         notDeviceTypes: [String]? = nil,
         notDeviceUserAgents: [String]? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMobileDeviceAccessRuleResponse {
         let input = CreateMobileDeviceAccessRuleRequest(
             clientToken: clientToken, 
@@ -513,7 +513,7 @@ public struct WorkMail: AWSService {
     /// Creates a new WorkMail organization. Optionally, you can choose to associate an existing AWS Directory Service directory with your organization. If an AWS Directory Service directory ID is specified, the organization alias must match the directory alias. If you choose not to associate an existing directory with your organization, then we create a new WorkMail directory for you. For more information, see Adding an organization in the WorkMail Administrator Guide. You can associate multiple email domains with an organization, then choose your default email domain from the WorkMail console. You can also associate a domain that is managed in an Amazon Route 53 public hosted zone. For more information, see Adding a domain and Choosing the default domain in the WorkMail Administrator Guide. Optionally, you can use a customer managed key from AWS Key Management Service (AWS KMS) to encrypt email for your organization. If you don't associate an AWS KMS key, WorkMail creates a default, AWS managed key for you.
     @Sendable
     @inlinable
-    public func createOrganization(_ input: CreateOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOrganizationResponse {
+    public func createOrganization(_ input: CreateOrganizationRequest, logger: Logger = .current) async throws -> CreateOrganizationResponse {
         try await self.client.execute(
             operation: "CreateOrganization", 
             path: "/", 
@@ -541,7 +541,7 @@ public struct WorkMail: AWSService {
         domains: [Domain]? = nil,
         enableInteroperability: Bool? = nil,
         kmsKeyArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOrganizationResponse {
         let input = CreateOrganizationRequest(
             alias: alias, 
@@ -557,7 +557,7 @@ public struct WorkMail: AWSService {
     /// Creates a new WorkMail resource.
     @Sendable
     @inlinable
-    public func createResource(_ input: CreateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceResponse {
+    public func createResource(_ input: CreateResourceRequest, logger: Logger = .current) async throws -> CreateResourceResponse {
         try await self.client.execute(
             operation: "CreateResource", 
             path: "/", 
@@ -583,7 +583,7 @@ public struct WorkMail: AWSService {
         name: String,
         organizationId: String,
         type: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceResponse {
         let input = CreateResourceRequest(
             description: description, 
@@ -598,7 +598,7 @@ public struct WorkMail: AWSService {
     /// Creates a user who can be used in WorkMail by calling the RegisterToWorkMail operation.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/", 
@@ -632,7 +632,7 @@ public struct WorkMail: AWSService {
         organizationId: String,
         password: String? = nil,
         role: UserRole? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             displayName: displayName, 
@@ -651,7 +651,7 @@ public struct WorkMail: AWSService {
     /// Deletes an access control rule for the specified WorkMail organization.  Deleting already deleted and non-existing rules does not produce an error. In those cases, the service sends back an HTTP 200 response with an empty HTTP body.
     @Sendable
     @inlinable
-    public func deleteAccessControlRule(_ input: DeleteAccessControlRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessControlRuleResponse {
+    public func deleteAccessControlRule(_ input: DeleteAccessControlRuleRequest, logger: Logger = .current) async throws -> DeleteAccessControlRuleResponse {
         try await self.client.execute(
             operation: "DeleteAccessControlRule", 
             path: "/", 
@@ -671,7 +671,7 @@ public struct WorkMail: AWSService {
     public func deleteAccessControlRule(
         name: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessControlRuleResponse {
         let input = DeleteAccessControlRuleRequest(
             name: name, 
@@ -683,7 +683,7 @@ public struct WorkMail: AWSService {
     /// Remove one or more specified aliases from a set of aliases for a given user.
     @Sendable
     @inlinable
-    public func deleteAlias(_ input: DeleteAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAliasResponse {
+    public func deleteAlias(_ input: DeleteAliasRequest, logger: Logger = .current) async throws -> DeleteAliasResponse {
         try await self.client.execute(
             operation: "DeleteAlias", 
             path: "/", 
@@ -705,7 +705,7 @@ public struct WorkMail: AWSService {
         alias: String,
         entityId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAliasResponse {
         let input = DeleteAliasRequest(
             alias: alias, 
@@ -718,7 +718,7 @@ public struct WorkMail: AWSService {
     /// Deletes the AvailabilityConfiguration for the given WorkMail organization and domain.
     @Sendable
     @inlinable
-    public func deleteAvailabilityConfiguration(_ input: DeleteAvailabilityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAvailabilityConfigurationResponse {
+    public func deleteAvailabilityConfiguration(_ input: DeleteAvailabilityConfigurationRequest, logger: Logger = .current) async throws -> DeleteAvailabilityConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteAvailabilityConfiguration", 
             path: "/", 
@@ -738,7 +738,7 @@ public struct WorkMail: AWSService {
     public func deleteAvailabilityConfiguration(
         domainName: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAvailabilityConfigurationResponse {
         let input = DeleteAvailabilityConfigurationRequest(
             domainName: domainName, 
@@ -750,7 +750,7 @@ public struct WorkMail: AWSService {
     /// Deletes the email monitoring configuration for a specified organization.
     @Sendable
     @inlinable
-    public func deleteEmailMonitoringConfiguration(_ input: DeleteEmailMonitoringConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEmailMonitoringConfigurationResponse {
+    public func deleteEmailMonitoringConfiguration(_ input: DeleteEmailMonitoringConfigurationRequest, logger: Logger = .current) async throws -> DeleteEmailMonitoringConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteEmailMonitoringConfiguration", 
             path: "/", 
@@ -768,7 +768,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func deleteEmailMonitoringConfiguration(
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEmailMonitoringConfigurationResponse {
         let input = DeleteEmailMonitoringConfigurationRequest(
             organizationId: organizationId
@@ -779,7 +779,7 @@ public struct WorkMail: AWSService {
     /// Deletes a group from WorkMail.
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupResponse {
+    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = .current) async throws -> DeleteGroupResponse {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/", 
@@ -799,7 +799,7 @@ public struct WorkMail: AWSService {
     public func deleteGroup(
         groupId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupResponse {
         let input = DeleteGroupRequest(
             groupId: groupId, 
@@ -811,7 +811,7 @@ public struct WorkMail: AWSService {
     ///  Deletes the IAM Identity Center application from WorkMail. This action does not affect the authentication settings for any WorkMail organizations.
     @Sendable
     @inlinable
-    public func deleteIdentityCenterApplication(_ input: DeleteIdentityCenterApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdentityCenterApplicationResponse {
+    public func deleteIdentityCenterApplication(_ input: DeleteIdentityCenterApplicationRequest, logger: Logger = .current) async throws -> DeleteIdentityCenterApplicationResponse {
         try await self.client.execute(
             operation: "DeleteIdentityCenterApplication", 
             path: "/", 
@@ -829,7 +829,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func deleteIdentityCenterApplication(
         applicationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdentityCenterApplicationResponse {
         let input = DeleteIdentityCenterApplicationRequest(
             applicationArn: applicationArn
@@ -840,7 +840,7 @@ public struct WorkMail: AWSService {
     ///  Disables the integration between IdC and WorkMail. Authentication will continue with the directory as it was before the IdC integration. You might have to reset your directory passwords and reconfigure your desktop and mobile email clients.
     @Sendable
     @inlinable
-    public func deleteIdentityProviderConfiguration(_ input: DeleteIdentityProviderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIdentityProviderConfigurationResponse {
+    public func deleteIdentityProviderConfiguration(_ input: DeleteIdentityProviderConfigurationRequest, logger: Logger = .current) async throws -> DeleteIdentityProviderConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteIdentityProviderConfiguration", 
             path: "/", 
@@ -858,7 +858,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func deleteIdentityProviderConfiguration(
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIdentityProviderConfigurationResponse {
         let input = DeleteIdentityProviderConfigurationRequest(
             organizationId: organizationId
@@ -869,7 +869,7 @@ public struct WorkMail: AWSService {
     /// Deletes an impersonation role for the given WorkMail organization.
     @Sendable
     @inlinable
-    public func deleteImpersonationRole(_ input: DeleteImpersonationRoleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImpersonationRoleResponse {
+    public func deleteImpersonationRole(_ input: DeleteImpersonationRoleRequest, logger: Logger = .current) async throws -> DeleteImpersonationRoleResponse {
         try await self.client.execute(
             operation: "DeleteImpersonationRole", 
             path: "/", 
@@ -889,7 +889,7 @@ public struct WorkMail: AWSService {
     public func deleteImpersonationRole(
         impersonationRoleId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImpersonationRoleResponse {
         let input = DeleteImpersonationRoleRequest(
             impersonationRoleId: impersonationRoleId, 
@@ -901,7 +901,7 @@ public struct WorkMail: AWSService {
     /// Deletes permissions granted to a member (user or group).
     @Sendable
     @inlinable
-    public func deleteMailboxPermissions(_ input: DeleteMailboxPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMailboxPermissionsResponse {
+    public func deleteMailboxPermissions(_ input: DeleteMailboxPermissionsRequest, logger: Logger = .current) async throws -> DeleteMailboxPermissionsResponse {
         try await self.client.execute(
             operation: "DeleteMailboxPermissions", 
             path: "/", 
@@ -923,7 +923,7 @@ public struct WorkMail: AWSService {
         entityId: String,
         granteeId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMailboxPermissionsResponse {
         let input = DeleteMailboxPermissionsRequest(
             entityId: entityId, 
@@ -936,7 +936,7 @@ public struct WorkMail: AWSService {
     /// Deletes the mobile device access override for the given WorkMail organization, user, and device.  Deleting already deleted and non-existing overrides does not produce an error. In those cases, the service sends back an HTTP 200 response with an empty HTTP body.
     @Sendable
     @inlinable
-    public func deleteMobileDeviceAccessOverride(_ input: DeleteMobileDeviceAccessOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMobileDeviceAccessOverrideResponse {
+    public func deleteMobileDeviceAccessOverride(_ input: DeleteMobileDeviceAccessOverrideRequest, logger: Logger = .current) async throws -> DeleteMobileDeviceAccessOverrideResponse {
         try await self.client.execute(
             operation: "DeleteMobileDeviceAccessOverride", 
             path: "/", 
@@ -958,7 +958,7 @@ public struct WorkMail: AWSService {
         deviceId: String,
         organizationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMobileDeviceAccessOverrideResponse {
         let input = DeleteMobileDeviceAccessOverrideRequest(
             deviceId: deviceId, 
@@ -971,7 +971,7 @@ public struct WorkMail: AWSService {
     /// Deletes a mobile device access rule for the specified WorkMail organization.  Deleting already deleted and non-existing rules does not produce an error. In those cases, the service sends back an HTTP 200 response with an empty HTTP body.
     @Sendable
     @inlinable
-    public func deleteMobileDeviceAccessRule(_ input: DeleteMobileDeviceAccessRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMobileDeviceAccessRuleResponse {
+    public func deleteMobileDeviceAccessRule(_ input: DeleteMobileDeviceAccessRuleRequest, logger: Logger = .current) async throws -> DeleteMobileDeviceAccessRuleResponse {
         try await self.client.execute(
             operation: "DeleteMobileDeviceAccessRule", 
             path: "/", 
@@ -991,7 +991,7 @@ public struct WorkMail: AWSService {
     public func deleteMobileDeviceAccessRule(
         mobileDeviceAccessRuleId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMobileDeviceAccessRuleResponse {
         let input = DeleteMobileDeviceAccessRuleRequest(
             mobileDeviceAccessRuleId: mobileDeviceAccessRuleId, 
@@ -1003,7 +1003,7 @@ public struct WorkMail: AWSService {
     /// Deletes an WorkMail organization and all underlying AWS resources managed by WorkMail as part of the organization. You can choose whether to delete the associated directory. For more information, see Removing an organization in the WorkMail Administrator Guide.
     @Sendable
     @inlinable
-    public func deleteOrganization(_ input: DeleteOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOrganizationResponse {
+    public func deleteOrganization(_ input: DeleteOrganizationRequest, logger: Logger = .current) async throws -> DeleteOrganizationResponse {
         try await self.client.execute(
             operation: "DeleteOrganization", 
             path: "/", 
@@ -1029,7 +1029,7 @@ public struct WorkMail: AWSService {
         deleteIdentityCenterApplication: Bool? = nil,
         forceDelete: Bool? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOrganizationResponse {
         let input = DeleteOrganizationRequest(
             clientToken: clientToken, 
@@ -1044,7 +1044,7 @@ public struct WorkMail: AWSService {
     ///  Deletes the Personal Access Token from the provided WorkMail Organization.
     @Sendable
     @inlinable
-    public func deletePersonalAccessToken(_ input: DeletePersonalAccessTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePersonalAccessTokenResponse {
+    public func deletePersonalAccessToken(_ input: DeletePersonalAccessTokenRequest, logger: Logger = .current) async throws -> DeletePersonalAccessTokenResponse {
         try await self.client.execute(
             operation: "DeletePersonalAccessToken", 
             path: "/", 
@@ -1064,7 +1064,7 @@ public struct WorkMail: AWSService {
     public func deletePersonalAccessToken(
         organizationId: String,
         personalAccessTokenId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePersonalAccessTokenResponse {
         let input = DeletePersonalAccessTokenRequest(
             organizationId: organizationId, 
@@ -1076,7 +1076,7 @@ public struct WorkMail: AWSService {
     /// Deletes the specified resource.
     @Sendable
     @inlinable
-    public func deleteResource(_ input: DeleteResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceResponse {
+    public func deleteResource(_ input: DeleteResourceRequest, logger: Logger = .current) async throws -> DeleteResourceResponse {
         try await self.client.execute(
             operation: "DeleteResource", 
             path: "/", 
@@ -1096,7 +1096,7 @@ public struct WorkMail: AWSService {
     public func deleteResource(
         organizationId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourceResponse {
         let input = DeleteResourceRequest(
             organizationId: organizationId, 
@@ -1108,7 +1108,7 @@ public struct WorkMail: AWSService {
     /// Deletes the specified retention policy from the specified organization.
     @Sendable
     @inlinable
-    public func deleteRetentionPolicy(_ input: DeleteRetentionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRetentionPolicyResponse {
+    public func deleteRetentionPolicy(_ input: DeleteRetentionPolicyRequest, logger: Logger = .current) async throws -> DeleteRetentionPolicyResponse {
         try await self.client.execute(
             operation: "DeleteRetentionPolicy", 
             path: "/", 
@@ -1128,7 +1128,7 @@ public struct WorkMail: AWSService {
     public func deleteRetentionPolicy(
         id: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRetentionPolicyResponse {
         let input = DeleteRetentionPolicyRequest(
             id: id, 
@@ -1140,7 +1140,7 @@ public struct WorkMail: AWSService {
     /// Deletes a user from WorkMail and all subsequent systems. Before you can delete a user, the user state must be DISABLED. Use the DescribeUser action to confirm the user state. Deleting a user is permanent and cannot be undone. WorkMail archives user mailboxes for 30 days before they are permanently removed.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserResponse {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws -> DeleteUserResponse {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/", 
@@ -1160,7 +1160,7 @@ public struct WorkMail: AWSService {
     public func deleteUser(
         organizationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserResponse {
         let input = DeleteUserRequest(
             organizationId: organizationId, 
@@ -1172,7 +1172,7 @@ public struct WorkMail: AWSService {
     /// Mark a user, group, or resource as no longer used in WorkMail. This action disassociates the mailbox and schedules it for clean-up. WorkMail keeps mailboxes for 30 days before they are permanently removed. The functionality in the console is Disable.
     @Sendable
     @inlinable
-    public func deregisterFromWorkMail(_ input: DeregisterFromWorkMailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterFromWorkMailResponse {
+    public func deregisterFromWorkMail(_ input: DeregisterFromWorkMailRequest, logger: Logger = .current) async throws -> DeregisterFromWorkMailResponse {
         try await self.client.execute(
             operation: "DeregisterFromWorkMail", 
             path: "/", 
@@ -1192,7 +1192,7 @@ public struct WorkMail: AWSService {
     public func deregisterFromWorkMail(
         entityId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterFromWorkMailResponse {
         let input = DeregisterFromWorkMailRequest(
             entityId: entityId, 
@@ -1204,7 +1204,7 @@ public struct WorkMail: AWSService {
     /// Removes a domain from WorkMail, stops email routing to WorkMail, and removes the authorization allowing WorkMail use. SES keeps the domain because other applications may use it. You must first  remove any email address used by WorkMail entities before you remove the domain.
     @Sendable
     @inlinable
-    public func deregisterMailDomain(_ input: DeregisterMailDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterMailDomainResponse {
+    public func deregisterMailDomain(_ input: DeregisterMailDomainRequest, logger: Logger = .current) async throws -> DeregisterMailDomainResponse {
         try await self.client.execute(
             operation: "DeregisterMailDomain", 
             path: "/", 
@@ -1224,7 +1224,7 @@ public struct WorkMail: AWSService {
     public func deregisterMailDomain(
         domainName: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterMailDomainResponse {
         let input = DeregisterMailDomainRequest(
             domainName: domainName, 
@@ -1236,7 +1236,7 @@ public struct WorkMail: AWSService {
     /// Describes the current email monitoring configuration for a specified organization.
     @Sendable
     @inlinable
-    public func describeEmailMonitoringConfiguration(_ input: DescribeEmailMonitoringConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEmailMonitoringConfigurationResponse {
+    public func describeEmailMonitoringConfiguration(_ input: DescribeEmailMonitoringConfigurationRequest, logger: Logger = .current) async throws -> DescribeEmailMonitoringConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeEmailMonitoringConfiguration", 
             path: "/", 
@@ -1254,7 +1254,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func describeEmailMonitoringConfiguration(
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEmailMonitoringConfigurationResponse {
         let input = DescribeEmailMonitoringConfigurationRequest(
             organizationId: organizationId
@@ -1265,7 +1265,7 @@ public struct WorkMail: AWSService {
     /// Returns basic details about an entity in WorkMail.
     @Sendable
     @inlinable
-    public func describeEntity(_ input: DescribeEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntityResponse {
+    public func describeEntity(_ input: DescribeEntityRequest, logger: Logger = .current) async throws -> DescribeEntityResponse {
         try await self.client.execute(
             operation: "DescribeEntity", 
             path: "/", 
@@ -1285,7 +1285,7 @@ public struct WorkMail: AWSService {
     public func describeEntity(
         email: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEntityResponse {
         let input = DescribeEntityRequest(
             email: email, 
@@ -1297,7 +1297,7 @@ public struct WorkMail: AWSService {
     /// Returns the data available for the group.
     @Sendable
     @inlinable
-    public func describeGroup(_ input: DescribeGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeGroupResponse {
+    public func describeGroup(_ input: DescribeGroupRequest, logger: Logger = .current) async throws -> DescribeGroupResponse {
         try await self.client.execute(
             operation: "DescribeGroup", 
             path: "/", 
@@ -1317,7 +1317,7 @@ public struct WorkMail: AWSService {
     public func describeGroup(
         groupId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeGroupResponse {
         let input = DescribeGroupRequest(
             groupId: groupId, 
@@ -1329,7 +1329,7 @@ public struct WorkMail: AWSService {
     ///  Returns detailed information on the current IdC setup for the WorkMail organization.
     @Sendable
     @inlinable
-    public func describeIdentityProviderConfiguration(_ input: DescribeIdentityProviderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIdentityProviderConfigurationResponse {
+    public func describeIdentityProviderConfiguration(_ input: DescribeIdentityProviderConfigurationRequest, logger: Logger = .current) async throws -> DescribeIdentityProviderConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeIdentityProviderConfiguration", 
             path: "/", 
@@ -1347,7 +1347,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func describeIdentityProviderConfiguration(
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIdentityProviderConfigurationResponse {
         let input = DescribeIdentityProviderConfigurationRequest(
             organizationId: organizationId
@@ -1358,7 +1358,7 @@ public struct WorkMail: AWSService {
     /// Lists the settings in a DMARC policy for a specified organization.
     @Sendable
     @inlinable
-    public func describeInboundDmarcSettings(_ input: DescribeInboundDmarcSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInboundDmarcSettingsResponse {
+    public func describeInboundDmarcSettings(_ input: DescribeInboundDmarcSettingsRequest, logger: Logger = .current) async throws -> DescribeInboundDmarcSettingsResponse {
         try await self.client.execute(
             operation: "DescribeInboundDmarcSettings", 
             path: "/", 
@@ -1376,7 +1376,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func describeInboundDmarcSettings(
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInboundDmarcSettingsResponse {
         let input = DescribeInboundDmarcSettingsRequest(
             organizationId: organizationId
@@ -1387,7 +1387,7 @@ public struct WorkMail: AWSService {
     /// Describes the current status of a mailbox export job.
     @Sendable
     @inlinable
-    public func describeMailboxExportJob(_ input: DescribeMailboxExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMailboxExportJobResponse {
+    public func describeMailboxExportJob(_ input: DescribeMailboxExportJobRequest, logger: Logger = .current) async throws -> DescribeMailboxExportJobResponse {
         try await self.client.execute(
             operation: "DescribeMailboxExportJob", 
             path: "/", 
@@ -1407,7 +1407,7 @@ public struct WorkMail: AWSService {
     public func describeMailboxExportJob(
         jobId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMailboxExportJobResponse {
         let input = DescribeMailboxExportJobRequest(
             jobId: jobId, 
@@ -1419,7 +1419,7 @@ public struct WorkMail: AWSService {
     /// Provides more information regarding a given organization based on its identifier.
     @Sendable
     @inlinable
-    public func describeOrganization(_ input: DescribeOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationResponse {
+    public func describeOrganization(_ input: DescribeOrganizationRequest, logger: Logger = .current) async throws -> DescribeOrganizationResponse {
         try await self.client.execute(
             operation: "DescribeOrganization", 
             path: "/", 
@@ -1437,7 +1437,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func describeOrganization(
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationResponse {
         let input = DescribeOrganizationRequest(
             organizationId: organizationId
@@ -1448,7 +1448,7 @@ public struct WorkMail: AWSService {
     /// Returns the data available for the resource.
     @Sendable
     @inlinable
-    public func describeResource(_ input: DescribeResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourceResponse {
+    public func describeResource(_ input: DescribeResourceRequest, logger: Logger = .current) async throws -> DescribeResourceResponse {
         try await self.client.execute(
             operation: "DescribeResource", 
             path: "/", 
@@ -1468,7 +1468,7 @@ public struct WorkMail: AWSService {
     public func describeResource(
         organizationId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourceResponse {
         let input = DescribeResourceRequest(
             organizationId: organizationId, 
@@ -1480,7 +1480,7 @@ public struct WorkMail: AWSService {
     /// Provides information regarding the user.
     @Sendable
     @inlinable
-    public func describeUser(_ input: DescribeUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserResponse {
+    public func describeUser(_ input: DescribeUserRequest, logger: Logger = .current) async throws -> DescribeUserResponse {
         try await self.client.execute(
             operation: "DescribeUser", 
             path: "/", 
@@ -1500,7 +1500,7 @@ public struct WorkMail: AWSService {
     public func describeUser(
         organizationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserResponse {
         let input = DescribeUserRequest(
             organizationId: organizationId, 
@@ -1512,7 +1512,7 @@ public struct WorkMail: AWSService {
     /// Removes a member from the resource's set of delegates.
     @Sendable
     @inlinable
-    public func disassociateDelegateFromResource(_ input: DisassociateDelegateFromResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateDelegateFromResourceResponse {
+    public func disassociateDelegateFromResource(_ input: DisassociateDelegateFromResourceRequest, logger: Logger = .current) async throws -> DisassociateDelegateFromResourceResponse {
         try await self.client.execute(
             operation: "DisassociateDelegateFromResource", 
             path: "/", 
@@ -1534,7 +1534,7 @@ public struct WorkMail: AWSService {
         entityId: String,
         organizationId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateDelegateFromResourceResponse {
         let input = DisassociateDelegateFromResourceRequest(
             entityId: entityId, 
@@ -1547,7 +1547,7 @@ public struct WorkMail: AWSService {
     /// Removes a member from a group.
     @Sendable
     @inlinable
-    public func disassociateMemberFromGroup(_ input: DisassociateMemberFromGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMemberFromGroupResponse {
+    public func disassociateMemberFromGroup(_ input: DisassociateMemberFromGroupRequest, logger: Logger = .current) async throws -> DisassociateMemberFromGroupResponse {
         try await self.client.execute(
             operation: "DisassociateMemberFromGroup", 
             path: "/", 
@@ -1569,7 +1569,7 @@ public struct WorkMail: AWSService {
         groupId: String,
         memberId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMemberFromGroupResponse {
         let input = DisassociateMemberFromGroupRequest(
             groupId: groupId, 
@@ -1582,7 +1582,7 @@ public struct WorkMail: AWSService {
     /// Gets the effects of an organization's access control rules as they apply to a specified IPv4 address, access protocol action, and  user ID or impersonation role ID. You must provide either the user ID or impersonation role ID. Impersonation role ID can only be used with Action EWS.
     @Sendable
     @inlinable
-    public func getAccessControlEffect(_ input: GetAccessControlEffectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessControlEffectResponse {
+    public func getAccessControlEffect(_ input: GetAccessControlEffectRequest, logger: Logger = .current) async throws -> GetAccessControlEffectResponse {
         try await self.client.execute(
             operation: "GetAccessControlEffect", 
             path: "/", 
@@ -1608,7 +1608,7 @@ public struct WorkMail: AWSService {
         ipAddress: String,
         organizationId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessControlEffectResponse {
         let input = GetAccessControlEffectRequest(
             action: action, 
@@ -1623,7 +1623,7 @@ public struct WorkMail: AWSService {
     /// Gets the default retention policy details for the specified organization.
     @Sendable
     @inlinable
-    public func getDefaultRetentionPolicy(_ input: GetDefaultRetentionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDefaultRetentionPolicyResponse {
+    public func getDefaultRetentionPolicy(_ input: GetDefaultRetentionPolicyRequest, logger: Logger = .current) async throws -> GetDefaultRetentionPolicyResponse {
         try await self.client.execute(
             operation: "GetDefaultRetentionPolicy", 
             path: "/", 
@@ -1641,7 +1641,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func getDefaultRetentionPolicy(
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDefaultRetentionPolicyResponse {
         let input = GetDefaultRetentionPolicyRequest(
             organizationId: organizationId
@@ -1652,7 +1652,7 @@ public struct WorkMail: AWSService {
     /// Gets the impersonation role details for the given WorkMail organization.
     @Sendable
     @inlinable
-    public func getImpersonationRole(_ input: GetImpersonationRoleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImpersonationRoleResponse {
+    public func getImpersonationRole(_ input: GetImpersonationRoleRequest, logger: Logger = .current) async throws -> GetImpersonationRoleResponse {
         try await self.client.execute(
             operation: "GetImpersonationRole", 
             path: "/", 
@@ -1672,7 +1672,7 @@ public struct WorkMail: AWSService {
     public func getImpersonationRole(
         impersonationRoleId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImpersonationRoleResponse {
         let input = GetImpersonationRoleRequest(
             impersonationRoleId: impersonationRoleId, 
@@ -1684,7 +1684,7 @@ public struct WorkMail: AWSService {
     /// Tests whether the given impersonation role can impersonate a target user.
     @Sendable
     @inlinable
-    public func getImpersonationRoleEffect(_ input: GetImpersonationRoleEffectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImpersonationRoleEffectResponse {
+    public func getImpersonationRoleEffect(_ input: GetImpersonationRoleEffectRequest, logger: Logger = .current) async throws -> GetImpersonationRoleEffectResponse {
         try await self.client.execute(
             operation: "GetImpersonationRoleEffect", 
             path: "/", 
@@ -1706,7 +1706,7 @@ public struct WorkMail: AWSService {
         impersonationRoleId: String,
         organizationId: String,
         targetUser: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImpersonationRoleEffectResponse {
         let input = GetImpersonationRoleEffectRequest(
             impersonationRoleId: impersonationRoleId, 
@@ -1719,7 +1719,7 @@ public struct WorkMail: AWSService {
     /// Gets details for a mail domain, including domain records required to configure your domain with recommended security.
     @Sendable
     @inlinable
-    public func getMailDomain(_ input: GetMailDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMailDomainResponse {
+    public func getMailDomain(_ input: GetMailDomainRequest, logger: Logger = .current) async throws -> GetMailDomainResponse {
         try await self.client.execute(
             operation: "GetMailDomain", 
             path: "/", 
@@ -1739,7 +1739,7 @@ public struct WorkMail: AWSService {
     public func getMailDomain(
         domainName: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMailDomainResponse {
         let input = GetMailDomainRequest(
             domainName: domainName, 
@@ -1751,7 +1751,7 @@ public struct WorkMail: AWSService {
     /// Requests a user's mailbox details for a specified organization and user.
     @Sendable
     @inlinable
-    public func getMailboxDetails(_ input: GetMailboxDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMailboxDetailsResponse {
+    public func getMailboxDetails(_ input: GetMailboxDetailsRequest, logger: Logger = .current) async throws -> GetMailboxDetailsResponse {
         try await self.client.execute(
             operation: "GetMailboxDetails", 
             path: "/", 
@@ -1771,7 +1771,7 @@ public struct WorkMail: AWSService {
     public func getMailboxDetails(
         organizationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMailboxDetailsResponse {
         let input = GetMailboxDetailsRequest(
             organizationId: organizationId, 
@@ -1783,7 +1783,7 @@ public struct WorkMail: AWSService {
     /// Simulates the effect of the mobile device access rules for the given attributes of a sample access event. Use this method to test the effects of the current set of mobile device access  rules for the WorkMail organization for a particular user's attributes.
     @Sendable
     @inlinable
-    public func getMobileDeviceAccessEffect(_ input: GetMobileDeviceAccessEffectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMobileDeviceAccessEffectResponse {
+    public func getMobileDeviceAccessEffect(_ input: GetMobileDeviceAccessEffectRequest, logger: Logger = .current) async throws -> GetMobileDeviceAccessEffectResponse {
         try await self.client.execute(
             operation: "GetMobileDeviceAccessEffect", 
             path: "/", 
@@ -1809,7 +1809,7 @@ public struct WorkMail: AWSService {
         deviceType: String? = nil,
         deviceUserAgent: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMobileDeviceAccessEffectResponse {
         let input = GetMobileDeviceAccessEffectRequest(
             deviceModel: deviceModel, 
@@ -1824,7 +1824,7 @@ public struct WorkMail: AWSService {
     /// Gets the mobile device access override for the given WorkMail organization, user, and device.
     @Sendable
     @inlinable
-    public func getMobileDeviceAccessOverride(_ input: GetMobileDeviceAccessOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMobileDeviceAccessOverrideResponse {
+    public func getMobileDeviceAccessOverride(_ input: GetMobileDeviceAccessOverrideRequest, logger: Logger = .current) async throws -> GetMobileDeviceAccessOverrideResponse {
         try await self.client.execute(
             operation: "GetMobileDeviceAccessOverride", 
             path: "/", 
@@ -1846,7 +1846,7 @@ public struct WorkMail: AWSService {
         deviceId: String,
         organizationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMobileDeviceAccessOverrideResponse {
         let input = GetMobileDeviceAccessOverrideRequest(
             deviceId: deviceId, 
@@ -1859,7 +1859,7 @@ public struct WorkMail: AWSService {
     ///  Requests details of a specific Personal Access Token within the WorkMail organization.
     @Sendable
     @inlinable
-    public func getPersonalAccessTokenMetadata(_ input: GetPersonalAccessTokenMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPersonalAccessTokenMetadataResponse {
+    public func getPersonalAccessTokenMetadata(_ input: GetPersonalAccessTokenMetadataRequest, logger: Logger = .current) async throws -> GetPersonalAccessTokenMetadataResponse {
         try await self.client.execute(
             operation: "GetPersonalAccessTokenMetadata", 
             path: "/", 
@@ -1879,7 +1879,7 @@ public struct WorkMail: AWSService {
     public func getPersonalAccessTokenMetadata(
         organizationId: String,
         personalAccessTokenId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPersonalAccessTokenMetadataResponse {
         let input = GetPersonalAccessTokenMetadataRequest(
             organizationId: organizationId, 
@@ -1891,7 +1891,7 @@ public struct WorkMail: AWSService {
     /// Lists the access control rules for the specified organization.
     @Sendable
     @inlinable
-    public func listAccessControlRules(_ input: ListAccessControlRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessControlRulesResponse {
+    public func listAccessControlRules(_ input: ListAccessControlRulesRequest, logger: Logger = .current) async throws -> ListAccessControlRulesResponse {
         try await self.client.execute(
             operation: "ListAccessControlRules", 
             path: "/", 
@@ -1909,7 +1909,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func listAccessControlRules(
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessControlRulesResponse {
         let input = ListAccessControlRulesRequest(
             organizationId: organizationId
@@ -1920,7 +1920,7 @@ public struct WorkMail: AWSService {
     /// Creates a paginated call to list the aliases associated with a given entity.
     @Sendable
     @inlinable
-    public func listAliases(_ input: ListAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAliasesResponse {
+    public func listAliases(_ input: ListAliasesRequest, logger: Logger = .current) async throws -> ListAliasesResponse {
         try await self.client.execute(
             operation: "ListAliases", 
             path: "/", 
@@ -1944,7 +1944,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAliasesResponse {
         let input = ListAliasesRequest(
             entityId: entityId, 
@@ -1958,7 +1958,7 @@ public struct WorkMail: AWSService {
     /// List all the AvailabilityConfiguration's for the given WorkMail organization.
     @Sendable
     @inlinable
-    public func listAvailabilityConfigurations(_ input: ListAvailabilityConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailabilityConfigurationsResponse {
+    public func listAvailabilityConfigurations(_ input: ListAvailabilityConfigurationsRequest, logger: Logger = .current) async throws -> ListAvailabilityConfigurationsResponse {
         try await self.client.execute(
             operation: "ListAvailabilityConfigurations", 
             path: "/", 
@@ -1980,7 +1980,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAvailabilityConfigurationsResponse {
         let input = ListAvailabilityConfigurationsRequest(
             maxResults: maxResults, 
@@ -1993,7 +1993,7 @@ public struct WorkMail: AWSService {
     /// Returns an overview of the members of a group. Users and groups can be members of a group.
     @Sendable
     @inlinable
-    public func listGroupMembers(_ input: ListGroupMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupMembersResponse {
+    public func listGroupMembers(_ input: ListGroupMembersRequest, logger: Logger = .current) async throws -> ListGroupMembersResponse {
         try await self.client.execute(
             operation: "ListGroupMembers", 
             path: "/", 
@@ -2017,7 +2017,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupMembersResponse {
         let input = ListGroupMembersRequest(
             groupId: groupId, 
@@ -2031,7 +2031,7 @@ public struct WorkMail: AWSService {
     /// Returns summaries of the organization's groups.
     @Sendable
     @inlinable
-    public func listGroups(_ input: ListGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsResponse {
+    public func listGroups(_ input: ListGroupsRequest, logger: Logger = .current) async throws -> ListGroupsResponse {
         try await self.client.execute(
             operation: "ListGroups", 
             path: "/", 
@@ -2055,7 +2055,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsResponse {
         let input = ListGroupsRequest(
             filters: filters, 
@@ -2069,7 +2069,7 @@ public struct WorkMail: AWSService {
     /// Returns all the groups to which an entity belongs.
     @Sendable
     @inlinable
-    public func listGroupsForEntity(_ input: ListGroupsForEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsForEntityResponse {
+    public func listGroupsForEntity(_ input: ListGroupsForEntityRequest, logger: Logger = .current) async throws -> ListGroupsForEntityResponse {
         try await self.client.execute(
             operation: "ListGroupsForEntity", 
             path: "/", 
@@ -2095,7 +2095,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsForEntityResponse {
         let input = ListGroupsForEntityRequest(
             entityId: entityId, 
@@ -2110,7 +2110,7 @@ public struct WorkMail: AWSService {
     /// Lists all the impersonation roles for the given WorkMail organization.
     @Sendable
     @inlinable
-    public func listImpersonationRoles(_ input: ListImpersonationRolesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImpersonationRolesResponse {
+    public func listImpersonationRoles(_ input: ListImpersonationRolesRequest, logger: Logger = .current) async throws -> ListImpersonationRolesResponse {
         try await self.client.execute(
             operation: "ListImpersonationRoles", 
             path: "/", 
@@ -2132,7 +2132,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImpersonationRolesResponse {
         let input = ListImpersonationRolesRequest(
             maxResults: maxResults, 
@@ -2145,7 +2145,7 @@ public struct WorkMail: AWSService {
     /// Lists the mail domains in a given WorkMail organization.
     @Sendable
     @inlinable
-    public func listMailDomains(_ input: ListMailDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMailDomainsResponse {
+    public func listMailDomains(_ input: ListMailDomainsRequest, logger: Logger = .current) async throws -> ListMailDomainsResponse {
         try await self.client.execute(
             operation: "ListMailDomains", 
             path: "/", 
@@ -2167,7 +2167,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMailDomainsResponse {
         let input = ListMailDomainsRequest(
             maxResults: maxResults, 
@@ -2180,7 +2180,7 @@ public struct WorkMail: AWSService {
     /// Lists the mailbox export jobs started for the specified organization within the last seven days.
     @Sendable
     @inlinable
-    public func listMailboxExportJobs(_ input: ListMailboxExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMailboxExportJobsResponse {
+    public func listMailboxExportJobs(_ input: ListMailboxExportJobsRequest, logger: Logger = .current) async throws -> ListMailboxExportJobsResponse {
         try await self.client.execute(
             operation: "ListMailboxExportJobs", 
             path: "/", 
@@ -2202,7 +2202,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMailboxExportJobsResponse {
         let input = ListMailboxExportJobsRequest(
             maxResults: maxResults, 
@@ -2215,7 +2215,7 @@ public struct WorkMail: AWSService {
     /// Lists the mailbox permissions associated with a user, group, or resource mailbox.
     @Sendable
     @inlinable
-    public func listMailboxPermissions(_ input: ListMailboxPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMailboxPermissionsResponse {
+    public func listMailboxPermissions(_ input: ListMailboxPermissionsRequest, logger: Logger = .current) async throws -> ListMailboxPermissionsResponse {
         try await self.client.execute(
             operation: "ListMailboxPermissions", 
             path: "/", 
@@ -2239,7 +2239,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMailboxPermissionsResponse {
         let input = ListMailboxPermissionsRequest(
             entityId: entityId, 
@@ -2253,7 +2253,7 @@ public struct WorkMail: AWSService {
     /// Lists all the mobile device access overrides for any given combination of WorkMail organization, user, or device.
     @Sendable
     @inlinable
-    public func listMobileDeviceAccessOverrides(_ input: ListMobileDeviceAccessOverridesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMobileDeviceAccessOverridesResponse {
+    public func listMobileDeviceAccessOverrides(_ input: ListMobileDeviceAccessOverridesRequest, logger: Logger = .current) async throws -> ListMobileDeviceAccessOverridesResponse {
         try await self.client.execute(
             operation: "ListMobileDeviceAccessOverrides", 
             path: "/", 
@@ -2279,7 +2279,7 @@ public struct WorkMail: AWSService {
         nextToken: String? = nil,
         organizationId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMobileDeviceAccessOverridesResponse {
         let input = ListMobileDeviceAccessOverridesRequest(
             deviceId: deviceId, 
@@ -2294,7 +2294,7 @@ public struct WorkMail: AWSService {
     /// Lists the mobile device access rules for the specified WorkMail organization.
     @Sendable
     @inlinable
-    public func listMobileDeviceAccessRules(_ input: ListMobileDeviceAccessRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMobileDeviceAccessRulesResponse {
+    public func listMobileDeviceAccessRules(_ input: ListMobileDeviceAccessRulesRequest, logger: Logger = .current) async throws -> ListMobileDeviceAccessRulesResponse {
         try await self.client.execute(
             operation: "ListMobileDeviceAccessRules", 
             path: "/", 
@@ -2312,7 +2312,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func listMobileDeviceAccessRules(
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMobileDeviceAccessRulesResponse {
         let input = ListMobileDeviceAccessRulesRequest(
             organizationId: organizationId
@@ -2323,7 +2323,7 @@ public struct WorkMail: AWSService {
     /// Returns summaries of the customer's organizations.
     @Sendable
     @inlinable
-    public func listOrganizations(_ input: ListOrganizationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationsResponse {
+    public func listOrganizations(_ input: ListOrganizationsRequest, logger: Logger = .current) async throws -> ListOrganizationsResponse {
         try await self.client.execute(
             operation: "ListOrganizations", 
             path: "/", 
@@ -2343,7 +2343,7 @@ public struct WorkMail: AWSService {
     public func listOrganizations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationsResponse {
         let input = ListOrganizationsRequest(
             maxResults: maxResults, 
@@ -2355,7 +2355,7 @@ public struct WorkMail: AWSService {
     ///  Returns a summary of your Personal Access Tokens.
     @Sendable
     @inlinable
-    public func listPersonalAccessTokens(_ input: ListPersonalAccessTokensRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPersonalAccessTokensResponse {
+    public func listPersonalAccessTokens(_ input: ListPersonalAccessTokensRequest, logger: Logger = .current) async throws -> ListPersonalAccessTokensResponse {
         try await self.client.execute(
             operation: "ListPersonalAccessTokens", 
             path: "/", 
@@ -2379,7 +2379,7 @@ public struct WorkMail: AWSService {
         nextToken: String? = nil,
         organizationId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPersonalAccessTokensResponse {
         let input = ListPersonalAccessTokensRequest(
             maxResults: maxResults, 
@@ -2393,7 +2393,7 @@ public struct WorkMail: AWSService {
     /// Lists the delegates associated with a resource. Users and groups can be resource delegates and answer requests on behalf of the resource.
     @Sendable
     @inlinable
-    public func listResourceDelegates(_ input: ListResourceDelegatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceDelegatesResponse {
+    public func listResourceDelegates(_ input: ListResourceDelegatesRequest, logger: Logger = .current) async throws -> ListResourceDelegatesResponse {
         try await self.client.execute(
             operation: "ListResourceDelegates", 
             path: "/", 
@@ -2417,7 +2417,7 @@ public struct WorkMail: AWSService {
         nextToken: String? = nil,
         organizationId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceDelegatesResponse {
         let input = ListResourceDelegatesRequest(
             maxResults: maxResults, 
@@ -2431,7 +2431,7 @@ public struct WorkMail: AWSService {
     /// Returns summaries of the organization's resources.
     @Sendable
     @inlinable
-    public func listResources(_ input: ListResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesResponse {
+    public func listResources(_ input: ListResourcesRequest, logger: Logger = .current) async throws -> ListResourcesResponse {
         try await self.client.execute(
             operation: "ListResources", 
             path: "/", 
@@ -2455,7 +2455,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcesResponse {
         let input = ListResourcesRequest(
             filters: filters, 
@@ -2469,7 +2469,7 @@ public struct WorkMail: AWSService {
     /// Lists the tags applied to an WorkMail organization resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2487,7 +2487,7 @@ public struct WorkMail: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -2498,7 +2498,7 @@ public struct WorkMail: AWSService {
     /// Returns summaries of the organization's users.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/", 
@@ -2522,7 +2522,7 @@ public struct WorkMail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             filters: filters, 
@@ -2536,7 +2536,7 @@ public struct WorkMail: AWSService {
     /// Adds a new access control rule for the specified organization. The rule allows or denies access to the organization for the specified IPv4 addresses, access protocol actions, user IDs and impersonation IDs. Adding a new rule with the same name as an existing rule replaces the older rule.
     @Sendable
     @inlinable
-    public func putAccessControlRule(_ input: PutAccessControlRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccessControlRuleResponse {
+    public func putAccessControlRule(_ input: PutAccessControlRuleRequest, logger: Logger = .current) async throws -> PutAccessControlRuleResponse {
         try await self.client.execute(
             operation: "PutAccessControlRule", 
             path: "/", 
@@ -2576,7 +2576,7 @@ public struct WorkMail: AWSService {
         notUserIds: [String]? = nil,
         organizationId: String,
         userIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccessControlRuleResponse {
         let input = PutAccessControlRuleRequest(
             actions: actions, 
@@ -2598,7 +2598,7 @@ public struct WorkMail: AWSService {
     /// Creates or updates the email monitoring configuration for a specified organization.
     @Sendable
     @inlinable
-    public func putEmailMonitoringConfiguration(_ input: PutEmailMonitoringConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEmailMonitoringConfigurationResponse {
+    public func putEmailMonitoringConfiguration(_ input: PutEmailMonitoringConfigurationRequest, logger: Logger = .current) async throws -> PutEmailMonitoringConfigurationResponse {
         try await self.client.execute(
             operation: "PutEmailMonitoringConfiguration", 
             path: "/", 
@@ -2620,7 +2620,7 @@ public struct WorkMail: AWSService {
         logGroupArn: String,
         organizationId: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEmailMonitoringConfigurationResponse {
         let input = PutEmailMonitoringConfigurationRequest(
             logGroupArn: logGroupArn, 
@@ -2633,7 +2633,7 @@ public struct WorkMail: AWSService {
     ///  Enables integration between IAM Identity Center (IdC) and WorkMail to proxy authentication requests for mailbox users. You can connect your IdC directory or your external directory to WorkMail through  IdC and manage access to WorkMail mailboxes in a single place. For enhanced protection, you could enable Multifactor Authentication (MFA) and Personal Access Tokens.
     @Sendable
     @inlinable
-    public func putIdentityProviderConfiguration(_ input: PutIdentityProviderConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutIdentityProviderConfigurationResponse {
+    public func putIdentityProviderConfiguration(_ input: PutIdentityProviderConfigurationRequest, logger: Logger = .current) async throws -> PutIdentityProviderConfigurationResponse {
         try await self.client.execute(
             operation: "PutIdentityProviderConfiguration", 
             path: "/", 
@@ -2657,7 +2657,7 @@ public struct WorkMail: AWSService {
         identityCenterConfiguration: IdentityCenterConfiguration,
         organizationId: String,
         personalAccessTokenConfiguration: PersonalAccessTokenConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutIdentityProviderConfigurationResponse {
         let input = PutIdentityProviderConfigurationRequest(
             authenticationMode: authenticationMode, 
@@ -2671,7 +2671,7 @@ public struct WorkMail: AWSService {
     /// Enables or disables a DMARC policy for a given organization.
     @Sendable
     @inlinable
-    public func putInboundDmarcSettings(_ input: PutInboundDmarcSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutInboundDmarcSettingsResponse {
+    public func putInboundDmarcSettings(_ input: PutInboundDmarcSettingsRequest, logger: Logger = .current) async throws -> PutInboundDmarcSettingsResponse {
         try await self.client.execute(
             operation: "PutInboundDmarcSettings", 
             path: "/", 
@@ -2691,7 +2691,7 @@ public struct WorkMail: AWSService {
     public func putInboundDmarcSettings(
         enforced: Bool,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutInboundDmarcSettingsResponse {
         let input = PutInboundDmarcSettingsRequest(
             enforced: enforced, 
@@ -2703,7 +2703,7 @@ public struct WorkMail: AWSService {
     /// Sets permissions for a user, group, or resource. This replaces any pre-existing permissions.
     @Sendable
     @inlinable
-    public func putMailboxPermissions(_ input: PutMailboxPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutMailboxPermissionsResponse {
+    public func putMailboxPermissions(_ input: PutMailboxPermissionsRequest, logger: Logger = .current) async throws -> PutMailboxPermissionsResponse {
         try await self.client.execute(
             operation: "PutMailboxPermissions", 
             path: "/", 
@@ -2727,7 +2727,7 @@ public struct WorkMail: AWSService {
         granteeId: String,
         organizationId: String,
         permissionValues: [PermissionType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutMailboxPermissionsResponse {
         let input = PutMailboxPermissionsRequest(
             entityId: entityId, 
@@ -2741,7 +2741,7 @@ public struct WorkMail: AWSService {
     /// Creates or updates a mobile device access override for the given WorkMail organization, user, and device.
     @Sendable
     @inlinable
-    public func putMobileDeviceAccessOverride(_ input: PutMobileDeviceAccessOverrideRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutMobileDeviceAccessOverrideResponse {
+    public func putMobileDeviceAccessOverride(_ input: PutMobileDeviceAccessOverrideRequest, logger: Logger = .current) async throws -> PutMobileDeviceAccessOverrideResponse {
         try await self.client.execute(
             operation: "PutMobileDeviceAccessOverride", 
             path: "/", 
@@ -2767,7 +2767,7 @@ public struct WorkMail: AWSService {
         effect: MobileDeviceAccessRuleEffect,
         organizationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutMobileDeviceAccessOverrideResponse {
         let input = PutMobileDeviceAccessOverrideRequest(
             description: description, 
@@ -2782,7 +2782,7 @@ public struct WorkMail: AWSService {
     /// Puts a retention policy to the specified organization.
     @Sendable
     @inlinable
-    public func putRetentionPolicy(_ input: PutRetentionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRetentionPolicyResponse {
+    public func putRetentionPolicy(_ input: PutRetentionPolicyRequest, logger: Logger = .current) async throws -> PutRetentionPolicyResponse {
         try await self.client.execute(
             operation: "PutRetentionPolicy", 
             path: "/", 
@@ -2808,7 +2808,7 @@ public struct WorkMail: AWSService {
         id: String? = nil,
         name: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRetentionPolicyResponse {
         let input = PutRetentionPolicyRequest(
             description: description, 
@@ -2823,7 +2823,7 @@ public struct WorkMail: AWSService {
     /// Registers a new domain in WorkMail and SES, and configures it for use by WorkMail. Emails received by SES for this domain are routed to the specified WorkMail organization, and WorkMail has  permanent permission to use the specified domain for sending your users' emails.
     @Sendable
     @inlinable
-    public func registerMailDomain(_ input: RegisterMailDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterMailDomainResponse {
+    public func registerMailDomain(_ input: RegisterMailDomainRequest, logger: Logger = .current) async throws -> RegisterMailDomainResponse {
         try await self.client.execute(
             operation: "RegisterMailDomain", 
             path: "/", 
@@ -2845,7 +2845,7 @@ public struct WorkMail: AWSService {
         clientToken: String? = RegisterMailDomainRequest.idempotencyToken(),
         domainName: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterMailDomainResponse {
         let input = RegisterMailDomainRequest(
             clientToken: clientToken, 
@@ -2858,7 +2858,7 @@ public struct WorkMail: AWSService {
     /// Registers an existing and disabled user, group, or resource for WorkMail use by associating a mailbox and calendaring capabilities. It performs no change if the user, group, or resource is enabled and fails if the user, group, or resource is deleted. This operation results in the accumulation of costs. For more information, see Pricing. The equivalent console functionality for this operation is Enable. Users can either be created by calling the CreateUser API operation or they can be synchronized from your directory. For more information, see DeregisterFromWorkMail.
     @Sendable
     @inlinable
-    public func registerToWorkMail(_ input: RegisterToWorkMailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterToWorkMailResponse {
+    public func registerToWorkMail(_ input: RegisterToWorkMailRequest, logger: Logger = .current) async throws -> RegisterToWorkMailResponse {
         try await self.client.execute(
             operation: "RegisterToWorkMail", 
             path: "/", 
@@ -2880,7 +2880,7 @@ public struct WorkMail: AWSService {
         email: String,
         entityId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterToWorkMailResponse {
         let input = RegisterToWorkMailRequest(
             email: email, 
@@ -2893,7 +2893,7 @@ public struct WorkMail: AWSService {
     /// Allows the administrator to reset the password for a user.
     @Sendable
     @inlinable
-    public func resetPassword(_ input: ResetPasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetPasswordResponse {
+    public func resetPassword(_ input: ResetPasswordRequest, logger: Logger = .current) async throws -> ResetPasswordResponse {
         try await self.client.execute(
             operation: "ResetPassword", 
             path: "/", 
@@ -2915,7 +2915,7 @@ public struct WorkMail: AWSService {
         organizationId: String,
         password: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetPasswordResponse {
         let input = ResetPasswordRequest(
             organizationId: organizationId, 
@@ -2928,7 +2928,7 @@ public struct WorkMail: AWSService {
     /// Starts a mailbox export job to export MIME-format email messages and calendar items from the specified mailbox to the specified Amazon Simple Storage Service (Amazon S3) bucket. For more information, see Exporting mailbox content in the WorkMail Administrator Guide.
     @Sendable
     @inlinable
-    public func startMailboxExportJob(_ input: StartMailboxExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMailboxExportJobResponse {
+    public func startMailboxExportJob(_ input: StartMailboxExportJobRequest, logger: Logger = .current) async throws -> StartMailboxExportJobResponse {
         try await self.client.execute(
             operation: "StartMailboxExportJob", 
             path: "/", 
@@ -2960,7 +2960,7 @@ public struct WorkMail: AWSService {
         roleArn: String,
         s3BucketName: String,
         s3Prefix: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMailboxExportJobResponse {
         let input = StartMailboxExportJobRequest(
             clientToken: clientToken, 
@@ -2978,7 +2978,7 @@ public struct WorkMail: AWSService {
     /// Applies the specified tags to the specified WorkMailorganization resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2998,7 +2998,7 @@ public struct WorkMail: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -3010,7 +3010,7 @@ public struct WorkMail: AWSService {
     /// Performs a test on an availability provider to ensure that access is allowed. For EWS, it verifies the provided credentials can be used to successfully log in. For Lambda, it verifies that the Lambda function can be invoked and that the resource access policy was configured to deny anonymous access. An anonymous invocation is one done without providing either a SourceArn or SourceAccount header.  The request must contain either one provider definition (EwsProvider or LambdaProvider) or the DomainName parameter. If the DomainName parameter is provided, the configuration stored under the DomainName will be tested.
     @Sendable
     @inlinable
-    public func testAvailabilityConfiguration(_ input: TestAvailabilityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestAvailabilityConfigurationResponse {
+    public func testAvailabilityConfiguration(_ input: TestAvailabilityConfigurationRequest, logger: Logger = .current) async throws -> TestAvailabilityConfigurationResponse {
         try await self.client.execute(
             operation: "TestAvailabilityConfiguration", 
             path: "/", 
@@ -3034,7 +3034,7 @@ public struct WorkMail: AWSService {
         ewsProvider: EwsAvailabilityProvider? = nil,
         lambdaProvider: LambdaAvailabilityProvider? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestAvailabilityConfigurationResponse {
         let input = TestAvailabilityConfigurationRequest(
             domainName: domainName, 
@@ -3048,7 +3048,7 @@ public struct WorkMail: AWSService {
     /// Untags the specified tags from the specified WorkMail organization resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -3068,7 +3068,7 @@ public struct WorkMail: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -3080,7 +3080,7 @@ public struct WorkMail: AWSService {
     /// Updates an existing AvailabilityConfiguration for the given WorkMail organization and domain.
     @Sendable
     @inlinable
-    public func updateAvailabilityConfiguration(_ input: UpdateAvailabilityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAvailabilityConfigurationResponse {
+    public func updateAvailabilityConfiguration(_ input: UpdateAvailabilityConfigurationRequest, logger: Logger = .current) async throws -> UpdateAvailabilityConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateAvailabilityConfiguration", 
             path: "/", 
@@ -3104,7 +3104,7 @@ public struct WorkMail: AWSService {
         ewsProvider: EwsAvailabilityProvider? = nil,
         lambdaProvider: LambdaAvailabilityProvider? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAvailabilityConfigurationResponse {
         let input = UpdateAvailabilityConfigurationRequest(
             domainName: domainName, 
@@ -3118,7 +3118,7 @@ public struct WorkMail: AWSService {
     /// Updates the default mail domain for an organization. The default mail domain is used by the WorkMail AWS Console to suggest an email address when enabling a mail user. You can only have one default domain.
     @Sendable
     @inlinable
-    public func updateDefaultMailDomain(_ input: UpdateDefaultMailDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDefaultMailDomainResponse {
+    public func updateDefaultMailDomain(_ input: UpdateDefaultMailDomainRequest, logger: Logger = .current) async throws -> UpdateDefaultMailDomainResponse {
         try await self.client.execute(
             operation: "UpdateDefaultMailDomain", 
             path: "/", 
@@ -3138,7 +3138,7 @@ public struct WorkMail: AWSService {
     public func updateDefaultMailDomain(
         domainName: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDefaultMailDomainResponse {
         let input = UpdateDefaultMailDomainRequest(
             domainName: domainName, 
@@ -3150,7 +3150,7 @@ public struct WorkMail: AWSService {
     /// Updates attributes in a group.
     @Sendable
     @inlinable
-    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupResponse {
+    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = .current) async throws -> UpdateGroupResponse {
         try await self.client.execute(
             operation: "UpdateGroup", 
             path: "/", 
@@ -3172,7 +3172,7 @@ public struct WorkMail: AWSService {
         groupId: String,
         hiddenFromGlobalAddressList: Bool? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGroupResponse {
         let input = UpdateGroupRequest(
             groupId: groupId, 
@@ -3185,7 +3185,7 @@ public struct WorkMail: AWSService {
     /// Updates an impersonation role for the given WorkMail organization.
     @Sendable
     @inlinable
-    public func updateImpersonationRole(_ input: UpdateImpersonationRoleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateImpersonationRoleResponse {
+    public func updateImpersonationRole(_ input: UpdateImpersonationRoleRequest, logger: Logger = .current) async throws -> UpdateImpersonationRoleResponse {
         try await self.client.execute(
             operation: "UpdateImpersonationRole", 
             path: "/", 
@@ -3213,7 +3213,7 @@ public struct WorkMail: AWSService {
         organizationId: String,
         rules: [ImpersonationRule],
         type: ImpersonationRoleType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateImpersonationRoleResponse {
         let input = UpdateImpersonationRoleRequest(
             description: description, 
@@ -3229,7 +3229,7 @@ public struct WorkMail: AWSService {
     /// Updates a user's current mailbox quota for a specified organization and user.
     @Sendable
     @inlinable
-    public func updateMailboxQuota(_ input: UpdateMailboxQuotaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMailboxQuotaResponse {
+    public func updateMailboxQuota(_ input: UpdateMailboxQuotaRequest, logger: Logger = .current) async throws -> UpdateMailboxQuotaResponse {
         try await self.client.execute(
             operation: "UpdateMailboxQuota", 
             path: "/", 
@@ -3251,7 +3251,7 @@ public struct WorkMail: AWSService {
         mailboxQuota: Int,
         organizationId: String,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMailboxQuotaResponse {
         let input = UpdateMailboxQuotaRequest(
             mailboxQuota: mailboxQuota, 
@@ -3264,7 +3264,7 @@ public struct WorkMail: AWSService {
     /// Updates a mobile device access rule for the specified WorkMail organization.
     @Sendable
     @inlinable
-    public func updateMobileDeviceAccessRule(_ input: UpdateMobileDeviceAccessRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMobileDeviceAccessRuleResponse {
+    public func updateMobileDeviceAccessRule(_ input: UpdateMobileDeviceAccessRuleRequest, logger: Logger = .current) async throws -> UpdateMobileDeviceAccessRuleResponse {
         try await self.client.execute(
             operation: "UpdateMobileDeviceAccessRule", 
             path: "/", 
@@ -3306,7 +3306,7 @@ public struct WorkMail: AWSService {
         notDeviceTypes: [String]? = nil,
         notDeviceUserAgents: [String]? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMobileDeviceAccessRuleResponse {
         let input = UpdateMobileDeviceAccessRuleRequest(
             description: description, 
@@ -3329,7 +3329,7 @@ public struct WorkMail: AWSService {
     /// Updates the primary email for a user, group, or resource. The current email is moved into the list of aliases (or swapped between an existing alias and the current primary email), and the email provided in the input is promoted as the primary.
     @Sendable
     @inlinable
-    public func updatePrimaryEmailAddress(_ input: UpdatePrimaryEmailAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePrimaryEmailAddressResponse {
+    public func updatePrimaryEmailAddress(_ input: UpdatePrimaryEmailAddressRequest, logger: Logger = .current) async throws -> UpdatePrimaryEmailAddressResponse {
         try await self.client.execute(
             operation: "UpdatePrimaryEmailAddress", 
             path: "/", 
@@ -3351,7 +3351,7 @@ public struct WorkMail: AWSService {
         email: String,
         entityId: String,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePrimaryEmailAddressResponse {
         let input = UpdatePrimaryEmailAddressRequest(
             email: email, 
@@ -3364,7 +3364,7 @@ public struct WorkMail: AWSService {
     /// Updates data for the resource. To have the latest information, it must be preceded by a DescribeResource call. The dataset in the request should be the one expected when performing another DescribeResource call.
     @Sendable
     @inlinable
-    public func updateResource(_ input: UpdateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceResponse {
+    public func updateResource(_ input: UpdateResourceRequest, logger: Logger = .current) async throws -> UpdateResourceResponse {
         try await self.client.execute(
             operation: "UpdateResource", 
             path: "/", 
@@ -3394,7 +3394,7 @@ public struct WorkMail: AWSService {
         organizationId: String,
         resourceId: String,
         type: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceResponse {
         let input = UpdateResourceRequest(
             bookingOptions: bookingOptions, 
@@ -3411,7 +3411,7 @@ public struct WorkMail: AWSService {
     /// Updates data for the user. To have the latest information, it must be preceded by a DescribeUser call. The dataset in the request should be the one expected when performing another DescribeUser call.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/", 
@@ -3463,7 +3463,7 @@ public struct WorkMail: AWSService {
         telephone: String? = nil,
         userId: String,
         zipCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             city: city, 
@@ -3510,7 +3510,7 @@ extension WorkMail {
     @inlinable
     public func listAliasesPaginator(
         _ input: ListAliasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAliasesRequest, ListAliasesResponse> {
         return .init(
             input: input,
@@ -3532,7 +3532,7 @@ extension WorkMail {
         entityId: String,
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAliasesRequest, ListAliasesResponse> {
         let input = ListAliasesRequest(
             entityId: entityId, 
@@ -3550,7 +3550,7 @@ extension WorkMail {
     @inlinable
     public func listAvailabilityConfigurationsPaginator(
         _ input: ListAvailabilityConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAvailabilityConfigurationsRequest, ListAvailabilityConfigurationsResponse> {
         return .init(
             input: input,
@@ -3570,7 +3570,7 @@ extension WorkMail {
     public func listAvailabilityConfigurationsPaginator(
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAvailabilityConfigurationsRequest, ListAvailabilityConfigurationsResponse> {
         let input = ListAvailabilityConfigurationsRequest(
             maxResults: maxResults, 
@@ -3587,7 +3587,7 @@ extension WorkMail {
     @inlinable
     public func listGroupMembersPaginator(
         _ input: ListGroupMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupMembersRequest, ListGroupMembersResponse> {
         return .init(
             input: input,
@@ -3609,7 +3609,7 @@ extension WorkMail {
         groupId: String,
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupMembersRequest, ListGroupMembersResponse> {
         let input = ListGroupMembersRequest(
             groupId: groupId, 
@@ -3627,7 +3627,7 @@ extension WorkMail {
     @inlinable
     public func listGroupsPaginator(
         _ input: ListGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         return .init(
             input: input,
@@ -3649,7 +3649,7 @@ extension WorkMail {
         filters: ListGroupsFilters? = nil,
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         let input = ListGroupsRequest(
             filters: filters, 
@@ -3667,7 +3667,7 @@ extension WorkMail {
     @inlinable
     public func listGroupsForEntityPaginator(
         _ input: ListGroupsForEntityRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsForEntityRequest, ListGroupsForEntityResponse> {
         return .init(
             input: input,
@@ -3691,7 +3691,7 @@ extension WorkMail {
         filters: ListGroupsForEntityFilters? = nil,
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsForEntityRequest, ListGroupsForEntityResponse> {
         let input = ListGroupsForEntityRequest(
             entityId: entityId, 
@@ -3710,7 +3710,7 @@ extension WorkMail {
     @inlinable
     public func listImpersonationRolesPaginator(
         _ input: ListImpersonationRolesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImpersonationRolesRequest, ListImpersonationRolesResponse> {
         return .init(
             input: input,
@@ -3730,7 +3730,7 @@ extension WorkMail {
     public func listImpersonationRolesPaginator(
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImpersonationRolesRequest, ListImpersonationRolesResponse> {
         let input = ListImpersonationRolesRequest(
             maxResults: maxResults, 
@@ -3747,7 +3747,7 @@ extension WorkMail {
     @inlinable
     public func listMailDomainsPaginator(
         _ input: ListMailDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMailDomainsRequest, ListMailDomainsResponse> {
         return .init(
             input: input,
@@ -3767,7 +3767,7 @@ extension WorkMail {
     public func listMailDomainsPaginator(
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMailDomainsRequest, ListMailDomainsResponse> {
         let input = ListMailDomainsRequest(
             maxResults: maxResults, 
@@ -3784,7 +3784,7 @@ extension WorkMail {
     @inlinable
     public func listMailboxExportJobsPaginator(
         _ input: ListMailboxExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMailboxExportJobsRequest, ListMailboxExportJobsResponse> {
         return .init(
             input: input,
@@ -3804,7 +3804,7 @@ extension WorkMail {
     public func listMailboxExportJobsPaginator(
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMailboxExportJobsRequest, ListMailboxExportJobsResponse> {
         let input = ListMailboxExportJobsRequest(
             maxResults: maxResults, 
@@ -3821,7 +3821,7 @@ extension WorkMail {
     @inlinable
     public func listMailboxPermissionsPaginator(
         _ input: ListMailboxPermissionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMailboxPermissionsRequest, ListMailboxPermissionsResponse> {
         return .init(
             input: input,
@@ -3843,7 +3843,7 @@ extension WorkMail {
         entityId: String,
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMailboxPermissionsRequest, ListMailboxPermissionsResponse> {
         let input = ListMailboxPermissionsRequest(
             entityId: entityId, 
@@ -3861,7 +3861,7 @@ extension WorkMail {
     @inlinable
     public func listMobileDeviceAccessOverridesPaginator(
         _ input: ListMobileDeviceAccessOverridesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMobileDeviceAccessOverridesRequest, ListMobileDeviceAccessOverridesResponse> {
         return .init(
             input: input,
@@ -3885,7 +3885,7 @@ extension WorkMail {
         maxResults: Int? = nil,
         organizationId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMobileDeviceAccessOverridesRequest, ListMobileDeviceAccessOverridesResponse> {
         let input = ListMobileDeviceAccessOverridesRequest(
             deviceId: deviceId, 
@@ -3904,7 +3904,7 @@ extension WorkMail {
     @inlinable
     public func listOrganizationsPaginator(
         _ input: ListOrganizationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationsRequest, ListOrganizationsResponse> {
         return .init(
             input: input,
@@ -3922,7 +3922,7 @@ extension WorkMail {
     @inlinable
     public func listOrganizationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationsRequest, ListOrganizationsResponse> {
         let input = ListOrganizationsRequest(
             maxResults: maxResults
@@ -3938,7 +3938,7 @@ extension WorkMail {
     @inlinable
     public func listPersonalAccessTokensPaginator(
         _ input: ListPersonalAccessTokensRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPersonalAccessTokensRequest, ListPersonalAccessTokensResponse> {
         return .init(
             input: input,
@@ -3960,7 +3960,7 @@ extension WorkMail {
         maxResults: Int? = nil,
         organizationId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPersonalAccessTokensRequest, ListPersonalAccessTokensResponse> {
         let input = ListPersonalAccessTokensRequest(
             maxResults: maxResults, 
@@ -3978,7 +3978,7 @@ extension WorkMail {
     @inlinable
     public func listResourceDelegatesPaginator(
         _ input: ListResourceDelegatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceDelegatesRequest, ListResourceDelegatesResponse> {
         return .init(
             input: input,
@@ -4000,7 +4000,7 @@ extension WorkMail {
         maxResults: Int? = nil,
         organizationId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceDelegatesRequest, ListResourceDelegatesResponse> {
         let input = ListResourceDelegatesRequest(
             maxResults: maxResults, 
@@ -4018,7 +4018,7 @@ extension WorkMail {
     @inlinable
     public func listResourcesPaginator(
         _ input: ListResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcesRequest, ListResourcesResponse> {
         return .init(
             input: input,
@@ -4040,7 +4040,7 @@ extension WorkMail {
         filters: ListResourcesFilters? = nil,
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcesRequest, ListResourcesResponse> {
         let input = ListResourcesRequest(
             filters: filters, 
@@ -4058,7 +4058,7 @@ extension WorkMail {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -4080,7 +4080,7 @@ extension WorkMail {
         filters: ListUsersFilters? = nil,
         maxResults: Int? = nil,
         organizationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             filters: filters, 

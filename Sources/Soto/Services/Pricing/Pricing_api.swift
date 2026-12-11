@@ -122,7 +122,7 @@ public struct Pricing: AWSService {
     /// Returns the metadata for one service or a list of the metadata for all services. Use this without a service code to get the service codes for all services. Use it with a service code, such as AmazonEC2, to get information specific to that service, such as the attribute names available for that service. For example, some of the attribute names available for EC2 are volumeType, maxIopsVolume, operation, locationType, and instanceCapacity10xlarge.
     @Sendable
     @inlinable
-    public func describeServices(_ input: DescribeServicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServicesResponse {
+    public func describeServices(_ input: DescribeServicesRequest, logger: Logger = .current) async throws -> DescribeServicesResponse {
         try await self.client.execute(
             operation: "DescribeServices", 
             path: "/", 
@@ -146,7 +146,7 @@ public struct Pricing: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServicesResponse {
         let input = DescribeServicesRequest(
             formatVersion: formatVersion, 
@@ -160,7 +160,7 @@ public struct Pricing: AWSService {
     /// Returns a list of attribute values. Attributes are similar to the details in a Price List API offer file. For a list of available attributes, see Offer File Definitions in the Billing and Cost Management User Guide.
     @Sendable
     @inlinable
-    public func getAttributeValues(_ input: GetAttributeValuesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAttributeValuesResponse {
+    public func getAttributeValues(_ input: GetAttributeValuesRequest, logger: Logger = .current) async throws -> GetAttributeValuesResponse {
         try await self.client.execute(
             operation: "GetAttributeValues", 
             path: "/", 
@@ -184,7 +184,7 @@ public struct Pricing: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAttributeValuesResponse {
         let input = GetAttributeValuesRequest(
             attributeName: attributeName, 
@@ -198,7 +198,7 @@ public struct Pricing: AWSService {
     ///   This feature is in preview release and is subject to change. Your use of Amazon Web Services Price List API is subject to the Beta Service Participation terms of the Amazon Web Services Service Terms (Section 1.10).   This returns the URL that you can retrieve your Price List file from. This URL is based on the PriceListArn and FileFormat that you retrieve from the ListPriceLists response.
     @Sendable
     @inlinable
-    public func getPriceListFileUrl(_ input: GetPriceListFileUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPriceListFileUrlResponse {
+    public func getPriceListFileUrl(_ input: GetPriceListFileUrlRequest, logger: Logger = .current) async throws -> GetPriceListFileUrlResponse {
         try await self.client.execute(
             operation: "GetPriceListFileUrl", 
             path: "/", 
@@ -218,7 +218,7 @@ public struct Pricing: AWSService {
     public func getPriceListFileUrl(
         fileFormat: String,
         priceListArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPriceListFileUrlResponse {
         let input = GetPriceListFileUrlRequest(
             fileFormat: fileFormat, 
@@ -230,7 +230,7 @@ public struct Pricing: AWSService {
     /// Returns a list of all products that match the filter criteria.
     @Sendable
     @inlinable
-    public func getProducts(_ input: GetProductsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProductsResponse {
+    public func getProducts(_ input: GetProductsRequest, logger: Logger = .current) async throws -> GetProductsResponse {
         try await self.client.execute(
             operation: "GetProducts", 
             path: "/", 
@@ -256,7 +256,7 @@ public struct Pricing: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProductsResponse {
         let input = GetProductsRequest(
             filters: filters, 
@@ -271,7 +271,7 @@ public struct Pricing: AWSService {
     ///   This feature is in preview release and is subject to change. Your use of Amazon Web Services Price List API is subject to the Beta Service Participation terms of the Amazon Web Services Service Terms (Section 1.10).   This returns a list of Price List references that the requester if authorized to view, given a ServiceCode, CurrencyCode, and an EffectiveDate. Use without a RegionCode filter to list Price List references from all available Amazon Web Services Regions. Use with a RegionCode filter to get the Price List reference that's specific to a specific Amazon Web Services Region. You can use the PriceListArn from the response to get your preferred Price List files through the GetPriceListFileUrl API.
     @Sendable
     @inlinable
-    public func listPriceLists(_ input: ListPriceListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPriceListsResponse {
+    public func listPriceLists(_ input: ListPriceListsRequest, logger: Logger = .current) async throws -> ListPriceListsResponse {
         try await self.client.execute(
             operation: "ListPriceLists", 
             path: "/", 
@@ -299,7 +299,7 @@ public struct Pricing: AWSService {
         nextToken: String? = nil,
         regionCode: String? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPriceListsResponse {
         let input = ListPriceListsRequest(
             currencyCode: currencyCode, 
@@ -334,7 +334,7 @@ extension Pricing {
     @inlinable
     public func describeServicesPaginator(
         _ input: DescribeServicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeServicesRequest, DescribeServicesResponse> {
         return .init(
             input: input,
@@ -356,7 +356,7 @@ extension Pricing {
         formatVersion: String? = nil,
         maxResults: Int? = nil,
         serviceCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeServicesRequest, DescribeServicesResponse> {
         let input = DescribeServicesRequest(
             formatVersion: formatVersion, 
@@ -374,7 +374,7 @@ extension Pricing {
     @inlinable
     public func getAttributeValuesPaginator(
         _ input: GetAttributeValuesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetAttributeValuesRequest, GetAttributeValuesResponse> {
         return .init(
             input: input,
@@ -396,7 +396,7 @@ extension Pricing {
         attributeName: String,
         maxResults: Int? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetAttributeValuesRequest, GetAttributeValuesResponse> {
         let input = GetAttributeValuesRequest(
             attributeName: attributeName, 
@@ -414,7 +414,7 @@ extension Pricing {
     @inlinable
     public func getProductsPaginator(
         _ input: GetProductsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetProductsRequest, GetProductsResponse> {
         return .init(
             input: input,
@@ -438,7 +438,7 @@ extension Pricing {
         formatVersion: String? = nil,
         maxResults: Int? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetProductsRequest, GetProductsResponse> {
         let input = GetProductsRequest(
             filters: filters, 
@@ -457,7 +457,7 @@ extension Pricing {
     @inlinable
     public func listPriceListsPaginator(
         _ input: ListPriceListsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPriceListsRequest, ListPriceListsResponse> {
         return .init(
             input: input,
@@ -483,7 +483,7 @@ extension Pricing {
         maxResults: Int? = nil,
         regionCode: String? = nil,
         serviceCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPriceListsRequest, ListPriceListsResponse> {
         let input = ListPriceListsRequest(
             currencyCode: currencyCode, 

@@ -234,7 +234,7 @@ public struct InternetMonitor: AWSService {
     /// 			at any time to change the percentage of traffic to monitor or the city-networks maximum. For more information, see Choosing a city-network maximum value in the Amazon CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func createMonitor(_ input: CreateMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMonitorOutput {
+    public func createMonitor(_ input: CreateMonitorInput, logger: Logger = .current) async throws -> CreateMonitorOutput {
         try await self.client.execute(
             operation: "CreateMonitor", 
             path: "/v20210603/Monitors", 
@@ -273,7 +273,7 @@ public struct InternetMonitor: AWSService {
         resources: [String]? = nil,
         tags: [String: String]? = nil,
         trafficPercentageToMonitor: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMonitorOutput {
         let input = CreateMonitorInput(
             clientToken: clientToken, 
@@ -291,7 +291,7 @@ public struct InternetMonitor: AWSService {
     /// Deletes a monitor in Amazon CloudWatch Internet Monitor.
     @Sendable
     @inlinable
-    public func deleteMonitor(_ input: DeleteMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMonitorOutput {
+    public func deleteMonitor(_ input: DeleteMonitorInput, logger: Logger = .current) async throws -> DeleteMonitorOutput {
         try await self.client.execute(
             operation: "DeleteMonitor", 
             path: "/v20210603/Monitors/{MonitorName}", 
@@ -309,7 +309,7 @@ public struct InternetMonitor: AWSService {
     @inlinable
     public func deleteMonitor(
         monitorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMonitorOutput {
         let input = DeleteMonitorInput(
             monitorName: monitorName
@@ -322,7 +322,7 @@ public struct InternetMonitor: AWSService {
     /// 			the event type, and so on. Information rolled up at the global traffic level is also returned, including the impact type and total traffic impact.
     @Sendable
     @inlinable
-    public func getHealthEvent(_ input: GetHealthEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHealthEventOutput {
+    public func getHealthEvent(_ input: GetHealthEventInput, logger: Logger = .current) async throws -> GetHealthEventOutput {
         try await self.client.execute(
             operation: "GetHealthEvent", 
             path: "/v20210603/Monitors/{MonitorName}/HealthEvents/{EventId}", 
@@ -346,7 +346,7 @@ public struct InternetMonitor: AWSService {
         eventId: String,
         linkedAccountId: String? = nil,
         monitorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHealthEventOutput {
         let input = GetHealthEventInput(
             eventId: eventId, 
@@ -363,7 +363,7 @@ public struct InternetMonitor: AWSService {
     /// 			and the status (ACTIVE or RESOLVED).
     @Sendable
     @inlinable
-    public func getInternetEvent(_ input: GetInternetEventInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInternetEventOutput {
+    public func getInternetEvent(_ input: GetInternetEventInput, logger: Logger = .current) async throws -> GetInternetEventOutput {
         try await self.client.execute(
             operation: "GetInternetEvent", 
             path: "/v20210603/InternetEvents/{EventId}", 
@@ -385,7 +385,7 @@ public struct InternetMonitor: AWSService {
     @inlinable
     public func getInternetEvent(
         eventId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInternetEventOutput {
         let input = GetInternetEventInput(
             eventId: eventId
@@ -397,7 +397,7 @@ public struct InternetMonitor: AWSService {
     /// 			modified time, resources included in the monitor, and status information.
     @Sendable
     @inlinable
-    public func getMonitor(_ input: GetMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMonitorOutput {
+    public func getMonitor(_ input: GetMonitorInput, logger: Logger = .current) async throws -> GetMonitorOutput {
         try await self.client.execute(
             operation: "GetMonitor", 
             path: "/v20210603/Monitors/{MonitorName}", 
@@ -418,7 +418,7 @@ public struct InternetMonitor: AWSService {
     public func getMonitor(
         linkedAccountId: String? = nil,
         monitorName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMonitorOutput {
         let input = GetMonitorInput(
             linkedAccountId: linkedAccountId, 
@@ -433,7 +433,7 @@ public struct InternetMonitor: AWSService {
     /// 			in the Amazon CloudWatch Internet Monitor User Guide.
     @Sendable
     @inlinable
-    public func getQueryResults(_ input: GetQueryResultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryResultsOutput {
+    public func getQueryResults(_ input: GetQueryResultsInput, logger: Logger = .current) async throws -> GetQueryResultsOutput {
         try await self.client.execute(
             operation: "GetQueryResults", 
             path: "/v20210603/Monitors/{MonitorName}/Queries/{QueryId}/Results", 
@@ -460,7 +460,7 @@ public struct InternetMonitor: AWSService {
         monitorName: String,
         nextToken: String? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryResultsOutput {
         let input = GetQueryResultsInput(
             maxResults: maxResults, 
@@ -475,7 +475,7 @@ public struct InternetMonitor: AWSService {
     /// 			When you run a query, check the status to make sure that the query has SUCCEEDED before you review the results.    QUEUED: The query is scheduled to run.    RUNNING: The query is in progress but not complete.    SUCCEEDED: The query completed sucessfully.    FAILED: The query failed due to an error.    CANCELED: The query was canceled.
     @Sendable
     @inlinable
-    public func getQueryStatus(_ input: GetQueryStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryStatusOutput {
+    public func getQueryStatus(_ input: GetQueryStatusInput, logger: Logger = .current) async throws -> GetQueryStatusOutput {
         try await self.client.execute(
             operation: "GetQueryStatus", 
             path: "/v20210603/Monitors/{MonitorName}/Queries/{QueryId}/Status", 
@@ -496,7 +496,7 @@ public struct InternetMonitor: AWSService {
     public func getQueryStatus(
         monitorName: String,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryStatusOutput {
         let input = GetQueryStatusInput(
             monitorName: monitorName, 
@@ -509,7 +509,7 @@ public struct InternetMonitor: AWSService {
     /// 			the status.  Health events that have start times during the time frame that is requested are not included in the list of health events.
     @Sendable
     @inlinable
-    public func listHealthEvents(_ input: ListHealthEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHealthEventsOutput {
+    public func listHealthEvents(_ input: ListHealthEventsInput, logger: Logger = .current) async throws -> ListHealthEventsOutput {
         try await self.client.execute(
             operation: "ListHealthEvents", 
             path: "/v20210603/Monitors/{MonitorName}/HealthEvents", 
@@ -540,7 +540,7 @@ public struct InternetMonitor: AWSService {
         monitorName: String,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHealthEventsOutput {
         let input = ListHealthEventsInput(
             endTime: endTime, 
@@ -562,7 +562,7 @@ public struct InternetMonitor: AWSService {
     /// 			(ACTIVE or RESOLVED) or type (PERFORMANCE or AVAILABILITY).
     @Sendable
     @inlinable
-    public func listInternetEvents(_ input: ListInternetEventsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInternetEventsOutput {
+    public func listInternetEvents(_ input: ListInternetEventsInput, logger: Logger = .current) async throws -> ListInternetEventsOutput {
         try await self.client.execute(
             operation: "ListInternetEvents", 
             path: "/v20210603/InternetEvents", 
@@ -595,7 +595,7 @@ public struct InternetMonitor: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInternetEventsOutput {
         let input = ListInternetEventsInput(
             endTime: endTime, 
@@ -611,7 +611,7 @@ public struct InternetMonitor: AWSService {
     /// Lists all of your monitors for Amazon CloudWatch Internet Monitor and their statuses, along with the Amazon Resource Name (ARN) and name of each monitor.
     @Sendable
     @inlinable
-    public func listMonitors(_ input: ListMonitorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitorsOutput {
+    public func listMonitors(_ input: ListMonitorsInput, logger: Logger = .current) async throws -> ListMonitorsOutput {
         try await self.client.execute(
             operation: "ListMonitors", 
             path: "/v20210603/Monitors", 
@@ -635,7 +635,7 @@ public struct InternetMonitor: AWSService {
         maxResults: Int? = nil,
         monitorStatus: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitorsOutput {
         let input = ListMonitorsInput(
             includeLinkedAccounts: includeLinkedAccounts, 
@@ -649,7 +649,7 @@ public struct InternetMonitor: AWSService {
     /// Lists the tags for a resource. Tags are supported only for monitors in Amazon CloudWatch Internet Monitor.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -667,7 +667,7 @@ public struct InternetMonitor: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -682,7 +682,7 @@ public struct InternetMonitor: AWSService {
     /// 		in the Amazon CloudWatch Internet Monitor User Guide.
     @Sendable
     @inlinable
-    public func startQuery(_ input: StartQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQueryOutput {
+    public func startQuery(_ input: StartQueryInput, logger: Logger = .current) async throws -> StartQueryOutput {
         try await self.client.execute(
             operation: "StartQuery", 
             path: "/v20210603/Monitors/{MonitorName}/Queries", 
@@ -714,7 +714,7 @@ public struct InternetMonitor: AWSService {
         monitorName: String,
         queryType: QueryType,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQueryOutput {
         let input = StartQueryInput(
             endTime: endTime, 
@@ -730,7 +730,7 @@ public struct InternetMonitor: AWSService {
     /// Stop a query that is progress for a specific monitor.
     @Sendable
     @inlinable
-    public func stopQuery(_ input: StopQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopQueryOutput {
+    public func stopQuery(_ input: StopQueryInput, logger: Logger = .current) async throws -> StopQueryOutput {
         try await self.client.execute(
             operation: "StopQuery", 
             path: "/v20210603/Monitors/{MonitorName}/Queries/{QueryId}", 
@@ -750,7 +750,7 @@ public struct InternetMonitor: AWSService {
     public func stopQuery(
         monitorName: String,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopQueryOutput {
         let input = StopQueryInput(
             monitorName: monitorName, 
@@ -762,7 +762,7 @@ public struct InternetMonitor: AWSService {
     /// Adds a tag to a resource. Tags are supported only for monitors in Amazon CloudWatch Internet Monitor. You can add a maximum of 50 tags in Internet Monitor. A minimum of one tag is required for this call. It returns an error if you use the TagResource request with 0 tags.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -782,7 +782,7 @@ public struct InternetMonitor: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -794,7 +794,7 @@ public struct InternetMonitor: AWSService {
     /// Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -814,7 +814,7 @@ public struct InternetMonitor: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -828,7 +828,7 @@ public struct InternetMonitor: AWSService {
     /// 			For more information, see Choosing a city-network maximum value in the Amazon CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func updateMonitor(_ input: UpdateMonitorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMonitorOutput {
+    public func updateMonitor(_ input: UpdateMonitorInput, logger: Logger = .current) async throws -> UpdateMonitorOutput {
         try await self.client.execute(
             operation: "UpdateMonitor", 
             path: "/v20210603/Monitors/{MonitorName}", 
@@ -864,7 +864,7 @@ public struct InternetMonitor: AWSService {
         resourcesToRemove: [String]? = nil,
         status: MonitorConfigState? = nil,
         trafficPercentageToMonitor: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMonitorOutput {
         let input = UpdateMonitorInput(
             clientToken: clientToken, 
@@ -902,7 +902,7 @@ extension InternetMonitor {
     @inlinable
     public func getQueryResultsPaginator(
         _ input: GetQueryResultsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetQueryResultsInput, GetQueryResultsOutput> {
         return .init(
             input: input,
@@ -924,7 +924,7 @@ extension InternetMonitor {
         maxResults: Int? = nil,
         monitorName: String,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetQueryResultsInput, GetQueryResultsOutput> {
         let input = GetQueryResultsInput(
             maxResults: maxResults, 
@@ -942,7 +942,7 @@ extension InternetMonitor {
     @inlinable
     public func listHealthEventsPaginator(
         _ input: ListHealthEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHealthEventsInput, ListHealthEventsOutput> {
         return .init(
             input: input,
@@ -970,7 +970,7 @@ extension InternetMonitor {
         maxResults: Int? = nil,
         monitorName: String,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHealthEventsInput, ListHealthEventsOutput> {
         let input = ListHealthEventsInput(
             endTime: endTime, 
@@ -991,7 +991,7 @@ extension InternetMonitor {
     @inlinable
     public func listInternetEventsPaginator(
         _ input: ListInternetEventsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInternetEventsInput, ListInternetEventsOutput> {
         return .init(
             input: input,
@@ -1017,7 +1017,7 @@ extension InternetMonitor {
         eventType: String? = nil,
         maxResults: Int? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInternetEventsInput, ListInternetEventsOutput> {
         let input = ListInternetEventsInput(
             endTime: endTime, 
@@ -1037,7 +1037,7 @@ extension InternetMonitor {
     @inlinable
     public func listMonitorsPaginator(
         _ input: ListMonitorsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitorsInput, ListMonitorsOutput> {
         return .init(
             input: input,
@@ -1059,7 +1059,7 @@ extension InternetMonitor {
         includeLinkedAccounts: Bool? = nil,
         maxResults: Int? = nil,
         monitorStatus: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitorsInput, ListMonitorsOutput> {
         let input = ListMonitorsInput(
             includeLinkedAccounts: includeLinkedAccounts, 

@@ -128,7 +128,7 @@ public struct AppConfigData: AWSService {
     /// Retrieves the latest deployed configuration. This API may return empty configuration data if the client already has the latest version. For more information about this API action and to view example CLI commands that show how to use it with the StartConfigurationSession API action, see Retrieving the configuration in the AppConfig User Guide.   Note the following important information.   Each configuration token is only valid for one call to GetLatestConfiguration. The GetLatestConfiguration response includes a NextPollConfigurationToken that should always replace the token used for the just-completed call in preparation for the next one.     GetLatestConfiguration is a priced call. For more information, see Pricing.
     @Sendable
     @inlinable
-    public func getLatestConfiguration(_ input: GetLatestConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLatestConfigurationResponse {
+    public func getLatestConfiguration(_ input: GetLatestConfigurationRequest, logger: Logger = .current) async throws -> GetLatestConfigurationResponse {
         try await self.client.execute(
             operation: "GetLatestConfiguration", 
             path: "/configuration", 
@@ -146,7 +146,7 @@ public struct AppConfigData: AWSService {
     @inlinable
     public func getLatestConfiguration(
         configurationToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLatestConfigurationResponse {
         let input = GetLatestConfigurationRequest(
             configurationToken: configurationToken
@@ -157,7 +157,7 @@ public struct AppConfigData: AWSService {
     /// Starts a configuration session used to retrieve a deployed configuration. For more information about this API action and to view example CLI commands that show how to use it with the GetLatestConfiguration API action, see Retrieving the configuration in the AppConfig User Guide.
     @Sendable
     @inlinable
-    public func startConfigurationSession(_ input: StartConfigurationSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartConfigurationSessionResponse {
+    public func startConfigurationSession(_ input: StartConfigurationSessionRequest, logger: Logger = .current) async throws -> StartConfigurationSessionResponse {
         try await self.client.execute(
             operation: "StartConfigurationSession", 
             path: "/configurationsessions", 
@@ -181,7 +181,7 @@ public struct AppConfigData: AWSService {
         configurationProfileIdentifier: String,
         environmentIdentifier: String,
         requiredMinimumPollIntervalInSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartConfigurationSessionResponse {
         let input = StartConfigurationSessionRequest(
             applicationIdentifier: applicationIdentifier, 

@@ -124,7 +124,7 @@ public struct CodeCatalyst: AWSService {
     /// Creates a personal access token (PAT) for the current user. A personal access token (PAT) is similar to a password.  It is associated with your user identity for use across all spaces and projects in Amazon CodeCatalyst. You use PATs to access CodeCatalyst  from resources that include integrated development environments (IDEs) and Git-based source repositories.   PATs represent you in Amazon CodeCatalyst and you can manage them in your user settings.For more information, see  Managing personal access tokens in Amazon CodeCatalyst.
     @Sendable
     @inlinable
-    public func createAccessToken(_ input: CreateAccessTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessTokenResponse {
+    public func createAccessToken(_ input: CreateAccessTokenRequest, logger: Logger = .current) async throws -> CreateAccessTokenResponse {
         try await self.client.execute(
             operation: "CreateAccessToken", 
             path: "/v1/accessTokens", 
@@ -144,7 +144,7 @@ public struct CodeCatalyst: AWSService {
     public func createAccessToken(
         expiresTime: Date? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessTokenResponse {
         let input = CreateAccessTokenRequest(
             expiresTime: expiresTime, 
@@ -156,7 +156,7 @@ public struct CodeCatalyst: AWSService {
     /// Creates a Dev Environment in Amazon CodeCatalyst, a cloud-based development environment that you can use to quickly work on the code stored  in the source repositories of your project.         When created in the Amazon CodeCatalyst console, by default a Dev Environment is configured to have a 2 core processor, 4GB of RAM, and 16GB of persistent storage. None of these defaults apply to a Dev Environment created programmatically.
     @Sendable
     @inlinable
-    public func createDevEnvironment(_ input: CreateDevEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDevEnvironmentResponse {
+    public func createDevEnvironment(_ input: CreateDevEnvironmentRequest, logger: Logger = .current) async throws -> CreateDevEnvironmentResponse {
         try await self.client.execute(
             operation: "CreateDevEnvironment", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments", 
@@ -192,7 +192,7 @@ public struct CodeCatalyst: AWSService {
         repositories: [RepositoryInput]? = nil,
         spaceName: String,
         vpcConnectionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDevEnvironmentResponse {
         let input = CreateDevEnvironmentRequest(
             alias: alias, 
@@ -212,7 +212,7 @@ public struct CodeCatalyst: AWSService {
     /// Creates a project in a specified space.
     @Sendable
     @inlinable
-    public func createProject(_ input: CreateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectResponse {
+    public func createProject(_ input: CreateProjectRequest, logger: Logger = .current) async throws -> CreateProjectResponse {
         try await self.client.execute(
             operation: "CreateProject", 
             path: "/v1/spaces/{spaceName}/projects", 
@@ -234,7 +234,7 @@ public struct CodeCatalyst: AWSService {
         description: String? = nil,
         displayName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProjectResponse {
         let input = CreateProjectRequest(
             description: description, 
@@ -247,7 +247,7 @@ public struct CodeCatalyst: AWSService {
     /// Creates an empty Git-based source repository in a specified project. The repository is created with an initial empty commit with a default branch named main.
     @Sendable
     @inlinable
-    public func createSourceRepository(_ input: CreateSourceRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSourceRepositoryResponse {
+    public func createSourceRepository(_ input: CreateSourceRepositoryRequest, logger: Logger = .current) async throws -> CreateSourceRepositoryResponse {
         try await self.client.execute(
             operation: "CreateSourceRepository", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{name}", 
@@ -271,7 +271,7 @@ public struct CodeCatalyst: AWSService {
         name: String,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSourceRepositoryResponse {
         let input = CreateSourceRepositoryRequest(
             description: description, 
@@ -285,7 +285,7 @@ public struct CodeCatalyst: AWSService {
     /// Creates a branch in a specified source repository in Amazon CodeCatalyst.   This API only creates a branch in a source repository hosted in Amazon CodeCatalyst. You cannot use this API to create a branch in a linked repository.
     @Sendable
     @inlinable
-    public func createSourceRepositoryBranch(_ input: CreateSourceRepositoryBranchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSourceRepositoryBranchResponse {
+    public func createSourceRepositoryBranch(_ input: CreateSourceRepositoryBranchRequest, logger: Logger = .current) async throws -> CreateSourceRepositoryBranchResponse {
         try await self.client.execute(
             operation: "CreateSourceRepositoryBranch", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{sourceRepositoryName}/branches/{name}", 
@@ -311,7 +311,7 @@ public struct CodeCatalyst: AWSService {
         projectName: String,
         sourceRepositoryName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSourceRepositoryBranchResponse {
         let input = CreateSourceRepositoryBranchRequest(
             headCommitId: headCommitId, 
@@ -326,7 +326,7 @@ public struct CodeCatalyst: AWSService {
     /// Deletes a specified personal access token (PAT). A personal access token can only be deleted by the user who created it.
     @Sendable
     @inlinable
-    public func deleteAccessToken(_ input: DeleteAccessTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessTokenResponse {
+    public func deleteAccessToken(_ input: DeleteAccessTokenRequest, logger: Logger = .current) async throws -> DeleteAccessTokenResponse {
         try await self.client.execute(
             operation: "DeleteAccessToken", 
             path: "/v1/accessTokens/{id}", 
@@ -344,7 +344,7 @@ public struct CodeCatalyst: AWSService {
     @inlinable
     public func deleteAccessToken(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessTokenResponse {
         let input = DeleteAccessTokenRequest(
             id: id
@@ -355,7 +355,7 @@ public struct CodeCatalyst: AWSService {
     /// Deletes a Dev Environment.
     @Sendable
     @inlinable
-    public func deleteDevEnvironment(_ input: DeleteDevEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDevEnvironmentResponse {
+    public func deleteDevEnvironment(_ input: DeleteDevEnvironmentRequest, logger: Logger = .current) async throws -> DeleteDevEnvironmentResponse {
         try await self.client.execute(
             operation: "DeleteDevEnvironment", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}", 
@@ -377,7 +377,7 @@ public struct CodeCatalyst: AWSService {
         id: String,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDevEnvironmentResponse {
         let input = DeleteDevEnvironmentRequest(
             id: id, 
@@ -390,7 +390,7 @@ public struct CodeCatalyst: AWSService {
     /// Deletes a project in a space.
     @Sendable
     @inlinable
-    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectResponse {
+    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = .current) async throws -> DeleteProjectResponse {
         try await self.client.execute(
             operation: "DeleteProject", 
             path: "/v1/spaces/{spaceName}/projects/{name}", 
@@ -410,7 +410,7 @@ public struct CodeCatalyst: AWSService {
     public func deleteProject(
         name: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteProjectResponse {
         let input = DeleteProjectRequest(
             name: name, 
@@ -422,7 +422,7 @@ public struct CodeCatalyst: AWSService {
     /// Deletes a source repository in Amazon CodeCatalyst. You cannot use this API to delete a linked repository. It can only be used to delete a Amazon CodeCatalyst source repository.
     @Sendable
     @inlinable
-    public func deleteSourceRepository(_ input: DeleteSourceRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSourceRepositoryResponse {
+    public func deleteSourceRepository(_ input: DeleteSourceRepositoryRequest, logger: Logger = .current) async throws -> DeleteSourceRepositoryResponse {
         try await self.client.execute(
             operation: "DeleteSourceRepository", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{name}", 
@@ -444,7 +444,7 @@ public struct CodeCatalyst: AWSService {
         name: String,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSourceRepositoryResponse {
         let input = DeleteSourceRepositoryRequest(
             name: name, 
@@ -457,7 +457,7 @@ public struct CodeCatalyst: AWSService {
     /// Deletes a space.  Deleting a space cannot be undone. Additionally, since space names must be unique across Amazon CodeCatalyst, you cannot reuse names of deleted spaces.
     @Sendable
     @inlinable
-    public func deleteSpace(_ input: DeleteSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSpaceResponse {
+    public func deleteSpace(_ input: DeleteSpaceRequest, logger: Logger = .current) async throws -> DeleteSpaceResponse {
         try await self.client.execute(
             operation: "DeleteSpace", 
             path: "/v1/spaces/{name}", 
@@ -475,7 +475,7 @@ public struct CodeCatalyst: AWSService {
     @inlinable
     public func deleteSpace(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSpaceResponse {
         let input = DeleteSpaceRequest(
             name: name
@@ -486,7 +486,7 @@ public struct CodeCatalyst: AWSService {
     /// Returns information about a Dev Environment for a source repository in a project. Dev Environments are specific to the user who creates them.
     @Sendable
     @inlinable
-    public func getDevEnvironment(_ input: GetDevEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDevEnvironmentResponse {
+    public func getDevEnvironment(_ input: GetDevEnvironmentRequest, logger: Logger = .current) async throws -> GetDevEnvironmentResponse {
         try await self.client.execute(
             operation: "GetDevEnvironment", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}", 
@@ -508,7 +508,7 @@ public struct CodeCatalyst: AWSService {
         id: String,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDevEnvironmentResponse {
         let input = GetDevEnvironmentRequest(
             id: id, 
@@ -521,7 +521,7 @@ public struct CodeCatalyst: AWSService {
     /// Returns information about a project.
     @Sendable
     @inlinable
-    public func getProject(_ input: GetProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProjectResponse {
+    public func getProject(_ input: GetProjectRequest, logger: Logger = .current) async throws -> GetProjectResponse {
         try await self.client.execute(
             operation: "GetProject", 
             path: "/v1/spaces/{spaceName}/projects/{name}", 
@@ -541,7 +541,7 @@ public struct CodeCatalyst: AWSService {
     public func getProject(
         name: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProjectResponse {
         let input = GetProjectRequest(
             name: name, 
@@ -553,7 +553,7 @@ public struct CodeCatalyst: AWSService {
     /// Returns information about a source repository.
     @Sendable
     @inlinable
-    public func getSourceRepository(_ input: GetSourceRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSourceRepositoryResponse {
+    public func getSourceRepository(_ input: GetSourceRepositoryRequest, logger: Logger = .current) async throws -> GetSourceRepositoryResponse {
         try await self.client.execute(
             operation: "GetSourceRepository", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{name}", 
@@ -575,7 +575,7 @@ public struct CodeCatalyst: AWSService {
         name: String,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSourceRepositoryResponse {
         let input = GetSourceRepositoryRequest(
             name: name, 
@@ -588,7 +588,7 @@ public struct CodeCatalyst: AWSService {
     /// Returns information about the URLs that can be used with a Git client to clone a source repository.
     @Sendable
     @inlinable
-    public func getSourceRepositoryCloneUrls(_ input: GetSourceRepositoryCloneUrlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSourceRepositoryCloneUrlsResponse {
+    public func getSourceRepositoryCloneUrls(_ input: GetSourceRepositoryCloneUrlsRequest, logger: Logger = .current) async throws -> GetSourceRepositoryCloneUrlsResponse {
         try await self.client.execute(
             operation: "GetSourceRepositoryCloneUrls", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{sourceRepositoryName}/cloneUrls", 
@@ -610,7 +610,7 @@ public struct CodeCatalyst: AWSService {
         projectName: String,
         sourceRepositoryName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSourceRepositoryCloneUrlsResponse {
         let input = GetSourceRepositoryCloneUrlsRequest(
             projectName: projectName, 
@@ -623,7 +623,7 @@ public struct CodeCatalyst: AWSService {
     /// Returns information about an space.
     @Sendable
     @inlinable
-    public func getSpace(_ input: GetSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSpaceResponse {
+    public func getSpace(_ input: GetSpaceRequest, logger: Logger = .current) async throws -> GetSpaceResponse {
         try await self.client.execute(
             operation: "GetSpace", 
             path: "/v1/spaces/{name}", 
@@ -641,7 +641,7 @@ public struct CodeCatalyst: AWSService {
     @inlinable
     public func getSpace(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSpaceResponse {
         let input = GetSpaceRequest(
             name: name
@@ -652,7 +652,7 @@ public struct CodeCatalyst: AWSService {
     /// Returns information about the Amazon Web Services account used for billing purposes  and the billing plan for the space.
     @Sendable
     @inlinable
-    public func getSubscription(_ input: GetSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSubscriptionResponse {
+    public func getSubscription(_ input: GetSubscriptionRequest, logger: Logger = .current) async throws -> GetSubscriptionResponse {
         try await self.client.execute(
             operation: "GetSubscription", 
             path: "/v1/spaces/{spaceName}/subscription", 
@@ -670,7 +670,7 @@ public struct CodeCatalyst: AWSService {
     @inlinable
     public func getSubscription(
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSubscriptionResponse {
         let input = GetSubscriptionRequest(
             spaceName: spaceName
@@ -681,7 +681,7 @@ public struct CodeCatalyst: AWSService {
     /// Returns information about a user.
     @Sendable
     @inlinable
-    public func getUserDetails(_ input: GetUserDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserDetailsResponse {
+    public func getUserDetails(_ input: GetUserDetailsRequest, logger: Logger = .current) async throws -> GetUserDetailsResponse {
         try await self.client.execute(
             operation: "GetUserDetails", 
             path: "/userDetails", 
@@ -701,7 +701,7 @@ public struct CodeCatalyst: AWSService {
     public func getUserDetails(
         id: String? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserDetailsResponse {
         let input = GetUserDetailsRequest(
             id: id, 
@@ -713,7 +713,7 @@ public struct CodeCatalyst: AWSService {
     /// Returns information about a workflow.
     @Sendable
     @inlinable
-    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowResponse {
+    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = .current) async throws -> GetWorkflowResponse {
         try await self.client.execute(
             operation: "GetWorkflow", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/workflows/{id}", 
@@ -735,7 +735,7 @@ public struct CodeCatalyst: AWSService {
         id: String,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowResponse {
         let input = GetWorkflowRequest(
             id: id, 
@@ -748,7 +748,7 @@ public struct CodeCatalyst: AWSService {
     /// Returns information about a specified run of a workflow.
     @Sendable
     @inlinable
-    public func getWorkflowRun(_ input: GetWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowRunResponse {
+    public func getWorkflowRun(_ input: GetWorkflowRunRequest, logger: Logger = .current) async throws -> GetWorkflowRunResponse {
         try await self.client.execute(
             operation: "GetWorkflowRun", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/workflowRuns/{id}", 
@@ -770,7 +770,7 @@ public struct CodeCatalyst: AWSService {
         id: String,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowRunResponse {
         let input = GetWorkflowRunRequest(
             id: id, 
@@ -783,7 +783,7 @@ public struct CodeCatalyst: AWSService {
     /// Lists all personal access tokens (PATs) associated with the user who calls the API. You can only list PATs associated with your Amazon Web Services Builder ID.
     @Sendable
     @inlinable
-    public func listAccessTokens(_ input: ListAccessTokensRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessTokensResponse {
+    public func listAccessTokens(_ input: ListAccessTokensRequest, logger: Logger = .current) async throws -> ListAccessTokensResponse {
         try await self.client.execute(
             operation: "ListAccessTokens", 
             path: "/v1/accessTokens", 
@@ -803,7 +803,7 @@ public struct CodeCatalyst: AWSService {
     public func listAccessTokens(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessTokensResponse {
         let input = ListAccessTokensRequest(
             maxResults: maxResults, 
@@ -815,7 +815,7 @@ public struct CodeCatalyst: AWSService {
     /// Retrieves a list of active sessions for a Dev Environment in a project.
     @Sendable
     @inlinable
-    public func listDevEnvironmentSessions(_ input: ListDevEnvironmentSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevEnvironmentSessionsResponse {
+    public func listDevEnvironmentSessions(_ input: ListDevEnvironmentSessionsRequest, logger: Logger = .current) async throws -> ListDevEnvironmentSessionsResponse {
         try await self.client.execute(
             operation: "ListDevEnvironmentSessions", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{devEnvironmentId}/sessions", 
@@ -841,7 +841,7 @@ public struct CodeCatalyst: AWSService {
         nextToken: String? = nil,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevEnvironmentSessionsResponse {
         let input = ListDevEnvironmentSessionsRequest(
             devEnvironmentId: devEnvironmentId, 
@@ -856,7 +856,7 @@ public struct CodeCatalyst: AWSService {
     /// Retrieves a list of Dev Environments in a project.
     @Sendable
     @inlinable
-    public func listDevEnvironments(_ input: ListDevEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevEnvironmentsResponse {
+    public func listDevEnvironments(_ input: ListDevEnvironmentsRequest, logger: Logger = .current) async throws -> ListDevEnvironmentsResponse {
         try await self.client.execute(
             operation: "ListDevEnvironments", 
             path: "/v1/spaces/{spaceName}/devEnvironments", 
@@ -882,7 +882,7 @@ public struct CodeCatalyst: AWSService {
         nextToken: String? = nil,
         projectName: String? = nil,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevEnvironmentsResponse {
         let input = ListDevEnvironmentsRequest(
             filters: filters, 
@@ -897,7 +897,7 @@ public struct CodeCatalyst: AWSService {
     /// Retrieves a list of events that occurred during a specific time in a space. You can use these events to audit user and system activity in a space. For more information, see Monitoring in the Amazon CodeCatalyst User Guide.  ListEventLogs guarantees events for the last 30 days in a given space. You can also view and retrieve a list of management events over the last 90 days for Amazon CodeCatalyst in the CloudTrail console by viewing Event history, or by creating a trail to create and maintain a record of events that extends past 90 days. For more information, see Working with CloudTrail Event History and Working with CloudTrail trails.
     @Sendable
     @inlinable
-    public func listEventLogs(_ input: ListEventLogsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventLogsResponse {
+    public func listEventLogs(_ input: ListEventLogsRequest, logger: Logger = .current) async throws -> ListEventLogsResponse {
         try await self.client.execute(
             operation: "ListEventLogs", 
             path: "/v1/spaces/{spaceName}/eventLogs", 
@@ -925,7 +925,7 @@ public struct CodeCatalyst: AWSService {
         nextToken: String? = nil,
         spaceName: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventLogsResponse {
         let input = ListEventLogsRequest(
             endTime: endTime, 
@@ -941,7 +941,7 @@ public struct CodeCatalyst: AWSService {
     /// Retrieves a list of projects.
     @Sendable
     @inlinable
-    public func listProjects(_ input: ListProjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectsResponse {
+    public func listProjects(_ input: ListProjectsRequest, logger: Logger = .current) async throws -> ListProjectsResponse {
         try await self.client.execute(
             operation: "ListProjects", 
             path: "/v1/spaces/{spaceName}/projects", 
@@ -965,7 +965,7 @@ public struct CodeCatalyst: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProjectsResponse {
         let input = ListProjectsRequest(
             filters: filters, 
@@ -979,7 +979,7 @@ public struct CodeCatalyst: AWSService {
     /// Retrieves a list of source repositories in a project.
     @Sendable
     @inlinable
-    public func listSourceRepositories(_ input: ListSourceRepositoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSourceRepositoriesResponse {
+    public func listSourceRepositories(_ input: ListSourceRepositoriesRequest, logger: Logger = .current) async throws -> ListSourceRepositoriesResponse {
         try await self.client.execute(
             operation: "ListSourceRepositories", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories", 
@@ -1003,7 +1003,7 @@ public struct CodeCatalyst: AWSService {
         nextToken: String? = nil,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSourceRepositoriesResponse {
         let input = ListSourceRepositoriesRequest(
             maxResults: maxResults, 
@@ -1017,7 +1017,7 @@ public struct CodeCatalyst: AWSService {
     /// Retrieves a list of branches in a specified source repository.
     @Sendable
     @inlinable
-    public func listSourceRepositoryBranches(_ input: ListSourceRepositoryBranchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSourceRepositoryBranchesResponse {
+    public func listSourceRepositoryBranches(_ input: ListSourceRepositoryBranchesRequest, logger: Logger = .current) async throws -> ListSourceRepositoryBranchesResponse {
         try await self.client.execute(
             operation: "ListSourceRepositoryBranches", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{sourceRepositoryName}/branches", 
@@ -1043,7 +1043,7 @@ public struct CodeCatalyst: AWSService {
         projectName: String,
         sourceRepositoryName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSourceRepositoryBranchesResponse {
         let input = ListSourceRepositoryBranchesRequest(
             maxResults: maxResults, 
@@ -1058,7 +1058,7 @@ public struct CodeCatalyst: AWSService {
     /// Retrieves a list of spaces.
     @Sendable
     @inlinable
-    public func listSpaces(_ input: ListSpacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpacesResponse {
+    public func listSpaces(_ input: ListSpacesRequest, logger: Logger = .current) async throws -> ListSpacesResponse {
         try await self.client.execute(
             operation: "ListSpaces", 
             path: "/v1/spaces", 
@@ -1076,7 +1076,7 @@ public struct CodeCatalyst: AWSService {
     @inlinable
     public func listSpaces(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpacesResponse {
         let input = ListSpacesRequest(
             nextToken: nextToken
@@ -1087,7 +1087,7 @@ public struct CodeCatalyst: AWSService {
     /// Retrieves a list of workflow runs of a specified workflow.
     @Sendable
     @inlinable
-    public func listWorkflowRuns(_ input: ListWorkflowRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowRunsResponse {
+    public func listWorkflowRuns(_ input: ListWorkflowRunsRequest, logger: Logger = .current) async throws -> ListWorkflowRunsResponse {
         try await self.client.execute(
             operation: "ListWorkflowRuns", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/workflowRuns", 
@@ -1115,7 +1115,7 @@ public struct CodeCatalyst: AWSService {
         sortBy: [WorkflowRunSortCriteria]? = nil,
         spaceName: String,
         workflowId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowRunsResponse {
         let input = ListWorkflowRunsRequest(
             maxResults: maxResults, 
@@ -1131,7 +1131,7 @@ public struct CodeCatalyst: AWSService {
     /// Retrieves a list of workflows in a specified project.
     @Sendable
     @inlinable
-    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowsResponse {
+    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = .current) async throws -> ListWorkflowsResponse {
         try await self.client.execute(
             operation: "ListWorkflows", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/workflows", 
@@ -1157,7 +1157,7 @@ public struct CodeCatalyst: AWSService {
         projectName: String,
         sortBy: [WorkflowSortCriteria]? = nil,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowsResponse {
         let input = ListWorkflowsRequest(
             maxResults: maxResults, 
@@ -1172,7 +1172,7 @@ public struct CodeCatalyst: AWSService {
     /// Starts a specified Dev Environment and puts it into an active state.
     @Sendable
     @inlinable
-    public func startDevEnvironment(_ input: StartDevEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDevEnvironmentResponse {
+    public func startDevEnvironment(_ input: StartDevEnvironmentRequest, logger: Logger = .current) async throws -> StartDevEnvironmentResponse {
         try await self.client.execute(
             operation: "StartDevEnvironment", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}/start", 
@@ -1200,7 +1200,7 @@ public struct CodeCatalyst: AWSService {
         instanceType: InstanceType? = nil,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDevEnvironmentResponse {
         let input = StartDevEnvironmentRequest(
             id: id, 
@@ -1216,7 +1216,7 @@ public struct CodeCatalyst: AWSService {
     /// Starts a session for a specified Dev Environment.
     @Sendable
     @inlinable
-    public func startDevEnvironmentSession(_ input: StartDevEnvironmentSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDevEnvironmentSessionResponse {
+    public func startDevEnvironmentSession(_ input: StartDevEnvironmentSessionRequest, logger: Logger = .current) async throws -> StartDevEnvironmentSessionResponse {
         try await self.client.execute(
             operation: "StartDevEnvironmentSession", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}/session", 
@@ -1240,7 +1240,7 @@ public struct CodeCatalyst: AWSService {
         projectName: String,
         sessionConfiguration: DevEnvironmentSessionConfiguration,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDevEnvironmentSessionResponse {
         let input = StartDevEnvironmentSessionRequest(
             id: id, 
@@ -1254,7 +1254,7 @@ public struct CodeCatalyst: AWSService {
     /// Begins a run of a specified workflow.
     @Sendable
     @inlinable
-    public func startWorkflowRun(_ input: StartWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartWorkflowRunResponse {
+    public func startWorkflowRun(_ input: StartWorkflowRunRequest, logger: Logger = .current) async throws -> StartWorkflowRunResponse {
         try await self.client.execute(
             operation: "StartWorkflowRun", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/workflowRuns", 
@@ -1278,7 +1278,7 @@ public struct CodeCatalyst: AWSService {
         projectName: String,
         spaceName: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartWorkflowRunResponse {
         let input = StartWorkflowRunRequest(
             clientToken: clientToken, 
@@ -1292,7 +1292,7 @@ public struct CodeCatalyst: AWSService {
     /// Pauses a specified Dev Environment and places it in a non-running state. Stopped Dev Environments do not consume compute minutes.
     @Sendable
     @inlinable
-    public func stopDevEnvironment(_ input: StopDevEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDevEnvironmentResponse {
+    public func stopDevEnvironment(_ input: StopDevEnvironmentRequest, logger: Logger = .current) async throws -> StopDevEnvironmentResponse {
         try await self.client.execute(
             operation: "StopDevEnvironment", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}/stop", 
@@ -1314,7 +1314,7 @@ public struct CodeCatalyst: AWSService {
         id: String,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDevEnvironmentResponse {
         let input = StopDevEnvironmentRequest(
             id: id, 
@@ -1327,7 +1327,7 @@ public struct CodeCatalyst: AWSService {
     /// Stops a session for a specified Dev Environment.
     @Sendable
     @inlinable
-    public func stopDevEnvironmentSession(_ input: StopDevEnvironmentSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDevEnvironmentSessionResponse {
+    public func stopDevEnvironmentSession(_ input: StopDevEnvironmentSessionRequest, logger: Logger = .current) async throws -> StopDevEnvironmentSessionResponse {
         try await self.client.execute(
             operation: "StopDevEnvironmentSession", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}/session/{sessionId}", 
@@ -1351,7 +1351,7 @@ public struct CodeCatalyst: AWSService {
         projectName: String,
         sessionId: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDevEnvironmentSessionResponse {
         let input = StopDevEnvironmentSessionRequest(
             id: id, 
@@ -1365,7 +1365,7 @@ public struct CodeCatalyst: AWSService {
     /// Changes one or more values for a Dev Environment. Updating certain values of the Dev Environment will cause a restart.
     @Sendable
     @inlinable
-    public func updateDevEnvironment(_ input: UpdateDevEnvironmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDevEnvironmentResponse {
+    public func updateDevEnvironment(_ input: UpdateDevEnvironmentRequest, logger: Logger = .current) async throws -> UpdateDevEnvironmentResponse {
         try await self.client.execute(
             operation: "UpdateDevEnvironment", 
             path: "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}", 
@@ -1397,7 +1397,7 @@ public struct CodeCatalyst: AWSService {
         instanceType: InstanceType? = nil,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDevEnvironmentResponse {
         let input = UpdateDevEnvironmentRequest(
             alias: alias, 
@@ -1415,7 +1415,7 @@ public struct CodeCatalyst: AWSService {
     /// Changes one or more values for a project.
     @Sendable
     @inlinable
-    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectResponse {
+    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = .current) async throws -> UpdateProjectResponse {
         try await self.client.execute(
             operation: "UpdateProject", 
             path: "/v1/spaces/{spaceName}/projects/{name}", 
@@ -1437,7 +1437,7 @@ public struct CodeCatalyst: AWSService {
         description: String? = nil,
         name: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProjectResponse {
         let input = UpdateProjectRequest(
             description: description, 
@@ -1450,7 +1450,7 @@ public struct CodeCatalyst: AWSService {
     /// Changes one or more values for a space.
     @Sendable
     @inlinable
-    public func updateSpace(_ input: UpdateSpaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSpaceResponse {
+    public func updateSpace(_ input: UpdateSpaceRequest, logger: Logger = .current) async throws -> UpdateSpaceResponse {
         try await self.client.execute(
             operation: "UpdateSpace", 
             path: "/v1/spaces/{name}", 
@@ -1470,7 +1470,7 @@ public struct CodeCatalyst: AWSService {
     public func updateSpace(
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSpaceResponse {
         let input = UpdateSpaceRequest(
             description: description, 
@@ -1482,7 +1482,7 @@ public struct CodeCatalyst: AWSService {
     /// Verifies whether the calling user has a valid Amazon CodeCatalyst login and session.  If successful, this returns the ID of the user in Amazon CodeCatalyst.
     @Sendable
     @inlinable
-    public func verifySession(logger: Logger = AWSClient.loggingDisabled) async throws -> VerifySessionResponse {
+    public func verifySession(logger: Logger = .current) async throws -> VerifySessionResponse {
         try await self.client.execute(
             operation: "VerifySession", 
             path: "/session", 
@@ -1514,7 +1514,7 @@ extension CodeCatalyst {
     @inlinable
     public func listAccessTokensPaginator(
         _ input: ListAccessTokensRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessTokensRequest, ListAccessTokensResponse> {
         return .init(
             input: input,
@@ -1532,7 +1532,7 @@ extension CodeCatalyst {
     @inlinable
     public func listAccessTokensPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessTokensRequest, ListAccessTokensResponse> {
         let input = ListAccessTokensRequest(
             maxResults: maxResults
@@ -1548,7 +1548,7 @@ extension CodeCatalyst {
     @inlinable
     public func listDevEnvironmentSessionsPaginator(
         _ input: ListDevEnvironmentSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevEnvironmentSessionsRequest, ListDevEnvironmentSessionsResponse> {
         return .init(
             input: input,
@@ -1572,7 +1572,7 @@ extension CodeCatalyst {
         maxResults: Int? = nil,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevEnvironmentSessionsRequest, ListDevEnvironmentSessionsResponse> {
         let input = ListDevEnvironmentSessionsRequest(
             devEnvironmentId: devEnvironmentId, 
@@ -1591,7 +1591,7 @@ extension CodeCatalyst {
     @inlinable
     public func listDevEnvironmentsPaginator(
         _ input: ListDevEnvironmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevEnvironmentsRequest, ListDevEnvironmentsResponse> {
         return .init(
             input: input,
@@ -1615,7 +1615,7 @@ extension CodeCatalyst {
         maxResults: Int? = nil,
         projectName: String? = nil,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevEnvironmentsRequest, ListDevEnvironmentsResponse> {
         let input = ListDevEnvironmentsRequest(
             filters: filters, 
@@ -1634,7 +1634,7 @@ extension CodeCatalyst {
     @inlinable
     public func listEventLogsPaginator(
         _ input: ListEventLogsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventLogsRequest, ListEventLogsResponse> {
         return .init(
             input: input,
@@ -1660,7 +1660,7 @@ extension CodeCatalyst {
         maxResults: Int? = nil,
         spaceName: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventLogsRequest, ListEventLogsResponse> {
         let input = ListEventLogsRequest(
             endTime: endTime, 
@@ -1680,7 +1680,7 @@ extension CodeCatalyst {
     @inlinable
     public func listProjectsPaginator(
         _ input: ListProjectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
         return .init(
             input: input,
@@ -1702,7 +1702,7 @@ extension CodeCatalyst {
         filters: [ProjectListFilter]? = nil,
         maxResults: Int? = nil,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
         let input = ListProjectsRequest(
             filters: filters, 
@@ -1720,7 +1720,7 @@ extension CodeCatalyst {
     @inlinable
     public func listSourceRepositoriesPaginator(
         _ input: ListSourceRepositoriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSourceRepositoriesRequest, ListSourceRepositoriesResponse> {
         return .init(
             input: input,
@@ -1742,7 +1742,7 @@ extension CodeCatalyst {
         maxResults: Int? = nil,
         projectName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSourceRepositoriesRequest, ListSourceRepositoriesResponse> {
         let input = ListSourceRepositoriesRequest(
             maxResults: maxResults, 
@@ -1760,7 +1760,7 @@ extension CodeCatalyst {
     @inlinable
     public func listSourceRepositoryBranchesPaginator(
         _ input: ListSourceRepositoryBranchesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSourceRepositoryBranchesRequest, ListSourceRepositoryBranchesResponse> {
         return .init(
             input: input,
@@ -1784,7 +1784,7 @@ extension CodeCatalyst {
         projectName: String,
         sourceRepositoryName: String,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSourceRepositoryBranchesRequest, ListSourceRepositoryBranchesResponse> {
         let input = ListSourceRepositoryBranchesRequest(
             maxResults: maxResults, 
@@ -1803,7 +1803,7 @@ extension CodeCatalyst {
     @inlinable
     public func listSpacesPaginator(
         _ input: ListSpacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSpacesRequest, ListSpacesResponse> {
         return .init(
             input: input,
@@ -1819,7 +1819,7 @@ extension CodeCatalyst {
     ///   - logger: Logger used for logging
     @inlinable
     public func listSpacesPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSpacesRequest, ListSpacesResponse> {
         let input = ListSpacesRequest(
         )
@@ -1834,7 +1834,7 @@ extension CodeCatalyst {
     @inlinable
     public func listWorkflowRunsPaginator(
         _ input: ListWorkflowRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowRunsRequest, ListWorkflowRunsResponse> {
         return .init(
             input: input,
@@ -1860,7 +1860,7 @@ extension CodeCatalyst {
         sortBy: [WorkflowRunSortCriteria]? = nil,
         spaceName: String,
         workflowId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowRunsRequest, ListWorkflowRunsResponse> {
         let input = ListWorkflowRunsRequest(
             maxResults: maxResults, 
@@ -1880,7 +1880,7 @@ extension CodeCatalyst {
     @inlinable
     public func listWorkflowsPaginator(
         _ input: ListWorkflowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         return .init(
             input: input,
@@ -1904,7 +1904,7 @@ extension CodeCatalyst {
         projectName: String,
         sortBy: [WorkflowSortCriteria]? = nil,
         spaceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         let input = ListWorkflowsRequest(
             maxResults: maxResults, 

@@ -120,7 +120,7 @@ public struct WorkMailMessageFlow: AWSService {
     /// Retrieves the raw content of an in-transit email message, in MIME format.
     @Sendable
     @inlinable
-    public func getRawMessageContent(_ input: GetRawMessageContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRawMessageContentResponse {
+    public func getRawMessageContent(_ input: GetRawMessageContentRequest, logger: Logger = .current) async throws -> GetRawMessageContentResponse {
         try await self.client.execute(
             operation: "GetRawMessageContent", 
             path: "/messages/{messageId}", 
@@ -138,7 +138,7 @@ public struct WorkMailMessageFlow: AWSService {
     @inlinable
     public func getRawMessageContent(
         messageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRawMessageContentResponse {
         let input = GetRawMessageContentRequest(
             messageId: messageId
@@ -149,7 +149,7 @@ public struct WorkMailMessageFlow: AWSService {
     /// Updates the raw content of an in-transit email message, in MIME format. This example describes how to update in-transit email message. For more information and examples for using this API, see   Updating message content with AWS Lambda.  Updates to an in-transit message only appear when you call PutRawMessageContent from an AWS Lambda function  configured with a  synchronous  Run Lambda rule. If you call PutRawMessageContent on a delivered or sent message, the message remains unchanged, even though GetRawMessageContent returns an updated  message.
     @Sendable
     @inlinable
-    public func putRawMessageContent(_ input: PutRawMessageContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRawMessageContentResponse {
+    public func putRawMessageContent(_ input: PutRawMessageContentRequest, logger: Logger = .current) async throws -> PutRawMessageContentResponse {
         try await self.client.execute(
             operation: "PutRawMessageContent", 
             path: "/messages/{messageId}", 
@@ -169,7 +169,7 @@ public struct WorkMailMessageFlow: AWSService {
     public func putRawMessageContent(
         content: RawMessageContent,
         messageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRawMessageContentResponse {
         let input = PutRawMessageContentRequest(
             content: content, 

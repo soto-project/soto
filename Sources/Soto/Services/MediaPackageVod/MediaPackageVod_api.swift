@@ -120,7 +120,7 @@ public struct MediaPackageVod: AWSService {
     /// Changes the packaging group's properities to configure log subscription
     @Sendable
     @inlinable
-    public func configureLogs(_ input: ConfigureLogsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigureLogsResponse {
+    public func configureLogs(_ input: ConfigureLogsRequest, logger: Logger = .current) async throws -> ConfigureLogsResponse {
         try await self.client.execute(
             operation: "ConfigureLogs", 
             path: "/packaging_groups/{Id}/configure_logs", 
@@ -140,7 +140,7 @@ public struct MediaPackageVod: AWSService {
     public func configureLogs(
         egressAccessLogs: EgressAccessLogs? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigureLogsResponse {
         let input = ConfigureLogsRequest(
             egressAccessLogs: egressAccessLogs, 
@@ -152,7 +152,7 @@ public struct MediaPackageVod: AWSService {
     /// Creates a new MediaPackage VOD Asset resource.
     @Sendable
     @inlinable
-    public func createAsset(_ input: CreateAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssetResponse {
+    public func createAsset(_ input: CreateAssetRequest, logger: Logger = .current) async throws -> CreateAssetResponse {
         try await self.client.execute(
             operation: "CreateAsset", 
             path: "/assets", 
@@ -180,7 +180,7 @@ public struct MediaPackageVod: AWSService {
         sourceArn: String? = nil,
         sourceRoleArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssetResponse {
         let input = CreateAssetRequest(
             id: id, 
@@ -196,7 +196,7 @@ public struct MediaPackageVod: AWSService {
     /// Creates a new MediaPackage VOD PackagingConfiguration resource.
     @Sendable
     @inlinable
-    public func createPackagingConfiguration(_ input: CreatePackagingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePackagingConfigurationResponse {
+    public func createPackagingConfiguration(_ input: CreatePackagingConfigurationRequest, logger: Logger = .current) async throws -> CreatePackagingConfigurationResponse {
         try await self.client.execute(
             operation: "CreatePackagingConfiguration", 
             path: "/packaging_configurations", 
@@ -226,7 +226,7 @@ public struct MediaPackageVod: AWSService {
         mssPackage: MssPackage? = nil,
         packagingGroupId: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePackagingConfigurationResponse {
         let input = CreatePackagingConfigurationRequest(
             cmafPackage: cmafPackage, 
@@ -243,7 +243,7 @@ public struct MediaPackageVod: AWSService {
     /// Creates a new MediaPackage VOD PackagingGroup resource.
     @Sendable
     @inlinable
-    public func createPackagingGroup(_ input: CreatePackagingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePackagingGroupResponse {
+    public func createPackagingGroup(_ input: CreatePackagingGroupRequest, logger: Logger = .current) async throws -> CreatePackagingGroupResponse {
         try await self.client.execute(
             operation: "CreatePackagingGroup", 
             path: "/packaging_groups", 
@@ -267,7 +267,7 @@ public struct MediaPackageVod: AWSService {
         egressAccessLogs: EgressAccessLogs? = nil,
         id: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePackagingGroupResponse {
         let input = CreatePackagingGroupRequest(
             authorization: authorization, 
@@ -281,7 +281,7 @@ public struct MediaPackageVod: AWSService {
     /// Deletes an existing MediaPackage VOD Asset resource.
     @Sendable
     @inlinable
-    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetResponse {
+    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = .current) async throws -> DeleteAssetResponse {
         try await self.client.execute(
             operation: "DeleteAsset", 
             path: "/assets/{Id}", 
@@ -299,7 +299,7 @@ public struct MediaPackageVod: AWSService {
     @inlinable
     public func deleteAsset(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetResponse {
         let input = DeleteAssetRequest(
             id: id
@@ -310,7 +310,7 @@ public struct MediaPackageVod: AWSService {
     /// Deletes a MediaPackage VOD PackagingConfiguration resource.
     @Sendable
     @inlinable
-    public func deletePackagingConfiguration(_ input: DeletePackagingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePackagingConfigurationResponse {
+    public func deletePackagingConfiguration(_ input: DeletePackagingConfigurationRequest, logger: Logger = .current) async throws -> DeletePackagingConfigurationResponse {
         try await self.client.execute(
             operation: "DeletePackagingConfiguration", 
             path: "/packaging_configurations/{Id}", 
@@ -328,7 +328,7 @@ public struct MediaPackageVod: AWSService {
     @inlinable
     public func deletePackagingConfiguration(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePackagingConfigurationResponse {
         let input = DeletePackagingConfigurationRequest(
             id: id
@@ -339,7 +339,7 @@ public struct MediaPackageVod: AWSService {
     /// Deletes a MediaPackage VOD PackagingGroup resource.
     @Sendable
     @inlinable
-    public func deletePackagingGroup(_ input: DeletePackagingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePackagingGroupResponse {
+    public func deletePackagingGroup(_ input: DeletePackagingGroupRequest, logger: Logger = .current) async throws -> DeletePackagingGroupResponse {
         try await self.client.execute(
             operation: "DeletePackagingGroup", 
             path: "/packaging_groups/{Id}", 
@@ -357,7 +357,7 @@ public struct MediaPackageVod: AWSService {
     @inlinable
     public func deletePackagingGroup(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePackagingGroupResponse {
         let input = DeletePackagingGroupRequest(
             id: id
@@ -368,7 +368,7 @@ public struct MediaPackageVod: AWSService {
     /// Returns a description of a MediaPackage VOD Asset resource.
     @Sendable
     @inlinable
-    public func describeAsset(_ input: DescribeAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssetResponse {
+    public func describeAsset(_ input: DescribeAssetRequest, logger: Logger = .current) async throws -> DescribeAssetResponse {
         try await self.client.execute(
             operation: "DescribeAsset", 
             path: "/assets/{Id}", 
@@ -386,7 +386,7 @@ public struct MediaPackageVod: AWSService {
     @inlinable
     public func describeAsset(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAssetResponse {
         let input = DescribeAssetRequest(
             id: id
@@ -397,7 +397,7 @@ public struct MediaPackageVod: AWSService {
     /// Returns a description of a MediaPackage VOD PackagingConfiguration resource.
     @Sendable
     @inlinable
-    public func describePackagingConfiguration(_ input: DescribePackagingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePackagingConfigurationResponse {
+    public func describePackagingConfiguration(_ input: DescribePackagingConfigurationRequest, logger: Logger = .current) async throws -> DescribePackagingConfigurationResponse {
         try await self.client.execute(
             operation: "DescribePackagingConfiguration", 
             path: "/packaging_configurations/{Id}", 
@@ -415,7 +415,7 @@ public struct MediaPackageVod: AWSService {
     @inlinable
     public func describePackagingConfiguration(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePackagingConfigurationResponse {
         let input = DescribePackagingConfigurationRequest(
             id: id
@@ -426,7 +426,7 @@ public struct MediaPackageVod: AWSService {
     /// Returns a description of a MediaPackage VOD PackagingGroup resource.
     @Sendable
     @inlinable
-    public func describePackagingGroup(_ input: DescribePackagingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePackagingGroupResponse {
+    public func describePackagingGroup(_ input: DescribePackagingGroupRequest, logger: Logger = .current) async throws -> DescribePackagingGroupResponse {
         try await self.client.execute(
             operation: "DescribePackagingGroup", 
             path: "/packaging_groups/{Id}", 
@@ -444,7 +444,7 @@ public struct MediaPackageVod: AWSService {
     @inlinable
     public func describePackagingGroup(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePackagingGroupResponse {
         let input = DescribePackagingGroupRequest(
             id: id
@@ -455,7 +455,7 @@ public struct MediaPackageVod: AWSService {
     /// Returns a collection of MediaPackage VOD Asset resources.
     @Sendable
     @inlinable
-    public func listAssets(_ input: ListAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetsResponse {
+    public func listAssets(_ input: ListAssetsRequest, logger: Logger = .current) async throws -> ListAssetsResponse {
         try await self.client.execute(
             operation: "ListAssets", 
             path: "/assets", 
@@ -477,7 +477,7 @@ public struct MediaPackageVod: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         packagingGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetsResponse {
         let input = ListAssetsRequest(
             maxResults: maxResults, 
@@ -490,7 +490,7 @@ public struct MediaPackageVod: AWSService {
     /// Returns a collection of MediaPackage VOD PackagingConfiguration resources.
     @Sendable
     @inlinable
-    public func listPackagingConfigurations(_ input: ListPackagingConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackagingConfigurationsResponse {
+    public func listPackagingConfigurations(_ input: ListPackagingConfigurationsRequest, logger: Logger = .current) async throws -> ListPackagingConfigurationsResponse {
         try await self.client.execute(
             operation: "ListPackagingConfigurations", 
             path: "/packaging_configurations", 
@@ -512,7 +512,7 @@ public struct MediaPackageVod: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         packagingGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackagingConfigurationsResponse {
         let input = ListPackagingConfigurationsRequest(
             maxResults: maxResults, 
@@ -525,7 +525,7 @@ public struct MediaPackageVod: AWSService {
     /// Returns a collection of MediaPackage VOD PackagingGroup resources.
     @Sendable
     @inlinable
-    public func listPackagingGroups(_ input: ListPackagingGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPackagingGroupsResponse {
+    public func listPackagingGroups(_ input: ListPackagingGroupsRequest, logger: Logger = .current) async throws -> ListPackagingGroupsResponse {
         try await self.client.execute(
             operation: "ListPackagingGroups", 
             path: "/packaging_groups", 
@@ -545,7 +545,7 @@ public struct MediaPackageVod: AWSService {
     public func listPackagingGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPackagingGroupsResponse {
         let input = ListPackagingGroupsRequest(
             maxResults: maxResults, 
@@ -557,7 +557,7 @@ public struct MediaPackageVod: AWSService {
     /// Returns a list of the tags assigned to the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -575,7 +575,7 @@ public struct MediaPackageVod: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -586,7 +586,7 @@ public struct MediaPackageVod: AWSService {
     /// Adds tags to the specified resource. You can specify one or more tags to add.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -606,7 +606,7 @@ public struct MediaPackageVod: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -618,7 +618,7 @@ public struct MediaPackageVod: AWSService {
     /// Removes tags from the specified resource. You can specify one or more tags to remove.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -638,7 +638,7 @@ public struct MediaPackageVod: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -650,7 +650,7 @@ public struct MediaPackageVod: AWSService {
     /// Updates a specific packaging group. You can't change the id attribute or any other system-generated attributes.
     @Sendable
     @inlinable
-    public func updatePackagingGroup(_ input: UpdatePackagingGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePackagingGroupResponse {
+    public func updatePackagingGroup(_ input: UpdatePackagingGroupRequest, logger: Logger = .current) async throws -> UpdatePackagingGroupResponse {
         try await self.client.execute(
             operation: "UpdatePackagingGroup", 
             path: "/packaging_groups/{Id}", 
@@ -670,7 +670,7 @@ public struct MediaPackageVod: AWSService {
     public func updatePackagingGroup(
         authorization: Authorization? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePackagingGroupResponse {
         let input = UpdatePackagingGroupRequest(
             authorization: authorization, 
@@ -701,7 +701,7 @@ extension MediaPackageVod {
     @inlinable
     public func listAssetsPaginator(
         _ input: ListAssetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetsRequest, ListAssetsResponse> {
         return .init(
             input: input,
@@ -721,7 +721,7 @@ extension MediaPackageVod {
     public func listAssetsPaginator(
         maxResults: Int? = nil,
         packagingGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetsRequest, ListAssetsResponse> {
         let input = ListAssetsRequest(
             maxResults: maxResults, 
@@ -738,7 +738,7 @@ extension MediaPackageVod {
     @inlinable
     public func listPackagingConfigurationsPaginator(
         _ input: ListPackagingConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackagingConfigurationsRequest, ListPackagingConfigurationsResponse> {
         return .init(
             input: input,
@@ -758,7 +758,7 @@ extension MediaPackageVod {
     public func listPackagingConfigurationsPaginator(
         maxResults: Int? = nil,
         packagingGroupId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackagingConfigurationsRequest, ListPackagingConfigurationsResponse> {
         let input = ListPackagingConfigurationsRequest(
             maxResults: maxResults, 
@@ -775,7 +775,7 @@ extension MediaPackageVod {
     @inlinable
     public func listPackagingGroupsPaginator(
         _ input: ListPackagingGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPackagingGroupsRequest, ListPackagingGroupsResponse> {
         return .init(
             input: input,
@@ -793,7 +793,7 @@ extension MediaPackageVod {
     @inlinable
     public func listPackagingGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPackagingGroupsRequest, ListPackagingGroupsResponse> {
         let input = ListPackagingGroupsRequest(
             maxResults: maxResults

@@ -121,7 +121,7 @@ public struct Lightsail: AWSService {
     /// Allocates a static IP address.
     @Sendable
     @inlinable
-    public func allocateStaticIp(_ input: AllocateStaticIpRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AllocateStaticIpResult {
+    public func allocateStaticIp(_ input: AllocateStaticIpRequest, logger: Logger = .current) async throws -> AllocateStaticIpResult {
         try await self.client.execute(
             operation: "AllocateStaticIp", 
             path: "/ls/api/2016-11-28/AllocateStaticIp", 
@@ -139,7 +139,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func allocateStaticIp(
         staticIpName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AllocateStaticIpResult {
         let input = AllocateStaticIpRequest(
             staticIpName: staticIpName
@@ -150,7 +150,7 @@ public struct Lightsail: AWSService {
     /// Attaches an SSL/TLS certificate to your Amazon Lightsail content delivery network (CDN) distribution. After the certificate is attached, your distribution accepts HTTPS traffic for all of the domains that are associated with the certificate. Use the CreateCertificate action to create a certificate that you can attach to your distribution.  Only certificates created in the us-east-1 Amazon Web Services Region can be attached to Lightsail distributions. Lightsail distributions are global resources that can reference an origin in any Amazon Web Services Region, and distribute its content globally. However, all distributions are located in the us-east-1 Region.
     @Sendable
     @inlinable
-    public func attachCertificateToDistribution(_ input: AttachCertificateToDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachCertificateToDistributionResult {
+    public func attachCertificateToDistribution(_ input: AttachCertificateToDistributionRequest, logger: Logger = .current) async throws -> AttachCertificateToDistributionResult {
         try await self.client.execute(
             operation: "AttachCertificateToDistribution", 
             path: "/ls/api/2016-11-28/AttachCertificateToDistribution", 
@@ -170,7 +170,7 @@ public struct Lightsail: AWSService {
     public func attachCertificateToDistribution(
         certificateName: String,
         distributionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachCertificateToDistributionResult {
         let input = AttachCertificateToDistributionRequest(
             certificateName: certificateName, 
@@ -182,7 +182,7 @@ public struct Lightsail: AWSService {
     /// Attaches a block storage disk to a running or stopped Lightsail instance and exposes it to the instance with the specified disk name. The attach disk operation supports tag-based access control via resource tags applied to the resource identified by disk name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func attachDisk(_ input: AttachDiskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachDiskResult {
+    public func attachDisk(_ input: AttachDiskRequest, logger: Logger = .current) async throws -> AttachDiskResult {
         try await self.client.execute(
             operation: "AttachDisk", 
             path: "/ls/api/2016-11-28/AttachDisk", 
@@ -206,7 +206,7 @@ public struct Lightsail: AWSService {
         diskName: String,
         diskPath: String,
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachDiskResult {
         let input = AttachDiskRequest(
             autoMounting: autoMounting, 
@@ -220,7 +220,7 @@ public struct Lightsail: AWSService {
     /// Attaches one or more Lightsail instances to a load balancer. After some time, the instances are attached to the load balancer and the health check status is available. The attach instances to load balancer operation supports tag-based access control via resource tags applied to the resource identified by load balancer name. For more information, see the Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func attachInstancesToLoadBalancer(_ input: AttachInstancesToLoadBalancerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachInstancesToLoadBalancerResult {
+    public func attachInstancesToLoadBalancer(_ input: AttachInstancesToLoadBalancerRequest, logger: Logger = .current) async throws -> AttachInstancesToLoadBalancerResult {
         try await self.client.execute(
             operation: "AttachInstancesToLoadBalancer", 
             path: "/ls/api/2016-11-28/AttachInstancesToLoadBalancer", 
@@ -240,7 +240,7 @@ public struct Lightsail: AWSService {
     public func attachInstancesToLoadBalancer(
         instanceNames: [String],
         loadBalancerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachInstancesToLoadBalancerResult {
         let input = AttachInstancesToLoadBalancerRequest(
             instanceNames: instanceNames, 
@@ -252,7 +252,7 @@ public struct Lightsail: AWSService {
     /// Attaches a Transport Layer Security (TLS) certificate to your load balancer. TLS is just an updated, more secure version of Secure Socket Layer (SSL). Once you create and validate your certificate, you can attach it to your load balancer. You can also use this API to rotate the certificates on your account. Use the AttachLoadBalancerTlsCertificate action with the non-attached certificate, and it will replace the existing one and become the attached certificate. The AttachLoadBalancerTlsCertificate operation supports tag-based access control via resource tags applied to the resource identified by load balancer name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func attachLoadBalancerTlsCertificate(_ input: AttachLoadBalancerTlsCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachLoadBalancerTlsCertificateResult {
+    public func attachLoadBalancerTlsCertificate(_ input: AttachLoadBalancerTlsCertificateRequest, logger: Logger = .current) async throws -> AttachLoadBalancerTlsCertificateResult {
         try await self.client.execute(
             operation: "AttachLoadBalancerTlsCertificate", 
             path: "/ls/api/2016-11-28/AttachLoadBalancerTlsCertificate", 
@@ -272,7 +272,7 @@ public struct Lightsail: AWSService {
     public func attachLoadBalancerTlsCertificate(
         certificateName: String,
         loadBalancerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachLoadBalancerTlsCertificateResult {
         let input = AttachLoadBalancerTlsCertificateRequest(
             certificateName: certificateName, 
@@ -284,7 +284,7 @@ public struct Lightsail: AWSService {
     /// Attaches a static IP address to a specific Amazon Lightsail instance.
     @Sendable
     @inlinable
-    public func attachStaticIp(_ input: AttachStaticIpRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AttachStaticIpResult {
+    public func attachStaticIp(_ input: AttachStaticIpRequest, logger: Logger = .current) async throws -> AttachStaticIpResult {
         try await self.client.execute(
             operation: "AttachStaticIp", 
             path: "/ls/api/2016-11-28/AttachStaticIp", 
@@ -304,7 +304,7 @@ public struct Lightsail: AWSService {
     public func attachStaticIp(
         instanceName: String,
         staticIpName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AttachStaticIpResult {
         let input = AttachStaticIpRequest(
             instanceName: instanceName, 
@@ -316,7 +316,7 @@ public struct Lightsail: AWSService {
     /// Closes ports for a specific Amazon Lightsail instance. The CloseInstancePublicPorts action supports tag-based access control via resource tags applied to the resource identified by instanceName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func closeInstancePublicPorts(_ input: CloseInstancePublicPortsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CloseInstancePublicPortsResult {
+    public func closeInstancePublicPorts(_ input: CloseInstancePublicPortsRequest, logger: Logger = .current) async throws -> CloseInstancePublicPortsResult {
         try await self.client.execute(
             operation: "CloseInstancePublicPorts", 
             path: "/ls/api/2016-11-28/CloseInstancePublicPorts", 
@@ -336,7 +336,7 @@ public struct Lightsail: AWSService {
     public func closeInstancePublicPorts(
         instanceName: String,
         portInfo: PortInfo,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CloseInstancePublicPortsResult {
         let input = CloseInstancePublicPortsRequest(
             instanceName: instanceName, 
@@ -348,7 +348,7 @@ public struct Lightsail: AWSService {
     /// Copies a manual snapshot of an instance or disk as another manual snapshot, or copies an automatic snapshot of an instance or disk as a manual snapshot. This operation can also be used to copy a manual or automatic snapshot of an instance or a disk from one Amazon Web Services Region to another in Amazon Lightsail. When copying a manual snapshot, be sure to define the source region, source snapshot name, and target snapshot name parameters. When copying an automatic snapshot, be sure to define the source region, source resource name, target snapshot name, and either the restore date or the use latest restorable auto snapshot parameters.
     @Sendable
     @inlinable
-    public func copySnapshot(_ input: CopySnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopySnapshotResult {
+    public func copySnapshot(_ input: CopySnapshotRequest, logger: Logger = .current) async throws -> CopySnapshotResult {
         try await self.client.execute(
             operation: "CopySnapshot", 
             path: "/ls/api/2016-11-28/CopySnapshot", 
@@ -376,7 +376,7 @@ public struct Lightsail: AWSService {
         sourceSnapshotName: String? = nil,
         targetSnapshotName: String,
         useLatestRestorableAutoSnapshot: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopySnapshotResult {
         let input = CopySnapshotRequest(
             restoreDate: restoreDate, 
@@ -392,7 +392,7 @@ public struct Lightsail: AWSService {
     /// Creates an Amazon Lightsail bucket. A bucket is a cloud storage resource available in the Lightsail object storage service. Use buckets to store objects such as data and its descriptive metadata. For more information about buckets, see Buckets in Amazon Lightsail in the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createBucket(_ input: CreateBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBucketResult {
+    public func createBucket(_ input: CreateBucketRequest, logger: Logger = .current) async throws -> CreateBucketResult {
         try await self.client.execute(
             operation: "CreateBucket", 
             path: "/ls/api/2016-11-28/CreateBucket", 
@@ -416,7 +416,7 @@ public struct Lightsail: AWSService {
         bundleId: String,
         enableObjectVersioning: Bool? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBucketResult {
         let input = CreateBucketRequest(
             bucketName: bucketName, 
@@ -430,7 +430,7 @@ public struct Lightsail: AWSService {
     /// Creates a new access key for the specified Amazon Lightsail bucket. Access keys consist of an access key ID and corresponding secret access key. Access keys grant full programmatic access to the specified bucket and its objects. You can have a maximum of two access keys per bucket. Use the GetBucketAccessKeys action to get a list of current access keys for a specific bucket. For more information about access keys, see Creating access keys for a bucket in Amazon Lightsail in the Amazon Lightsail Developer Guide.  The secretAccessKey value is returned only in response to the CreateBucketAccessKey action. You can get a secret access key only when you first create an access key; you cannot get the secret access key later. If you lose the secret access key, you must create a new access key.
     @Sendable
     @inlinable
-    public func createBucketAccessKey(_ input: CreateBucketAccessKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBucketAccessKeyResult {
+    public func createBucketAccessKey(_ input: CreateBucketAccessKeyRequest, logger: Logger = .current) async throws -> CreateBucketAccessKeyResult {
         try await self.client.execute(
             operation: "CreateBucketAccessKey", 
             path: "/ls/api/2016-11-28/CreateBucketAccessKey", 
@@ -448,7 +448,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func createBucketAccessKey(
         bucketName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBucketAccessKeyResult {
         let input = CreateBucketAccessKeyRequest(
             bucketName: bucketName
@@ -459,7 +459,7 @@ public struct Lightsail: AWSService {
     /// Creates an SSL/TLS certificate for an Amazon Lightsail content delivery network (CDN) distribution and a container service. After the certificate is valid, use the AttachCertificateToDistribution action to use the certificate and its domains with your distribution. Or use the UpdateContainerService action to use the certificate and its domains with your container service.  Only certificates created in the us-east-1 Amazon Web Services Region can be attached to Lightsail distributions. Lightsail distributions are global resources that can reference an origin in any Amazon Web Services Region, and distribute its content globally. However, all distributions are located in the us-east-1 Region.
     @Sendable
     @inlinable
-    public func createCertificate(_ input: CreateCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCertificateResult {
+    public func createCertificate(_ input: CreateCertificateRequest, logger: Logger = .current) async throws -> CreateCertificateResult {
         try await self.client.execute(
             operation: "CreateCertificate", 
             path: "/ls/api/2016-11-28/CreateCertificate", 
@@ -483,7 +483,7 @@ public struct Lightsail: AWSService {
         domainName: String,
         subjectAlternativeNames: [String]? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCertificateResult {
         let input = CreateCertificateRequest(
             certificateName: certificateName, 
@@ -497,7 +497,7 @@ public struct Lightsail: AWSService {
     /// Creates an AWS CloudFormation stack, which creates a new Amazon EC2 instance from an exported Amazon Lightsail snapshot. This operation results in a CloudFormation stack record that can be used to track the AWS CloudFormation stack created. Use the get cloud formation stack records operation to get a list of the CloudFormation stacks created.  Wait until after your new Amazon EC2 instance is created before running the create cloud formation stack operation again with the same export snapshot record.
     @Sendable
     @inlinable
-    public func createCloudFormationStack(_ input: CreateCloudFormationStackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCloudFormationStackResult {
+    public func createCloudFormationStack(_ input: CreateCloudFormationStackRequest, logger: Logger = .current) async throws -> CreateCloudFormationStackResult {
         try await self.client.execute(
             operation: "CreateCloudFormationStack", 
             path: "/ls/api/2016-11-28/CreateCloudFormationStack", 
@@ -515,7 +515,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func createCloudFormationStack(
         instances: [InstanceEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCloudFormationStackResult {
         let input = CreateCloudFormationStackRequest(
             instances: instances
@@ -526,7 +526,7 @@ public struct Lightsail: AWSService {
     /// Creates an email or SMS text message contact method. A contact method is used to send you notifications about your Amazon Lightsail resources. You can add one email address and one mobile phone number contact method in each Amazon Web Services Region. However, SMS text messaging is not supported in some Amazon Web Services Regions, and SMS text messages cannot be sent to some countries/regions. For more information, see Notifications in Amazon Lightsail. The create contact method operation supports tag-based access control via request tags. For more information, see the Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createContactMethod(_ input: CreateContactMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactMethodResult {
+    public func createContactMethod(_ input: CreateContactMethodRequest, logger: Logger = .current) async throws -> CreateContactMethodResult {
         try await self.client.execute(
             operation: "CreateContactMethod", 
             path: "/ls/api/2016-11-28/CreateContactMethod", 
@@ -548,7 +548,7 @@ public struct Lightsail: AWSService {
         contactEndpoint: String,
         protocol: ContactProtocol,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactMethodResult {
         let input = CreateContactMethodRequest(
             contactEndpoint: contactEndpoint, 
@@ -561,7 +561,7 @@ public struct Lightsail: AWSService {
     /// Creates an Amazon Lightsail container service. A Lightsail container service is a compute resource to which you can deploy containers. For more information, see Container services in Amazon Lightsail in the Lightsail Dev Guide.
     @Sendable
     @inlinable
-    public func createContainerService(_ input: CreateContainerServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContainerServiceResult {
+    public func createContainerService(_ input: CreateContainerServiceRequest, logger: Logger = .current) async throws -> CreateContainerServiceResult {
         try await self.client.execute(
             operation: "CreateContainerService", 
             path: "/ls/api/2016-11-28/container-services", 
@@ -591,7 +591,7 @@ public struct Lightsail: AWSService {
         scale: Int,
         serviceName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContainerServiceResult {
         let input = CreateContainerServiceRequest(
             deployment: deployment, 
@@ -608,7 +608,7 @@ public struct Lightsail: AWSService {
     /// Creates a deployment for your Amazon Lightsail container service. A deployment specifies the containers that will be launched on the container service and their settings, such as the ports to open, the environment variables to apply, and the launch command to run. It also specifies the container that will serve as the public endpoint of the deployment and its settings, such as the HTTP or HTTPS port to use, and the health check configuration. You can deploy containers to your container service using container images from a public registry such as Amazon ECR Public, or from your local machine. For more information, see Creating container images for your Amazon Lightsail container services in the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createContainerServiceDeployment(_ input: CreateContainerServiceDeploymentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContainerServiceDeploymentResult {
+    public func createContainerServiceDeployment(_ input: CreateContainerServiceDeploymentRequest, logger: Logger = .current) async throws -> CreateContainerServiceDeploymentResult {
         try await self.client.execute(
             operation: "CreateContainerServiceDeployment", 
             path: "/ls/api/2016-11-28/container-services/{serviceName}/deployments", 
@@ -630,7 +630,7 @@ public struct Lightsail: AWSService {
         containers: [String: Container]? = nil,
         publicEndpoint: EndpointRequest? = nil,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContainerServiceDeploymentResult {
         let input = CreateContainerServiceDeploymentRequest(
             containers: containers, 
@@ -643,7 +643,7 @@ public struct Lightsail: AWSService {
     /// Creates a temporary set of log in credentials that you can use to log in to the Docker process on your local machine. After you're logged in, you can use the native Docker commands to push your local container images to the container image registry of your Amazon Lightsail account so that you can use them with your Lightsail container service. The log in credentials expire 12 hours after they are created, at which point you will need to create a new set of log in credentials.  You can only push container images to the container service registry of your Lightsail account. You cannot pull container images or perform any other container image management actions on the container service registry.  After you push your container images to the container image registry of your Lightsail account, use the RegisterContainerImage action to register the pushed images to a specific Lightsail container service.  This action is not required if you install and use the Lightsail Control (lightsailctl) plugin to push container images to your Lightsail container service. For more information, see Pushing and managing container images on your Amazon Lightsail container services in the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createContainerServiceRegistryLogin(logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContainerServiceRegistryLoginResult {
+    public func createContainerServiceRegistryLogin(logger: Logger = .current) async throws -> CreateContainerServiceRegistryLoginResult {
         try await self.client.execute(
             operation: "CreateContainerServiceRegistryLogin", 
             path: "/ls/api/2016-11-28/container-registry-login", 
@@ -656,7 +656,7 @@ public struct Lightsail: AWSService {
     /// Creates a block storage disk that can be attached to an Amazon Lightsail instance in the same Availability Zone (us-east-2a). The create disk operation supports tag-based access control via request tags. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createDisk(_ input: CreateDiskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDiskResult {
+    public func createDisk(_ input: CreateDiskRequest, logger: Logger = .current) async throws -> CreateDiskResult {
         try await self.client.execute(
             operation: "CreateDisk", 
             path: "/ls/api/2016-11-28/CreateDisk", 
@@ -682,7 +682,7 @@ public struct Lightsail: AWSService {
         diskName: String,
         sizeInGb: Int,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDiskResult {
         let input = CreateDiskRequest(
             addOns: addOns, 
@@ -697,7 +697,7 @@ public struct Lightsail: AWSService {
     /// Creates a block storage disk from a manual or automatic snapshot of a disk. The resulting disk can be attached to an Amazon Lightsail instance in the same Availability Zone (us-east-2a). The create disk from snapshot operation supports tag-based access control via request tags and resource tags applied to the resource identified by disk snapshot name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createDiskFromSnapshot(_ input: CreateDiskFromSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDiskFromSnapshotResult {
+    public func createDiskFromSnapshot(_ input: CreateDiskFromSnapshotRequest, logger: Logger = .current) async throws -> CreateDiskFromSnapshotResult {
         try await self.client.execute(
             operation: "CreateDiskFromSnapshot", 
             path: "/ls/api/2016-11-28/CreateDiskFromSnapshot", 
@@ -731,7 +731,7 @@ public struct Lightsail: AWSService {
         sourceDiskName: String? = nil,
         tags: [Tag]? = nil,
         useLatestRestorableAutoSnapshot: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDiskFromSnapshotResult {
         let input = CreateDiskFromSnapshotRequest(
             addOns: addOns, 
@@ -750,7 +750,7 @@ public struct Lightsail: AWSService {
     /// Creates a snapshot of a block storage disk. You can use snapshots for backups, to make copies of disks, and to save data before shutting down a Lightsail instance. You can take a snapshot of an attached disk that is in use; however, snapshots only capture data that has been written to your disk at the time the snapshot command is issued. This may exclude any data that has been cached by any applications or the operating system. If you can pause any file systems on the disk long enough to take a snapshot, your snapshot should be complete. Nevertheless, if you cannot pause all file writes to the disk, you should unmount the disk from within the Lightsail instance, issue the create disk snapshot command, and then remount the disk to ensure a consistent and complete snapshot. You may remount and use your disk while the snapshot status is pending. You can also use this operation to create a snapshot of an instance's system volume. You might want to do this, for example, to recover data from the system volume of a botched instance or to create a backup of the system volume like you would for a block storage disk. To create a snapshot of a system volume, just define the instance name parameter when issuing the snapshot command, and a snapshot of the defined instance's system volume will be created. After the snapshot is available, you can create a block storage disk from the snapshot and attach it to a running instance to access the data on the disk. The create disk snapshot operation supports tag-based access control via request tags. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createDiskSnapshot(_ input: CreateDiskSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDiskSnapshotResult {
+    public func createDiskSnapshot(_ input: CreateDiskSnapshotRequest, logger: Logger = .current) async throws -> CreateDiskSnapshotResult {
         try await self.client.execute(
             operation: "CreateDiskSnapshot", 
             path: "/ls/api/2016-11-28/CreateDiskSnapshot", 
@@ -774,7 +774,7 @@ public struct Lightsail: AWSService {
         diskSnapshotName: String,
         instanceName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDiskSnapshotResult {
         let input = CreateDiskSnapshotRequest(
             diskName: diskName, 
@@ -788,7 +788,7 @@ public struct Lightsail: AWSService {
     /// Creates an Amazon Lightsail content delivery network (CDN) distribution. A distribution is a globally distributed network of caching servers that improve the performance of your website or web application hosted on a Lightsail instance. For more information, see Content delivery networks in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func createDistribution(_ input: CreateDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDistributionResult {
+    public func createDistribution(_ input: CreateDistributionRequest, logger: Logger = .current) async throws -> CreateDistributionResult {
         try await self.client.execute(
             operation: "CreateDistribution", 
             path: "/ls/api/2016-11-28/CreateDistribution", 
@@ -830,7 +830,7 @@ public struct Lightsail: AWSService {
         origin: InputOrigin,
         tags: [Tag]? = nil,
         viewerMinimumTlsProtocolVersion: ViewerMinimumTlsProtocolVersionEnum? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDistributionResult {
         let input = CreateDistributionRequest(
             bundleId: bundleId, 
@@ -853,7 +853,7 @@ public struct Lightsail: AWSService {
     /// Creates a domain resource for the specified domain (example.com). The create domain operation supports tag-based access control via request tags. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createDomain(_ input: CreateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainResult {
+    public func createDomain(_ input: CreateDomainRequest, logger: Logger = .current) async throws -> CreateDomainResult {
         try await self.client.execute(
             operation: "CreateDomain", 
             path: "/ls/api/2016-11-28/CreateDomain", 
@@ -873,7 +873,7 @@ public struct Lightsail: AWSService {
     public func createDomain(
         domainName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainResult {
         let input = CreateDomainRequest(
             domainName: domainName, 
@@ -885,7 +885,7 @@ public struct Lightsail: AWSService {
     /// Creates one of the following domain name system (DNS) records in a domain DNS zone: Address (A), canonical name (CNAME), mail exchanger (MX), name server (NS), start of authority (SOA), service locator (SRV), or text (TXT). The create domain entry operation supports tag-based access control via resource tags applied to the resource identified by domain name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createDomainEntry(_ input: CreateDomainEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainEntryResult {
+    public func createDomainEntry(_ input: CreateDomainEntryRequest, logger: Logger = .current) async throws -> CreateDomainEntryResult {
         try await self.client.execute(
             operation: "CreateDomainEntry", 
             path: "/ls/api/2016-11-28/CreateDomainEntry", 
@@ -905,7 +905,7 @@ public struct Lightsail: AWSService {
     public func createDomainEntry(
         domainEntry: DomainEntry,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDomainEntryResult {
         let input = CreateDomainEntryRequest(
             domainEntry: domainEntry, 
@@ -917,7 +917,7 @@ public struct Lightsail: AWSService {
     /// Creates two URLs that are used to access a virtual computer’s graphical user interface (GUI) session. The primary URL initiates a web-based Amazon DCV session to the virtual computer's application. The secondary URL initiates a web-based Amazon DCV session to the virtual computer's operating session.  Use StartGUISession to open the session.
     @Sendable
     @inlinable
-    public func createGUISessionAccessDetails(_ input: CreateGUISessionAccessDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGUISessionAccessDetailsResult {
+    public func createGUISessionAccessDetails(_ input: CreateGUISessionAccessDetailsRequest, logger: Logger = .current) async throws -> CreateGUISessionAccessDetailsResult {
         try await self.client.execute(
             operation: "CreateGUISessionAccessDetails", 
             path: "/ls/api/2016-11-28/create-gui-session-access-details", 
@@ -935,7 +935,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func createGUISessionAccessDetails(
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGUISessionAccessDetailsResult {
         let input = CreateGUISessionAccessDetailsRequest(
             resourceName: resourceName
@@ -946,7 +946,7 @@ public struct Lightsail: AWSService {
     /// Creates a snapshot of a specific virtual private server, or instance. You can use a snapshot to create a new instance that is based on that snapshot. The create instance snapshot operation supports tag-based access control via request tags. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createInstanceSnapshot(_ input: CreateInstanceSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstanceSnapshotResult {
+    public func createInstanceSnapshot(_ input: CreateInstanceSnapshotRequest, logger: Logger = .current) async throws -> CreateInstanceSnapshotResult {
         try await self.client.execute(
             operation: "CreateInstanceSnapshot", 
             path: "/ls/api/2016-11-28/CreateInstanceSnapshot", 
@@ -968,7 +968,7 @@ public struct Lightsail: AWSService {
         instanceName: String,
         instanceSnapshotName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstanceSnapshotResult {
         let input = CreateInstanceSnapshotRequest(
             instanceName: instanceName, 
@@ -981,7 +981,7 @@ public struct Lightsail: AWSService {
     /// Creates one or more Amazon Lightsail instances. The create instances operation supports tag-based access control via request tags. For more information, see the Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createInstances(_ input: CreateInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstancesResult {
+    public func createInstances(_ input: CreateInstancesRequest, logger: Logger = .current) async throws -> CreateInstancesResult {
         try await self.client.execute(
             operation: "CreateInstances", 
             path: "/ls/api/2016-11-28/CreateInstances", 
@@ -1015,7 +1015,7 @@ public struct Lightsail: AWSService {
         keyPairName: String? = nil,
         tags: [Tag]? = nil,
         userData: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstancesResult {
         let input = CreateInstancesRequest(
             addOns: addOns, 
@@ -1034,7 +1034,7 @@ public struct Lightsail: AWSService {
     /// Creates one or more new instances from a manual or automatic snapshot of an instance. The create instances from snapshot operation supports tag-based access control via request tags and resource tags applied to the resource identified by instance snapshot name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createInstancesFromSnapshot(_ input: CreateInstancesFromSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInstancesFromSnapshotResult {
+    public func createInstancesFromSnapshot(_ input: CreateInstancesFromSnapshotRequest, logger: Logger = .current) async throws -> CreateInstancesFromSnapshotResult {
         try await self.client.execute(
             operation: "CreateInstancesFromSnapshot", 
             path: "/ls/api/2016-11-28/CreateInstancesFromSnapshot", 
@@ -1076,7 +1076,7 @@ public struct Lightsail: AWSService {
         tags: [Tag]? = nil,
         useLatestRestorableAutoSnapshot: Bool? = nil,
         userData: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInstancesFromSnapshotResult {
         let input = CreateInstancesFromSnapshotRequest(
             addOns: addOns, 
@@ -1099,7 +1099,7 @@ public struct Lightsail: AWSService {
     /// Creates a custom SSH key pair that you can use with an Amazon Lightsail instance.  Use the DownloadDefaultKeyPair action to create a Lightsail default key pair in an Amazon Web Services Region where a default key pair does not currently exist.  The create key pair operation supports tag-based access control via request tags. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createKeyPair(_ input: CreateKeyPairRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKeyPairResult {
+    public func createKeyPair(_ input: CreateKeyPairRequest, logger: Logger = .current) async throws -> CreateKeyPairResult {
         try await self.client.execute(
             operation: "CreateKeyPair", 
             path: "/ls/api/2016-11-28/CreateKeyPair", 
@@ -1119,7 +1119,7 @@ public struct Lightsail: AWSService {
     public func createKeyPair(
         keyPairName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKeyPairResult {
         let input = CreateKeyPairRequest(
             keyPairName: keyPairName, 
@@ -1131,7 +1131,7 @@ public struct Lightsail: AWSService {
     /// Creates a Lightsail load balancer. To learn more about deciding whether to load balance your application, see Configure your Lightsail instances for load balancing. You can create up to 10 load balancers per AWS Region in your account. When you create a load balancer, you can specify a unique name and port settings. To change additional load balancer settings, use the UpdateLoadBalancerAttribute operation. The create load balancer operation supports tag-based access control via request tags. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createLoadBalancer(_ input: CreateLoadBalancerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLoadBalancerResult {
+    public func createLoadBalancer(_ input: CreateLoadBalancerRequest, logger: Logger = .current) async throws -> CreateLoadBalancerResult {
         try await self.client.execute(
             operation: "CreateLoadBalancer", 
             path: "/ls/api/2016-11-28/CreateLoadBalancer", 
@@ -1165,7 +1165,7 @@ public struct Lightsail: AWSService {
         loadBalancerName: String,
         tags: [Tag]? = nil,
         tlsPolicyName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLoadBalancerResult {
         let input = CreateLoadBalancerRequest(
             certificateAlternativeNames: certificateAlternativeNames, 
@@ -1184,7 +1184,7 @@ public struct Lightsail: AWSService {
     /// Creates an SSL/TLS certificate for an Amazon Lightsail load balancer. TLS is just an updated, more secure version of Secure Socket Layer (SSL). The CreateLoadBalancerTlsCertificate operation supports tag-based access control via resource tags applied to the resource identified by load balancer name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createLoadBalancerTlsCertificate(_ input: CreateLoadBalancerTlsCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLoadBalancerTlsCertificateResult {
+    public func createLoadBalancerTlsCertificate(_ input: CreateLoadBalancerTlsCertificateRequest, logger: Logger = .current) async throws -> CreateLoadBalancerTlsCertificateResult {
         try await self.client.execute(
             operation: "CreateLoadBalancerTlsCertificate", 
             path: "/ls/api/2016-11-28/CreateLoadBalancerTlsCertificate", 
@@ -1210,7 +1210,7 @@ public struct Lightsail: AWSService {
         certificateName: String,
         loadBalancerName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLoadBalancerTlsCertificateResult {
         let input = CreateLoadBalancerTlsCertificateRequest(
             certificateAlternativeNames: certificateAlternativeNames, 
@@ -1225,7 +1225,7 @@ public struct Lightsail: AWSService {
     /// Creates a new database in Amazon Lightsail. The create relational database operation supports tag-based access control via request tags. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createRelationalDatabase(_ input: CreateRelationalDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRelationalDatabaseResult {
+    public func createRelationalDatabase(_ input: CreateRelationalDatabaseRequest, logger: Logger = .current) async throws -> CreateRelationalDatabaseResult {
         try await self.client.execute(
             operation: "CreateRelationalDatabase", 
             path: "/ls/api/2016-11-28/CreateRelationalDatabase", 
@@ -1263,7 +1263,7 @@ public struct Lightsail: AWSService {
         relationalDatabaseBundleId: String,
         relationalDatabaseName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRelationalDatabaseResult {
         let input = CreateRelationalDatabaseRequest(
             availabilityZone: availabilityZone, 
@@ -1284,7 +1284,7 @@ public struct Lightsail: AWSService {
     /// Creates a new database from an existing database snapshot in Amazon Lightsail. You can create a new database from a snapshot in if something goes wrong with your original database, or to change it to a different plan, such as a high availability or standard plan. The create relational database from snapshot operation supports tag-based access control via request tags and resource tags applied to the resource identified by relationalDatabaseSnapshotName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createRelationalDatabaseFromSnapshot(_ input: CreateRelationalDatabaseFromSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRelationalDatabaseFromSnapshotResult {
+    public func createRelationalDatabaseFromSnapshot(_ input: CreateRelationalDatabaseFromSnapshotRequest, logger: Logger = .current) async throws -> CreateRelationalDatabaseFromSnapshotResult {
         try await self.client.execute(
             operation: "CreateRelationalDatabaseFromSnapshot", 
             path: "/ls/api/2016-11-28/CreateRelationalDatabaseFromSnapshot", 
@@ -1318,7 +1318,7 @@ public struct Lightsail: AWSService {
         sourceRelationalDatabaseName: String? = nil,
         tags: [Tag]? = nil,
         useLatestRestorableTime: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRelationalDatabaseFromSnapshotResult {
         let input = CreateRelationalDatabaseFromSnapshotRequest(
             availabilityZone: availabilityZone, 
@@ -1337,7 +1337,7 @@ public struct Lightsail: AWSService {
     /// Creates a snapshot of your database in Amazon Lightsail. You can use snapshots for backups, to make copies of a database, and to save data before deleting a database. The create relational database snapshot operation supports tag-based access control via request tags. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func createRelationalDatabaseSnapshot(_ input: CreateRelationalDatabaseSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRelationalDatabaseSnapshotResult {
+    public func createRelationalDatabaseSnapshot(_ input: CreateRelationalDatabaseSnapshotRequest, logger: Logger = .current) async throws -> CreateRelationalDatabaseSnapshotResult {
         try await self.client.execute(
             operation: "CreateRelationalDatabaseSnapshot", 
             path: "/ls/api/2016-11-28/CreateRelationalDatabaseSnapshot", 
@@ -1359,7 +1359,7 @@ public struct Lightsail: AWSService {
         relationalDatabaseName: String,
         relationalDatabaseSnapshotName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRelationalDatabaseSnapshotResult {
         let input = CreateRelationalDatabaseSnapshotRequest(
             relationalDatabaseName: relationalDatabaseName, 
@@ -1372,7 +1372,7 @@ public struct Lightsail: AWSService {
     /// Deletes an alarm. An alarm is used to monitor a single metric for one of your resources. When a metric condition is met, the alarm can notify you by email, SMS text message, and a banner displayed on the Amazon Lightsail console. For more information, see Alarms in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func deleteAlarm(_ input: DeleteAlarmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAlarmResult {
+    public func deleteAlarm(_ input: DeleteAlarmRequest, logger: Logger = .current) async throws -> DeleteAlarmResult {
         try await self.client.execute(
             operation: "DeleteAlarm", 
             path: "/ls/api/2016-11-28/DeleteAlarm/{alarmName}", 
@@ -1390,7 +1390,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteAlarm(
         alarmName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAlarmResult {
         let input = DeleteAlarmRequest(
             alarmName: alarmName
@@ -1401,7 +1401,7 @@ public struct Lightsail: AWSService {
     /// Deletes an automatic snapshot of an instance or disk. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteAutoSnapshot(_ input: DeleteAutoSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAutoSnapshotResult {
+    public func deleteAutoSnapshot(_ input: DeleteAutoSnapshotRequest, logger: Logger = .current) async throws -> DeleteAutoSnapshotResult {
         try await self.client.execute(
             operation: "DeleteAutoSnapshot", 
             path: "/ls/api/2016-11-28/DeleteAutoSnapshot", 
@@ -1421,7 +1421,7 @@ public struct Lightsail: AWSService {
     public func deleteAutoSnapshot(
         date: String,
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAutoSnapshotResult {
         let input = DeleteAutoSnapshotRequest(
             date: date, 
@@ -1433,7 +1433,7 @@ public struct Lightsail: AWSService {
     /// Deletes a Amazon Lightsail bucket.  When you delete your bucket, the bucket name is released and can be reused for a new bucket in your account or another Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteBucket(_ input: DeleteBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBucketResult {
+    public func deleteBucket(_ input: DeleteBucketRequest, logger: Logger = .current) async throws -> DeleteBucketResult {
         try await self.client.execute(
             operation: "DeleteBucket", 
             path: "/ls/api/2016-11-28/DeleteBucket", 
@@ -1453,7 +1453,7 @@ public struct Lightsail: AWSService {
     public func deleteBucket(
         bucketName: String,
         forceDelete: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBucketResult {
         let input = DeleteBucketRequest(
             bucketName: bucketName, 
@@ -1465,7 +1465,7 @@ public struct Lightsail: AWSService {
     /// Deletes an access key for the specified Amazon Lightsail bucket. We recommend that you delete an access key if the secret access key is compromised. For more information about access keys, see Creating access keys for a bucket in Amazon Lightsail in the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteBucketAccessKey(_ input: DeleteBucketAccessKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBucketAccessKeyResult {
+    public func deleteBucketAccessKey(_ input: DeleteBucketAccessKeyRequest, logger: Logger = .current) async throws -> DeleteBucketAccessKeyResult {
         try await self.client.execute(
             operation: "DeleteBucketAccessKey", 
             path: "/ls/api/2016-11-28/DeleteBucketAccessKey", 
@@ -1485,7 +1485,7 @@ public struct Lightsail: AWSService {
     public func deleteBucketAccessKey(
         accessKeyId: String,
         bucketName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBucketAccessKeyResult {
         let input = DeleteBucketAccessKeyRequest(
             accessKeyId: accessKeyId, 
@@ -1497,7 +1497,7 @@ public struct Lightsail: AWSService {
     /// Deletes an SSL/TLS certificate for your Amazon Lightsail content delivery network (CDN) distribution. Certificates that are currently attached to a distribution cannot be deleted. Use the DetachCertificateFromDistribution action to detach a certificate from a distribution.
     @Sendable
     @inlinable
-    public func deleteCertificate(_ input: DeleteCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCertificateResult {
+    public func deleteCertificate(_ input: DeleteCertificateRequest, logger: Logger = .current) async throws -> DeleteCertificateResult {
         try await self.client.execute(
             operation: "DeleteCertificate", 
             path: "/ls/api/2016-11-28/DeleteCertificate", 
@@ -1515,7 +1515,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteCertificate(
         certificateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCertificateResult {
         let input = DeleteCertificateRequest(
             certificateName: certificateName
@@ -1526,7 +1526,7 @@ public struct Lightsail: AWSService {
     /// Deletes a contact method. A contact method is used to send you notifications about your Amazon Lightsail resources. You can add one email address and one mobile phone number contact method in each Amazon Web Services Region. However, SMS text messaging is not supported in some Amazon Web Services Regions, and SMS text messages cannot be sent to some countries/regions. For more information, see Notifications in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func deleteContactMethod(_ input: DeleteContactMethodRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactMethodResult {
+    public func deleteContactMethod(_ input: DeleteContactMethodRequest, logger: Logger = .current) async throws -> DeleteContactMethodResult {
         try await self.client.execute(
             operation: "DeleteContactMethod", 
             path: "/ls/api/2016-11-28/DeleteContactMethod", 
@@ -1544,7 +1544,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteContactMethod(
         protocol: ContactProtocol,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactMethodResult {
         let input = DeleteContactMethodRequest(
             protocol: `protocol`
@@ -1555,7 +1555,7 @@ public struct Lightsail: AWSService {
     /// Deletes a container image that is registered to your Amazon Lightsail container service.
     @Sendable
     @inlinable
-    public func deleteContainerImage(_ input: DeleteContainerImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContainerImageResult {
+    public func deleteContainerImage(_ input: DeleteContainerImageRequest, logger: Logger = .current) async throws -> DeleteContainerImageResult {
         try await self.client.execute(
             operation: "DeleteContainerImage", 
             path: "/ls/api/2016-11-28/container-services/{serviceName}/images/{image}", 
@@ -1575,7 +1575,7 @@ public struct Lightsail: AWSService {
     public func deleteContainerImage(
         image: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContainerImageResult {
         let input = DeleteContainerImageRequest(
             image: image, 
@@ -1587,7 +1587,7 @@ public struct Lightsail: AWSService {
     /// Deletes your Amazon Lightsail container service.
     @Sendable
     @inlinable
-    public func deleteContainerService(_ input: DeleteContainerServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContainerServiceResult {
+    public func deleteContainerService(_ input: DeleteContainerServiceRequest, logger: Logger = .current) async throws -> DeleteContainerServiceResult {
         try await self.client.execute(
             operation: "DeleteContainerService", 
             path: "/ls/api/2016-11-28/container-services/{serviceName}", 
@@ -1605,7 +1605,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteContainerService(
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContainerServiceResult {
         let input = DeleteContainerServiceRequest(
             serviceName: serviceName
@@ -1616,7 +1616,7 @@ public struct Lightsail: AWSService {
     /// Deletes the specified block storage disk. The disk must be in the available state (not attached to a Lightsail instance).  The disk may remain in the deleting state for several minutes.  The delete disk operation supports tag-based access control via resource tags applied to the resource identified by disk name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteDisk(_ input: DeleteDiskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDiskResult {
+    public func deleteDisk(_ input: DeleteDiskRequest, logger: Logger = .current) async throws -> DeleteDiskResult {
         try await self.client.execute(
             operation: "DeleteDisk", 
             path: "/ls/api/2016-11-28/DeleteDisk", 
@@ -1636,7 +1636,7 @@ public struct Lightsail: AWSService {
     public func deleteDisk(
         diskName: String,
         forceDeleteAddOns: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDiskResult {
         let input = DeleteDiskRequest(
             diskName: diskName, 
@@ -1648,7 +1648,7 @@ public struct Lightsail: AWSService {
     /// Deletes the specified disk snapshot. When you make periodic snapshots of a disk, the snapshots are incremental, and only the blocks on the device that have changed since your last snapshot are saved in the new snapshot. When you delete a snapshot, only the data not needed for any other snapshot is removed. So regardless of which prior snapshots have been deleted, all active snapshots will have access to all the information needed to restore the disk. The delete disk snapshot operation supports tag-based access control via resource tags applied to the resource identified by disk snapshot name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteDiskSnapshot(_ input: DeleteDiskSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDiskSnapshotResult {
+    public func deleteDiskSnapshot(_ input: DeleteDiskSnapshotRequest, logger: Logger = .current) async throws -> DeleteDiskSnapshotResult {
         try await self.client.execute(
             operation: "DeleteDiskSnapshot", 
             path: "/ls/api/2016-11-28/DeleteDiskSnapshot", 
@@ -1666,7 +1666,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteDiskSnapshot(
         diskSnapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDiskSnapshotResult {
         let input = DeleteDiskSnapshotRequest(
             diskSnapshotName: diskSnapshotName
@@ -1677,7 +1677,7 @@ public struct Lightsail: AWSService {
     /// Deletes your Amazon Lightsail content delivery network (CDN) distribution.
     @Sendable
     @inlinable
-    public func deleteDistribution(_ input: DeleteDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDistributionResult {
+    public func deleteDistribution(_ input: DeleteDistributionRequest, logger: Logger = .current) async throws -> DeleteDistributionResult {
         try await self.client.execute(
             operation: "DeleteDistribution", 
             path: "/ls/api/2016-11-28/DeleteDistribution", 
@@ -1695,7 +1695,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteDistribution(
         distributionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDistributionResult {
         let input = DeleteDistributionRequest(
             distributionName: distributionName
@@ -1706,7 +1706,7 @@ public struct Lightsail: AWSService {
     /// Deletes the specified domain recordset and all of its domain records. The delete domain operation supports tag-based access control via resource tags applied to the resource identified by domain name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainResult {
+    public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = .current) async throws -> DeleteDomainResult {
         try await self.client.execute(
             operation: "DeleteDomain", 
             path: "/ls/api/2016-11-28/DeleteDomain", 
@@ -1724,7 +1724,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainResult {
         let input = DeleteDomainRequest(
             domainName: domainName
@@ -1735,7 +1735,7 @@ public struct Lightsail: AWSService {
     /// Deletes a specific domain entry. The delete domain entry operation supports tag-based access control via resource tags applied to the resource identified by domain name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteDomainEntry(_ input: DeleteDomainEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainEntryResult {
+    public func deleteDomainEntry(_ input: DeleteDomainEntryRequest, logger: Logger = .current) async throws -> DeleteDomainEntryResult {
         try await self.client.execute(
             operation: "DeleteDomainEntry", 
             path: "/ls/api/2016-11-28/DeleteDomainEntry", 
@@ -1755,7 +1755,7 @@ public struct Lightsail: AWSService {
     public func deleteDomainEntry(
         domainEntry: DomainEntry,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDomainEntryResult {
         let input = DeleteDomainEntryRequest(
             domainEntry: domainEntry, 
@@ -1767,7 +1767,7 @@ public struct Lightsail: AWSService {
     /// Deletes an Amazon Lightsail instance. The delete instance operation supports tag-based access control via resource tags applied to the resource identified by instance name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteInstance(_ input: DeleteInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInstanceResult {
+    public func deleteInstance(_ input: DeleteInstanceRequest, logger: Logger = .current) async throws -> DeleteInstanceResult {
         try await self.client.execute(
             operation: "DeleteInstance", 
             path: "/ls/api/2016-11-28/DeleteInstance", 
@@ -1787,7 +1787,7 @@ public struct Lightsail: AWSService {
     public func deleteInstance(
         forceDeleteAddOns: Bool? = nil,
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInstanceResult {
         let input = DeleteInstanceRequest(
             forceDeleteAddOns: forceDeleteAddOns, 
@@ -1799,7 +1799,7 @@ public struct Lightsail: AWSService {
     /// Deletes a specific snapshot of a virtual private server (or instance). The delete instance snapshot operation supports tag-based access control via resource tags applied to the resource identified by instance snapshot name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteInstanceSnapshot(_ input: DeleteInstanceSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInstanceSnapshotResult {
+    public func deleteInstanceSnapshot(_ input: DeleteInstanceSnapshotRequest, logger: Logger = .current) async throws -> DeleteInstanceSnapshotResult {
         try await self.client.execute(
             operation: "DeleteInstanceSnapshot", 
             path: "/ls/api/2016-11-28/DeleteInstanceSnapshot", 
@@ -1817,7 +1817,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteInstanceSnapshot(
         instanceSnapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInstanceSnapshotResult {
         let input = DeleteInstanceSnapshotRequest(
             instanceSnapshotName: instanceSnapshotName
@@ -1828,7 +1828,7 @@ public struct Lightsail: AWSService {
     /// Deletes the specified key pair by removing the public key from Amazon Lightsail. You can delete key pairs that were created using the ImportKeyPair and CreateKeyPair actions, as well as the Lightsail default key pair. A new default key pair will not be created unless you launch an instance without specifying a custom key pair, or you call the DownloadDefaultKeyPair API.  The delete key pair operation supports tag-based access control via resource tags applied to the resource identified by key pair name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteKeyPair(_ input: DeleteKeyPairRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKeyPairResult {
+    public func deleteKeyPair(_ input: DeleteKeyPairRequest, logger: Logger = .current) async throws -> DeleteKeyPairResult {
         try await self.client.execute(
             operation: "DeleteKeyPair", 
             path: "/ls/api/2016-11-28/DeleteKeyPair", 
@@ -1848,7 +1848,7 @@ public struct Lightsail: AWSService {
     public func deleteKeyPair(
         expectedFingerprint: String? = nil,
         keyPairName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKeyPairResult {
         let input = DeleteKeyPairRequest(
             expectedFingerprint: expectedFingerprint, 
@@ -1860,7 +1860,7 @@ public struct Lightsail: AWSService {
     /// Deletes the known host key or certificate used by the Amazon Lightsail browser-based SSH or RDP clients to authenticate an instance. This operation enables the Lightsail browser-based SSH or RDP clients to connect to the instance after a host key mismatch.  Perform this operation only if you were expecting the host key or certificate mismatch or if you are familiar with the new host key or certificate on the instance. For more information, see Troubleshooting connection issues when using the Amazon Lightsail browser-based SSH or RDP client.
     @Sendable
     @inlinable
-    public func deleteKnownHostKeys(_ input: DeleteKnownHostKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKnownHostKeysResult {
+    public func deleteKnownHostKeys(_ input: DeleteKnownHostKeysRequest, logger: Logger = .current) async throws -> DeleteKnownHostKeysResult {
         try await self.client.execute(
             operation: "DeleteKnownHostKeys", 
             path: "/ls/api/2016-11-28/DeleteKnownHostKeys", 
@@ -1878,7 +1878,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteKnownHostKeys(
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKnownHostKeysResult {
         let input = DeleteKnownHostKeysRequest(
             instanceName: instanceName
@@ -1889,7 +1889,7 @@ public struct Lightsail: AWSService {
     /// Deletes a Lightsail load balancer and all its associated SSL/TLS certificates. Once the load balancer is deleted, you will need to create a new load balancer, create a new certificate, and verify domain ownership again. The delete load balancer operation supports tag-based access control via resource tags applied to the resource identified by load balancer name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteLoadBalancer(_ input: DeleteLoadBalancerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLoadBalancerResult {
+    public func deleteLoadBalancer(_ input: DeleteLoadBalancerRequest, logger: Logger = .current) async throws -> DeleteLoadBalancerResult {
         try await self.client.execute(
             operation: "DeleteLoadBalancer", 
             path: "/ls/api/2016-11-28/DeleteLoadBalancer", 
@@ -1907,7 +1907,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteLoadBalancer(
         loadBalancerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLoadBalancerResult {
         let input = DeleteLoadBalancerRequest(
             loadBalancerName: loadBalancerName
@@ -1918,7 +1918,7 @@ public struct Lightsail: AWSService {
     /// Deletes an SSL/TLS certificate associated with a Lightsail load balancer. The DeleteLoadBalancerTlsCertificate operation supports tag-based access control via resource tags applied to the resource identified by load balancer name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteLoadBalancerTlsCertificate(_ input: DeleteLoadBalancerTlsCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLoadBalancerTlsCertificateResult {
+    public func deleteLoadBalancerTlsCertificate(_ input: DeleteLoadBalancerTlsCertificateRequest, logger: Logger = .current) async throws -> DeleteLoadBalancerTlsCertificateResult {
         try await self.client.execute(
             operation: "DeleteLoadBalancerTlsCertificate", 
             path: "/ls/api/2016-11-28/DeleteLoadBalancerTlsCertificate", 
@@ -1940,7 +1940,7 @@ public struct Lightsail: AWSService {
         certificateName: String,
         force: Bool? = nil,
         loadBalancerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLoadBalancerTlsCertificateResult {
         let input = DeleteLoadBalancerTlsCertificateRequest(
             certificateName: certificateName, 
@@ -1953,7 +1953,7 @@ public struct Lightsail: AWSService {
     /// Deletes a database in Amazon Lightsail. The delete relational database operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteRelationalDatabase(_ input: DeleteRelationalDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRelationalDatabaseResult {
+    public func deleteRelationalDatabase(_ input: DeleteRelationalDatabaseRequest, logger: Logger = .current) async throws -> DeleteRelationalDatabaseResult {
         try await self.client.execute(
             operation: "DeleteRelationalDatabase", 
             path: "/ls/api/2016-11-28/DeleteRelationalDatabase", 
@@ -1975,7 +1975,7 @@ public struct Lightsail: AWSService {
         finalRelationalDatabaseSnapshotName: String? = nil,
         relationalDatabaseName: String,
         skipFinalSnapshot: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRelationalDatabaseResult {
         let input = DeleteRelationalDatabaseRequest(
             finalRelationalDatabaseSnapshotName: finalRelationalDatabaseSnapshotName, 
@@ -1988,7 +1988,7 @@ public struct Lightsail: AWSService {
     /// Deletes a database snapshot in Amazon Lightsail. The delete relational database snapshot operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func deleteRelationalDatabaseSnapshot(_ input: DeleteRelationalDatabaseSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRelationalDatabaseSnapshotResult {
+    public func deleteRelationalDatabaseSnapshot(_ input: DeleteRelationalDatabaseSnapshotRequest, logger: Logger = .current) async throws -> DeleteRelationalDatabaseSnapshotResult {
         try await self.client.execute(
             operation: "DeleteRelationalDatabaseSnapshot", 
             path: "/ls/api/2016-11-28/DeleteRelationalDatabaseSnapshot", 
@@ -2006,7 +2006,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func deleteRelationalDatabaseSnapshot(
         relationalDatabaseSnapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRelationalDatabaseSnapshotResult {
         let input = DeleteRelationalDatabaseSnapshotRequest(
             relationalDatabaseSnapshotName: relationalDatabaseSnapshotName
@@ -2017,7 +2017,7 @@ public struct Lightsail: AWSService {
     /// Detaches an SSL/TLS certificate from your Amazon Lightsail content delivery network (CDN) distribution. After the certificate is detached, your distribution stops accepting traffic for all of the domains that are associated with the certificate.
     @Sendable
     @inlinable
-    public func detachCertificateFromDistribution(_ input: DetachCertificateFromDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachCertificateFromDistributionResult {
+    public func detachCertificateFromDistribution(_ input: DetachCertificateFromDistributionRequest, logger: Logger = .current) async throws -> DetachCertificateFromDistributionResult {
         try await self.client.execute(
             operation: "DetachCertificateFromDistribution", 
             path: "/ls/api/2016-11-28/DetachCertificateFromDistribution", 
@@ -2035,7 +2035,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func detachCertificateFromDistribution(
         distributionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachCertificateFromDistributionResult {
         let input = DetachCertificateFromDistributionRequest(
             distributionName: distributionName
@@ -2046,7 +2046,7 @@ public struct Lightsail: AWSService {
     /// Detaches a stopped block storage disk from a Lightsail instance. Make sure to unmount any file systems on the device within your operating system before stopping the instance and detaching the disk. The detach disk operation supports tag-based access control via resource tags applied to the resource identified by disk name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func detachDisk(_ input: DetachDiskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachDiskResult {
+    public func detachDisk(_ input: DetachDiskRequest, logger: Logger = .current) async throws -> DetachDiskResult {
         try await self.client.execute(
             operation: "DetachDisk", 
             path: "/ls/api/2016-11-28/DetachDisk", 
@@ -2064,7 +2064,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func detachDisk(
         diskName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachDiskResult {
         let input = DetachDiskRequest(
             diskName: diskName
@@ -2075,7 +2075,7 @@ public struct Lightsail: AWSService {
     /// Detaches the specified instances from a Lightsail load balancer. This operation waits until the instances are no longer needed before they are detached from the load balancer. The detach instances from load balancer operation supports tag-based access control via resource tags applied to the resource identified by load balancer name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func detachInstancesFromLoadBalancer(_ input: DetachInstancesFromLoadBalancerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachInstancesFromLoadBalancerResult {
+    public func detachInstancesFromLoadBalancer(_ input: DetachInstancesFromLoadBalancerRequest, logger: Logger = .current) async throws -> DetachInstancesFromLoadBalancerResult {
         try await self.client.execute(
             operation: "DetachInstancesFromLoadBalancer", 
             path: "/ls/api/2016-11-28/DetachInstancesFromLoadBalancer", 
@@ -2095,7 +2095,7 @@ public struct Lightsail: AWSService {
     public func detachInstancesFromLoadBalancer(
         instanceNames: [String],
         loadBalancerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachInstancesFromLoadBalancerResult {
         let input = DetachInstancesFromLoadBalancerRequest(
             instanceNames: instanceNames, 
@@ -2107,7 +2107,7 @@ public struct Lightsail: AWSService {
     /// Detaches a static IP from the Amazon Lightsail instance to which it is attached.
     @Sendable
     @inlinable
-    public func detachStaticIp(_ input: DetachStaticIpRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetachStaticIpResult {
+    public func detachStaticIp(_ input: DetachStaticIpRequest, logger: Logger = .current) async throws -> DetachStaticIpResult {
         try await self.client.execute(
             operation: "DetachStaticIp", 
             path: "/ls/api/2016-11-28/DetachStaticIp", 
@@ -2125,7 +2125,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func detachStaticIp(
         staticIpName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetachStaticIpResult {
         let input = DetachStaticIpRequest(
             staticIpName: staticIpName
@@ -2136,7 +2136,7 @@ public struct Lightsail: AWSService {
     /// Disables an add-on for an Amazon Lightsail resource. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func disableAddOn(_ input: DisableAddOnRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableAddOnResult {
+    public func disableAddOn(_ input: DisableAddOnRequest, logger: Logger = .current) async throws -> DisableAddOnResult {
         try await self.client.execute(
             operation: "DisableAddOn", 
             path: "/ls/api/2016-11-28/DisableAddOn", 
@@ -2156,7 +2156,7 @@ public struct Lightsail: AWSService {
     public func disableAddOn(
         addOnType: AddOnType,
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableAddOnResult {
         let input = DisableAddOnRequest(
             addOnType: addOnType, 
@@ -2168,7 +2168,7 @@ public struct Lightsail: AWSService {
     /// Downloads the regional Amazon Lightsail default key pair. This action also creates a Lightsail default key pair if a default key pair does not currently exist in the Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func downloadDefaultKeyPair(logger: Logger = AWSClient.loggingDisabled) async throws -> DownloadDefaultKeyPairResult {
+    public func downloadDefaultKeyPair(logger: Logger = .current) async throws -> DownloadDefaultKeyPairResult {
         try await self.client.execute(
             operation: "DownloadDefaultKeyPair", 
             path: "/ls/api/2016-11-28/DownloadDefaultKeyPair", 
@@ -2181,7 +2181,7 @@ public struct Lightsail: AWSService {
     /// Enables or modifies an add-on for an Amazon Lightsail resource. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func enableAddOn(_ input: EnableAddOnRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableAddOnResult {
+    public func enableAddOn(_ input: EnableAddOnRequest, logger: Logger = .current) async throws -> EnableAddOnResult {
         try await self.client.execute(
             operation: "EnableAddOn", 
             path: "/ls/api/2016-11-28/EnableAddOn", 
@@ -2201,7 +2201,7 @@ public struct Lightsail: AWSService {
     public func enableAddOn(
         addOnRequest: AddOnRequest,
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableAddOnResult {
         let input = EnableAddOnRequest(
             addOnRequest: addOnRequest, 
@@ -2213,7 +2213,7 @@ public struct Lightsail: AWSService {
     /// Exports an Amazon Lightsail instance or block storage disk snapshot to Amazon Elastic Compute Cloud (Amazon EC2). This operation results in an export snapshot record that can be used with the create cloud formation stack operation to create new Amazon EC2 instances. Exported instance snapshots appear in Amazon EC2 as Amazon Machine Images (AMIs), and the instance system disk appears as an Amazon Elastic Block Store (Amazon EBS) volume. Exported disk snapshots appear in Amazon EC2 as Amazon EBS volumes. Snapshots are exported to the same Amazon Web Services Region in Amazon EC2 as the source Lightsail snapshot.  The export snapshot operation supports tag-based access control via resource tags applied to the resource identified by source snapshot name. For more information, see the Amazon Lightsail Developer Guide.  Use the get instance snapshots or get disk snapshots operations to get a list of snapshots that you can export to Amazon EC2.
     @Sendable
     @inlinable
-    public func exportSnapshot(_ input: ExportSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportSnapshotResult {
+    public func exportSnapshot(_ input: ExportSnapshotRequest, logger: Logger = .current) async throws -> ExportSnapshotResult {
         try await self.client.execute(
             operation: "ExportSnapshot", 
             path: "/ls/api/2016-11-28/ExportSnapshot", 
@@ -2231,7 +2231,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func exportSnapshot(
         sourceSnapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportSnapshotResult {
         let input = ExportSnapshotRequest(
             sourceSnapshotName: sourceSnapshotName
@@ -2242,7 +2242,7 @@ public struct Lightsail: AWSService {
     /// Returns the names of all active (not deleted) resources.
     @Sendable
     @inlinable
-    public func getActiveNames(_ input: GetActiveNamesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetActiveNamesResult {
+    public func getActiveNames(_ input: GetActiveNamesRequest, logger: Logger = .current) async throws -> GetActiveNamesResult {
         try await self.client.execute(
             operation: "GetActiveNames", 
             path: "/ls/api/2016-11-28/GetActiveNames", 
@@ -2260,7 +2260,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getActiveNames(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetActiveNamesResult {
         let input = GetActiveNamesRequest(
             pageToken: pageToken
@@ -2271,7 +2271,7 @@ public struct Lightsail: AWSService {
     /// Returns information about the configured alarms. Specify an alarm name in your request to return information about a specific alarm, or specify a monitored resource name to return information about all alarms for a specific resource. An alarm is used to monitor a single metric for one of your resources. When a metric condition is met, the alarm can notify you by email, SMS text message, and a banner displayed on the Amazon Lightsail console. For more information, see Alarms in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func getAlarms(_ input: GetAlarmsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAlarmsResult {
+    public func getAlarms(_ input: GetAlarmsRequest, logger: Logger = .current) async throws -> GetAlarmsResult {
         try await self.client.execute(
             operation: "GetAlarms", 
             path: "/ls/api/2016-11-28/GetAlarms", 
@@ -2293,7 +2293,7 @@ public struct Lightsail: AWSService {
         alarmName: String? = nil,
         monitoredResourceName: String? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAlarmsResult {
         let input = GetAlarmsRequest(
             alarmName: alarmName, 
@@ -2306,7 +2306,7 @@ public struct Lightsail: AWSService {
     /// Returns the available automatic snapshots for an instance or disk. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func getAutoSnapshots(_ input: GetAutoSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAutoSnapshotsResult {
+    public func getAutoSnapshots(_ input: GetAutoSnapshotsRequest, logger: Logger = .current) async throws -> GetAutoSnapshotsResult {
         try await self.client.execute(
             operation: "GetAutoSnapshots", 
             path: "/ls/api/2016-11-28/GetAutoSnapshots", 
@@ -2324,7 +2324,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getAutoSnapshots(
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAutoSnapshotsResult {
         let input = GetAutoSnapshotsRequest(
             resourceName: resourceName
@@ -2335,7 +2335,7 @@ public struct Lightsail: AWSService {
     /// Returns the list of available instance images, or blueprints. You can use a blueprint to create a new instance already running a specific operating system, as well as a preinstalled app or development stack. The software each instance is running depends on the blueprint image you choose.  Use active blueprints when creating new instances. Inactive blueprints are listed to support customers with existing instances and are not necessarily available to create new instances. Blueprints are marked inactive when they become outdated due to operating system updates or new application releases.
     @Sendable
     @inlinable
-    public func getBlueprints(_ input: GetBlueprintsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlueprintsResult {
+    public func getBlueprints(_ input: GetBlueprintsRequest, logger: Logger = .current) async throws -> GetBlueprintsResult {
         try await self.client.execute(
             operation: "GetBlueprints", 
             path: "/ls/api/2016-11-28/GetBlueprints", 
@@ -2357,7 +2357,7 @@ public struct Lightsail: AWSService {
         appCategory: AppCategory? = nil,
         includeInactive: Bool? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBlueprintsResult {
         let input = GetBlueprintsRequest(
             appCategory: appCategory, 
@@ -2370,7 +2370,7 @@ public struct Lightsail: AWSService {
     /// Returns the existing access key IDs for the specified Amazon Lightsail bucket.  This action does not return the secret access key value of an access key. You can get a secret access key only when you create it from the response of the CreateBucketAccessKey action. If you lose the secret access key, you must create a new access key.
     @Sendable
     @inlinable
-    public func getBucketAccessKeys(_ input: GetBucketAccessKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketAccessKeysResult {
+    public func getBucketAccessKeys(_ input: GetBucketAccessKeysRequest, logger: Logger = .current) async throws -> GetBucketAccessKeysResult {
         try await self.client.execute(
             operation: "GetBucketAccessKeys", 
             path: "/ls/api/2016-11-28/GetBucketAccessKeys", 
@@ -2388,7 +2388,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getBucketAccessKeys(
         bucketName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketAccessKeysResult {
         let input = GetBucketAccessKeysRequest(
             bucketName: bucketName
@@ -2399,7 +2399,7 @@ public struct Lightsail: AWSService {
     /// Returns the bundles that you can apply to a Amazon Lightsail bucket. The bucket bundle specifies the monthly cost, storage quota, and data transfer quota for a bucket. Use the UpdateBucketBundle action to update the bundle for a bucket.
     @Sendable
     @inlinable
-    public func getBucketBundles(_ input: GetBucketBundlesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketBundlesResult {
+    public func getBucketBundles(_ input: GetBucketBundlesRequest, logger: Logger = .current) async throws -> GetBucketBundlesResult {
         try await self.client.execute(
             operation: "GetBucketBundles", 
             path: "/ls/api/2016-11-28/GetBucketBundles", 
@@ -2417,7 +2417,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getBucketBundles(
         includeInactive: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketBundlesResult {
         let input = GetBucketBundlesRequest(
             includeInactive: includeInactive
@@ -2428,7 +2428,7 @@ public struct Lightsail: AWSService {
     /// Returns the data points of a specific metric for an Amazon Lightsail bucket. Metrics report the utilization of a bucket. View and collect metric data regularly to monitor the number of objects stored in a bucket (including object versions) and the storage space used by those objects.
     @Sendable
     @inlinable
-    public func getBucketMetricData(_ input: GetBucketMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketMetricDataResult {
+    public func getBucketMetricData(_ input: GetBucketMetricDataRequest, logger: Logger = .current) async throws -> GetBucketMetricDataResult {
         try await self.client.execute(
             operation: "GetBucketMetricData", 
             path: "/ls/api/2016-11-28/GetBucketMetricData", 
@@ -2458,7 +2458,7 @@ public struct Lightsail: AWSService {
         startTime: Date,
         statistics: [MetricStatistic],
         unit: MetricUnit,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketMetricDataResult {
         let input = GetBucketMetricDataRequest(
             bucketName: bucketName, 
@@ -2475,7 +2475,7 @@ public struct Lightsail: AWSService {
     /// Returns information about one or more Amazon Lightsail buckets. The information returned includes the synchronization status of the Amazon Simple Storage Service (Amazon S3) account-level block public access feature for your Lightsail buckets. For more information about buckets, see Buckets in Amazon Lightsail in the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func getBuckets(_ input: GetBucketsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBucketsResult {
+    public func getBuckets(_ input: GetBucketsRequest, logger: Logger = .current) async throws -> GetBucketsResult {
         try await self.client.execute(
             operation: "GetBuckets", 
             path: "/ls/api/2016-11-28/GetBuckets", 
@@ -2499,7 +2499,7 @@ public struct Lightsail: AWSService {
         includeConnectedResources: Bool? = nil,
         includeCors: Bool? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBucketsResult {
         let input = GetBucketsRequest(
             bucketName: bucketName, 
@@ -2513,7 +2513,7 @@ public struct Lightsail: AWSService {
     /// Returns the bundles that you can apply to an Amazon Lightsail instance when you create it. A bundle describes the specifications of an instance, such as the monthly cost, amount of memory, the number of vCPUs, amount of storage space, and monthly network data transfer quota.  Bundles are referred to as instance plans in the Lightsail console.
     @Sendable
     @inlinable
-    public func getBundles(_ input: GetBundlesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBundlesResult {
+    public func getBundles(_ input: GetBundlesRequest, logger: Logger = .current) async throws -> GetBundlesResult {
         try await self.client.execute(
             operation: "GetBundles", 
             path: "/ls/api/2016-11-28/GetBundles", 
@@ -2535,7 +2535,7 @@ public struct Lightsail: AWSService {
         appCategory: AppCategory? = nil,
         includeInactive: Bool? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBundlesResult {
         let input = GetBundlesRequest(
             appCategory: appCategory, 
@@ -2548,7 +2548,7 @@ public struct Lightsail: AWSService {
     /// Returns information about one or more Amazon Lightsail SSL/TLS certificates.  To get a summary of a certificate, omit includeCertificateDetails from your request. The response will include only the certificate Amazon Resource Name (ARN), certificate name, domain name, and tags.
     @Sendable
     @inlinable
-    public func getCertificates(_ input: GetCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCertificatesResult {
+    public func getCertificates(_ input: GetCertificatesRequest, logger: Logger = .current) async throws -> GetCertificatesResult {
         try await self.client.execute(
             operation: "GetCertificates", 
             path: "/ls/api/2016-11-28/GetCertificates", 
@@ -2572,7 +2572,7 @@ public struct Lightsail: AWSService {
         certificateStatuses: [CertificateStatus]? = nil,
         includeCertificateDetails: Bool? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCertificatesResult {
         let input = GetCertificatesRequest(
             certificateName: certificateName, 
@@ -2586,7 +2586,7 @@ public struct Lightsail: AWSService {
     /// Returns the CloudFormation stack record created as a result of the create cloud formation stack operation. An AWS CloudFormation stack is used to create a new Amazon EC2 instance from an exported Lightsail snapshot.
     @Sendable
     @inlinable
-    public func getCloudFormationStackRecords(_ input: GetCloudFormationStackRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCloudFormationStackRecordsResult {
+    public func getCloudFormationStackRecords(_ input: GetCloudFormationStackRecordsRequest, logger: Logger = .current) async throws -> GetCloudFormationStackRecordsResult {
         try await self.client.execute(
             operation: "GetCloudFormationStackRecords", 
             path: "/ls/api/2016-11-28/GetCloudFormationStackRecords", 
@@ -2604,7 +2604,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getCloudFormationStackRecords(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCloudFormationStackRecordsResult {
         let input = GetCloudFormationStackRecordsRequest(
             pageToken: pageToken
@@ -2615,7 +2615,7 @@ public struct Lightsail: AWSService {
     /// Returns information about the configured contact methods. Specify a protocol in your request to return information about a specific contact method. A contact method is used to send you notifications about your Amazon Lightsail resources. You can add one email address and one mobile phone number contact method in each Amazon Web Services Region. However, SMS text messaging is not supported in some Amazon Web Services Regions, and SMS text messages cannot be sent to some countries/regions. For more information, see Notifications in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func getContactMethods(_ input: GetContactMethodsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactMethodsResult {
+    public func getContactMethods(_ input: GetContactMethodsRequest, logger: Logger = .current) async throws -> GetContactMethodsResult {
         try await self.client.execute(
             operation: "GetContactMethods", 
             path: "/ls/api/2016-11-28/GetContactMethods", 
@@ -2633,7 +2633,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getContactMethods(
         protocols: [ContactProtocol]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactMethodsResult {
         let input = GetContactMethodsRequest(
             protocols: protocols
@@ -2644,7 +2644,7 @@ public struct Lightsail: AWSService {
     /// Returns information about Amazon Lightsail containers, such as the current version of the Lightsail Control (lightsailctl) plugin.
     @Sendable
     @inlinable
-    public func getContainerAPIMetadata(logger: Logger = AWSClient.loggingDisabled) async throws -> GetContainerAPIMetadataResult {
+    public func getContainerAPIMetadata(logger: Logger = .current) async throws -> GetContainerAPIMetadataResult {
         try await self.client.execute(
             operation: "GetContainerAPIMetadata", 
             path: "/ls/api/2016-11-28/container-api-metadata", 
@@ -2657,7 +2657,7 @@ public struct Lightsail: AWSService {
     /// Returns the container images that are registered to your Amazon Lightsail container service.  If you created a deployment on your Lightsail container service that uses container images from a public registry like Docker Hub, those images are not returned as part of this action. Those images are not registered to your Lightsail container service.
     @Sendable
     @inlinable
-    public func getContainerImages(_ input: GetContainerImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContainerImagesResult {
+    public func getContainerImages(_ input: GetContainerImagesRequest, logger: Logger = .current) async throws -> GetContainerImagesResult {
         try await self.client.execute(
             operation: "GetContainerImages", 
             path: "/ls/api/2016-11-28/container-services/{serviceName}/images", 
@@ -2675,7 +2675,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getContainerImages(
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContainerImagesResult {
         let input = GetContainerImagesRequest(
             serviceName: serviceName
@@ -2686,7 +2686,7 @@ public struct Lightsail: AWSService {
     /// Returns the log events of a container of your Amazon Lightsail container service. If your container service has more than one node (i.e., a scale greater than 1), then the log events that are returned for the specified container are merged from all nodes on your container service.  Container logs are retained for a certain amount of time. For more information, see Amazon Lightsail endpoints and quotas in the Amazon Web Services General Reference.
     @Sendable
     @inlinable
-    public func getContainerLog(_ input: GetContainerLogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContainerLogResult {
+    public func getContainerLog(_ input: GetContainerLogRequest, logger: Logger = .current) async throws -> GetContainerLogResult {
         try await self.client.execute(
             operation: "GetContainerLog", 
             path: "/ls/api/2016-11-28/container-services/{serviceName}/containers/{containerName}/log", 
@@ -2714,7 +2714,7 @@ public struct Lightsail: AWSService {
         pageToken: String? = nil,
         serviceName: String,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContainerLogResult {
         let input = GetContainerLogRequest(
             containerName: containerName, 
@@ -2730,7 +2730,7 @@ public struct Lightsail: AWSService {
     /// Returns the deployments for your Amazon Lightsail container service A deployment specifies the settings, such as the ports and launch command, of containers that are deployed to your container service. The deployments are ordered by version in ascending order. The newest version is listed at the top of the response.  A set number of deployments are kept before the oldest one is replaced with the newest one. For more information, see Amazon Lightsail endpoints and quotas in the Amazon Web Services General Reference.
     @Sendable
     @inlinable
-    public func getContainerServiceDeployments(_ input: GetContainerServiceDeploymentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContainerServiceDeploymentsResult {
+    public func getContainerServiceDeployments(_ input: GetContainerServiceDeploymentsRequest, logger: Logger = .current) async throws -> GetContainerServiceDeploymentsResult {
         try await self.client.execute(
             operation: "GetContainerServiceDeployments", 
             path: "/ls/api/2016-11-28/container-services/{serviceName}/deployments", 
@@ -2748,7 +2748,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getContainerServiceDeployments(
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContainerServiceDeploymentsResult {
         let input = GetContainerServiceDeploymentsRequest(
             serviceName: serviceName
@@ -2759,7 +2759,7 @@ public struct Lightsail: AWSService {
     /// Returns the data points of a specific metric of your Amazon Lightsail container service. Metrics report the utilization of your resources. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.
     @Sendable
     @inlinable
-    public func getContainerServiceMetricData(_ input: GetContainerServiceMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContainerServiceMetricDataResult {
+    public func getContainerServiceMetricData(_ input: GetContainerServiceMetricDataRequest, logger: Logger = .current) async throws -> GetContainerServiceMetricDataResult {
         try await self.client.execute(
             operation: "GetContainerServiceMetricData", 
             path: "/ls/api/2016-11-28/container-services/{serviceName}/metrics", 
@@ -2787,7 +2787,7 @@ public struct Lightsail: AWSService {
         serviceName: String,
         startTime: Date,
         statistics: [MetricStatistic],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContainerServiceMetricDataResult {
         let input = GetContainerServiceMetricDataRequest(
             endTime: endTime, 
@@ -2803,7 +2803,7 @@ public struct Lightsail: AWSService {
     /// Returns the list of powers that can be specified for your Amazon Lightsail container services. The power specifies the amount of memory, the number of vCPUs, and the base price of the container service.
     @Sendable
     @inlinable
-    public func getContainerServicePowers(logger: Logger = AWSClient.loggingDisabled) async throws -> GetContainerServicePowersResult {
+    public func getContainerServicePowers(logger: Logger = .current) async throws -> GetContainerServicePowersResult {
         try await self.client.execute(
             operation: "GetContainerServicePowers", 
             path: "/ls/api/2016-11-28/container-service-powers", 
@@ -2816,7 +2816,7 @@ public struct Lightsail: AWSService {
     /// Returns information about one or more of your Amazon Lightsail container services.
     @Sendable
     @inlinable
-    public func getContainerServices(_ input: GetContainerServicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ContainerServicesListResult {
+    public func getContainerServices(_ input: GetContainerServicesRequest, logger: Logger = .current) async throws -> ContainerServicesListResult {
         try await self.client.execute(
             operation: "GetContainerServices", 
             path: "/ls/api/2016-11-28/container-services", 
@@ -2834,7 +2834,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getContainerServices(
         serviceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ContainerServicesListResult {
         let input = GetContainerServicesRequest(
             serviceName: serviceName
@@ -2845,7 +2845,7 @@ public struct Lightsail: AWSService {
     /// Retrieves information about the cost estimate for a specified resource. A cost estimate will not generate for a resource that has been deleted.
     @Sendable
     @inlinable
-    public func getCostEstimate(_ input: GetCostEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCostEstimateResult {
+    public func getCostEstimate(_ input: GetCostEstimateRequest, logger: Logger = .current) async throws -> GetCostEstimateResult {
         try await self.client.execute(
             operation: "GetCostEstimate", 
             path: "/budgettracker/getCostEstimate", 
@@ -2867,7 +2867,7 @@ public struct Lightsail: AWSService {
         endTime: Date,
         resourceName: String,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCostEstimateResult {
         let input = GetCostEstimateRequest(
             endTime: endTime, 
@@ -2880,7 +2880,7 @@ public struct Lightsail: AWSService {
     /// Returns information about a specific block storage disk.
     @Sendable
     @inlinable
-    public func getDisk(_ input: GetDiskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDiskResult {
+    public func getDisk(_ input: GetDiskRequest, logger: Logger = .current) async throws -> GetDiskResult {
         try await self.client.execute(
             operation: "GetDisk", 
             path: "/ls/api/2016-11-28/GetDisk", 
@@ -2898,7 +2898,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getDisk(
         diskName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDiskResult {
         let input = GetDiskRequest(
             diskName: diskName
@@ -2909,7 +2909,7 @@ public struct Lightsail: AWSService {
     /// Returns information about a specific block storage disk snapshot.
     @Sendable
     @inlinable
-    public func getDiskSnapshot(_ input: GetDiskSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDiskSnapshotResult {
+    public func getDiskSnapshot(_ input: GetDiskSnapshotRequest, logger: Logger = .current) async throws -> GetDiskSnapshotResult {
         try await self.client.execute(
             operation: "GetDiskSnapshot", 
             path: "/ls/api/2016-11-28/GetDiskSnapshot", 
@@ -2927,7 +2927,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getDiskSnapshot(
         diskSnapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDiskSnapshotResult {
         let input = GetDiskSnapshotRequest(
             diskSnapshotName: diskSnapshotName
@@ -2938,7 +2938,7 @@ public struct Lightsail: AWSService {
     /// Returns information about all block storage disk snapshots in your AWS account and region.
     @Sendable
     @inlinable
-    public func getDiskSnapshots(_ input: GetDiskSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDiskSnapshotsResult {
+    public func getDiskSnapshots(_ input: GetDiskSnapshotsRequest, logger: Logger = .current) async throws -> GetDiskSnapshotsResult {
         try await self.client.execute(
             operation: "GetDiskSnapshots", 
             path: "/ls/api/2016-11-28/GetDiskSnapshots", 
@@ -2956,7 +2956,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getDiskSnapshots(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDiskSnapshotsResult {
         let input = GetDiskSnapshotsRequest(
             pageToken: pageToken
@@ -2967,7 +2967,7 @@ public struct Lightsail: AWSService {
     /// Returns information about all block storage disks in your AWS account and region.
     @Sendable
     @inlinable
-    public func getDisks(_ input: GetDisksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDisksResult {
+    public func getDisks(_ input: GetDisksRequest, logger: Logger = .current) async throws -> GetDisksResult {
         try await self.client.execute(
             operation: "GetDisks", 
             path: "/ls/api/2016-11-28/GetDisks", 
@@ -2985,7 +2985,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getDisks(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDisksResult {
         let input = GetDisksRequest(
             pageToken: pageToken
@@ -2996,7 +2996,7 @@ public struct Lightsail: AWSService {
     /// Returns the bundles that can be applied to your Amazon Lightsail content delivery network (CDN) distributions. A distribution bundle specifies the monthly network transfer quota and monthly cost of your distribution.
     @Sendable
     @inlinable
-    public func getDistributionBundles(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDistributionBundlesResult {
+    public func getDistributionBundles(logger: Logger = .current) async throws -> GetDistributionBundlesResult {
         try await self.client.execute(
             operation: "GetDistributionBundles", 
             path: "/ls/api/2016-11-28/GetDistributionBundles", 
@@ -3009,7 +3009,7 @@ public struct Lightsail: AWSService {
     /// Returns the timestamp and status of the last cache reset of a specific Amazon Lightsail content delivery network (CDN) distribution.
     @Sendable
     @inlinable
-    public func getDistributionLatestCacheReset(_ input: GetDistributionLatestCacheResetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDistributionLatestCacheResetResult {
+    public func getDistributionLatestCacheReset(_ input: GetDistributionLatestCacheResetRequest, logger: Logger = .current) async throws -> GetDistributionLatestCacheResetResult {
         try await self.client.execute(
             operation: "GetDistributionLatestCacheReset", 
             path: "/ls/api/2016-11-28/GetDistributionLatestCacheReset", 
@@ -3027,7 +3027,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getDistributionLatestCacheReset(
         distributionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDistributionLatestCacheResetResult {
         let input = GetDistributionLatestCacheResetRequest(
             distributionName: distributionName
@@ -3038,7 +3038,7 @@ public struct Lightsail: AWSService {
     /// Returns the data points of a specific metric for an Amazon Lightsail content delivery network (CDN) distribution. Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.
     @Sendable
     @inlinable
-    public func getDistributionMetricData(_ input: GetDistributionMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDistributionMetricDataResult {
+    public func getDistributionMetricData(_ input: GetDistributionMetricDataRequest, logger: Logger = .current) async throws -> GetDistributionMetricDataResult {
         try await self.client.execute(
             operation: "GetDistributionMetricData", 
             path: "/ls/api/2016-11-28/GetDistributionMetricData", 
@@ -3068,7 +3068,7 @@ public struct Lightsail: AWSService {
         startTime: Date,
         statistics: [MetricStatistic],
         unit: MetricUnit,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDistributionMetricDataResult {
         let input = GetDistributionMetricDataRequest(
             distributionName: distributionName, 
@@ -3085,7 +3085,7 @@ public struct Lightsail: AWSService {
     /// Returns information about one or more of your Amazon Lightsail content delivery network (CDN) distributions.
     @Sendable
     @inlinable
-    public func getDistributions(_ input: GetDistributionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDistributionsResult {
+    public func getDistributions(_ input: GetDistributionsRequest, logger: Logger = .current) async throws -> GetDistributionsResult {
         try await self.client.execute(
             operation: "GetDistributions", 
             path: "/ls/api/2016-11-28/GetDistributions", 
@@ -3105,7 +3105,7 @@ public struct Lightsail: AWSService {
     public func getDistributions(
         distributionName: String? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDistributionsResult {
         let input = GetDistributionsRequest(
             distributionName: distributionName, 
@@ -3117,7 +3117,7 @@ public struct Lightsail: AWSService {
     /// Returns information about a specific domain recordset.
     @Sendable
     @inlinable
-    public func getDomain(_ input: GetDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainResult {
+    public func getDomain(_ input: GetDomainRequest, logger: Logger = .current) async throws -> GetDomainResult {
         try await self.client.execute(
             operation: "GetDomain", 
             path: "/ls/api/2016-11-28/GetDomain", 
@@ -3135,7 +3135,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getDomain(
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainResult {
         let input = GetDomainRequest(
             domainName: domainName
@@ -3146,7 +3146,7 @@ public struct Lightsail: AWSService {
     /// Returns a list of all domains in the user's account.
     @Sendable
     @inlinable
-    public func getDomains(_ input: GetDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainsResult {
+    public func getDomains(_ input: GetDomainsRequest, logger: Logger = .current) async throws -> GetDomainsResult {
         try await self.client.execute(
             operation: "GetDomains", 
             path: "/ls/api/2016-11-28/GetDomains", 
@@ -3164,7 +3164,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getDomains(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainsResult {
         let input = GetDomainsRequest(
             pageToken: pageToken
@@ -3175,7 +3175,7 @@ public struct Lightsail: AWSService {
     /// Returns all export snapshot records created as a result of the export snapshot operation. An export snapshot record can be used to create a new Amazon EC2 instance and its related resources with the CreateCloudFormationStack action.
     @Sendable
     @inlinable
-    public func getExportSnapshotRecords(_ input: GetExportSnapshotRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportSnapshotRecordsResult {
+    public func getExportSnapshotRecords(_ input: GetExportSnapshotRecordsRequest, logger: Logger = .current) async throws -> GetExportSnapshotRecordsResult {
         try await self.client.execute(
             operation: "GetExportSnapshotRecords", 
             path: "/ls/api/2016-11-28/GetExportSnapshotRecords", 
@@ -3193,7 +3193,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getExportSnapshotRecords(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExportSnapshotRecordsResult {
         let input = GetExportSnapshotRecordsRequest(
             pageToken: pageToken
@@ -3204,7 +3204,7 @@ public struct Lightsail: AWSService {
     /// Returns information about a specific Amazon Lightsail instance, which is a virtual private server.
     @Sendable
     @inlinable
-    public func getInstance(_ input: GetInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceResult {
+    public func getInstance(_ input: GetInstanceRequest, logger: Logger = .current) async throws -> GetInstanceResult {
         try await self.client.execute(
             operation: "GetInstance", 
             path: "/ls/api/2016-11-28/GetInstance", 
@@ -3222,7 +3222,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getInstance(
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceResult {
         let input = GetInstanceRequest(
             instanceName: instanceName
@@ -3233,7 +3233,7 @@ public struct Lightsail: AWSService {
     /// Returns temporary SSH keys you can use to connect to a specific virtual private server, or instance. The get instance access details operation supports tag-based access control via resource tags applied to the resource identified by instance name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func getInstanceAccessDetails(_ input: GetInstanceAccessDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceAccessDetailsResult {
+    public func getInstanceAccessDetails(_ input: GetInstanceAccessDetailsRequest, logger: Logger = .current) async throws -> GetInstanceAccessDetailsResult {
         try await self.client.execute(
             operation: "GetInstanceAccessDetails", 
             path: "/ls/api/2016-11-28/GetInstanceAccessDetails", 
@@ -3253,7 +3253,7 @@ public struct Lightsail: AWSService {
     public func getInstanceAccessDetails(
         instanceName: String,
         protocol: InstanceAccessProtocol? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceAccessDetailsResult {
         let input = GetInstanceAccessDetailsRequest(
             instanceName: instanceName, 
@@ -3265,7 +3265,7 @@ public struct Lightsail: AWSService {
     /// Returns the data points for the specified Amazon Lightsail instance metric, given an instance name. Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.
     @Sendable
     @inlinable
-    public func getInstanceMetricData(_ input: GetInstanceMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceMetricDataResult {
+    public func getInstanceMetricData(_ input: GetInstanceMetricDataRequest, logger: Logger = .current) async throws -> GetInstanceMetricDataResult {
         try await self.client.execute(
             operation: "GetInstanceMetricData", 
             path: "/ls/api/2016-11-28/GetInstanceMetricData", 
@@ -3295,7 +3295,7 @@ public struct Lightsail: AWSService {
         startTime: Date,
         statistics: [MetricStatistic],
         unit: MetricUnit,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceMetricDataResult {
         let input = GetInstanceMetricDataRequest(
             endTime: endTime, 
@@ -3312,7 +3312,7 @@ public struct Lightsail: AWSService {
     /// Returns the firewall port states for a specific Amazon Lightsail instance, the IP addresses allowed to connect to the instance through the ports, and the protocol.
     @Sendable
     @inlinable
-    public func getInstancePortStates(_ input: GetInstancePortStatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstancePortStatesResult {
+    public func getInstancePortStates(_ input: GetInstancePortStatesRequest, logger: Logger = .current) async throws -> GetInstancePortStatesResult {
         try await self.client.execute(
             operation: "GetInstancePortStates", 
             path: "/ls/api/2016-11-28/GetInstancePortStates", 
@@ -3330,7 +3330,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getInstancePortStates(
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstancePortStatesResult {
         let input = GetInstancePortStatesRequest(
             instanceName: instanceName
@@ -3341,7 +3341,7 @@ public struct Lightsail: AWSService {
     /// Returns information about a specific instance snapshot.
     @Sendable
     @inlinable
-    public func getInstanceSnapshot(_ input: GetInstanceSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceSnapshotResult {
+    public func getInstanceSnapshot(_ input: GetInstanceSnapshotRequest, logger: Logger = .current) async throws -> GetInstanceSnapshotResult {
         try await self.client.execute(
             operation: "GetInstanceSnapshot", 
             path: "/ls/api/2016-11-28/GetInstanceSnapshot", 
@@ -3359,7 +3359,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getInstanceSnapshot(
         instanceSnapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceSnapshotResult {
         let input = GetInstanceSnapshotRequest(
             instanceSnapshotName: instanceSnapshotName
@@ -3370,7 +3370,7 @@ public struct Lightsail: AWSService {
     /// Returns all instance snapshots for the user's account.
     @Sendable
     @inlinable
-    public func getInstanceSnapshots(_ input: GetInstanceSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceSnapshotsResult {
+    public func getInstanceSnapshots(_ input: GetInstanceSnapshotsRequest, logger: Logger = .current) async throws -> GetInstanceSnapshotsResult {
         try await self.client.execute(
             operation: "GetInstanceSnapshots", 
             path: "/ls/api/2016-11-28/GetInstanceSnapshots", 
@@ -3388,7 +3388,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getInstanceSnapshots(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceSnapshotsResult {
         let input = GetInstanceSnapshotsRequest(
             pageToken: pageToken
@@ -3399,7 +3399,7 @@ public struct Lightsail: AWSService {
     /// Returns the state of a specific instance. Works on one instance at a time.
     @Sendable
     @inlinable
-    public func getInstanceState(_ input: GetInstanceStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstanceStateResult {
+    public func getInstanceState(_ input: GetInstanceStateRequest, logger: Logger = .current) async throws -> GetInstanceStateResult {
         try await self.client.execute(
             operation: "GetInstanceState", 
             path: "/ls/api/2016-11-28/GetInstanceState", 
@@ -3417,7 +3417,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getInstanceState(
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstanceStateResult {
         let input = GetInstanceStateRequest(
             instanceName: instanceName
@@ -3428,7 +3428,7 @@ public struct Lightsail: AWSService {
     /// Returns information about all Amazon Lightsail virtual private servers, or instances.
     @Sendable
     @inlinable
-    public func getInstances(_ input: GetInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInstancesResult {
+    public func getInstances(_ input: GetInstancesRequest, logger: Logger = .current) async throws -> GetInstancesResult {
         try await self.client.execute(
             operation: "GetInstances", 
             path: "/ls/api/2016-11-28/GetInstances", 
@@ -3446,7 +3446,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getInstances(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInstancesResult {
         let input = GetInstancesRequest(
             pageToken: pageToken
@@ -3457,7 +3457,7 @@ public struct Lightsail: AWSService {
     /// Returns information about a specific key pair.
     @Sendable
     @inlinable
-    public func getKeyPair(_ input: GetKeyPairRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKeyPairResult {
+    public func getKeyPair(_ input: GetKeyPairRequest, logger: Logger = .current) async throws -> GetKeyPairResult {
         try await self.client.execute(
             operation: "GetKeyPair", 
             path: "/ls/api/2016-11-28/GetKeyPair", 
@@ -3475,7 +3475,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getKeyPair(
         keyPairName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKeyPairResult {
         let input = GetKeyPairRequest(
             keyPairName: keyPairName
@@ -3486,7 +3486,7 @@ public struct Lightsail: AWSService {
     /// Returns information about all key pairs in the user's account.
     @Sendable
     @inlinable
-    public func getKeyPairs(_ input: GetKeyPairsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKeyPairsResult {
+    public func getKeyPairs(_ input: GetKeyPairsRequest, logger: Logger = .current) async throws -> GetKeyPairsResult {
         try await self.client.execute(
             operation: "GetKeyPairs", 
             path: "/ls/api/2016-11-28/GetKeyPairs", 
@@ -3506,7 +3506,7 @@ public struct Lightsail: AWSService {
     public func getKeyPairs(
         includeDefaultKeyPair: Bool? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKeyPairsResult {
         let input = GetKeyPairsRequest(
             includeDefaultKeyPair: includeDefaultKeyPair, 
@@ -3518,7 +3518,7 @@ public struct Lightsail: AWSService {
     /// Returns information about the specified Lightsail load balancer.
     @Sendable
     @inlinable
-    public func getLoadBalancer(_ input: GetLoadBalancerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoadBalancerResult {
+    public func getLoadBalancer(_ input: GetLoadBalancerRequest, logger: Logger = .current) async throws -> GetLoadBalancerResult {
         try await self.client.execute(
             operation: "GetLoadBalancer", 
             path: "/ls/api/2016-11-28/GetLoadBalancer", 
@@ -3536,7 +3536,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getLoadBalancer(
         loadBalancerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLoadBalancerResult {
         let input = GetLoadBalancerRequest(
             loadBalancerName: loadBalancerName
@@ -3547,7 +3547,7 @@ public struct Lightsail: AWSService {
     /// Returns information about health metrics for your Lightsail load balancer. Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.
     @Sendable
     @inlinable
-    public func getLoadBalancerMetricData(_ input: GetLoadBalancerMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoadBalancerMetricDataResult {
+    public func getLoadBalancerMetricData(_ input: GetLoadBalancerMetricDataRequest, logger: Logger = .current) async throws -> GetLoadBalancerMetricDataResult {
         try await self.client.execute(
             operation: "GetLoadBalancerMetricData", 
             path: "/ls/api/2016-11-28/GetLoadBalancerMetricData", 
@@ -3577,7 +3577,7 @@ public struct Lightsail: AWSService {
         startTime: Date,
         statistics: [MetricStatistic],
         unit: MetricUnit,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLoadBalancerMetricDataResult {
         let input = GetLoadBalancerMetricDataRequest(
             endTime: endTime, 
@@ -3594,7 +3594,7 @@ public struct Lightsail: AWSService {
     /// Returns information about the TLS certificates that are associated with the specified Lightsail load balancer. TLS is just an updated, more secure version of Secure Socket Layer (SSL). You can have a maximum of 2 certificates associated with a Lightsail load balancer. One is active and the other is inactive.
     @Sendable
     @inlinable
-    public func getLoadBalancerTlsCertificates(_ input: GetLoadBalancerTlsCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoadBalancerTlsCertificatesResult {
+    public func getLoadBalancerTlsCertificates(_ input: GetLoadBalancerTlsCertificatesRequest, logger: Logger = .current) async throws -> GetLoadBalancerTlsCertificatesResult {
         try await self.client.execute(
             operation: "GetLoadBalancerTlsCertificates", 
             path: "/ls/api/2016-11-28/GetLoadBalancerTlsCertificates", 
@@ -3612,7 +3612,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getLoadBalancerTlsCertificates(
         loadBalancerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLoadBalancerTlsCertificatesResult {
         let input = GetLoadBalancerTlsCertificatesRequest(
             loadBalancerName: loadBalancerName
@@ -3623,7 +3623,7 @@ public struct Lightsail: AWSService {
     /// Returns a list of TLS security policies that you can apply to Lightsail load balancers. For more information about load balancer TLS security policies, see Configuring TLS security policies on your Amazon Lightsail load balancers in the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func getLoadBalancerTlsPolicies(_ input: GetLoadBalancerTlsPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoadBalancerTlsPoliciesResult {
+    public func getLoadBalancerTlsPolicies(_ input: GetLoadBalancerTlsPoliciesRequest, logger: Logger = .current) async throws -> GetLoadBalancerTlsPoliciesResult {
         try await self.client.execute(
             operation: "GetLoadBalancerTlsPolicies", 
             path: "/ls/api/2016-11-28/GetLoadBalancerTlsPolicies", 
@@ -3641,7 +3641,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getLoadBalancerTlsPolicies(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLoadBalancerTlsPoliciesResult {
         let input = GetLoadBalancerTlsPoliciesRequest(
             pageToken: pageToken
@@ -3652,7 +3652,7 @@ public struct Lightsail: AWSService {
     /// Returns information about all load balancers in an account.
     @Sendable
     @inlinable
-    public func getLoadBalancers(_ input: GetLoadBalancersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLoadBalancersResult {
+    public func getLoadBalancers(_ input: GetLoadBalancersRequest, logger: Logger = .current) async throws -> GetLoadBalancersResult {
         try await self.client.execute(
             operation: "GetLoadBalancers", 
             path: "/ls/api/2016-11-28/GetLoadBalancers", 
@@ -3670,7 +3670,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getLoadBalancers(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLoadBalancersResult {
         let input = GetLoadBalancersRequest(
             pageToken: pageToken
@@ -3681,7 +3681,7 @@ public struct Lightsail: AWSService {
     /// Returns information about a specific operation. Operations include events such as when you create an instance, allocate a static IP, attach a static IP, and so on.
     @Sendable
     @inlinable
-    public func getOperation(_ input: GetOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOperationResult {
+    public func getOperation(_ input: GetOperationRequest, logger: Logger = .current) async throws -> GetOperationResult {
         try await self.client.execute(
             operation: "GetOperation", 
             path: "/ls/api/2016-11-28/GetOperation", 
@@ -3699,7 +3699,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getOperation(
         operationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOperationResult {
         let input = GetOperationRequest(
             operationId: operationId
@@ -3710,7 +3710,7 @@ public struct Lightsail: AWSService {
     /// Returns information about all operations. Results are returned from oldest to newest, up to a maximum of 200. Results can be paged by making each subsequent call to GetOperations use the maximum (last) statusChangedAt value from the previous request.
     @Sendable
     @inlinable
-    public func getOperations(_ input: GetOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOperationsResult {
+    public func getOperations(_ input: GetOperationsRequest, logger: Logger = .current) async throws -> GetOperationsResult {
         try await self.client.execute(
             operation: "GetOperations", 
             path: "/ls/api/2016-11-28/GetOperations", 
@@ -3728,7 +3728,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getOperations(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOperationsResult {
         let input = GetOperationsRequest(
             pageToken: pageToken
@@ -3739,7 +3739,7 @@ public struct Lightsail: AWSService {
     /// Gets operations for a specific resource (an instance or a static IP).
     @Sendable
     @inlinable
-    public func getOperationsForResource(_ input: GetOperationsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOperationsForResourceResult {
+    public func getOperationsForResource(_ input: GetOperationsForResourceRequest, logger: Logger = .current) async throws -> GetOperationsForResourceResult {
         try await self.client.execute(
             operation: "GetOperationsForResource", 
             path: "/ls/api/2016-11-28/GetOperationsForResource", 
@@ -3759,7 +3759,7 @@ public struct Lightsail: AWSService {
     public func getOperationsForResource(
         pageToken: String? = nil,
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOperationsForResourceResult {
         let input = GetOperationsForResourceRequest(
             pageToken: pageToken, 
@@ -3771,7 +3771,7 @@ public struct Lightsail: AWSService {
     /// Returns information about the profile of the Amazon Lightsail account that makes the request. The response includes the profile type and, for accounts enrolled in the Lightsail partner program, the partner membership details.
     @Sendable
     @inlinable
-    public func getProfile(logger: Logger = AWSClient.loggingDisabled) async throws -> GetProfileResult {
+    public func getProfile(logger: Logger = .current) async throws -> GetProfileResult {
         try await self.client.execute(
             operation: "GetProfile", 
             path: "/ls/api/2016-11-28/GetProfile", 
@@ -3784,7 +3784,7 @@ public struct Lightsail: AWSService {
     /// Returns a list of all valid regions for Amazon Lightsail. Use the include availability zones parameter to also return the Availability Zones in a region.
     @Sendable
     @inlinable
-    public func getRegions(_ input: GetRegionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegionsResult {
+    public func getRegions(_ input: GetRegionsRequest, logger: Logger = .current) async throws -> GetRegionsResult {
         try await self.client.execute(
             operation: "GetRegions", 
             path: "/ls/api/2016-11-28/GetRegions", 
@@ -3804,7 +3804,7 @@ public struct Lightsail: AWSService {
     public func getRegions(
         includeAvailabilityZones: Bool? = nil,
         includeRelationalDatabaseAvailabilityZones: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegionsResult {
         let input = GetRegionsRequest(
             includeAvailabilityZones: includeAvailabilityZones, 
@@ -3816,7 +3816,7 @@ public struct Lightsail: AWSService {
     /// Returns information about a specific database in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func getRelationalDatabase(_ input: GetRelationalDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseResult {
+    public func getRelationalDatabase(_ input: GetRelationalDatabaseRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseResult {
         try await self.client.execute(
             operation: "GetRelationalDatabase", 
             path: "/ls/api/2016-11-28/GetRelationalDatabase", 
@@ -3834,7 +3834,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getRelationalDatabase(
         relationalDatabaseName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseResult {
         let input = GetRelationalDatabaseRequest(
             relationalDatabaseName: relationalDatabaseName
@@ -3845,7 +3845,7 @@ public struct Lightsail: AWSService {
     /// Returns a list of available database blueprints in Amazon Lightsail. A blueprint describes the major engine version of a database. You can use a blueprint ID to create a new database that runs a specific database engine.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseBlueprints(_ input: GetRelationalDatabaseBlueprintsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseBlueprintsResult {
+    public func getRelationalDatabaseBlueprints(_ input: GetRelationalDatabaseBlueprintsRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseBlueprintsResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseBlueprints", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseBlueprints", 
@@ -3863,7 +3863,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getRelationalDatabaseBlueprints(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseBlueprintsResult {
         let input = GetRelationalDatabaseBlueprintsRequest(
             pageToken: pageToken
@@ -3874,7 +3874,7 @@ public struct Lightsail: AWSService {
     /// Returns the list of bundles that are available in Amazon Lightsail. A bundle describes the performance specifications for a database. You can use a bundle ID to create a new database with explicit performance specifications.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseBundles(_ input: GetRelationalDatabaseBundlesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseBundlesResult {
+    public func getRelationalDatabaseBundles(_ input: GetRelationalDatabaseBundlesRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseBundlesResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseBundles", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseBundles", 
@@ -3894,7 +3894,7 @@ public struct Lightsail: AWSService {
     public func getRelationalDatabaseBundles(
         includeInactive: Bool? = nil,
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseBundlesResult {
         let input = GetRelationalDatabaseBundlesRequest(
             includeInactive: includeInactive, 
@@ -3906,7 +3906,7 @@ public struct Lightsail: AWSService {
     /// Returns a list of events for a specific database in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseEvents(_ input: GetRelationalDatabaseEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseEventsResult {
+    public func getRelationalDatabaseEvents(_ input: GetRelationalDatabaseEventsRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseEventsResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseEvents", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseEvents", 
@@ -3928,7 +3928,7 @@ public struct Lightsail: AWSService {
         durationInMinutes: Int? = nil,
         pageToken: String? = nil,
         relationalDatabaseName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseEventsResult {
         let input = GetRelationalDatabaseEventsRequest(
             durationInMinutes: durationInMinutes, 
@@ -3941,7 +3941,7 @@ public struct Lightsail: AWSService {
     /// Returns a list of log events for a database in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseLogEvents(_ input: GetRelationalDatabaseLogEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseLogEventsResult {
+    public func getRelationalDatabaseLogEvents(_ input: GetRelationalDatabaseLogEventsRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseLogEventsResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseLogEvents", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseLogEvents", 
@@ -3969,7 +3969,7 @@ public struct Lightsail: AWSService {
         relationalDatabaseName: String,
         startFromHead: Bool? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseLogEventsResult {
         let input = GetRelationalDatabaseLogEventsRequest(
             endTime: endTime, 
@@ -3985,7 +3985,7 @@ public struct Lightsail: AWSService {
     /// Returns a list of available log streams for a specific database in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseLogStreams(_ input: GetRelationalDatabaseLogStreamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseLogStreamsResult {
+    public func getRelationalDatabaseLogStreams(_ input: GetRelationalDatabaseLogStreamsRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseLogStreamsResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseLogStreams", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseLogStreams", 
@@ -4003,7 +4003,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getRelationalDatabaseLogStreams(
         relationalDatabaseName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseLogStreamsResult {
         let input = GetRelationalDatabaseLogStreamsRequest(
             relationalDatabaseName: relationalDatabaseName
@@ -4014,7 +4014,7 @@ public struct Lightsail: AWSService {
     /// Returns the current, previous, or pending versions of the master user password for a Lightsail database. The GetRelationalDatabaseMasterUserPassword operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseMasterUserPassword(_ input: GetRelationalDatabaseMasterUserPasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseMasterUserPasswordResult {
+    public func getRelationalDatabaseMasterUserPassword(_ input: GetRelationalDatabaseMasterUserPasswordRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseMasterUserPasswordResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseMasterUserPassword", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseMasterUserPassword", 
@@ -4034,7 +4034,7 @@ public struct Lightsail: AWSService {
     public func getRelationalDatabaseMasterUserPassword(
         passwordVersion: RelationalDatabasePasswordVersion? = nil,
         relationalDatabaseName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseMasterUserPasswordResult {
         let input = GetRelationalDatabaseMasterUserPasswordRequest(
             passwordVersion: passwordVersion, 
@@ -4046,7 +4046,7 @@ public struct Lightsail: AWSService {
     /// Returns the data points of the specified metric for a database in Amazon Lightsail. Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseMetricData(_ input: GetRelationalDatabaseMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseMetricDataResult {
+    public func getRelationalDatabaseMetricData(_ input: GetRelationalDatabaseMetricDataRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseMetricDataResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseMetricData", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseMetricData", 
@@ -4076,7 +4076,7 @@ public struct Lightsail: AWSService {
         startTime: Date,
         statistics: [MetricStatistic],
         unit: MetricUnit,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseMetricDataResult {
         let input = GetRelationalDatabaseMetricDataRequest(
             endTime: endTime, 
@@ -4093,7 +4093,7 @@ public struct Lightsail: AWSService {
     /// Returns all of the runtime parameters offered by the underlying database software, or engine, for a specific database in Amazon Lightsail. In addition to the parameter names and values, this operation returns other information about each parameter. This information includes whether changes require a reboot, whether the parameter is modifiable, the allowed values, and the data types.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseParameters(_ input: GetRelationalDatabaseParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseParametersResult {
+    public func getRelationalDatabaseParameters(_ input: GetRelationalDatabaseParametersRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseParametersResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseParameters", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseParameters", 
@@ -4113,7 +4113,7 @@ public struct Lightsail: AWSService {
     public func getRelationalDatabaseParameters(
         pageToken: String? = nil,
         relationalDatabaseName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseParametersResult {
         let input = GetRelationalDatabaseParametersRequest(
             pageToken: pageToken, 
@@ -4125,7 +4125,7 @@ public struct Lightsail: AWSService {
     /// Returns information about a specific database snapshot in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseSnapshot(_ input: GetRelationalDatabaseSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseSnapshotResult {
+    public func getRelationalDatabaseSnapshot(_ input: GetRelationalDatabaseSnapshotRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseSnapshotResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseSnapshot", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseSnapshot", 
@@ -4143,7 +4143,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getRelationalDatabaseSnapshot(
         relationalDatabaseSnapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseSnapshotResult {
         let input = GetRelationalDatabaseSnapshotRequest(
             relationalDatabaseSnapshotName: relationalDatabaseSnapshotName
@@ -4154,7 +4154,7 @@ public struct Lightsail: AWSService {
     /// Returns information about all of your database snapshots in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func getRelationalDatabaseSnapshots(_ input: GetRelationalDatabaseSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabaseSnapshotsResult {
+    public func getRelationalDatabaseSnapshots(_ input: GetRelationalDatabaseSnapshotsRequest, logger: Logger = .current) async throws -> GetRelationalDatabaseSnapshotsResult {
         try await self.client.execute(
             operation: "GetRelationalDatabaseSnapshots", 
             path: "/ls/api/2016-11-28/GetRelationalDatabaseSnapshots", 
@@ -4172,7 +4172,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getRelationalDatabaseSnapshots(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabaseSnapshotsResult {
         let input = GetRelationalDatabaseSnapshotsRequest(
             pageToken: pageToken
@@ -4183,7 +4183,7 @@ public struct Lightsail: AWSService {
     /// Returns information about all of your databases in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func getRelationalDatabases(_ input: GetRelationalDatabasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRelationalDatabasesResult {
+    public func getRelationalDatabases(_ input: GetRelationalDatabasesRequest, logger: Logger = .current) async throws -> GetRelationalDatabasesResult {
         try await self.client.execute(
             operation: "GetRelationalDatabases", 
             path: "/ls/api/2016-11-28/GetRelationalDatabases", 
@@ -4201,7 +4201,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getRelationalDatabases(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRelationalDatabasesResult {
         let input = GetRelationalDatabasesRequest(
             pageToken: pageToken
@@ -4212,7 +4212,7 @@ public struct Lightsail: AWSService {
     /// Returns detailed information for five of the most recent SetupInstanceHttps requests that were ran on the target instance.
     @Sendable
     @inlinable
-    public func getSetupHistory(_ input: GetSetupHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSetupHistoryResult {
+    public func getSetupHistory(_ input: GetSetupHistoryRequest, logger: Logger = .current) async throws -> GetSetupHistoryResult {
         try await self.client.execute(
             operation: "GetSetupHistory", 
             path: "/ls/api/2016-11-28/get-setup-history", 
@@ -4232,7 +4232,7 @@ public struct Lightsail: AWSService {
     public func getSetupHistory(
         pageToken: String? = nil,
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSetupHistoryResult {
         let input = GetSetupHistoryRequest(
             pageToken: pageToken, 
@@ -4244,7 +4244,7 @@ public struct Lightsail: AWSService {
     /// Returns information about an Amazon Lightsail static IP.
     @Sendable
     @inlinable
-    public func getStaticIp(_ input: GetStaticIpRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStaticIpResult {
+    public func getStaticIp(_ input: GetStaticIpRequest, logger: Logger = .current) async throws -> GetStaticIpResult {
         try await self.client.execute(
             operation: "GetStaticIp", 
             path: "/ls/api/2016-11-28/GetStaticIp", 
@@ -4262,7 +4262,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getStaticIp(
         staticIpName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStaticIpResult {
         let input = GetStaticIpRequest(
             staticIpName: staticIpName
@@ -4273,7 +4273,7 @@ public struct Lightsail: AWSService {
     /// Returns information about all static IPs in the user's account.
     @Sendable
     @inlinable
-    public func getStaticIps(_ input: GetStaticIpsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStaticIpsResult {
+    public func getStaticIps(_ input: GetStaticIpsRequest, logger: Logger = .current) async throws -> GetStaticIpsResult {
         try await self.client.execute(
             operation: "GetStaticIps", 
             path: "/ls/api/2016-11-28/GetStaticIps", 
@@ -4291,7 +4291,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func getStaticIps(
         pageToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStaticIpsResult {
         let input = GetStaticIpsRequest(
             pageToken: pageToken
@@ -4302,7 +4302,7 @@ public struct Lightsail: AWSService {
     /// Imports a public SSH key from a specific key pair.
     @Sendable
     @inlinable
-    public func importKeyPair(_ input: ImportKeyPairRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportKeyPairResult {
+    public func importKeyPair(_ input: ImportKeyPairRequest, logger: Logger = .current) async throws -> ImportKeyPairResult {
         try await self.client.execute(
             operation: "ImportKeyPair", 
             path: "/ls/api/2016-11-28/ImportKeyPair", 
@@ -4322,7 +4322,7 @@ public struct Lightsail: AWSService {
     public func importKeyPair(
         keyPairName: String,
         publicKeyBase64: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportKeyPairResult {
         let input = ImportKeyPairRequest(
             keyPairName: keyPairName, 
@@ -4334,7 +4334,7 @@ public struct Lightsail: AWSService {
     /// Returns a Boolean value indicating whether your Lightsail VPC is peered.
     @Sendable
     @inlinable
-    public func isVpcPeered(logger: Logger = AWSClient.loggingDisabled) async throws -> IsVpcPeeredResult {
+    public func isVpcPeered(logger: Logger = .current) async throws -> IsVpcPeeredResult {
         try await self.client.execute(
             operation: "IsVpcPeered", 
             path: "/ls/api/2016-11-28/IsVpcPeered", 
@@ -4347,7 +4347,7 @@ public struct Lightsail: AWSService {
     /// Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol. The OpenInstancePublicPorts action supports tag-based access control via resource tags applied to the resource identified by instanceName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func openInstancePublicPorts(_ input: OpenInstancePublicPortsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> OpenInstancePublicPortsResult {
+    public func openInstancePublicPorts(_ input: OpenInstancePublicPortsRequest, logger: Logger = .current) async throws -> OpenInstancePublicPortsResult {
         try await self.client.execute(
             operation: "OpenInstancePublicPorts", 
             path: "/ls/api/2016-11-28/OpenInstancePublicPorts", 
@@ -4367,7 +4367,7 @@ public struct Lightsail: AWSService {
     public func openInstancePublicPorts(
         instanceName: String,
         portInfo: PortInfo,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> OpenInstancePublicPortsResult {
         let input = OpenInstancePublicPortsRequest(
             instanceName: instanceName, 
@@ -4379,7 +4379,7 @@ public struct Lightsail: AWSService {
     /// Peers the Lightsail VPC with the user's default VPC.
     @Sendable
     @inlinable
-    public func peerVpc(logger: Logger = AWSClient.loggingDisabled) async throws -> PeerVpcResult {
+    public func peerVpc(logger: Logger = .current) async throws -> PeerVpcResult {
         try await self.client.execute(
             operation: "PeerVpc", 
             path: "/ls/api/2016-11-28/PeerVpc", 
@@ -4392,7 +4392,7 @@ public struct Lightsail: AWSService {
     /// Creates or updates an alarm, and associates it with the specified metric. An alarm is used to monitor a single metric for one of your resources. When a metric condition is met, the alarm can notify you by email, SMS text message, and a banner displayed on the Amazon Lightsail console. For more information, see Alarms in Amazon Lightsail. When this action creates an alarm, the alarm state is immediately set to INSUFFICIENT_DATA. The alarm is then evaluated and its state is set appropriately. Any actions associated with the new state are then executed. When you update an existing alarm, its state is left unchanged, but the update completely overwrites the previous configuration of the alarm. The alarm is then evaluated with the updated configuration. The put alarm operation supports tag-based access control via request tags. For more information, see the Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func putAlarm(_ input: PutAlarmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAlarmResult {
+    public func putAlarm(_ input: PutAlarmRequest, logger: Logger = .current) async throws -> PutAlarmResult {
         try await self.client.execute(
             operation: "PutAlarm", 
             path: "/ls/api/2016-11-28/PutAlarm", 
@@ -4432,7 +4432,7 @@ public struct Lightsail: AWSService {
         tags: [Tag]? = nil,
         threshold: Double,
         treatMissingData: TreatMissingData? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAlarmResult {
         let input = PutAlarmRequest(
             alarmName: alarmName, 
@@ -4454,7 +4454,7 @@ public struct Lightsail: AWSService {
     /// Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol. This action also closes all currently open ports that are not included in the request. Include all of the ports and the protocols you want to open in your PutInstancePublicPortsrequest. Or use the OpenInstancePublicPorts action to open ports without closing currently open ports. The PutInstancePublicPorts action supports tag-based access control via resource tags applied to the resource identified by instanceName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func putInstancePublicPorts(_ input: PutInstancePublicPortsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutInstancePublicPortsResult {
+    public func putInstancePublicPorts(_ input: PutInstancePublicPortsRequest, logger: Logger = .current) async throws -> PutInstancePublicPortsResult {
         try await self.client.execute(
             operation: "PutInstancePublicPorts", 
             path: "/ls/api/2016-11-28/PutInstancePublicPorts", 
@@ -4474,7 +4474,7 @@ public struct Lightsail: AWSService {
     public func putInstancePublicPorts(
         instanceName: String,
         portInfos: [PortInfo],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutInstancePublicPortsResult {
         let input = PutInstancePublicPortsRequest(
             instanceName: instanceName, 
@@ -4486,7 +4486,7 @@ public struct Lightsail: AWSService {
     /// Restarts a specific instance. The reboot instance operation supports tag-based access control via resource tags applied to the resource identified by instance name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func rebootInstance(_ input: RebootInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootInstanceResult {
+    public func rebootInstance(_ input: RebootInstanceRequest, logger: Logger = .current) async throws -> RebootInstanceResult {
         try await self.client.execute(
             operation: "RebootInstance", 
             path: "/ls/api/2016-11-28/RebootInstance", 
@@ -4504,7 +4504,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func rebootInstance(
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootInstanceResult {
         let input = RebootInstanceRequest(
             instanceName: instanceName
@@ -4515,7 +4515,7 @@ public struct Lightsail: AWSService {
     /// Restarts a specific database in Amazon Lightsail. The reboot relational database operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func rebootRelationalDatabase(_ input: RebootRelationalDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootRelationalDatabaseResult {
+    public func rebootRelationalDatabase(_ input: RebootRelationalDatabaseRequest, logger: Logger = .current) async throws -> RebootRelationalDatabaseResult {
         try await self.client.execute(
             operation: "RebootRelationalDatabase", 
             path: "/ls/api/2016-11-28/RebootRelationalDatabase", 
@@ -4533,7 +4533,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func rebootRelationalDatabase(
         relationalDatabaseName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootRelationalDatabaseResult {
         let input = RebootRelationalDatabaseRequest(
             relationalDatabaseName: relationalDatabaseName
@@ -4544,7 +4544,7 @@ public struct Lightsail: AWSService {
     /// Registers a container image to your Amazon Lightsail container service.  This action is not required if you install and use the Lightsail Control (lightsailctl) plugin to push container images to your Lightsail container service. For more information, see Pushing and managing container images on your Amazon Lightsail container services in the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func registerContainerImage(_ input: RegisterContainerImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterContainerImageResult {
+    public func registerContainerImage(_ input: RegisterContainerImageRequest, logger: Logger = .current) async throws -> RegisterContainerImageResult {
         try await self.client.execute(
             operation: "RegisterContainerImage", 
             path: "/ls/api/2016-11-28/container-services/{serviceName}/images", 
@@ -4566,7 +4566,7 @@ public struct Lightsail: AWSService {
         digest: String,
         label: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterContainerImageResult {
         let input = RegisterContainerImageRequest(
             digest: digest, 
@@ -4579,7 +4579,7 @@ public struct Lightsail: AWSService {
     /// Deletes a specific static IP from your account.
     @Sendable
     @inlinable
-    public func releaseStaticIp(_ input: ReleaseStaticIpRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ReleaseStaticIpResult {
+    public func releaseStaticIp(_ input: ReleaseStaticIpRequest, logger: Logger = .current) async throws -> ReleaseStaticIpResult {
         try await self.client.execute(
             operation: "ReleaseStaticIp", 
             path: "/ls/api/2016-11-28/ReleaseStaticIp", 
@@ -4597,7 +4597,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func releaseStaticIp(
         staticIpName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ReleaseStaticIpResult {
         let input = ReleaseStaticIpRequest(
             staticIpName: staticIpName
@@ -4608,7 +4608,7 @@ public struct Lightsail: AWSService {
     /// Deletes currently cached content from your Amazon Lightsail content delivery network (CDN) distribution. After resetting the cache, the next time a content request is made, your distribution pulls, serves, and caches it from the origin.
     @Sendable
     @inlinable
-    public func resetDistributionCache(_ input: ResetDistributionCacheRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetDistributionCacheResult {
+    public func resetDistributionCache(_ input: ResetDistributionCacheRequest, logger: Logger = .current) async throws -> ResetDistributionCacheResult {
         try await self.client.execute(
             operation: "ResetDistributionCache", 
             path: "/ls/api/2016-11-28/ResetDistributionCache", 
@@ -4626,7 +4626,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func resetDistributionCache(
         distributionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetDistributionCacheResult {
         let input = ResetDistributionCacheRequest(
             distributionName: distributionName
@@ -4637,7 +4637,7 @@ public struct Lightsail: AWSService {
     /// Sends a verification request to an email contact method to ensure it's owned by the requester. SMS contact methods don't need to be verified. A contact method is used to send you notifications about your Amazon Lightsail resources. You can add one email address and one mobile phone number contact method in each Amazon Web Services Region. However, SMS text messaging is not supported in some Amazon Web Services Regions, and SMS text messages cannot be sent to some countries/regions. For more information, see Notifications in Amazon Lightsail. A verification request is sent to the contact method when you initially create it. Use this action to send another verification request if a previous verification request was deleted, or has expired.  Notifications are not sent to an email contact method until after it is verified, and confirmed as valid.
     @Sendable
     @inlinable
-    public func sendContactMethodVerification(_ input: SendContactMethodVerificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendContactMethodVerificationResult {
+    public func sendContactMethodVerification(_ input: SendContactMethodVerificationRequest, logger: Logger = .current) async throws -> SendContactMethodVerificationResult {
         try await self.client.execute(
             operation: "SendContactMethodVerification", 
             path: "/ls/api/2016-11-28/SendContactMethodVerification", 
@@ -4655,7 +4655,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func sendContactMethodVerification(
         protocol: ContactMethodVerificationProtocol,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendContactMethodVerificationResult {
         let input = SendContactMethodVerificationRequest(
             protocol: `protocol`
@@ -4666,7 +4666,7 @@ public struct Lightsail: AWSService {
     /// Sets the IP address type for an Amazon Lightsail resource. Use this action to enable dual-stack for a resource, which enables IPv4 and IPv6 for the specified resource. Alternately, you can use this action to disable dual-stack, and enable IPv4 only.
     @Sendable
     @inlinable
-    public func setIpAddressType(_ input: SetIpAddressTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetIpAddressTypeResult {
+    public func setIpAddressType(_ input: SetIpAddressTypeRequest, logger: Logger = .current) async throws -> SetIpAddressTypeResult {
         try await self.client.execute(
             operation: "SetIpAddressType", 
             path: "/ls/api/2016-11-28/SetIpAddressType", 
@@ -4690,7 +4690,7 @@ public struct Lightsail: AWSService {
         ipAddressType: IpAddressType,
         resourceName: String,
         resourceType: ResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetIpAddressTypeResult {
         let input = SetIpAddressTypeRequest(
             acceptBundleUpdate: acceptBundleUpdate, 
@@ -4704,7 +4704,7 @@ public struct Lightsail: AWSService {
     /// Sets the Amazon Lightsail resources that can access the specified Lightsail bucket. Lightsail buckets currently support setting access for Lightsail instances in the same Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func setResourceAccessForBucket(_ input: SetResourceAccessForBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetResourceAccessForBucketResult {
+    public func setResourceAccessForBucket(_ input: SetResourceAccessForBucketRequest, logger: Logger = .current) async throws -> SetResourceAccessForBucketResult {
         try await self.client.execute(
             operation: "SetResourceAccessForBucket", 
             path: "/ls/api/2016-11-28/SetResourceAccessForBucket", 
@@ -4726,7 +4726,7 @@ public struct Lightsail: AWSService {
         access: ResourceBucketAccess,
         bucketName: String,
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetResourceAccessForBucketResult {
         let input = SetResourceAccessForBucketRequest(
             access: access, 
@@ -4739,7 +4739,7 @@ public struct Lightsail: AWSService {
     /// Creates an SSL/TLS certificate that secures traffic for your website. After the certificate is created, it is installed on the specified Lightsail instance. If you provide more than one domain name in the request, at least one name must be less than or equal to 63 characters in length.
     @Sendable
     @inlinable
-    public func setupInstanceHttps(_ input: SetupInstanceHttpsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetupInstanceHttpsResult {
+    public func setupInstanceHttps(_ input: SetupInstanceHttpsRequest, logger: Logger = .current) async throws -> SetupInstanceHttpsResult {
         try await self.client.execute(
             operation: "SetupInstanceHttps", 
             path: "/ls/api/2016-11-28/setup-instance-https", 
@@ -4763,7 +4763,7 @@ public struct Lightsail: AWSService {
         domainNames: [String],
         emailAddress: String,
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetupInstanceHttpsResult {
         let input = SetupInstanceHttpsRequest(
             certificateProvider: certificateProvider, 
@@ -4777,7 +4777,7 @@ public struct Lightsail: AWSService {
     /// Initiates a graphical user interface (GUI) session that’s used to access a virtual computer’s operating system and application. The session will be active for 1 hour. Use this action to resume the session after it expires.
     @Sendable
     @inlinable
-    public func startGUISession(_ input: StartGUISessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartGUISessionResult {
+    public func startGUISession(_ input: StartGUISessionRequest, logger: Logger = .current) async throws -> StartGUISessionResult {
         try await self.client.execute(
             operation: "StartGUISession", 
             path: "/ls/api/2016-11-28/start-gui-session", 
@@ -4795,7 +4795,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func startGUISession(
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartGUISessionResult {
         let input = StartGUISessionRequest(
             resourceName: resourceName
@@ -4806,7 +4806,7 @@ public struct Lightsail: AWSService {
     /// Starts a specific Amazon Lightsail instance from a stopped state. To restart an instance, use the reboot instance operation.  When you start a stopped instance, Lightsail assigns a new public IP address to the instance. To use the same IP address after stopping and starting an instance, create a static IP address and attach it to the instance. For more information, see the Amazon Lightsail Developer Guide.  The start instance operation supports tag-based access control via resource tags applied to the resource identified by instance name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func startInstance(_ input: StartInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartInstanceResult {
+    public func startInstance(_ input: StartInstanceRequest, logger: Logger = .current) async throws -> StartInstanceResult {
         try await self.client.execute(
             operation: "StartInstance", 
             path: "/ls/api/2016-11-28/StartInstance", 
@@ -4824,7 +4824,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func startInstance(
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartInstanceResult {
         let input = StartInstanceRequest(
             instanceName: instanceName
@@ -4835,7 +4835,7 @@ public struct Lightsail: AWSService {
     /// Starts a specific database from a stopped state in Amazon Lightsail. To restart a database, use the reboot relational database operation. The start relational database operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func startRelationalDatabase(_ input: StartRelationalDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRelationalDatabaseResult {
+    public func startRelationalDatabase(_ input: StartRelationalDatabaseRequest, logger: Logger = .current) async throws -> StartRelationalDatabaseResult {
         try await self.client.execute(
             operation: "StartRelationalDatabase", 
             path: "/ls/api/2016-11-28/StartRelationalDatabase", 
@@ -4853,7 +4853,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func startRelationalDatabase(
         relationalDatabaseName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRelationalDatabaseResult {
         let input = StartRelationalDatabaseRequest(
             relationalDatabaseName: relationalDatabaseName
@@ -4864,7 +4864,7 @@ public struct Lightsail: AWSService {
     /// Terminates a web-based Amazon DCV session that’s used to access a virtual computer’s operating system or application. The session will close and any unsaved data will be lost.
     @Sendable
     @inlinable
-    public func stopGUISession(_ input: StopGUISessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopGUISessionResult {
+    public func stopGUISession(_ input: StopGUISessionRequest, logger: Logger = .current) async throws -> StopGUISessionResult {
         try await self.client.execute(
             operation: "StopGUISession", 
             path: "/ls/api/2016-11-28/stop-gui-session", 
@@ -4882,7 +4882,7 @@ public struct Lightsail: AWSService {
     @inlinable
     public func stopGUISession(
         resourceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopGUISessionResult {
         let input = StopGUISessionRequest(
             resourceName: resourceName
@@ -4893,7 +4893,7 @@ public struct Lightsail: AWSService {
     /// Stops a specific Amazon Lightsail instance that is currently running.  When you start a stopped instance, Lightsail assigns a new public IP address to the instance. To use the same IP address after stopping and starting an instance, create a static IP address and attach it to the instance. For more information, see the Amazon Lightsail Developer Guide.  The stop instance operation supports tag-based access control via resource tags applied to the resource identified by instance name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func stopInstance(_ input: StopInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopInstanceResult {
+    public func stopInstance(_ input: StopInstanceRequest, logger: Logger = .current) async throws -> StopInstanceResult {
         try await self.client.execute(
             operation: "StopInstance", 
             path: "/ls/api/2016-11-28/StopInstance", 
@@ -4913,7 +4913,7 @@ public struct Lightsail: AWSService {
     public func stopInstance(
         force: Bool? = nil,
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopInstanceResult {
         let input = StopInstanceRequest(
             force: force, 
@@ -4925,7 +4925,7 @@ public struct Lightsail: AWSService {
     /// Stops a specific database that is currently running in Amazon Lightsail.  If you don't manually start your database instance after it has been stopped for seven consecutive days, Amazon Lightsail automatically starts it for you. This action helps ensure that your database instance doesn't fall behind on any required maintenance updates.  The stop relational database operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func stopRelationalDatabase(_ input: StopRelationalDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopRelationalDatabaseResult {
+    public func stopRelationalDatabase(_ input: StopRelationalDatabaseRequest, logger: Logger = .current) async throws -> StopRelationalDatabaseResult {
         try await self.client.execute(
             operation: "StopRelationalDatabase", 
             path: "/ls/api/2016-11-28/StopRelationalDatabase", 
@@ -4945,7 +4945,7 @@ public struct Lightsail: AWSService {
     public func stopRelationalDatabase(
         relationalDatabaseName: String,
         relationalDatabaseSnapshotName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopRelationalDatabaseResult {
         let input = StopRelationalDatabaseRequest(
             relationalDatabaseName: relationalDatabaseName, 
@@ -4957,7 +4957,7 @@ public struct Lightsail: AWSService {
     /// Adds one or more tags to the specified Amazon Lightsail resource. Each resource can have a maximum of 50 tags. Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see the Amazon Lightsail Developer Guide. The tag resource operation supports tag-based access control via request tags and resource tags applied to the resource identified by resource name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResult {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResult {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/ls/api/2016-11-28/TagResource", 
@@ -4979,7 +4979,7 @@ public struct Lightsail: AWSService {
         resourceArn: String? = nil,
         resourceName: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResult {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -4992,7 +4992,7 @@ public struct Lightsail: AWSService {
     /// Tests an alarm by displaying a banner on the Amazon Lightsail console. If a notification trigger is configured for the specified alarm, the test also sends a notification to the notification protocol (Email and/or SMS) configured for the alarm. An alarm is used to monitor a single metric for one of your resources. When a metric condition is met, the alarm can notify you by email, SMS text message, and a banner displayed on the Amazon Lightsail console. For more information, see Alarms in Amazon Lightsail.
     @Sendable
     @inlinable
-    public func testAlarm(_ input: TestAlarmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestAlarmResult {
+    public func testAlarm(_ input: TestAlarmRequest, logger: Logger = .current) async throws -> TestAlarmResult {
         try await self.client.execute(
             operation: "TestAlarm", 
             path: "/ls/api/2016-11-28/TestAlarm/{alarmName}", 
@@ -5012,7 +5012,7 @@ public struct Lightsail: AWSService {
     public func testAlarm(
         alarmName: String,
         state: AlarmState,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestAlarmResult {
         let input = TestAlarmRequest(
             alarmName: alarmName, 
@@ -5024,7 +5024,7 @@ public struct Lightsail: AWSService {
     /// Unpeers the Lightsail VPC from the user's default VPC.
     @Sendable
     @inlinable
-    public func unpeerVpc(logger: Logger = AWSClient.loggingDisabled) async throws -> UnpeerVpcResult {
+    public func unpeerVpc(logger: Logger = .current) async throws -> UnpeerVpcResult {
         try await self.client.execute(
             operation: "UnpeerVpc", 
             path: "/ls/api/2016-11-28/UnpeerVpc", 
@@ -5037,7 +5037,7 @@ public struct Lightsail: AWSService {
     /// Deletes the specified set of tag keys and their values from the specified Amazon Lightsail resource. The untag resource operation supports tag-based access control via request tags and resource tags applied to the resource identified by resource name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResult {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResult {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/ls/api/2016-11-28/UntagResource", 
@@ -5059,7 +5059,7 @@ public struct Lightsail: AWSService {
         resourceArn: String? = nil,
         resourceName: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResult {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -5072,7 +5072,7 @@ public struct Lightsail: AWSService {
     /// Updates an existing Amazon Lightsail bucket. Use this action to update the configuration of an existing bucket, such as versioning, public accessibility, and the Amazon Web Services accounts that can access the bucket.
     @Sendable
     @inlinable
-    public func updateBucket(_ input: UpdateBucketRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBucketResult {
+    public func updateBucket(_ input: UpdateBucketRequest, logger: Logger = .current) async throws -> UpdateBucketResult {
         try await self.client.execute(
             operation: "UpdateBucket", 
             path: "/ls/api/2016-11-28/UpdateBucket", 
@@ -5100,7 +5100,7 @@ public struct Lightsail: AWSService {
         cors: BucketCorsConfig? = nil,
         readonlyAccessAccounts: [String]? = nil,
         versioning: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBucketResult {
         let input = UpdateBucketRequest(
             accessLogConfig: accessLogConfig, 
@@ -5116,7 +5116,7 @@ public struct Lightsail: AWSService {
     /// Updates the bundle, or storage plan, of an existing Amazon Lightsail bucket. A bucket bundle specifies the monthly cost, storage space, and data transfer quota for a bucket. You can update a bucket's bundle only one time within a monthly Amazon Web Services billing cycle. To determine if you can update a bucket's bundle, use the GetBuckets action. The ableToUpdateBundle parameter in the response will indicate whether you can currently update a bucket's bundle. Update a bucket's bundle if it's consistently going over its storage space or data transfer quota, or if a bucket's usage is consistently in the lower range of its storage space or data transfer quota. Due to the unpredictable usage fluctuations that a bucket might experience, we strongly recommend that you update a bucket's bundle only as a long-term strategy, instead of as a short-term, monthly cost-cutting measure. Choose a bucket bundle that will provide the bucket with ample storage space and data transfer for a long time to come.
     @Sendable
     @inlinable
-    public func updateBucketBundle(_ input: UpdateBucketBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBucketBundleResult {
+    public func updateBucketBundle(_ input: UpdateBucketBundleRequest, logger: Logger = .current) async throws -> UpdateBucketBundleResult {
         try await self.client.execute(
             operation: "UpdateBucketBundle", 
             path: "/ls/api/2016-11-28/UpdateBucketBundle", 
@@ -5136,7 +5136,7 @@ public struct Lightsail: AWSService {
     public func updateBucketBundle(
         bucketName: String,
         bundleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBucketBundleResult {
         let input = UpdateBucketBundleRequest(
             bucketName: bucketName, 
@@ -5148,7 +5148,7 @@ public struct Lightsail: AWSService {
     /// Updates the configuration of your Amazon Lightsail container service, such as its power, scale, and public domain names.
     @Sendable
     @inlinable
-    public func updateContainerService(_ input: UpdateContainerServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContainerServiceResult {
+    public func updateContainerService(_ input: UpdateContainerServiceRequest, logger: Logger = .current) async throws -> UpdateContainerServiceResult {
         try await self.client.execute(
             operation: "UpdateContainerService", 
             path: "/ls/api/2016-11-28/container-services/{serviceName}", 
@@ -5176,7 +5176,7 @@ public struct Lightsail: AWSService {
         publicDomainNames: [String: [String]]? = nil,
         scale: Int? = nil,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContainerServiceResult {
         let input = UpdateContainerServiceRequest(
             isDisabled: isDisabled, 
@@ -5192,7 +5192,7 @@ public struct Lightsail: AWSService {
     /// Updates an existing Amazon Lightsail content delivery network (CDN) distribution. Use this action to update the configuration of your existing distribution.
     @Sendable
     @inlinable
-    public func updateDistribution(_ input: UpdateDistributionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDistributionResult {
+    public func updateDistribution(_ input: UpdateDistributionRequest, logger: Logger = .current) async throws -> UpdateDistributionResult {
         try await self.client.execute(
             operation: "UpdateDistribution", 
             path: "/ls/api/2016-11-28/UpdateDistribution", 
@@ -5232,7 +5232,7 @@ public struct Lightsail: AWSService {
         origin: InputOrigin? = nil,
         useDefaultCertificate: Bool? = nil,
         viewerMinimumTlsProtocolVersion: ViewerMinimumTlsProtocolVersionEnum? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDistributionResult {
         let input = UpdateDistributionRequest(
             cacheBehaviors: cacheBehaviors, 
@@ -5254,7 +5254,7 @@ public struct Lightsail: AWSService {
     /// Updates the bundle of your Amazon Lightsail content delivery network (CDN) distribution. A distribution bundle specifies the monthly network transfer quota and monthly cost of your distribution. Update your distribution's bundle if your distribution is going over its monthly network transfer quota and is incurring an overage fee. You can update your distribution's bundle only one time within your monthly Amazon Web Services billing cycle. To determine if you can update your distribution's bundle, use the GetDistributions action. The ableToUpdateBundle parameter in the result will indicate whether you can currently update your distribution's bundle.
     @Sendable
     @inlinable
-    public func updateDistributionBundle(_ input: UpdateDistributionBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDistributionBundleResult {
+    public func updateDistributionBundle(_ input: UpdateDistributionBundleRequest, logger: Logger = .current) async throws -> UpdateDistributionBundleResult {
         try await self.client.execute(
             operation: "UpdateDistributionBundle", 
             path: "/ls/api/2016-11-28/UpdateDistributionBundle", 
@@ -5274,7 +5274,7 @@ public struct Lightsail: AWSService {
     public func updateDistributionBundle(
         bundleId: String? = nil,
         distributionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDistributionBundleResult {
         let input = UpdateDistributionBundleRequest(
             bundleId: bundleId, 
@@ -5286,7 +5286,7 @@ public struct Lightsail: AWSService {
     /// Updates a domain recordset after it is created. The update domain entry operation supports tag-based access control via resource tags applied to the resource identified by domain name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func updateDomainEntry(_ input: UpdateDomainEntryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainEntryResult {
+    public func updateDomainEntry(_ input: UpdateDomainEntryRequest, logger: Logger = .current) async throws -> UpdateDomainEntryResult {
         try await self.client.execute(
             operation: "UpdateDomainEntry", 
             path: "/ls/api/2016-11-28/UpdateDomainEntry", 
@@ -5306,7 +5306,7 @@ public struct Lightsail: AWSService {
     public func updateDomainEntry(
         domainEntry: DomainEntry,
         domainName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDomainEntryResult {
         let input = UpdateDomainEntryRequest(
             domainEntry: domainEntry, 
@@ -5318,7 +5318,7 @@ public struct Lightsail: AWSService {
     /// Modifies the Amazon Lightsail instance metadata parameters on a running or stopped instance. When you modify the parameters on a running instance, the GetInstance or GetInstances API operation initially responds with a state of pending. After the parameter modifications are successfully applied, the state changes to applied in subsequent GetInstance or GetInstances API calls. For more information, see Use IMDSv2 with an Amazon Lightsail instance in the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func updateInstanceMetadataOptions(_ input: UpdateInstanceMetadataOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInstanceMetadataOptionsResult {
+    public func updateInstanceMetadataOptions(_ input: UpdateInstanceMetadataOptionsRequest, logger: Logger = .current) async throws -> UpdateInstanceMetadataOptionsResult {
         try await self.client.execute(
             operation: "UpdateInstanceMetadataOptions", 
             path: "/ls/api/2016-11-28/UpdateInstanceMetadataOptions", 
@@ -5344,7 +5344,7 @@ public struct Lightsail: AWSService {
         httpPutResponseHopLimit: Int? = nil,
         httpTokens: HttpTokens? = nil,
         instanceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateInstanceMetadataOptionsResult {
         let input = UpdateInstanceMetadataOptionsRequest(
             httpEndpoint: httpEndpoint, 
@@ -5359,7 +5359,7 @@ public struct Lightsail: AWSService {
     /// Updates the specified attribute for a load balancer. You can only update one attribute at a time. The update load balancer attribute operation supports tag-based access control via resource tags applied to the resource identified by load balancer name. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func updateLoadBalancerAttribute(_ input: UpdateLoadBalancerAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLoadBalancerAttributeResult {
+    public func updateLoadBalancerAttribute(_ input: UpdateLoadBalancerAttributeRequest, logger: Logger = .current) async throws -> UpdateLoadBalancerAttributeResult {
         try await self.client.execute(
             operation: "UpdateLoadBalancerAttribute", 
             path: "/ls/api/2016-11-28/UpdateLoadBalancerAttribute", 
@@ -5381,7 +5381,7 @@ public struct Lightsail: AWSService {
         attributeName: LoadBalancerAttributeName,
         attributeValue: String,
         loadBalancerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLoadBalancerAttributeResult {
         let input = UpdateLoadBalancerAttributeRequest(
             attributeName: attributeName, 
@@ -5394,7 +5394,7 @@ public struct Lightsail: AWSService {
     /// Allows the update of one or more attributes of a database in Amazon Lightsail. Updates are applied immediately, or in cases where the updates could result in an outage, are applied during the database's predefined maintenance window. The update relational database operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func updateRelationalDatabase(_ input: UpdateRelationalDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRelationalDatabaseResult {
+    public func updateRelationalDatabase(_ input: UpdateRelationalDatabaseRequest, logger: Logger = .current) async throws -> UpdateRelationalDatabaseResult {
         try await self.client.execute(
             operation: "UpdateRelationalDatabase", 
             path: "/ls/api/2016-11-28/UpdateRelationalDatabase", 
@@ -5432,7 +5432,7 @@ public struct Lightsail: AWSService {
         relationalDatabaseBlueprintId: String? = nil,
         relationalDatabaseName: String,
         rotateMasterUserPassword: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRelationalDatabaseResult {
         let input = UpdateRelationalDatabaseRequest(
             applyImmediately: applyImmediately, 
@@ -5453,7 +5453,7 @@ public struct Lightsail: AWSService {
     /// Allows the update of one or more parameters of a database in Amazon Lightsail. Parameter updates don't cause outages; therefore, their application is not subject to the preferred maintenance window. However, there are two ways in which parameter updates are applied: dynamic or pending-reboot. Parameters marked with a dynamic apply type are applied immediately. Parameters marked with a pending-reboot apply type are applied only after the database is rebooted using the reboot relational database operation. The update relational database parameters operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the Amazon Lightsail Developer Guide.
     @Sendable
     @inlinable
-    public func updateRelationalDatabaseParameters(_ input: UpdateRelationalDatabaseParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRelationalDatabaseParametersResult {
+    public func updateRelationalDatabaseParameters(_ input: UpdateRelationalDatabaseParametersRequest, logger: Logger = .current) async throws -> UpdateRelationalDatabaseParametersResult {
         try await self.client.execute(
             operation: "UpdateRelationalDatabaseParameters", 
             path: "/ls/api/2016-11-28/UpdateRelationalDatabaseParameters", 
@@ -5473,7 +5473,7 @@ public struct Lightsail: AWSService {
     public func updateRelationalDatabaseParameters(
         parameters: [RelationalDatabaseParameter],
         relationalDatabaseName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRelationalDatabaseParametersResult {
         let input = UpdateRelationalDatabaseParametersRequest(
             parameters: parameters, 

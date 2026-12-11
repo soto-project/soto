@@ -198,7 +198,7 @@ public struct Route53Resolver: AWSService {
     /// Associates a FirewallRuleGroup with a VPC, to provide DNS filtering for the VPC. If the rule group contains any rule configured with the PartnerThreatProtection rule type, the calling account must hold an active Amazon Web Services Marketplace subscription to the named partner. If the subscription is missing, the association request is rejected.
     @Sendable
     @inlinable
-    public func associateFirewallRuleGroup(_ input: AssociateFirewallRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateFirewallRuleGroupResponse {
+    public func associateFirewallRuleGroup(_ input: AssociateFirewallRuleGroupRequest, logger: Logger = .current) async throws -> AssociateFirewallRuleGroupResponse {
         try await self.client.execute(
             operation: "AssociateFirewallRuleGroup", 
             path: "/", 
@@ -228,7 +228,7 @@ public struct Route53Resolver: AWSService {
         priority: Int,
         tags: [Tag]? = nil,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateFirewallRuleGroupResponse {
         let input = AssociateFirewallRuleGroupRequest(
             creatorRequestId: creatorRequestId, 
@@ -248,7 +248,7 @@ public struct Route53Resolver: AWSService {
     ///
     @Sendable
     @inlinable
-    public func associateResolverEndpointIpAddress(_ input: AssociateResolverEndpointIpAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateResolverEndpointIpAddressResponse {
+    public func associateResolverEndpointIpAddress(_ input: AssociateResolverEndpointIpAddressRequest, logger: Logger = .current) async throws -> AssociateResolverEndpointIpAddressResponse {
         try await self.client.execute(
             operation: "AssociateResolverEndpointIpAddress", 
             path: "/", 
@@ -271,7 +271,7 @@ public struct Route53Resolver: AWSService {
     public func associateResolverEndpointIpAddress(
         ipAddress: IpAddressUpdate,
         resolverEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateResolverEndpointIpAddressResponse {
         let input = AssociateResolverEndpointIpAddressRequest(
             ipAddress: ipAddress, 
@@ -287,7 +287,7 @@ public struct Route53Resolver: AWSService {
     ///
     @Sendable
     @inlinable
-    public func associateResolverQueryLogConfig(_ input: AssociateResolverQueryLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateResolverQueryLogConfigResponse {
+    public func associateResolverQueryLogConfig(_ input: AssociateResolverQueryLogConfigRequest, logger: Logger = .current) async throws -> AssociateResolverQueryLogConfigResponse {
         try await self.client.execute(
             operation: "AssociateResolverQueryLogConfig", 
             path: "/", 
@@ -311,7 +311,7 @@ public struct Route53Resolver: AWSService {
     public func associateResolverQueryLogConfig(
         resolverQueryLogConfigId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateResolverQueryLogConfigResponse {
         let input = AssociateResolverQueryLogConfigRequest(
             resolverQueryLogConfigId: resolverQueryLogConfigId, 
@@ -326,7 +326,7 @@ public struct Route53Resolver: AWSService {
     /// 			CreateResolverRule.
     @Sendable
     @inlinable
-    public func associateResolverRule(_ input: AssociateResolverRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateResolverRuleResponse {
+    public func associateResolverRule(_ input: AssociateResolverRuleRequest, logger: Logger = .current) async throws -> AssociateResolverRuleResponse {
         try await self.client.execute(
             operation: "AssociateResolverRule", 
             path: "/", 
@@ -351,7 +351,7 @@ public struct Route53Resolver: AWSService {
         name: String? = nil,
         resolverRuleId: String,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateResolverRuleResponse {
         let input = AssociateResolverRuleRequest(
             name: name, 
@@ -364,7 +364,7 @@ public struct Route53Resolver: AWSService {
     /// Creates multiple DNS Firewall rules in the specified rule group.
     @Sendable
     @inlinable
-    public func batchCreateFirewallRule(_ input: BatchCreateFirewallRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateFirewallRuleResponse {
+    public func batchCreateFirewallRule(_ input: BatchCreateFirewallRuleRequest, logger: Logger = .current) async throws -> BatchCreateFirewallRuleResponse {
         try await self.client.execute(
             operation: "BatchCreateFirewallRule", 
             path: "/", 
@@ -382,7 +382,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func batchCreateFirewallRule(
         createFirewallRuleEntries: [CreateFirewallRuleEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateFirewallRuleResponse {
         let input = BatchCreateFirewallRuleRequest(
             createFirewallRuleEntries: createFirewallRuleEntries
@@ -393,7 +393,7 @@ public struct Route53Resolver: AWSService {
     /// Deletes multiple DNS Firewall rules from the specified rule group.
     @Sendable
     @inlinable
-    public func batchDeleteFirewallRule(_ input: BatchDeleteFirewallRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteFirewallRuleResponse {
+    public func batchDeleteFirewallRule(_ input: BatchDeleteFirewallRuleRequest, logger: Logger = .current) async throws -> BatchDeleteFirewallRuleResponse {
         try await self.client.execute(
             operation: "BatchDeleteFirewallRule", 
             path: "/", 
@@ -411,7 +411,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func batchDeleteFirewallRule(
         deleteFirewallRuleEntries: [DeleteFirewallRuleEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteFirewallRuleResponse {
         let input = BatchDeleteFirewallRuleRequest(
             deleteFirewallRuleEntries: deleteFirewallRuleEntries
@@ -422,7 +422,7 @@ public struct Route53Resolver: AWSService {
     /// Updates multiple DNS Firewall rules in the specified rule group.
     @Sendable
     @inlinable
-    public func batchUpdateFirewallRule(_ input: BatchUpdateFirewallRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateFirewallRuleResponse {
+    public func batchUpdateFirewallRule(_ input: BatchUpdateFirewallRuleRequest, logger: Logger = .current) async throws -> BatchUpdateFirewallRuleResponse {
         try await self.client.execute(
             operation: "BatchUpdateFirewallRule", 
             path: "/", 
@@ -440,7 +440,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func batchUpdateFirewallRule(
         updateFirewallRuleEntries: [UpdateFirewallRuleEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateFirewallRuleResponse {
         let input = BatchUpdateFirewallRuleRequest(
             updateFirewallRuleEntries: updateFirewallRuleEntries
@@ -451,7 +451,7 @@ public struct Route53Resolver: AWSService {
     /// Creates an empty firewall domain list for use in DNS Firewall rules. You can populate the domains for the new list with a file, using ImportFirewallDomains, or with domain strings, using UpdateFirewallDomains.
     @Sendable
     @inlinable
-    public func createFirewallDomainList(_ input: CreateFirewallDomainListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFirewallDomainListResponse {
+    public func createFirewallDomainList(_ input: CreateFirewallDomainListRequest, logger: Logger = .current) async throws -> CreateFirewallDomainListResponse {
         try await self.client.execute(
             operation: "CreateFirewallDomainList", 
             path: "/", 
@@ -473,7 +473,7 @@ public struct Route53Resolver: AWSService {
         creatorRequestId: String = CreateFirewallDomainListRequest.idempotencyToken(),
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFirewallDomainListResponse {
         let input = CreateFirewallDomainListRequest(
             creatorRequestId: creatorRequestId, 
@@ -486,7 +486,7 @@ public struct Route53Resolver: AWSService {
     /// Creates a single DNS Firewall rule in the specified rule group. The rule can use any one of the following match sources, and the chosen source must be supplied through the matching request field — they are mutually exclusive:    FirewallDomainListId — match a customer-managed or Amazon Web Services-managed domain list.    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    FirewallRuleType — match one of the rule-type variants returned by ListFirewallRuleTypes: FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, or PartnerThreatProtection. The PartnerThreatProtection variant requires an active Amazon Web Services Marketplace subscription to the named partner product.   For rules that require asynchronous provisioning (today, the PartnerThreatProtection rule type), the rule's Status begins at CREATING and transitions to COMPLETE once the rule is provisioned and the marketplace entitlement is verified. If provisioning fails, Status becomes CREATION_FAILED and StatusMessage contains a human-readable reason; the rule is then immutable and must be removed with DeleteFirewallRule.
     @Sendable
     @inlinable
-    public func createFirewallRule(_ input: CreateFirewallRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFirewallRuleResponse {
+    public func createFirewallRule(_ input: CreateFirewallRuleRequest, logger: Logger = .current) async throws -> CreateFirewallRuleResponse {
         try await self.client.execute(
             operation: "CreateFirewallRule", 
             path: "/", 
@@ -532,7 +532,7 @@ public struct Route53Resolver: AWSService {
         name: String,
         priority: Int,
         qtype: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFirewallRuleResponse {
         let input = CreateFirewallRuleRequest(
             action: action, 
@@ -557,7 +557,7 @@ public struct Route53Resolver: AWSService {
     /// Creates an empty DNS Firewall rule group for filtering DNS network traffic in a VPC. You can add rules to the new rule group  by calling CreateFirewallRule.
     @Sendable
     @inlinable
-    public func createFirewallRuleGroup(_ input: CreateFirewallRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFirewallRuleGroupResponse {
+    public func createFirewallRuleGroup(_ input: CreateFirewallRuleGroupRequest, logger: Logger = .current) async throws -> CreateFirewallRuleGroupResponse {
         try await self.client.execute(
             operation: "CreateFirewallRuleGroup", 
             path: "/", 
@@ -579,7 +579,7 @@ public struct Route53Resolver: AWSService {
         creatorRequestId: String = CreateFirewallRuleGroupRequest.idempotencyToken(),
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFirewallRuleGroupResponse {
         let input = CreateFirewallRuleGroupRequest(
             creatorRequestId: creatorRequestId, 
@@ -593,7 +593,7 @@ public struct Route53Resolver: AWSService {
     /// 				is enabled by default and managed automatically by Amazon Web Services, so you don't need to create it.
     @Sendable
     @inlinable
-    public func createOutpostResolver(_ input: CreateOutpostResolverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOutpostResolverResponse {
+    public func createOutpostResolver(_ input: CreateOutpostResolverRequest, logger: Logger = .current) async throws -> CreateOutpostResolverResponse {
         try await self.client.execute(
             operation: "CreateOutpostResolver", 
             path: "/", 
@@ -622,7 +622,7 @@ public struct Route53Resolver: AWSService {
         outpostArn: String,
         preferredInstanceType: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOutpostResolverResponse {
         let input = CreateOutpostResolverRequest(
             creatorRequestId: creatorRequestId, 
@@ -640,7 +640,7 @@ public struct Route53Resolver: AWSService {
     /// 				to your network.
     @Sendable
     @inlinable
-    public func createResolverEndpoint(_ input: CreateResolverEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResolverEndpointResponse {
+    public func createResolverEndpoint(_ input: CreateResolverEndpointRequest, logger: Logger = .current) async throws -> CreateResolverEndpointResponse {
         try await self.client.execute(
             operation: "CreateResolverEndpoint", 
             path: "/", 
@@ -686,7 +686,7 @@ public struct Route53Resolver: AWSService {
         securityGroupIds: [String],
         tags: [Tag]? = nil,
         targetNameServerMetricsEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResolverEndpointResponse {
         let input = CreateResolverEndpointRequest(
             creatorRequestId: creatorRequestId, 
@@ -714,7 +714,7 @@ public struct Route53Resolver: AWSService {
     /// 			VPCs that are associated with the configuration.
     @Sendable
     @inlinable
-    public func createResolverQueryLogConfig(_ input: CreateResolverQueryLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResolverQueryLogConfigResponse {
+    public func createResolverQueryLogConfig(_ input: CreateResolverQueryLogConfigRequest, logger: Logger = .current) async throws -> CreateResolverQueryLogConfigResponse {
         try await self.client.execute(
             operation: "CreateResolverQueryLogConfig", 
             path: "/", 
@@ -742,7 +742,7 @@ public struct Route53Resolver: AWSService {
         destinationArn: String,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResolverQueryLogConfigResponse {
         let input = CreateResolverQueryLogConfigRequest(
             creatorRequestId: creatorRequestId, 
@@ -757,7 +757,7 @@ public struct Route53Resolver: AWSService {
     /// 			one domain name that you want to forward to your network, and the IP addresses of the DNS resolvers in your network.
     @Sendable
     @inlinable
-    public func createResolverRule(_ input: CreateResolverRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResolverRuleResponse {
+    public func createResolverRule(_ input: CreateResolverRuleRequest, logger: Logger = .current) async throws -> CreateResolverRuleResponse {
         try await self.client.execute(
             operation: "CreateResolverRule", 
             path: "/", 
@@ -790,7 +790,7 @@ public struct Route53Resolver: AWSService {
         ruleType: RuleTypeOption,
         tags: [Tag]? = nil,
         targetIps: [TargetAddress]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResolverRuleResponse {
         let input = CreateResolverRuleRequest(
             creatorRequestId: creatorRequestId, 
@@ -808,7 +808,7 @@ public struct Route53Resolver: AWSService {
     /// Deletes the specified domain list.
     @Sendable
     @inlinable
-    public func deleteFirewallDomainList(_ input: DeleteFirewallDomainListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFirewallDomainListResponse {
+    public func deleteFirewallDomainList(_ input: DeleteFirewallDomainListRequest, logger: Logger = .current) async throws -> DeleteFirewallDomainListResponse {
         try await self.client.execute(
             operation: "DeleteFirewallDomainList", 
             path: "/", 
@@ -826,7 +826,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func deleteFirewallDomainList(
         firewallDomainListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFirewallDomainListResponse {
         let input = DeleteFirewallDomainListRequest(
             firewallDomainListId: firewallDomainListId
@@ -837,7 +837,7 @@ public struct Route53Resolver: AWSService {
     /// Deletes the specified firewall rule. Identify the rule using either FirewallDomainListId (for domain-list and DNS Firewall Advanced rules) or FirewallThreatProtectionId (for partner-managed and DNS Firewall Advanced rules) — together with FirewallRuleGroupId.  DeleteFirewallRule is the only operation that succeeds against a rule whose Status is CREATION_FAILED.
     @Sendable
     @inlinable
-    public func deleteFirewallRule(_ input: DeleteFirewallRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFirewallRuleResponse {
+    public func deleteFirewallRule(_ input: DeleteFirewallRuleRequest, logger: Logger = .current) async throws -> DeleteFirewallRuleResponse {
         try await self.client.execute(
             operation: "DeleteFirewallRule", 
             path: "/", 
@@ -861,7 +861,7 @@ public struct Route53Resolver: AWSService {
         firewallRuleGroupId: String,
         firewallThreatProtectionId: String? = nil,
         qtype: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFirewallRuleResponse {
         let input = DeleteFirewallRuleRequest(
             firewallDomainListId: firewallDomainListId, 
@@ -875,7 +875,7 @@ public struct Route53Resolver: AWSService {
     /// Deletes the specified firewall rule group.
     @Sendable
     @inlinable
-    public func deleteFirewallRuleGroup(_ input: DeleteFirewallRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFirewallRuleGroupResponse {
+    public func deleteFirewallRuleGroup(_ input: DeleteFirewallRuleGroupRequest, logger: Logger = .current) async throws -> DeleteFirewallRuleGroupResponse {
         try await self.client.execute(
             operation: "DeleteFirewallRuleGroup", 
             path: "/", 
@@ -893,7 +893,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func deleteFirewallRuleGroup(
         firewallRuleGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFirewallRuleGroupResponse {
         let input = DeleteFirewallRuleGroupRequest(
             firewallRuleGroupId: firewallRuleGroupId
@@ -906,7 +906,7 @@ public struct Route53Resolver: AWSService {
     /// 				second-generation Outposts, contact Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func deleteOutpostResolver(_ input: DeleteOutpostResolverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOutpostResolverResponse {
+    public func deleteOutpostResolver(_ input: DeleteOutpostResolverRequest, logger: Logger = .current) async throws -> DeleteOutpostResolverResponse {
         try await self.client.execute(
             operation: "DeleteOutpostResolver", 
             path: "/", 
@@ -926,7 +926,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func deleteOutpostResolver(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOutpostResolverResponse {
         let input = DeleteOutpostResolverRequest(
             id: id
@@ -939,7 +939,7 @@ public struct Route53Resolver: AWSService {
     /// 				to the DNS service for the specified VPC.    Outbound: DNS queries from a VPC are no longer routed to your network.
     @Sendable
     @inlinable
-    public func deleteResolverEndpoint(_ input: DeleteResolverEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResolverEndpointResponse {
+    public func deleteResolverEndpoint(_ input: DeleteResolverEndpointRequest, logger: Logger = .current) async throws -> DeleteResolverEndpointResponse {
         try await self.client.execute(
             operation: "DeleteResolverEndpoint", 
             path: "/", 
@@ -959,7 +959,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func deleteResolverEndpoint(
         resolverEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResolverEndpointResponse {
         let input = DeleteResolverEndpointRequest(
             resolverEndpointId: resolverEndpointId
@@ -976,7 +976,7 @@ public struct Route53Resolver: AWSService {
     /// 			disassociated from the configuration.
     @Sendable
     @inlinable
-    public func deleteResolverQueryLogConfig(_ input: DeleteResolverQueryLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResolverQueryLogConfigResponse {
+    public func deleteResolverQueryLogConfig(_ input: DeleteResolverQueryLogConfigRequest, logger: Logger = .current) async throws -> DeleteResolverQueryLogConfigResponse {
         try await self.client.execute(
             operation: "DeleteResolverQueryLogConfig", 
             path: "/", 
@@ -1000,7 +1000,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func deleteResolverQueryLogConfig(
         resolverQueryLogConfigId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResolverQueryLogConfigResponse {
         let input = DeleteResolverQueryLogConfigRequest(
             resolverQueryLogConfigId: resolverQueryLogConfigId
@@ -1013,7 +1013,7 @@ public struct Route53Resolver: AWSService {
     /// 			DisassociateResolverRule.
     @Sendable
     @inlinable
-    public func deleteResolverRule(_ input: DeleteResolverRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResolverRuleResponse {
+    public func deleteResolverRule(_ input: DeleteResolverRuleRequest, logger: Logger = .current) async throws -> DeleteResolverRuleResponse {
         try await self.client.execute(
             operation: "DeleteResolverRule", 
             path: "/", 
@@ -1033,7 +1033,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func deleteResolverRule(
         resolverRuleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResolverRuleResponse {
         let input = DeleteResolverRuleRequest(
             resolverRuleId: resolverRuleId
@@ -1044,7 +1044,7 @@ public struct Route53Resolver: AWSService {
     /// Disassociates a FirewallRuleGroup from a VPC, to remove DNS filtering from the VPC.
     @Sendable
     @inlinable
-    public func disassociateFirewallRuleGroup(_ input: DisassociateFirewallRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateFirewallRuleGroupResponse {
+    public func disassociateFirewallRuleGroup(_ input: DisassociateFirewallRuleGroupRequest, logger: Logger = .current) async throws -> DisassociateFirewallRuleGroupResponse {
         try await self.client.execute(
             operation: "DisassociateFirewallRuleGroup", 
             path: "/", 
@@ -1062,7 +1062,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func disassociateFirewallRuleGroup(
         firewallRuleGroupAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateFirewallRuleGroupResponse {
         let input = DisassociateFirewallRuleGroupRequest(
             firewallRuleGroupAssociationId: firewallRuleGroupAssociationId
@@ -1076,7 +1076,7 @@ public struct Route53Resolver: AWSService {
     ///
     @Sendable
     @inlinable
-    public func disassociateResolverEndpointIpAddress(_ input: DisassociateResolverEndpointIpAddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateResolverEndpointIpAddressResponse {
+    public func disassociateResolverEndpointIpAddress(_ input: DisassociateResolverEndpointIpAddressRequest, logger: Logger = .current) async throws -> DisassociateResolverEndpointIpAddressResponse {
         try await self.client.execute(
             operation: "DisassociateResolverEndpointIpAddress", 
             path: "/", 
@@ -1099,7 +1099,7 @@ public struct Route53Resolver: AWSService {
     public func disassociateResolverEndpointIpAddress(
         ipAddress: IpAddressUpdate,
         resolverEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateResolverEndpointIpAddressResponse {
         let input = DisassociateResolverEndpointIpAddressRequest(
             ipAddress: ipAddress, 
@@ -1114,7 +1114,7 @@ public struct Route53Resolver: AWSService {
     /// 				configuration in the following ways:   The accounts that you shared the configuration with can disassociate VPCs from the configuration.   You can stop sharing the configuration.
     @Sendable
     @inlinable
-    public func disassociateResolverQueryLogConfig(_ input: DisassociateResolverQueryLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateResolverQueryLogConfigResponse {
+    public func disassociateResolverQueryLogConfig(_ input: DisassociateResolverQueryLogConfigRequest, logger: Logger = .current) async throws -> DisassociateResolverQueryLogConfigResponse {
         try await self.client.execute(
             operation: "DisassociateResolverQueryLogConfig", 
             path: "/", 
@@ -1137,7 +1137,7 @@ public struct Route53Resolver: AWSService {
     public func disassociateResolverQueryLogConfig(
         resolverQueryLogConfigId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateResolverQueryLogConfigResponse {
         let input = DisassociateResolverQueryLogConfigRequest(
             resolverQueryLogConfigId: resolverQueryLogConfigId, 
@@ -1150,7 +1150,7 @@ public struct Route53Resolver: AWSService {
     /// 				domain name that you specified in the Resolver rule.
     @Sendable
     @inlinable
-    public func disassociateResolverRule(_ input: DisassociateResolverRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateResolverRuleResponse {
+    public func disassociateResolverRule(_ input: DisassociateResolverRuleRequest, logger: Logger = .current) async throws -> DisassociateResolverRuleResponse {
         try await self.client.execute(
             operation: "DisassociateResolverRule", 
             path: "/", 
@@ -1171,7 +1171,7 @@ public struct Route53Resolver: AWSService {
     public func disassociateResolverRule(
         resolverRuleId: String,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateResolverRuleResponse {
         let input = DisassociateResolverRuleRequest(
             resolverRuleId: resolverRuleId, 
@@ -1184,7 +1184,7 @@ public struct Route53Resolver: AWSService {
     /// 			single VPC from Amazon Virtual Private Cloud (Amazon VPC).
     @Sendable
     @inlinable
-    public func getFirewallConfig(_ input: GetFirewallConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFirewallConfigResponse {
+    public func getFirewallConfig(_ input: GetFirewallConfigRequest, logger: Logger = .current) async throws -> GetFirewallConfigResponse {
         try await self.client.execute(
             operation: "GetFirewallConfig", 
             path: "/", 
@@ -1203,7 +1203,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getFirewallConfig(
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFirewallConfigResponse {
         let input = GetFirewallConfigRequest(
             resourceId: resourceId
@@ -1214,7 +1214,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves the specified firewall domain list.
     @Sendable
     @inlinable
-    public func getFirewallDomainList(_ input: GetFirewallDomainListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFirewallDomainListResponse {
+    public func getFirewallDomainList(_ input: GetFirewallDomainListRequest, logger: Logger = .current) async throws -> GetFirewallDomainListResponse {
         try await self.client.execute(
             operation: "GetFirewallDomainList", 
             path: "/", 
@@ -1232,7 +1232,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getFirewallDomainList(
         firewallDomainListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFirewallDomainListResponse {
         let input = GetFirewallDomainListRequest(
             firewallDomainListId: firewallDomainListId
@@ -1243,7 +1243,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves the specified firewall rule group.
     @Sendable
     @inlinable
-    public func getFirewallRuleGroup(_ input: GetFirewallRuleGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFirewallRuleGroupResponse {
+    public func getFirewallRuleGroup(_ input: GetFirewallRuleGroupRequest, logger: Logger = .current) async throws -> GetFirewallRuleGroupResponse {
         try await self.client.execute(
             operation: "GetFirewallRuleGroup", 
             path: "/", 
@@ -1261,7 +1261,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getFirewallRuleGroup(
         firewallRuleGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFirewallRuleGroupResponse {
         let input = GetFirewallRuleGroupRequest(
             firewallRuleGroupId: firewallRuleGroupId
@@ -1272,7 +1272,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves a firewall rule group association, which enables DNS filtering for a VPC with one rule group. A VPC can have more than one firewall rule group association, and a rule group can be associated with more than one VPC.
     @Sendable
     @inlinable
-    public func getFirewallRuleGroupAssociation(_ input: GetFirewallRuleGroupAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFirewallRuleGroupAssociationResponse {
+    public func getFirewallRuleGroupAssociation(_ input: GetFirewallRuleGroupAssociationRequest, logger: Logger = .current) async throws -> GetFirewallRuleGroupAssociationResponse {
         try await self.client.execute(
             operation: "GetFirewallRuleGroupAssociation", 
             path: "/", 
@@ -1290,7 +1290,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getFirewallRuleGroupAssociation(
         firewallRuleGroupAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFirewallRuleGroupAssociationResponse {
         let input = GetFirewallRuleGroupAssociationRequest(
             firewallRuleGroupAssociationId: firewallRuleGroupAssociationId
@@ -1301,7 +1301,7 @@ public struct Route53Resolver: AWSService {
     /// Returns the Identity and Access Management (Amazon Web Services IAM) policy for sharing the 	specified rule group. You can use the policy to share the rule group using Resource Access Manager (RAM).
     @Sendable
     @inlinable
-    public func getFirewallRuleGroupPolicy(_ input: GetFirewallRuleGroupPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFirewallRuleGroupPolicyResponse {
+    public func getFirewallRuleGroupPolicy(_ input: GetFirewallRuleGroupPolicyRequest, logger: Logger = .current) async throws -> GetFirewallRuleGroupPolicyResponse {
         try await self.client.execute(
             operation: "GetFirewallRuleGroupPolicy", 
             path: "/", 
@@ -1319,7 +1319,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getFirewallRuleGroupPolicy(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFirewallRuleGroupPolicyResponse {
         let input = GetFirewallRuleGroupPolicyRequest(
             arn: arn
@@ -1331,7 +1331,7 @@ public struct Route53Resolver: AWSService {
     /// 			type, name, and the current status of the Resolver.
     @Sendable
     @inlinable
-    public func getOutpostResolver(_ input: GetOutpostResolverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOutpostResolverResponse {
+    public func getOutpostResolver(_ input: GetOutpostResolverRequest, logger: Logger = .current) async throws -> GetOutpostResolverResponse {
         try await self.client.execute(
             operation: "GetOutpostResolver", 
             path: "/", 
@@ -1350,7 +1350,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getOutpostResolver(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOutpostResolverResponse {
         let input = GetOutpostResolverRequest(
             id: id
@@ -1362,7 +1362,7 @@ public struct Route53Resolver: AWSService {
     /// 				Amazon Virtual Private Cloud.
     @Sendable
     @inlinable
-    public func getResolverConfig(_ input: GetResolverConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverConfigResponse {
+    public func getResolverConfig(_ input: GetResolverConfigRequest, logger: Logger = .current) async throws -> GetResolverConfigResponse {
         try await self.client.execute(
             operation: "GetResolverConfig", 
             path: "/", 
@@ -1381,7 +1381,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getResolverConfig(
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverConfigResponse {
         let input = GetResolverConfigRequest(
             resourceId: resourceId
@@ -1392,7 +1392,7 @@ public struct Route53Resolver: AWSService {
     /// Gets DNSSEC validation information for a specified resource.
     @Sendable
     @inlinable
-    public func getResolverDnssecConfig(_ input: GetResolverDnssecConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverDnssecConfigResponse {
+    public func getResolverDnssecConfig(_ input: GetResolverDnssecConfigRequest, logger: Logger = .current) async throws -> GetResolverDnssecConfigResponse {
         try await self.client.execute(
             operation: "GetResolverDnssecConfig", 
             path: "/", 
@@ -1410,7 +1410,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getResolverDnssecConfig(
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverDnssecConfigResponse {
         let input = GetResolverDnssecConfigRequest(
             resourceId: resourceId
@@ -1422,7 +1422,7 @@ public struct Route53Resolver: AWSService {
     /// 			current status of the endpoint.
     @Sendable
     @inlinable
-    public func getResolverEndpoint(_ input: GetResolverEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverEndpointResponse {
+    public func getResolverEndpoint(_ input: GetResolverEndpointRequest, logger: Logger = .current) async throws -> GetResolverEndpointResponse {
         try await self.client.execute(
             operation: "GetResolverEndpoint", 
             path: "/", 
@@ -1441,7 +1441,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getResolverEndpoint(
         resolverEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverEndpointResponse {
         let input = GetResolverEndpointRequest(
             resolverEndpointId: resolverEndpointId
@@ -1453,7 +1453,7 @@ public struct Route53Resolver: AWSService {
     /// 			is logging queries for and the location that logs are sent to.
     @Sendable
     @inlinable
-    public func getResolverQueryLogConfig(_ input: GetResolverQueryLogConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverQueryLogConfigResponse {
+    public func getResolverQueryLogConfig(_ input: GetResolverQueryLogConfigRequest, logger: Logger = .current) async throws -> GetResolverQueryLogConfigResponse {
         try await self.client.execute(
             operation: "GetResolverQueryLogConfig", 
             path: "/", 
@@ -1472,7 +1472,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getResolverQueryLogConfig(
         resolverQueryLogConfigId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverQueryLogConfigResponse {
         let input = GetResolverQueryLogConfigRequest(
             resolverQueryLogConfigId: resolverQueryLogConfigId
@@ -1484,7 +1484,7 @@ public struct Route53Resolver: AWSService {
     /// 			with a query logging configuration, Resolver logs DNS queries that originate in that VPC.
     @Sendable
     @inlinable
-    public func getResolverQueryLogConfigAssociation(_ input: GetResolverQueryLogConfigAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverQueryLogConfigAssociationResponse {
+    public func getResolverQueryLogConfigAssociation(_ input: GetResolverQueryLogConfigAssociationRequest, logger: Logger = .current) async throws -> GetResolverQueryLogConfigAssociationResponse {
         try await self.client.execute(
             operation: "GetResolverQueryLogConfigAssociation", 
             path: "/", 
@@ -1503,7 +1503,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getResolverQueryLogConfigAssociation(
         resolverQueryLogConfigAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverQueryLogConfigAssociationResponse {
         let input = GetResolverQueryLogConfigAssociationRequest(
             resolverQueryLogConfigAssociationId: resolverQueryLogConfigAssociationId
@@ -1515,7 +1515,7 @@ public struct Route53Resolver: AWSService {
     /// 			operations and resources that you want to allow another Amazon Web Services account to be able to use.
     @Sendable
     @inlinable
-    public func getResolverQueryLogConfigPolicy(_ input: GetResolverQueryLogConfigPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverQueryLogConfigPolicyResponse {
+    public func getResolverQueryLogConfigPolicy(_ input: GetResolverQueryLogConfigPolicyRequest, logger: Logger = .current) async throws -> GetResolverQueryLogConfigPolicyResponse {
         try await self.client.execute(
             operation: "GetResolverQueryLogConfigPolicy", 
             path: "/", 
@@ -1534,7 +1534,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getResolverQueryLogConfigPolicy(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverQueryLogConfigPolicyResponse {
         let input = GetResolverQueryLogConfigPolicyRequest(
             arn: arn
@@ -1546,7 +1546,7 @@ public struct Route53Resolver: AWSService {
     /// 			outbound Resolver endpoint that the rule is associated with.
     @Sendable
     @inlinable
-    public func getResolverRule(_ input: GetResolverRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverRuleResponse {
+    public func getResolverRule(_ input: GetResolverRuleRequest, logger: Logger = .current) async throws -> GetResolverRuleResponse {
         try await self.client.execute(
             operation: "GetResolverRule", 
             path: "/", 
@@ -1565,7 +1565,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getResolverRule(
         resolverRuleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverRuleResponse {
         let input = GetResolverRuleRequest(
             resolverRuleId: resolverRuleId
@@ -1577,7 +1577,7 @@ public struct Route53Resolver: AWSService {
     /// 			AssociateResolverRule.
     @Sendable
     @inlinable
-    public func getResolverRuleAssociation(_ input: GetResolverRuleAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverRuleAssociationResponse {
+    public func getResolverRuleAssociation(_ input: GetResolverRuleAssociationRequest, logger: Logger = .current) async throws -> GetResolverRuleAssociationResponse {
         try await self.client.execute(
             operation: "GetResolverRuleAssociation", 
             path: "/", 
@@ -1596,7 +1596,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getResolverRuleAssociation(
         resolverRuleAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverRuleAssociationResponse {
         let input = GetResolverRuleAssociationRequest(
             resolverRuleAssociationId: resolverRuleAssociationId
@@ -1608,7 +1608,7 @@ public struct Route53Resolver: AWSService {
     /// 			with another account, the account that you want to share the rule with, and the Resolver operations that you want to allow the account to use.
     @Sendable
     @inlinable
-    public func getResolverRulePolicy(_ input: GetResolverRulePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResolverRulePolicyResponse {
+    public func getResolverRulePolicy(_ input: GetResolverRulePolicyRequest, logger: Logger = .current) async throws -> GetResolverRulePolicyResponse {
         try await self.client.execute(
             operation: "GetResolverRulePolicy", 
             path: "/", 
@@ -1627,7 +1627,7 @@ public struct Route53Resolver: AWSService {
     @inlinable
     public func getResolverRulePolicy(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResolverRulePolicyResponse {
         let input = GetResolverRulePolicyRequest(
             arn: arn
@@ -1639,7 +1639,7 @@ public struct Route53Resolver: AWSService {
     /// 	requirements:    It can optionally start with * (asterisk).   With the exception of the optional starting asterisk, it must only contain 	   the following characters: A-Z, a-z, 	   0-9, - (hyphen).   It must be from 1-255 characters in length.
     @Sendable
     @inlinable
-    public func importFirewallDomains(_ input: ImportFirewallDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportFirewallDomainsResponse {
+    public func importFirewallDomains(_ input: ImportFirewallDomainsRequest, logger: Logger = .current) async throws -> ImportFirewallDomainsResponse {
         try await self.client.execute(
             operation: "ImportFirewallDomains", 
             path: "/", 
@@ -1662,7 +1662,7 @@ public struct Route53Resolver: AWSService {
         domainFileUrl: String,
         firewallDomainListId: String,
         operation: FirewallDomainImportOperation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportFirewallDomainsResponse {
         let input = ImportFirewallDomainsRequest(
             domainFileUrl: domainFileUrl, 
@@ -1675,7 +1675,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves the firewall configurations that you have defined. DNS Firewall uses the configurations to manage firewall behavior for your VPCs.  A single call might return only a partial list of the configurations. For information, see MaxResults.
     @Sendable
     @inlinable
-    public func listFirewallConfigs(_ input: ListFirewallConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallConfigsResponse {
+    public func listFirewallConfigs(_ input: ListFirewallConfigsRequest, logger: Logger = .current) async throws -> ListFirewallConfigsResponse {
         try await self.client.execute(
             operation: "ListFirewallConfigs", 
             path: "/", 
@@ -1695,7 +1695,7 @@ public struct Route53Resolver: AWSService {
     public func listFirewallConfigs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallConfigsResponse {
         let input = ListFirewallConfigsRequest(
             maxResults: maxResults, 
@@ -1707,7 +1707,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves the firewall domain lists that you have defined. For each firewall domain list, you can retrieve the domains that are defined for a list by calling ListFirewallDomains.  A single call to this list operation might return only a partial list of the domain lists. For information, see MaxResults.
     @Sendable
     @inlinable
-    public func listFirewallDomainLists(_ input: ListFirewallDomainListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallDomainListsResponse {
+    public func listFirewallDomainLists(_ input: ListFirewallDomainListsRequest, logger: Logger = .current) async throws -> ListFirewallDomainListsResponse {
         try await self.client.execute(
             operation: "ListFirewallDomainLists", 
             path: "/", 
@@ -1727,7 +1727,7 @@ public struct Route53Resolver: AWSService {
     public func listFirewallDomainLists(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallDomainListsResponse {
         let input = ListFirewallDomainListsRequest(
             maxResults: maxResults, 
@@ -1739,7 +1739,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves the domains that you have defined for the specified firewall domain list.   A single call might return only a partial list of the domains. For information, see MaxResults.
     @Sendable
     @inlinable
-    public func listFirewallDomains(_ input: ListFirewallDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallDomainsResponse {
+    public func listFirewallDomains(_ input: ListFirewallDomainsRequest, logger: Logger = .current) async throws -> ListFirewallDomainsResponse {
         try await self.client.execute(
             operation: "ListFirewallDomains", 
             path: "/", 
@@ -1761,7 +1761,7 @@ public struct Route53Resolver: AWSService {
         firewallDomainListId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallDomainsResponse {
         let input = ListFirewallDomainsRequest(
             firewallDomainListId: firewallDomainListId, 
@@ -1774,7 +1774,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves the firewall rule group associations that you have defined. Each association enables DNS filtering for a VPC with one rule group.  A single call might return only a partial list of the associations. For information, see MaxResults.
     @Sendable
     @inlinable
-    public func listFirewallRuleGroupAssociations(_ input: ListFirewallRuleGroupAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallRuleGroupAssociationsResponse {
+    public func listFirewallRuleGroupAssociations(_ input: ListFirewallRuleGroupAssociationsRequest, logger: Logger = .current) async throws -> ListFirewallRuleGroupAssociationsResponse {
         try await self.client.execute(
             operation: "ListFirewallRuleGroupAssociations", 
             path: "/", 
@@ -1802,7 +1802,7 @@ public struct Route53Resolver: AWSService {
         priority: Int? = nil,
         status: FirewallRuleGroupAssociationStatus? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallRuleGroupAssociationsResponse {
         let input = ListFirewallRuleGroupAssociationsRequest(
             firewallRuleGroupId: firewallRuleGroupId, 
@@ -1818,7 +1818,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves the minimal high-level information for the rule groups that you have defined.   A single call might return only a partial list of the rule groups. For information, see MaxResults.
     @Sendable
     @inlinable
-    public func listFirewallRuleGroups(_ input: ListFirewallRuleGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallRuleGroupsResponse {
+    public func listFirewallRuleGroups(_ input: ListFirewallRuleGroupsRequest, logger: Logger = .current) async throws -> ListFirewallRuleGroupsResponse {
         try await self.client.execute(
             operation: "ListFirewallRuleGroups", 
             path: "/", 
@@ -1838,7 +1838,7 @@ public struct Route53Resolver: AWSService {
     public func listFirewallRuleGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallRuleGroupsResponse {
         let input = ListFirewallRuleGroupsRequest(
             maxResults: maxResults, 
@@ -1850,7 +1850,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves the rule-type variants that can be used in the FirewallRuleType field of CreateFirewallRule and UpdateFirewallRule. Each returned FirewallRuleTypeDefinition identifies one variant + value combination — for example, FirewallAdvancedContentCategory + VIOLENCE_AND_HATE_SPEECH, or PartnerThreatProtection + a partner-managed feed. The supported RuleType filter values are FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, and PartnerThreatProtection. When a returned definition's variant requires an external subscription (currently only PartnerThreatProtection), the response also includes a SubscriptionInfo identifying the Amazon Web Services Marketplace product that backs it; absence of SubscriptionInfo means the variant is fully managed by Amazon Web Services and requires no separate subscription.
     @Sendable
     @inlinable
-    public func listFirewallRuleTypes(_ input: ListFirewallRuleTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallRuleTypesResponse {
+    public func listFirewallRuleTypes(_ input: ListFirewallRuleTypesRequest, logger: Logger = .current) async throws -> ListFirewallRuleTypesResponse {
         try await self.client.execute(
             operation: "ListFirewallRuleTypes", 
             path: "/", 
@@ -1872,7 +1872,7 @@ public struct Route53Resolver: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         ruleType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallRuleTypesResponse {
         let input = ListFirewallRuleTypesRequest(
             maxResults: maxResults, 
@@ -1885,7 +1885,7 @@ public struct Route53Resolver: AWSService {
     /// Retrieves the firewall rules that you have defined for the specified firewall rule group. DNS Firewall uses the rules in a rule group to filter DNS network traffic for a VPC. A single call might return only a partial list of the rules. For information, see MaxResults. For rules that require asynchronous provisioning, the response includes Status (see FirewallRuleStatus) and, on failure, StatusMessage with the reason.
     @Sendable
     @inlinable
-    public func listFirewallRules(_ input: ListFirewallRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallRulesResponse {
+    public func listFirewallRules(_ input: ListFirewallRulesRequest, logger: Logger = .current) async throws -> ListFirewallRulesResponse {
         try await self.client.execute(
             operation: "ListFirewallRules", 
             path: "/", 
@@ -1911,7 +1911,7 @@ public struct Route53Resolver: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         priority: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallRulesResponse {
         let input = ListFirewallRulesRequest(
             action: action, 
@@ -1926,7 +1926,7 @@ public struct Route53Resolver: AWSService {
     /// Lists all the Resolvers on Outposts that were created using the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listOutpostResolvers(_ input: ListOutpostResolversRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOutpostResolversResponse {
+    public func listOutpostResolvers(_ input: ListOutpostResolversRequest, logger: Logger = .current) async throws -> ListOutpostResolversResponse {
         try await self.client.execute(
             operation: "ListOutpostResolvers", 
             path: "/", 
@@ -1948,7 +1948,7 @@ public struct Route53Resolver: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         outpostArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOutpostResolversResponse {
         let input = ListOutpostResolversRequest(
             maxResults: maxResults, 
@@ -1962,7 +1962,7 @@ public struct Route53Resolver: AWSService {
     /// 			Route 53 Resolver uses the configurations to manage DNS resolution behavior for your VPCs.
     @Sendable
     @inlinable
-    public func listResolverConfigs(_ input: ListResolverConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolverConfigsResponse {
+    public func listResolverConfigs(_ input: ListResolverConfigsRequest, logger: Logger = .current) async throws -> ListResolverConfigsResponse {
         try await self.client.execute(
             operation: "ListResolverConfigs", 
             path: "/", 
@@ -1983,7 +1983,7 @@ public struct Route53Resolver: AWSService {
     public func listResolverConfigs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolverConfigsResponse {
         let input = ListResolverConfigsRequest(
             maxResults: maxResults, 
@@ -1995,7 +1995,7 @@ public struct Route53Resolver: AWSService {
     /// Lists the configurations for DNSSEC validation that are associated with the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listResolverDnssecConfigs(_ input: ListResolverDnssecConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolverDnssecConfigsResponse {
+    public func listResolverDnssecConfigs(_ input: ListResolverDnssecConfigsRequest, logger: Logger = .current) async throws -> ListResolverDnssecConfigsResponse {
         try await self.client.execute(
             operation: "ListResolverDnssecConfigs", 
             path: "/", 
@@ -2017,7 +2017,7 @@ public struct Route53Resolver: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolverDnssecConfigsResponse {
         let input = ListResolverDnssecConfigsRequest(
             filters: filters, 
@@ -2030,7 +2030,7 @@ public struct Route53Resolver: AWSService {
     /// Gets the IP addresses for a specified Resolver endpoint.
     @Sendable
     @inlinable
-    public func listResolverEndpointIpAddresses(_ input: ListResolverEndpointIpAddressesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolverEndpointIpAddressesResponse {
+    public func listResolverEndpointIpAddresses(_ input: ListResolverEndpointIpAddressesRequest, logger: Logger = .current) async throws -> ListResolverEndpointIpAddressesResponse {
         try await self.client.execute(
             operation: "ListResolverEndpointIpAddresses", 
             path: "/", 
@@ -2052,7 +2052,7 @@ public struct Route53Resolver: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resolverEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolverEndpointIpAddressesResponse {
         let input = ListResolverEndpointIpAddressesRequest(
             maxResults: maxResults, 
@@ -2065,7 +2065,7 @@ public struct Route53Resolver: AWSService {
     /// Lists all the Resolver endpoints that were created using the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listResolverEndpoints(_ input: ListResolverEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolverEndpointsResponse {
+    public func listResolverEndpoints(_ input: ListResolverEndpointsRequest, logger: Logger = .current) async throws -> ListResolverEndpointsResponse {
         try await self.client.execute(
             operation: "ListResolverEndpoints", 
             path: "/", 
@@ -2087,7 +2087,7 @@ public struct Route53Resolver: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolverEndpointsResponse {
         let input = ListResolverEndpointsRequest(
             filters: filters, 
@@ -2100,7 +2100,7 @@ public struct Route53Resolver: AWSService {
     /// Lists information about associations between Amazon VPCs and query logging configurations.
     @Sendable
     @inlinable
-    public func listResolverQueryLogConfigAssociations(_ input: ListResolverQueryLogConfigAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolverQueryLogConfigAssociationsResponse {
+    public func listResolverQueryLogConfigAssociations(_ input: ListResolverQueryLogConfigAssociationsRequest, logger: Logger = .current) async throws -> ListResolverQueryLogConfigAssociationsResponse {
         try await self.client.execute(
             operation: "ListResolverQueryLogConfigAssociations", 
             path: "/", 
@@ -2126,7 +2126,7 @@ public struct Route53Resolver: AWSService {
         nextToken: String? = nil,
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolverQueryLogConfigAssociationsResponse {
         let input = ListResolverQueryLogConfigAssociationsRequest(
             filters: filters, 
@@ -2142,7 +2142,7 @@ public struct Route53Resolver: AWSService {
     /// 			DNS query logs and specifies the VPCs that you want to log queries for.
     @Sendable
     @inlinable
-    public func listResolverQueryLogConfigs(_ input: ListResolverQueryLogConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolverQueryLogConfigsResponse {
+    public func listResolverQueryLogConfigs(_ input: ListResolverQueryLogConfigsRequest, logger: Logger = .current) async throws -> ListResolverQueryLogConfigsResponse {
         try await self.client.execute(
             operation: "ListResolverQueryLogConfigs", 
             path: "/", 
@@ -2169,7 +2169,7 @@ public struct Route53Resolver: AWSService {
         nextToken: String? = nil,
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolverQueryLogConfigsResponse {
         let input = ListResolverQueryLogConfigsRequest(
             filters: filters, 
@@ -2184,7 +2184,7 @@ public struct Route53Resolver: AWSService {
     /// Lists the associations that were created between Resolver rules and VPCs using the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listResolverRuleAssociations(_ input: ListResolverRuleAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolverRuleAssociationsResponse {
+    public func listResolverRuleAssociations(_ input: ListResolverRuleAssociationsRequest, logger: Logger = .current) async throws -> ListResolverRuleAssociationsResponse {
         try await self.client.execute(
             operation: "ListResolverRuleAssociations", 
             path: "/", 
@@ -2206,7 +2206,7 @@ public struct Route53Resolver: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolverRuleAssociationsResponse {
         let input = ListResolverRuleAssociationsRequest(
             filters: filters, 
@@ -2219,7 +2219,7 @@ public struct Route53Resolver: AWSService {
     /// Lists the Resolver rules that were created using the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listResolverRules(_ input: ListResolverRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolverRulesResponse {
+    public func listResolverRules(_ input: ListResolverRulesRequest, logger: Logger = .current) async throws -> ListResolverRulesResponse {
         try await self.client.execute(
             operation: "ListResolverRules", 
             path: "/", 
@@ -2241,7 +2241,7 @@ public struct Route53Resolver: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolverRulesResponse {
         let input = ListResolverRulesRequest(
             filters: filters, 
@@ -2254,7 +2254,7 @@ public struct Route53Resolver: AWSService {
     /// Lists the tags that you associated with the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2276,7 +2276,7 @@ public struct Route53Resolver: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 
@@ -2291,7 +2291,7 @@ public struct Route53Resolver: AWSService {
     /// 			(RAM).
     @Sendable
     @inlinable
-    public func putFirewallRuleGroupPolicy(_ input: PutFirewallRuleGroupPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFirewallRuleGroupPolicyResponse {
+    public func putFirewallRuleGroupPolicy(_ input: PutFirewallRuleGroupPolicyRequest, logger: Logger = .current) async throws -> PutFirewallRuleGroupPolicyResponse {
         try await self.client.execute(
             operation: "PutFirewallRuleGroupPolicy", 
             path: "/", 
@@ -2313,7 +2313,7 @@ public struct Route53Resolver: AWSService {
     public func putFirewallRuleGroupPolicy(
         arn: String,
         firewallRuleGroupPolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFirewallRuleGroupPolicyResponse {
         let input = PutFirewallRuleGroupPolicyRequest(
             arn: arn, 
@@ -2326,7 +2326,7 @@ public struct Route53Resolver: AWSService {
     /// 			and the operations that you want the account to be able to perform on the configuration.
     @Sendable
     @inlinable
-    public func putResolverQueryLogConfigPolicy(_ input: PutResolverQueryLogConfigPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResolverQueryLogConfigPolicyResponse {
+    public func putResolverQueryLogConfigPolicy(_ input: PutResolverQueryLogConfigPolicyRequest, logger: Logger = .current) async throws -> PutResolverQueryLogConfigPolicyResponse {
         try await self.client.execute(
             operation: "PutResolverQueryLogConfigPolicy", 
             path: "/", 
@@ -2347,7 +2347,7 @@ public struct Route53Resolver: AWSService {
     public func putResolverQueryLogConfigPolicy(
         arn: String,
         resolverQueryLogConfigPolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResolverQueryLogConfigPolicyResponse {
         let input = PutResolverQueryLogConfigPolicyRequest(
             arn: arn, 
@@ -2360,7 +2360,7 @@ public struct Route53Resolver: AWSService {
     /// 			and the operations that you want the account to be able to perform on the rule.
     @Sendable
     @inlinable
-    public func putResolverRulePolicy(_ input: PutResolverRulePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResolverRulePolicyResponse {
+    public func putResolverRulePolicy(_ input: PutResolverRulePolicyRequest, logger: Logger = .current) async throws -> PutResolverRulePolicyResponse {
         try await self.client.execute(
             operation: "PutResolverRulePolicy", 
             path: "/", 
@@ -2381,7 +2381,7 @@ public struct Route53Resolver: AWSService {
     public func putResolverRulePolicy(
         arn: String,
         resolverRulePolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResolverRulePolicyResponse {
         let input = PutResolverRulePolicyRequest(
             arn: arn, 
@@ -2393,7 +2393,7 @@ public struct Route53Resolver: AWSService {
     /// Adds one or more tags to a specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2413,7 +2413,7 @@ public struct Route53Resolver: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2425,7 +2425,7 @@ public struct Route53Resolver: AWSService {
     /// Removes one or more tags from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2445,7 +2445,7 @@ public struct Route53Resolver: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2458,7 +2458,7 @@ public struct Route53Resolver: AWSService {
     /// 			VPC from Amazon Virtual Private Cloud (Amazon VPC).
     @Sendable
     @inlinable
-    public func updateFirewallConfig(_ input: UpdateFirewallConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallConfigResponse {
+    public func updateFirewallConfig(_ input: UpdateFirewallConfigRequest, logger: Logger = .current) async throws -> UpdateFirewallConfigResponse {
         try await self.client.execute(
             operation: "UpdateFirewallConfig", 
             path: "/", 
@@ -2479,7 +2479,7 @@ public struct Route53Resolver: AWSService {
     public func updateFirewallConfig(
         firewallFailOpen: FirewallFailOpenStatus,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallConfigResponse {
         let input = UpdateFirewallConfigRequest(
             firewallFailOpen: firewallFailOpen, 
@@ -2491,7 +2491,7 @@ public struct Route53Resolver: AWSService {
     /// Updates the firewall domain list from an array of domain specifications.
     @Sendable
     @inlinable
-    public func updateFirewallDomains(_ input: UpdateFirewallDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallDomainsResponse {
+    public func updateFirewallDomains(_ input: UpdateFirewallDomainsRequest, logger: Logger = .current) async throws -> UpdateFirewallDomainsResponse {
         try await self.client.execute(
             operation: "UpdateFirewallDomains", 
             path: "/", 
@@ -2513,7 +2513,7 @@ public struct Route53Resolver: AWSService {
         domains: [String],
         firewallDomainListId: String,
         operation: FirewallDomainUpdateOperation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallDomainsResponse {
         let input = UpdateFirewallDomainsRequest(
             domains: domains, 
@@ -2526,7 +2526,7 @@ public struct Route53Resolver: AWSService {
     /// Updates the specified firewall rule. The rule's FirewallRuleType, FirewallDomainListId, and top-level DnsThreatProtection match source cannot be changed after creation. Rules whose Status is CREATING or CREATION_FAILED cannot be updated; remove a failed rule with DeleteFirewallRule.
     @Sendable
     @inlinable
-    public func updateFirewallRule(_ input: UpdateFirewallRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallRuleResponse {
+    public func updateFirewallRule(_ input: UpdateFirewallRuleRequest, logger: Logger = .current) async throws -> UpdateFirewallRuleResponse {
         try await self.client.execute(
             operation: "UpdateFirewallRule", 
             path: "/", 
@@ -2572,7 +2572,7 @@ public struct Route53Resolver: AWSService {
         name: String? = nil,
         priority: Int? = nil,
         qtype: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallRuleResponse {
         let input = UpdateFirewallRuleRequest(
             action: action, 
@@ -2597,7 +2597,7 @@ public struct Route53Resolver: AWSService {
     /// Changes the association of a FirewallRuleGroup with a VPC. The association enables DNS filtering for the VPC.
     @Sendable
     @inlinable
-    public func updateFirewallRuleGroupAssociation(_ input: UpdateFirewallRuleGroupAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallRuleGroupAssociationResponse {
+    public func updateFirewallRuleGroupAssociation(_ input: UpdateFirewallRuleGroupAssociationRequest, logger: Logger = .current) async throws -> UpdateFirewallRuleGroupAssociationResponse {
         try await self.client.execute(
             operation: "UpdateFirewallRuleGroupAssociation", 
             path: "/", 
@@ -2621,7 +2621,7 @@ public struct Route53Resolver: AWSService {
         mutationProtection: MutationProtectionStatus? = nil,
         name: String? = nil,
         priority: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallRuleGroupAssociationResponse {
         let input = UpdateFirewallRuleGroupAssociationRequest(
             firewallRuleGroupAssociationId: firewallRuleGroupAssociationId, 
@@ -2636,7 +2636,7 @@ public struct Route53Resolver: AWSService {
     /// 				is managed automatically by Amazon Web Services and can't be updated directly.
     @Sendable
     @inlinable
-    public func updateOutpostResolver(_ input: UpdateOutpostResolverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOutpostResolverResponse {
+    public func updateOutpostResolver(_ input: UpdateOutpostResolverRequest, logger: Logger = .current) async throws -> UpdateOutpostResolverResponse {
         try await self.client.execute(
             operation: "UpdateOutpostResolver", 
             path: "/", 
@@ -2661,7 +2661,7 @@ public struct Route53Resolver: AWSService {
         instanceCount: Int? = nil,
         name: String? = nil,
         preferredInstanceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOutpostResolverResponse {
         let input = UpdateOutpostResolverRequest(
             id: id, 
@@ -2676,7 +2676,7 @@ public struct Route53Resolver: AWSService {
     /// 				Amazon Virtual Private Cloud.
     @Sendable
     @inlinable
-    public func updateResolverConfig(_ input: UpdateResolverConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResolverConfigResponse {
+    public func updateResolverConfig(_ input: UpdateResolverConfigRequest, logger: Logger = .current) async throws -> UpdateResolverConfigResponse {
         try await self.client.execute(
             operation: "UpdateResolverConfig", 
             path: "/", 
@@ -2697,7 +2697,7 @@ public struct Route53Resolver: AWSService {
     public func updateResolverConfig(
         autodefinedReverseFlag: AutodefinedReverseFlag,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResolverConfigResponse {
         let input = UpdateResolverConfigRequest(
             autodefinedReverseFlag: autodefinedReverseFlag, 
@@ -2709,7 +2709,7 @@ public struct Route53Resolver: AWSService {
     /// Updates an existing DNSSEC validation configuration. If there is no existing DNSSEC validation configuration, one is created.
     @Sendable
     @inlinable
-    public func updateResolverDnssecConfig(_ input: UpdateResolverDnssecConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResolverDnssecConfigResponse {
+    public func updateResolverDnssecConfig(_ input: UpdateResolverDnssecConfigRequest, logger: Logger = .current) async throws -> UpdateResolverDnssecConfigResponse {
         try await self.client.execute(
             operation: "UpdateResolverDnssecConfig", 
             path: "/", 
@@ -2729,7 +2729,7 @@ public struct Route53Resolver: AWSService {
     public func updateResolverDnssecConfig(
         resourceId: String,
         validation: Validation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResolverDnssecConfigResponse {
         let input = UpdateResolverDnssecConfigRequest(
             resourceId: resourceId, 
@@ -2742,7 +2742,7 @@ public struct Route53Resolver: AWSService {
     /// 			You can only update between IPV4 and DUALSTACK, IPV6 endpoint type can't be updated to other type.
     @Sendable
     @inlinable
-    public func updateResolverEndpoint(_ input: UpdateResolverEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResolverEndpointResponse {
+    public func updateResolverEndpoint(_ input: UpdateResolverEndpointRequest, logger: Logger = .current) async throws -> UpdateResolverEndpointResponse {
         try await self.client.execute(
             operation: "UpdateResolverEndpoint", 
             path: "/", 
@@ -2777,7 +2777,7 @@ public struct Route53Resolver: AWSService {
         rniEnhancedMetricsEnabled: Bool? = nil,
         targetNameServerMetricsEnabled: Bool? = nil,
         updateIpAddresses: [UpdateIpAddress]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResolverEndpointResponse {
         let input = UpdateResolverEndpointRequest(
             dns64Enabled: dns64Enabled, 
@@ -2797,7 +2797,7 @@ public struct Route53Resolver: AWSService {
     /// 			If you don't specify a parameter, it retains its current value.
     @Sendable
     @inlinable
-    public func updateResolverRule(_ input: UpdateResolverRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResolverRuleResponse {
+    public func updateResolverRule(_ input: UpdateResolverRuleRequest, logger: Logger = .current) async throws -> UpdateResolverRuleResponse {
         try await self.client.execute(
             operation: "UpdateResolverRule", 
             path: "/", 
@@ -2818,7 +2818,7 @@ public struct Route53Resolver: AWSService {
     public func updateResolverRule(
         config: ResolverRuleConfig,
         resolverRuleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResolverRuleResponse {
         let input = UpdateResolverRuleRequest(
             config: config, 
@@ -2849,7 +2849,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallConfigsPaginator(
         _ input: ListFirewallConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallConfigsRequest, ListFirewallConfigsResponse> {
         return .init(
             input: input,
@@ -2867,7 +2867,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallConfigsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallConfigsRequest, ListFirewallConfigsResponse> {
         let input = ListFirewallConfigsRequest(
             maxResults: maxResults
@@ -2883,7 +2883,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallDomainListsPaginator(
         _ input: ListFirewallDomainListsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallDomainListsRequest, ListFirewallDomainListsResponse> {
         return .init(
             input: input,
@@ -2901,7 +2901,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallDomainListsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallDomainListsRequest, ListFirewallDomainListsResponse> {
         let input = ListFirewallDomainListsRequest(
             maxResults: maxResults
@@ -2917,7 +2917,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallDomainsPaginator(
         _ input: ListFirewallDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallDomainsRequest, ListFirewallDomainsResponse> {
         return .init(
             input: input,
@@ -2937,7 +2937,7 @@ extension Route53Resolver {
     public func listFirewallDomainsPaginator(
         firewallDomainListId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallDomainsRequest, ListFirewallDomainsResponse> {
         let input = ListFirewallDomainsRequest(
             firewallDomainListId: firewallDomainListId, 
@@ -2954,7 +2954,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallRuleGroupAssociationsPaginator(
         _ input: ListFirewallRuleGroupAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallRuleGroupAssociationsRequest, ListFirewallRuleGroupAssociationsResponse> {
         return .init(
             input: input,
@@ -2980,7 +2980,7 @@ extension Route53Resolver {
         priority: Int? = nil,
         status: FirewallRuleGroupAssociationStatus? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallRuleGroupAssociationsRequest, ListFirewallRuleGroupAssociationsResponse> {
         let input = ListFirewallRuleGroupAssociationsRequest(
             firewallRuleGroupId: firewallRuleGroupId, 
@@ -3000,7 +3000,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallRuleGroupsPaginator(
         _ input: ListFirewallRuleGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallRuleGroupsRequest, ListFirewallRuleGroupsResponse> {
         return .init(
             input: input,
@@ -3018,7 +3018,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallRuleGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallRuleGroupsRequest, ListFirewallRuleGroupsResponse> {
         let input = ListFirewallRuleGroupsRequest(
             maxResults: maxResults
@@ -3034,7 +3034,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallRuleTypesPaginator(
         _ input: ListFirewallRuleTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallRuleTypesRequest, ListFirewallRuleTypesResponse> {
         return .init(
             input: input,
@@ -3054,7 +3054,7 @@ extension Route53Resolver {
     public func listFirewallRuleTypesPaginator(
         maxResults: Int? = nil,
         ruleType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallRuleTypesRequest, ListFirewallRuleTypesResponse> {
         let input = ListFirewallRuleTypesRequest(
             maxResults: maxResults, 
@@ -3071,7 +3071,7 @@ extension Route53Resolver {
     @inlinable
     public func listFirewallRulesPaginator(
         _ input: ListFirewallRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallRulesRequest, ListFirewallRulesResponse> {
         return .init(
             input: input,
@@ -3095,7 +3095,7 @@ extension Route53Resolver {
         firewallRuleGroupId: String,
         maxResults: Int? = nil,
         priority: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallRulesRequest, ListFirewallRulesResponse> {
         let input = ListFirewallRulesRequest(
             action: action, 
@@ -3114,7 +3114,7 @@ extension Route53Resolver {
     @inlinable
     public func listOutpostResolversPaginator(
         _ input: ListOutpostResolversRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOutpostResolversRequest, ListOutpostResolversResponse> {
         return .init(
             input: input,
@@ -3134,7 +3134,7 @@ extension Route53Resolver {
     public func listOutpostResolversPaginator(
         maxResults: Int? = nil,
         outpostArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOutpostResolversRequest, ListOutpostResolversResponse> {
         let input = ListOutpostResolversRequest(
             maxResults: maxResults, 
@@ -3151,7 +3151,7 @@ extension Route53Resolver {
     @inlinable
     public func listResolverConfigsPaginator(
         _ input: ListResolverConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolverConfigsRequest, ListResolverConfigsResponse> {
         return .init(
             input: input,
@@ -3169,7 +3169,7 @@ extension Route53Resolver {
     @inlinable
     public func listResolverConfigsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolverConfigsRequest, ListResolverConfigsResponse> {
         let input = ListResolverConfigsRequest(
             maxResults: maxResults
@@ -3185,7 +3185,7 @@ extension Route53Resolver {
     @inlinable
     public func listResolverDnssecConfigsPaginator(
         _ input: ListResolverDnssecConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolverDnssecConfigsRequest, ListResolverDnssecConfigsResponse> {
         return .init(
             input: input,
@@ -3205,7 +3205,7 @@ extension Route53Resolver {
     public func listResolverDnssecConfigsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolverDnssecConfigsRequest, ListResolverDnssecConfigsResponse> {
         let input = ListResolverDnssecConfigsRequest(
             filters: filters, 
@@ -3222,7 +3222,7 @@ extension Route53Resolver {
     @inlinable
     public func listResolverEndpointIpAddressesPaginator(
         _ input: ListResolverEndpointIpAddressesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolverEndpointIpAddressesRequest, ListResolverEndpointIpAddressesResponse> {
         return .init(
             input: input,
@@ -3242,7 +3242,7 @@ extension Route53Resolver {
     public func listResolverEndpointIpAddressesPaginator(
         maxResults: Int? = nil,
         resolverEndpointId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolverEndpointIpAddressesRequest, ListResolverEndpointIpAddressesResponse> {
         let input = ListResolverEndpointIpAddressesRequest(
             maxResults: maxResults, 
@@ -3259,7 +3259,7 @@ extension Route53Resolver {
     @inlinable
     public func listResolverEndpointsPaginator(
         _ input: ListResolverEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolverEndpointsRequest, ListResolverEndpointsResponse> {
         return .init(
             input: input,
@@ -3279,7 +3279,7 @@ extension Route53Resolver {
     public func listResolverEndpointsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolverEndpointsRequest, ListResolverEndpointsResponse> {
         let input = ListResolverEndpointsRequest(
             filters: filters, 
@@ -3296,7 +3296,7 @@ extension Route53Resolver {
     @inlinable
     public func listResolverQueryLogConfigAssociationsPaginator(
         _ input: ListResolverQueryLogConfigAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolverQueryLogConfigAssociationsRequest, ListResolverQueryLogConfigAssociationsResponse> {
         return .init(
             input: input,
@@ -3320,7 +3320,7 @@ extension Route53Resolver {
         maxResults: Int? = nil,
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolverQueryLogConfigAssociationsRequest, ListResolverQueryLogConfigAssociationsResponse> {
         let input = ListResolverQueryLogConfigAssociationsRequest(
             filters: filters, 
@@ -3339,7 +3339,7 @@ extension Route53Resolver {
     @inlinable
     public func listResolverQueryLogConfigsPaginator(
         _ input: ListResolverQueryLogConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolverQueryLogConfigsRequest, ListResolverQueryLogConfigsResponse> {
         return .init(
             input: input,
@@ -3363,7 +3363,7 @@ extension Route53Resolver {
         maxResults: Int? = nil,
         sortBy: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolverQueryLogConfigsRequest, ListResolverQueryLogConfigsResponse> {
         let input = ListResolverQueryLogConfigsRequest(
             filters: filters, 
@@ -3382,7 +3382,7 @@ extension Route53Resolver {
     @inlinable
     public func listResolverRuleAssociationsPaginator(
         _ input: ListResolverRuleAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolverRuleAssociationsRequest, ListResolverRuleAssociationsResponse> {
         return .init(
             input: input,
@@ -3402,7 +3402,7 @@ extension Route53Resolver {
     public func listResolverRuleAssociationsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolverRuleAssociationsRequest, ListResolverRuleAssociationsResponse> {
         let input = ListResolverRuleAssociationsRequest(
             filters: filters, 
@@ -3419,7 +3419,7 @@ extension Route53Resolver {
     @inlinable
     public func listResolverRulesPaginator(
         _ input: ListResolverRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolverRulesRequest, ListResolverRulesResponse> {
         return .init(
             input: input,
@@ -3439,7 +3439,7 @@ extension Route53Resolver {
     public func listResolverRulesPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolverRulesRequest, ListResolverRulesResponse> {
         let input = ListResolverRulesRequest(
             filters: filters, 
@@ -3456,7 +3456,7 @@ extension Route53Resolver {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -3476,7 +3476,7 @@ extension Route53Resolver {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             maxResults: maxResults, 

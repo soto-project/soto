@@ -120,7 +120,7 @@ public struct AppIntegrations: AWSService {
     /// Creates and persists an Application resource.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/applications", 
@@ -160,7 +160,7 @@ public struct AppIntegrations: AWSService {
         namespace: String,
         permissions: [String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             applicationConfig: applicationConfig, 
@@ -182,7 +182,7 @@ public struct AppIntegrations: AWSService {
     /// Creates and persists a DataIntegration resource.  You cannot create a DataIntegration association for a DataIntegration that has been previously associated. Use a different DataIntegration, or recreate the DataIntegration using the CreateDataIntegration API.
     @Sendable
     @inlinable
-    public func createDataIntegration(_ input: CreateDataIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataIntegrationResponse {
+    public func createDataIntegration(_ input: CreateDataIntegrationRequest, logger: Logger = .current) async throws -> CreateDataIntegrationResponse {
         try await self.client.execute(
             operation: "CreateDataIntegration", 
             path: "/dataIntegrations", 
@@ -216,7 +216,7 @@ public struct AppIntegrations: AWSService {
         scheduleConfig: ScheduleConfiguration? = nil,
         sourceURI: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataIntegrationResponse {
         let input = CreateDataIntegrationRequest(
             clientToken: clientToken, 
@@ -235,7 +235,7 @@ public struct AppIntegrations: AWSService {
     /// Creates and persists a DataIntegrationAssociation resource.
     @Sendable
     @inlinable
-    public func createDataIntegrationAssociation(_ input: CreateDataIntegrationAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataIntegrationAssociationResponse {
+    public func createDataIntegrationAssociation(_ input: CreateDataIntegrationAssociationRequest, logger: Logger = .current) async throws -> CreateDataIntegrationAssociationResponse {
         try await self.client.execute(
             operation: "CreateDataIntegrationAssociation", 
             path: "/dataIntegrations/{DataIntegrationIdentifier}/associations", 
@@ -265,7 +265,7 @@ public struct AppIntegrations: AWSService {
         destinationURI: String? = nil,
         executionConfiguration: ExecutionConfiguration? = nil,
         objectConfiguration: [String: [String: [String]]]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataIntegrationAssociationResponse {
         let input = CreateDataIntegrationAssociationRequest(
             clientAssociationMetadata: clientAssociationMetadata, 
@@ -282,7 +282,7 @@ public struct AppIntegrations: AWSService {
     /// Creates an EventIntegration, given a specified name, description, and a reference to an Amazon EventBridge bus in your account and a partner event source that pushes events to that bus. No objects are created in the your account, only metadata that is persisted on the EventIntegration control plane.
     @Sendable
     @inlinable
-    public func createEventIntegration(_ input: CreateEventIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventIntegrationResponse {
+    public func createEventIntegration(_ input: CreateEventIntegrationRequest, logger: Logger = .current) async throws -> CreateEventIntegrationResponse {
         try await self.client.execute(
             operation: "CreateEventIntegration", 
             path: "/eventIntegrations", 
@@ -310,7 +310,7 @@ public struct AppIntegrations: AWSService {
         eventFilter: EventFilter,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventIntegrationResponse {
         let input = CreateEventIntegrationRequest(
             clientToken: clientToken, 
@@ -326,7 +326,7 @@ public struct AppIntegrations: AWSService {
     /// Deletes an application. If the application has associations, you must delete them first. Alternatively, use the force option to delete the application and remove its associations.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationResponse {
+    public func deleteApplication(_ input: DeleteApplicationRequest, logger: Logger = .current) async throws -> DeleteApplicationResponse {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/applications/{Arn}", 
@@ -346,7 +346,7 @@ public struct AppIntegrations: AWSService {
     public func deleteApplication(
         arn: String,
         force: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationResponse {
         let input = DeleteApplicationRequest(
             arn: arn, 
@@ -360,7 +360,7 @@ public struct AppIntegrations: AWSService {
     /// CreateDataIntegration API.
     @Sendable
     @inlinable
-    public func deleteDataIntegration(_ input: DeleteDataIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataIntegrationResponse {
+    public func deleteDataIntegration(_ input: DeleteDataIntegrationRequest, logger: Logger = .current) async throws -> DeleteDataIntegrationResponse {
         try await self.client.execute(
             operation: "DeleteDataIntegration", 
             path: "/dataIntegrations/{DataIntegrationIdentifier}", 
@@ -380,7 +380,7 @@ public struct AppIntegrations: AWSService {
     @inlinable
     public func deleteDataIntegration(
         dataIntegrationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataIntegrationResponse {
         let input = DeleteDataIntegrationRequest(
             dataIntegrationIdentifier: dataIntegrationIdentifier
@@ -391,7 +391,7 @@ public struct AppIntegrations: AWSService {
     /// Deletes the specified existing event integration. If the event integration is associated with clients, the request is rejected.
     @Sendable
     @inlinable
-    public func deleteEventIntegration(_ input: DeleteEventIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventIntegrationResponse {
+    public func deleteEventIntegration(_ input: DeleteEventIntegrationRequest, logger: Logger = .current) async throws -> DeleteEventIntegrationResponse {
         try await self.client.execute(
             operation: "DeleteEventIntegration", 
             path: "/eventIntegrations/{Name}", 
@@ -409,7 +409,7 @@ public struct AppIntegrations: AWSService {
     @inlinable
     public func deleteEventIntegration(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventIntegrationResponse {
         let input = DeleteEventIntegrationRequest(
             name: name
@@ -420,7 +420,7 @@ public struct AppIntegrations: AWSService {
     /// Get an Application resource.
     @Sendable
     @inlinable
-    public func getApplication(_ input: GetApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApplicationResponse {
+    public func getApplication(_ input: GetApplicationRequest, logger: Logger = .current) async throws -> GetApplicationResponse {
         try await self.client.execute(
             operation: "GetApplication", 
             path: "/applications/{Arn}", 
@@ -438,7 +438,7 @@ public struct AppIntegrations: AWSService {
     @inlinable
     public func getApplication(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApplicationResponse {
         let input = GetApplicationRequest(
             arn: arn
@@ -451,7 +451,7 @@ public struct AppIntegrations: AWSService {
     /// CreateDataIntegration API.
     @Sendable
     @inlinable
-    public func getDataIntegration(_ input: GetDataIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataIntegrationResponse {
+    public func getDataIntegration(_ input: GetDataIntegrationRequest, logger: Logger = .current) async throws -> GetDataIntegrationResponse {
         try await self.client.execute(
             operation: "GetDataIntegration", 
             path: "/dataIntegrations/{Identifier}", 
@@ -471,7 +471,7 @@ public struct AppIntegrations: AWSService {
     @inlinable
     public func getDataIntegration(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataIntegrationResponse {
         let input = GetDataIntegrationRequest(
             identifier: identifier
@@ -482,7 +482,7 @@ public struct AppIntegrations: AWSService {
     /// Returns information about the event integration.
     @Sendable
     @inlinable
-    public func getEventIntegration(_ input: GetEventIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventIntegrationResponse {
+    public func getEventIntegration(_ input: GetEventIntegrationRequest, logger: Logger = .current) async throws -> GetEventIntegrationResponse {
         try await self.client.execute(
             operation: "GetEventIntegration", 
             path: "/eventIntegrations/{Name}", 
@@ -500,7 +500,7 @@ public struct AppIntegrations: AWSService {
     @inlinable
     public func getEventIntegration(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventIntegrationResponse {
         let input = GetEventIntegrationRequest(
             name: name
@@ -511,7 +511,7 @@ public struct AppIntegrations: AWSService {
     /// Returns a paginated list of application associations for an application.
     @Sendable
     @inlinable
-    public func listApplicationAssociations(_ input: ListApplicationAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationAssociationsResponse {
+    public func listApplicationAssociations(_ input: ListApplicationAssociationsRequest, logger: Logger = .current) async throws -> ListApplicationAssociationsResponse {
         try await self.client.execute(
             operation: "ListApplicationAssociations", 
             path: "/applications/{ApplicationId}/associations", 
@@ -533,7 +533,7 @@ public struct AppIntegrations: AWSService {
         applicationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationAssociationsResponse {
         let input = ListApplicationAssociationsRequest(
             applicationId: applicationId, 
@@ -546,7 +546,7 @@ public struct AppIntegrations: AWSService {
     /// Lists applications in the account.
     @Sendable
     @inlinable
-    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationsResponse {
+    public func listApplications(_ input: ListApplicationsRequest, logger: Logger = .current) async throws -> ListApplicationsResponse {
         try await self.client.execute(
             operation: "ListApplications", 
             path: "/applications", 
@@ -568,7 +568,7 @@ public struct AppIntegrations: AWSService {
         applicationType: ApplicationType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationsResponse {
         let input = ListApplicationsRequest(
             applicationType: applicationType, 
@@ -583,7 +583,7 @@ public struct AppIntegrations: AWSService {
     /// CreateDataIntegration API.
     @Sendable
     @inlinable
-    public func listDataIntegrationAssociations(_ input: ListDataIntegrationAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataIntegrationAssociationsResponse {
+    public func listDataIntegrationAssociations(_ input: ListDataIntegrationAssociationsRequest, logger: Logger = .current) async throws -> ListDataIntegrationAssociationsResponse {
         try await self.client.execute(
             operation: "ListDataIntegrationAssociations", 
             path: "/dataIntegrations/{DataIntegrationIdentifier}/associations", 
@@ -607,7 +607,7 @@ public struct AppIntegrations: AWSService {
         dataIntegrationIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataIntegrationAssociationsResponse {
         let input = ListDataIntegrationAssociationsRequest(
             dataIntegrationIdentifier: dataIntegrationIdentifier, 
@@ -622,7 +622,7 @@ public struct AppIntegrations: AWSService {
     /// CreateDataIntegration API.
     @Sendable
     @inlinable
-    public func listDataIntegrations(_ input: ListDataIntegrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataIntegrationsResponse {
+    public func listDataIntegrations(_ input: ListDataIntegrationsRequest, logger: Logger = .current) async throws -> ListDataIntegrationsResponse {
         try await self.client.execute(
             operation: "ListDataIntegrations", 
             path: "/dataIntegrations", 
@@ -644,7 +644,7 @@ public struct AppIntegrations: AWSService {
     public func listDataIntegrations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataIntegrationsResponse {
         let input = ListDataIntegrationsRequest(
             maxResults: maxResults, 
@@ -656,7 +656,7 @@ public struct AppIntegrations: AWSService {
     /// Returns a paginated list of event integration associations in the account.
     @Sendable
     @inlinable
-    public func listEventIntegrationAssociations(_ input: ListEventIntegrationAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventIntegrationAssociationsResponse {
+    public func listEventIntegrationAssociations(_ input: ListEventIntegrationAssociationsRequest, logger: Logger = .current) async throws -> ListEventIntegrationAssociationsResponse {
         try await self.client.execute(
             operation: "ListEventIntegrationAssociations", 
             path: "/eventIntegrations/{EventIntegrationName}/associations", 
@@ -678,7 +678,7 @@ public struct AppIntegrations: AWSService {
         eventIntegrationName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventIntegrationAssociationsResponse {
         let input = ListEventIntegrationAssociationsRequest(
             eventIntegrationName: eventIntegrationName, 
@@ -691,7 +691,7 @@ public struct AppIntegrations: AWSService {
     /// Returns a paginated list of event integrations in the account.
     @Sendable
     @inlinable
-    public func listEventIntegrations(_ input: ListEventIntegrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventIntegrationsResponse {
+    public func listEventIntegrations(_ input: ListEventIntegrationsRequest, logger: Logger = .current) async throws -> ListEventIntegrationsResponse {
         try await self.client.execute(
             operation: "ListEventIntegrations", 
             path: "/eventIntegrations", 
@@ -711,7 +711,7 @@ public struct AppIntegrations: AWSService {
     public func listEventIntegrations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventIntegrationsResponse {
         let input = ListEventIntegrationsRequest(
             maxResults: maxResults, 
@@ -723,7 +723,7 @@ public struct AppIntegrations: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -741,7 +741,7 @@ public struct AppIntegrations: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -752,7 +752,7 @@ public struct AppIntegrations: AWSService {
     /// Adds the specified tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -772,7 +772,7 @@ public struct AppIntegrations: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -784,7 +784,7 @@ public struct AppIntegrations: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -804,7 +804,7 @@ public struct AppIntegrations: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -816,7 +816,7 @@ public struct AppIntegrations: AWSService {
     /// Updates and persists an Application resource.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/applications/{Arn}", 
@@ -852,7 +852,7 @@ public struct AppIntegrations: AWSService {
         initializationTimeout: Int? = nil,
         name: String? = nil,
         permissions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             applicationConfig: applicationConfig, 
@@ -874,7 +874,7 @@ public struct AppIntegrations: AWSService {
     /// CreateDataIntegration API.
     @Sendable
     @inlinable
-    public func updateDataIntegration(_ input: UpdateDataIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataIntegrationResponse {
+    public func updateDataIntegration(_ input: UpdateDataIntegrationRequest, logger: Logger = .current) async throws -> UpdateDataIntegrationResponse {
         try await self.client.execute(
             operation: "UpdateDataIntegration", 
             path: "/dataIntegrations/{Identifier}", 
@@ -898,7 +898,7 @@ public struct AppIntegrations: AWSService {
         description: String? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataIntegrationResponse {
         let input = UpdateDataIntegrationRequest(
             description: description, 
@@ -911,7 +911,7 @@ public struct AppIntegrations: AWSService {
     /// Updates and persists a DataIntegrationAssociation resource.   Updating a DataIntegrationAssociation with ExecutionConfiguration will rerun the on-demand job.
     @Sendable
     @inlinable
-    public func updateDataIntegrationAssociation(_ input: UpdateDataIntegrationAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataIntegrationAssociationResponse {
+    public func updateDataIntegrationAssociation(_ input: UpdateDataIntegrationAssociationRequest, logger: Logger = .current) async throws -> UpdateDataIntegrationAssociationResponse {
         try await self.client.execute(
             operation: "UpdateDataIntegrationAssociation", 
             path: "/dataIntegrations/{DataIntegrationIdentifier}/associations/{DataIntegrationAssociationIdentifier}", 
@@ -933,7 +933,7 @@ public struct AppIntegrations: AWSService {
         dataIntegrationAssociationIdentifier: String,
         dataIntegrationIdentifier: String,
         executionConfiguration: ExecutionConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataIntegrationAssociationResponse {
         let input = UpdateDataIntegrationAssociationRequest(
             dataIntegrationAssociationIdentifier: dataIntegrationAssociationIdentifier, 
@@ -946,7 +946,7 @@ public struct AppIntegrations: AWSService {
     /// Updates the description of an event integration.
     @Sendable
     @inlinable
-    public func updateEventIntegration(_ input: UpdateEventIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventIntegrationResponse {
+    public func updateEventIntegration(_ input: UpdateEventIntegrationRequest, logger: Logger = .current) async throws -> UpdateEventIntegrationResponse {
         try await self.client.execute(
             operation: "UpdateEventIntegration", 
             path: "/eventIntegrations/{Name}", 
@@ -966,7 +966,7 @@ public struct AppIntegrations: AWSService {
     public func updateEventIntegration(
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventIntegrationResponse {
         let input = UpdateEventIntegrationRequest(
             description: description, 
@@ -997,7 +997,7 @@ extension AppIntegrations {
     @inlinable
     public func listApplicationAssociationsPaginator(
         _ input: ListApplicationAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationAssociationsRequest, ListApplicationAssociationsResponse> {
         return .init(
             input: input,
@@ -1017,7 +1017,7 @@ extension AppIntegrations {
     public func listApplicationAssociationsPaginator(
         applicationId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationAssociationsRequest, ListApplicationAssociationsResponse> {
         let input = ListApplicationAssociationsRequest(
             applicationId: applicationId, 
@@ -1034,7 +1034,7 @@ extension AppIntegrations {
     @inlinable
     public func listApplicationsPaginator(
         _ input: ListApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         return .init(
             input: input,
@@ -1054,7 +1054,7 @@ extension AppIntegrations {
     public func listApplicationsPaginator(
         applicationType: ApplicationType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationsRequest, ListApplicationsResponse> {
         let input = ListApplicationsRequest(
             applicationType: applicationType, 
@@ -1071,7 +1071,7 @@ extension AppIntegrations {
     @inlinable
     public func listDataIntegrationAssociationsPaginator(
         _ input: ListDataIntegrationAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationAssociationsRequest, ListDataIntegrationAssociationsResponse> {
         return .init(
             input: input,
@@ -1091,7 +1091,7 @@ extension AppIntegrations {
     public func listDataIntegrationAssociationsPaginator(
         dataIntegrationIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationAssociationsRequest, ListDataIntegrationAssociationsResponse> {
         let input = ListDataIntegrationAssociationsRequest(
             dataIntegrationIdentifier: dataIntegrationIdentifier, 
@@ -1108,7 +1108,7 @@ extension AppIntegrations {
     @inlinable
     public func listDataIntegrationsPaginator(
         _ input: ListDataIntegrationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationsRequest, ListDataIntegrationsResponse> {
         return .init(
             input: input,
@@ -1126,7 +1126,7 @@ extension AppIntegrations {
     @inlinable
     public func listDataIntegrationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataIntegrationsRequest, ListDataIntegrationsResponse> {
         let input = ListDataIntegrationsRequest(
             maxResults: maxResults
@@ -1142,7 +1142,7 @@ extension AppIntegrations {
     @inlinable
     public func listEventIntegrationAssociationsPaginator(
         _ input: ListEventIntegrationAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventIntegrationAssociationsRequest, ListEventIntegrationAssociationsResponse> {
         return .init(
             input: input,
@@ -1162,7 +1162,7 @@ extension AppIntegrations {
     public func listEventIntegrationAssociationsPaginator(
         eventIntegrationName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventIntegrationAssociationsRequest, ListEventIntegrationAssociationsResponse> {
         let input = ListEventIntegrationAssociationsRequest(
             eventIntegrationName: eventIntegrationName, 
@@ -1179,7 +1179,7 @@ extension AppIntegrations {
     @inlinable
     public func listEventIntegrationsPaginator(
         _ input: ListEventIntegrationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventIntegrationsRequest, ListEventIntegrationsResponse> {
         return .init(
             input: input,
@@ -1197,7 +1197,7 @@ extension AppIntegrations {
     @inlinable
     public func listEventIntegrationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventIntegrationsRequest, ListEventIntegrationsResponse> {
         let input = ListEventIntegrationsRequest(
             maxResults: maxResults

@@ -180,7 +180,7 @@ public struct Athena: AWSService {
     /// Returns the details of a single named query or a list of up to 50 queries, which you provide as an array of query ID strings. Requires you to have access to the workgroup in which the queries were saved. Use ListNamedQueriesInput to get the list of named query IDs in the specified workgroup. If information could not be retrieved for a submitted query ID, information about the query ID submitted is listed under UnprocessedNamedQueryId. Named queries differ from executed queries. Use BatchGetQueryExecutionInput to get details about each unique query execution, and ListQueryExecutionsInput to get a list of query execution IDs.
     @Sendable
     @inlinable
-    public func batchGetNamedQuery(_ input: BatchGetNamedQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetNamedQueryOutput {
+    public func batchGetNamedQuery(_ input: BatchGetNamedQueryInput, logger: Logger = .current) async throws -> BatchGetNamedQueryOutput {
         try await self.client.execute(
             operation: "BatchGetNamedQuery", 
             path: "/", 
@@ -198,7 +198,7 @@ public struct Athena: AWSService {
     @inlinable
     public func batchGetNamedQuery(
         namedQueryIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetNamedQueryOutput {
         let input = BatchGetNamedQueryInput(
             namedQueryIds: namedQueryIds
@@ -209,7 +209,7 @@ public struct Athena: AWSService {
     /// Returns the details of a single prepared statement or a list of up to 256 prepared statements for the array of prepared statement names that you provide. Requires you to have access to the workgroup to which the prepared statements belong. If a prepared statement cannot be retrieved for the name specified, the statement is listed in UnprocessedPreparedStatementNames.
     @Sendable
     @inlinable
-    public func batchGetPreparedStatement(_ input: BatchGetPreparedStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetPreparedStatementOutput {
+    public func batchGetPreparedStatement(_ input: BatchGetPreparedStatementInput, logger: Logger = .current) async throws -> BatchGetPreparedStatementOutput {
         try await self.client.execute(
             operation: "BatchGetPreparedStatement", 
             path: "/", 
@@ -229,7 +229,7 @@ public struct Athena: AWSService {
     public func batchGetPreparedStatement(
         preparedStatementNames: [String],
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetPreparedStatementOutput {
         let input = BatchGetPreparedStatementInput(
             preparedStatementNames: preparedStatementNames, 
@@ -241,7 +241,7 @@ public struct Athena: AWSService {
     /// Returns the details of a single query execution or a list of up to 50 query executions, which you provide as an array of query execution ID strings. Requires you to have access to the workgroup in which the queries ran. To get a list of query execution IDs, use ListQueryExecutionsInput$WorkGroup. Query executions differ from named (saved) queries. Use BatchGetNamedQueryInput to get details about named queries.
     @Sendable
     @inlinable
-    public func batchGetQueryExecution(_ input: BatchGetQueryExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetQueryExecutionOutput {
+    public func batchGetQueryExecution(_ input: BatchGetQueryExecutionInput, logger: Logger = .current) async throws -> BatchGetQueryExecutionOutput {
         try await self.client.execute(
             operation: "BatchGetQueryExecution", 
             path: "/", 
@@ -259,7 +259,7 @@ public struct Athena: AWSService {
     @inlinable
     public func batchGetQueryExecution(
         queryExecutionIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetQueryExecutionOutput {
         let input = BatchGetQueryExecutionInput(
             queryExecutionIds: queryExecutionIds
@@ -270,7 +270,7 @@ public struct Athena: AWSService {
     /// Cancels the capacity reservation with the specified name. Cancelled reservations remain in your account and will be deleted 45 days after cancellation. During the 45 days, you cannot re-purpose or reuse a reservation that has been cancelled, but you can refer to its tags and view it for historical reference.
     @Sendable
     @inlinable
-    public func cancelCapacityReservation(_ input: CancelCapacityReservationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelCapacityReservationOutput {
+    public func cancelCapacityReservation(_ input: CancelCapacityReservationInput, logger: Logger = .current) async throws -> CancelCapacityReservationOutput {
         try await self.client.execute(
             operation: "CancelCapacityReservation", 
             path: "/", 
@@ -288,7 +288,7 @@ public struct Athena: AWSService {
     @inlinable
     public func cancelCapacityReservation(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelCapacityReservationOutput {
         let input = CancelCapacityReservationInput(
             name: name
@@ -299,7 +299,7 @@ public struct Athena: AWSService {
     /// Creates a capacity reservation with the specified name and number of requested data processing units.
     @Sendable
     @inlinable
-    public func createCapacityReservation(_ input: CreateCapacityReservationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCapacityReservationOutput {
+    public func createCapacityReservation(_ input: CreateCapacityReservationInput, logger: Logger = .current) async throws -> CreateCapacityReservationOutput {
         try await self.client.execute(
             operation: "CreateCapacityReservation", 
             path: "/", 
@@ -321,7 +321,7 @@ public struct Athena: AWSService {
         name: String,
         tags: [Tag]? = nil,
         targetDpus: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCapacityReservationOutput {
         let input = CreateCapacityReservationInput(
             name: name, 
@@ -334,7 +334,7 @@ public struct Athena: AWSService {
     /// Creates (registers) a data catalog with the specified name and properties. Catalogs created are visible to all users of the same Amazon Web Services account. For a FEDERATED catalog, this API operation creates the following resources.   CFN Stack Name with a maximum length of 128 characters and prefix athenafederatedcatalog-CATALOG_NAME_SANITIZED with length 23 characters.   Lambda Function Name with a maximum length of 64 characters and prefix athenafederatedcatalog_CATALOG_NAME_SANITIZED with length 23 characters.   Glue Connection Name with a maximum length of 255 characters and a prefix athenafederatedcatalog_CATALOG_NAME_SANITIZED with length 23 characters.
     @Sendable
     @inlinable
-    public func createDataCatalog(_ input: CreateDataCatalogInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataCatalogOutput {
+    public func createDataCatalog(_ input: CreateDataCatalogInput, logger: Logger = .current) async throws -> CreateDataCatalogOutput {
         try await self.client.execute(
             operation: "CreateDataCatalog", 
             path: "/", 
@@ -360,7 +360,7 @@ public struct Athena: AWSService {
         parameters: [String: String]? = nil,
         tags: [Tag]? = nil,
         type: DataCatalogType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataCatalogOutput {
         let input = CreateDataCatalogInput(
             description: description, 
@@ -375,7 +375,7 @@ public struct Athena: AWSService {
     /// Creates a named query in the specified workgroup. Requires that you have access to the workgroup.
     @Sendable
     @inlinable
-    public func createNamedQuery(_ input: CreateNamedQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNamedQueryOutput {
+    public func createNamedQuery(_ input: CreateNamedQueryInput, logger: Logger = .current) async throws -> CreateNamedQueryOutput {
         try await self.client.execute(
             operation: "CreateNamedQuery", 
             path: "/", 
@@ -403,7 +403,7 @@ public struct Athena: AWSService {
         name: String,
         queryString: String,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNamedQueryOutput {
         let input = CreateNamedQueryInput(
             clientRequestToken: clientRequestToken, 
@@ -419,7 +419,7 @@ public struct Athena: AWSService {
     /// Creates an empty ipynb file in the specified Apache Spark enabled workgroup. Throws an error if a file in the workgroup with the same name already exists.
     @Sendable
     @inlinable
-    public func createNotebook(_ input: CreateNotebookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotebookOutput {
+    public func createNotebook(_ input: CreateNotebookInput, logger: Logger = .current) async throws -> CreateNotebookOutput {
         try await self.client.execute(
             operation: "CreateNotebook", 
             path: "/", 
@@ -441,7 +441,7 @@ public struct Athena: AWSService {
         clientRequestToken: String? = nil,
         name: String,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotebookOutput {
         let input = CreateNotebookInput(
             clientRequestToken: clientRequestToken, 
@@ -454,7 +454,7 @@ public struct Athena: AWSService {
     /// Creates a prepared statement for use with SQL queries in Athena.
     @Sendable
     @inlinable
-    public func createPreparedStatement(_ input: CreatePreparedStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePreparedStatementOutput {
+    public func createPreparedStatement(_ input: CreatePreparedStatementInput, logger: Logger = .current) async throws -> CreatePreparedStatementOutput {
         try await self.client.execute(
             operation: "CreatePreparedStatement", 
             path: "/", 
@@ -478,7 +478,7 @@ public struct Athena: AWSService {
         queryStatement: String,
         statementName: String,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePreparedStatementOutput {
         let input = CreatePreparedStatementInput(
             description: description, 
@@ -492,7 +492,7 @@ public struct Athena: AWSService {
     /// Gets an authentication token and the URL at which the notebook can be accessed. During programmatic access, CreatePresignedNotebookUrl must be called every 10 minutes to refresh the authentication token. For information about granting programmatic access, see Grant programmatic access.
     @Sendable
     @inlinable
-    public func createPresignedNotebookUrl(_ input: CreatePresignedNotebookUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePresignedNotebookUrlResponse {
+    public func createPresignedNotebookUrl(_ input: CreatePresignedNotebookUrlRequest, logger: Logger = .current) async throws -> CreatePresignedNotebookUrlResponse {
         try await self.client.execute(
             operation: "CreatePresignedNotebookUrl", 
             path: "/", 
@@ -510,7 +510,7 @@ public struct Athena: AWSService {
     @inlinable
     public func createPresignedNotebookUrl(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePresignedNotebookUrlResponse {
         let input = CreatePresignedNotebookUrlRequest(
             sessionId: sessionId
@@ -521,7 +521,7 @@ public struct Athena: AWSService {
     /// Creates a workgroup with the specified name. A workgroup can be an Apache Spark enabled workgroup or an Athena SQL workgroup.
     @Sendable
     @inlinable
-    public func createWorkGroup(_ input: CreateWorkGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkGroupOutput {
+    public func createWorkGroup(_ input: CreateWorkGroupInput, logger: Logger = .current) async throws -> CreateWorkGroupOutput {
         try await self.client.execute(
             operation: "CreateWorkGroup", 
             path: "/", 
@@ -545,7 +545,7 @@ public struct Athena: AWSService {
         description: String? = nil,
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkGroupOutput {
         let input = CreateWorkGroupInput(
             configuration: configuration, 
@@ -559,7 +559,7 @@ public struct Athena: AWSService {
     /// Deletes a cancelled capacity reservation. A reservation must be cancelled before it can be deleted. A deleted reservation is immediately removed from your account and can no longer be referenced, including by its ARN. A deleted reservation cannot be called by GetCapacityReservation, and deleted reservations do not appear in the output of ListCapacityReservations.
     @Sendable
     @inlinable
-    public func deleteCapacityReservation(_ input: DeleteCapacityReservationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCapacityReservationOutput {
+    public func deleteCapacityReservation(_ input: DeleteCapacityReservationInput, logger: Logger = .current) async throws -> DeleteCapacityReservationOutput {
         try await self.client.execute(
             operation: "DeleteCapacityReservation", 
             path: "/", 
@@ -577,7 +577,7 @@ public struct Athena: AWSService {
     @inlinable
     public func deleteCapacityReservation(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCapacityReservationOutput {
         let input = DeleteCapacityReservationInput(
             name: name
@@ -588,7 +588,7 @@ public struct Athena: AWSService {
     /// Deletes a data catalog.
     @Sendable
     @inlinable
-    public func deleteDataCatalog(_ input: DeleteDataCatalogInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataCatalogOutput {
+    public func deleteDataCatalog(_ input: DeleteDataCatalogInput, logger: Logger = .current) async throws -> DeleteDataCatalogOutput {
         try await self.client.execute(
             operation: "DeleteDataCatalog", 
             path: "/", 
@@ -608,7 +608,7 @@ public struct Athena: AWSService {
     public func deleteDataCatalog(
         deleteCatalogOnly: Bool? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataCatalogOutput {
         let input = DeleteDataCatalogInput(
             deleteCatalogOnly: deleteCatalogOnly, 
@@ -620,7 +620,7 @@ public struct Athena: AWSService {
     /// Deletes the named query if you have access to the workgroup in which the query was saved.
     @Sendable
     @inlinable
-    public func deleteNamedQuery(_ input: DeleteNamedQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNamedQueryOutput {
+    public func deleteNamedQuery(_ input: DeleteNamedQueryInput, logger: Logger = .current) async throws -> DeleteNamedQueryOutput {
         try await self.client.execute(
             operation: "DeleteNamedQuery", 
             path: "/", 
@@ -638,7 +638,7 @@ public struct Athena: AWSService {
     @inlinable
     public func deleteNamedQuery(
         namedQueryId: String = DeleteNamedQueryInput.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNamedQueryOutput {
         let input = DeleteNamedQueryInput(
             namedQueryId: namedQueryId
@@ -649,7 +649,7 @@ public struct Athena: AWSService {
     /// Deletes the specified notebook.
     @Sendable
     @inlinable
-    public func deleteNotebook(_ input: DeleteNotebookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNotebookOutput {
+    public func deleteNotebook(_ input: DeleteNotebookInput, logger: Logger = .current) async throws -> DeleteNotebookOutput {
         try await self.client.execute(
             operation: "DeleteNotebook", 
             path: "/", 
@@ -667,7 +667,7 @@ public struct Athena: AWSService {
     @inlinable
     public func deleteNotebook(
         notebookId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNotebookOutput {
         let input = DeleteNotebookInput(
             notebookId: notebookId
@@ -678,7 +678,7 @@ public struct Athena: AWSService {
     /// Deletes the prepared statement with the specified name from the specified workgroup.
     @Sendable
     @inlinable
-    public func deletePreparedStatement(_ input: DeletePreparedStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePreparedStatementOutput {
+    public func deletePreparedStatement(_ input: DeletePreparedStatementInput, logger: Logger = .current) async throws -> DeletePreparedStatementOutput {
         try await self.client.execute(
             operation: "DeletePreparedStatement", 
             path: "/", 
@@ -698,7 +698,7 @@ public struct Athena: AWSService {
     public func deletePreparedStatement(
         statementName: String,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePreparedStatementOutput {
         let input = DeletePreparedStatementInput(
             statementName: statementName, 
@@ -710,7 +710,7 @@ public struct Athena: AWSService {
     /// Deletes the workgroup with the specified name. The primary workgroup cannot be deleted.
     @Sendable
     @inlinable
-    public func deleteWorkGroup(_ input: DeleteWorkGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkGroupOutput {
+    public func deleteWorkGroup(_ input: DeleteWorkGroupInput, logger: Logger = .current) async throws -> DeleteWorkGroupOutput {
         try await self.client.execute(
             operation: "DeleteWorkGroup", 
             path: "/", 
@@ -730,7 +730,7 @@ public struct Athena: AWSService {
     public func deleteWorkGroup(
         recursiveDeleteOption: Bool? = nil,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkGroupOutput {
         let input = DeleteWorkGroupInput(
             recursiveDeleteOption: recursiveDeleteOption, 
@@ -742,7 +742,7 @@ public struct Athena: AWSService {
     /// Exports the specified notebook and its metadata.
     @Sendable
     @inlinable
-    public func exportNotebook(_ input: ExportNotebookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportNotebookOutput {
+    public func exportNotebook(_ input: ExportNotebookInput, logger: Logger = .current) async throws -> ExportNotebookOutput {
         try await self.client.execute(
             operation: "ExportNotebook", 
             path: "/", 
@@ -760,7 +760,7 @@ public struct Athena: AWSService {
     @inlinable
     public func exportNotebook(
         notebookId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportNotebookOutput {
         let input = ExportNotebookInput(
             notebookId: notebookId
@@ -771,7 +771,7 @@ public struct Athena: AWSService {
     /// Describes a previously submitted calculation execution.
     @Sendable
     @inlinable
-    public func getCalculationExecution(_ input: GetCalculationExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCalculationExecutionResponse {
+    public func getCalculationExecution(_ input: GetCalculationExecutionRequest, logger: Logger = .current) async throws -> GetCalculationExecutionResponse {
         try await self.client.execute(
             operation: "GetCalculationExecution", 
             path: "/", 
@@ -789,7 +789,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getCalculationExecution(
         calculationExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCalculationExecutionResponse {
         let input = GetCalculationExecutionRequest(
             calculationExecutionId: calculationExecutionId
@@ -800,7 +800,7 @@ public struct Athena: AWSService {
     /// Retrieves the unencrypted code that was executed for the calculation.
     @Sendable
     @inlinable
-    public func getCalculationExecutionCode(_ input: GetCalculationExecutionCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCalculationExecutionCodeResponse {
+    public func getCalculationExecutionCode(_ input: GetCalculationExecutionCodeRequest, logger: Logger = .current) async throws -> GetCalculationExecutionCodeResponse {
         try await self.client.execute(
             operation: "GetCalculationExecutionCode", 
             path: "/", 
@@ -818,7 +818,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getCalculationExecutionCode(
         calculationExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCalculationExecutionCodeResponse {
         let input = GetCalculationExecutionCodeRequest(
             calculationExecutionId: calculationExecutionId
@@ -829,7 +829,7 @@ public struct Athena: AWSService {
     /// Gets the status of a current calculation.
     @Sendable
     @inlinable
-    public func getCalculationExecutionStatus(_ input: GetCalculationExecutionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCalculationExecutionStatusResponse {
+    public func getCalculationExecutionStatus(_ input: GetCalculationExecutionStatusRequest, logger: Logger = .current) async throws -> GetCalculationExecutionStatusResponse {
         try await self.client.execute(
             operation: "GetCalculationExecutionStatus", 
             path: "/", 
@@ -847,7 +847,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getCalculationExecutionStatus(
         calculationExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCalculationExecutionStatusResponse {
         let input = GetCalculationExecutionStatusRequest(
             calculationExecutionId: calculationExecutionId
@@ -858,7 +858,7 @@ public struct Athena: AWSService {
     /// Gets the capacity assignment configuration for a capacity reservation, if one exists.
     @Sendable
     @inlinable
-    public func getCapacityAssignmentConfiguration(_ input: GetCapacityAssignmentConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCapacityAssignmentConfigurationOutput {
+    public func getCapacityAssignmentConfiguration(_ input: GetCapacityAssignmentConfigurationInput, logger: Logger = .current) async throws -> GetCapacityAssignmentConfigurationOutput {
         try await self.client.execute(
             operation: "GetCapacityAssignmentConfiguration", 
             path: "/", 
@@ -876,7 +876,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getCapacityAssignmentConfiguration(
         capacityReservationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCapacityAssignmentConfigurationOutput {
         let input = GetCapacityAssignmentConfigurationInput(
             capacityReservationName: capacityReservationName
@@ -887,7 +887,7 @@ public struct Athena: AWSService {
     /// Returns information about the capacity reservation with the specified name.
     @Sendable
     @inlinable
-    public func getCapacityReservation(_ input: GetCapacityReservationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCapacityReservationOutput {
+    public func getCapacityReservation(_ input: GetCapacityReservationInput, logger: Logger = .current) async throws -> GetCapacityReservationOutput {
         try await self.client.execute(
             operation: "GetCapacityReservation", 
             path: "/", 
@@ -905,7 +905,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getCapacityReservation(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCapacityReservationOutput {
         let input = GetCapacityReservationInput(
             name: name
@@ -916,7 +916,7 @@ public struct Athena: AWSService {
     /// Returns the specified data catalog.
     @Sendable
     @inlinable
-    public func getDataCatalog(_ input: GetDataCatalogInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataCatalogOutput {
+    public func getDataCatalog(_ input: GetDataCatalogInput, logger: Logger = .current) async throws -> GetDataCatalogOutput {
         try await self.client.execute(
             operation: "GetDataCatalog", 
             path: "/", 
@@ -936,7 +936,7 @@ public struct Athena: AWSService {
     public func getDataCatalog(
         name: String,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataCatalogOutput {
         let input = GetDataCatalogInput(
             name: name, 
@@ -948,7 +948,7 @@ public struct Athena: AWSService {
     /// Returns a database object for the specified database and data catalog.
     @Sendable
     @inlinable
-    public func getDatabase(_ input: GetDatabaseInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatabaseOutput {
+    public func getDatabase(_ input: GetDatabaseInput, logger: Logger = .current) async throws -> GetDatabaseOutput {
         try await self.client.execute(
             operation: "GetDatabase", 
             path: "/", 
@@ -970,7 +970,7 @@ public struct Athena: AWSService {
         catalogName: String,
         databaseName: String,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDatabaseOutput {
         let input = GetDatabaseInput(
             catalogName: catalogName, 
@@ -983,7 +983,7 @@ public struct Athena: AWSService {
     /// Returns information about a single query. Requires that you have access to the workgroup in which the query was saved.
     @Sendable
     @inlinable
-    public func getNamedQuery(_ input: GetNamedQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNamedQueryOutput {
+    public func getNamedQuery(_ input: GetNamedQueryInput, logger: Logger = .current) async throws -> GetNamedQueryOutput {
         try await self.client.execute(
             operation: "GetNamedQuery", 
             path: "/", 
@@ -1001,7 +1001,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getNamedQuery(
         namedQueryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNamedQueryOutput {
         let input = GetNamedQueryInput(
             namedQueryId: namedQueryId
@@ -1012,7 +1012,7 @@ public struct Athena: AWSService {
     /// Retrieves notebook metadata for the specified notebook ID.
     @Sendable
     @inlinable
-    public func getNotebookMetadata(_ input: GetNotebookMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNotebookMetadataOutput {
+    public func getNotebookMetadata(_ input: GetNotebookMetadataInput, logger: Logger = .current) async throws -> GetNotebookMetadataOutput {
         try await self.client.execute(
             operation: "GetNotebookMetadata", 
             path: "/", 
@@ -1030,7 +1030,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getNotebookMetadata(
         notebookId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNotebookMetadataOutput {
         let input = GetNotebookMetadataInput(
             notebookId: notebookId
@@ -1041,7 +1041,7 @@ public struct Athena: AWSService {
     /// Retrieves the prepared statement with the specified name from the specified workgroup.
     @Sendable
     @inlinable
-    public func getPreparedStatement(_ input: GetPreparedStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPreparedStatementOutput {
+    public func getPreparedStatement(_ input: GetPreparedStatementInput, logger: Logger = .current) async throws -> GetPreparedStatementOutput {
         try await self.client.execute(
             operation: "GetPreparedStatement", 
             path: "/", 
@@ -1061,7 +1061,7 @@ public struct Athena: AWSService {
     public func getPreparedStatement(
         statementName: String,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPreparedStatementOutput {
         let input = GetPreparedStatementInput(
             statementName: statementName, 
@@ -1073,7 +1073,7 @@ public struct Athena: AWSService {
     /// Returns information about a single execution of a query if you have access to the workgroup in which the query ran. Each time a query executes, information about the query execution is saved with a unique ID.
     @Sendable
     @inlinable
-    public func getQueryExecution(_ input: GetQueryExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryExecutionOutput {
+    public func getQueryExecution(_ input: GetQueryExecutionInput, logger: Logger = .current) async throws -> GetQueryExecutionOutput {
         try await self.client.execute(
             operation: "GetQueryExecution", 
             path: "/", 
@@ -1091,7 +1091,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getQueryExecution(
         queryExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryExecutionOutput {
         let input = GetQueryExecutionInput(
             queryExecutionId: queryExecutionId
@@ -1102,7 +1102,7 @@ public struct Athena: AWSService {
     /// Streams the results of a single query execution specified by QueryExecutionId from the Athena query results location in Amazon S3. For more information, see Working with query results, recent queries, and output files in the Amazon Athena User Guide. This request does not execute the query but returns results. Use StartQueryExecution to run a query. To stream query results successfully, the IAM principal with permission to call GetQueryResults also must have permissions to the Amazon S3 GetObject action for the Athena query results location.  IAM principals with permission to the Amazon S3 GetObject action for the query results location are able to retrieve query results from Amazon S3 even if permission to the GetQueryResults action is denied. To restrict user or role access, ensure that Amazon S3 permissions to the Athena query location are denied.
     @Sendable
     @inlinable
-    public func getQueryResults(_ input: GetQueryResultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryResultsOutput {
+    public func getQueryResults(_ input: GetQueryResultsInput, logger: Logger = .current) async throws -> GetQueryResultsOutput {
         try await self.client.execute(
             operation: "GetQueryResults", 
             path: "/", 
@@ -1126,7 +1126,7 @@ public struct Athena: AWSService {
         nextToken: String? = nil,
         queryExecutionId: String,
         queryResultType: QueryResultType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryResultsOutput {
         let input = GetQueryResultsInput(
             maxResults: maxResults, 
@@ -1140,7 +1140,7 @@ public struct Athena: AWSService {
     /// Returns query execution runtime statistics related to a single execution of a query if you have access to the workgroup in which the query ran. Statistics from the Timeline section of the response object are available as soon as QueryExecutionStatus$State is in a SUCCEEDED or FAILED state. The remaining non-timeline statistics in the response (like stage-level input and output row count and data size) are updated asynchronously and may not be available immediately after a query completes or, in some cases, may not be returned. The non-timeline statistics are also not included when a query has row-level filters defined in Lake Formation.
     @Sendable
     @inlinable
-    public func getQueryRuntimeStatistics(_ input: GetQueryRuntimeStatisticsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryRuntimeStatisticsOutput {
+    public func getQueryRuntimeStatistics(_ input: GetQueryRuntimeStatisticsInput, logger: Logger = .current) async throws -> GetQueryRuntimeStatisticsOutput {
         try await self.client.execute(
             operation: "GetQueryRuntimeStatistics", 
             path: "/", 
@@ -1158,7 +1158,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getQueryRuntimeStatistics(
         queryExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryRuntimeStatisticsOutput {
         let input = GetQueryRuntimeStatisticsInput(
             queryExecutionId: queryExecutionId
@@ -1169,7 +1169,7 @@ public struct Athena: AWSService {
     /// Gets the Live UI/Persistence UI for a session.
     @Sendable
     @inlinable
-    public func getResourceDashboard(_ input: GetResourceDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceDashboardResponse {
+    public func getResourceDashboard(_ input: GetResourceDashboardRequest, logger: Logger = .current) async throws -> GetResourceDashboardResponse {
         try await self.client.execute(
             operation: "GetResourceDashboard", 
             path: "/", 
@@ -1187,7 +1187,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getResourceDashboard(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceDashboardResponse {
         let input = GetResourceDashboardRequest(
             resourceARN: resourceARN
@@ -1198,7 +1198,7 @@ public struct Athena: AWSService {
     /// Gets the full details of a previously created session, including the session status and configuration.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/", 
@@ -1216,7 +1216,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getSession(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             sessionId: sessionId
@@ -1227,7 +1227,7 @@ public struct Athena: AWSService {
     /// Gets a connection endpoint and authentication token for a given session Id.
     @Sendable
     @inlinable
-    public func getSessionEndpoint(_ input: GetSessionEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionEndpointResponse {
+    public func getSessionEndpoint(_ input: GetSessionEndpointRequest, logger: Logger = .current) async throws -> GetSessionEndpointResponse {
         try await self.client.execute(
             operation: "GetSessionEndpoint", 
             path: "/", 
@@ -1245,7 +1245,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getSessionEndpoint(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionEndpointResponse {
         let input = GetSessionEndpointRequest(
             sessionId: sessionId
@@ -1256,7 +1256,7 @@ public struct Athena: AWSService {
     /// Gets the current status of a session.
     @Sendable
     @inlinable
-    public func getSessionStatus(_ input: GetSessionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionStatusResponse {
+    public func getSessionStatus(_ input: GetSessionStatusRequest, logger: Logger = .current) async throws -> GetSessionStatusResponse {
         try await self.client.execute(
             operation: "GetSessionStatus", 
             path: "/", 
@@ -1274,7 +1274,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getSessionStatus(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionStatusResponse {
         let input = GetSessionStatusRequest(
             sessionId: sessionId
@@ -1285,7 +1285,7 @@ public struct Athena: AWSService {
     /// Returns table metadata for the specified catalog, database, and table.
     @Sendable
     @inlinable
-    public func getTableMetadata(_ input: GetTableMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableMetadataOutput {
+    public func getTableMetadata(_ input: GetTableMetadataInput, logger: Logger = .current) async throws -> GetTableMetadataOutput {
         try await self.client.execute(
             operation: "GetTableMetadata", 
             path: "/", 
@@ -1309,7 +1309,7 @@ public struct Athena: AWSService {
         databaseName: String,
         tableName: String,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableMetadataOutput {
         let input = GetTableMetadataInput(
             catalogName: catalogName, 
@@ -1323,7 +1323,7 @@ public struct Athena: AWSService {
     /// Returns information about the workgroup with the specified name.
     @Sendable
     @inlinable
-    public func getWorkGroup(_ input: GetWorkGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkGroupOutput {
+    public func getWorkGroup(_ input: GetWorkGroupInput, logger: Logger = .current) async throws -> GetWorkGroupOutput {
         try await self.client.execute(
             operation: "GetWorkGroup", 
             path: "/", 
@@ -1341,7 +1341,7 @@ public struct Athena: AWSService {
     @inlinable
     public func getWorkGroup(
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkGroupOutput {
         let input = GetWorkGroupInput(
             workGroup: workGroup
@@ -1352,7 +1352,7 @@ public struct Athena: AWSService {
     /// Imports a single ipynb file to a Spark enabled workgroup. To import the notebook, the request must specify a value for either Payload or NoteBookS3LocationUri. If neither is specified or both are specified, an InvalidRequestException occurs. The maximum file size that can be imported is 10 megabytes. If an ipynb file with the same name already exists in the workgroup, throws an error.
     @Sendable
     @inlinable
-    public func importNotebook(_ input: ImportNotebookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportNotebookOutput {
+    public func importNotebook(_ input: ImportNotebookInput, logger: Logger = .current) async throws -> ImportNotebookOutput {
         try await self.client.execute(
             operation: "ImportNotebook", 
             path: "/", 
@@ -1380,7 +1380,7 @@ public struct Athena: AWSService {
         payload: String? = nil,
         type: NotebookType,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportNotebookOutput {
         let input = ImportNotebookInput(
             clientRequestToken: clientRequestToken, 
@@ -1396,7 +1396,7 @@ public struct Athena: AWSService {
     /// Returns the supported DPU sizes for the supported application runtimes (for example, Athena notebook version 1).
     @Sendable
     @inlinable
-    public func listApplicationDPUSizes(_ input: ListApplicationDPUSizesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApplicationDPUSizesOutput {
+    public func listApplicationDPUSizes(_ input: ListApplicationDPUSizesInput, logger: Logger = .current) async throws -> ListApplicationDPUSizesOutput {
         try await self.client.execute(
             operation: "ListApplicationDPUSizes", 
             path: "/", 
@@ -1416,7 +1416,7 @@ public struct Athena: AWSService {
     public func listApplicationDPUSizes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApplicationDPUSizesOutput {
         let input = ListApplicationDPUSizesInput(
             maxResults: maxResults, 
@@ -1428,7 +1428,7 @@ public struct Athena: AWSService {
     /// Lists the calculations that have been submitted to a session in descending order. Newer calculations are listed first; older calculations are listed later.
     @Sendable
     @inlinable
-    public func listCalculationExecutions(_ input: ListCalculationExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCalculationExecutionsResponse {
+    public func listCalculationExecutions(_ input: ListCalculationExecutionsRequest, logger: Logger = .current) async throws -> ListCalculationExecutionsResponse {
         try await self.client.execute(
             operation: "ListCalculationExecutions", 
             path: "/", 
@@ -1452,7 +1452,7 @@ public struct Athena: AWSService {
         nextToken: String? = nil,
         sessionId: String,
         stateFilter: CalculationExecutionState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCalculationExecutionsResponse {
         let input = ListCalculationExecutionsRequest(
             maxResults: maxResults, 
@@ -1466,7 +1466,7 @@ public struct Athena: AWSService {
     /// Lists the capacity reservations for the current account.
     @Sendable
     @inlinable
-    public func listCapacityReservations(_ input: ListCapacityReservationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCapacityReservationsOutput {
+    public func listCapacityReservations(_ input: ListCapacityReservationsInput, logger: Logger = .current) async throws -> ListCapacityReservationsOutput {
         try await self.client.execute(
             operation: "ListCapacityReservations", 
             path: "/", 
@@ -1486,7 +1486,7 @@ public struct Athena: AWSService {
     public func listCapacityReservations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCapacityReservationsOutput {
         let input = ListCapacityReservationsInput(
             maxResults: maxResults, 
@@ -1498,7 +1498,7 @@ public struct Athena: AWSService {
     /// Lists the data catalogs in the current Amazon Web Services account.  In the Athena console, data catalogs are listed as "data sources" on the Data sources page under the Data source name column.
     @Sendable
     @inlinable
-    public func listDataCatalogs(_ input: ListDataCatalogsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataCatalogsOutput {
+    public func listDataCatalogs(_ input: ListDataCatalogsInput, logger: Logger = .current) async throws -> ListDataCatalogsOutput {
         try await self.client.execute(
             operation: "ListDataCatalogs", 
             path: "/", 
@@ -1520,7 +1520,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataCatalogsOutput {
         let input = ListDataCatalogsInput(
             maxResults: maxResults, 
@@ -1533,7 +1533,7 @@ public struct Athena: AWSService {
     /// Lists the databases in the specified data catalog.
     @Sendable
     @inlinable
-    public func listDatabases(_ input: ListDatabasesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatabasesOutput {
+    public func listDatabases(_ input: ListDatabasesInput, logger: Logger = .current) async throws -> ListDatabasesOutput {
         try await self.client.execute(
             operation: "ListDatabases", 
             path: "/", 
@@ -1557,7 +1557,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatabasesOutput {
         let input = ListDatabasesInput(
             catalogName: catalogName, 
@@ -1571,7 +1571,7 @@ public struct Athena: AWSService {
     /// Returns a list of engine versions that are available to choose from, including the Auto option.
     @Sendable
     @inlinable
-    public func listEngineVersions(_ input: ListEngineVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEngineVersionsOutput {
+    public func listEngineVersions(_ input: ListEngineVersionsInput, logger: Logger = .current) async throws -> ListEngineVersionsOutput {
         try await self.client.execute(
             operation: "ListEngineVersions", 
             path: "/", 
@@ -1591,7 +1591,7 @@ public struct Athena: AWSService {
     public func listEngineVersions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEngineVersionsOutput {
         let input = ListEngineVersionsInput(
             maxResults: maxResults, 
@@ -1603,7 +1603,7 @@ public struct Athena: AWSService {
     /// Lists, in descending order, the executors that joined a session. Newer executors are listed first; older executors are listed later. The result can be optionally filtered by state.
     @Sendable
     @inlinable
-    public func listExecutors(_ input: ListExecutorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExecutorsResponse {
+    public func listExecutors(_ input: ListExecutorsRequest, logger: Logger = .current) async throws -> ListExecutorsResponse {
         try await self.client.execute(
             operation: "ListExecutors", 
             path: "/", 
@@ -1627,7 +1627,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExecutorsResponse {
         let input = ListExecutorsRequest(
             executorStateFilter: executorStateFilter, 
@@ -1641,7 +1641,7 @@ public struct Athena: AWSService {
     /// Provides a list of available query IDs only for queries saved in the specified workgroup. Requires that you have access to the specified workgroup. If a workgroup is not specified, lists the saved queries for the primary workgroup.
     @Sendable
     @inlinable
-    public func listNamedQueries(_ input: ListNamedQueriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNamedQueriesOutput {
+    public func listNamedQueries(_ input: ListNamedQueriesInput, logger: Logger = .current) async throws -> ListNamedQueriesOutput {
         try await self.client.execute(
             operation: "ListNamedQueries", 
             path: "/", 
@@ -1663,7 +1663,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNamedQueriesOutput {
         let input = ListNamedQueriesInput(
             maxResults: maxResults, 
@@ -1676,7 +1676,7 @@ public struct Athena: AWSService {
     /// Displays the notebook files for the specified workgroup in paginated format.
     @Sendable
     @inlinable
-    public func listNotebookMetadata(_ input: ListNotebookMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotebookMetadataOutput {
+    public func listNotebookMetadata(_ input: ListNotebookMetadataInput, logger: Logger = .current) async throws -> ListNotebookMetadataOutput {
         try await self.client.execute(
             operation: "ListNotebookMetadata", 
             path: "/", 
@@ -1700,7 +1700,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotebookMetadataOutput {
         let input = ListNotebookMetadataInput(
             filters: filters, 
@@ -1714,7 +1714,7 @@ public struct Athena: AWSService {
     /// Lists, in descending order, the sessions that have been created in a notebook that are in an active state like CREATING, CREATED, IDLE or BUSY. Newer sessions are listed first; older sessions are listed later.
     @Sendable
     @inlinable
-    public func listNotebookSessions(_ input: ListNotebookSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotebookSessionsResponse {
+    public func listNotebookSessions(_ input: ListNotebookSessionsRequest, logger: Logger = .current) async throws -> ListNotebookSessionsResponse {
         try await self.client.execute(
             operation: "ListNotebookSessions", 
             path: "/", 
@@ -1736,7 +1736,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         notebookId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotebookSessionsResponse {
         let input = ListNotebookSessionsRequest(
             maxResults: maxResults, 
@@ -1749,7 +1749,7 @@ public struct Athena: AWSService {
     /// Lists the prepared statements in the specified workgroup.
     @Sendable
     @inlinable
-    public func listPreparedStatements(_ input: ListPreparedStatementsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPreparedStatementsOutput {
+    public func listPreparedStatements(_ input: ListPreparedStatementsInput, logger: Logger = .current) async throws -> ListPreparedStatementsOutput {
         try await self.client.execute(
             operation: "ListPreparedStatements", 
             path: "/", 
@@ -1771,7 +1771,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPreparedStatementsOutput {
         let input = ListPreparedStatementsInput(
             maxResults: maxResults, 
@@ -1784,7 +1784,7 @@ public struct Athena: AWSService {
     /// Provides a list of available query execution IDs for the queries in the specified workgroup. Athena keeps a query history for 45 days. If a workgroup is not specified, returns a list of query execution IDs for the primary workgroup. Requires you to have access to the workgroup in which the queries ran.
     @Sendable
     @inlinable
-    public func listQueryExecutions(_ input: ListQueryExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueryExecutionsOutput {
+    public func listQueryExecutions(_ input: ListQueryExecutionsInput, logger: Logger = .current) async throws -> ListQueryExecutionsOutput {
         try await self.client.execute(
             operation: "ListQueryExecutions", 
             path: "/", 
@@ -1806,7 +1806,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueryExecutionsOutput {
         let input = ListQueryExecutionsInput(
             maxResults: maxResults, 
@@ -1819,7 +1819,7 @@ public struct Athena: AWSService {
     /// Lists the sessions in a workgroup that are in an active state like CREATING, CREATED, IDLE, or BUSY. Newer sessions are listed first; older sessions are listed later.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsResponse {
+    public func listSessions(_ input: ListSessionsRequest, logger: Logger = .current) async throws -> ListSessionsResponse {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/", 
@@ -1843,7 +1843,7 @@ public struct Athena: AWSService {
         nextToken: String? = nil,
         stateFilter: SessionState? = nil,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsResponse {
         let input = ListSessionsRequest(
             maxResults: maxResults, 
@@ -1857,7 +1857,7 @@ public struct Athena: AWSService {
     /// Lists the metadata for the tables in the specified data catalog database.
     @Sendable
     @inlinable
-    public func listTableMetadata(_ input: ListTableMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTableMetadataOutput {
+    public func listTableMetadata(_ input: ListTableMetadataInput, logger: Logger = .current) async throws -> ListTableMetadataOutput {
         try await self.client.execute(
             operation: "ListTableMetadata", 
             path: "/", 
@@ -1885,7 +1885,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTableMetadataOutput {
         let input = ListTableMetadataInput(
             catalogName: catalogName, 
@@ -1901,7 +1901,7 @@ public struct Athena: AWSService {
     /// Lists the tags associated with an Athena resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1923,7 +1923,7 @@ public struct Athena: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             maxResults: maxResults, 
@@ -1936,7 +1936,7 @@ public struct Athena: AWSService {
     /// Lists available workgroups for the account.
     @Sendable
     @inlinable
-    public func listWorkGroups(_ input: ListWorkGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkGroupsOutput {
+    public func listWorkGroups(_ input: ListWorkGroupsInput, logger: Logger = .current) async throws -> ListWorkGroupsOutput {
         try await self.client.execute(
             operation: "ListWorkGroups", 
             path: "/", 
@@ -1956,7 +1956,7 @@ public struct Athena: AWSService {
     public func listWorkGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkGroupsOutput {
         let input = ListWorkGroupsInput(
             maxResults: maxResults, 
@@ -1968,7 +1968,7 @@ public struct Athena: AWSService {
     /// Puts a new capacity assignment configuration for a specified capacity reservation. If a capacity assignment configuration already exists for the capacity reservation, replaces the existing capacity assignment configuration.
     @Sendable
     @inlinable
-    public func putCapacityAssignmentConfiguration(_ input: PutCapacityAssignmentConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutCapacityAssignmentConfigurationOutput {
+    public func putCapacityAssignmentConfiguration(_ input: PutCapacityAssignmentConfigurationInput, logger: Logger = .current) async throws -> PutCapacityAssignmentConfigurationOutput {
         try await self.client.execute(
             operation: "PutCapacityAssignmentConfiguration", 
             path: "/", 
@@ -1988,7 +1988,7 @@ public struct Athena: AWSService {
     public func putCapacityAssignmentConfiguration(
         capacityAssignments: [CapacityAssignment],
         capacityReservationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutCapacityAssignmentConfigurationOutput {
         let input = PutCapacityAssignmentConfigurationInput(
             capacityAssignments: capacityAssignments, 
@@ -2000,7 +2000,7 @@ public struct Athena: AWSService {
     /// Submits calculations for execution within a session. You can supply the code to run as an inline code block within the request.  The request syntax requires the StartCalculationExecutionRequest$CodeBlock parameter or the CalculationConfiguration$CodeBlock parameter, but not both. Because CalculationConfiguration$CodeBlock is deprecated, use the StartCalculationExecutionRequest$CodeBlock parameter instead.
     @Sendable
     @inlinable
-    public func startCalculationExecution(_ input: StartCalculationExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCalculationExecutionResponse {
+    public func startCalculationExecution(_ input: StartCalculationExecutionRequest, logger: Logger = .current) async throws -> StartCalculationExecutionResponse {
         try await self.client.execute(
             operation: "StartCalculationExecution", 
             path: "/", 
@@ -2024,7 +2024,7 @@ public struct Athena: AWSService {
         codeBlock: String? = nil,
         description: String? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCalculationExecutionResponse {
         let input = StartCalculationExecutionRequest(
             clientRequestToken: clientRequestToken, 
@@ -2038,7 +2038,7 @@ public struct Athena: AWSService {
     /// Runs the SQL query statements contained in the Query. Requires you to have access to the workgroup in which the query ran. Running queries against an external catalog requires GetDataCatalog permission to the catalog. For code samples using the Amazon Web Services SDK for Java, see Examples and Code Samples in the Amazon Athena User Guide.
     @Sendable
     @inlinable
-    public func startQueryExecution(_ input: StartQueryExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQueryExecutionOutput {
+    public func startQueryExecution(_ input: StartQueryExecutionInput, logger: Logger = .current) async throws -> StartQueryExecutionOutput {
         try await self.client.execute(
             operation: "StartQueryExecution", 
             path: "/", 
@@ -2070,7 +2070,7 @@ public struct Athena: AWSService {
         resultConfiguration: ResultConfiguration? = nil,
         resultReuseConfiguration: ResultReuseConfiguration? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQueryExecutionOutput {
         let input = StartQueryExecutionInput(
             clientRequestToken: clientRequestToken, 
@@ -2088,7 +2088,7 @@ public struct Athena: AWSService {
     /// Creates a session for running calculations within a workgroup. The session is ready when it reaches an IDLE state.
     @Sendable
     @inlinable
-    public func startSession(_ input: StartSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSessionResponse {
+    public func startSession(_ input: StartSessionRequest, logger: Logger = .current) async throws -> StartSessionResponse {
         try await self.client.execute(
             operation: "StartSession", 
             path: "/", 
@@ -2124,7 +2124,7 @@ public struct Athena: AWSService {
         sessionIdleTimeoutInMinutes: Int? = nil,
         tags: [Tag]? = nil,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSessionResponse {
         let input = StartSessionRequest(
             clientRequestToken: clientRequestToken, 
@@ -2144,7 +2144,7 @@ public struct Athena: AWSService {
     /// Requests the cancellation of a calculation. A StopCalculationExecution call on a calculation that is already in a terminal state (for example, STOPPED, FAILED, or COMPLETED) succeeds but has no effect.  Cancelling a calculation is done on a best effort basis. If a calculation cannot be cancelled, you can be charged for its completion. If you are concerned about being charged for a calculation that cannot be cancelled, consider terminating the session in which the calculation is running.
     @Sendable
     @inlinable
-    public func stopCalculationExecution(_ input: StopCalculationExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopCalculationExecutionResponse {
+    public func stopCalculationExecution(_ input: StopCalculationExecutionRequest, logger: Logger = .current) async throws -> StopCalculationExecutionResponse {
         try await self.client.execute(
             operation: "StopCalculationExecution", 
             path: "/", 
@@ -2162,7 +2162,7 @@ public struct Athena: AWSService {
     @inlinable
     public func stopCalculationExecution(
         calculationExecutionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopCalculationExecutionResponse {
         let input = StopCalculationExecutionRequest(
             calculationExecutionId: calculationExecutionId
@@ -2173,7 +2173,7 @@ public struct Athena: AWSService {
     /// Stops a query execution. Requires you to have access to the workgroup in which the query ran.
     @Sendable
     @inlinable
-    public func stopQueryExecution(_ input: StopQueryExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopQueryExecutionOutput {
+    public func stopQueryExecution(_ input: StopQueryExecutionInput, logger: Logger = .current) async throws -> StopQueryExecutionOutput {
         try await self.client.execute(
             operation: "StopQueryExecution", 
             path: "/", 
@@ -2191,7 +2191,7 @@ public struct Athena: AWSService {
     @inlinable
     public func stopQueryExecution(
         queryExecutionId: String = StopQueryExecutionInput.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopQueryExecutionOutput {
         let input = StopQueryExecutionInput(
             queryExecutionId: queryExecutionId
@@ -2202,7 +2202,7 @@ public struct Athena: AWSService {
     /// Adds one or more tags to an Athena resource. A tag is a label that you assign to a resource. Each tag consists of a key and an optional value, both of which you define. For example, you can use tags to categorize Athena workgroups, data catalogs, or capacity reservations by purpose, owner, or environment. Use a consistent set of tag keys to make it easier to search and filter the resources in your account. For best practices, see Tagging Best Practices. Tag keys can be from 1 to 128 UTF-8 Unicode characters, and tag values can be from 0 to 256 UTF-8 Unicode characters. Tags can use letters and numbers representable in UTF-8, and the following characters: + - = . _ : / @. Tag keys and values are case-sensitive. Tag keys must be unique per resource. If you specify more than one tag, separate them by commas.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2222,7 +2222,7 @@ public struct Athena: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceARN: resourceARN, 
@@ -2234,7 +2234,7 @@ public struct Athena: AWSService {
     /// Terminates an active session. A TerminateSession call on a session that is already inactive (for example, in a FAILED, TERMINATED or TERMINATING state) succeeds but has no effect. Calculations running in the session when TerminateSession is called are forcefully stopped, but may display as FAILED instead of STOPPED.
     @Sendable
     @inlinable
-    public func terminateSession(_ input: TerminateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateSessionResponse {
+    public func terminateSession(_ input: TerminateSessionRequest, logger: Logger = .current) async throws -> TerminateSessionResponse {
         try await self.client.execute(
             operation: "TerminateSession", 
             path: "/", 
@@ -2252,7 +2252,7 @@ public struct Athena: AWSService {
     @inlinable
     public func terminateSession(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateSessionResponse {
         let input = TerminateSessionRequest(
             sessionId: sessionId
@@ -2263,7 +2263,7 @@ public struct Athena: AWSService {
     /// Removes one or more tags from an Athena resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2283,7 +2283,7 @@ public struct Athena: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceARN: resourceARN, 
@@ -2295,7 +2295,7 @@ public struct Athena: AWSService {
     /// Updates the number of requested data processing units for the capacity reservation with the specified name.
     @Sendable
     @inlinable
-    public func updateCapacityReservation(_ input: UpdateCapacityReservationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCapacityReservationOutput {
+    public func updateCapacityReservation(_ input: UpdateCapacityReservationInput, logger: Logger = .current) async throws -> UpdateCapacityReservationOutput {
         try await self.client.execute(
             operation: "UpdateCapacityReservation", 
             path: "/", 
@@ -2315,7 +2315,7 @@ public struct Athena: AWSService {
     public func updateCapacityReservation(
         name: String,
         targetDpus: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCapacityReservationOutput {
         let input = UpdateCapacityReservationInput(
             name: name, 
@@ -2327,7 +2327,7 @@ public struct Athena: AWSService {
     /// Updates the data catalog that has the specified name.
     @Sendable
     @inlinable
-    public func updateDataCatalog(_ input: UpdateDataCatalogInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataCatalogOutput {
+    public func updateDataCatalog(_ input: UpdateDataCatalogInput, logger: Logger = .current) async throws -> UpdateDataCatalogOutput {
         try await self.client.execute(
             operation: "UpdateDataCatalog", 
             path: "/", 
@@ -2351,7 +2351,7 @@ public struct Athena: AWSService {
         name: String,
         parameters: [String: String]? = nil,
         type: DataCatalogType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataCatalogOutput {
         let input = UpdateDataCatalogInput(
             description: description, 
@@ -2365,7 +2365,7 @@ public struct Athena: AWSService {
     /// Updates a NamedQuery object. The database or workgroup cannot be updated.
     @Sendable
     @inlinable
-    public func updateNamedQuery(_ input: UpdateNamedQueryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNamedQueryOutput {
+    public func updateNamedQuery(_ input: UpdateNamedQueryInput, logger: Logger = .current) async throws -> UpdateNamedQueryOutput {
         try await self.client.execute(
             operation: "UpdateNamedQuery", 
             path: "/", 
@@ -2389,7 +2389,7 @@ public struct Athena: AWSService {
         name: String,
         namedQueryId: String,
         queryString: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNamedQueryOutput {
         let input = UpdateNamedQueryInput(
             description: description, 
@@ -2403,7 +2403,7 @@ public struct Athena: AWSService {
     /// Updates the contents of a Spark notebook.
     @Sendable
     @inlinable
-    public func updateNotebook(_ input: UpdateNotebookInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotebookOutput {
+    public func updateNotebook(_ input: UpdateNotebookInput, logger: Logger = .current) async throws -> UpdateNotebookOutput {
         try await self.client.execute(
             operation: "UpdateNotebook", 
             path: "/", 
@@ -2429,7 +2429,7 @@ public struct Athena: AWSService {
         payload: String,
         sessionId: String? = nil,
         type: NotebookType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotebookOutput {
         let input = UpdateNotebookInput(
             clientRequestToken: clientRequestToken, 
@@ -2444,7 +2444,7 @@ public struct Athena: AWSService {
     /// Updates the metadata for a notebook.
     @Sendable
     @inlinable
-    public func updateNotebookMetadata(_ input: UpdateNotebookMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotebookMetadataOutput {
+    public func updateNotebookMetadata(_ input: UpdateNotebookMetadataInput, logger: Logger = .current) async throws -> UpdateNotebookMetadataOutput {
         try await self.client.execute(
             operation: "UpdateNotebookMetadata", 
             path: "/", 
@@ -2466,7 +2466,7 @@ public struct Athena: AWSService {
         clientRequestToken: String? = nil,
         name: String,
         notebookId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotebookMetadataOutput {
         let input = UpdateNotebookMetadataInput(
             clientRequestToken: clientRequestToken, 
@@ -2479,7 +2479,7 @@ public struct Athena: AWSService {
     /// Updates a prepared statement.
     @Sendable
     @inlinable
-    public func updatePreparedStatement(_ input: UpdatePreparedStatementInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePreparedStatementOutput {
+    public func updatePreparedStatement(_ input: UpdatePreparedStatementInput, logger: Logger = .current) async throws -> UpdatePreparedStatementOutput {
         try await self.client.execute(
             operation: "UpdatePreparedStatement", 
             path: "/", 
@@ -2503,7 +2503,7 @@ public struct Athena: AWSService {
         queryStatement: String,
         statementName: String,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePreparedStatementOutput {
         let input = UpdatePreparedStatementInput(
             description: description, 
@@ -2517,7 +2517,7 @@ public struct Athena: AWSService {
     /// Updates the workgroup with the specified name. The workgroup's name cannot be changed. Only ConfigurationUpdates can be specified.
     @Sendable
     @inlinable
-    public func updateWorkGroup(_ input: UpdateWorkGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkGroupOutput {
+    public func updateWorkGroup(_ input: UpdateWorkGroupInput, logger: Logger = .current) async throws -> UpdateWorkGroupOutput {
         try await self.client.execute(
             operation: "UpdateWorkGroup", 
             path: "/", 
@@ -2541,7 +2541,7 @@ public struct Athena: AWSService {
         description: String? = nil,
         state: WorkGroupState? = nil,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkGroupOutput {
         let input = UpdateWorkGroupInput(
             configurationUpdates: configurationUpdates, 
@@ -2574,7 +2574,7 @@ extension Athena {
     @inlinable
     public func getQueryResultsPaginator(
         _ input: GetQueryResultsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetQueryResultsInput, GetQueryResultsOutput> {
         return .init(
             input: input,
@@ -2596,7 +2596,7 @@ extension Athena {
         maxResults: Int? = nil,
         queryExecutionId: String,
         queryResultType: QueryResultType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetQueryResultsInput, GetQueryResultsOutput> {
         let input = GetQueryResultsInput(
             maxResults: maxResults, 
@@ -2614,7 +2614,7 @@ extension Athena {
     @inlinable
     public func listApplicationDPUSizesPaginator(
         _ input: ListApplicationDPUSizesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApplicationDPUSizesInput, ListApplicationDPUSizesOutput> {
         return .init(
             input: input,
@@ -2632,7 +2632,7 @@ extension Athena {
     @inlinable
     public func listApplicationDPUSizesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApplicationDPUSizesInput, ListApplicationDPUSizesOutput> {
         let input = ListApplicationDPUSizesInput(
             maxResults: maxResults
@@ -2648,7 +2648,7 @@ extension Athena {
     @inlinable
     public func listCalculationExecutionsPaginator(
         _ input: ListCalculationExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCalculationExecutionsRequest, ListCalculationExecutionsResponse> {
         return .init(
             input: input,
@@ -2670,7 +2670,7 @@ extension Athena {
         maxResults: Int? = nil,
         sessionId: String,
         stateFilter: CalculationExecutionState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCalculationExecutionsRequest, ListCalculationExecutionsResponse> {
         let input = ListCalculationExecutionsRequest(
             maxResults: maxResults, 
@@ -2688,7 +2688,7 @@ extension Athena {
     @inlinable
     public func listCapacityReservationsPaginator(
         _ input: ListCapacityReservationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCapacityReservationsInput, ListCapacityReservationsOutput> {
         return .init(
             input: input,
@@ -2706,7 +2706,7 @@ extension Athena {
     @inlinable
     public func listCapacityReservationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCapacityReservationsInput, ListCapacityReservationsOutput> {
         let input = ListCapacityReservationsInput(
             maxResults: maxResults
@@ -2722,7 +2722,7 @@ extension Athena {
     @inlinable
     public func listDataCatalogsPaginator(
         _ input: ListDataCatalogsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataCatalogsInput, ListDataCatalogsOutput> {
         return .init(
             input: input,
@@ -2742,7 +2742,7 @@ extension Athena {
     public func listDataCatalogsPaginator(
         maxResults: Int? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataCatalogsInput, ListDataCatalogsOutput> {
         let input = ListDataCatalogsInput(
             maxResults: maxResults, 
@@ -2759,7 +2759,7 @@ extension Athena {
     @inlinable
     public func listDatabasesPaginator(
         _ input: ListDatabasesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatabasesInput, ListDatabasesOutput> {
         return .init(
             input: input,
@@ -2781,7 +2781,7 @@ extension Athena {
         catalogName: String,
         maxResults: Int? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatabasesInput, ListDatabasesOutput> {
         let input = ListDatabasesInput(
             catalogName: catalogName, 
@@ -2799,7 +2799,7 @@ extension Athena {
     @inlinable
     public func listEngineVersionsPaginator(
         _ input: ListEngineVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEngineVersionsInput, ListEngineVersionsOutput> {
         return .init(
             input: input,
@@ -2817,7 +2817,7 @@ extension Athena {
     @inlinable
     public func listEngineVersionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEngineVersionsInput, ListEngineVersionsOutput> {
         let input = ListEngineVersionsInput(
             maxResults: maxResults
@@ -2833,7 +2833,7 @@ extension Athena {
     @inlinable
     public func listExecutorsPaginator(
         _ input: ListExecutorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExecutorsRequest, ListExecutorsResponse> {
         return .init(
             input: input,
@@ -2855,7 +2855,7 @@ extension Athena {
         executorStateFilter: ExecutorState? = nil,
         maxResults: Int? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExecutorsRequest, ListExecutorsResponse> {
         let input = ListExecutorsRequest(
             executorStateFilter: executorStateFilter, 
@@ -2873,7 +2873,7 @@ extension Athena {
     @inlinable
     public func listNamedQueriesPaginator(
         _ input: ListNamedQueriesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNamedQueriesInput, ListNamedQueriesOutput> {
         return .init(
             input: input,
@@ -2893,7 +2893,7 @@ extension Athena {
     public func listNamedQueriesPaginator(
         maxResults: Int? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNamedQueriesInput, ListNamedQueriesOutput> {
         let input = ListNamedQueriesInput(
             maxResults: maxResults, 
@@ -2910,7 +2910,7 @@ extension Athena {
     @inlinable
     public func listPreparedStatementsPaginator(
         _ input: ListPreparedStatementsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPreparedStatementsInput, ListPreparedStatementsOutput> {
         return .init(
             input: input,
@@ -2930,7 +2930,7 @@ extension Athena {
     public func listPreparedStatementsPaginator(
         maxResults: Int? = nil,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPreparedStatementsInput, ListPreparedStatementsOutput> {
         let input = ListPreparedStatementsInput(
             maxResults: maxResults, 
@@ -2947,7 +2947,7 @@ extension Athena {
     @inlinable
     public func listQueryExecutionsPaginator(
         _ input: ListQueryExecutionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueryExecutionsInput, ListQueryExecutionsOutput> {
         return .init(
             input: input,
@@ -2967,7 +2967,7 @@ extension Athena {
     public func listQueryExecutionsPaginator(
         maxResults: Int? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueryExecutionsInput, ListQueryExecutionsOutput> {
         let input = ListQueryExecutionsInput(
             maxResults: maxResults, 
@@ -2984,7 +2984,7 @@ extension Athena {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         return .init(
             input: input,
@@ -3006,7 +3006,7 @@ extension Athena {
         maxResults: Int? = nil,
         stateFilter: SessionState? = nil,
         workGroup: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         let input = ListSessionsRequest(
             maxResults: maxResults, 
@@ -3024,7 +3024,7 @@ extension Athena {
     @inlinable
     public func listTableMetadataPaginator(
         _ input: ListTableMetadataInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTableMetadataInput, ListTableMetadataOutput> {
         return .init(
             input: input,
@@ -3050,7 +3050,7 @@ extension Athena {
         expression: String? = nil,
         maxResults: Int? = nil,
         workGroup: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTableMetadataInput, ListTableMetadataOutput> {
         let input = ListTableMetadataInput(
             catalogName: catalogName, 
@@ -3070,7 +3070,7 @@ extension Athena {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         return .init(
             input: input,
@@ -3090,7 +3090,7 @@ extension Athena {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         let input = ListTagsForResourceInput(
             maxResults: maxResults, 
@@ -3107,7 +3107,7 @@ extension Athena {
     @inlinable
     public func listWorkGroupsPaginator(
         _ input: ListWorkGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkGroupsInput, ListWorkGroupsOutput> {
         return .init(
             input: input,
@@ -3125,7 +3125,7 @@ extension Athena {
     @inlinable
     public func listWorkGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkGroupsInput, ListWorkGroupsOutput> {
         let input = ListWorkGroupsInput(
             maxResults: maxResults

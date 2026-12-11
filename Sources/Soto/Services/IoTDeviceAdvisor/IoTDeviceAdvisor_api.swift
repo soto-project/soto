@@ -128,7 +128,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Creates a Device Advisor test suite. Requires permission to access the CreateSuiteDefinition action.
     @Sendable
     @inlinable
-    public func createSuiteDefinition(_ input: CreateSuiteDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSuiteDefinitionResponse {
+    public func createSuiteDefinition(_ input: CreateSuiteDefinitionRequest, logger: Logger = .current) async throws -> CreateSuiteDefinitionResponse {
         try await self.client.execute(
             operation: "CreateSuiteDefinition", 
             path: "/suiteDefinitions", 
@@ -150,7 +150,7 @@ public struct IoTDeviceAdvisor: AWSService {
         clientToken: String? = CreateSuiteDefinitionRequest.idempotencyToken(),
         suiteDefinitionConfiguration: SuiteDefinitionConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSuiteDefinitionResponse {
         let input = CreateSuiteDefinitionRequest(
             clientToken: clientToken, 
@@ -163,7 +163,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Deletes a Device Advisor test suite. Requires permission to access the DeleteSuiteDefinition action.
     @Sendable
     @inlinable
-    public func deleteSuiteDefinition(_ input: DeleteSuiteDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSuiteDefinitionResponse {
+    public func deleteSuiteDefinition(_ input: DeleteSuiteDefinitionRequest, logger: Logger = .current) async throws -> DeleteSuiteDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteSuiteDefinition", 
             path: "/suiteDefinitions/{suiteDefinitionId}", 
@@ -181,7 +181,7 @@ public struct IoTDeviceAdvisor: AWSService {
     @inlinable
     public func deleteSuiteDefinition(
         suiteDefinitionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSuiteDefinitionResponse {
         let input = DeleteSuiteDefinitionRequest(
             suiteDefinitionId: suiteDefinitionId
@@ -192,7 +192,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Gets information about an Device Advisor endpoint.
     @Sendable
     @inlinable
-    public func getEndpoint(_ input: GetEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEndpointResponse {
+    public func getEndpoint(_ input: GetEndpointRequest, logger: Logger = .current) async throws -> GetEndpointResponse {
         try await self.client.execute(
             operation: "GetEndpoint", 
             path: "/endpoint", 
@@ -216,7 +216,7 @@ public struct IoTDeviceAdvisor: AWSService {
         certificateArn: String? = nil,
         deviceRoleArn: String? = nil,
         thingArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEndpointResponse {
         let input = GetEndpointRequest(
             authenticationMethod: authenticationMethod, 
@@ -230,7 +230,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Gets information about a Device Advisor test suite. Requires permission to access the GetSuiteDefinition action.
     @Sendable
     @inlinable
-    public func getSuiteDefinition(_ input: GetSuiteDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSuiteDefinitionResponse {
+    public func getSuiteDefinition(_ input: GetSuiteDefinitionRequest, logger: Logger = .current) async throws -> GetSuiteDefinitionResponse {
         try await self.client.execute(
             operation: "GetSuiteDefinition", 
             path: "/suiteDefinitions/{suiteDefinitionId}", 
@@ -250,7 +250,7 @@ public struct IoTDeviceAdvisor: AWSService {
     public func getSuiteDefinition(
         suiteDefinitionId: String,
         suiteDefinitionVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSuiteDefinitionResponse {
         let input = GetSuiteDefinitionRequest(
             suiteDefinitionId: suiteDefinitionId, 
@@ -262,7 +262,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Gets information about a Device Advisor test suite run. Requires permission to access the GetSuiteRun action.
     @Sendable
     @inlinable
-    public func getSuiteRun(_ input: GetSuiteRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSuiteRunResponse {
+    public func getSuiteRun(_ input: GetSuiteRunRequest, logger: Logger = .current) async throws -> GetSuiteRunResponse {
         try await self.client.execute(
             operation: "GetSuiteRun", 
             path: "/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}", 
@@ -282,7 +282,7 @@ public struct IoTDeviceAdvisor: AWSService {
     public func getSuiteRun(
         suiteDefinitionId: String,
         suiteRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSuiteRunResponse {
         let input = GetSuiteRunRequest(
             suiteDefinitionId: suiteDefinitionId, 
@@ -294,7 +294,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Gets a report download link for a successful Device Advisor qualifying test suite run. Requires permission to access the GetSuiteRunReport action.
     @Sendable
     @inlinable
-    public func getSuiteRunReport(_ input: GetSuiteRunReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSuiteRunReportResponse {
+    public func getSuiteRunReport(_ input: GetSuiteRunReportRequest, logger: Logger = .current) async throws -> GetSuiteRunReportResponse {
         try await self.client.execute(
             operation: "GetSuiteRunReport", 
             path: "/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}/report", 
@@ -314,7 +314,7 @@ public struct IoTDeviceAdvisor: AWSService {
     public func getSuiteRunReport(
         suiteDefinitionId: String,
         suiteRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSuiteRunReportResponse {
         let input = GetSuiteRunReportRequest(
             suiteDefinitionId: suiteDefinitionId, 
@@ -326,7 +326,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Lists the Device Advisor test suites you have created. Requires permission to access the ListSuiteDefinitions action.
     @Sendable
     @inlinable
-    public func listSuiteDefinitions(_ input: ListSuiteDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSuiteDefinitionsResponse {
+    public func listSuiteDefinitions(_ input: ListSuiteDefinitionsRequest, logger: Logger = .current) async throws -> ListSuiteDefinitionsResponse {
         try await self.client.execute(
             operation: "ListSuiteDefinitions", 
             path: "/suiteDefinitions", 
@@ -346,7 +346,7 @@ public struct IoTDeviceAdvisor: AWSService {
     public func listSuiteDefinitions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSuiteDefinitionsResponse {
         let input = ListSuiteDefinitionsRequest(
             maxResults: maxResults, 
@@ -358,7 +358,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Lists runs of the specified Device Advisor test suite. You can list all runs of the test suite, or the runs of a specific version of the test suite. Requires permission to access the ListSuiteRuns action.
     @Sendable
     @inlinable
-    public func listSuiteRuns(_ input: ListSuiteRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSuiteRunsResponse {
+    public func listSuiteRuns(_ input: ListSuiteRunsRequest, logger: Logger = .current) async throws -> ListSuiteRunsResponse {
         try await self.client.execute(
             operation: "ListSuiteRuns", 
             path: "/suiteRuns", 
@@ -382,7 +382,7 @@ public struct IoTDeviceAdvisor: AWSService {
         nextToken: String? = nil,
         suiteDefinitionId: String? = nil,
         suiteDefinitionVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSuiteRunsResponse {
         let input = ListSuiteRunsRequest(
             maxResults: maxResults, 
@@ -396,7 +396,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Lists the tags attached to an IoT Device Advisor resource. Requires permission to access the ListTagsForResource action.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -414,7 +414,7 @@ public struct IoTDeviceAdvisor: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -425,7 +425,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Starts a Device Advisor test suite run. Requires permission to access the StartSuiteRun action.
     @Sendable
     @inlinable
-    public func startSuiteRun(_ input: StartSuiteRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSuiteRunResponse {
+    public func startSuiteRun(_ input: StartSuiteRunRequest, logger: Logger = .current) async throws -> StartSuiteRunResponse {
         try await self.client.execute(
             operation: "StartSuiteRun", 
             path: "/suiteDefinitions/{suiteDefinitionId}/suiteRuns", 
@@ -449,7 +449,7 @@ public struct IoTDeviceAdvisor: AWSService {
         suiteDefinitionVersion: String? = nil,
         suiteRunConfiguration: SuiteRunConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSuiteRunResponse {
         let input = StartSuiteRunRequest(
             suiteDefinitionId: suiteDefinitionId, 
@@ -463,7 +463,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Stops a Device Advisor test suite run that is currently running. Requires permission to access the StopSuiteRun action.
     @Sendable
     @inlinable
-    public func stopSuiteRun(_ input: StopSuiteRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopSuiteRunResponse {
+    public func stopSuiteRun(_ input: StopSuiteRunRequest, logger: Logger = .current) async throws -> StopSuiteRunResponse {
         try await self.client.execute(
             operation: "StopSuiteRun", 
             path: "/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}/stop", 
@@ -483,7 +483,7 @@ public struct IoTDeviceAdvisor: AWSService {
     public func stopSuiteRun(
         suiteDefinitionId: String,
         suiteRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopSuiteRunResponse {
         let input = StopSuiteRunRequest(
             suiteDefinitionId: suiteDefinitionId, 
@@ -495,7 +495,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Adds to and modifies existing tags of an IoT Device Advisor resource. Requires permission to access the TagResource action.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -515,7 +515,7 @@ public struct IoTDeviceAdvisor: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -527,7 +527,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Removes tags from an IoT Device Advisor resource. Requires permission to access the UntagResource action.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -547,7 +547,7 @@ public struct IoTDeviceAdvisor: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -559,7 +559,7 @@ public struct IoTDeviceAdvisor: AWSService {
     /// Updates a Device Advisor test suite. Requires permission to access the UpdateSuiteDefinition action.
     @Sendable
     @inlinable
-    public func updateSuiteDefinition(_ input: UpdateSuiteDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSuiteDefinitionResponse {
+    public func updateSuiteDefinition(_ input: UpdateSuiteDefinitionRequest, logger: Logger = .current) async throws -> UpdateSuiteDefinitionResponse {
         try await self.client.execute(
             operation: "UpdateSuiteDefinition", 
             path: "/suiteDefinitions/{suiteDefinitionId}", 
@@ -579,7 +579,7 @@ public struct IoTDeviceAdvisor: AWSService {
     public func updateSuiteDefinition(
         suiteDefinitionConfiguration: SuiteDefinitionConfiguration? = nil,
         suiteDefinitionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSuiteDefinitionResponse {
         let input = UpdateSuiteDefinitionRequest(
             suiteDefinitionConfiguration: suiteDefinitionConfiguration, 
@@ -610,7 +610,7 @@ extension IoTDeviceAdvisor {
     @inlinable
     public func listSuiteDefinitionsPaginator(
         _ input: ListSuiteDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSuiteDefinitionsRequest, ListSuiteDefinitionsResponse> {
         return .init(
             input: input,
@@ -628,7 +628,7 @@ extension IoTDeviceAdvisor {
     @inlinable
     public func listSuiteDefinitionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSuiteDefinitionsRequest, ListSuiteDefinitionsResponse> {
         let input = ListSuiteDefinitionsRequest(
             maxResults: maxResults
@@ -644,7 +644,7 @@ extension IoTDeviceAdvisor {
     @inlinable
     public func listSuiteRunsPaginator(
         _ input: ListSuiteRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSuiteRunsRequest, ListSuiteRunsResponse> {
         return .init(
             input: input,
@@ -666,7 +666,7 @@ extension IoTDeviceAdvisor {
         maxResults: Int? = nil,
         suiteDefinitionId: String? = nil,
         suiteDefinitionVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSuiteRunsRequest, ListSuiteRunsResponse> {
         let input = ListSuiteRunsRequest(
             maxResults: maxResults, 

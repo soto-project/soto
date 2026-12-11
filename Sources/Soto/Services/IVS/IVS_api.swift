@@ -120,7 +120,7 @@ public struct IVS: AWSService {
     /// Performs GetChannel on multiple ARNs simultaneously.
     @Sendable
     @inlinable
-    public func batchGetChannel(_ input: BatchGetChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetChannelResponse {
+    public func batchGetChannel(_ input: BatchGetChannelRequest, logger: Logger = .current) async throws -> BatchGetChannelResponse {
         try await self.client.execute(
             operation: "BatchGetChannel", 
             path: "/BatchGetChannel", 
@@ -138,7 +138,7 @@ public struct IVS: AWSService {
     @inlinable
     public func batchGetChannel(
         arns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetChannelResponse {
         let input = BatchGetChannelRequest(
             arns: arns
@@ -149,7 +149,7 @@ public struct IVS: AWSService {
     /// Performs GetStreamKey on multiple ARNs simultaneously.
     @Sendable
     @inlinable
-    public func batchGetStreamKey(_ input: BatchGetStreamKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetStreamKeyResponse {
+    public func batchGetStreamKey(_ input: BatchGetStreamKeyRequest, logger: Logger = .current) async throws -> BatchGetStreamKeyResponse {
         try await self.client.execute(
             operation: "BatchGetStreamKey", 
             path: "/BatchGetStreamKey", 
@@ -167,7 +167,7 @@ public struct IVS: AWSService {
     @inlinable
     public func batchGetStreamKey(
         arns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetStreamKeyResponse {
         let input = BatchGetStreamKeyRequest(
             arns: arns
@@ -178,7 +178,7 @@ public struct IVS: AWSService {
     /// Performs StartViewerSessionRevocation on multiple channel ARN and viewer ID pairs simultaneously.
     @Sendable
     @inlinable
-    public func batchStartViewerSessionRevocation(_ input: BatchStartViewerSessionRevocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchStartViewerSessionRevocationResponse {
+    public func batchStartViewerSessionRevocation(_ input: BatchStartViewerSessionRevocationRequest, logger: Logger = .current) async throws -> BatchStartViewerSessionRevocationResponse {
         try await self.client.execute(
             operation: "BatchStartViewerSessionRevocation", 
             path: "/BatchStartViewerSessionRevocation", 
@@ -196,7 +196,7 @@ public struct IVS: AWSService {
     @inlinable
     public func batchStartViewerSessionRevocation(
         viewerSessions: [BatchStartViewerSessionRevocationViewerSession],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchStartViewerSessionRevocationResponse {
         let input = BatchStartViewerSessionRevocationRequest(
             viewerSessions: viewerSessions
@@ -207,7 +207,7 @@ public struct IVS: AWSService {
     /// Creates a new ad configuration to be used for server-side ad insertion.
     @Sendable
     @inlinable
-    public func createAdConfiguration(_ input: CreateAdConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAdConfigurationResponse {
+    public func createAdConfiguration(_ input: CreateAdConfigurationRequest, logger: Logger = .current) async throws -> CreateAdConfigurationResponse {
         try await self.client.execute(
             operation: "CreateAdConfiguration", 
             path: "/CreateAdConfiguration", 
@@ -231,7 +231,7 @@ public struct IVS: AWSService {
         name: String? = nil,
         postRollConfiguration: PostRollConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAdConfigurationResponse {
         let input = CreateAdConfigurationRequest(
             mediaTailorPlaybackConfigurations: mediaTailorPlaybackConfigurations, 
@@ -245,7 +245,7 @@ public struct IVS: AWSService {
     /// Creates a new channel and an associated stream key to start streaming.
     @Sendable
     @inlinable
-    public func createChannel(_ input: CreateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelResponse {
+    public func createChannel(_ input: CreateChannelRequest, logger: Logger = .current) async throws -> CreateChannelResponse {
         try await self.client.execute(
             operation: "CreateChannel", 
             path: "/CreateChannel", 
@@ -285,7 +285,7 @@ public struct IVS: AWSService {
         recordingConfigurationArn: String? = nil,
         tags: [String: String]? = nil,
         type: ChannelType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelResponse {
         let input = CreateChannelRequest(
             adConfigurationArn: adConfigurationArn, 
@@ -307,7 +307,7 @@ public struct IVS: AWSService {
     /// Creates a new playback restriction policy, for constraining playback by countries and/or origins.
     @Sendable
     @inlinable
-    public func createPlaybackRestrictionPolicy(_ input: CreatePlaybackRestrictionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePlaybackRestrictionPolicyResponse {
+    public func createPlaybackRestrictionPolicy(_ input: CreatePlaybackRestrictionPolicyRequest, logger: Logger = .current) async throws -> CreatePlaybackRestrictionPolicyResponse {
         try await self.client.execute(
             operation: "CreatePlaybackRestrictionPolicy", 
             path: "/CreatePlaybackRestrictionPolicy", 
@@ -333,7 +333,7 @@ public struct IVS: AWSService {
         enableStrictOriginEnforcement: Bool? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePlaybackRestrictionPolicyResponse {
         let input = CreatePlaybackRestrictionPolicyRequest(
             allowedCountries: allowedCountries, 
@@ -348,7 +348,7 @@ public struct IVS: AWSService {
     /// Creates a new recording configuration, used to enable recording to Amazon S3.  Known issue: In the us-east-1 region, if you use the Amazon Web Services CLI to create a recording configuration, it returns success even if the S3 bucket is in a different region. In this case, the state of the recording configuration is CREATE_FAILED (instead of ACTIVE). (In other regions, the CLI correctly returns failure if the bucket is in a different region.)  Workaround: Ensure that your S3 bucket is in the same region as the recording configuration. If you create a recording configuration in a different region as your S3 bucket, delete that recording configuration and create a new one with an S3 bucket from the correct region.
     @Sendable
     @inlinable
-    public func createRecordingConfiguration(_ input: CreateRecordingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecordingConfigurationResponse {
+    public func createRecordingConfiguration(_ input: CreateRecordingConfigurationRequest, logger: Logger = .current) async throws -> CreateRecordingConfigurationResponse {
         try await self.client.execute(
             operation: "CreateRecordingConfiguration", 
             path: "/CreateRecordingConfiguration", 
@@ -376,7 +376,7 @@ public struct IVS: AWSService {
         renditionConfiguration: RenditionConfiguration? = nil,
         tags: [String: String]? = nil,
         thumbnailConfiguration: ThumbnailConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecordingConfigurationResponse {
         let input = CreateRecordingConfigurationRequest(
             destinationConfiguration: destinationConfiguration, 
@@ -392,7 +392,7 @@ public struct IVS: AWSService {
     /// Creates a stream key, used to initiate a stream, for the specified channel ARN. Note that CreateChannel creates a stream key. If you subsequently use CreateStreamKey on the same channel, it will fail because a stream key already exists and there is a limit of 1 stream key per channel. To reset the stream key on a channel, use DeleteStreamKey and then CreateStreamKey.
     @Sendable
     @inlinable
-    public func createStreamKey(_ input: CreateStreamKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStreamKeyResponse {
+    public func createStreamKey(_ input: CreateStreamKeyRequest, logger: Logger = .current) async throws -> CreateStreamKeyResponse {
         try await self.client.execute(
             operation: "CreateStreamKey", 
             path: "/CreateStreamKey", 
@@ -412,7 +412,7 @@ public struct IVS: AWSService {
     public func createStreamKey(
         channelArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStreamKeyResponse {
         let input = CreateStreamKeyRequest(
             channelArn: channelArn, 
@@ -424,7 +424,7 @@ public struct IVS: AWSService {
     /// Deletes the specified ad configuration.
     @Sendable
     @inlinable
-    public func deleteAdConfiguration(_ input: DeleteAdConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAdConfiguration(_ input: DeleteAdConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAdConfiguration", 
             path: "/DeleteAdConfiguration", 
@@ -442,7 +442,7 @@ public struct IVS: AWSService {
     @inlinable
     public func deleteAdConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAdConfigurationRequest(
             arn: arn
@@ -453,7 +453,7 @@ public struct IVS: AWSService {
     /// Deletes the specified channel and its associated stream keys. If you try to delete a live channel, you will get an error (409 ConflictException). To delete a channel that is live, call StopStream, wait for the Amazon EventBridge "Stream End" event (to verify that the stream's state is no longer Live), then call DeleteChannel. (See  Using EventBridge with Amazon IVS.)
     @Sendable
     @inlinable
-    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteChannel", 
             path: "/DeleteChannel", 
@@ -471,7 +471,7 @@ public struct IVS: AWSService {
     @inlinable
     public func deleteChannel(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteChannelRequest(
             arn: arn
@@ -482,7 +482,7 @@ public struct IVS: AWSService {
     /// Deletes a specified authorization key pair. This invalidates future viewer tokens generated using the key pair’s privateKey. For more information, see Setting Up Private Channels in the Amazon IVS User Guide.
     @Sendable
     @inlinable
-    public func deletePlaybackKeyPair(_ input: DeletePlaybackKeyPairRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePlaybackKeyPairResponse {
+    public func deletePlaybackKeyPair(_ input: DeletePlaybackKeyPairRequest, logger: Logger = .current) async throws -> DeletePlaybackKeyPairResponse {
         try await self.client.execute(
             operation: "DeletePlaybackKeyPair", 
             path: "/DeletePlaybackKeyPair", 
@@ -500,7 +500,7 @@ public struct IVS: AWSService {
     @inlinable
     public func deletePlaybackKeyPair(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePlaybackKeyPairResponse {
         let input = DeletePlaybackKeyPairRequest(
             arn: arn
@@ -511,7 +511,7 @@ public struct IVS: AWSService {
     /// Deletes the specified playback restriction policy.
     @Sendable
     @inlinable
-    public func deletePlaybackRestrictionPolicy(_ input: DeletePlaybackRestrictionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePlaybackRestrictionPolicy(_ input: DeletePlaybackRestrictionPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePlaybackRestrictionPolicy", 
             path: "/DeletePlaybackRestrictionPolicy", 
@@ -529,7 +529,7 @@ public struct IVS: AWSService {
     @inlinable
     public func deletePlaybackRestrictionPolicy(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePlaybackRestrictionPolicyRequest(
             arn: arn
@@ -540,7 +540,7 @@ public struct IVS: AWSService {
     /// Deletes the recording configuration for the specified ARN. If you try to delete a recording configuration that is associated with a channel, you will get an error (409 ConflictException). To avoid this, for all channels that reference the recording configuration, first use UpdateChannel to set the recordingConfigurationArn field to an empty string, then use DeleteRecordingConfiguration.
     @Sendable
     @inlinable
-    public func deleteRecordingConfiguration(_ input: DeleteRecordingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRecordingConfiguration(_ input: DeleteRecordingConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRecordingConfiguration", 
             path: "/DeleteRecordingConfiguration", 
@@ -558,7 +558,7 @@ public struct IVS: AWSService {
     @inlinable
     public func deleteRecordingConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRecordingConfigurationRequest(
             arn: arn
@@ -569,7 +569,7 @@ public struct IVS: AWSService {
     /// Deletes the stream key for the specified ARN, so it can no longer be used to stream.
     @Sendable
     @inlinable
-    public func deleteStreamKey(_ input: DeleteStreamKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteStreamKey(_ input: DeleteStreamKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteStreamKey", 
             path: "/DeleteStreamKey", 
@@ -587,7 +587,7 @@ public struct IVS: AWSService {
     @inlinable
     public func deleteStreamKey(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteStreamKeyRequest(
             arn: arn
@@ -598,7 +598,7 @@ public struct IVS: AWSService {
     /// Gets the ad configuration represented by the specified ARN.
     @Sendable
     @inlinable
-    public func getAdConfiguration(_ input: GetAdConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAdConfigurationResponse {
+    public func getAdConfiguration(_ input: GetAdConfigurationRequest, logger: Logger = .current) async throws -> GetAdConfigurationResponse {
         try await self.client.execute(
             operation: "GetAdConfiguration", 
             path: "/GetAdConfiguration", 
@@ -616,7 +616,7 @@ public struct IVS: AWSService {
     @inlinable
     public func getAdConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAdConfigurationResponse {
         let input = GetAdConfigurationRequest(
             arn: arn
@@ -627,7 +627,7 @@ public struct IVS: AWSService {
     /// Gets the channel configuration for the specified channel ARN. See also BatchGetChannel.
     @Sendable
     @inlinable
-    public func getChannel(_ input: GetChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelResponse {
+    public func getChannel(_ input: GetChannelRequest, logger: Logger = .current) async throws -> GetChannelResponse {
         try await self.client.execute(
             operation: "GetChannel", 
             path: "/GetChannel", 
@@ -645,7 +645,7 @@ public struct IVS: AWSService {
     @inlinable
     public func getChannel(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelResponse {
         let input = GetChannelRequest(
             arn: arn
@@ -656,7 +656,7 @@ public struct IVS: AWSService {
     /// Gets a specified playback authorization key pair and returns the arn and fingerprint. The privateKey held by the caller can be used to generate viewer authorization tokens, to grant viewers access to private channels. For more information, see Setting Up Private Channels in the Amazon IVS User Guide.
     @Sendable
     @inlinable
-    public func getPlaybackKeyPair(_ input: GetPlaybackKeyPairRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlaybackKeyPairResponse {
+    public func getPlaybackKeyPair(_ input: GetPlaybackKeyPairRequest, logger: Logger = .current) async throws -> GetPlaybackKeyPairResponse {
         try await self.client.execute(
             operation: "GetPlaybackKeyPair", 
             path: "/GetPlaybackKeyPair", 
@@ -674,7 +674,7 @@ public struct IVS: AWSService {
     @inlinable
     public func getPlaybackKeyPair(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlaybackKeyPairResponse {
         let input = GetPlaybackKeyPairRequest(
             arn: arn
@@ -685,7 +685,7 @@ public struct IVS: AWSService {
     /// Gets the specified playback restriction policy.
     @Sendable
     @inlinable
-    public func getPlaybackRestrictionPolicy(_ input: GetPlaybackRestrictionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlaybackRestrictionPolicyResponse {
+    public func getPlaybackRestrictionPolicy(_ input: GetPlaybackRestrictionPolicyRequest, logger: Logger = .current) async throws -> GetPlaybackRestrictionPolicyResponse {
         try await self.client.execute(
             operation: "GetPlaybackRestrictionPolicy", 
             path: "/GetPlaybackRestrictionPolicy", 
@@ -703,7 +703,7 @@ public struct IVS: AWSService {
     @inlinable
     public func getPlaybackRestrictionPolicy(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlaybackRestrictionPolicyResponse {
         let input = GetPlaybackRestrictionPolicyRequest(
             arn: arn
@@ -714,7 +714,7 @@ public struct IVS: AWSService {
     /// Gets the recording configuration for the specified ARN.
     @Sendable
     @inlinable
-    public func getRecordingConfiguration(_ input: GetRecordingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecordingConfigurationResponse {
+    public func getRecordingConfiguration(_ input: GetRecordingConfigurationRequest, logger: Logger = .current) async throws -> GetRecordingConfigurationResponse {
         try await self.client.execute(
             operation: "GetRecordingConfiguration", 
             path: "/GetRecordingConfiguration", 
@@ -732,7 +732,7 @@ public struct IVS: AWSService {
     @inlinable
     public func getRecordingConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecordingConfigurationResponse {
         let input = GetRecordingConfigurationRequest(
             arn: arn
@@ -743,7 +743,7 @@ public struct IVS: AWSService {
     /// Gets information about the active (live) stream on a specified channel.
     @Sendable
     @inlinable
-    public func getStream(_ input: GetStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStreamResponse {
+    public func getStream(_ input: GetStreamRequest, logger: Logger = .current) async throws -> GetStreamResponse {
         try await self.client.execute(
             operation: "GetStream", 
             path: "/GetStream", 
@@ -761,7 +761,7 @@ public struct IVS: AWSService {
     @inlinable
     public func getStream(
         channelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStreamResponse {
         let input = GetStreamRequest(
             channelArn: channelArn
@@ -772,7 +772,7 @@ public struct IVS: AWSService {
     /// Gets stream-key information for a specified ARN.
     @Sendable
     @inlinable
-    public func getStreamKey(_ input: GetStreamKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStreamKeyResponse {
+    public func getStreamKey(_ input: GetStreamKeyRequest, logger: Logger = .current) async throws -> GetStreamKeyResponse {
         try await self.client.execute(
             operation: "GetStreamKey", 
             path: "/GetStreamKey", 
@@ -790,7 +790,7 @@ public struct IVS: AWSService {
     @inlinable
     public func getStreamKey(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStreamKeyResponse {
         let input = GetStreamKeyRequest(
             arn: arn
@@ -801,7 +801,7 @@ public struct IVS: AWSService {
     /// Gets metadata on a specified stream.
     @Sendable
     @inlinable
-    public func getStreamSession(_ input: GetStreamSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStreamSessionResponse {
+    public func getStreamSession(_ input: GetStreamSessionRequest, logger: Logger = .current) async throws -> GetStreamSessionResponse {
         try await self.client.execute(
             operation: "GetStreamSession", 
             path: "/GetStreamSession", 
@@ -821,7 +821,7 @@ public struct IVS: AWSService {
     public func getStreamSession(
         channelArn: String,
         streamId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStreamSessionResponse {
         let input = GetStreamSessionRequest(
             channelArn: channelArn, 
@@ -833,7 +833,7 @@ public struct IVS: AWSService {
     /// Imports the public portion of a new key pair and returns its arn and fingerprint. The privateKey can then be used to generate viewer authorization tokens, to grant viewers access to private channels. For more information, see Setting Up Private Channels in the Amazon IVS User Guide.
     @Sendable
     @inlinable
-    public func importPlaybackKeyPair(_ input: ImportPlaybackKeyPairRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportPlaybackKeyPairResponse {
+    public func importPlaybackKeyPair(_ input: ImportPlaybackKeyPairRequest, logger: Logger = .current) async throws -> ImportPlaybackKeyPairResponse {
         try await self.client.execute(
             operation: "ImportPlaybackKeyPair", 
             path: "/ImportPlaybackKeyPair", 
@@ -855,7 +855,7 @@ public struct IVS: AWSService {
         name: String? = nil,
         publicKeyMaterial: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportPlaybackKeyPairResponse {
         let input = ImportPlaybackKeyPairRequest(
             name: name, 
@@ -868,7 +868,7 @@ public struct IVS: AWSService {
     /// Inserts an ad marker in the playlist for the specified channel and duration using the ad configuration associated with the channel.  Note: AWS Elemental MediaTailor (EMT), the service that handles ad requests, provides CloudWatch metrics to help you monitor the success or failure of each InsertAdBreak operation. See Monitoring AWS Elemental MediaTailor with Amazon CloudWatch metrics in the AWS Elemental MediaTailor User Guide for details on available metrics.
     @Sendable
     @inlinable
-    public func insertAdBreak(_ input: InsertAdBreakRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InsertAdBreakResponse {
+    public func insertAdBreak(_ input: InsertAdBreakRequest, logger: Logger = .current) async throws -> InsertAdBreakResponse {
         try await self.client.execute(
             operation: "InsertAdBreak", 
             path: "/InsertAdBreak", 
@@ -888,7 +888,7 @@ public struct IVS: AWSService {
     public func insertAdBreak(
         channelArn: String,
         durationSeconds: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InsertAdBreakResponse {
         let input = InsertAdBreakRequest(
             channelArn: channelArn, 
@@ -900,7 +900,7 @@ public struct IVS: AWSService {
     /// Gets summary information about all ad configurations in your account, in the AWS region where the API request is processed.
     @Sendable
     @inlinable
-    public func listAdConfigurations(_ input: ListAdConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAdConfigurationsResponse {
+    public func listAdConfigurations(_ input: ListAdConfigurationsRequest, logger: Logger = .current) async throws -> ListAdConfigurationsResponse {
         try await self.client.execute(
             operation: "ListAdConfigurations", 
             path: "/ListAdConfigurations", 
@@ -920,7 +920,7 @@ public struct IVS: AWSService {
     public func listAdConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAdConfigurationsResponse {
         let input = ListAdConfigurationsRequest(
             maxResults: maxResults, 
@@ -932,7 +932,7 @@ public struct IVS: AWSService {
     /// Gets summary information about all channels in your account, in the Amazon Web Services region where the API request is processed. This list can be filtered to match a specified name or recording-configuration ARN. Filters are mutually exclusive and cannot be used together. If you try to use both filters, you will get an error (409 ConflictException).
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsResponse {
+    public func listChannels(_ input: ListChannelsRequest, logger: Logger = .current) async throws -> ListChannelsResponse {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/ListChannels", 
@@ -960,7 +960,7 @@ public struct IVS: AWSService {
         filterByRecordingConfigurationArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsResponse {
         let input = ListChannelsRequest(
             filterByAdConfigurationArn: filterByAdConfigurationArn, 
@@ -976,7 +976,7 @@ public struct IVS: AWSService {
     /// Gets summary information about playback key pairs. For more information, see Setting Up Private Channels in the Amazon IVS User Guide.
     @Sendable
     @inlinable
-    public func listPlaybackKeyPairs(_ input: ListPlaybackKeyPairsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlaybackKeyPairsResponse {
+    public func listPlaybackKeyPairs(_ input: ListPlaybackKeyPairsRequest, logger: Logger = .current) async throws -> ListPlaybackKeyPairsResponse {
         try await self.client.execute(
             operation: "ListPlaybackKeyPairs", 
             path: "/ListPlaybackKeyPairs", 
@@ -996,7 +996,7 @@ public struct IVS: AWSService {
     public func listPlaybackKeyPairs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlaybackKeyPairsResponse {
         let input = ListPlaybackKeyPairsRequest(
             maxResults: maxResults, 
@@ -1008,7 +1008,7 @@ public struct IVS: AWSService {
     /// Gets summary information about playback restriction policies.
     @Sendable
     @inlinable
-    public func listPlaybackRestrictionPolicies(_ input: ListPlaybackRestrictionPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlaybackRestrictionPoliciesResponse {
+    public func listPlaybackRestrictionPolicies(_ input: ListPlaybackRestrictionPoliciesRequest, logger: Logger = .current) async throws -> ListPlaybackRestrictionPoliciesResponse {
         try await self.client.execute(
             operation: "ListPlaybackRestrictionPolicies", 
             path: "/ListPlaybackRestrictionPolicies", 
@@ -1028,7 +1028,7 @@ public struct IVS: AWSService {
     public func listPlaybackRestrictionPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlaybackRestrictionPoliciesResponse {
         let input = ListPlaybackRestrictionPoliciesRequest(
             maxResults: maxResults, 
@@ -1040,7 +1040,7 @@ public struct IVS: AWSService {
     /// Gets summary information about all recording configurations in your account, in the Amazon Web Services region where the API request is processed.
     @Sendable
     @inlinable
-    public func listRecordingConfigurations(_ input: ListRecordingConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecordingConfigurationsResponse {
+    public func listRecordingConfigurations(_ input: ListRecordingConfigurationsRequest, logger: Logger = .current) async throws -> ListRecordingConfigurationsResponse {
         try await self.client.execute(
             operation: "ListRecordingConfigurations", 
             path: "/ListRecordingConfigurations", 
@@ -1060,7 +1060,7 @@ public struct IVS: AWSService {
     public func listRecordingConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecordingConfigurationsResponse {
         let input = ListRecordingConfigurationsRequest(
             maxResults: maxResults, 
@@ -1072,7 +1072,7 @@ public struct IVS: AWSService {
     /// Gets summary information about stream keys for the specified channel.
     @Sendable
     @inlinable
-    public func listStreamKeys(_ input: ListStreamKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamKeysResponse {
+    public func listStreamKeys(_ input: ListStreamKeysRequest, logger: Logger = .current) async throws -> ListStreamKeysResponse {
         try await self.client.execute(
             operation: "ListStreamKeys", 
             path: "/ListStreamKeys", 
@@ -1094,7 +1094,7 @@ public struct IVS: AWSService {
         channelArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamKeysResponse {
         let input = ListStreamKeysRequest(
             channelArn: channelArn, 
@@ -1107,7 +1107,7 @@ public struct IVS: AWSService {
     /// Gets a summary of current and previous streams for a specified channel in your account, in the AWS region where the API request is processed.
     @Sendable
     @inlinable
-    public func listStreamSessions(_ input: ListStreamSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamSessionsResponse {
+    public func listStreamSessions(_ input: ListStreamSessionsRequest, logger: Logger = .current) async throws -> ListStreamSessionsResponse {
         try await self.client.execute(
             operation: "ListStreamSessions", 
             path: "/ListStreamSessions", 
@@ -1129,7 +1129,7 @@ public struct IVS: AWSService {
         channelArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamSessionsResponse {
         let input = ListStreamSessionsRequest(
             channelArn: channelArn, 
@@ -1142,7 +1142,7 @@ public struct IVS: AWSService {
     /// Gets summary information about live streams in your account, in the Amazon Web Services region where the API request is processed.
     @Sendable
     @inlinable
-    public func listStreams(_ input: ListStreamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStreamsResponse {
+    public func listStreams(_ input: ListStreamsRequest, logger: Logger = .current) async throws -> ListStreamsResponse {
         try await self.client.execute(
             operation: "ListStreams", 
             path: "/ListStreams", 
@@ -1164,7 +1164,7 @@ public struct IVS: AWSService {
         filterBy: StreamFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStreamsResponse {
         let input = ListStreamsRequest(
             filterBy: filterBy, 
@@ -1177,7 +1177,7 @@ public struct IVS: AWSService {
     /// Gets information about Amazon Web Services tags for the specified ARN.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1195,7 +1195,7 @@ public struct IVS: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1206,7 +1206,7 @@ public struct IVS: AWSService {
     /// Inserts metadata into the active stream of the specified channel. At most 5 requests per second per channel are allowed, each with a maximum 1 KB payload. (If 5 TPS is not sufficient for your needs, we recommend batching your data into a single PutMetadata call.) At most 155 requests per second per account are allowed. Also see Embedding Metadata within a Video Stream in the Amazon IVS User Guide.
     @Sendable
     @inlinable
-    public func putMetadata(_ input: PutMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putMetadata(_ input: PutMetadataRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutMetadata", 
             path: "/PutMetadata", 
@@ -1226,7 +1226,7 @@ public struct IVS: AWSService {
     public func putMetadata(
         channelArn: String,
         metadata: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutMetadataRequest(
             channelArn: channelArn, 
@@ -1238,7 +1238,7 @@ public struct IVS: AWSService {
     /// Starts the process of revoking the viewer session associated with a specified channel ARN and viewer ID. Optionally, you can provide a version to revoke viewer sessions less than and including that version. For instructions on associating a viewer ID with a viewer session, see Setting Up Private Channels.
     @Sendable
     @inlinable
-    public func startViewerSessionRevocation(_ input: StartViewerSessionRevocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartViewerSessionRevocationResponse {
+    public func startViewerSessionRevocation(_ input: StartViewerSessionRevocationRequest, logger: Logger = .current) async throws -> StartViewerSessionRevocationResponse {
         try await self.client.execute(
             operation: "StartViewerSessionRevocation", 
             path: "/StartViewerSessionRevocation", 
@@ -1260,7 +1260,7 @@ public struct IVS: AWSService {
         channelArn: String,
         viewerId: String,
         viewerSessionVersionsLessThanOrEqualTo: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartViewerSessionRevocationResponse {
         let input = StartViewerSessionRevocationRequest(
             channelArn: channelArn, 
@@ -1273,7 +1273,7 @@ public struct IVS: AWSService {
     /// Disconnects the incoming RTMPS stream for the specified channel. Can be used in conjunction with DeleteStreamKey to prevent further streaming to a channel.  Many streaming client-software libraries automatically reconnect a dropped RTMPS session, so to stop the stream permanently, you may want to first revoke the streamKey attached to the channel.
     @Sendable
     @inlinable
-    public func stopStream(_ input: StopStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopStreamResponse {
+    public func stopStream(_ input: StopStreamRequest, logger: Logger = .current) async throws -> StopStreamResponse {
         try await self.client.execute(
             operation: "StopStream", 
             path: "/StopStream", 
@@ -1291,7 +1291,7 @@ public struct IVS: AWSService {
     @inlinable
     public func stopStream(
         channelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopStreamResponse {
         let input = StopStreamRequest(
             channelArn: channelArn
@@ -1302,7 +1302,7 @@ public struct IVS: AWSService {
     /// Adds or updates tags for the Amazon Web Services resource with the specified ARN.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1322,7 +1322,7 @@ public struct IVS: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1334,7 +1334,7 @@ public struct IVS: AWSService {
     /// Removes tags from the resource with the specified ARN.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1354,7 +1354,7 @@ public struct IVS: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1366,7 +1366,7 @@ public struct IVS: AWSService {
     /// Updates a specified ad configuration.
     @Sendable
     @inlinable
-    public func updateAdConfiguration(_ input: UpdateAdConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAdConfigurationResponse {
+    public func updateAdConfiguration(_ input: UpdateAdConfigurationRequest, logger: Logger = .current) async throws -> UpdateAdConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateAdConfiguration", 
             path: "/UpdateAdConfiguration", 
@@ -1390,7 +1390,7 @@ public struct IVS: AWSService {
         mediaTailorPlaybackConfigurations: [MediaTailorPlaybackConfiguration]? = nil,
         name: String? = nil,
         postRollConfiguration: PostRollConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAdConfigurationResponse {
         let input = UpdateAdConfigurationRequest(
             arn: arn, 
@@ -1404,7 +1404,7 @@ public struct IVS: AWSService {
     /// Updates a channel's configuration. Live channels cannot be updated. You must stop the ongoing stream, update the channel, and restart the stream for the changes to take effect.
     @Sendable
     @inlinable
-    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelResponse {
+    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = .current) async throws -> UpdateChannelResponse {
         try await self.client.execute(
             operation: "UpdateChannel", 
             path: "/UpdateChannel", 
@@ -1444,7 +1444,7 @@ public struct IVS: AWSService {
         preset: TranscodePreset? = nil,
         recordingConfigurationArn: String? = nil,
         type: ChannelType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelResponse {
         let input = UpdateChannelRequest(
             adConfigurationArn: adConfigurationArn, 
@@ -1466,7 +1466,7 @@ public struct IVS: AWSService {
     /// Updates a specified playback restriction policy.
     @Sendable
     @inlinable
-    public func updatePlaybackRestrictionPolicy(_ input: UpdatePlaybackRestrictionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePlaybackRestrictionPolicyResponse {
+    public func updatePlaybackRestrictionPolicy(_ input: UpdatePlaybackRestrictionPolicyRequest, logger: Logger = .current) async throws -> UpdatePlaybackRestrictionPolicyResponse {
         try await self.client.execute(
             operation: "UpdatePlaybackRestrictionPolicy", 
             path: "/UpdatePlaybackRestrictionPolicy", 
@@ -1492,7 +1492,7 @@ public struct IVS: AWSService {
         arn: String,
         enableStrictOriginEnforcement: Bool? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePlaybackRestrictionPolicyResponse {
         let input = UpdatePlaybackRestrictionPolicyRequest(
             allowedCountries: allowedCountries, 
@@ -1526,7 +1526,7 @@ extension IVS {
     @inlinable
     public func listAdConfigurationsPaginator(
         _ input: ListAdConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAdConfigurationsRequest, ListAdConfigurationsResponse> {
         return .init(
             input: input,
@@ -1544,7 +1544,7 @@ extension IVS {
     @inlinable
     public func listAdConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAdConfigurationsRequest, ListAdConfigurationsResponse> {
         let input = ListAdConfigurationsRequest(
             maxResults: maxResults
@@ -1560,7 +1560,7 @@ extension IVS {
     @inlinable
     public func listChannelsPaginator(
         _ input: ListChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         return .init(
             input: input,
@@ -1586,7 +1586,7 @@ extension IVS {
         filterByPlaybackRestrictionPolicyArn: String? = nil,
         filterByRecordingConfigurationArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         let input = ListChannelsRequest(
             filterByAdConfigurationArn: filterByAdConfigurationArn, 
@@ -1606,7 +1606,7 @@ extension IVS {
     @inlinable
     public func listPlaybackKeyPairsPaginator(
         _ input: ListPlaybackKeyPairsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlaybackKeyPairsRequest, ListPlaybackKeyPairsResponse> {
         return .init(
             input: input,
@@ -1624,7 +1624,7 @@ extension IVS {
     @inlinable
     public func listPlaybackKeyPairsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlaybackKeyPairsRequest, ListPlaybackKeyPairsResponse> {
         let input = ListPlaybackKeyPairsRequest(
             maxResults: maxResults
@@ -1640,7 +1640,7 @@ extension IVS {
     @inlinable
     public func listPlaybackRestrictionPoliciesPaginator(
         _ input: ListPlaybackRestrictionPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlaybackRestrictionPoliciesRequest, ListPlaybackRestrictionPoliciesResponse> {
         return .init(
             input: input,
@@ -1658,7 +1658,7 @@ extension IVS {
     @inlinable
     public func listPlaybackRestrictionPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlaybackRestrictionPoliciesRequest, ListPlaybackRestrictionPoliciesResponse> {
         let input = ListPlaybackRestrictionPoliciesRequest(
             maxResults: maxResults
@@ -1674,7 +1674,7 @@ extension IVS {
     @inlinable
     public func listRecordingConfigurationsPaginator(
         _ input: ListRecordingConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecordingConfigurationsRequest, ListRecordingConfigurationsResponse> {
         return .init(
             input: input,
@@ -1692,7 +1692,7 @@ extension IVS {
     @inlinable
     public func listRecordingConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecordingConfigurationsRequest, ListRecordingConfigurationsResponse> {
         let input = ListRecordingConfigurationsRequest(
             maxResults: maxResults
@@ -1708,7 +1708,7 @@ extension IVS {
     @inlinable
     public func listStreamKeysPaginator(
         _ input: ListStreamKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamKeysRequest, ListStreamKeysResponse> {
         return .init(
             input: input,
@@ -1728,7 +1728,7 @@ extension IVS {
     public func listStreamKeysPaginator(
         channelArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamKeysRequest, ListStreamKeysResponse> {
         let input = ListStreamKeysRequest(
             channelArn: channelArn, 
@@ -1745,7 +1745,7 @@ extension IVS {
     @inlinable
     public func listStreamSessionsPaginator(
         _ input: ListStreamSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamSessionsRequest, ListStreamSessionsResponse> {
         return .init(
             input: input,
@@ -1765,7 +1765,7 @@ extension IVS {
     public func listStreamSessionsPaginator(
         channelArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamSessionsRequest, ListStreamSessionsResponse> {
         let input = ListStreamSessionsRequest(
             channelArn: channelArn, 
@@ -1782,7 +1782,7 @@ extension IVS {
     @inlinable
     public func listStreamsPaginator(
         _ input: ListStreamsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListStreamsRequest, ListStreamsResponse> {
         return .init(
             input: input,
@@ -1802,7 +1802,7 @@ extension IVS {
     public func listStreamsPaginator(
         filterBy: StreamFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListStreamsRequest, ListStreamsResponse> {
         let input = ListStreamsRequest(
             filterBy: filterBy, 

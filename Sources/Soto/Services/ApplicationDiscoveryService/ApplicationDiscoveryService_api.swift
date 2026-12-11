@@ -122,7 +122,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Associates one or more configuration items with an application.
     @Sendable
     @inlinable
-    public func associateConfigurationItemsToApplication(_ input: AssociateConfigurationItemsToApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateConfigurationItemsToApplicationResponse {
+    public func associateConfigurationItemsToApplication(_ input: AssociateConfigurationItemsToApplicationRequest, logger: Logger = .current) async throws -> AssociateConfigurationItemsToApplicationResponse {
         try await self.client.execute(
             operation: "AssociateConfigurationItemsToApplication", 
             path: "/", 
@@ -142,7 +142,7 @@ public struct ApplicationDiscoveryService: AWSService {
     public func associateConfigurationItemsToApplication(
         applicationConfigurationId: String,
         configurationIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateConfigurationItemsToApplicationResponse {
         let input = AssociateConfigurationItemsToApplicationRequest(
             applicationConfigurationId: applicationConfigurationId, 
@@ -154,7 +154,7 @@ public struct ApplicationDiscoveryService: AWSService {
     ///  Deletes one or more agents or collectors as specified by ID. Deleting an agent or collector does not  delete the previously discovered data.  To delete the data collected, use StartBatchDeleteConfigurationTask.
     @Sendable
     @inlinable
-    public func batchDeleteAgents(_ input: BatchDeleteAgentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteAgentsResponse {
+    public func batchDeleteAgents(_ input: BatchDeleteAgentsRequest, logger: Logger = .current) async throws -> BatchDeleteAgentsResponse {
         try await self.client.execute(
             operation: "BatchDeleteAgents", 
             path: "/", 
@@ -172,7 +172,7 @@ public struct ApplicationDiscoveryService: AWSService {
     @inlinable
     public func batchDeleteAgents(
         deleteAgents: [DeleteAgent],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteAgentsResponse {
         let input = BatchDeleteAgentsRequest(
             deleteAgents: deleteAgents
@@ -183,7 +183,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Deletes one or more import tasks, each identified by their import ID. Each import task has a number of records that can identify servers or applications.  Amazon Web Services Application Discovery Service has built-in matching logic that will identify when discovered servers match existing entries that you've previously discovered, the information for the already-existing discovered server is updated. When you delete an import task that contains records that were used to match, the information in those matched records that comes from the deleted records will also be deleted.
     @Sendable
     @inlinable
-    public func batchDeleteImportData(_ input: BatchDeleteImportDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteImportDataResponse {
+    public func batchDeleteImportData(_ input: BatchDeleteImportDataRequest, logger: Logger = .current) async throws -> BatchDeleteImportDataResponse {
         try await self.client.execute(
             operation: "BatchDeleteImportData", 
             path: "/", 
@@ -203,7 +203,7 @@ public struct ApplicationDiscoveryService: AWSService {
     public func batchDeleteImportData(
         deleteHistory: Bool? = nil,
         importTaskIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteImportDataResponse {
         let input = BatchDeleteImportDataRequest(
             deleteHistory: deleteHistory, 
@@ -215,7 +215,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Creates an application with the given name and description.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApplicationResponse {
+    public func createApplication(_ input: CreateApplicationRequest, logger: Logger = .current) async throws -> CreateApplicationResponse {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/", 
@@ -237,7 +237,7 @@ public struct ApplicationDiscoveryService: AWSService {
         description: String? = nil,
         name: String,
         wave: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApplicationResponse {
         let input = CreateApplicationRequest(
             description: description, 
@@ -250,7 +250,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Creates one or more tags for configuration items. Tags are metadata that help you categorize IT assets. This API accepts a list of multiple configuration items.  Do not store sensitive information (like personal data) in tags.
     @Sendable
     @inlinable
-    public func createTags(_ input: CreateTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTagsResponse {
+    public func createTags(_ input: CreateTagsRequest, logger: Logger = .current) async throws -> CreateTagsResponse {
         try await self.client.execute(
             operation: "CreateTags", 
             path: "/", 
@@ -270,7 +270,7 @@ public struct ApplicationDiscoveryService: AWSService {
     public func createTags(
         configurationIds: [String],
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTagsResponse {
         let input = CreateTagsRequest(
             configurationIds: configurationIds, 
@@ -282,7 +282,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Deletes a list of applications and their associations with configuration items.
     @Sendable
     @inlinable
-    public func deleteApplications(_ input: DeleteApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApplicationsResponse {
+    public func deleteApplications(_ input: DeleteApplicationsRequest, logger: Logger = .current) async throws -> DeleteApplicationsResponse {
         try await self.client.execute(
             operation: "DeleteApplications", 
             path: "/", 
@@ -300,7 +300,7 @@ public struct ApplicationDiscoveryService: AWSService {
     @inlinable
     public func deleteApplications(
         configurationIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApplicationsResponse {
         let input = DeleteApplicationsRequest(
             configurationIds: configurationIds
@@ -311,7 +311,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Deletes the association between configuration items and one or more tags. This API accepts a list of multiple configuration items.
     @Sendable
     @inlinable
-    public func deleteTags(_ input: DeleteTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTagsResponse {
+    public func deleteTags(_ input: DeleteTagsRequest, logger: Logger = .current) async throws -> DeleteTagsResponse {
         try await self.client.execute(
             operation: "DeleteTags", 
             path: "/", 
@@ -331,7 +331,7 @@ public struct ApplicationDiscoveryService: AWSService {
     public func deleteTags(
         configurationIds: [String],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTagsResponse {
         let input = DeleteTagsRequest(
             configurationIds: configurationIds, 
@@ -343,7 +343,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Lists agents or collectors as specified by ID or other filters. All agents/collectors associated with your user can be listed if you call DescribeAgents as is without passing any parameters.
     @Sendable
     @inlinable
-    public func describeAgents(_ input: DescribeAgentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAgentsResponse {
+    public func describeAgents(_ input: DescribeAgentsRequest, logger: Logger = .current) async throws -> DescribeAgentsResponse {
         try await self.client.execute(
             operation: "DescribeAgents", 
             path: "/", 
@@ -367,7 +367,7 @@ public struct ApplicationDiscoveryService: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAgentsResponse {
         let input = DescribeAgentsRequest(
             agentIds: agentIds, 
@@ -381,7 +381,7 @@ public struct ApplicationDiscoveryService: AWSService {
     ///  Takes a unique deletion task identifier as input and returns metadata about a configuration deletion task.
     @Sendable
     @inlinable
-    public func describeBatchDeleteConfigurationTask(_ input: DescribeBatchDeleteConfigurationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBatchDeleteConfigurationTaskResponse {
+    public func describeBatchDeleteConfigurationTask(_ input: DescribeBatchDeleteConfigurationTaskRequest, logger: Logger = .current) async throws -> DescribeBatchDeleteConfigurationTaskResponse {
         try await self.client.execute(
             operation: "DescribeBatchDeleteConfigurationTask", 
             path: "/", 
@@ -399,7 +399,7 @@ public struct ApplicationDiscoveryService: AWSService {
     @inlinable
     public func describeBatchDeleteConfigurationTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBatchDeleteConfigurationTaskResponse {
         let input = DescribeBatchDeleteConfigurationTaskRequest(
             taskId: taskId
@@ -410,7 +410,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Retrieves attributes for a list of configuration item IDs.  All of the supplied IDs must be for the same asset type from one of the following:   server   application   process   connection   Output fields are specific to the asset type specified. For example, the output for a server configuration item includes a list of attributes about the server, such as host name, operating system, number of network cards, etc. For a complete list of outputs for each asset type, see Using the DescribeConfigurations Action in the Amazon Web Services Application Discovery Service User Guide.
     @Sendable
     @inlinable
-    public func describeConfigurations(_ input: DescribeConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationsResponse {
+    public func describeConfigurations(_ input: DescribeConfigurationsRequest, logger: Logger = .current) async throws -> DescribeConfigurationsResponse {
         try await self.client.execute(
             operation: "DescribeConfigurations", 
             path: "/", 
@@ -428,7 +428,7 @@ public struct ApplicationDiscoveryService: AWSService {
     @inlinable
     public func describeConfigurations(
         configurationIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationsResponse {
         let input = DescribeConfigurationsRequest(
             configurationIds: configurationIds
@@ -439,7 +439,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Lists exports as specified by ID. All continuous exports associated with your user can be listed if you call DescribeContinuousExports as is without passing any parameters.
     @Sendable
     @inlinable
-    public func describeContinuousExports(_ input: DescribeContinuousExportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeContinuousExportsResponse {
+    public func describeContinuousExports(_ input: DescribeContinuousExportsRequest, logger: Logger = .current) async throws -> DescribeContinuousExportsResponse {
         try await self.client.execute(
             operation: "DescribeContinuousExports", 
             path: "/", 
@@ -461,7 +461,7 @@ public struct ApplicationDiscoveryService: AWSService {
         exportIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeContinuousExportsResponse {
         let input = DescribeContinuousExportsRequest(
             exportIds: exportIds, 
@@ -474,7 +474,7 @@ public struct ApplicationDiscoveryService: AWSService {
     ///  DescribeExportConfigurations is deprecated. Use DescribeExportTasks, instead.
     @Sendable
     @inlinable
-    public func describeExportConfigurations(_ input: DescribeExportConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExportConfigurationsResponse {
+    public func describeExportConfigurations(_ input: DescribeExportConfigurationsRequest, logger: Logger = .current) async throws -> DescribeExportConfigurationsResponse {
         try await self.client.execute(
             operation: "DescribeExportConfigurations", 
             path: "/", 
@@ -496,7 +496,7 @@ public struct ApplicationDiscoveryService: AWSService {
         exportIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExportConfigurationsResponse {
         let input = DescribeExportConfigurationsRequest(
             exportIds: exportIds, 
@@ -509,7 +509,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Retrieve status of one or more export tasks. You can retrieve the status of up to 100 export tasks.
     @Sendable
     @inlinable
-    public func describeExportTasks(_ input: DescribeExportTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExportTasksResponse {
+    public func describeExportTasks(_ input: DescribeExportTasksRequest, logger: Logger = .current) async throws -> DescribeExportTasksResponse {
         try await self.client.execute(
             operation: "DescribeExportTasks", 
             path: "/", 
@@ -533,7 +533,7 @@ public struct ApplicationDiscoveryService: AWSService {
         filters: [ExportFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExportTasksResponse {
         let input = DescribeExportTasksRequest(
             exportIds: exportIds, 
@@ -547,7 +547,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Returns an array of import tasks for your account, including status information, times, IDs, the Amazon S3 Object URL for the import file, and more.
     @Sendable
     @inlinable
-    public func describeImportTasks(_ input: DescribeImportTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImportTasksResponse {
+    public func describeImportTasks(_ input: DescribeImportTasksRequest, logger: Logger = .current) async throws -> DescribeImportTasksResponse {
         try await self.client.execute(
             operation: "DescribeImportTasks", 
             path: "/", 
@@ -569,7 +569,7 @@ public struct ApplicationDiscoveryService: AWSService {
         filters: [ImportTaskFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImportTasksResponse {
         let input = DescribeImportTasksRequest(
             filters: filters, 
@@ -582,7 +582,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Retrieves a list of configuration items that have tags as specified by the key-value pairs, name and value, passed to the optional parameter filters. There are three valid tag filter names:   tagKey   tagValue   configurationId   Also, all configuration items associated with your user that have tags can be listed if you call DescribeTags as is without passing any parameters.
     @Sendable
     @inlinable
-    public func describeTags(_ input: DescribeTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagsResponse {
+    public func describeTags(_ input: DescribeTagsRequest, logger: Logger = .current) async throws -> DescribeTagsResponse {
         try await self.client.execute(
             operation: "DescribeTags", 
             path: "/", 
@@ -604,7 +604,7 @@ public struct ApplicationDiscoveryService: AWSService {
         filters: [TagFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTagsResponse {
         let input = DescribeTagsRequest(
             filters: filters, 
@@ -617,7 +617,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Disassociates one or more configuration items from an application.
     @Sendable
     @inlinable
-    public func disassociateConfigurationItemsFromApplication(_ input: DisassociateConfigurationItemsFromApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateConfigurationItemsFromApplicationResponse {
+    public func disassociateConfigurationItemsFromApplication(_ input: DisassociateConfigurationItemsFromApplicationRequest, logger: Logger = .current) async throws -> DisassociateConfigurationItemsFromApplicationResponse {
         try await self.client.execute(
             operation: "DisassociateConfigurationItemsFromApplication", 
             path: "/", 
@@ -637,7 +637,7 @@ public struct ApplicationDiscoveryService: AWSService {
     public func disassociateConfigurationItemsFromApplication(
         applicationConfigurationId: String,
         configurationIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateConfigurationItemsFromApplicationResponse {
         let input = DisassociateConfigurationItemsFromApplicationRequest(
             applicationConfigurationId: applicationConfigurationId, 
@@ -649,7 +649,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Deprecated. Use StartExportTask instead. Exports all discovered configuration data to an Amazon S3 bucket or an application that enables you to view and evaluate the data. Data includes tags and tag associations, processes, connections, servers, and system performance. This API returns an export ID that you can query using the DescribeExportConfigurations API. The system imposes a limit of two configuration exports in six hours.
     @Sendable
     @inlinable
-    public func exportConfigurations(logger: Logger = AWSClient.loggingDisabled) async throws -> ExportConfigurationsResponse {
+    public func exportConfigurations(logger: Logger = .current) async throws -> ExportConfigurationsResponse {
         try await self.client.execute(
             operation: "ExportConfigurations", 
             path: "/", 
@@ -662,7 +662,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Retrieves a short summary of discovered assets. This API operation takes no request parameters and is called as is at the command prompt as shown in the example.
     @Sendable
     @inlinable
-    public func getDiscoverySummary(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDiscoverySummaryResponse {
+    public func getDiscoverySummary(logger: Logger = .current) async throws -> GetDiscoverySummaryResponse {
         try await self.client.execute(
             operation: "GetDiscoverySummary", 
             path: "/", 
@@ -675,7 +675,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Retrieves a list of configuration items as specified by the value passed to the required parameter configurationType. Optional filtering may be applied to refine search results.
     @Sendable
     @inlinable
-    public func listConfigurations(_ input: ListConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationsResponse {
+    public func listConfigurations(_ input: ListConfigurationsRequest, logger: Logger = .current) async throws -> ListConfigurationsResponse {
         try await self.client.execute(
             operation: "ListConfigurations", 
             path: "/", 
@@ -701,7 +701,7 @@ public struct ApplicationDiscoveryService: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         orderBy: [OrderByElement]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationsResponse {
         let input = ListConfigurationsRequest(
             configurationType: configurationType, 
@@ -716,7 +716,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Retrieves a list of servers that are one network hop away from a specified server.
     @Sendable
     @inlinable
-    public func listServerNeighbors(_ input: ListServerNeighborsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServerNeighborsResponse {
+    public func listServerNeighbors(_ input: ListServerNeighborsRequest, logger: Logger = .current) async throws -> ListServerNeighborsResponse {
         try await self.client.execute(
             operation: "ListServerNeighbors", 
             path: "/", 
@@ -742,7 +742,7 @@ public struct ApplicationDiscoveryService: AWSService {
         neighborConfigurationIds: [String]? = nil,
         nextToken: String? = nil,
         portInformationNeeded: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServerNeighborsResponse {
         let input = ListServerNeighborsRequest(
             configurationId: configurationId, 
@@ -757,7 +757,7 @@ public struct ApplicationDiscoveryService: AWSService {
     ///  Takes a list of configurationId as input and starts an asynchronous deletion  task to remove the configurationItems. Returns a unique deletion task identifier.
     @Sendable
     @inlinable
-    public func startBatchDeleteConfigurationTask(_ input: StartBatchDeleteConfigurationTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBatchDeleteConfigurationTaskResponse {
+    public func startBatchDeleteConfigurationTask(_ input: StartBatchDeleteConfigurationTaskRequest, logger: Logger = .current) async throws -> StartBatchDeleteConfigurationTaskResponse {
         try await self.client.execute(
             operation: "StartBatchDeleteConfigurationTask", 
             path: "/", 
@@ -777,7 +777,7 @@ public struct ApplicationDiscoveryService: AWSService {
     public func startBatchDeleteConfigurationTask(
         configurationIds: [String],
         configurationType: DeletionConfigurationItemType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBatchDeleteConfigurationTaskResponse {
         let input = StartBatchDeleteConfigurationTaskRequest(
             configurationIds: configurationIds, 
@@ -789,7 +789,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Start the continuous flow of agent's discovered data into Amazon Athena.
     @Sendable
     @inlinable
-    public func startContinuousExport(logger: Logger = AWSClient.loggingDisabled) async throws -> StartContinuousExportResponse {
+    public func startContinuousExport(logger: Logger = .current) async throws -> StartContinuousExportResponse {
         try await self.client.execute(
             operation: "StartContinuousExport", 
             path: "/", 
@@ -802,7 +802,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Instructs the specified agents to start collecting data.
     @Sendable
     @inlinable
-    public func startDataCollectionByAgentIds(_ input: StartDataCollectionByAgentIdsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataCollectionByAgentIdsResponse {
+    public func startDataCollectionByAgentIds(_ input: StartDataCollectionByAgentIdsRequest, logger: Logger = .current) async throws -> StartDataCollectionByAgentIdsResponse {
         try await self.client.execute(
             operation: "StartDataCollectionByAgentIds", 
             path: "/", 
@@ -820,7 +820,7 @@ public struct ApplicationDiscoveryService: AWSService {
     @inlinable
     public func startDataCollectionByAgentIds(
         agentIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataCollectionByAgentIdsResponse {
         let input = StartDataCollectionByAgentIdsRequest(
             agentIds: agentIds
@@ -831,7 +831,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Begins the export of a discovered data report to an Amazon S3 bucket managed by Amazon Web Services.  Exports might provide an estimate of fees and savings based on certain information  that you provide. Fee estimates do not include any taxes that might apply.  Your actual fees and savings depend on a variety of factors, including your actual usage of Amazon Web Services  services, which might vary from the estimates provided in this report.  If you do not specify preferences or agentIds in the filter, a summary of all servers, applications, tags, and performance is generated. This data is an aggregation of all server data collected through on-premises tooling, file import, application grouping and applying tags. If you specify agentIds in a filter, the task exports up to 72 hours of detailed data collected by the identified Application Discovery Agent, including network, process, and performance details. A time range for exported agent data may be set by using startTime and endTime. Export of detailed agent data is limited to five concurrently running exports.  Export of detailed agent data is limited to two exports per day. If you enable ec2RecommendationsPreferences in preferences  , an Amazon EC2 instance matching the characteristics of each server in Application Discovery Service is generated.  Changing the attributes of the ec2RecommendationsPreferences changes the criteria of the recommendation.
     @Sendable
     @inlinable
-    public func startExportTask(_ input: StartExportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartExportTaskResponse {
+    public func startExportTask(_ input: StartExportTaskRequest, logger: Logger = .current) async throws -> StartExportTaskResponse {
         try await self.client.execute(
             operation: "StartExportTask", 
             path: "/", 
@@ -857,7 +857,7 @@ public struct ApplicationDiscoveryService: AWSService {
         filters: [ExportFilter]? = nil,
         preferences: ExportPreferences? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartExportTaskResponse {
         let input = StartExportTaskRequest(
             endTime: endTime, 
@@ -872,7 +872,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Starts an import task, which allows you to import details of your on-premises environment directly into Amazon Web Services Migration Hub without having to use the Amazon Web Services Application Discovery Service (Application Discovery Service) tools such as the Amazon Web Services Application Discovery Service Agentless Collector or Application Discovery Agent. This gives you the option to perform migration assessment and planning directly from your imported data, including the ability to group your devices as applications and track their migration status. To start an import request, do this:   Download the specially formatted comma separated value (CSV) import template, which you can find here: https://s3.us-west-2.amazonaws.com/templates-7cffcf56-bd96-4b1c-b45b-a5b42f282e46/import_template.csv.   Fill out the template with your server and application data.   Upload your import file to an Amazon S3 bucket, and make a note of it's Object URL. Your import file must be in the CSV format.   Use the console or the StartImportTask command with the Amazon Web Services CLI or one of the Amazon Web Services SDKs to import the records from your file.   For more information, including step-by-step procedures, see Migration Hub Import in the Amazon Web Services Application Discovery Service User Guide.  There are limits to the number of import tasks you can create (and delete) in an Amazon Web Services account. For more information, see Amazon Web Services Application Discovery Service Limits in the Amazon Web Services Application Discovery Service User Guide.
     @Sendable
     @inlinable
-    public func startImportTask(_ input: StartImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportTaskResponse {
+    public func startImportTask(_ input: StartImportTaskRequest, logger: Logger = .current) async throws -> StartImportTaskResponse {
         try await self.client.execute(
             operation: "StartImportTask", 
             path: "/", 
@@ -894,7 +894,7 @@ public struct ApplicationDiscoveryService: AWSService {
         clientRequestToken: String? = StartImportTaskRequest.idempotencyToken(),
         importUrl: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportTaskResponse {
         let input = StartImportTaskRequest(
             clientRequestToken: clientRequestToken, 
@@ -907,7 +907,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Stop the continuous flow of agent's discovered data into Amazon Athena.
     @Sendable
     @inlinable
-    public func stopContinuousExport(_ input: StopContinuousExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopContinuousExportResponse {
+    public func stopContinuousExport(_ input: StopContinuousExportRequest, logger: Logger = .current) async throws -> StopContinuousExportResponse {
         try await self.client.execute(
             operation: "StopContinuousExport", 
             path: "/", 
@@ -925,7 +925,7 @@ public struct ApplicationDiscoveryService: AWSService {
     @inlinable
     public func stopContinuousExport(
         exportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopContinuousExportResponse {
         let input = StopContinuousExportRequest(
             exportId: exportId
@@ -936,7 +936,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Instructs the specified agents to stop collecting data.
     @Sendable
     @inlinable
-    public func stopDataCollectionByAgentIds(_ input: StopDataCollectionByAgentIdsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDataCollectionByAgentIdsResponse {
+    public func stopDataCollectionByAgentIds(_ input: StopDataCollectionByAgentIdsRequest, logger: Logger = .current) async throws -> StopDataCollectionByAgentIdsResponse {
         try await self.client.execute(
             operation: "StopDataCollectionByAgentIds", 
             path: "/", 
@@ -954,7 +954,7 @@ public struct ApplicationDiscoveryService: AWSService {
     @inlinable
     public func stopDataCollectionByAgentIds(
         agentIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDataCollectionByAgentIdsResponse {
         let input = StopDataCollectionByAgentIdsRequest(
             agentIds: agentIds
@@ -965,7 +965,7 @@ public struct ApplicationDiscoveryService: AWSService {
     /// Updates metadata about an application.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApplicationResponse {
+    public func updateApplication(_ input: UpdateApplicationRequest, logger: Logger = .current) async throws -> UpdateApplicationResponse {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/", 
@@ -989,7 +989,7 @@ public struct ApplicationDiscoveryService: AWSService {
         description: String? = nil,
         name: String? = nil,
         wave: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApplicationResponse {
         let input = UpdateApplicationRequest(
             configurationId: configurationId, 
@@ -1022,7 +1022,7 @@ extension ApplicationDiscoveryService {
     @inlinable
     public func describeAgentsPaginator(
         _ input: DescribeAgentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeAgentsRequest, DescribeAgentsResponse> {
         return .init(
             input: input,
@@ -1044,7 +1044,7 @@ extension ApplicationDiscoveryService {
         agentIds: [String]? = nil,
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeAgentsRequest, DescribeAgentsResponse> {
         let input = DescribeAgentsRequest(
             agentIds: agentIds, 
@@ -1062,7 +1062,7 @@ extension ApplicationDiscoveryService {
     @inlinable
     public func describeContinuousExportsPaginator(
         _ input: DescribeContinuousExportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeContinuousExportsRequest, DescribeContinuousExportsResponse> {
         return .init(
             input: input,
@@ -1082,7 +1082,7 @@ extension ApplicationDiscoveryService {
     public func describeContinuousExportsPaginator(
         exportIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeContinuousExportsRequest, DescribeContinuousExportsResponse> {
         let input = DescribeContinuousExportsRequest(
             exportIds: exportIds, 
@@ -1099,7 +1099,7 @@ extension ApplicationDiscoveryService {
     @inlinable
     public func describeExportConfigurationsPaginator(
         _ input: DescribeExportConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeExportConfigurationsRequest, DescribeExportConfigurationsResponse> {
         return .init(
             input: input,
@@ -1119,7 +1119,7 @@ extension ApplicationDiscoveryService {
     public func describeExportConfigurationsPaginator(
         exportIds: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeExportConfigurationsRequest, DescribeExportConfigurationsResponse> {
         let input = DescribeExportConfigurationsRequest(
             exportIds: exportIds, 
@@ -1136,7 +1136,7 @@ extension ApplicationDiscoveryService {
     @inlinable
     public func describeExportTasksPaginator(
         _ input: DescribeExportTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeExportTasksRequest, DescribeExportTasksResponse> {
         return .init(
             input: input,
@@ -1158,7 +1158,7 @@ extension ApplicationDiscoveryService {
         exportIds: [String]? = nil,
         filters: [ExportFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeExportTasksRequest, DescribeExportTasksResponse> {
         let input = DescribeExportTasksRequest(
             exportIds: exportIds, 
@@ -1176,7 +1176,7 @@ extension ApplicationDiscoveryService {
     @inlinable
     public func describeImportTasksPaginator(
         _ input: DescribeImportTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeImportTasksRequest, DescribeImportTasksResponse> {
         return .init(
             input: input,
@@ -1196,7 +1196,7 @@ extension ApplicationDiscoveryService {
     public func describeImportTasksPaginator(
         filters: [ImportTaskFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeImportTasksRequest, DescribeImportTasksResponse> {
         let input = DescribeImportTasksRequest(
             filters: filters, 
@@ -1213,7 +1213,7 @@ extension ApplicationDiscoveryService {
     @inlinable
     public func describeTagsPaginator(
         _ input: DescribeTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTagsRequest, DescribeTagsResponse> {
         return .init(
             input: input,
@@ -1233,7 +1233,7 @@ extension ApplicationDiscoveryService {
     public func describeTagsPaginator(
         filters: [TagFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTagsRequest, DescribeTagsResponse> {
         let input = DescribeTagsRequest(
             filters: filters, 
@@ -1250,7 +1250,7 @@ extension ApplicationDiscoveryService {
     @inlinable
     public func listConfigurationsPaginator(
         _ input: ListConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationsRequest, ListConfigurationsResponse> {
         return .init(
             input: input,
@@ -1274,7 +1274,7 @@ extension ApplicationDiscoveryService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         orderBy: [OrderByElement]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationsRequest, ListConfigurationsResponse> {
         let input = ListConfigurationsRequest(
             configurationType: configurationType, 

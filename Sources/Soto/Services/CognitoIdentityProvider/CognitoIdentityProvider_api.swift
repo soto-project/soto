@@ -173,7 +173,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Adds additional user attributes to the user pool schema. Custom attributes can be mutable or immutable and have a custom: or dev: prefix. For more information, see Custom attributes.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func addCustomAttributes(_ input: AddCustomAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddCustomAttributesResponse {
+    public func addCustomAttributes(_ input: AddCustomAttributesRequest, logger: Logger = .current) async throws -> AddCustomAttributesResponse {
         try await self.client.execute(
             operation: "AddCustomAttributes", 
             path: "/", 
@@ -193,7 +193,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func addCustomAttributes(
         customAttributes: [SchemaAttributeType],
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddCustomAttributesResponse {
         let input = AddCustomAttributesRequest(
             customAttributes: customAttributes, 
@@ -205,7 +205,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows.
     @Sendable
     @inlinable
-    public func addUserPoolClientSecret(_ input: AddUserPoolClientSecretRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddUserPoolClientSecretResponse {
+    public func addUserPoolClientSecret(_ input: AddUserPoolClientSecretRequest, logger: Logger = .current) async throws -> AddUserPoolClientSecretResponse {
         try await self.client.execute(
             operation: "AddUserPoolClientSecret", 
             path: "/", 
@@ -227,7 +227,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientId: String,
         clientSecret: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddUserPoolClientSecretResponse {
         let input = AddUserPoolClientSecretRequest(
             clientId: clientId, 
@@ -240,7 +240,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Adds a user to a group. A user who is in a group can present a preferred-role claim to an identity pool, and populates a cognito:groups claim to their access and identity tokens.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminAddUserToGroup(_ input: AdminAddUserToGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func adminAddUserToGroup(_ input: AdminAddUserToGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AdminAddUserToGroup", 
             path: "/", 
@@ -262,7 +262,7 @@ public struct CognitoIdentityProvider: AWSService {
         groupName: String,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AdminAddUserToGroupRequest(
             groupName: groupName, 
@@ -275,7 +275,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Confirms user sign-up as an administrator.  This request sets a user account active in a user pool that requires confirmation of new user accounts before they can sign in. You can configure your user pool to not send confirmation codes to new users and instead confirm them with this API operation on the back end.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints     To configure your user pool to require administrative confirmation of users, set AllowAdminCreateUserOnly to true in a CreateUserPool or UpdateUserPool request.
     @Sendable
     @inlinable
-    public func adminConfirmSignUp(_ input: AdminConfirmSignUpRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminConfirmSignUpResponse {
+    public func adminConfirmSignUp(_ input: AdminConfirmSignUpRequest, logger: Logger = .current) async throws -> AdminConfirmSignUpResponse {
         try await self.client.execute(
             operation: "AdminConfirmSignUp", 
             path: "/", 
@@ -297,7 +297,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientMetadata: [String: String]? = nil,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminConfirmSignUpResponse {
         let input = AdminConfirmSignUpRequest(
             clientMetadata: clientMetadata, 
@@ -310,7 +310,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Creates a new user in the specified user pool. If MessageAction isn't set, the default is to send a welcome message via email or phone (SMS). This message is based on a template that you configured in your call to create or update a user pool. This template includes your custom sign-up instructions and placeholders for user name and temporary password. Alternatively, you can call AdminCreateUser with SUPPRESS for the MessageAction parameter, and Amazon Cognito won't send any email.  In either case, if the user has a password, they will be in the FORCE_CHANGE_PASSWORD state until they sign in and set their password. Your invitation message template must have the {####} password placeholder if your users have passwords. If your template doesn't have this placeholder, Amazon Cognito doesn't deliver the invitation message. In this case, you must update your message template and resend the password with a new AdminCreateUser request with a MessageAction value of RESEND.  This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminCreateUser(_ input: AdminCreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminCreateUserResponse {
+    public func adminCreateUser(_ input: AdminCreateUserRequest, logger: Logger = .current) async throws -> AdminCreateUserResponse {
         try await self.client.execute(
             operation: "AdminCreateUser", 
             path: "/", 
@@ -344,7 +344,7 @@ public struct CognitoIdentityProvider: AWSService {
         username: String,
         userPoolId: String,
         validationData: [AttributeType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminCreateUserResponse {
         let input = AdminCreateUserRequest(
             clientMetadata: clientMetadata, 
@@ -363,7 +363,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a user's registered time-based one-time password (TOTP) multi-factor authentication (MFA) factor, also known as a software token. After this operation, the user can no longer sign in with TOTP MFA, and can register a new TOTP factor with AssociateSoftwareToken. Use this operation when a user loses access to their TOTP-generating device, for example, a lost or reset phone, and needs to register a new one.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminDeleteSoftwareToken(_ input: AdminDeleteSoftwareTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminDeleteSoftwareTokenResponse {
+    public func adminDeleteSoftwareToken(_ input: AdminDeleteSoftwareTokenRequest, logger: Logger = .current) async throws -> AdminDeleteSoftwareTokenResponse {
         try await self.client.execute(
             operation: "AdminDeleteSoftwareToken", 
             path: "/", 
@@ -383,7 +383,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func adminDeleteSoftwareToken(
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminDeleteSoftwareTokenResponse {
         let input = AdminDeleteSoftwareTokenRequest(
             username: username, 
@@ -395,7 +395,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a user profile in your user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminDeleteUser(_ input: AdminDeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func adminDeleteUser(_ input: AdminDeleteUserRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AdminDeleteUser", 
             path: "/", 
@@ -415,7 +415,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func adminDeleteUser(
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AdminDeleteUserRequest(
             username: username, 
@@ -427,7 +427,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes attribute values from a user. This operation doesn't affect tokens for existing user sessions. The next ID token that the user receives will no longer have the deleted attributes.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminDeleteUserAttributes(_ input: AdminDeleteUserAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminDeleteUserAttributesResponse {
+    public func adminDeleteUserAttributes(_ input: AdminDeleteUserAttributesRequest, logger: Logger = .current) async throws -> AdminDeleteUserAttributesResponse {
         try await self.client.execute(
             operation: "AdminDeleteUserAttributes", 
             path: "/", 
@@ -449,7 +449,7 @@ public struct CognitoIdentityProvider: AWSService {
         userAttributeNames: [String],
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminDeleteUserAttributesResponse {
         let input = AdminDeleteUserAttributesRequest(
             userAttributeNames: userAttributeNames, 
@@ -462,7 +462,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Prevents the user from signing in with the specified external (SAML or social) identity provider (IdP). If the user that you want to deactivate is a Amazon Cognito user pools native username + password user, they can't use their password to sign in. If the user to deactivate is a linked external IdP user, any link between that user and an existing user is removed. When the external user signs in again, and the user is no longer attached to the previously linked DestinationUser, the user must create a new user account. The value of ProviderName must match the name of a user pool IdP. To deactivate a local user, set ProviderName to Cognito and the ProviderAttributeName to Cognito_Subject. The ProviderAttributeValue must be user's local username. The ProviderAttributeName must always be Cognito_Subject for social IdPs. The ProviderAttributeValue must always be the exact subject that was used when the user was originally linked as a source user. For de-linking a SAML identity, there are two scenarios. If the linked identity has not yet been used to sign in, the ProviderAttributeName and ProviderAttributeValue must be the same values that were used for the SourceUser when the identities were originally linked using  AdminLinkProviderForUser call. This is also true if the linking was done with ProviderAttributeName set to Cognito_Subject. If the user has already signed in, the ProviderAttributeName must be Cognito_Subject and ProviderAttributeValue must be the NameID from their SAML assertion.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminDisableProviderForUser(_ input: AdminDisableProviderForUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminDisableProviderForUserResponse {
+    public func adminDisableProviderForUser(_ input: AdminDisableProviderForUserRequest, logger: Logger = .current) async throws -> AdminDisableProviderForUserResponse {
         try await self.client.execute(
             operation: "AdminDisableProviderForUser", 
             path: "/", 
@@ -482,7 +482,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func adminDisableProviderForUser(
         user: ProviderUserIdentifierType,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminDisableProviderForUserResponse {
         let input = AdminDisableProviderForUserRequest(
             user: user, 
@@ -494,7 +494,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deactivates a user profile and revokes all access tokens for the user. A deactivated user can't sign in, but still appears in the responses to ListUsers API requests.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminDisableUser(_ input: AdminDisableUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminDisableUserResponse {
+    public func adminDisableUser(_ input: AdminDisableUserRequest, logger: Logger = .current) async throws -> AdminDisableUserResponse {
         try await self.client.execute(
             operation: "AdminDisableUser", 
             path: "/", 
@@ -514,7 +514,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func adminDisableUser(
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminDisableUserResponse {
         let input = AdminDisableUserRequest(
             username: username, 
@@ -526,7 +526,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Activates sign-in for a user profile that previously had sign-in access disabled.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminEnableUser(_ input: AdminEnableUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminEnableUserResponse {
+    public func adminEnableUser(_ input: AdminEnableUserRequest, logger: Logger = .current) async throws -> AdminEnableUserResponse {
         try await self.client.execute(
             operation: "AdminEnableUser", 
             path: "/", 
@@ -546,7 +546,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func adminEnableUser(
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminEnableUserResponse {
         let input = AdminEnableUserRequest(
             username: username, 
@@ -558,7 +558,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Forgets, or deletes, a remembered device from a user's profile. After you forget the device, the user can no longer complete device authentication with that device and when applicable, must submit MFA codes again. For more information, see Working with devices.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminForgetDevice(_ input: AdminForgetDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func adminForgetDevice(_ input: AdminForgetDeviceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AdminForgetDevice", 
             path: "/", 
@@ -580,7 +580,7 @@ public struct CognitoIdentityProvider: AWSService {
         deviceKey: String,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AdminForgetDeviceRequest(
             deviceKey: deviceKey, 
@@ -593,7 +593,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given the device key, returns details for a user's device. For more information, see Working with devices.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminGetDevice(_ input: AdminGetDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminGetDeviceResponse {
+    public func adminGetDevice(_ input: AdminGetDeviceRequest, logger: Logger = .current) async throws -> AdminGetDeviceResponse {
         try await self.client.execute(
             operation: "AdminGetDevice", 
             path: "/", 
@@ -615,7 +615,7 @@ public struct CognitoIdentityProvider: AWSService {
         deviceKey: String,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminGetDeviceResponse {
         let input = AdminGetDeviceRequest(
             deviceKey: deviceKey, 
@@ -628,7 +628,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a username, returns details about a user profile in a user pool. You can specify alias attributes in the Username request parameter. This operation contributes to your monthly active user (MAU) count for the purpose of billing.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminGetUser(_ input: AdminGetUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminGetUserResponse {
+    public func adminGetUser(_ input: AdminGetUserRequest, logger: Logger = .current) async throws -> AdminGetUserResponse {
         try await self.client.execute(
             operation: "AdminGetUser", 
             path: "/", 
@@ -648,7 +648,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func adminGetUser(
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminGetUserResponse {
         let input = AdminGetUserRequest(
             username: username, 
@@ -660,7 +660,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Lists the authentication options for a user in a user pool. Returns the following:   The user's multi-factor authentication (MFA) preferences.   The user's options for choice-based authentication with the USER_AUTH flow.    Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminGetUserAuthFactors(_ input: AdminGetUserAuthFactorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminGetUserAuthFactorsResponse {
+    public func adminGetUserAuthFactors(_ input: AdminGetUserAuthFactorsRequest, logger: Logger = .current) async throws -> AdminGetUserAuthFactorsResponse {
         try await self.client.execute(
             operation: "AdminGetUserAuthFactors", 
             path: "/", 
@@ -680,7 +680,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func adminGetUserAuthFactors(
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminGetUserAuthFactorsResponse {
         let input = AdminGetUserAuthFactorsRequest(
             username: username, 
@@ -692,7 +692,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Starts sign-in for applications with a server-side component, for example a traditional web application. This operation specifies the authentication flow that you'd like to begin. The authentication flow that you specify must be supported in your app client configuration. For more information about authentication flows, see Authentication flows.  This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminInitiateAuth(_ input: AdminInitiateAuthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminInitiateAuthResponse {
+    public func adminInitiateAuth(_ input: AdminInitiateAuthRequest, logger: Logger = .current) async throws -> AdminInitiateAuthResponse {
         try await self.client.execute(
             operation: "AdminInitiateAuth", 
             path: "/", 
@@ -724,7 +724,7 @@ public struct CognitoIdentityProvider: AWSService {
         contextData: ContextDataType? = nil,
         session: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminInitiateAuthResponse {
         let input = AdminInitiateAuthRequest(
             analyticsMetadata: analyticsMetadata, 
@@ -742,7 +742,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Links an existing user account in a user pool, or DestinationUser, to an identity from an external IdP, or SourceUser, based on a specified attribute name and value from the external IdP. This operation connects a local user profile with a user identity who hasn't yet signed in from their third-party IdP. When the user signs in with their IdP, they get access-control configuration from the local user profile. Linked local users can also sign in with SDK-based API operations like InitiateAuth after they sign in at least once through their IdP. For more information, see Linking federated users.  The maximum number of federated identities linked to a user is five.   Because this API allows a user with an external federated identity to sign in as a local user, it is critical that it only be used with external IdPs and linked attributes that you trust.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminLinkProviderForUser(_ input: AdminLinkProviderForUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminLinkProviderForUserResponse {
+    public func adminLinkProviderForUser(_ input: AdminLinkProviderForUserRequest, logger: Logger = .current) async throws -> AdminLinkProviderForUserResponse {
         try await self.client.execute(
             operation: "AdminLinkProviderForUser", 
             path: "/", 
@@ -764,7 +764,7 @@ public struct CognitoIdentityProvider: AWSService {
         destinationUser: ProviderUserIdentifierType,
         sourceUser: ProviderUserIdentifierType,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminLinkProviderForUserResponse {
         let input = AdminLinkProviderForUserRequest(
             destinationUser: destinationUser, 
@@ -777,7 +777,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Lists a user's registered devices. Remembered devices are used in authentication services where you offer a "Remember me" option for users who you want to permit to sign in without MFA from a trusted device. Users can bypass MFA while your application performs device SRP authentication on the back end. For more information, see Working with devices.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminListDevices(_ input: AdminListDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminListDevicesResponse {
+    public func adminListDevices(_ input: AdminListDevicesRequest, logger: Logger = .current) async throws -> AdminListDevicesResponse {
         try await self.client.execute(
             operation: "AdminListDevices", 
             path: "/", 
@@ -801,7 +801,7 @@ public struct CognitoIdentityProvider: AWSService {
         paginationToken: String? = nil,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminListDevicesResponse {
         let input = AdminListDevicesRequest(
             limit: limit, 
@@ -815,7 +815,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Lists the groups that a user belongs to. User pool groups are identifiers that you can reference from the contents of ID and access tokens, and set preferred IAM roles for identity-pool authentication. For more information, see Adding groups to a user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminListGroupsForUser(_ input: AdminListGroupsForUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminListGroupsForUserResponse {
+    public func adminListGroupsForUser(_ input: AdminListGroupsForUserRequest, logger: Logger = .current) async throws -> AdminListGroupsForUserResponse {
         try await self.client.execute(
             operation: "AdminListGroupsForUser", 
             path: "/", 
@@ -839,7 +839,7 @@ public struct CognitoIdentityProvider: AWSService {
         nextToken: String? = nil,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminListGroupsForUserResponse {
         let input = AdminListGroupsForUserRequest(
             limit: limit, 
@@ -853,7 +853,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Requests a history of user activity and any risks detected as part of Amazon Cognito threat protection. For more information, see Viewing user event history.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminListUserAuthEvents(_ input: AdminListUserAuthEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminListUserAuthEventsResponse {
+    public func adminListUserAuthEvents(_ input: AdminListUserAuthEventsRequest, logger: Logger = .current) async throws -> AdminListUserAuthEventsResponse {
         try await self.client.execute(
             operation: "AdminListUserAuthEvents", 
             path: "/", 
@@ -877,7 +877,7 @@ public struct CognitoIdentityProvider: AWSService {
         nextToken: String? = nil,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminListUserAuthEventsResponse {
         let input = AdminListUserAuthEventsRequest(
             maxResults: maxResults, 
@@ -891,7 +891,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a username and a group name, removes them from the group. User pool groups are identifiers that you can reference from the contents of ID and access tokens, and set preferred IAM roles for identity-pool authentication. For more information, see Adding groups to a user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminRemoveUserFromGroup(_ input: AdminRemoveUserFromGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func adminRemoveUserFromGroup(_ input: AdminRemoveUserFromGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AdminRemoveUserFromGroup", 
             path: "/", 
@@ -913,7 +913,7 @@ public struct CognitoIdentityProvider: AWSService {
         groupName: String,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AdminRemoveUserFromGroupRequest(
             groupName: groupName, 
@@ -926,7 +926,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Begins the password reset process. Sets the requested user’s account into a RESET_REQUIRED status, and sends them a password-reset code. Your user pool also sends the user a notification with a reset code and the information that their password has been reset. At sign-in, your application or the managed login session receives a challenge to complete the reset by confirming the code and setting a new password. To use this API operation, your user pool must have self-service account recovery configured.  This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminResetUserPassword(_ input: AdminResetUserPasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminResetUserPasswordResponse {
+    public func adminResetUserPassword(_ input: AdminResetUserPasswordRequest, logger: Logger = .current) async throws -> AdminResetUserPasswordResponse {
         try await self.client.execute(
             operation: "AdminResetUserPassword", 
             path: "/", 
@@ -948,7 +948,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientMetadata: [String: String]? = nil,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminResetUserPasswordResponse {
         let input = AdminResetUserPasswordRequest(
             clientMetadata: clientMetadata, 
@@ -961,7 +961,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Some API operations in a user pool generate a challenge, like a prompt for an MFA code, for device authentication that bypasses MFA, or for a custom authentication challenge. An AdminRespondToAuthChallenge API request provides the answer to that challenge, like a code or a secure remote password (SRP). The parameters of a response to an authentication challenge vary with the type of challenge. For more information about custom authentication challenges, see Custom authentication challenge Lambda triggers.  This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminRespondToAuthChallenge(_ input: AdminRespondToAuthChallengeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminRespondToAuthChallengeResponse {
+    public func adminRespondToAuthChallenge(_ input: AdminRespondToAuthChallengeRequest, logger: Logger = .current) async throws -> AdminRespondToAuthChallengeResponse {
         try await self.client.execute(
             operation: "AdminRespondToAuthChallenge", 
             path: "/", 
@@ -993,7 +993,7 @@ public struct CognitoIdentityProvider: AWSService {
         contextData: ContextDataType? = nil,
         session: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminRespondToAuthChallengeResponse {
         let input = AdminRespondToAuthChallengeRequest(
             analyticsMetadata: analyticsMetadata, 
@@ -1011,7 +1011,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Sets the user's multi-factor authentication (MFA) preference, including which MFA options are activated, and if any are preferred. Only one factor can be set as preferred. The preferred MFA factor will be used to authenticate a user if multiple factors are activated. If multiple options are activated and no preference is set, a challenge to choose an MFA option will be returned during sign-in.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminSetUserMFAPreference(_ input: AdminSetUserMFAPreferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminSetUserMFAPreferenceResponse {
+    public func adminSetUserMFAPreference(_ input: AdminSetUserMFAPreferenceRequest, logger: Logger = .current) async throws -> AdminSetUserMFAPreferenceResponse {
         try await self.client.execute(
             operation: "AdminSetUserMFAPreference", 
             path: "/", 
@@ -1039,7 +1039,7 @@ public struct CognitoIdentityProvider: AWSService {
         username: String,
         userPoolId: String,
         webAuthnMfaSettings: WebAuthnMfaSettingsType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminSetUserMFAPreferenceResponse {
         let input = AdminSetUserMFAPreferenceRequest(
             emailMfaSettings: emailMfaSettings, 
@@ -1055,7 +1055,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Sets the specified user's password in a user pool. This operation administratively sets a temporary or permanent password for a user. With this operation, you can bypass self-service password changes and permit immediate sign-in with the password that you set. To do this, set Permanent to true. You can also set a new temporary password in this request, send it to a user, and require them to choose a new password on their next sign-in. To do this, set Permanent to false. If the password is temporary, the user's Status becomes FORCE_CHANGE_PASSWORD. When the user next tries to sign in, the InitiateAuth or AdminInitiateAuth response includes the NEW_PASSWORD_REQUIRED challenge. If the user doesn't sign in before the temporary password expires, they can no longer sign in and you must repeat this operation to set a temporary or permanent password for them. After the user sets a new password, or if you set a permanent password, their status becomes Confirmed.  AdminSetUserPassword can set a password for the user profile that Amazon Cognito creates for third-party federated users. When you set a password, the federated user's status changes from EXTERNAL_PROVIDER to CONFIRMED. A user in this state can sign in as a federated user, and initiate authentication flows in the API like a linked native user. They can also modify their password and attributes in token-authenticated API requests like ChangePassword and UpdateUserAttributes. As a best security practice and to keep users in sync with your external IdP, don't set passwords on federated user profiles. To set up a federated user for native sign-in with a linked native user, refer to Linking federated users to an existing user profile.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminSetUserPassword(_ input: AdminSetUserPasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminSetUserPasswordResponse {
+    public func adminSetUserPassword(_ input: AdminSetUserPasswordRequest, logger: Logger = .current) async throws -> AdminSetUserPasswordResponse {
         try await self.client.execute(
             operation: "AdminSetUserPassword", 
             path: "/", 
@@ -1079,7 +1079,7 @@ public struct CognitoIdentityProvider: AWSService {
         permanent: Bool? = nil,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminSetUserPasswordResponse {
         let input = AdminSetUserPasswordRequest(
             password: password, 
@@ -1093,7 +1093,7 @@ public struct CognitoIdentityProvider: AWSService {
     ///  This action is no longer supported. You can use it to configure only SMS MFA. You can't use it to configure time-based one-time password (TOTP) software token MFA.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminSetUserSettings(_ input: AdminSetUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminSetUserSettingsResponse {
+    public func adminSetUserSettings(_ input: AdminSetUserSettingsRequest, logger: Logger = .current) async throws -> AdminSetUserSettingsResponse {
         try await self.client.execute(
             operation: "AdminSetUserSettings", 
             path: "/", 
@@ -1115,7 +1115,7 @@ public struct CognitoIdentityProvider: AWSService {
         mfaOptions: [MFAOptionType],
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminSetUserSettingsResponse {
         let input = AdminSetUserSettingsRequest(
             mfaOptions: mfaOptions, 
@@ -1128,7 +1128,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Provides the feedback for an authentication event generated by threat protection features. Your response indicates that you think that the event either was from a valid user or was an unwanted authentication attempt. This feedback improves the risk evaluation decision for the user pool as part of Amazon Cognito threat protection. To activate this setting, your user pool must be on the  Plus tier. To train the threat-protection model to recognize trusted and untrusted sign-in characteristics, configure threat protection in audit-only mode and provide a mechanism for users or administrators to submit feedback. Your feedback can tell Amazon Cognito that a risk rating was assigned at a level you don't agree with.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminUpdateAuthEventFeedback(_ input: AdminUpdateAuthEventFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminUpdateAuthEventFeedbackResponse {
+    public func adminUpdateAuthEventFeedback(_ input: AdminUpdateAuthEventFeedbackRequest, logger: Logger = .current) async throws -> AdminUpdateAuthEventFeedbackResponse {
         try await self.client.execute(
             operation: "AdminUpdateAuthEventFeedback", 
             path: "/", 
@@ -1152,7 +1152,7 @@ public struct CognitoIdentityProvider: AWSService {
         feedbackValue: FeedbackValueType,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminUpdateAuthEventFeedbackResponse {
         let input = AdminUpdateAuthEventFeedbackRequest(
             eventId: eventId, 
@@ -1166,7 +1166,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Updates the status of a user's device so that it is marked as remembered or not remembered for the purpose of device authentication. Device authentication is a "remember me" mechanism that silently completes sign-in from trusted devices with a device key instead of a user-provided MFA code. This operation changes the status of a device without deleting it, so you can enable it again later. For more information about device authentication, see Working with devices.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminUpdateDeviceStatus(_ input: AdminUpdateDeviceStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminUpdateDeviceStatusResponse {
+    public func adminUpdateDeviceStatus(_ input: AdminUpdateDeviceStatusRequest, logger: Logger = .current) async throws -> AdminUpdateDeviceStatusResponse {
         try await self.client.execute(
             operation: "AdminUpdateDeviceStatus", 
             path: "/", 
@@ -1190,7 +1190,7 @@ public struct CognitoIdentityProvider: AWSService {
         deviceRememberedStatus: DeviceRememberedStatusType? = nil,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminUpdateDeviceStatusResponse {
         let input = AdminUpdateDeviceStatusRequest(
             deviceKey: deviceKey, 
@@ -1204,7 +1204,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Updates the specified user's attributes. To delete an attribute from your user, submit the attribute in your API request with a blank value. For custom attributes, you must add a custom: prefix to the attribute name, for example custom:department. This operation can set a user's email address or phone number as verified and permit immediate sign-in in user pools that require verification of these attributes. To do this, set the email_verified or phone_number_verified attribute to true.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints      This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.
     @Sendable
     @inlinable
-    public func adminUpdateUserAttributes(_ input: AdminUpdateUserAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminUpdateUserAttributesResponse {
+    public func adminUpdateUserAttributes(_ input: AdminUpdateUserAttributesRequest, logger: Logger = .current) async throws -> AdminUpdateUserAttributesResponse {
         try await self.client.execute(
             operation: "AdminUpdateUserAttributes", 
             path: "/", 
@@ -1228,7 +1228,7 @@ public struct CognitoIdentityProvider: AWSService {
         userAttributes: [AttributeType],
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminUpdateUserAttributesResponse {
         let input = AdminUpdateUserAttributesRequest(
             clientMetadata: clientMetadata, 
@@ -1242,7 +1242,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Invalidates the identity, access, and refresh tokens that Amazon Cognito issued to a user. Call this operation with your administrative credentials when your user signs out of your app. This results in the following behavior.   Amazon Cognito no longer accepts token-authorized user operations that you authorize with a signed-out user's access tokens. For more information, see Using the Amazon Cognito user pools API and user pool endpoints. Amazon Cognito returns an Access Token has been revoked error when your app attempts to authorize a user pools API request with a revoked access token that contains the scope aws.cognito.signin.user.admin.   Amazon Cognito no longer accepts a signed-out user's ID token in a GetId  request to an identity pool with ServerSideTokenCheck enabled for its user pool IdP configuration in CognitoIdentityProvider.   Amazon Cognito no longer accepts a signed-out user's refresh tokens in refresh requests.   Other requests might be valid until your user's token expires. This operation doesn't clear the managed login session cookie. To clear the session for a user who signed in with managed login or the classic hosted UI, direct their browser session to the logout endpoint.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func adminUserGlobalSignOut(_ input: AdminUserGlobalSignOutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AdminUserGlobalSignOutResponse {
+    public func adminUserGlobalSignOut(_ input: AdminUserGlobalSignOutRequest, logger: Logger = .current) async throws -> AdminUserGlobalSignOutResponse {
         try await self.client.execute(
             operation: "AdminUserGlobalSignOut", 
             path: "/", 
@@ -1262,7 +1262,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func adminUserGlobalSignOut(
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AdminUserGlobalSignOutResponse {
         let input = AdminUserGlobalSignOutRequest(
             username: username, 
@@ -1274,7 +1274,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Begins setup of time-based one-time password (TOTP) multi-factor authentication (MFA) for a user, with a unique private key that Amazon Cognito generates and returns in the API response. You can authorize an AssociateSoftwareToken request with either the user's access token, or a session string from a challenge response that you received from Amazon Cognito.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.  Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.
     @Sendable
     @inlinable
-    public func associateSoftwareToken(_ input: AssociateSoftwareTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSoftwareTokenResponse {
+    public func associateSoftwareToken(_ input: AssociateSoftwareTokenRequest, logger: Logger = .current) async throws -> AssociateSoftwareTokenResponse {
         try await self.client.execute(
             operation: "AssociateSoftwareToken", 
             path: "/", 
@@ -1294,7 +1294,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func associateSoftwareToken(
         accessToken: String? = nil,
         session: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSoftwareTokenResponse {
         let input = AssociateSoftwareTokenRequest(
             accessToken: accessToken, 
@@ -1306,7 +1306,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Changes the password for the currently signed-in user. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func changePassword(_ input: ChangePasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ChangePasswordResponse {
+    public func changePassword(_ input: ChangePasswordRequest, logger: Logger = .current) async throws -> ChangePasswordResponse {
         try await self.client.execute(
             operation: "ChangePassword", 
             path: "/", 
@@ -1328,7 +1328,7 @@ public struct CognitoIdentityProvider: AWSService {
         accessToken: String,
         previousPassword: String? = nil,
         proposedPassword: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ChangePasswordResponse {
         let input = ChangePasswordRequest(
             accessToken: accessToken, 
@@ -1341,7 +1341,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Completes registration of a passkey authenticator for the currently signed-in user. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.
     @Sendable
     @inlinable
-    public func completeWebAuthnRegistration(_ input: CompleteWebAuthnRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CompleteWebAuthnRegistrationResponse {
+    public func completeWebAuthnRegistration(_ input: CompleteWebAuthnRegistrationRequest, logger: Logger = .current) async throws -> CompleteWebAuthnRegistrationResponse {
         try await self.client.execute(
             operation: "CompleteWebAuthnRegistration", 
             path: "/", 
@@ -1361,7 +1361,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func completeWebAuthnRegistration(
         accessToken: String,
         credential: AWSDocument,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CompleteWebAuthnRegistrationResponse {
         let input = CompleteWebAuthnRegistrationRequest(
             accessToken: accessToken, 
@@ -1373,7 +1373,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Confirms a device that a user wants to remember. A remembered device is a "Remember me on this device" option for user pools that perform authentication with the device key of a trusted device in the back end, instead of a user-provided MFA code. For more information about device authentication, see Working with user devices in your user pool. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func confirmDevice(_ input: ConfirmDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfirmDeviceResponse {
+    public func confirmDevice(_ input: ConfirmDeviceRequest, logger: Logger = .current) async throws -> ConfirmDeviceResponse {
         try await self.client.execute(
             operation: "ConfirmDevice", 
             path: "/", 
@@ -1397,7 +1397,7 @@ public struct CognitoIdentityProvider: AWSService {
         deviceKey: String,
         deviceName: String? = nil,
         deviceSecretVerifierConfig: DeviceSecretVerifierConfigType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfirmDeviceResponse {
         let input = ConfirmDeviceRequest(
             accessToken: accessToken, 
@@ -1411,7 +1411,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// This public API operation accepts a confirmation code that Amazon Cognito sent to a user and accepts a new password for that user.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func confirmForgotPassword(_ input: ConfirmForgotPasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfirmForgotPasswordResponse {
+    public func confirmForgotPassword(_ input: ConfirmForgotPasswordRequest, logger: Logger = .current) async throws -> ConfirmForgotPasswordResponse {
         try await self.client.execute(
             operation: "ConfirmForgotPassword", 
             path: "/", 
@@ -1443,7 +1443,7 @@ public struct CognitoIdentityProvider: AWSService {
         secretHash: String? = nil,
         userContextData: UserContextDataType? = nil,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfirmForgotPasswordResponse {
         let input = ConfirmForgotPasswordRequest(
             analyticsMetadata: analyticsMetadata, 
@@ -1461,7 +1461,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Confirms the account of a new user. This public API operation submits a code that Amazon Cognito sent to your user when they signed up in your user pool. After your user enters their code, they confirm ownership of the email address or phone number that they provided, and their user account becomes active. Depending on your user pool configuration, your users will receive their confirmation code in an email or SMS message. Local users who signed up in your user pool are the only type of user who can confirm sign-up with a code. Users who federate through an external identity provider (IdP) have already been confirmed by their IdP.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func confirmSignUp(_ input: ConfirmSignUpRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfirmSignUpResponse {
+    public func confirmSignUp(_ input: ConfirmSignUpRequest, logger: Logger = .current) async throws -> ConfirmSignUpResponse {
         try await self.client.execute(
             operation: "ConfirmSignUp", 
             path: "/", 
@@ -1495,7 +1495,7 @@ public struct CognitoIdentityProvider: AWSService {
         session: String? = nil,
         userContextData: UserContextDataType? = nil,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfirmSignUpResponse {
         let input = ConfirmSignUpRequest(
             analyticsMetadata: analyticsMetadata, 
@@ -1514,7 +1514,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Creates a new group in the specified user pool. For more information about user pool groups, see Adding groups to a user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createGroup(_ input: CreateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupResponse {
+    public func createGroup(_ input: CreateGroupRequest, logger: Logger = .current) async throws -> CreateGroupResponse {
         try await self.client.execute(
             operation: "CreateGroup", 
             path: "/", 
@@ -1540,7 +1540,7 @@ public struct CognitoIdentityProvider: AWSService {
         precedence: Int? = nil,
         roleArn: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupResponse {
         let input = CreateGroupRequest(
             description: description, 
@@ -1555,7 +1555,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Adds a configuration and trust relationship between a third-party identity provider (IdP) and a user pool. Amazon Cognito accepts sign-in with third-party identity providers through managed login and OIDC relying-party libraries. For more information, see Third-party IdP sign-in.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createIdentityProvider(_ input: CreateIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIdentityProviderResponse {
+    public func createIdentityProvider(_ input: CreateIdentityProviderRequest, logger: Logger = .current) async throws -> CreateIdentityProviderResponse {
         try await self.client.execute(
             operation: "CreateIdentityProvider", 
             path: "/", 
@@ -1583,7 +1583,7 @@ public struct CognitoIdentityProvider: AWSService {
         providerName: String,
         providerType: IdentityProviderTypeType,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIdentityProviderResponse {
         let input = CreateIdentityProviderRequest(
             attributeMapping: attributeMapping, 
@@ -1599,7 +1599,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Creates a new set of branding settings for a user pool style and associates it with an app client. This operation is the programmatic option for the creation of a new style in the branding editor. Provides values for UI customization in a Settings JSON object and image files in an Assets array. To send the JSON object Document type parameter in Settings, you might need to update to the most recent version of your Amazon Web Services SDK. To create a new style with default settings, set UseCognitoProvidedValues to true and don't provide values for any other options. This operation has a 2-megabyte request-size limit and include the CSS settings and image assets for your app client. Your branding settings might exceed 2MB in size. Amazon Cognito doesn't require that you pass all parameters in one request and preserves existing style settings that you don't specify. If your request is larger than 2MB, separate it into multiple requests, each with a size smaller than the limit.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createManagedLoginBranding(_ input: CreateManagedLoginBrandingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateManagedLoginBrandingResponse {
+    public func createManagedLoginBranding(_ input: CreateManagedLoginBrandingRequest, logger: Logger = .current) async throws -> CreateManagedLoginBrandingResponse {
         try await self.client.execute(
             operation: "CreateManagedLoginBranding", 
             path: "/", 
@@ -1625,7 +1625,7 @@ public struct CognitoIdentityProvider: AWSService {
         settings: AWSDocument? = nil,
         useCognitoProvidedValues: Bool? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateManagedLoginBrandingResponse {
         let input = CreateManagedLoginBrandingRequest(
             assets: assets, 
@@ -1640,7 +1640,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Creates a new OAuth2.0 resource server and defines custom scopes within it. Resource servers are associated with custom scopes and machine-to-machine (M2M) authorization. For more information, see Access control with resource servers.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createResourceServer(_ input: CreateResourceServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceServerResponse {
+    public func createResourceServer(_ input: CreateResourceServerRequest, logger: Logger = .current) async throws -> CreateResourceServerResponse {
         try await self.client.execute(
             operation: "CreateResourceServer", 
             path: "/", 
@@ -1664,7 +1664,7 @@ public struct CognitoIdentityProvider: AWSService {
         name: String,
         scopes: [ResourceServerScopeType]? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceServerResponse {
         let input = CreateResourceServerRequest(
             identifier: identifier, 
@@ -1678,7 +1678,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Creates terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client. You can provide URLs for terms documents in the languages that are supported by managed login localization. Amazon Cognito directs users to the terms documents for their current language, with fallback to default if no document exists for the language. Each request accepts one type of terms document and a map of language-to-link for that document type. You must provide both types of terms documents in at least one language before Amazon Cognito displays your terms documents. Supply each type in separate requests. For more information, see Terms documents.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createTerms(_ input: CreateTermsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTermsResponse {
+    public func createTerms(_ input: CreateTermsRequest, logger: Logger = .current) async throws -> CreateTermsResponse {
         try await self.client.execute(
             operation: "CreateTerms", 
             path: "/", 
@@ -1706,7 +1706,7 @@ public struct CognitoIdentityProvider: AWSService {
         termsName: String,
         termsSource: TermsSourceType,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTermsResponse {
         let input = CreateTermsRequest(
             clientId: clientId, 
@@ -1722,7 +1722,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Creates a user import job. You can import users into user pools from a comma-separated values (CSV) file without adding Amazon Cognito MAU costs to your Amazon Web Services bill.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createUserImportJob(_ input: CreateUserImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserImportJobResponse {
+    public func createUserImportJob(_ input: CreateUserImportJobRequest, logger: Logger = .current) async throws -> CreateUserImportJobResponse {
         try await self.client.execute(
             operation: "CreateUserImportJob", 
             path: "/", 
@@ -1746,7 +1746,7 @@ public struct CognitoIdentityProvider: AWSService {
         jobName: String,
         passwordHashingAlgorithm: PasswordHashingAlgorithmType? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserImportJobResponse {
         let input = CreateUserImportJobRequest(
             cloudWatchLogsRoleArn: cloudWatchLogsRoleArn, 
@@ -1760,7 +1760,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Creates a new Amazon Cognito user pool. This operation sets basic and advanced configuration options.  If you don't provide a value for an attribute, Amazon Cognito sets it to its default value.   This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createUserPool(_ input: CreateUserPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserPoolResponse {
+    public func createUserPool(_ input: CreateUserPoolRequest, logger: Logger = .current) async throws -> CreateUserPoolResponse {
         try await self.client.execute(
             operation: "CreateUserPool", 
             path: "/", 
@@ -1828,7 +1828,7 @@ public struct CognitoIdentityProvider: AWSService {
         userPoolTags: [String: String]? = nil,
         userPoolTier: UserPoolTierType? = nil,
         verificationMessageTemplate: VerificationMessageTemplateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserPoolResponse {
         let input = CreateUserPoolRequest(
             accountRecoverySetting: accountRecoverySetting, 
@@ -1866,7 +1866,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// available for your client until after you apply a branding style.  If you don't provide a value for an attribute, Amazon Cognito sets it to its default value.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createUserPoolClient(_ input: CreateUserPoolClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserPoolClientResponse {
+    public func createUserPoolClient(_ input: CreateUserPoolClientRequest, logger: Logger = .current) async throws -> CreateUserPoolClientResponse {
         try await self.client.execute(
             operation: "CreateUserPoolClient", 
             path: "/", 
@@ -1932,7 +1932,7 @@ public struct CognitoIdentityProvider: AWSService {
         tokenValidityUnits: TokenValidityUnitsType? = nil,
         userPoolId: String,
         writeAttributes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserPoolClientResponse {
         let input = CreateUserPoolClientRequest(
             accessTokenValidity: accessTokenValidity, 
@@ -1966,7 +1966,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// A user pool domain hosts managed login, an authorization server and web server for authentication in your application. This operation creates a new user pool prefix domain or custom domain and sets the managed login branding version. Set the branding version to 1 for hosted UI (classic) or 2 for managed login. When you choose a custom domain, you must provide an SSL certificate in the US East (N. Virginia) Amazon Web Services Region in your request. Your prefix domain might take up to one minute to take effect. Your custom domain is online within five minutes, but it can take up to one hour to distribute your SSL certificate. For more information about adding a custom domain to your user pool, see Configuring a user pool domain.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createUserPoolDomain(_ input: CreateUserPoolDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserPoolDomainResponse {
+    public func createUserPoolDomain(_ input: CreateUserPoolDomainRequest, logger: Logger = .current) async throws -> CreateUserPoolDomainResponse {
         try await self.client.execute(
             operation: "CreateUserPoolDomain", 
             path: "/", 
@@ -1992,7 +1992,7 @@ public struct CognitoIdentityProvider: AWSService {
         managedLoginVersion: Int? = nil,
         routing: RoutingType? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserPoolDomainResponse {
         let input = CreateUserPoolDomainRequest(
             customDomainConfig: customDomainConfig, 
@@ -2007,7 +2007,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Creates a replica of an existing user pool in a specified Amazon Web Services Region. The replica enables multi-region replication for high availability and disaster recovery. To create a replica, you must have permissions to create user pools in the target Region.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func createUserPoolReplica(_ input: CreateUserPoolReplicaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserPoolReplicaResponse {
+    public func createUserPoolReplica(_ input: CreateUserPoolReplicaRequest, logger: Logger = .current) async throws -> CreateUserPoolReplicaResponse {
         try await self.client.execute(
             operation: "CreateUserPoolReplica", 
             path: "/", 
@@ -2029,7 +2029,7 @@ public struct CognitoIdentityProvider: AWSService {
         regionName: String,
         userPoolId: String,
         userPoolTags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserPoolReplicaResponse {
         let input = CreateUserPoolReplicaRequest(
             regionName: regionName, 
@@ -2042,7 +2042,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a group from the specified user pool. When you delete a group, that group no longer contributes to users' cognito:preferred_group or cognito:groups claims, and no longer influence access-control decision that are based on group membership. For more information about user pool groups, see Adding groups to a user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/", 
@@ -2062,7 +2062,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteGroup(
         groupName: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteGroupRequest(
             groupName: groupName, 
@@ -2074,7 +2074,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a user pool identity provider (IdP). After you delete an IdP, users can no longer sign in to your user pool through that IdP. For more information about user pool IdPs, see Third-party IdP sign-in.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func deleteIdentityProvider(_ input: DeleteIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteIdentityProvider(_ input: DeleteIdentityProviderRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteIdentityProvider", 
             path: "/", 
@@ -2094,7 +2094,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteIdentityProvider(
         providerName: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteIdentityProviderRequest(
             providerName: providerName, 
@@ -2106,7 +2106,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a managed login branding style. When you delete a style, you delete the branding association for an app client. When an app client doesn't have a style assigned, your managed login pages for that app client are nonfunctional until you create a new style or switch the domain branding version.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func deleteManagedLoginBranding(_ input: DeleteManagedLoginBrandingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteManagedLoginBranding(_ input: DeleteManagedLoginBrandingRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteManagedLoginBranding", 
             path: "/", 
@@ -2126,7 +2126,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteManagedLoginBranding(
         managedLoginBrandingId: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteManagedLoginBrandingRequest(
             managedLoginBrandingId: managedLoginBrandingId, 
@@ -2138,7 +2138,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a resource server. After you delete a resource server, users can no longer generate access tokens with scopes that are associate with that resource server. Resource servers are associated with custom scopes and machine-to-machine (M2M) authorization. For more information, see Access control with resource servers.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func deleteResourceServer(_ input: DeleteResourceServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourceServer(_ input: DeleteResourceServerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourceServer", 
             path: "/", 
@@ -2158,7 +2158,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteResourceServer(
         identifier: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourceServerRequest(
             identifier: identifier, 
@@ -2170,7 +2170,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes the terms documents with the requested ID from your app client.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func deleteTerms(_ input: DeleteTermsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTerms(_ input: DeleteTermsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTerms", 
             path: "/", 
@@ -2190,7 +2190,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteTerms(
         termsId: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTermsRequest(
             termsId: termsId, 
@@ -2202,7 +2202,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes the profile of the currently signed-in user. A deleted user profile can no longer be used to sign in and can't be restored. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/", 
@@ -2220,7 +2220,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func deleteUser(
         accessToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUserRequest(
             accessToken: accessToken
@@ -2231,7 +2231,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes attributes from the currently signed-in user. For example, your application can submit a request to this operation when a user wants to remove their birthdate attribute value. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func deleteUserAttributes(_ input: DeleteUserAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserAttributesResponse {
+    public func deleteUserAttributes(_ input: DeleteUserAttributesRequest, logger: Logger = .current) async throws -> DeleteUserAttributesResponse {
         try await self.client.execute(
             operation: "DeleteUserAttributes", 
             path: "/", 
@@ -2251,7 +2251,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteUserAttributes(
         accessToken: String,
         userAttributeNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserAttributesResponse {
         let input = DeleteUserAttributesRequest(
             accessToken: accessToken, 
@@ -2263,7 +2263,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a user pool. After you delete a user pool, users can no longer sign in to any associated applications.  When you delete a user pool, it's no longer visible or operational in your Amazon Web Services account. Amazon Cognito retains deleted user pools in an inactive state for 14 days, then begins a cleanup process that fully removes them from Amazon Web Services systems. In case of accidental deletion, contact Amazon Web Services Support within 14 days for restoration assistance. Amazon Cognito begins full deletion of all resources from deleted user pools after 14 days. In the case of large user pools, the cleanup process might take significant additional time before all user data is permanently deleted.
     @Sendable
     @inlinable
-    public func deleteUserPool(_ input: DeleteUserPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUserPool(_ input: DeleteUserPoolRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUserPool", 
             path: "/", 
@@ -2281,7 +2281,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func deleteUserPool(
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUserPoolRequest(
             userPoolId: userPoolId
@@ -2292,7 +2292,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application.
     @Sendable
     @inlinable
-    public func deleteUserPoolClient(_ input: DeleteUserPoolClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUserPoolClient(_ input: DeleteUserPoolClientRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUserPoolClient", 
             path: "/", 
@@ -2312,7 +2312,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteUserPoolClient(
         clientId: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUserPoolClientRequest(
             clientId: clientId, 
@@ -2324,7 +2324,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.
     @Sendable
     @inlinable
-    public func deleteUserPoolClientSecret(_ input: DeleteUserPoolClientSecretRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserPoolClientSecretResponse {
+    public func deleteUserPoolClientSecret(_ input: DeleteUserPoolClientSecretRequest, logger: Logger = .current) async throws -> DeleteUserPoolClientSecretResponse {
         try await self.client.execute(
             operation: "DeleteUserPoolClientSecret", 
             path: "/", 
@@ -2346,7 +2346,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientId: String,
         clientSecretId: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserPoolClientSecretResponse {
         let input = DeleteUserPoolClientSecretRequest(
             clientId: clientId, 
@@ -2359,7 +2359,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID and domain identifier, deletes a user pool domain. After you delete a user pool domain, your managed login pages and authorization server are no longer available.
     @Sendable
     @inlinable
-    public func deleteUserPoolDomain(_ input: DeleteUserPoolDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserPoolDomainResponse {
+    public func deleteUserPoolDomain(_ input: DeleteUserPoolDomainRequest, logger: Logger = .current) async throws -> DeleteUserPoolDomainResponse {
         try await self.client.execute(
             operation: "DeleteUserPoolDomain", 
             path: "/", 
@@ -2379,7 +2379,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteUserPoolDomain(
         domain: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserPoolDomainResponse {
         let input = DeleteUserPoolDomainRequest(
             domain: domain, 
@@ -2391,7 +2391,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a secondary replica user pool. You can only delete replicas that are in the INACTIVE status. This operation must be called from the primary Region.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func deleteUserPoolReplica(_ input: DeleteUserPoolReplicaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserPoolReplicaResponse {
+    public func deleteUserPoolReplica(_ input: DeleteUserPoolReplicaRequest, logger: Logger = .current) async throws -> DeleteUserPoolReplicaResponse {
         try await self.client.execute(
             operation: "DeleteUserPoolReplica", 
             path: "/", 
@@ -2411,7 +2411,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteUserPoolReplica(
         regionName: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserPoolReplicaResponse {
         let input = DeleteUserPoolReplicaRequest(
             regionName: regionName, 
@@ -2423,7 +2423,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Deletes a registered passkey, or WebAuthn, authenticator for the currently signed-in user. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func deleteWebAuthnCredential(_ input: DeleteWebAuthnCredentialRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWebAuthnCredentialResponse {
+    public func deleteWebAuthnCredential(_ input: DeleteWebAuthnCredentialRequest, logger: Logger = .current) async throws -> DeleteWebAuthnCredentialResponse {
         try await self.client.execute(
             operation: "DeleteWebAuthnCredential", 
             path: "/", 
@@ -2443,7 +2443,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func deleteWebAuthnCredential(
         accessToken: String,
         credentialId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWebAuthnCredentialResponse {
         let input = DeleteWebAuthnCredentialRequest(
             accessToken: accessToken, 
@@ -2455,7 +2455,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID and identity provider (IdP) name, returns details about the IdP.
     @Sendable
     @inlinable
-    public func describeIdentityProvider(_ input: DescribeIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIdentityProviderResponse {
+    public func describeIdentityProvider(_ input: DescribeIdentityProviderRequest, logger: Logger = .current) async throws -> DescribeIdentityProviderResponse {
         try await self.client.execute(
             operation: "DescribeIdentityProvider", 
             path: "/", 
@@ -2475,7 +2475,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func describeIdentityProvider(
         providerName: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIdentityProviderResponse {
         let input = DescribeIdentityProviderRequest(
             providerName: providerName, 
@@ -2487,7 +2487,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given the ID of a managed login branding style, returns detailed information about the style.
     @Sendable
     @inlinable
-    public func describeManagedLoginBranding(_ input: DescribeManagedLoginBrandingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeManagedLoginBrandingResponse {
+    public func describeManagedLoginBranding(_ input: DescribeManagedLoginBrandingRequest, logger: Logger = .current) async throws -> DescribeManagedLoginBrandingResponse {
         try await self.client.execute(
             operation: "DescribeManagedLoginBranding", 
             path: "/", 
@@ -2509,7 +2509,7 @@ public struct CognitoIdentityProvider: AWSService {
         managedLoginBrandingId: String,
         returnMergedResources: Bool? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeManagedLoginBrandingResponse {
         let input = DescribeManagedLoginBrandingRequest(
             managedLoginBrandingId: managedLoginBrandingId, 
@@ -2522,7 +2522,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given the ID of a user pool app client, returns detailed information about the style assigned to the app client.
     @Sendable
     @inlinable
-    public func describeManagedLoginBrandingByClient(_ input: DescribeManagedLoginBrandingByClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeManagedLoginBrandingByClientResponse {
+    public func describeManagedLoginBrandingByClient(_ input: DescribeManagedLoginBrandingByClientRequest, logger: Logger = .current) async throws -> DescribeManagedLoginBrandingByClientResponse {
         try await self.client.execute(
             operation: "DescribeManagedLoginBrandingByClient", 
             path: "/", 
@@ -2544,7 +2544,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientId: String,
         returnMergedResources: Bool? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeManagedLoginBrandingByClientResponse {
         let input = DescribeManagedLoginBrandingByClientRequest(
             clientId: clientId, 
@@ -2557,7 +2557,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Describes a resource server. For more information about resource servers, see Access control with resource servers.
     @Sendable
     @inlinable
-    public func describeResourceServer(_ input: DescribeResourceServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourceServerResponse {
+    public func describeResourceServer(_ input: DescribeResourceServerRequest, logger: Logger = .current) async throws -> DescribeResourceServerResponse {
         try await self.client.execute(
             operation: "DescribeResourceServer", 
             path: "/", 
@@ -2577,7 +2577,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func describeResourceServer(
         identifier: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourceServerResponse {
         let input = DescribeResourceServerRequest(
             identifier: identifier, 
@@ -2589,7 +2589,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given an app client or user pool ID where threat protection is configured, describes the risk configuration. This operation returns details about adaptive authentication, compromised credentials, and IP-address allow- and denylists. For more information about threat protection, see Threat protection.
     @Sendable
     @inlinable
-    public func describeRiskConfiguration(_ input: DescribeRiskConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRiskConfigurationResponse {
+    public func describeRiskConfiguration(_ input: DescribeRiskConfigurationRequest, logger: Logger = .current) async throws -> DescribeRiskConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeRiskConfiguration", 
             path: "/", 
@@ -2609,7 +2609,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func describeRiskConfiguration(
         clientId: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRiskConfigurationResponse {
         let input = DescribeRiskConfigurationRequest(
             clientId: clientId, 
@@ -2621,7 +2621,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Returns details for the requested terms documents ID. For more information, see Terms documents.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func describeTerms(_ input: DescribeTermsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTermsResponse {
+    public func describeTerms(_ input: DescribeTermsRequest, logger: Logger = .current) async throws -> DescribeTermsResponse {
         try await self.client.execute(
             operation: "DescribeTerms", 
             path: "/", 
@@ -2641,7 +2641,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func describeTerms(
         termsId: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTermsResponse {
         let input = DescribeTermsRequest(
             termsId: termsId, 
@@ -2653,7 +2653,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Returns details for the terms documents that are associated with an app client, identified by the app client ID, user pool ID, and terms name. For more information, see Terms documents. To call DescribeTermsByClient, you must have the cognito-idp:DescribeTermsByClient Identity and Access Management (IAM) permission. This operation additionally validates your permission for cognito-idp:DescribeTerms, the action for . As a result, an IAM policy that denies cognito-idp:DescribeTerms also denies requests to DescribeTermsByClient.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func describeTermsByClient(_ input: DescribeTermsByClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTermsByClientResponse {
+    public func describeTermsByClient(_ input: DescribeTermsByClientRequest, logger: Logger = .current) async throws -> DescribeTermsByClientResponse {
         try await self.client.execute(
             operation: "DescribeTermsByClient", 
             path: "/", 
@@ -2675,7 +2675,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientId: String,
         termsName: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTermsByClientResponse {
         let input = DescribeTermsByClientRequest(
             clientId: clientId, 
@@ -2688,7 +2688,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Describes a user import job. For more information about user CSV import, see Importing users from a CSV file.
     @Sendable
     @inlinable
-    public func describeUserImportJob(_ input: DescribeUserImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserImportJobResponse {
+    public func describeUserImportJob(_ input: DescribeUserImportJobRequest, logger: Logger = .current) async throws -> DescribeUserImportJobResponse {
         try await self.client.execute(
             operation: "DescribeUserImportJob", 
             path: "/", 
@@ -2708,7 +2708,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func describeUserImportJob(
         jobId: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserImportJobResponse {
         let input = DescribeUserImportJobRequest(
             jobId: jobId, 
@@ -2720,7 +2720,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, returns configuration information. This operation is useful when you want to inspect an existing user pool and programmatically replicate the configuration to another user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func describeUserPool(_ input: DescribeUserPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserPoolResponse {
+    public func describeUserPool(_ input: DescribeUserPoolRequest, logger: Logger = .current) async throws -> DescribeUserPoolResponse {
         try await self.client.execute(
             operation: "DescribeUserPool", 
             path: "/", 
@@ -2738,7 +2738,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func describeUserPool(
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserPoolResponse {
         let input = DescribeUserPoolRequest(
             userPoolId: userPoolId
@@ -2749,7 +2749,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given an app client ID, returns configuration information. This operation is useful when you want to inspect an existing app client and programmatically replicate the configuration to another app client. For more information about app clients, see App clients.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func describeUserPoolClient(_ input: DescribeUserPoolClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserPoolClientResponse {
+    public func describeUserPoolClient(_ input: DescribeUserPoolClientRequest, logger: Logger = .current) async throws -> DescribeUserPoolClientResponse {
         try await self.client.execute(
             operation: "DescribeUserPoolClient", 
             path: "/", 
@@ -2769,7 +2769,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func describeUserPoolClient(
         clientId: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserPoolClientResponse {
         let input = DescribeUserPoolClientRequest(
             clientId: clientId, 
@@ -2781,7 +2781,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool domain name, returns information about the domain configuration.  This operation doesn't return results when you query a prefix domain in a secondary Region. Prefix domains are Region-specific and can only be described in the Region where they were created. To describe a prefix domain for a replica user pool, make the request to the primary Region's endpoint.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func describeUserPoolDomain(_ input: DescribeUserPoolDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserPoolDomainResponse {
+    public func describeUserPoolDomain(_ input: DescribeUserPoolDomainRequest, logger: Logger = .current) async throws -> DescribeUserPoolDomainResponse {
         try await self.client.execute(
             operation: "DescribeUserPoolDomain", 
             path: "/", 
@@ -2799,7 +2799,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func describeUserPoolDomain(
         domain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserPoolDomainResponse {
         let input = DescribeUserPoolDomainRequest(
             domain: domain
@@ -2810,7 +2810,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a device key, deletes a remembered device as the currently signed-in user. For more information about device authentication, see Working with user devices in your user pool. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func forgetDevice(_ input: ForgetDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func forgetDevice(_ input: ForgetDeviceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ForgetDevice", 
             path: "/", 
@@ -2830,7 +2830,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func forgetDevice(
         accessToken: String? = nil,
         deviceKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ForgetDeviceRequest(
             accessToken: accessToken, 
@@ -2842,7 +2842,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Sends a password-reset confirmation code to the email address or phone number of the requested username. The message delivery method is determined by the user's available attributes and the AccountRecoverySetting configuration of the user pool. For the Username parameter, you can use the username or an email, phone, or preferred username alias. If neither a verified phone number nor a verified email exists, Amazon Cognito responds with an InvalidParameterException error . If your app client has a client secret and you don't provide a SECRET_HASH parameter, this API returns NotAuthorizedException.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.   This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.
     @Sendable
     @inlinable
-    public func forgotPassword(_ input: ForgotPasswordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ForgotPasswordResponse {
+    public func forgotPassword(_ input: ForgotPasswordRequest, logger: Logger = .current) async throws -> ForgotPasswordResponse {
         try await self.client.execute(
             operation: "ForgotPassword", 
             path: "/", 
@@ -2870,7 +2870,7 @@ public struct CognitoIdentityProvider: AWSService {
         secretHash: String? = nil,
         userContextData: UserContextDataType? = nil,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ForgotPasswordResponse {
         let input = ForgotPasswordRequest(
             analyticsMetadata: analyticsMetadata, 
@@ -2886,7 +2886,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, generates a comma-separated value (CSV) list populated with available user attributes in the user pool. This list is the header for the CSV file that determines the users in a user import job. Save the content of CSVHeader in the response as a .csv file and populate it with the usernames and attributes of users that you want to import. For more information about CSV user import, see Importing users from a CSV file.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func getCSVHeader(_ input: GetCSVHeaderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCSVHeaderResponse {
+    public func getCSVHeader(_ input: GetCSVHeaderRequest, logger: Logger = .current) async throws -> GetCSVHeaderResponse {
         try await self.client.execute(
             operation: "GetCSVHeader", 
             path: "/", 
@@ -2904,7 +2904,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func getCSVHeader(
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCSVHeaderResponse {
         let input = GetCSVHeaderRequest(
             userPoolId: userPoolId
@@ -2915,7 +2915,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Issues an access token for machine-to-machine (M2M) authorization. Your app client provides its client ID and secret, and receives an access token that authorizes requests to your resource servers. GetClientToken provides the same functionality as the OAuth2 client-credentials grant; both authorize an application rather than a user. To use this operation, you must configure the app client with a client secret and enable the ALLOW_CLIENT_TOKEN_AUTH authentication flow. The ALLOW_CLIENT_TOKEN_AUTH flow is mutually exclusive with user authentication flows. It must be the only authentication flow that you configure for the app client. For more information, see Scopes, M2M, and resource servers.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func getClientToken(_ input: GetClientTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClientTokenResponse {
+    public func getClientToken(_ input: GetClientTokenRequest, logger: Logger = .current) async throws -> GetClientTokenResponse {
         try await self.client.execute(
             operation: "GetClientToken", 
             path: "/", 
@@ -2939,7 +2939,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientMetadata: [String: String]? = nil,
         scopes: [String]? = nil,
         secret: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClientTokenResponse {
         let input = GetClientTokenRequest(
             clientId: clientId, 
@@ -2953,7 +2953,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a device key, returns information about a remembered device for the current user. For more information about device authentication, see Working with user devices in your user pool. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func getDevice(_ input: GetDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeviceResponse {
+    public func getDevice(_ input: GetDeviceRequest, logger: Logger = .current) async throws -> GetDeviceResponse {
         try await self.client.execute(
             operation: "GetDevice", 
             path: "/", 
@@ -2973,7 +2973,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func getDevice(
         accessToken: String? = nil,
         deviceKey: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeviceResponse {
         let input = GetDeviceRequest(
             accessToken: accessToken, 
@@ -2985,7 +2985,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID and a group name, returns information about the user group. For more information about user pool groups, see Adding groups to a user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func getGroup(_ input: GetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupResponse {
+    public func getGroup(_ input: GetGroupRequest, logger: Logger = .current) async throws -> GetGroupResponse {
         try await self.client.execute(
             operation: "GetGroup", 
             path: "/", 
@@ -3005,7 +3005,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func getGroup(
         groupName: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupResponse {
         let input = GetGroupRequest(
             groupName: groupName, 
@@ -3017,7 +3017,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given the identifier of an identity provider (IdP), for example examplecorp, returns information about the user pool configuration for that IdP. For more information about IdPs, see Third-party IdP sign-in.
     @Sendable
     @inlinable
-    public func getIdentityProviderByIdentifier(_ input: GetIdentityProviderByIdentifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIdentityProviderByIdentifierResponse {
+    public func getIdentityProviderByIdentifier(_ input: GetIdentityProviderByIdentifierRequest, logger: Logger = .current) async throws -> GetIdentityProviderByIdentifierResponse {
         try await self.client.execute(
             operation: "GetIdentityProviderByIdentifier", 
             path: "/", 
@@ -3037,7 +3037,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func getIdentityProviderByIdentifier(
         idpIdentifier: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIdentityProviderByIdentifierResponse {
         let input = GetIdentityProviderByIdentifierRequest(
             idpIdentifier: idpIdentifier, 
@@ -3049,7 +3049,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, returns the logging configuration. User pools can export message-delivery error and threat-protection activity logs to external Amazon Web Services services. For more information, see Exporting user pool logs.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func getLogDeliveryConfiguration(_ input: GetLogDeliveryConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLogDeliveryConfigurationResponse {
+    public func getLogDeliveryConfiguration(_ input: GetLogDeliveryConfigurationRequest, logger: Logger = .current) async throws -> GetLogDeliveryConfigurationResponse {
         try await self.client.execute(
             operation: "GetLogDeliveryConfiguration", 
             path: "/", 
@@ -3067,7 +3067,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func getLogDeliveryConfiguration(
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLogDeliveryConfigurationResponse {
         let input = GetLogDeliveryConfigurationRequest(
             userPoolId: userPoolId
@@ -3078,7 +3078,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Returns the current provisioned limit for a specific API category.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func getProvisionedLimit(_ input: GetProvisionedLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProvisionedLimitResponse {
+    public func getProvisionedLimit(_ input: GetProvisionedLimitRequest, logger: Logger = .current) async throws -> GetProvisionedLimitResponse {
         try await self.client.execute(
             operation: "GetProvisionedLimit", 
             path: "/", 
@@ -3096,7 +3096,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func getProvisionedLimit(
         limitDefinition: LimitDefinitionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProvisionedLimitResponse {
         let input = GetProvisionedLimitRequest(
             limitDefinition: limitDefinition
@@ -3107,7 +3107,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, returns the signing certificate for SAML 2.0 federation. Issued certificates are valid for 10 years from the date of issue. Amazon Cognito issues and assigns a new signing certificate annually. This renewal process returns a new value in the response to GetSigningCertificate, but doesn't invalidate the original certificate. For more information, see Signing SAML requests.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func getSigningCertificate(_ input: GetSigningCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSigningCertificateResponse {
+    public func getSigningCertificate(_ input: GetSigningCertificateRequest, logger: Logger = .current) async throws -> GetSigningCertificateResponse {
         try await self.client.execute(
             operation: "GetSigningCertificate", 
             path: "/", 
@@ -3125,7 +3125,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func getSigningCertificate(
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSigningCertificateResponse {
         let input = GetSigningCertificateRequest(
             userPoolId: userPoolId
@@ -3136,7 +3136,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a refresh token, issues new ID, access, and optionally refresh tokens for the user who owns the submitted token. This operation issues a new refresh token and invalidates the original refresh token after an optional grace period when refresh token rotation is enabled. If refresh token rotation is disabled, issues new ID and access tokens only.
     @Sendable
     @inlinable
-    public func getTokensFromRefreshToken(_ input: GetTokensFromRefreshTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTokensFromRefreshTokenResponse {
+    public func getTokensFromRefreshToken(_ input: GetTokensFromRefreshTokenRequest, logger: Logger = .current) async throws -> GetTokensFromRefreshTokenResponse {
         try await self.client.execute(
             operation: "GetTokensFromRefreshToken", 
             path: "/", 
@@ -3162,7 +3162,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientSecret: String? = nil,
         deviceKey: String? = nil,
         refreshToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTokensFromRefreshTokenResponse {
         let input = GetTokensFromRefreshTokenRequest(
             clientId: clientId, 
@@ -3177,7 +3177,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID or app client, returns information about classic hosted UI branding that you applied, if any. Returns user-pool level branding information if no app client branding is applied, or if you don't specify an app client ID. Returns an empty object if you haven't applied hosted UI branding to either the client or the user pool. For more information, see Hosted UI (classic) branding.
     @Sendable
     @inlinable
-    public func getUICustomization(_ input: GetUICustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUICustomizationResponse {
+    public func getUICustomization(_ input: GetUICustomizationRequest, logger: Logger = .current) async throws -> GetUICustomizationResponse {
         try await self.client.execute(
             operation: "GetUICustomization", 
             path: "/", 
@@ -3197,7 +3197,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func getUICustomization(
         clientId: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUICustomizationResponse {
         let input = GetUICustomizationRequest(
             clientId: clientId, 
@@ -3209,7 +3209,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Gets user attributes and and MFA settings for the currently signed-in user. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func getUser(_ input: GetUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserResponse {
+    public func getUser(_ input: GetUserRequest, logger: Logger = .current) async throws -> GetUserResponse {
         try await self.client.execute(
             operation: "GetUser", 
             path: "/", 
@@ -3227,7 +3227,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func getUser(
         accessToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserResponse {
         let input = GetUserRequest(
             accessToken: accessToken
@@ -3238,7 +3238,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given an attribute name, sends a user attribute verification code for the specified attribute name to the currently signed-in user. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.   This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.
     @Sendable
     @inlinable
-    public func getUserAttributeVerificationCode(_ input: GetUserAttributeVerificationCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserAttributeVerificationCodeResponse {
+    public func getUserAttributeVerificationCode(_ input: GetUserAttributeVerificationCodeRequest, logger: Logger = .current) async throws -> GetUserAttributeVerificationCodeResponse {
         try await self.client.execute(
             operation: "GetUserAttributeVerificationCode", 
             path: "/", 
@@ -3260,7 +3260,7 @@ public struct CognitoIdentityProvider: AWSService {
         accessToken: String,
         attributeName: String,
         clientMetadata: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserAttributeVerificationCodeResponse {
         let input = GetUserAttributeVerificationCodeRequest(
             accessToken: accessToken, 
@@ -3273,7 +3273,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Lists the authentication options for the currently signed-in user. Returns the following:   The user's multi-factor authentication (MFA) preferences.   The user's options for choice-based authentication with the USER_AUTH flow.   Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func getUserAuthFactors(_ input: GetUserAuthFactorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserAuthFactorsResponse {
+    public func getUserAuthFactors(_ input: GetUserAuthFactorsRequest, logger: Logger = .current) async throws -> GetUserAuthFactorsResponse {
         try await self.client.execute(
             operation: "GetUserAuthFactors", 
             path: "/", 
@@ -3291,7 +3291,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func getUserAuthFactors(
         accessToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserAuthFactorsResponse {
         let input = GetUserAuthFactorsRequest(
             accessToken: accessToken
@@ -3302,7 +3302,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, returns configuration for sign-in with WebAuthn authenticators and for multi-factor authentication (MFA). This operation describes the following:   The WebAuthn relying party (RP) ID and user-verification settings.   The required, optional, or disabled state of MFA for all user pool users.   The message templates for email and SMS MFA.   The enabled or disabled state of time-based one-time password (TOTP) MFA.    Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func getUserPoolMfaConfig(_ input: GetUserPoolMfaConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserPoolMfaConfigResponse {
+    public func getUserPoolMfaConfig(_ input: GetUserPoolMfaConfigRequest, logger: Logger = .current) async throws -> GetUserPoolMfaConfigResponse {
         try await self.client.execute(
             operation: "GetUserPoolMfaConfig", 
             path: "/", 
@@ -3320,7 +3320,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func getUserPoolMfaConfig(
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserPoolMfaConfigResponse {
         let input = GetUserPoolMfaConfigRequest(
             userPoolId: userPoolId
@@ -3331,7 +3331,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Invalidates the identity, access, and refresh tokens that Amazon Cognito issued to a user. Call this operation when your user signs out of your app. This results in the following behavior.    Amazon Cognito no longer accepts token-authorized user operations that you authorize with a signed-out user's access tokens. For more information, see Using the Amazon Cognito user pools API and user pool endpoints. Amazon Cognito returns an Access Token has been revoked error when your app attempts to authorize a user pools API request with a revoked access token that contains the scope aws.cognito.signin.user.admin.   Amazon Cognito no longer accepts a signed-out user's ID token in a GetId  request to an identity pool with ServerSideTokenCheck enabled for its user pool IdP configuration in CognitoIdentityProvider.   Amazon Cognito no longer accepts a signed-out user's refresh tokens in refresh requests.   Other requests might be valid until your user's token expires. This operation doesn't clear the managed login session cookie. To clear the session for a user who signed in with managed login or the classic hosted UI, direct their browser session to the logout endpoint. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func globalSignOut(_ input: GlobalSignOutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GlobalSignOutResponse {
+    public func globalSignOut(_ input: GlobalSignOutRequest, logger: Logger = .current) async throws -> GlobalSignOutResponse {
         try await self.client.execute(
             operation: "GlobalSignOut", 
             path: "/", 
@@ -3349,7 +3349,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func globalSignOut(
         accessToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GlobalSignOutResponse {
         let input = GlobalSignOutRequest(
             accessToken: accessToken
@@ -3360,7 +3360,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Declares an authentication flow and initiates sign-in for a user in the Amazon Cognito user directory. Amazon Cognito might respond with an additional challenge or an AuthenticationResult that contains the outcome of a successful authentication. You can't sign in a user with a federated IdP with InitiateAuth. For more information, see Authentication.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.   This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.
     @Sendable
     @inlinable
-    public func initiateAuth(_ input: InitiateAuthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InitiateAuthResponse {
+    public func initiateAuth(_ input: InitiateAuthRequest, logger: Logger = .current) async throws -> InitiateAuthResponse {
         try await self.client.execute(
             operation: "InitiateAuth", 
             path: "/", 
@@ -3390,7 +3390,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientMetadata: [String: String]? = nil,
         session: String? = nil,
         userContextData: UserContextDataType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InitiateAuthResponse {
         let input = InitiateAuthRequest(
             analyticsMetadata: analyticsMetadata, 
@@ -3407,7 +3407,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Lists the devices that Amazon Cognito has registered to the currently signed-in user. For more information about device authentication, see Working with user devices in your user pool. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func listDevices(_ input: ListDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevicesResponse {
+    public func listDevices(_ input: ListDevicesRequest, logger: Logger = .current) async throws -> ListDevicesResponse {
         try await self.client.execute(
             operation: "ListDevices", 
             path: "/", 
@@ -3429,7 +3429,7 @@ public struct CognitoIdentityProvider: AWSService {
         accessToken: String,
         limit: Int? = nil,
         paginationToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevicesResponse {
         let input = ListDevicesRequest(
             accessToken: accessToken, 
@@ -3442,7 +3442,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, returns user pool groups and their details.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listGroups(_ input: ListGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsResponse {
+    public func listGroups(_ input: ListGroupsRequest, logger: Logger = .current) async throws -> ListGroupsResponse {
         try await self.client.execute(
             operation: "ListGroups", 
             path: "/", 
@@ -3464,7 +3464,7 @@ public struct CognitoIdentityProvider: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsResponse {
         let input = ListGroupsRequest(
             limit: limit, 
@@ -3477,7 +3477,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, returns information about configured identity providers (IdPs). For more information about IdPs, see Third-party IdP sign-in.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listIdentityProviders(_ input: ListIdentityProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentityProvidersResponse {
+    public func listIdentityProviders(_ input: ListIdentityProvidersRequest, logger: Logger = .current) async throws -> ListIdentityProvidersResponse {
         try await self.client.execute(
             operation: "ListIdentityProviders", 
             path: "/", 
@@ -3499,7 +3499,7 @@ public struct CognitoIdentityProvider: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentityProvidersResponse {
         let input = ListIdentityProvidersRequest(
             maxResults: maxResults, 
@@ -3512,7 +3512,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, returns all resource servers and their details. For more information about resource servers, see Access control with resource servers.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listResourceServers(_ input: ListResourceServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceServersResponse {
+    public func listResourceServers(_ input: ListResourceServersRequest, logger: Logger = .current) async throws -> ListResourceServersResponse {
         try await self.client.execute(
             operation: "ListResourceServers", 
             path: "/", 
@@ -3534,7 +3534,7 @@ public struct CognitoIdentityProvider: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceServersResponse {
         let input = ListResourceServersRequest(
             maxResults: maxResults, 
@@ -3547,7 +3547,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Lists the tags that are assigned to an Amazon Cognito user pool. For more information, see Tagging resources.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -3565,7 +3565,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -3576,7 +3576,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Returns details about all terms documents for the requested user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listTerms(_ input: ListTermsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTermsResponse {
+    public func listTerms(_ input: ListTermsRequest, logger: Logger = .current) async throws -> ListTermsResponse {
         try await self.client.execute(
             operation: "ListTerms", 
             path: "/", 
@@ -3598,7 +3598,7 @@ public struct CognitoIdentityProvider: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTermsResponse {
         let input = ListTermsRequest(
             maxResults: maxResults, 
@@ -3611,7 +3611,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, returns user import jobs and their details. Import jobs are retained in user pool configuration so that you can stage, stop, start, review, and delete them. For more information about user import, see Importing users from a CSV file.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listUserImportJobs(_ input: ListUserImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserImportJobsResponse {
+    public func listUserImportJobs(_ input: ListUserImportJobsRequest, logger: Logger = .current) async throws -> ListUserImportJobsResponse {
         try await self.client.execute(
             operation: "ListUserImportJobs", 
             path: "/", 
@@ -3633,7 +3633,7 @@ public struct CognitoIdentityProvider: AWSService {
         maxResults: Int,
         paginationToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserImportJobsResponse {
         let input = ListUserImportJobsRequest(
             maxResults: maxResults, 
@@ -3646,7 +3646,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Lists all client secrets associated with a user pool app client. Returns metadata about the secrets. The response does not include pagination tokens as there are only 2 secrets at any given time and we return both with every ListUserPoolClientSecrets call. For security reasons, the response never reveals the actual secret value in ClientSecretValue.
     @Sendable
     @inlinable
-    public func listUserPoolClientSecrets(_ input: ListUserPoolClientSecretsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserPoolClientSecretsResponse {
+    public func listUserPoolClientSecrets(_ input: ListUserPoolClientSecretsRequest, logger: Logger = .current) async throws -> ListUserPoolClientSecretsResponse {
         try await self.client.execute(
             operation: "ListUserPoolClientSecrets", 
             path: "/", 
@@ -3668,7 +3668,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientId: String,
         nextToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserPoolClientSecretsResponse {
         let input = ListUserPoolClientSecretsRequest(
             clientId: clientId, 
@@ -3681,7 +3681,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, lists app clients. App clients are sets of rules for the access that you want a user pool to grant to one application. For more information, see App clients.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listUserPoolClients(_ input: ListUserPoolClientsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserPoolClientsResponse {
+    public func listUserPoolClients(_ input: ListUserPoolClientsRequest, logger: Logger = .current) async throws -> ListUserPoolClientsResponse {
         try await self.client.execute(
             operation: "ListUserPoolClients", 
             path: "/", 
@@ -3703,7 +3703,7 @@ public struct CognitoIdentityProvider: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserPoolClientsResponse {
         let input = ListUserPoolClientsRequest(
             maxResults: maxResults, 
@@ -3716,7 +3716,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Lists all replicas for a user pool, including both primary and secondary replicas. We recommend using pagination to ensure that the operation returns quickly and successfully.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listUserPoolReplicas(_ input: ListUserPoolReplicasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserPoolReplicasResponse {
+    public func listUserPoolReplicas(_ input: ListUserPoolReplicasRequest, logger: Logger = .current) async throws -> ListUserPoolReplicasResponse {
         try await self.client.execute(
             operation: "ListUserPoolReplicas", 
             path: "/", 
@@ -3736,7 +3736,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func listUserPoolReplicas(
         nextToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserPoolReplicasResponse {
         let input = ListUserPoolReplicasRequest(
             nextToken: nextToken, 
@@ -3748,7 +3748,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Lists user pools and their details in the current Amazon Web Services account.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listUserPools(_ input: ListUserPoolsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserPoolsResponse {
+    public func listUserPools(_ input: ListUserPoolsRequest, logger: Logger = .current) async throws -> ListUserPoolsResponse {
         try await self.client.execute(
             operation: "ListUserPools", 
             path: "/", 
@@ -3768,7 +3768,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func listUserPools(
         maxResults: Int,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserPoolsResponse {
         let input = ListUserPoolsRequest(
             maxResults: maxResults, 
@@ -3780,7 +3780,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID, returns a list of users and their basic details in a user pool. This operation is eventually consistent. You might experience a delay before results are up-to-date. To validate the existence or configuration of an individual user, use AdminGetUser.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/", 
@@ -3806,7 +3806,7 @@ public struct CognitoIdentityProvider: AWSService {
         limit: Int? = nil,
         paginationToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             attributesToGet: attributesToGet, 
@@ -3821,7 +3821,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given a user pool ID and a group name, returns a list of users in the group. For more information about user pool groups, see Adding groups to a user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func listUsersInGroup(_ input: ListUsersInGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersInGroupResponse {
+    public func listUsersInGroup(_ input: ListUsersInGroupRequest, logger: Logger = .current) async throws -> ListUsersInGroupResponse {
         try await self.client.execute(
             operation: "ListUsersInGroup", 
             path: "/", 
@@ -3845,7 +3845,7 @@ public struct CognitoIdentityProvider: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersInGroupResponse {
         let input = ListUsersInGroupRequest(
             groupName: groupName, 
@@ -3859,7 +3859,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Generates a list of the currently signed-in user's registered passkey, or WebAuthn, credentials. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func listWebAuthnCredentials(_ input: ListWebAuthnCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWebAuthnCredentialsResponse {
+    public func listWebAuthnCredentials(_ input: ListWebAuthnCredentialsRequest, logger: Logger = .current) async throws -> ListWebAuthnCredentialsResponse {
         try await self.client.execute(
             operation: "ListWebAuthnCredentials", 
             path: "/", 
@@ -3881,7 +3881,7 @@ public struct CognitoIdentityProvider: AWSService {
         accessToken: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWebAuthnCredentialsResponse {
         let input = ListWebAuthnCredentialsRequest(
             accessToken: accessToken, 
@@ -3894,7 +3894,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Resends the code that confirms a new account for a user who has signed up in your user pool. Amazon Cognito sends confirmation codes to the user attribute in the AutoVerifiedAttributes property of your user pool. When you prompt new users for the confirmation code, include a "Resend code" option that generates a call to this API operation.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.   This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.
     @Sendable
     @inlinable
-    public func resendConfirmationCode(_ input: ResendConfirmationCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResendConfirmationCodeResponse {
+    public func resendConfirmationCode(_ input: ResendConfirmationCodeRequest, logger: Logger = .current) async throws -> ResendConfirmationCodeResponse {
         try await self.client.execute(
             operation: "ResendConfirmationCode", 
             path: "/", 
@@ -3922,7 +3922,7 @@ public struct CognitoIdentityProvider: AWSService {
         secretHash: String? = nil,
         userContextData: UserContextDataType? = nil,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResendConfirmationCodeResponse {
         let input = ResendConfirmationCodeRequest(
             analyticsMetadata: analyticsMetadata, 
@@ -3938,7 +3938,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Some API operations in a user pool generate a challenge, like a prompt for an MFA code, for device authentication that bypasses MFA, or for a custom authentication challenge. A RespondToAuthChallenge API request provides the answer to that challenge, like a code or a secure remote password (SRP). The parameters of a response to an authentication challenge vary with the type of challenge. For more information about custom authentication challenges, see Custom authentication challenge Lambda triggers.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.   This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.
     @Sendable
     @inlinable
-    public func respondToAuthChallenge(_ input: RespondToAuthChallengeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RespondToAuthChallengeResponse {
+    public func respondToAuthChallenge(_ input: RespondToAuthChallengeRequest, logger: Logger = .current) async throws -> RespondToAuthChallengeResponse {
         try await self.client.execute(
             operation: "RespondToAuthChallenge", 
             path: "/", 
@@ -3968,7 +3968,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientMetadata: [String: String]? = nil,
         session: String? = nil,
         userContextData: UserContextDataType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RespondToAuthChallengeResponse {
         let input = RespondToAuthChallengeRequest(
             analyticsMetadata: analyticsMetadata, 
@@ -3985,7 +3985,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Revokes all of the access tokens generated by, and at the same time as, the specified refresh token. After a token is revoked, you can't use the revoked token to access Amazon Cognito user APIs, or to authorize access to your resource server.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func revokeToken(_ input: RevokeTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeTokenResponse {
+    public func revokeToken(_ input: RevokeTokenRequest, logger: Logger = .current) async throws -> RevokeTokenResponse {
         try await self.client.execute(
             operation: "RevokeToken", 
             path: "/", 
@@ -4007,7 +4007,7 @@ public struct CognitoIdentityProvider: AWSService {
         clientId: String,
         clientSecret: String? = nil,
         token: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeTokenResponse {
         let input = RevokeTokenRequest(
             clientId: clientId, 
@@ -4020,7 +4020,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Sets up or modifies the logging configuration of a user pool. User pools can export user notification logs and, when threat protection is active, user-activity logs. For more information, see Exporting user pool logs.
     @Sendable
     @inlinable
-    public func setLogDeliveryConfiguration(_ input: SetLogDeliveryConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetLogDeliveryConfigurationResponse {
+    public func setLogDeliveryConfiguration(_ input: SetLogDeliveryConfigurationRequest, logger: Logger = .current) async throws -> SetLogDeliveryConfigurationResponse {
         try await self.client.execute(
             operation: "SetLogDeliveryConfiguration", 
             path: "/", 
@@ -4040,7 +4040,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func setLogDeliveryConfiguration(
         logConfigurations: [LogConfigurationType],
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetLogDeliveryConfigurationResponse {
         let input = SetLogDeliveryConfigurationRequest(
             logConfigurations: logConfigurations, 
@@ -4052,7 +4052,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Configures threat protection for a user pool or app client. Sets configuration for the following.   Responses to risks with adaptive authentication   Responses to vulnerable passwords with compromised-credentials detection   Notifications to users who have had risky activity detected   IP-address denylist and allowlist   To set the risk configuration for the user pool to defaults, send this request with only the UserPoolId parameter. To reset the threat protection settings of an app client to be inherited from the user pool, send UserPoolId and ClientId parameters only. To change threat protection to audit-only or off, update the value of UserPoolAddOns in an UpdateUserPool request. To activate this setting, your user pool must be on the  Plus tier. In secondary regions for user pools with multi-region replication, only the SourceARN and From attributes of NotifyConfiguration can be modified to configure region-specific SES integration. All other risk configuration settings must match the existing values to maintain consistency across replicas.
     @Sendable
     @inlinable
-    public func setRiskConfiguration(_ input: SetRiskConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetRiskConfigurationResponse {
+    public func setRiskConfiguration(_ input: SetRiskConfigurationRequest, logger: Logger = .current) async throws -> SetRiskConfigurationResponse {
         try await self.client.execute(
             operation: "SetRiskConfiguration", 
             path: "/", 
@@ -4078,7 +4078,7 @@ public struct CognitoIdentityProvider: AWSService {
         compromisedCredentialsRiskConfiguration: CompromisedCredentialsRiskConfigurationType? = nil,
         riskExceptionConfiguration: RiskExceptionConfigurationType? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetRiskConfigurationResponse {
         let input = SetRiskConfigurationRequest(
             accountTakeoverRiskConfiguration: accountTakeoverRiskConfiguration, 
@@ -4093,7 +4093,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Configures UI branding settings for domains with the hosted UI (classic) branding version. Your user pool must have a domain. Configure a domain with . Set the default configuration for all clients with a ClientId of ALL. When the ClientId value is an app client ID, the settings you pass in this request apply to that app client and override the default ALL configuration.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func setUICustomization(_ input: SetUICustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetUICustomizationResponse {
+    public func setUICustomization(_ input: SetUICustomizationRequest, logger: Logger = .current) async throws -> SetUICustomizationResponse {
         try await self.client.execute(
             operation: "SetUICustomization", 
             path: "/", 
@@ -4117,7 +4117,7 @@ public struct CognitoIdentityProvider: AWSService {
         css: String? = nil,
         imageFile: AWSBase64Data? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetUICustomizationResponse {
         let input = SetUICustomizationRequest(
             clientId: clientId, 
@@ -4131,7 +4131,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Set the user's multi-factor authentication (MFA) method preference, including which MFA factors are activated and if any are preferred. Only one factor can be set as preferred. The preferred MFA factor will be used to authenticate a user if multiple factors are activated. If multiple options are activated and no preference is set, a challenge to choose an MFA option will be returned during sign-in. If an MFA type is activated for a user, the user will be prompted for MFA during all sign-in attempts unless device tracking is turned on and the device has been trusted. If you want MFA to be applied selectively based on the assessed risk level of sign-in attempts, deactivate MFA for users and turn on Adaptive Authentication for the user pool. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func setUserMFAPreference(_ input: SetUserMFAPreferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetUserMFAPreferenceResponse {
+    public func setUserMFAPreference(_ input: SetUserMFAPreferenceRequest, logger: Logger = .current) async throws -> SetUserMFAPreferenceResponse {
         try await self.client.execute(
             operation: "SetUserMFAPreference", 
             path: "/", 
@@ -4157,7 +4157,7 @@ public struct CognitoIdentityProvider: AWSService {
         smsMfaSettings: SMSMfaSettingsType? = nil,
         softwareTokenMfaSettings: SoftwareTokenMfaSettingsType? = nil,
         webAuthnMfaSettings: WebAuthnMfaSettingsType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetUserMFAPreferenceResponse {
         let input = SetUserMFAPreferenceRequest(
             accessToken: accessToken, 
@@ -4172,7 +4172,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Sets user pool multi-factor authentication (MFA) and passkey configuration. For more information about user pool MFA, see Adding MFA. For more information about WebAuthn passkeys see Authentication flows.  This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.
     @Sendable
     @inlinable
-    public func setUserPoolMfaConfig(_ input: SetUserPoolMfaConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetUserPoolMfaConfigResponse {
+    public func setUserPoolMfaConfig(_ input: SetUserPoolMfaConfigRequest, logger: Logger = .current) async throws -> SetUserPoolMfaConfigResponse {
         try await self.client.execute(
             operation: "SetUserPoolMfaConfig", 
             path: "/", 
@@ -4200,7 +4200,7 @@ public struct CognitoIdentityProvider: AWSService {
         softwareTokenMfaConfiguration: SoftwareTokenMfaConfigType? = nil,
         userPoolId: String,
         webAuthnConfiguration: WebAuthnConfigurationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetUserPoolMfaConfigResponse {
         let input = SetUserPoolMfaConfigRequest(
             emailMfaConfiguration: emailMfaConfiguration, 
@@ -4216,7 +4216,7 @@ public struct CognitoIdentityProvider: AWSService {
     ///  This action is no longer supported. You can use it to configure only SMS MFA. You can't use it to configure time-based one-time password (TOTP) software token or email MFA. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func setUserSettings(_ input: SetUserSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetUserSettingsResponse {
+    public func setUserSettings(_ input: SetUserSettingsRequest, logger: Logger = .current) async throws -> SetUserSettingsResponse {
         try await self.client.execute(
             operation: "SetUserSettings", 
             path: "/", 
@@ -4236,7 +4236,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func setUserSettings(
         accessToken: String,
         mfaOptions: [MFAOptionType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetUserSettingsResponse {
         let input = SetUserSettingsRequest(
             accessToken: accessToken, 
@@ -4248,7 +4248,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Registers a user with an app client and requests a user name, password, and user attributes in the user pool.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.   This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.  You might receive a LimitExceeded exception in response to this request if you have exceeded a rate quota for email or SMS messages, and if your user pool automatically verifies email addresses or phone numbers. When you get this exception in the response, the user is successfully created and is in an UNCONFIRMED state.
     @Sendable
     @inlinable
-    public func signUp(_ input: SignUpRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SignUpResponse {
+    public func signUp(_ input: SignUpRequest, logger: Logger = .current) async throws -> SignUpResponse {
         try await self.client.execute(
             operation: "SignUp", 
             path: "/", 
@@ -4282,7 +4282,7 @@ public struct CognitoIdentityProvider: AWSService {
         userContextData: UserContextDataType? = nil,
         username: String,
         validationData: [AttributeType]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SignUpResponse {
         let input = SignUpRequest(
             analyticsMetadata: analyticsMetadata, 
@@ -4301,7 +4301,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Instructs your user pool to start importing users from a CSV file that contains their usernames and attributes. For more information about importing users from a CSV file, see Importing users from a CSV file.
     @Sendable
     @inlinable
-    public func startUserImportJob(_ input: StartUserImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartUserImportJobResponse {
+    public func startUserImportJob(_ input: StartUserImportJobRequest, logger: Logger = .current) async throws -> StartUserImportJobResponse {
         try await self.client.execute(
             operation: "StartUserImportJob", 
             path: "/", 
@@ -4321,7 +4321,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func startUserImportJob(
         jobId: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartUserImportJobResponse {
         let input = StartUserImportJobRequest(
             jobId: jobId, 
@@ -4333,7 +4333,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Requests credential creation options from your user pool for the currently signed-in user. Returns information about the user pool, the user profile, and authentication requirements. Users must provide this information in their request to enroll your application with their passkey provider. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.
     @Sendable
     @inlinable
-    public func startWebAuthnRegistration(_ input: StartWebAuthnRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartWebAuthnRegistrationResponse {
+    public func startWebAuthnRegistration(_ input: StartWebAuthnRegistrationRequest, logger: Logger = .current) async throws -> StartWebAuthnRegistrationResponse {
         try await self.client.execute(
             operation: "StartWebAuthnRegistration", 
             path: "/", 
@@ -4351,7 +4351,7 @@ public struct CognitoIdentityProvider: AWSService {
     @inlinable
     public func startWebAuthnRegistration(
         accessToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartWebAuthnRegistrationResponse {
         let input = StartWebAuthnRegistrationRequest(
             accessToken: accessToken
@@ -4362,7 +4362,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Instructs your user pool to stop a running job that's importing users from a CSV file that contains their usernames and attributes. For more information about importing users from a CSV file, see Importing users from a CSV file.
     @Sendable
     @inlinable
-    public func stopUserImportJob(_ input: StopUserImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopUserImportJobResponse {
+    public func stopUserImportJob(_ input: StopUserImportJobRequest, logger: Logger = .current) async throws -> StopUserImportJobResponse {
         try await self.client.execute(
             operation: "StopUserImportJob", 
             path: "/", 
@@ -4382,7 +4382,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func stopUserImportJob(
         jobId: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopUserImportJobResponse {
         let input = StopUserImportJobRequest(
             jobId: jobId, 
@@ -4394,7 +4394,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Assigns a set of tags to an Amazon Cognito user pool. A tag is a label that you can use to categorize and manage user pools in different ways, such as by purpose, owner, environment, or other criteria. Each tag consists of a key and value, both of which you define. A key is a general category for more specific values. For example, if you have two versions of a user pool, one for testing and another for production, you might assign an Environment tag key to both user pools. The value of this key might be Test for one user pool, and Production for the other. Tags are useful for cost tracking and access control. You can activate your tags so that they appear on the Billing and Cost Management console, where you can track the costs associated with your user pools. In an Identity and Access Management policy, you can constrain permissions for user pools based on specific tags or tag values. You can use this action up to 5 times per second, per account. A user pool can have as many as 50 tags.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -4414,7 +4414,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -4426,7 +4426,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given tag IDs that you previously assigned to a user pool, removes them.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -4446,7 +4446,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -4458,7 +4458,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Provides the feedback for an authentication event generated by threat protection features. The user's response indicates that you think that the event either was from a valid user or was an unwanted authentication attempt. This feedback improves the risk evaluation decision for the user pool as part of Amazon Cognito threat protection. To activate this setting, your user pool must be on the  Plus tier. This operation requires a FeedbackToken that Amazon Cognito generates and adds to notification emails when users have potentially suspicious authentication events. Users invoke this operation when they select the link that corresponds to {one-click-link-valid} or {one-click-link-invalid} in your notification template. Because FeedbackToken is a required parameter, you can't make requests to UpdateAuthEventFeedback without the contents of the notification email message.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func updateAuthEventFeedback(_ input: UpdateAuthEventFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAuthEventFeedbackResponse {
+    public func updateAuthEventFeedback(_ input: UpdateAuthEventFeedbackRequest, logger: Logger = .current) async throws -> UpdateAuthEventFeedbackResponse {
         try await self.client.execute(
             operation: "UpdateAuthEventFeedback", 
             path: "/", 
@@ -4484,7 +4484,7 @@ public struct CognitoIdentityProvider: AWSService {
         feedbackValue: FeedbackValueType,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAuthEventFeedbackResponse {
         let input = UpdateAuthEventFeedbackRequest(
             eventId: eventId, 
@@ -4499,7 +4499,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Updates the status of a the currently signed-in user's device so that it is marked as remembered or not remembered for the purpose of device authentication. Device authentication is a "remember me" mechanism that silently completes sign-in from trusted devices with a device key instead of a user-provided MFA code. This operation changes the status of a device without deleting it, so you can enable it again later. For more information about device authentication, see Working with devices. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func updateDeviceStatus(_ input: UpdateDeviceStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeviceStatusResponse {
+    public func updateDeviceStatus(_ input: UpdateDeviceStatusRequest, logger: Logger = .current) async throws -> UpdateDeviceStatusResponse {
         try await self.client.execute(
             operation: "UpdateDeviceStatus", 
             path: "/", 
@@ -4521,7 +4521,7 @@ public struct CognitoIdentityProvider: AWSService {
         accessToken: String,
         deviceKey: String,
         deviceRememberedStatus: DeviceRememberedStatusType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDeviceStatusResponse {
         let input = UpdateDeviceStatusRequest(
             accessToken: accessToken, 
@@ -4534,7 +4534,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Given the name of a user pool group, updates any of the properties for precedence, IAM role, or description. For more information about user pool groups, see Adding groups to a user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGroupResponse {
+    public func updateGroup(_ input: UpdateGroupRequest, logger: Logger = .current) async throws -> UpdateGroupResponse {
         try await self.client.execute(
             operation: "UpdateGroup", 
             path: "/", 
@@ -4560,7 +4560,7 @@ public struct CognitoIdentityProvider: AWSService {
         precedence: Int? = nil,
         roleArn: String? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGroupResponse {
         let input = UpdateGroupRequest(
             description: description, 
@@ -4575,7 +4575,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Modifies the configuration and trust relationship between a third-party identity provider (IdP) and a user pool. Amazon Cognito accepts sign-in with third-party identity providers through managed login and OIDC relying-party libraries. For more information, see Third-party IdP sign-in.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateIdentityProvider(_ input: UpdateIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIdentityProviderResponse {
+    public func updateIdentityProvider(_ input: UpdateIdentityProviderRequest, logger: Logger = .current) async throws -> UpdateIdentityProviderResponse {
         try await self.client.execute(
             operation: "UpdateIdentityProvider", 
             path: "/", 
@@ -4601,7 +4601,7 @@ public struct CognitoIdentityProvider: AWSService {
         providerDetails: [String: String]? = nil,
         providerName: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIdentityProviderResponse {
         let input = UpdateIdentityProviderRequest(
             attributeMapping: attributeMapping, 
@@ -4616,7 +4616,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Configures the branding settings for a user pool style. This operation is the programmatic option for the configuration of a style in the branding editor. Provides values for UI customization in a Settings JSON object and image files in an Assets array. This operation has a 2-megabyte request-size limit and include the CSS settings and image assets for your app client. Your branding settings might exceed 2MB in size. Amazon Cognito doesn't require that you pass all parameters in one request and preserves existing style settings that you don't specify. If your request is larger than 2MB, separate it into multiple requests, each with a size smaller than the limit.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateManagedLoginBranding(_ input: UpdateManagedLoginBrandingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateManagedLoginBrandingResponse {
+    public func updateManagedLoginBranding(_ input: UpdateManagedLoginBrandingRequest, logger: Logger = .current) async throws -> UpdateManagedLoginBrandingResponse {
         try await self.client.execute(
             operation: "UpdateManagedLoginBranding", 
             path: "/", 
@@ -4642,7 +4642,7 @@ public struct CognitoIdentityProvider: AWSService {
         settings: AWSDocument? = nil,
         useCognitoProvidedValues: Bool? = nil,
         userPoolId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateManagedLoginBrandingResponse {
         let input = UpdateManagedLoginBrandingRequest(
             assets: assets, 
@@ -4657,7 +4657,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Sets the provisioned limit for a specific API category. The value must be between the default limit and your account-level maximum limit in Service Quotas. Managed login user pools don't support adjustments to the UserAuthentication or UserFederation categories. To increase these limits, submit a Service Quotas increase request.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateProvisionedLimit(_ input: UpdateProvisionedLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProvisionedLimitResponse {
+    public func updateProvisionedLimit(_ input: UpdateProvisionedLimitRequest, logger: Logger = .current) async throws -> UpdateProvisionedLimitResponse {
         try await self.client.execute(
             operation: "UpdateProvisionedLimit", 
             path: "/", 
@@ -4677,7 +4677,7 @@ public struct CognitoIdentityProvider: AWSService {
     public func updateProvisionedLimit(
         limitDefinition: LimitDefinitionType,
         requestedLimitValue: Int = 0,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProvisionedLimitResponse {
         let input = UpdateProvisionedLimitRequest(
             limitDefinition: limitDefinition, 
@@ -4689,7 +4689,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Updates the name and scopes of a resource server. All other fields are read-only. For more information about resource servers, see Access control with resource servers.  If you don't provide a value for an attribute, it is set to the default value.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateResourceServer(_ input: UpdateResourceServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceServerResponse {
+    public func updateResourceServer(_ input: UpdateResourceServerRequest, logger: Logger = .current) async throws -> UpdateResourceServerResponse {
         try await self.client.execute(
             operation: "UpdateResourceServer", 
             path: "/", 
@@ -4713,7 +4713,7 @@ public struct CognitoIdentityProvider: AWSService {
         name: String,
         scopes: [ResourceServerScopeType]? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceServerResponse {
         let input = UpdateResourceServerRequest(
             identifier: identifier, 
@@ -4727,7 +4727,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Modifies existing terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client. You can provide URLs for terms documents in the languages that are supported by managed login localization. Amazon Cognito directs users to the terms documents for their current language, with fallback to default if no document exists for the language. Each request accepts one type of terms document and a map of language-to-link for that document type. You must provide both types of terms documents in at least one language before Amazon Cognito displays your terms documents. Supply each type in separate requests. For more information, see Terms documents.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateTerms(_ input: UpdateTermsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTermsResponse {
+    public func updateTerms(_ input: UpdateTermsRequest, logger: Logger = .current) async throws -> UpdateTermsResponse {
         try await self.client.execute(
             operation: "UpdateTerms", 
             path: "/", 
@@ -4755,7 +4755,7 @@ public struct CognitoIdentityProvider: AWSService {
         termsName: String? = nil,
         termsSource: TermsSourceType? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTermsResponse {
         let input = UpdateTermsRequest(
             enforcement: enforcement, 
@@ -4771,7 +4771,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Updates the currently signed-in user's attributes. To delete an attribute from the user, submit the attribute in your API request with a blank value. For custom attributes, you must add a custom: prefix to the attribute name, for example custom:department. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.   This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.
     @Sendable
     @inlinable
-    public func updateUserAttributes(_ input: UpdateUserAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserAttributesResponse {
+    public func updateUserAttributes(_ input: UpdateUserAttributesRequest, logger: Logger = .current) async throws -> UpdateUserAttributesResponse {
         try await self.client.execute(
             operation: "UpdateUserAttributes", 
             path: "/", 
@@ -4793,7 +4793,7 @@ public struct CognitoIdentityProvider: AWSService {
         accessToken: String,
         clientMetadata: [String: String]? = nil,
         userAttributes: [AttributeType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserAttributesResponse {
         let input = UpdateUserAttributesRequest(
             accessToken: accessToken, 
@@ -4806,7 +4806,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Updates the configuration of a user pool. To avoid setting parameters to Amazon Cognito defaults, construct this API request to pass the existing configuration of your user pool, modified to include the changes that you want to make.  If you don't provide a value for an attribute, Amazon Cognito sets it to its default value.  In secondary regions for user pools with multi-region replication, regional configurations for email, SMS, Lambda functions, and tags can be updated. Both global and regional settings must be provided as inputs, with global settings required to match existing values to maintain consistency across replicas.  This action might generate an SMS text message. Starting June 1, 2021, US telecom carriers require you to register an origination phone number before you can send SMS messages to US phone numbers. If you use SMS text messages in Amazon Cognito, you must register a phone number with Amazon Pinpoint. Amazon Cognito uses the registered number automatically. Otherwise, Amazon Cognito users who must receive SMS messages might not be able to sign up, activate their accounts, or sign in. If you have never used SMS text messages with Amazon Cognito or any other Amazon Web Services service, Amazon Simple Notification Service might place your account in the SMS sandbox. In  sandbox mode , you can send messages only to verified phone numbers. After you test your app while in the sandbox environment, you can move out of the sandbox and into production. For more information, see  SMS message settings for Amazon Cognito user pools in the Amazon Cognito Developer Guide.   Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateUserPool(_ input: UpdateUserPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserPoolResponse {
+    public func updateUserPool(_ input: UpdateUserPoolRequest, logger: Logger = .current) async throws -> UpdateUserPoolResponse {
         try await self.client.execute(
             operation: "UpdateUserPool", 
             path: "/", 
@@ -4868,7 +4868,7 @@ public struct CognitoIdentityProvider: AWSService {
         userPoolTags: [String: String]? = nil,
         userPoolTier: UserPoolTierType? = nil,
         verificationMessageTemplate: VerificationMessageTemplateType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserPoolResponse {
         let input = UpdateUserPoolRequest(
             accountRecoverySetting: accountRecoverySetting, 
@@ -4903,7 +4903,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// available for your client until after you apply a branding style.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateUserPoolClient(_ input: UpdateUserPoolClientRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserPoolClientResponse {
+    public func updateUserPoolClient(_ input: UpdateUserPoolClientRequest, logger: Logger = .current) async throws -> UpdateUserPoolClientResponse {
         try await self.client.execute(
             operation: "UpdateUserPoolClient", 
             path: "/", 
@@ -4967,7 +4967,7 @@ public struct CognitoIdentityProvider: AWSService {
         tokenValidityUnits: TokenValidityUnitsType? = nil,
         userPoolId: String,
         writeAttributes: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserPoolClientResponse {
         let input = UpdateUserPoolClientRequest(
             accessTokenValidity: accessTokenValidity, 
@@ -5000,7 +5000,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// A user pool domain hosts managed login, an authorization server and web server for authentication in your application. This operation updates the branding version for user pool domains between 1 for hosted UI (classic) and 2 for managed login. It also updates the SSL certificate for user pool custom domains. Changes to the domain branding version take up to one minute to take effect for a prefix domain and up to five minutes for a custom domain. This operation doesn't change the name of your user pool domain. To change your domain, delete it with DeleteUserPoolDomain and create a new domain with CreateUserPoolDomain. You can pass the ARN of a new Certificate Manager certificate in this request. Typically, ACM certificates automatically renew and you user pool can continue to use the same ARN. But if you generate a new certificate for your custom domain name, replace the original configuration with the new ARN in this request. ACM certificates for custom domains must be in the US East (N. Virginia) Amazon Web Services Region. After you submit your request, Amazon Cognito requires up to 1 hour to distribute your new certificate to your custom domain. For more information about adding a custom domain to your user pool, see Configuring a user pool domain.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateUserPoolDomain(_ input: UpdateUserPoolDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserPoolDomainResponse {
+    public func updateUserPoolDomain(_ input: UpdateUserPoolDomainRequest, logger: Logger = .current) async throws -> UpdateUserPoolDomainResponse {
         try await self.client.execute(
             operation: "UpdateUserPoolDomain", 
             path: "/", 
@@ -5026,7 +5026,7 @@ public struct CognitoIdentityProvider: AWSService {
         managedLoginVersion: Int? = nil,
         routing: RoutingType? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserPoolDomainResponse {
         let input = UpdateUserPoolDomainRequest(
             customDomainConfig: customDomainConfig, 
@@ -5041,7 +5041,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Updates replica-specific settings for a user pool replica. You can modify the status to activate or deactivate the replica. This request can be made in both primary and secondary regions of the user pool.  Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.  Learn more     Signing Amazon Web Services API Requests     Using the Amazon Cognito user pools API and user pool endpoints
     @Sendable
     @inlinable
-    public func updateUserPoolReplica(_ input: UpdateUserPoolReplicaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserPoolReplicaResponse {
+    public func updateUserPoolReplica(_ input: UpdateUserPoolReplicaRequest, logger: Logger = .current) async throws -> UpdateUserPoolReplicaResponse {
         try await self.client.execute(
             operation: "UpdateUserPoolReplica", 
             path: "/", 
@@ -5063,7 +5063,7 @@ public struct CognitoIdentityProvider: AWSService {
         regionName: String,
         status: UpdateReplicaStatusType,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserPoolReplicaResponse {
         let input = UpdateUserPoolReplicaRequest(
             regionName: regionName, 
@@ -5076,7 +5076,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Registers the current user's time-based one-time password (TOTP) authenticator with a code generated in their authenticator app from a private key that's supplied by your user pool. Marks the user's software token MFA status as "verified" if successful. The request takes an access token or a session string, but not both.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func verifySoftwareToken(_ input: VerifySoftwareTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifySoftwareTokenResponse {
+    public func verifySoftwareToken(_ input: VerifySoftwareTokenRequest, logger: Logger = .current) async throws -> VerifySoftwareTokenResponse {
         try await self.client.execute(
             operation: "VerifySoftwareToken", 
             path: "/", 
@@ -5100,7 +5100,7 @@ public struct CognitoIdentityProvider: AWSService {
         friendlyDeviceName: String? = nil,
         session: String? = nil,
         userCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifySoftwareTokenResponse {
         let input = VerifySoftwareTokenRequest(
             accessToken: accessToken, 
@@ -5114,7 +5114,7 @@ public struct CognitoIdentityProvider: AWSService {
     /// Submits a verification code for a signed-in user who has added or changed a value of an auto-verified attribute. When successful, the user's attribute becomes verified and the attribute email_verified or phone_number_verified becomes true. If your user pool requires verification before Amazon Cognito updates the attribute value, this operation updates the affected attribute to its pending value. Authorize this action with a signed-in user's access token. It must include the scope aws.cognito.signin.user.admin.  Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see Using the Amazon Cognito user pools API and user pool endpoints.
     @Sendable
     @inlinable
-    public func verifyUserAttribute(_ input: VerifyUserAttributeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> VerifyUserAttributeResponse {
+    public func verifyUserAttribute(_ input: VerifyUserAttributeRequest, logger: Logger = .current) async throws -> VerifyUserAttributeResponse {
         try await self.client.execute(
             operation: "VerifyUserAttribute", 
             path: "/", 
@@ -5136,7 +5136,7 @@ public struct CognitoIdentityProvider: AWSService {
         accessToken: String,
         attributeName: String,
         code: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> VerifyUserAttributeResponse {
         let input = VerifyUserAttributeRequest(
             accessToken: accessToken, 
@@ -5168,7 +5168,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func adminListGroupsForUserPaginator(
         _ input: AdminListGroupsForUserRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<AdminListGroupsForUserRequest, AdminListGroupsForUserResponse> {
         return .init(
             input: input,
@@ -5190,7 +5190,7 @@ extension CognitoIdentityProvider {
         limit: Int? = nil,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<AdminListGroupsForUserRequest, AdminListGroupsForUserResponse> {
         let input = AdminListGroupsForUserRequest(
             limit: limit, 
@@ -5208,7 +5208,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func adminListUserAuthEventsPaginator(
         _ input: AdminListUserAuthEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<AdminListUserAuthEventsRequest, AdminListUserAuthEventsResponse> {
         return .init(
             input: input,
@@ -5230,7 +5230,7 @@ extension CognitoIdentityProvider {
         maxResults: Int? = nil,
         username: String,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<AdminListUserAuthEventsRequest, AdminListUserAuthEventsResponse> {
         let input = AdminListUserAuthEventsRequest(
             maxResults: maxResults, 
@@ -5248,7 +5248,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func listGroupsPaginator(
         _ input: ListGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         return .init(
             input: input,
@@ -5268,7 +5268,7 @@ extension CognitoIdentityProvider {
     public func listGroupsPaginator(
         limit: Int? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         let input = ListGroupsRequest(
             limit: limit, 
@@ -5285,7 +5285,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func listIdentityProvidersPaginator(
         _ input: ListIdentityProvidersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdentityProvidersRequest, ListIdentityProvidersResponse> {
         return .init(
             input: input,
@@ -5305,7 +5305,7 @@ extension CognitoIdentityProvider {
     public func listIdentityProvidersPaginator(
         maxResults: Int? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdentityProvidersRequest, ListIdentityProvidersResponse> {
         let input = ListIdentityProvidersRequest(
             maxResults: maxResults, 
@@ -5322,7 +5322,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func listResourceServersPaginator(
         _ input: ListResourceServersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceServersRequest, ListResourceServersResponse> {
         return .init(
             input: input,
@@ -5342,7 +5342,7 @@ extension CognitoIdentityProvider {
     public func listResourceServersPaginator(
         maxResults: Int? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceServersRequest, ListResourceServersResponse> {
         let input = ListResourceServersRequest(
             maxResults: maxResults, 
@@ -5359,7 +5359,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func listUserPoolClientsPaginator(
         _ input: ListUserPoolClientsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserPoolClientsRequest, ListUserPoolClientsResponse> {
         return .init(
             input: input,
@@ -5379,7 +5379,7 @@ extension CognitoIdentityProvider {
     public func listUserPoolClientsPaginator(
         maxResults: Int? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserPoolClientsRequest, ListUserPoolClientsResponse> {
         let input = ListUserPoolClientsRequest(
             maxResults: maxResults, 
@@ -5396,7 +5396,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func listUserPoolsPaginator(
         _ input: ListUserPoolsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserPoolsRequest, ListUserPoolsResponse> {
         return .init(
             input: input,
@@ -5414,7 +5414,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func listUserPoolsPaginator(
         maxResults: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserPoolsRequest, ListUserPoolsResponse> {
         let input = ListUserPoolsRequest(
             maxResults: maxResults
@@ -5430,7 +5430,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -5454,7 +5454,7 @@ extension CognitoIdentityProvider {
         filter: String? = nil,
         limit: Int? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             attributesToGet: attributesToGet, 
@@ -5473,7 +5473,7 @@ extension CognitoIdentityProvider {
     @inlinable
     public func listUsersInGroupPaginator(
         _ input: ListUsersInGroupRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersInGroupRequest, ListUsersInGroupResponse> {
         return .init(
             input: input,
@@ -5495,7 +5495,7 @@ extension CognitoIdentityProvider {
         groupName: String,
         limit: Int? = nil,
         userPoolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersInGroupRequest, ListUsersInGroupResponse> {
         let input = ListUsersInGroupRequest(
             groupName: groupName, 

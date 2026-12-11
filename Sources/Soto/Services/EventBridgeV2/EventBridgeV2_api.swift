@@ -131,7 +131,7 @@ public struct EventBridgeV2: AWSService {
     /// waiter). Retries carrying the same ClientToken are idempotent.
     @Sendable
     @inlinable
-    public func createEventBus(_ input: CreateEventBusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventBusResponse {
+    public func createEventBus(_ input: CreateEventBusRequest, logger: Logger = .current) async throws -> CreateEventBusResponse {
         try await self.client.execute(
             operation: "CreateEventBus", 
             path: "/", 
@@ -161,7 +161,7 @@ public struct EventBridgeV2: AWSService {
         name: String,
         storageConfiguration: StorageConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventBusResponse {
         let input = CreateEventBusRequest(
             clientToken: clientToken, 
@@ -179,7 +179,7 @@ public struct EventBridgeV2: AWSService {
     /// carrying the same ClientToken are idempotent.
     @Sendable
     @inlinable
-    public func createEventSource(_ input: CreateEventSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventSourceResponse {
+    public func createEventSource(_ input: CreateEventSourceRequest, logger: Logger = .current) async throws -> CreateEventSourceResponse {
         try await self.client.execute(
             operation: "CreateEventSource", 
             path: "/", 
@@ -209,7 +209,7 @@ public struct EventBridgeV2: AWSService {
         eventBusArn: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventSourceResponse {
         let input = CreateEventSourceRequest(
             clientToken: clientToken, 
@@ -227,7 +227,7 @@ public struct EventBridgeV2: AWSService {
     /// ClientToken are idempotent.
     @Sendable
     @inlinable
-    public func createSubscriber(_ input: CreateSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriberResponse {
+    public func createSubscriber(_ input: CreateSubscriberRequest, logger: Logger = .current) async throws -> CreateSubscriberResponse {
         try await self.client.execute(
             operation: "CreateSubscriber", 
             path: "/", 
@@ -277,7 +277,7 @@ public struct EventBridgeV2: AWSService {
         tags: [String: String]? = nil,
         transformer: Transformer? = nil,
         type: OrderingType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriberResponse {
         let input = CreateSubscriberRequest(
             batchConfiguration: batchConfiguration, 
@@ -305,7 +305,7 @@ public struct EventBridgeV2: AWSService {
     /// subscribers or event sources cannot be deleted.
     @Sendable
     @inlinable
-    public func deleteEventBus(_ input: DeleteEventBusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventBusResponse {
+    public func deleteEventBus(_ input: DeleteEventBusRequest, logger: Logger = .current) async throws -> DeleteEventBusResponse {
         try await self.client.execute(
             operation: "DeleteEventBus", 
             path: "/", 
@@ -325,7 +325,7 @@ public struct EventBridgeV2: AWSService {
     @inlinable
     public func deleteEventBus(
         eventBusArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventBusResponse {
         let input = DeleteEventBusRequest(
             eventBusArn: eventBusArn
@@ -336,7 +336,7 @@ public struct EventBridgeV2: AWSService {
     /// Deletes an EventSource. Forwarding from its origin stops.
     @Sendable
     @inlinable
-    public func deleteEventSource(_ input: DeleteEventSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventSourceResponse {
+    public func deleteEventSource(_ input: DeleteEventSourceRequest, logger: Logger = .current) async throws -> DeleteEventSourceResponse {
         try await self.client.execute(
             operation: "DeleteEventSource", 
             path: "/", 
@@ -354,7 +354,7 @@ public struct EventBridgeV2: AWSService {
     @inlinable
     public func deleteEventSource(
         eventSourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventSourceResponse {
         let input = DeleteEventSourceRequest(
             eventSourceArn: eventSourceArn
@@ -365,7 +365,7 @@ public struct EventBridgeV2: AWSService {
     /// Deletes the named resource policy attached to an event bus.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -387,7 +387,7 @@ public struct EventBridgeV2: AWSService {
         expectedRevisionId: String? = nil,
         policyName: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             expectedRevisionId: expectedRevisionId, 
@@ -400,7 +400,7 @@ public struct EventBridgeV2: AWSService {
     /// Deletes a subscriber. Events are no longer delivered to its target.
     @Sendable
     @inlinable
-    public func deleteSubscriber(_ input: DeleteSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSubscriberResponse {
+    public func deleteSubscriber(_ input: DeleteSubscriberRequest, logger: Logger = .current) async throws -> DeleteSubscriberResponse {
         try await self.client.execute(
             operation: "DeleteSubscriber", 
             path: "/", 
@@ -418,7 +418,7 @@ public struct EventBridgeV2: AWSService {
     @inlinable
     public func deleteSubscriber(
         subscriberArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSubscriberResponse {
         let input = DeleteSubscriberRequest(
             subscriberArn: subscriberArn
@@ -429,7 +429,7 @@ public struct EventBridgeV2: AWSService {
     /// Returns the full configuration and lifecycle state of an event bus.
     @Sendable
     @inlinable
-    public func describeEventBus(_ input: DescribeEventBusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventBusResponse {
+    public func describeEventBus(_ input: DescribeEventBusRequest, logger: Logger = .current) async throws -> DescribeEventBusResponse {
         try await self.client.execute(
             operation: "DescribeEventBus", 
             path: "/", 
@@ -447,7 +447,7 @@ public struct EventBridgeV2: AWSService {
     @inlinable
     public func describeEventBus(
         eventBusArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventBusResponse {
         let input = DescribeEventBusRequest(
             eventBusArn: eventBusArn
@@ -458,7 +458,7 @@ public struct EventBridgeV2: AWSService {
     /// Returns the full configuration and lifecycle state of an EventSource.
     @Sendable
     @inlinable
-    public func describeEventSource(_ input: DescribeEventSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventSourceResponse {
+    public func describeEventSource(_ input: DescribeEventSourceRequest, logger: Logger = .current) async throws -> DescribeEventSourceResponse {
         try await self.client.execute(
             operation: "DescribeEventSource", 
             path: "/", 
@@ -476,7 +476,7 @@ public struct EventBridgeV2: AWSService {
     @inlinable
     public func describeEventSource(
         eventSourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventSourceResponse {
         let input = DescribeEventSourceRequest(
             eventSourceArn: eventSourceArn
@@ -487,7 +487,7 @@ public struct EventBridgeV2: AWSService {
     /// Returns the full configuration and state of a subscriber.
     @Sendable
     @inlinable
-    public func describeSubscriber(_ input: DescribeSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSubscriberResponse {
+    public func describeSubscriber(_ input: DescribeSubscriberRequest, logger: Logger = .current) async throws -> DescribeSubscriberResponse {
         try await self.client.execute(
             operation: "DescribeSubscriber", 
             path: "/", 
@@ -505,7 +505,7 @@ public struct EventBridgeV2: AWSService {
     @inlinable
     public func describeSubscriber(
         subscriberArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSubscriberResponse {
         let input = DescribeSubscriberRequest(
             subscriberArn: subscriberArn
@@ -518,7 +518,7 @@ public struct EventBridgeV2: AWSService {
     /// exist.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -540,7 +540,7 @@ public struct EventBridgeV2: AWSService {
     public func getResourcePolicy(
         policyName: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             policyName: policyName, 
@@ -555,7 +555,7 @@ public struct EventBridgeV2: AWSService {
     /// Set EventBusAccountId to scope the list to one owner account.
     @Sendable
     @inlinable
-    public func listEventBuses(_ input: ListEventBusesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventBusesResponse {
+    public func listEventBuses(_ input: ListEventBusesRequest, logger: Logger = .current) async throws -> ListEventBusesResponse {
         try await self.client.execute(
             operation: "ListEventBuses", 
             path: "/", 
@@ -582,7 +582,7 @@ public struct EventBridgeV2: AWSService {
         maxResults: Int? = nil,
         namePrefix: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventBusesResponse {
         let input = ListEventBusesRequest(
             eventBusAccountId: eventBusAccountId, 
@@ -598,7 +598,7 @@ public struct EventBridgeV2: AWSService {
     /// DescribeEventSource to retrieve full configuration.
     @Sendable
     @inlinable
-    public func listEventSources(_ input: ListEventSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventSourcesResponse {
+    public func listEventSources(_ input: ListEventSourcesRequest, logger: Logger = .current) async throws -> ListEventSourcesResponse {
         try await self.client.execute(
             operation: "ListEventSources", 
             path: "/", 
@@ -624,7 +624,7 @@ public struct EventBridgeV2: AWSService {
         maxResults: Int? = nil,
         namePrefix: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventSourcesResponse {
         let input = ListEventSourcesRequest(
             eventBusArn: eventBusArn, 
@@ -639,7 +639,7 @@ public struct EventBridgeV2: AWSService {
     /// name and revision ID). Use GetResourcePolicy to retrieve a policy document.
     @Sendable
     @inlinable
-    public func listResourcePolicies(_ input: ListResourcePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcePoliciesResponse {
+    public func listResourcePolicies(_ input: ListResourcePoliciesRequest, logger: Logger = .current) async throws -> ListResourcePoliciesResponse {
         try await self.client.execute(
             operation: "ListResourcePolicies", 
             path: "/", 
@@ -662,7 +662,7 @@ public struct EventBridgeV2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcePoliciesResponse {
         let input = ListResourcePoliciesRequest(
             maxResults: maxResults, 
@@ -677,7 +677,7 @@ public struct EventBridgeV2: AWSService {
     /// Use DescribeSubscriber to retrieve full configuration.
     @Sendable
     @inlinable
-    public func listSubscribers(_ input: ListSubscribersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSubscribersResponse {
+    public func listSubscribers(_ input: ListSubscribersRequest, logger: Logger = .current) async throws -> ListSubscribersResponse {
         try await self.client.execute(
             operation: "ListSubscribers", 
             path: "/", 
@@ -703,7 +703,7 @@ public struct EventBridgeV2: AWSService {
         maxResults: Int? = nil,
         namePrefix: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSubscribersResponse {
         let input = ListSubscribersRequest(
             eventBusArn: eventBusArn, 
@@ -717,7 +717,7 @@ public struct EventBridgeV2: AWSService {
     /// Lists the tags on an event bus, subscriber, or event source.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -735,7 +735,7 @@ public struct EventBridgeV2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -746,7 +746,7 @@ public struct EventBridgeV2: AWSService {
     /// Publishes events to an event bus.
     @Sendable
     @inlinable
-    public func putEvents(_ input: PutEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEventsResponse {
+    public func putEvents(_ input: PutEventsRequest, logger: Logger = .current) async throws -> PutEventsResponse {
         try await self.client.execute(
             operation: "PutEvents", 
             path: "/", 
@@ -768,7 +768,7 @@ public struct EventBridgeV2: AWSService {
         deduplicationConfiguration: DeduplicationConfiguration? = nil,
         entries: [PutEventsRequestEntry],
         eventBusArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEventsResponse {
         let input = PutEventsRequest(
             deduplicationConfiguration: deduplicationConfiguration, 
@@ -781,7 +781,7 @@ public struct EventBridgeV2: AWSService {
     /// Publishes pre-shaped events to an event bus.
     @Sendable
     @inlinable
-    public func putRawEvents(_ input: PutRawEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRawEventsResponse {
+    public func putRawEvents(_ input: PutRawEventsRequest, logger: Logger = .current) async throws -> PutRawEventsResponse {
         try await self.client.execute(
             operation: "PutRawEvents", 
             path: "/", 
@@ -805,7 +805,7 @@ public struct EventBridgeV2: AWSService {
         entries: [PutRawEventsRequestEntry],
         eventBusArn: String,
         schemaRegistryConfiguration: SchemaRegistryConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRawEventsResponse {
         let input = PutRawEventsRequest(
             deduplicationConfiguration: deduplicationConfiguration, 
@@ -827,7 +827,7 @@ public struct EventBridgeV2: AWSService {
     /// is always on and cannot be disabled.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -859,7 +859,7 @@ public struct EventBridgeV2: AWSService {
         policyDocument: String,
         policyName: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             expectedRevisionId: expectedRevisionId, 
@@ -876,7 +876,7 @@ public struct EventBridgeV2: AWSService {
     /// InvalidStateException; delete stays available for cleanup.
     @Sendable
     @inlinable
-    public func revokeResource(_ input: RevokeResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeResourceResponse {
+    public func revokeResource(_ input: RevokeResourceRequest, logger: Logger = .current) async throws -> RevokeResourceResponse {
         try await self.client.execute(
             operation: "RevokeResource", 
             path: "/", 
@@ -897,7 +897,7 @@ public struct EventBridgeV2: AWSService {
     @inlinable
     public func revokeResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeResourceResponse {
         let input = RevokeResourceRequest(
             arn: arn
@@ -908,7 +908,7 @@ public struct EventBridgeV2: AWSService {
     /// Adds or replaces tags on an event bus, subscriber, or event source.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -928,7 +928,7 @@ public struct EventBridgeV2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -940,7 +940,7 @@ public struct EventBridgeV2: AWSService {
     /// Removes tags from an event bus, subscriber, or event source.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -960,7 +960,7 @@ public struct EventBridgeV2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -974,7 +974,7 @@ public struct EventBridgeV2: AWSService {
     /// request are left unchanged.
     @Sendable
     @inlinable
-    public func updateEventBus(_ input: UpdateEventBusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventBusResponse {
+    public func updateEventBus(_ input: UpdateEventBusRequest, logger: Logger = .current) async throws -> UpdateEventBusResponse {
         try await self.client.execute(
             operation: "UpdateEventBus", 
             path: "/", 
@@ -1000,7 +1000,7 @@ public struct EventBridgeV2: AWSService {
         encryptionConfiguration: EncryptionConfiguration? = nil,
         eventBusArn: String,
         storageConfiguration: StorageConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventBusResponse {
         let input = UpdateEventBusRequest(
             description: description, 
@@ -1014,7 +1014,7 @@ public struct EventBridgeV2: AWSService {
     /// Updates an EventSource. Fields omitted from the request are left unchanged.
     @Sendable
     @inlinable
-    public func updateEventSource(_ input: UpdateEventSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventSourceResponse {
+    public func updateEventSource(_ input: UpdateEventSourceRequest, logger: Logger = .current) async throws -> UpdateEventSourceResponse {
         try await self.client.execute(
             operation: "UpdateEventSource", 
             path: "/", 
@@ -1036,7 +1036,7 @@ public struct EventBridgeV2: AWSService {
         configuration: EventSourceConfiguration? = nil,
         description: String? = nil,
         eventSourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventSourceResponse {
         let input = UpdateEventSourceRequest(
             configuration: configuration, 
@@ -1049,7 +1049,7 @@ public struct EventBridgeV2: AWSService {
     /// Updates a subscriber. Fields omitted from the request are left unchanged.
     @Sendable
     @inlinable
-    public func updateSubscriber(_ input: UpdateSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriberResponse {
+    public func updateSubscriber(_ input: UpdateSubscriberRequest, logger: Logger = .current) async throws -> UpdateSubscriberResponse {
         try await self.client.execute(
             operation: "UpdateSubscriber", 
             path: "/", 
@@ -1087,7 +1087,7 @@ public struct EventBridgeV2: AWSService {
         state: SubscriberState? = nil,
         subscriberArn: String,
         transformer: Transformer? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriberResponse {
         let input = UpdateSubscriberRequest(
             batchConfiguration: batchConfiguration, 
@@ -1127,7 +1127,7 @@ extension EventBridgeV2 {
     @inlinable
     public func listEventBusesPaginator(
         _ input: ListEventBusesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventBusesRequest, ListEventBusesResponse> {
         return .init(
             input: input,
@@ -1149,7 +1149,7 @@ extension EventBridgeV2 {
         eventBusAccountId: String? = nil,
         maxResults: Int? = nil,
         namePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventBusesRequest, ListEventBusesResponse> {
         let input = ListEventBusesRequest(
             eventBusAccountId: eventBusAccountId, 
@@ -1167,7 +1167,7 @@ extension EventBridgeV2 {
     @inlinable
     public func listEventSourcesPaginator(
         _ input: ListEventSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventSourcesRequest, ListEventSourcesResponse> {
         return .init(
             input: input,
@@ -1189,7 +1189,7 @@ extension EventBridgeV2 {
         eventBusArn: String? = nil,
         maxResults: Int? = nil,
         namePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventSourcesRequest, ListEventSourcesResponse> {
         let input = ListEventSourcesRequest(
             eventBusArn: eventBusArn, 
@@ -1207,7 +1207,7 @@ extension EventBridgeV2 {
     @inlinable
     public func listResourcePoliciesPaginator(
         _ input: ListResourcePoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcePoliciesRequest, ListResourcePoliciesResponse> {
         return .init(
             input: input,
@@ -1227,7 +1227,7 @@ extension EventBridgeV2 {
     public func listResourcePoliciesPaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcePoliciesRequest, ListResourcePoliciesResponse> {
         let input = ListResourcePoliciesRequest(
             maxResults: maxResults, 
@@ -1244,7 +1244,7 @@ extension EventBridgeV2 {
     @inlinable
     public func listSubscribersPaginator(
         _ input: ListSubscribersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSubscribersRequest, ListSubscribersResponse> {
         return .init(
             input: input,
@@ -1266,7 +1266,7 @@ extension EventBridgeV2 {
         eventBusArn: String? = nil,
         maxResults: Int? = nil,
         namePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSubscribersRequest, ListSubscribersResponse> {
         let input = ListSubscribersRequest(
             eventBusArn: eventBusArn, 
@@ -1337,7 +1337,7 @@ extension EventBridgeV2 {
     public func waitUntilEventBusActive(
         _ input: DescribeEventBusRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeEventBusRequest, _>(
             acceptors: [
@@ -1358,7 +1358,7 @@ extension EventBridgeV2 {
     @inlinable
     public func waitUntilEventBusActive(
         eventBusArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeEventBusRequest(
             eventBusArn: eventBusArn
@@ -1375,7 +1375,7 @@ extension EventBridgeV2 {
     public func waitUntilEventBusDeleted(
         _ input: DescribeEventBusRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeEventBusRequest, _>(
             acceptors: [
@@ -1394,7 +1394,7 @@ extension EventBridgeV2 {
     @inlinable
     public func waitUntilEventBusDeleted(
         eventBusArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeEventBusRequest(
             eventBusArn: eventBusArn

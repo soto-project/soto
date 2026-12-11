@@ -132,7 +132,7 @@ public struct MarketplaceEntitlementService: AWSService {
     /// GetEntitlements retrieves entitlement values for a given product. The results can be filtered based on customer identifier, AWS account ID, license ARN, or product dimensions.
     @Sendable
     @inlinable
-    public func getEntitlements(_ input: GetEntitlementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEntitlementsResult {
+    public func getEntitlements(_ input: GetEntitlementsRequest, logger: Logger = .current) async throws -> GetEntitlementsResult {
         try await self.client.execute(
             operation: "GetEntitlements", 
             path: "/", 
@@ -156,7 +156,7 @@ public struct MarketplaceEntitlementService: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         productCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEntitlementsResult {
         let input = GetEntitlementsRequest(
             filter: filter, 
@@ -189,7 +189,7 @@ extension MarketplaceEntitlementService {
     @inlinable
     public func getEntitlementsPaginator(
         _ input: GetEntitlementsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetEntitlementsRequest, GetEntitlementsResult> {
         return .init(
             input: input,
@@ -211,7 +211,7 @@ extension MarketplaceEntitlementService {
         filter: [GetEntitlementFilterName: [String]]? = nil,
         maxResults: Int? = nil,
         productCode: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetEntitlementsRequest, GetEntitlementsResult> {
         let input = GetEntitlementsRequest(
             filter: filter, 

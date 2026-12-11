@@ -169,7 +169,7 @@ public struct Lambda: AWSService {
     /// Adds permissions to the resource-based policy of a version of an Lambda layer. Use this action to grant layer usage permission to other accounts. You can grant permission to a single account, all accounts in an organization, or all Amazon Web Services accounts.  To revoke permission, call RemoveLayerVersionPermission with the statement ID that you specified when you added it.
     @Sendable
     @inlinable
-    public func addLayerVersionPermission(_ input: AddLayerVersionPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddLayerVersionPermissionResponse {
+    public func addLayerVersionPermission(_ input: AddLayerVersionPermissionRequest, logger: Logger = .current) async throws -> AddLayerVersionPermissionResponse {
         try await self.client.execute(
             operation: "AddLayerVersionPermission", 
             path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy", 
@@ -199,7 +199,7 @@ public struct Lambda: AWSService {
         revisionId: String? = nil,
         statementId: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddLayerVersionPermissionResponse {
         let input = AddLayerVersionPermissionRequest(
             action: action, 
@@ -216,7 +216,7 @@ public struct Lambda: AWSService {
     /// Grants a principal permission to use a function. You can apply the policy at the function level, or specify a qualifier to restrict access to a single version or alias. If you use a qualifier, the invoker must use the full Amazon Resource Name (ARN) of that version or alias to invoke the function. Note: Lambda does not support adding policies to version $LATEST. To grant permission to another account, specify the account ID as the Principal. To grant permission to an organization defined in Organizations, specify the organization ID as the PrincipalOrgID. For Amazon Web Services services, the principal is a domain-style identifier that the service defines, such as s3.amazonaws.com or sns.amazonaws.com. For Amazon Web Services services, you can also specify the ARN of the associated resource as the SourceArn. If you grant permission to a service principal without specifying the source, other accounts could potentially configure resources in their account to invoke your Lambda function. This operation adds a statement to a resource-based permissions policy for the function. For more information about function policies, see Using resource-based policies for Lambda.
     @Sendable
     @inlinable
-    public func addPermission(_ input: AddPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddPermissionResponse {
+    public func addPermission(_ input: AddPermissionRequest, logger: Logger = .current) async throws -> AddPermissionResponse {
         try await self.client.execute(
             operation: "AddPermission", 
             path: "/2015-03-31/functions/{FunctionName}/policy", 
@@ -256,7 +256,7 @@ public struct Lambda: AWSService {
         sourceAccount: String? = nil,
         sourceArn: String? = nil,
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddPermissionResponse {
         let input = AddPermissionRequest(
             action: action, 
@@ -278,7 +278,7 @@ public struct Lambda: AWSService {
     /// Saves the progress of a durable function execution during runtime. This API is used by the Lambda durable functions SDK to checkpoint completed steps and schedule asynchronous operations. You typically don't need to call this API directly as the SDK handles checkpointing automatically. Each checkpoint operation consumes the current checkpoint token and returns a new one for the next checkpoint. This ensures that checkpoints are applied in the correct order and prevents duplicate or out-of-order state updates.
     @Sendable
     @inlinable
-    public func checkpointDurableExecution(_ input: CheckpointDurableExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckpointDurableExecutionResponse {
+    public func checkpointDurableExecution(_ input: CheckpointDurableExecutionRequest, logger: Logger = .current) async throws -> CheckpointDurableExecutionResponse {
         try await self.client.execute(
             operation: "CheckpointDurableExecution", 
             path: "/2025-12-01/durable-executions/{DurableExecutionArn}/checkpoint", 
@@ -302,7 +302,7 @@ public struct Lambda: AWSService {
         clientToken: String? = CheckpointDurableExecutionRequest.idempotencyToken(),
         durableExecutionArn: String,
         updates: [OperationUpdate]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckpointDurableExecutionResponse {
         let input = CheckpointDurableExecutionRequest(
             checkpointToken: checkpointToken, 
@@ -316,7 +316,7 @@ public struct Lambda: AWSService {
     /// Creates an alias for a Lambda function version. Use aliases to provide clients with a function identifier that you can update to invoke a different version. You can also map an alias to split invocation requests between two versions. Use the RoutingConfig parameter to specify a second version and the percentage of invocation requests that it receives.
     @Sendable
     @inlinable
-    public func createAlias(_ input: CreateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AliasConfiguration {
+    public func createAlias(_ input: CreateAliasRequest, logger: Logger = .current) async throws -> AliasConfiguration {
         try await self.client.execute(
             operation: "CreateAlias", 
             path: "/2015-03-31/functions/{FunctionName}/aliases", 
@@ -342,7 +342,7 @@ public struct Lambda: AWSService {
         functionVersion: String,
         name: String,
         routingConfig: AliasRoutingConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AliasConfiguration {
         let input = CreateAliasRequest(
             description: description, 
@@ -357,7 +357,7 @@ public struct Lambda: AWSService {
     /// Creates a capacity provider that manages compute resources for Lambda functions
     @Sendable
     @inlinable
-    public func createCapacityProvider(_ input: CreateCapacityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCapacityProviderResponse {
+    public func createCapacityProvider(_ input: CreateCapacityProviderRequest, logger: Logger = .current) async throws -> CreateCapacityProviderResponse {
         try await self.client.execute(
             operation: "CreateCapacityProvider", 
             path: "/2025-11-30/capacity-providers", 
@@ -391,7 +391,7 @@ public struct Lambda: AWSService {
         tags: [String: String]? = nil,
         telemetryConfig: CapacityProviderTelemetryConfig? = nil,
         vpcConfig: CapacityProviderVpcConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCapacityProviderResponse {
         let input = CreateCapacityProviderRequest(
             capacityProviderName: capacityProviderName, 
@@ -410,7 +410,7 @@ public struct Lambda: AWSService {
     /// Creates a code signing configuration. A code signing configuration defines a list of allowed signing profiles and defines the code-signing validation policy (action to be taken if deployment validation checks fail).
     @Sendable
     @inlinable
-    public func createCodeSigningConfig(_ input: CreateCodeSigningConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCodeSigningConfigResponse {
+    public func createCodeSigningConfig(_ input: CreateCodeSigningConfigRequest, logger: Logger = .current) async throws -> CreateCodeSigningConfigResponse {
         try await self.client.execute(
             operation: "CreateCodeSigningConfig", 
             path: "/2020-04-22/code-signing-configs", 
@@ -434,7 +434,7 @@ public struct Lambda: AWSService {
         codeSigningPolicies: CodeSigningPolicies? = nil,
         description: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCodeSigningConfigResponse {
         let input = CreateCodeSigningConfigRequest(
             allowedPublishers: allowedPublishers, 
@@ -448,7 +448,7 @@ public struct Lambda: AWSService {
     /// Creates a mapping between an event source and an Lambda function. Lambda reads items from the event source and invokes the function. For details about how to configure different event sources, see the following topics.      Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB    The following error handling options are available for stream sources (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):    BisectBatchOnFunctionError – If the function returns an error, split the batch in two and retry.    MaximumRecordAgeInSeconds – Discard records older than the specified age. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires    MaximumRetryAttempts – Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.    OnFailure – Send discarded records to an Amazon SQS queue, Amazon SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see Adding a destination.   The following option is available only for DynamoDB and Kinesis event sources:    ParallelizationFactor – Process multiple batches from each shard concurrently.   For information about which configuration parameters apply to each event source, see the following topics.     Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB
     @Sendable
     @inlinable
-    public func createEventSourceMapping(_ input: CreateEventSourceMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EventSourceMappingConfiguration {
+    public func createEventSourceMapping(_ input: CreateEventSourceMappingRequest, logger: Logger = .current) async throws -> EventSourceMappingConfiguration {
         try await self.client.execute(
             operation: "CreateEventSourceMapping", 
             path: "/2015-03-31/event-source-mappings", 
@@ -520,7 +520,7 @@ public struct Lambda: AWSService {
         tags: [String: String]? = nil,
         topics: [String]? = nil,
         tumblingWindowInSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventSourceMappingConfiguration {
         let input = CreateEventSourceMappingRequest(
             amazonManagedKafkaEventSourceConfig: amazonManagedKafkaEventSourceConfig, 
@@ -558,7 +558,7 @@ public struct Lambda: AWSService {
     /// Creates a Lambda function. To create a function, you need a deployment package and an execution role. The deployment package is a .zip file archive or container image that contains your function code. The execution role grants the function permission to use Amazon Web Services services, such as Amazon CloudWatch Logs for log streaming and X-Ray for request tracing. If the deployment package is a container image, then you set the package type to Image. For a container image, the code property must include the URI of a container image in the Amazon ECR registry. You do not need to specify the handler and runtime properties. If the deployment package is a .zip file archive, then you set the package type to Zip. For a .zip file archive, the code property specifies the location of the .zip file. You must also specify the handler and runtime properties. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). If you do not specify the architecture, then the default value is x86-64. When you create a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute or so. During this time, you can't invoke or modify the function. The State, StateReason, and StateReasonCode fields in the response from GetFunctionConfiguration indicate when the function is ready to invoke. For more information, see Lambda function states. A function has an unpublished version, and can have published versions and aliases. The unpublished version changes when you update your function's code and configuration. A published version is a snapshot of your function code and configuration that can't be changed. An alias is a named resource that maps to a version, and can be changed to map to a different version. Use the Publish parameter to create version 1 of your function from its initial configuration. The other parameters let you configure version-specific and function-level settings. You can modify version-specific settings later with UpdateFunctionConfiguration. Function-level settings apply to both the unpublished and published versions of the function, and include tags (TagResource) and per-function concurrency limits (PutFunctionConcurrency). You can use code signing if your deployment package is a .zip file archive. To enable code signing for this function, specify the ARN of a code-signing configuration. When a user attempts to deploy a code package with UpdateFunctionCode, Lambda checks that the code package has a valid signature from a trusted publisher. The code-signing configuration includes set of signing profiles, which define the trusted publishers for this function. If another Amazon Web Services account or an Amazon Web Services service invokes your function, use AddPermission to grant permission by creating a resource-based Identity and Access Management (IAM) policy. You can grant permissions at the function level, on a version, or on an alias. To invoke your function directly, use Invoke. To invoke your function in response to events in other Amazon Web Services services, create an event source mapping (CreateEventSourceMapping), or configure a function trigger in the other service. For more information, see Invoking Lambda functions.
     @Sendable
     @inlinable
-    public func createFunction(_ input: CreateFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FunctionConfiguration {
+    public func createFunction(_ input: CreateFunctionRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
         try await self.client.execute(
             operation: "CreateFunction", 
             path: "/2015-03-31/functions", 
@@ -630,7 +630,7 @@ public struct Lambda: AWSService {
         timeout: Int? = nil,
         tracingConfig: TracingConfig? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FunctionConfiguration {
         let input = CreateFunctionRequest(
             architectures: architectures, 
@@ -668,7 +668,7 @@ public struct Lambda: AWSService {
     /// Creates a Lambda function URL with the specified configuration parameters. A function URL is a dedicated HTTP(S) endpoint that you can use to invoke your function.
     @Sendable
     @inlinable
-    public func createFunctionUrlConfig(_ input: CreateFunctionUrlConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFunctionUrlConfigResponse {
+    public func createFunctionUrlConfig(_ input: CreateFunctionUrlConfigRequest, logger: Logger = .current) async throws -> CreateFunctionUrlConfigResponse {
         try await self.client.execute(
             operation: "CreateFunctionUrlConfig", 
             path: "/2021-10-31/functions/{FunctionName}/url", 
@@ -694,7 +694,7 @@ public struct Lambda: AWSService {
         functionName: String,
         invokeMode: InvokeMode? = nil,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFunctionUrlConfigResponse {
         let input = CreateFunctionUrlConfigRequest(
             authType: authType, 
@@ -709,7 +709,7 @@ public struct Lambda: AWSService {
     /// Deletes a Lambda function alias.
     @Sendable
     @inlinable
-    public func deleteAlias(_ input: DeleteAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAlias(_ input: DeleteAliasRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAlias", 
             path: "/2015-03-31/functions/{FunctionName}/aliases/{Name}", 
@@ -729,7 +729,7 @@ public struct Lambda: AWSService {
     public func deleteAlias(
         functionName: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAliasRequest(
             functionName: functionName, 
@@ -741,7 +741,7 @@ public struct Lambda: AWSService {
     /// Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions.
     @Sendable
     @inlinable
-    public func deleteCapacityProvider(_ input: DeleteCapacityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCapacityProviderResponse {
+    public func deleteCapacityProvider(_ input: DeleteCapacityProviderRequest, logger: Logger = .current) async throws -> DeleteCapacityProviderResponse {
         try await self.client.execute(
             operation: "DeleteCapacityProvider", 
             path: "/2025-11-30/capacity-providers/{CapacityProviderName}", 
@@ -759,7 +759,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func deleteCapacityProvider(
         capacityProviderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCapacityProviderResponse {
         let input = DeleteCapacityProviderRequest(
             capacityProviderName: capacityProviderName
@@ -770,7 +770,7 @@ public struct Lambda: AWSService {
     /// Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it.
     @Sendable
     @inlinable
-    public func deleteCodeSigningConfig(_ input: DeleteCodeSigningConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCodeSigningConfigResponse {
+    public func deleteCodeSigningConfig(_ input: DeleteCodeSigningConfigRequest, logger: Logger = .current) async throws -> DeleteCodeSigningConfigResponse {
         try await self.client.execute(
             operation: "DeleteCodeSigningConfig", 
             path: "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}", 
@@ -788,7 +788,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func deleteCodeSigningConfig(
         codeSigningConfigArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCodeSigningConfigResponse {
         let input = DeleteCodeSigningConfigRequest(
             codeSigningConfigArn: codeSigningConfigArn
@@ -799,7 +799,7 @@ public struct Lambda: AWSService {
     /// Deletes an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings. When you delete an event source mapping, it enters a Deleting state and might not be completely deleted for several seconds.
     @Sendable
     @inlinable
-    public func deleteEventSourceMapping(_ input: DeleteEventSourceMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EventSourceMappingConfiguration {
+    public func deleteEventSourceMapping(_ input: DeleteEventSourceMappingRequest, logger: Logger = .current) async throws -> EventSourceMappingConfiguration {
         try await self.client.execute(
             operation: "DeleteEventSourceMapping", 
             path: "/2015-03-31/event-source-mappings/{UUID}", 
@@ -817,7 +817,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func deleteEventSourceMapping(
         uuid: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventSourceMappingConfiguration {
         let input = DeleteEventSourceMappingRequest(
             uuid: uuid
@@ -828,7 +828,7 @@ public struct Lambda: AWSService {
     /// Deletes a Lambda function. To delete a specific function version, use the Qualifier parameter. Otherwise, all versions and aliases are deleted. This doesn't require the user to have explicit permissions for DeleteAlias.  A deleted Lambda function cannot be recovered. Ensure that you specify the correct function name and version before deleting.  To delete Lambda event source mappings that invoke a function, use DeleteEventSourceMapping. For Amazon Web Services services and resources that invoke your function directly, delete the trigger in the service where you originally configured it.
     @Sendable
     @inlinable
-    public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFunctionResponse {
+    public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = .current) async throws -> DeleteFunctionResponse {
         try await self.client.execute(
             operation: "DeleteFunction", 
             path: "/2015-03-31/functions/{FunctionName}", 
@@ -848,7 +848,7 @@ public struct Lambda: AWSService {
     public func deleteFunction(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFunctionResponse {
         let input = DeleteFunctionRequest(
             functionName: functionName, 
@@ -860,7 +860,7 @@ public struct Lambda: AWSService {
     /// Removes the code signing configuration from the function.
     @Sendable
     @inlinable
-    public func deleteFunctionCodeSigningConfig(_ input: DeleteFunctionCodeSigningConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFunctionCodeSigningConfig(_ input: DeleteFunctionCodeSigningConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFunctionCodeSigningConfig", 
             path: "/2020-06-30/functions/{FunctionName}/code-signing-config", 
@@ -878,7 +878,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func deleteFunctionCodeSigningConfig(
         functionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFunctionCodeSigningConfigRequest(
             functionName: functionName
@@ -889,7 +889,7 @@ public struct Lambda: AWSService {
     /// Removes a concurrent execution limit from a function.
     @Sendable
     @inlinable
-    public func deleteFunctionConcurrency(_ input: DeleteFunctionConcurrencyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFunctionConcurrency(_ input: DeleteFunctionConcurrencyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFunctionConcurrency", 
             path: "/2017-10-31/functions/{FunctionName}/concurrency", 
@@ -907,7 +907,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func deleteFunctionConcurrency(
         functionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFunctionConcurrencyRequest(
             functionName: functionName
@@ -918,7 +918,7 @@ public struct Lambda: AWSService {
     /// Deletes the configuration for asynchronous invocation for a function, version, or alias. To configure options for asynchronous invocation, use PutFunctionEventInvokeConfig.
     @Sendable
     @inlinable
-    public func deleteFunctionEventInvokeConfig(_ input: DeleteFunctionEventInvokeConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFunctionEventInvokeConfig(_ input: DeleteFunctionEventInvokeConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFunctionEventInvokeConfig", 
             path: "/2019-09-25/functions/{FunctionName}/event-invoke-config", 
@@ -938,7 +938,7 @@ public struct Lambda: AWSService {
     public func deleteFunctionEventInvokeConfig(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFunctionEventInvokeConfigRequest(
             functionName: functionName, 
@@ -950,7 +950,7 @@ public struct Lambda: AWSService {
     /// Deletes a Lambda function URL. When you delete a function URL, you can't recover it. Creating a new function URL results in a different URL address.
     @Sendable
     @inlinable
-    public func deleteFunctionUrlConfig(_ input: DeleteFunctionUrlConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteFunctionUrlConfig(_ input: DeleteFunctionUrlConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteFunctionUrlConfig", 
             path: "/2021-10-31/functions/{FunctionName}/url", 
@@ -970,7 +970,7 @@ public struct Lambda: AWSService {
     public func deleteFunctionUrlConfig(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteFunctionUrlConfigRequest(
             functionName: functionName, 
@@ -982,7 +982,7 @@ public struct Lambda: AWSService {
     /// Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.
     @Sendable
     @inlinable
-    public func deleteLayerVersion(_ input: DeleteLayerVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLayerVersion(_ input: DeleteLayerVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLayerVersion", 
             path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}", 
@@ -1002,7 +1002,7 @@ public struct Lambda: AWSService {
     public func deleteLayerVersion(
         layerName: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLayerVersionRequest(
             layerName: layerName, 
@@ -1014,7 +1014,7 @@ public struct Lambda: AWSService {
     /// Deletes the provisioned concurrency configuration for a function.
     @Sendable
     @inlinable
-    public func deleteProvisionedConcurrencyConfig(_ input: DeleteProvisionedConcurrencyConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProvisionedConcurrencyConfig(_ input: DeleteProvisionedConcurrencyConfigRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProvisionedConcurrencyConfig", 
             path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency", 
@@ -1034,7 +1034,7 @@ public struct Lambda: AWSService {
     public func deleteProvisionedConcurrencyConfig(
         functionName: String,
         qualifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProvisionedConcurrencyConfigRequest(
             functionName: functionName, 
@@ -1046,7 +1046,7 @@ public struct Lambda: AWSService {
     /// Deletes a resource-based policy from a Lambda resource.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/2026-07-09/resource-policy/{ResourceArn}", 
@@ -1066,7 +1066,7 @@ public struct Lambda: AWSService {
     public func deleteResourcePolicy(
         resourceArn: String,
         revisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn, 
@@ -1078,7 +1078,7 @@ public struct Lambda: AWSService {
     /// Retrieves details about your account's limits and usage in an Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func getAccountSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSettingsResponse {
+    public func getAccountSettings(logger: Logger = .current) async throws -> GetAccountSettingsResponse {
         try await self.client.execute(
             operation: "GetAccountSettings", 
             path: "/2016-08-19/account-settings", 
@@ -1091,7 +1091,7 @@ public struct Lambda: AWSService {
     /// Returns details about a Lambda function alias.
     @Sendable
     @inlinable
-    public func getAlias(_ input: GetAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AliasConfiguration {
+    public func getAlias(_ input: GetAliasRequest, logger: Logger = .current) async throws -> AliasConfiguration {
         try await self.client.execute(
             operation: "GetAlias", 
             path: "/2015-03-31/functions/{FunctionName}/aliases/{Name}", 
@@ -1111,7 +1111,7 @@ public struct Lambda: AWSService {
     public func getAlias(
         functionName: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AliasConfiguration {
         let input = GetAliasRequest(
             functionName: functionName, 
@@ -1123,7 +1123,7 @@ public struct Lambda: AWSService {
     /// Retrieves information about a specific capacity provider, including its configuration, state, and associated resources.
     @Sendable
     @inlinable
-    public func getCapacityProvider(_ input: GetCapacityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCapacityProviderResponse {
+    public func getCapacityProvider(_ input: GetCapacityProviderRequest, logger: Logger = .current) async throws -> GetCapacityProviderResponse {
         try await self.client.execute(
             operation: "GetCapacityProvider", 
             path: "/2025-11-30/capacity-providers/{CapacityProviderName}", 
@@ -1141,7 +1141,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func getCapacityProvider(
         capacityProviderName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCapacityProviderResponse {
         let input = GetCapacityProviderRequest(
             capacityProviderName: capacityProviderName
@@ -1152,7 +1152,7 @@ public struct Lambda: AWSService {
     /// Returns information about the specified code signing configuration.
     @Sendable
     @inlinable
-    public func getCodeSigningConfig(_ input: GetCodeSigningConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCodeSigningConfigResponse {
+    public func getCodeSigningConfig(_ input: GetCodeSigningConfigRequest, logger: Logger = .current) async throws -> GetCodeSigningConfigResponse {
         try await self.client.execute(
             operation: "GetCodeSigningConfig", 
             path: "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}", 
@@ -1170,7 +1170,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func getCodeSigningConfig(
         codeSigningConfigArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCodeSigningConfigResponse {
         let input = GetCodeSigningConfigRequest(
             codeSigningConfigArn: codeSigningConfigArn
@@ -1181,7 +1181,7 @@ public struct Lambda: AWSService {
     /// Retrieves detailed information about a specific durable execution, including its current status, input payload, result or error information, and execution metadata such as start time and usage statistics.
     @Sendable
     @inlinable
-    public func getDurableExecution(_ input: GetDurableExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDurableExecutionResponse {
+    public func getDurableExecution(_ input: GetDurableExecutionRequest, logger: Logger = .current) async throws -> GetDurableExecutionResponse {
         try await self.client.execute(
             operation: "GetDurableExecution", 
             path: "/2025-12-01/durable-executions/{DurableExecutionArn}", 
@@ -1201,7 +1201,7 @@ public struct Lambda: AWSService {
     public func getDurableExecution(
         durableExecutionArn: String,
         includeExecutionData: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDurableExecutionResponse {
         let input = GetDurableExecutionRequest(
             durableExecutionArn: durableExecutionArn, 
@@ -1213,7 +1213,7 @@ public struct Lambda: AWSService {
     /// Retrieves the execution history for a durable execution, showing all the steps, callbacks, and events that occurred during the execution. This provides a detailed audit trail of the execution's progress over time. The history is available while the execution is running and for a retention period after it completes (1-90 days, default 30 days). You can control whether to include execution data such as step results and callback payloads.
     @Sendable
     @inlinable
-    public func getDurableExecutionHistory(_ input: GetDurableExecutionHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDurableExecutionHistoryResponse {
+    public func getDurableExecutionHistory(_ input: GetDurableExecutionHistoryRequest, logger: Logger = .current) async throws -> GetDurableExecutionHistoryResponse {
         try await self.client.execute(
             operation: "GetDurableExecutionHistory", 
             path: "/2025-12-01/durable-executions/{DurableExecutionArn}/history", 
@@ -1239,7 +1239,7 @@ public struct Lambda: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDurableExecutionHistoryResponse {
         let input = GetDurableExecutionHistoryRequest(
             durableExecutionArn: durableExecutionArn, 
@@ -1254,7 +1254,7 @@ public struct Lambda: AWSService {
     /// Retrieves the current execution state required for the replay process during durable function execution. This API is used by the Lambda durable functions SDK to get state information needed for replay. You typically don't need to call this API directly as the SDK handles state management automatically. The response contains operations ordered by start sequence number in ascending order. Completed operations with children don't include child operation details since they don't need to be replayed.
     @Sendable
     @inlinable
-    public func getDurableExecutionState(_ input: GetDurableExecutionStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDurableExecutionStateResponse {
+    public func getDurableExecutionState(_ input: GetDurableExecutionStateRequest, logger: Logger = .current) async throws -> GetDurableExecutionStateResponse {
         try await self.client.execute(
             operation: "GetDurableExecutionState", 
             path: "/2025-12-01/durable-executions/{DurableExecutionArn}/state", 
@@ -1278,7 +1278,7 @@ public struct Lambda: AWSService {
         durableExecutionArn: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDurableExecutionStateResponse {
         let input = GetDurableExecutionStateRequest(
             checkpointToken: checkpointToken, 
@@ -1292,7 +1292,7 @@ public struct Lambda: AWSService {
     /// Returns details about an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings.
     @Sendable
     @inlinable
-    public func getEventSourceMapping(_ input: GetEventSourceMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EventSourceMappingConfiguration {
+    public func getEventSourceMapping(_ input: GetEventSourceMappingRequest, logger: Logger = .current) async throws -> EventSourceMappingConfiguration {
         try await self.client.execute(
             operation: "GetEventSourceMapping", 
             path: "/2015-03-31/event-source-mappings/{UUID}", 
@@ -1310,7 +1310,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func getEventSourceMapping(
         uuid: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventSourceMappingConfiguration {
         let input = GetEventSourceMappingRequest(
             uuid: uuid
@@ -1321,7 +1321,7 @@ public struct Lambda: AWSService {
     /// Returns information about the function or function version, with a link to download the deployment package that's valid for 10 minutes. If you specify a function version, only details that are specific to that version are returned.
     @Sendable
     @inlinable
-    public func getFunction(_ input: GetFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionResponse {
+    public func getFunction(_ input: GetFunctionRequest, logger: Logger = .current) async throws -> GetFunctionResponse {
         try await self.client.execute(
             operation: "GetFunction", 
             path: "/2015-03-31/functions/{FunctionName}", 
@@ -1341,7 +1341,7 @@ public struct Lambda: AWSService {
     public func getFunction(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFunctionResponse {
         let input = GetFunctionRequest(
             functionName: functionName, 
@@ -1353,7 +1353,7 @@ public struct Lambda: AWSService {
     /// Returns the code signing configuration for the specified function.
     @Sendable
     @inlinable
-    public func getFunctionCodeSigningConfig(_ input: GetFunctionCodeSigningConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionCodeSigningConfigResponse {
+    public func getFunctionCodeSigningConfig(_ input: GetFunctionCodeSigningConfigRequest, logger: Logger = .current) async throws -> GetFunctionCodeSigningConfigResponse {
         try await self.client.execute(
             operation: "GetFunctionCodeSigningConfig", 
             path: "/2020-06-30/functions/{FunctionName}/code-signing-config", 
@@ -1371,7 +1371,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func getFunctionCodeSigningConfig(
         functionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFunctionCodeSigningConfigResponse {
         let input = GetFunctionCodeSigningConfigRequest(
             functionName: functionName
@@ -1382,7 +1382,7 @@ public struct Lambda: AWSService {
     /// Returns details about the reserved concurrency configuration for a function. To set a concurrency limit for a function, use PutFunctionConcurrency.
     @Sendable
     @inlinable
-    public func getFunctionConcurrency(_ input: GetFunctionConcurrencyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionConcurrencyResponse {
+    public func getFunctionConcurrency(_ input: GetFunctionConcurrencyRequest, logger: Logger = .current) async throws -> GetFunctionConcurrencyResponse {
         try await self.client.execute(
             operation: "GetFunctionConcurrency", 
             path: "/2019-09-30/functions/{FunctionName}/concurrency", 
@@ -1400,7 +1400,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func getFunctionConcurrency(
         functionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFunctionConcurrencyResponse {
         let input = GetFunctionConcurrencyRequest(
             functionName: functionName
@@ -1411,7 +1411,7 @@ public struct Lambda: AWSService {
     /// Returns the version-specific settings of a Lambda function or version. The output includes only options that can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. To get all of a function's details, including function-level settings, use GetFunction.
     @Sendable
     @inlinable
-    public func getFunctionConfiguration(_ input: GetFunctionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FunctionConfiguration {
+    public func getFunctionConfiguration(_ input: GetFunctionConfigurationRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
         try await self.client.execute(
             operation: "GetFunctionConfiguration", 
             path: "/2015-03-31/functions/{FunctionName}/configuration", 
@@ -1431,7 +1431,7 @@ public struct Lambda: AWSService {
     public func getFunctionConfiguration(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FunctionConfiguration {
         let input = GetFunctionConfigurationRequest(
             functionName: functionName, 
@@ -1443,7 +1443,7 @@ public struct Lambda: AWSService {
     /// Retrieves the configuration for asynchronous invocation for a function, version, or alias. To configure options for asynchronous invocation, use PutFunctionEventInvokeConfig.
     @Sendable
     @inlinable
-    public func getFunctionEventInvokeConfig(_ input: GetFunctionEventInvokeConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FunctionEventInvokeConfig {
+    public func getFunctionEventInvokeConfig(_ input: GetFunctionEventInvokeConfigRequest, logger: Logger = .current) async throws -> FunctionEventInvokeConfig {
         try await self.client.execute(
             operation: "GetFunctionEventInvokeConfig", 
             path: "/2019-09-25/functions/{FunctionName}/event-invoke-config", 
@@ -1463,7 +1463,7 @@ public struct Lambda: AWSService {
     public func getFunctionEventInvokeConfig(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FunctionEventInvokeConfig {
         let input = GetFunctionEventInvokeConfigRequest(
             functionName: functionName, 
@@ -1475,7 +1475,7 @@ public struct Lambda: AWSService {
     /// Returns your function's recursive loop detection configuration.
     @Sendable
     @inlinable
-    public func getFunctionRecursionConfig(_ input: GetFunctionRecursionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionRecursionConfigResponse {
+    public func getFunctionRecursionConfig(_ input: GetFunctionRecursionConfigRequest, logger: Logger = .current) async throws -> GetFunctionRecursionConfigResponse {
         try await self.client.execute(
             operation: "GetFunctionRecursionConfig", 
             path: "/2024-08-31/functions/{FunctionName}/recursion-config", 
@@ -1493,7 +1493,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func getFunctionRecursionConfig(
         functionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFunctionRecursionConfigResponse {
         let input = GetFunctionRecursionConfigRequest(
             functionName: functionName
@@ -1504,7 +1504,7 @@ public struct Lambda: AWSService {
     /// Retrieves the scaling configuration for a Lambda Managed Instances function.
     @Sendable
     @inlinable
-    public func getFunctionScalingConfig(_ input: GetFunctionScalingConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionScalingConfigResponse {
+    public func getFunctionScalingConfig(_ input: GetFunctionScalingConfigRequest, logger: Logger = .current) async throws -> GetFunctionScalingConfigResponse {
         try await self.client.execute(
             operation: "GetFunctionScalingConfig", 
             path: "/2025-11-30/functions/{FunctionName}/function-scaling-config", 
@@ -1524,7 +1524,7 @@ public struct Lambda: AWSService {
     public func getFunctionScalingConfig(
         functionName: String,
         qualifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFunctionScalingConfigResponse {
         let input = GetFunctionScalingConfigRequest(
             functionName: functionName, 
@@ -1536,7 +1536,7 @@ public struct Lambda: AWSService {
     /// Returns details about a Lambda function URL.
     @Sendable
     @inlinable
-    public func getFunctionUrlConfig(_ input: GetFunctionUrlConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionUrlConfigResponse {
+    public func getFunctionUrlConfig(_ input: GetFunctionUrlConfigRequest, logger: Logger = .current) async throws -> GetFunctionUrlConfigResponse {
         try await self.client.execute(
             operation: "GetFunctionUrlConfig", 
             path: "/2021-10-31/functions/{FunctionName}/url", 
@@ -1556,7 +1556,7 @@ public struct Lambda: AWSService {
     public func getFunctionUrlConfig(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFunctionUrlConfigResponse {
         let input = GetFunctionUrlConfigRequest(
             functionName: functionName, 
@@ -1568,7 +1568,7 @@ public struct Lambda: AWSService {
     /// Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes.
     @Sendable
     @inlinable
-    public func getLayerVersion(_ input: GetLayerVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLayerVersionResponse {
+    public func getLayerVersion(_ input: GetLayerVersionRequest, logger: Logger = .current) async throws -> GetLayerVersionResponse {
         try await self.client.execute(
             operation: "GetLayerVersion", 
             path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}", 
@@ -1588,7 +1588,7 @@ public struct Lambda: AWSService {
     public func getLayerVersion(
         layerName: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLayerVersionResponse {
         let input = GetLayerVersionRequest(
             layerName: layerName, 
@@ -1600,7 +1600,7 @@ public struct Lambda: AWSService {
     /// Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes.
     @Sendable
     @inlinable
-    public func getLayerVersionByArn(_ input: GetLayerVersionByArnRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLayerVersionResponse {
+    public func getLayerVersionByArn(_ input: GetLayerVersionByArnRequest, logger: Logger = .current) async throws -> GetLayerVersionResponse {
         try await self.client.execute(
             operation: "GetLayerVersionByArn", 
             path: "/2018-10-31/layers?find=LayerVersion", 
@@ -1618,7 +1618,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func getLayerVersionByArn(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLayerVersionResponse {
         let input = GetLayerVersionByArnRequest(
             arn: arn
@@ -1629,7 +1629,7 @@ public struct Lambda: AWSService {
     /// Returns the permission policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission.
     @Sendable
     @inlinable
-    public func getLayerVersionPolicy(_ input: GetLayerVersionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLayerVersionPolicyResponse {
+    public func getLayerVersionPolicy(_ input: GetLayerVersionPolicyRequest, logger: Logger = .current) async throws -> GetLayerVersionPolicyResponse {
         try await self.client.execute(
             operation: "GetLayerVersionPolicy", 
             path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy", 
@@ -1649,7 +1649,7 @@ public struct Lambda: AWSService {
     public func getLayerVersionPolicy(
         layerName: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLayerVersionPolicyResponse {
         let input = GetLayerVersionPolicyRequest(
             layerName: layerName, 
@@ -1661,7 +1661,7 @@ public struct Lambda: AWSService {
     /// Returns the resource-based IAM policy for a function, version, or alias.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyResponse {
+    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = .current) async throws -> GetPolicyResponse {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/2015-03-31/functions/{FunctionName}/policy", 
@@ -1681,7 +1681,7 @@ public struct Lambda: AWSService {
     public func getPolicy(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyResponse {
         let input = GetPolicyRequest(
             functionName: functionName, 
@@ -1693,7 +1693,7 @@ public struct Lambda: AWSService {
     /// Retrieves the provisioned concurrency configuration for a function's alias or version.
     @Sendable
     @inlinable
-    public func getProvisionedConcurrencyConfig(_ input: GetProvisionedConcurrencyConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProvisionedConcurrencyConfigResponse {
+    public func getProvisionedConcurrencyConfig(_ input: GetProvisionedConcurrencyConfigRequest, logger: Logger = .current) async throws -> GetProvisionedConcurrencyConfigResponse {
         try await self.client.execute(
             operation: "GetProvisionedConcurrencyConfig", 
             path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency", 
@@ -1713,7 +1713,7 @@ public struct Lambda: AWSService {
     public func getProvisionedConcurrencyConfig(
         functionName: String,
         qualifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProvisionedConcurrencyConfigResponse {
         let input = GetProvisionedConcurrencyConfigRequest(
             functionName: functionName, 
@@ -1725,7 +1725,7 @@ public struct Lambda: AWSService {
     /// Retrieves the resource-based policy attached to a Lambda resource.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/2026-07-09/resource-policy/{ResourceArn}", 
@@ -1743,7 +1743,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1754,7 +1754,7 @@ public struct Lambda: AWSService {
     /// Retrieves the runtime management configuration for a function's version. If the runtime update mode is Manual, this includes the ARN of the runtime version and the runtime update mode. If the runtime update mode is Auto or Function update, this includes the runtime update mode and null is returned for the ARN. For more information, see Runtime updates.
     @Sendable
     @inlinable
-    public func getRuntimeManagementConfig(_ input: GetRuntimeManagementConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuntimeManagementConfigResponse {
+    public func getRuntimeManagementConfig(_ input: GetRuntimeManagementConfigRequest, logger: Logger = .current) async throws -> GetRuntimeManagementConfigResponse {
         try await self.client.execute(
             operation: "GetRuntimeManagementConfig", 
             path: "/2021-07-20/functions/{FunctionName}/runtime-management-config", 
@@ -1774,7 +1774,7 @@ public struct Lambda: AWSService {
     public func getRuntimeManagementConfig(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuntimeManagementConfigResponse {
         let input = GetRuntimeManagementConfigRequest(
             functionName: functionName, 
@@ -1786,7 +1786,7 @@ public struct Lambda: AWSService {
     /// Invokes a Lambda function. You can invoke a function synchronously (and wait for the response), or asynchronously. By default, Lambda invokes your function synchronously (i.e. theInvocationType is RequestResponse). To invoke a function asynchronously, set InvocationType to Event. Lambda passes the ClientContext object to your function for synchronous invocations only. For synchronous invocations, the maximum payload size is 6 MB. For asynchronous invocations, the maximum payload size is 1 MB. For synchronous invocation, details about the function response, including errors, are included in the response body and headers. For either invocation type, you can find more information in the execution log and trace. When an error occurs, your function may be invoked multiple times. Retry behavior varies by error type, client, event source, and invocation type. For example, if you invoke a function asynchronously and it returns an error, Lambda executes the function up to two more times. For more information, see Error handling and automatic retries in Lambda. For asynchronous invocation, Lambda adds events to a queue before sending them to your function. If your function does not have enough capacity to keep up with the queue, events may be lost. Occasionally, your function may receive the same event multiple times, even if no error occurs. To retain events that were not processed, configure your function with a dead-letter queue. The status code in the API response doesn't reflect function errors. Error codes are reserved for errors that prevent your function from executing, such as permissions errors, quota errors, or issues with your function's code and configuration. For example, Lambda returns TooManyRequestsException if running the function would cause you to exceed a concurrency limit at either the account level (ConcurrentInvocationLimitExceeded) or function level (ReservedFunctionConcurrentInvocationLimitExceeded). For functions with a long timeout, your client might disconnect during synchronous invocation while it waits for a response. Configure your HTTP client, SDK, firewall, proxy, or operating system to allow for long connections with timeout or keep-alive settings. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
     @Sendable
     @inlinable
-    public func invoke(_ input: InvocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvocationResponse {
+    public func invoke(_ input: InvocationRequest, logger: Logger = .current) async throws -> InvocationResponse {
         try await self.client.execute(
             operation: "Invoke", 
             path: "/2015-03-31/functions/{FunctionName}/invocations", 
@@ -1818,7 +1818,7 @@ public struct Lambda: AWSService {
         payload: AWSHTTPBody? = nil,
         qualifier: String? = nil,
         tenantId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvocationResponse {
         let input = InvocationRequest(
             clientContext: clientContext, 
@@ -1836,7 +1836,7 @@ public struct Lambda: AWSService {
     ///  For asynchronous function invocation, use Invoke.  Invokes a function asynchronously.  The payload limit is 256KB. For larger payloads, for up to 1MB, use Invoke.   If you do use the InvokeAsync action, note that it doesn't support the use of X-Ray active tracing. Trace ID is not propagated to the function, even if X-Ray active tracing is turned on.
     @Sendable
     @inlinable
-    public func invokeAsync(_ input: InvokeAsyncRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeAsyncResponse {
+    public func invokeAsync(_ input: InvokeAsyncRequest, logger: Logger = .current) async throws -> InvokeAsyncResponse {
         try await self.client.execute(
             operation: "InvokeAsync", 
             path: "/2014-11-13/functions/{FunctionName}/invoke-async", 
@@ -1856,7 +1856,7 @@ public struct Lambda: AWSService {
     public func invokeAsync(
         functionName: String,
         invokeArgs: AWSHTTPBody,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeAsyncResponse {
         let input = InvokeAsyncRequest(
             functionName: functionName, 
@@ -1869,7 +1869,7 @@ public struct Lambda: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func invokeWithResponseStream(_ input: InvokeWithResponseStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeWithResponseStreamResponse {
+    public func invokeWithResponseStream(_ input: InvokeWithResponseStreamRequest, logger: Logger = .current) async throws -> InvokeWithResponseStreamResponse {
         try await self.client.execute(
             operation: "InvokeWithResponseStream", 
             path: "/2021-11-15/functions/{FunctionName}/response-streaming-invocations", 
@@ -1900,7 +1900,7 @@ public struct Lambda: AWSService {
         payload: AWSHTTPBody? = nil,
         qualifier: String? = nil,
         tenantId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeWithResponseStreamResponse {
         let input = InvokeWithResponseStreamRequest(
             clientContext: clientContext, 
@@ -1917,7 +1917,7 @@ public struct Lambda: AWSService {
     /// Returns a list of aliases for a Lambda function.
     @Sendable
     @inlinable
-    public func listAliases(_ input: ListAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAliasesResponse {
+    public func listAliases(_ input: ListAliasesRequest, logger: Logger = .current) async throws -> ListAliasesResponse {
         try await self.client.execute(
             operation: "ListAliases", 
             path: "/2015-03-31/functions/{FunctionName}/aliases", 
@@ -1941,7 +1941,7 @@ public struct Lambda: AWSService {
         functionVersion: String? = nil,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAliasesResponse {
         let input = ListAliasesRequest(
             functionName: functionName, 
@@ -1955,7 +1955,7 @@ public struct Lambda: AWSService {
     /// Returns a list of capacity providers in your account.
     @Sendable
     @inlinable
-    public func listCapacityProviders(_ input: ListCapacityProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCapacityProvidersResponse {
+    public func listCapacityProviders(_ input: ListCapacityProvidersRequest, logger: Logger = .current) async throws -> ListCapacityProvidersResponse {
         try await self.client.execute(
             operation: "ListCapacityProviders", 
             path: "/2025-11-30/capacity-providers", 
@@ -1977,7 +1977,7 @@ public struct Lambda: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         state: CapacityProviderState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCapacityProvidersResponse {
         let input = ListCapacityProvidersRequest(
             marker: marker, 
@@ -1990,7 +1990,7 @@ public struct Lambda: AWSService {
     /// Returns a list of code signing configurations. A request returns up to 10,000 configurations per call. You can use the MaxItems parameter to return fewer configurations per call.
     @Sendable
     @inlinable
-    public func listCodeSigningConfigs(_ input: ListCodeSigningConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeSigningConfigsResponse {
+    public func listCodeSigningConfigs(_ input: ListCodeSigningConfigsRequest, logger: Logger = .current) async throws -> ListCodeSigningConfigsResponse {
         try await self.client.execute(
             operation: "ListCodeSigningConfigs", 
             path: "/2020-04-22/code-signing-configs", 
@@ -2010,7 +2010,7 @@ public struct Lambda: AWSService {
     public func listCodeSigningConfigs(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeSigningConfigsResponse {
         let input = ListCodeSigningConfigsRequest(
             marker: marker, 
@@ -2022,7 +2022,7 @@ public struct Lambda: AWSService {
     /// Returns a list of durable executions for a specified Lambda function. You can filter the results by execution name, status, and start time range. This API supports pagination for large result sets.
     @Sendable
     @inlinable
-    public func listDurableExecutionsByFunction(_ input: ListDurableExecutionsByFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDurableExecutionsByFunctionResponse {
+    public func listDurableExecutionsByFunction(_ input: ListDurableExecutionsByFunctionRequest, logger: Logger = .current) async throws -> ListDurableExecutionsByFunctionResponse {
         try await self.client.execute(
             operation: "ListDurableExecutionsByFunction", 
             path: "/2025-12-01/functions/{FunctionName}/durable-executions", 
@@ -2056,7 +2056,7 @@ public struct Lambda: AWSService {
         startedAfter: Date? = nil,
         startedBefore: Date? = nil,
         statuses: [ExecutionStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDurableExecutionsByFunctionResponse {
         let input = ListDurableExecutionsByFunctionRequest(
             durableExecutionName: durableExecutionName, 
@@ -2075,7 +2075,7 @@ public struct Lambda: AWSService {
     /// Lists event source mappings. Specify an EventSourceArn to show only event source mappings for a single event source.
     @Sendable
     @inlinable
-    public func listEventSourceMappings(_ input: ListEventSourceMappingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventSourceMappingsResponse {
+    public func listEventSourceMappings(_ input: ListEventSourceMappingsRequest, logger: Logger = .current) async throws -> ListEventSourceMappingsResponse {
         try await self.client.execute(
             operation: "ListEventSourceMappings", 
             path: "/2015-03-31/event-source-mappings", 
@@ -2099,7 +2099,7 @@ public struct Lambda: AWSService {
         functionName: String? = nil,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventSourceMappingsResponse {
         let input = ListEventSourceMappingsRequest(
             eventSourceArn: eventSourceArn, 
@@ -2113,7 +2113,7 @@ public struct Lambda: AWSService {
     /// Retrieves a list of configurations for asynchronous invocation for a function. To configure options for asynchronous invocation, use PutFunctionEventInvokeConfig.
     @Sendable
     @inlinable
-    public func listFunctionEventInvokeConfigs(_ input: ListFunctionEventInvokeConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFunctionEventInvokeConfigsResponse {
+    public func listFunctionEventInvokeConfigs(_ input: ListFunctionEventInvokeConfigsRequest, logger: Logger = .current) async throws -> ListFunctionEventInvokeConfigsResponse {
         try await self.client.execute(
             operation: "ListFunctionEventInvokeConfigs", 
             path: "/2019-09-25/functions/{FunctionName}/event-invoke-config/list", 
@@ -2135,7 +2135,7 @@ public struct Lambda: AWSService {
         functionName: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFunctionEventInvokeConfigsResponse {
         let input = ListFunctionEventInvokeConfigsRequest(
             functionName: functionName, 
@@ -2148,7 +2148,7 @@ public struct Lambda: AWSService {
     /// Returns a list of Lambda function URLs for the specified function.
     @Sendable
     @inlinable
-    public func listFunctionUrlConfigs(_ input: ListFunctionUrlConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFunctionUrlConfigsResponse {
+    public func listFunctionUrlConfigs(_ input: ListFunctionUrlConfigsRequest, logger: Logger = .current) async throws -> ListFunctionUrlConfigsResponse {
         try await self.client.execute(
             operation: "ListFunctionUrlConfigs", 
             path: "/2021-10-31/functions/{FunctionName}/urls", 
@@ -2170,7 +2170,7 @@ public struct Lambda: AWSService {
         functionName: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFunctionUrlConfigsResponse {
         let input = ListFunctionUrlConfigsRequest(
             functionName: functionName, 
@@ -2183,7 +2183,7 @@ public struct Lambda: AWSService {
     /// Returns a list of function versions that are configured to use a specific capacity provider.
     @Sendable
     @inlinable
-    public func listFunctionVersionsByCapacityProvider(_ input: ListFunctionVersionsByCapacityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFunctionVersionsByCapacityProviderResponse {
+    public func listFunctionVersionsByCapacityProvider(_ input: ListFunctionVersionsByCapacityProviderRequest, logger: Logger = .current) async throws -> ListFunctionVersionsByCapacityProviderResponse {
         try await self.client.execute(
             operation: "ListFunctionVersionsByCapacityProvider", 
             path: "/2025-11-30/capacity-providers/{CapacityProviderName}/function-versions", 
@@ -2205,7 +2205,7 @@ public struct Lambda: AWSService {
         capacityProviderName: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFunctionVersionsByCapacityProviderResponse {
         let input = ListFunctionVersionsByCapacityProviderRequest(
             capacityProviderName: capacityProviderName, 
@@ -2218,7 +2218,7 @@ public struct Lambda: AWSService {
     /// Returns a list of Lambda functions, with the version-specific configuration of each. Lambda returns up to 50 functions per call. Set FunctionVersion to ALL to include all published versions of each function in addition to the unpublished version.  The ListFunctions operation returns a subset of the FunctionConfiguration fields. To get the additional fields (State, StateReasonCode, StateReason, LastUpdateStatus, LastUpdateStatusReason, LastUpdateStatusReasonCode, RuntimeVersionConfig) for a function or version, use GetFunction.
     @Sendable
     @inlinable
-    public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFunctionsResponse {
+    public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = .current) async throws -> ListFunctionsResponse {
         try await self.client.execute(
             operation: "ListFunctions", 
             path: "/2015-03-31/functions", 
@@ -2242,7 +2242,7 @@ public struct Lambda: AWSService {
         marker: String? = nil,
         masterRegion: SotoCore.Region? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFunctionsResponse {
         let input = ListFunctionsRequest(
             functionVersion: functionVersion, 
@@ -2256,7 +2256,7 @@ public struct Lambda: AWSService {
     /// List the functions that use the specified code signing configuration. You can use this method prior to deleting a code signing configuration, to verify that no functions are using it.
     @Sendable
     @inlinable
-    public func listFunctionsByCodeSigningConfig(_ input: ListFunctionsByCodeSigningConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFunctionsByCodeSigningConfigResponse {
+    public func listFunctionsByCodeSigningConfig(_ input: ListFunctionsByCodeSigningConfigRequest, logger: Logger = .current) async throws -> ListFunctionsByCodeSigningConfigResponse {
         try await self.client.execute(
             operation: "ListFunctionsByCodeSigningConfig", 
             path: "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}/functions", 
@@ -2278,7 +2278,7 @@ public struct Lambda: AWSService {
         codeSigningConfigArn: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFunctionsByCodeSigningConfigResponse {
         let input = ListFunctionsByCodeSigningConfigRequest(
             codeSigningConfigArn: codeSigningConfigArn, 
@@ -2291,7 +2291,7 @@ public struct Lambda: AWSService {
     /// Lists the versions of an Lambda layer. Versions that have been deleted aren't listed. Specify a runtime identifier to list only versions that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layer versions that are compatible with that architecture.
     @Sendable
     @inlinable
-    public func listLayerVersions(_ input: ListLayerVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLayerVersionsResponse {
+    public func listLayerVersions(_ input: ListLayerVersionsRequest, logger: Logger = .current) async throws -> ListLayerVersionsResponse {
         try await self.client.execute(
             operation: "ListLayerVersions", 
             path: "/2018-10-31/layers/{LayerName}/versions", 
@@ -2317,7 +2317,7 @@ public struct Lambda: AWSService {
         layerName: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLayerVersionsResponse {
         let input = ListLayerVersionsRequest(
             compatibleArchitecture: compatibleArchitecture, 
@@ -2332,7 +2332,7 @@ public struct Lambda: AWSService {
     /// Lists Lambda layers and shows information about the latest version of each. Specify a runtime identifier to list only layers that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layers that are compatible with that instruction set architecture.
     @Sendable
     @inlinable
-    public func listLayers(_ input: ListLayersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLayersResponse {
+    public func listLayers(_ input: ListLayersRequest, logger: Logger = .current) async throws -> ListLayersResponse {
         try await self.client.execute(
             operation: "ListLayers", 
             path: "/2018-10-31/layers", 
@@ -2356,7 +2356,7 @@ public struct Lambda: AWSService {
         compatibleRuntime: Runtime? = nil,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLayersResponse {
         let input = ListLayersRequest(
             compatibleArchitecture: compatibleArchitecture, 
@@ -2370,7 +2370,7 @@ public struct Lambda: AWSService {
     /// Retrieves a list of provisioned concurrency configurations for a function.
     @Sendable
     @inlinable
-    public func listProvisionedConcurrencyConfigs(_ input: ListProvisionedConcurrencyConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProvisionedConcurrencyConfigsResponse {
+    public func listProvisionedConcurrencyConfigs(_ input: ListProvisionedConcurrencyConfigsRequest, logger: Logger = .current) async throws -> ListProvisionedConcurrencyConfigsResponse {
         try await self.client.execute(
             operation: "ListProvisionedConcurrencyConfigs", 
             path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency?List=ALL", 
@@ -2392,7 +2392,7 @@ public struct Lambda: AWSService {
         functionName: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProvisionedConcurrencyConfigsResponse {
         let input = ListProvisionedConcurrencyConfigsRequest(
             functionName: functionName, 
@@ -2405,7 +2405,7 @@ public struct Lambda: AWSService {
     /// Returns a function, event source mapping, or code signing configuration's tags. You can also view function tags with GetFunction.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/2017-03-31/tags/{Resource}", 
@@ -2423,7 +2423,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func listTags(
         resource: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             resource: resource
@@ -2434,7 +2434,7 @@ public struct Lambda: AWSService {
     /// Returns a list of versions, with the version-specific configuration of each. Lambda returns up to 50 versions per call.
     @Sendable
     @inlinable
-    public func listVersionsByFunction(_ input: ListVersionsByFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVersionsByFunctionResponse {
+    public func listVersionsByFunction(_ input: ListVersionsByFunctionRequest, logger: Logger = .current) async throws -> ListVersionsByFunctionResponse {
         try await self.client.execute(
             operation: "ListVersionsByFunction", 
             path: "/2015-03-31/functions/{FunctionName}/versions", 
@@ -2456,7 +2456,7 @@ public struct Lambda: AWSService {
         functionName: String,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVersionsByFunctionResponse {
         let input = ListVersionsByFunctionRequest(
             functionName: functionName, 
@@ -2469,7 +2469,7 @@ public struct Lambda: AWSService {
     /// Creates an Lambda layer from a ZIP archive. Each time you call PublishLayerVersion with the same layer name, a new version is created. Add layers to your function with CreateFunction or UpdateFunctionConfiguration.
     @Sendable
     @inlinable
-    public func publishLayerVersion(_ input: PublishLayerVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PublishLayerVersionResponse {
+    public func publishLayerVersion(_ input: PublishLayerVersionRequest, logger: Logger = .current) async throws -> PublishLayerVersionResponse {
         try await self.client.execute(
             operation: "PublishLayerVersion", 
             path: "/2018-10-31/layers/{LayerName}/versions", 
@@ -2497,7 +2497,7 @@ public struct Lambda: AWSService {
         description: String? = nil,
         layerName: String,
         licenseInfo: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PublishLayerVersionResponse {
         let input = PublishLayerVersionRequest(
             compatibleArchitectures: compatibleArchitectures, 
@@ -2513,7 +2513,7 @@ public struct Lambda: AWSService {
     /// Creates a version from the current code and configuration of a function. Use versions to create a snapshot of your function code and configuration that doesn't change. Lambda doesn't publish a version if the function's configuration and code haven't changed since the last version. Use UpdateFunctionCode or UpdateFunctionConfiguration to update the function before publishing a version. Clients can invoke versions directly or with an alias. To create an alias, use CreateAlias.
     @Sendable
     @inlinable
-    public func publishVersion(_ input: PublishVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FunctionConfiguration {
+    public func publishVersion(_ input: PublishVersionRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
         try await self.client.execute(
             operation: "PublishVersion", 
             path: "/2015-03-31/functions/{FunctionName}/versions", 
@@ -2539,7 +2539,7 @@ public struct Lambda: AWSService {
         functionName: String,
         publishTo: FunctionVersionLatestPublished? = nil,
         revisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FunctionConfiguration {
         let input = PublishVersionRequest(
             codeSha256: codeSha256, 
@@ -2554,7 +2554,7 @@ public struct Lambda: AWSService {
     /// Update the code signing configuration for the function. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function.
     @Sendable
     @inlinable
-    public func putFunctionCodeSigningConfig(_ input: PutFunctionCodeSigningConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFunctionCodeSigningConfigResponse {
+    public func putFunctionCodeSigningConfig(_ input: PutFunctionCodeSigningConfigRequest, logger: Logger = .current) async throws -> PutFunctionCodeSigningConfigResponse {
         try await self.client.execute(
             operation: "PutFunctionCodeSigningConfig", 
             path: "/2020-06-30/functions/{FunctionName}/code-signing-config", 
@@ -2574,7 +2574,7 @@ public struct Lambda: AWSService {
     public func putFunctionCodeSigningConfig(
         codeSigningConfigArn: String,
         functionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFunctionCodeSigningConfigResponse {
         let input = PutFunctionCodeSigningConfigRequest(
             codeSigningConfigArn: codeSigningConfigArn, 
@@ -2586,7 +2586,7 @@ public struct Lambda: AWSService {
     /// Sets the maximum number of simultaneous executions for a function, and reserves capacity for that concurrency level. Concurrency settings apply to the function as a whole, including all published versions and the unpublished version. Reserving concurrency both ensures that your function has capacity to process the specified number of events simultaneously, and prevents it from scaling beyond that level. Use GetFunction to see the current setting for a function. Use GetAccountSettings to see your Regional concurrency limit. You can reserve concurrency for as many functions as you like, as long as you leave at least 100 simultaneous executions unreserved for functions that aren't configured with a per-function limit. For more information, see Lambda function scaling.
     @Sendable
     @inlinable
-    public func putFunctionConcurrency(_ input: PutFunctionConcurrencyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Concurrency {
+    public func putFunctionConcurrency(_ input: PutFunctionConcurrencyRequest, logger: Logger = .current) async throws -> Concurrency {
         try await self.client.execute(
             operation: "PutFunctionConcurrency", 
             path: "/2017-10-31/functions/{FunctionName}/concurrency", 
@@ -2606,7 +2606,7 @@ public struct Lambda: AWSService {
     public func putFunctionConcurrency(
         functionName: String,
         reservedConcurrentExecutions: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> Concurrency {
         let input = PutFunctionConcurrencyRequest(
             functionName: functionName, 
@@ -2618,7 +2618,7 @@ public struct Lambda: AWSService {
     /// Configures options for asynchronous invocation on a function, version, or alias. If a configuration already exists for a function, version, or alias, this operation overwrites it. If you exclude any settings, they are removed. To set one option without affecting existing settings for other options, use UpdateFunctionEventInvokeConfig. By default, Lambda retries an asynchronous invocation twice if the function returns an error. It retains events in a queue for up to six hours. When an event fails all processing attempts or stays in the asynchronous invocation queue for too long, Lambda discards it. To retain discarded events, configure a dead-letter queue with UpdateFunctionConfiguration. To send an invocation record to a queue, topic, S3 bucket, function, or event bus, specify a destination. You can configure separate destinations for successful invocations (on-success) and events that fail all processing attempts (on-failure). You can configure destinations in addition to or instead of a dead-letter queue.  S3 buckets are supported only for on-failure destinations. To retain records of successful invocations, use another destination type.
     @Sendable
     @inlinable
-    public func putFunctionEventInvokeConfig(_ input: PutFunctionEventInvokeConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FunctionEventInvokeConfig {
+    public func putFunctionEventInvokeConfig(_ input: PutFunctionEventInvokeConfigRequest, logger: Logger = .current) async throws -> FunctionEventInvokeConfig {
         try await self.client.execute(
             operation: "PutFunctionEventInvokeConfig", 
             path: "/2019-09-25/functions/{FunctionName}/event-invoke-config", 
@@ -2644,7 +2644,7 @@ public struct Lambda: AWSService {
         maximumEventAgeInSeconds: Int? = nil,
         maximumRetryAttempts: Int? = nil,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FunctionEventInvokeConfig {
         let input = PutFunctionEventInvokeConfigRequest(
             destinationConfig: destinationConfig, 
@@ -2659,7 +2659,7 @@ public struct Lambda: AWSService {
     /// Sets your function's recursive loop detection configuration. When you configure a Lambda function to output to the same service or resource that invokes the function, it's possible to create an infinite recursive loop. For example, a Lambda function might write a message to an Amazon Simple Queue Service (Amazon SQS) queue, which then invokes the same function. This invocation causes the function to write another message to the queue, which in turn invokes the function again. Lambda can detect certain types of recursive loops shortly after they occur. When Lambda detects a recursive loop and your function's recursive loop detection configuration is set to Terminate, it stops your function being invoked and notifies you.
     @Sendable
     @inlinable
-    public func putFunctionRecursionConfig(_ input: PutFunctionRecursionConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFunctionRecursionConfigResponse {
+    public func putFunctionRecursionConfig(_ input: PutFunctionRecursionConfigRequest, logger: Logger = .current) async throws -> PutFunctionRecursionConfigResponse {
         try await self.client.execute(
             operation: "PutFunctionRecursionConfig", 
             path: "/2024-08-31/functions/{FunctionName}/recursion-config", 
@@ -2679,7 +2679,7 @@ public struct Lambda: AWSService {
     public func putFunctionRecursionConfig(
         functionName: String,
         recursiveLoop: RecursiveLoop,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFunctionRecursionConfigResponse {
         let input = PutFunctionRecursionConfigRequest(
             functionName: functionName, 
@@ -2691,7 +2691,7 @@ public struct Lambda: AWSService {
     /// Sets the scaling configuration for a Lambda Managed Instances function. The scaling configuration defines the minimum and maximum number of execution environments that can be provisioned for the function, allowing you to control scaling behavior and resource allocation.
     @Sendable
     @inlinable
-    public func putFunctionScalingConfig(_ input: PutFunctionScalingConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFunctionScalingConfigResponse {
+    public func putFunctionScalingConfig(_ input: PutFunctionScalingConfigRequest, logger: Logger = .current) async throws -> PutFunctionScalingConfigResponse {
         try await self.client.execute(
             operation: "PutFunctionScalingConfig", 
             path: "/2025-11-30/functions/{FunctionName}/function-scaling-config", 
@@ -2713,7 +2713,7 @@ public struct Lambda: AWSService {
         functionName: String,
         functionScalingConfig: FunctionScalingConfig? = nil,
         qualifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFunctionScalingConfigResponse {
         let input = PutFunctionScalingConfigRequest(
             functionName: functionName, 
@@ -2726,7 +2726,7 @@ public struct Lambda: AWSService {
     /// Adds a provisioned concurrency configuration to a function's alias or version.
     @Sendable
     @inlinable
-    public func putProvisionedConcurrencyConfig(_ input: PutProvisionedConcurrencyConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutProvisionedConcurrencyConfigResponse {
+    public func putProvisionedConcurrencyConfig(_ input: PutProvisionedConcurrencyConfigRequest, logger: Logger = .current) async throws -> PutProvisionedConcurrencyConfigResponse {
         try await self.client.execute(
             operation: "PutProvisionedConcurrencyConfig", 
             path: "/2019-09-30/functions/{FunctionName}/provisioned-concurrency", 
@@ -2748,7 +2748,7 @@ public struct Lambda: AWSService {
         functionName: String,
         provisionedConcurrentExecutions: Int,
         qualifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutProvisionedConcurrencyConfigResponse {
         let input = PutProvisionedConcurrencyConfigRequest(
             functionName: functionName, 
@@ -2761,7 +2761,7 @@ public struct Lambda: AWSService {
     /// Adds a resource-based policy to a Lambda resource. Resource-based policies grant access to other Amazon Web Services accounts, organizations, or services. Resource-based policies apply to a single Lambda resource (for example, a function, function version, or function alias).  This operation replaces any existing policy on the Lambda resource. If you previously added permissions using the AddPermission operation, the new policy overwrites those permissions.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/2026-07-09/resource-policy/{ResourceArn}", 
@@ -2783,7 +2783,7 @@ public struct Lambda: AWSService {
         policy: String,
         resourceArn: String,
         revisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -2796,7 +2796,7 @@ public struct Lambda: AWSService {
     /// Sets the runtime management configuration for a function's version. For more information, see Runtime updates.
     @Sendable
     @inlinable
-    public func putRuntimeManagementConfig(_ input: PutRuntimeManagementConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRuntimeManagementConfigResponse {
+    public func putRuntimeManagementConfig(_ input: PutRuntimeManagementConfigRequest, logger: Logger = .current) async throws -> PutRuntimeManagementConfigResponse {
         try await self.client.execute(
             operation: "PutRuntimeManagementConfig", 
             path: "/2021-07-20/functions/{FunctionName}/runtime-management-config", 
@@ -2820,7 +2820,7 @@ public struct Lambda: AWSService {
         qualifier: String? = nil,
         runtimeVersionArn: String? = nil,
         updateRuntimeOn: UpdateRuntimeOn,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutRuntimeManagementConfigResponse {
         let input = PutRuntimeManagementConfigRequest(
             functionName: functionName, 
@@ -2834,7 +2834,7 @@ public struct Lambda: AWSService {
     /// Removes a statement from the permissions policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission.
     @Sendable
     @inlinable
-    public func removeLayerVersionPermission(_ input: RemoveLayerVersionPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removeLayerVersionPermission(_ input: RemoveLayerVersionPermissionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemoveLayerVersionPermission", 
             path: "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy/{StatementId}", 
@@ -2858,7 +2858,7 @@ public struct Lambda: AWSService {
         revisionId: String? = nil,
         statementId: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemoveLayerVersionPermissionRequest(
             layerName: layerName, 
@@ -2872,7 +2872,7 @@ public struct Lambda: AWSService {
     /// Revokes function-use permission from an Amazon Web Services service or another Amazon Web Services account. You can get the ID of the statement from the output of GetPolicy.
     @Sendable
     @inlinable
-    public func removePermission(_ input: RemovePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func removePermission(_ input: RemovePermissionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RemovePermission", 
             path: "/2015-03-31/functions/{FunctionName}/policy/{StatementId}", 
@@ -2896,7 +2896,7 @@ public struct Lambda: AWSService {
         qualifier: String? = nil,
         revisionId: String? = nil,
         statementId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RemovePermissionRequest(
             functionName: functionName, 
@@ -2910,7 +2910,7 @@ public struct Lambda: AWSService {
     /// Sends a failure response for a callback operation in a durable execution. Use this API when an external system cannot complete a callback operation successfully.
     @Sendable
     @inlinable
-    public func sendDurableExecutionCallbackFailure(_ input: SendDurableExecutionCallbackFailureRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendDurableExecutionCallbackFailureResponse {
+    public func sendDurableExecutionCallbackFailure(_ input: SendDurableExecutionCallbackFailureRequest, logger: Logger = .current) async throws -> SendDurableExecutionCallbackFailureResponse {
         try await self.client.execute(
             operation: "SendDurableExecutionCallbackFailure", 
             path: "/2025-12-01/durable-execution-callbacks/{CallbackId}/fail", 
@@ -2930,7 +2930,7 @@ public struct Lambda: AWSService {
     public func sendDurableExecutionCallbackFailure(
         callbackId: String,
         error: ErrorObject? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendDurableExecutionCallbackFailureResponse {
         let input = SendDurableExecutionCallbackFailureRequest(
             callbackId: callbackId, 
@@ -2942,7 +2942,7 @@ public struct Lambda: AWSService {
     /// Sends a heartbeat signal for a long-running callback operation to prevent timeout. Use this API to extend the callback timeout period while the external operation is still in progress.
     @Sendable
     @inlinable
-    public func sendDurableExecutionCallbackHeartbeat(_ input: SendDurableExecutionCallbackHeartbeatRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendDurableExecutionCallbackHeartbeatResponse {
+    public func sendDurableExecutionCallbackHeartbeat(_ input: SendDurableExecutionCallbackHeartbeatRequest, logger: Logger = .current) async throws -> SendDurableExecutionCallbackHeartbeatResponse {
         try await self.client.execute(
             operation: "SendDurableExecutionCallbackHeartbeat", 
             path: "/2025-12-01/durable-execution-callbacks/{CallbackId}/heartbeat", 
@@ -2960,7 +2960,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func sendDurableExecutionCallbackHeartbeat(
         callbackId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendDurableExecutionCallbackHeartbeatResponse {
         let input = SendDurableExecutionCallbackHeartbeatRequest(
             callbackId: callbackId
@@ -2971,7 +2971,7 @@ public struct Lambda: AWSService {
     /// Sends a successful completion response for a callback operation in a durable execution. Use this API when an external system has successfully completed a callback operation.
     @Sendable
     @inlinable
-    public func sendDurableExecutionCallbackSuccess(_ input: SendDurableExecutionCallbackSuccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendDurableExecutionCallbackSuccessResponse {
+    public func sendDurableExecutionCallbackSuccess(_ input: SendDurableExecutionCallbackSuccessRequest, logger: Logger = .current) async throws -> SendDurableExecutionCallbackSuccessResponse {
         try await self.client.execute(
             operation: "SendDurableExecutionCallbackSuccess", 
             path: "/2025-12-01/durable-execution-callbacks/{CallbackId}/succeed", 
@@ -2991,7 +2991,7 @@ public struct Lambda: AWSService {
     public func sendDurableExecutionCallbackSuccess(
         callbackId: String,
         result: AWSHTTPBody? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendDurableExecutionCallbackSuccessResponse {
         let input = SendDurableExecutionCallbackSuccessRequest(
             callbackId: callbackId, 
@@ -3003,7 +3003,7 @@ public struct Lambda: AWSService {
     /// Stops a running durable execution. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated.
     @Sendable
     @inlinable
-    public func stopDurableExecution(_ input: StopDurableExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDurableExecutionResponse {
+    public func stopDurableExecution(_ input: StopDurableExecutionRequest, logger: Logger = .current) async throws -> StopDurableExecutionResponse {
         try await self.client.execute(
             operation: "StopDurableExecution", 
             path: "/2025-12-01/durable-executions/{DurableExecutionArn}/stop", 
@@ -3023,7 +3023,7 @@ public struct Lambda: AWSService {
     public func stopDurableExecution(
         durableExecutionArn: String,
         error: ErrorObject? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDurableExecutionResponse {
         let input = StopDurableExecutionRequest(
             durableExecutionArn: durableExecutionArn, 
@@ -3035,7 +3035,7 @@ public struct Lambda: AWSService {
     /// Adds tags to a function, event source mapping, or code signing configuration.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/2017-03-31/tags/{Resource}", 
@@ -3055,7 +3055,7 @@ public struct Lambda: AWSService {
     public func tagResource(
         resource: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resource: resource, 
@@ -3067,7 +3067,7 @@ public struct Lambda: AWSService {
     /// Removes tags from a function, event source mapping, or code signing configuration.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/2017-03-31/tags/{Resource}", 
@@ -3087,7 +3087,7 @@ public struct Lambda: AWSService {
     public func untagResource(
         resource: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resource: resource, 
@@ -3099,7 +3099,7 @@ public struct Lambda: AWSService {
     /// Updates the configuration of a Lambda function alias.
     @Sendable
     @inlinable
-    public func updateAlias(_ input: UpdateAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AliasConfiguration {
+    public func updateAlias(_ input: UpdateAliasRequest, logger: Logger = .current) async throws -> AliasConfiguration {
         try await self.client.execute(
             operation: "UpdateAlias", 
             path: "/2015-03-31/functions/{FunctionName}/aliases/{Name}", 
@@ -3127,7 +3127,7 @@ public struct Lambda: AWSService {
         name: String,
         revisionId: String? = nil,
         routingConfig: AliasRoutingConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AliasConfiguration {
         let input = UpdateAliasRequest(
             description: description, 
@@ -3143,7 +3143,7 @@ public struct Lambda: AWSService {
     /// Updates the configuration of an existing capacity provider.
     @Sendable
     @inlinable
-    public func updateCapacityProvider(_ input: UpdateCapacityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCapacityProviderResponse {
+    public func updateCapacityProvider(_ input: UpdateCapacityProviderRequest, logger: Logger = .current) async throws -> UpdateCapacityProviderResponse {
         try await self.client.execute(
             operation: "UpdateCapacityProvider", 
             path: "/2025-11-30/capacity-providers/{CapacityProviderName}", 
@@ -3167,7 +3167,7 @@ public struct Lambda: AWSService {
         capacityProviderScalingConfig: CapacityProviderScalingConfig? = nil,
         propagateTags: PropagateTags? = nil,
         telemetryConfig: CapacityProviderTelemetryConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCapacityProviderResponse {
         let input = UpdateCapacityProviderRequest(
             capacityProviderName: capacityProviderName, 
@@ -3181,7 +3181,7 @@ public struct Lambda: AWSService {
     /// Update the code signing configuration. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function.
     @Sendable
     @inlinable
-    public func updateCodeSigningConfig(_ input: UpdateCodeSigningConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCodeSigningConfigResponse {
+    public func updateCodeSigningConfig(_ input: UpdateCodeSigningConfigRequest, logger: Logger = .current) async throws -> UpdateCodeSigningConfigResponse {
         try await self.client.execute(
             operation: "UpdateCodeSigningConfig", 
             path: "/2020-04-22/code-signing-configs/{CodeSigningConfigArn}", 
@@ -3205,7 +3205,7 @@ public struct Lambda: AWSService {
         codeSigningConfigArn: String,
         codeSigningPolicies: CodeSigningPolicies? = nil,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCodeSigningConfigResponse {
         let input = UpdateCodeSigningConfigRequest(
             allowedPublishers: allowedPublishers, 
@@ -3219,7 +3219,7 @@ public struct Lambda: AWSService {
     /// Updates an event source mapping. You can change the function that Lambda invokes, or pause invocation and resume later from the same location. For details about how to configure different event sources, see the following topics.      Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB    The following error handling options are available for stream sources (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):    BisectBatchOnFunctionError – If the function returns an error, split the batch in two and retry.    MaximumRecordAgeInSeconds – Discard records older than the specified age. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires    MaximumRetryAttempts – Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.    OnFailure – Send discarded records to an Amazon SQS queue, Amazon SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see Adding a destination.   The following option is available only for DynamoDB and Kinesis event sources:    ParallelizationFactor – Process multiple batches from each shard concurrently.   For information about which configuration parameters apply to each event source, see the following topics.     Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB
     @Sendable
     @inlinable
-    public func updateEventSourceMapping(_ input: UpdateEventSourceMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EventSourceMappingConfiguration {
+    public func updateEventSourceMapping(_ input: UpdateEventSourceMappingRequest, logger: Logger = .current) async throws -> EventSourceMappingConfiguration {
         try await self.client.execute(
             operation: "UpdateEventSourceMapping", 
             path: "/2015-03-31/event-source-mappings/{UUID}", 
@@ -3279,7 +3279,7 @@ public struct Lambda: AWSService {
         sourceAccessConfigurations: [SourceAccessConfiguration]? = nil,
         tumblingWindowInSeconds: Int? = nil,
         uuid: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventSourceMappingConfiguration {
         let input = UpdateEventSourceMappingRequest(
             amazonManagedKafkaEventSourceConfig: amazonManagedKafkaEventSourceConfig, 
@@ -3311,7 +3311,7 @@ public struct Lambda: AWSService {
     /// Updates a Lambda function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. If the function's package type is Image, then you must specify the code package in ImageUri as the URI of a container image in the Amazon ECR registry. If the function's package type is Zip, then you must specify the deployment package as a .zip file archive. Enter the Amazon S3 bucket and key of the code .zip file location. You can also provide the function code inline using the ZipFile field. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). The function's code is locked when you publish a version. You can't modify the code of a published version, only the unpublished version.  For a function defined as a container image, Lambda resolves the image tag to an image digest. In Amazon ECR, if you update the image tag to a new image, Lambda does not automatically update the function.
     @Sendable
     @inlinable
-    public func updateFunctionCode(_ input: UpdateFunctionCodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FunctionConfiguration {
+    public func updateFunctionCode(_ input: UpdateFunctionCodeRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
         try await self.client.execute(
             operation: "UpdateFunctionCode", 
             path: "/2015-03-31/functions/{FunctionName}/code", 
@@ -3353,7 +3353,7 @@ public struct Lambda: AWSService {
         s3ObjectVersion: String? = nil,
         sourceKMSKeyArn: String? = nil,
         zipFile: AWSBase64Data? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FunctionConfiguration {
         let input = UpdateFunctionCodeRequest(
             architectures: architectures, 
@@ -3376,7 +3376,7 @@ public struct Lambda: AWSService {
     /// Modify the version-specific settings of a Lambda function. When you update a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute. During this time, you can't modify the function, but you can still invoke it. The LastUpdateStatus, LastUpdateStatusReason, and LastUpdateStatusReasonCode fields in the response from GetFunctionConfiguration indicate when the update is complete and the function is processing events with the new configuration. For more information, see Lambda function states. These settings can vary between versions of a function and are locked when you publish a version. You can't modify the configuration of a published version, only the unpublished version. To configure function concurrency, use PutFunctionConcurrency. To grant invoke permissions to an Amazon Web Services account or Amazon Web Services service, use AddPermission.
     @Sendable
     @inlinable
-    public func updateFunctionConfiguration(_ input: UpdateFunctionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FunctionConfiguration {
+    public func updateFunctionConfiguration(_ input: UpdateFunctionConfigurationRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
         try await self.client.execute(
             operation: "UpdateFunctionConfiguration", 
             path: "/2015-03-31/functions/{FunctionName}/configuration", 
@@ -3434,7 +3434,7 @@ public struct Lambda: AWSService {
         timeout: Int? = nil,
         tracingConfig: TracingConfig? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FunctionConfiguration {
         let input = UpdateFunctionConfigurationRequest(
             capacityProviderConfig: capacityProviderConfig, 
@@ -3465,7 +3465,7 @@ public struct Lambda: AWSService {
     /// Updates the configuration for asynchronous invocation for a function, version, or alias. To configure options for asynchronous invocation, use PutFunctionEventInvokeConfig.
     @Sendable
     @inlinable
-    public func updateFunctionEventInvokeConfig(_ input: UpdateFunctionEventInvokeConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FunctionEventInvokeConfig {
+    public func updateFunctionEventInvokeConfig(_ input: UpdateFunctionEventInvokeConfigRequest, logger: Logger = .current) async throws -> FunctionEventInvokeConfig {
         try await self.client.execute(
             operation: "UpdateFunctionEventInvokeConfig", 
             path: "/2019-09-25/functions/{FunctionName}/event-invoke-config", 
@@ -3491,7 +3491,7 @@ public struct Lambda: AWSService {
         maximumEventAgeInSeconds: Int? = nil,
         maximumRetryAttempts: Int? = nil,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FunctionEventInvokeConfig {
         let input = UpdateFunctionEventInvokeConfigRequest(
             destinationConfig: destinationConfig, 
@@ -3506,7 +3506,7 @@ public struct Lambda: AWSService {
     /// Updates the configuration for a Lambda function URL.
     @Sendable
     @inlinable
-    public func updateFunctionUrlConfig(_ input: UpdateFunctionUrlConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFunctionUrlConfigResponse {
+    public func updateFunctionUrlConfig(_ input: UpdateFunctionUrlConfigRequest, logger: Logger = .current) async throws -> UpdateFunctionUrlConfigResponse {
         try await self.client.execute(
             operation: "UpdateFunctionUrlConfig", 
             path: "/2021-10-31/functions/{FunctionName}/url", 
@@ -3532,7 +3532,7 @@ public struct Lambda: AWSService {
         functionName: String,
         invokeMode: InvokeMode? = nil,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFunctionUrlConfigResponse {
         let input = UpdateFunctionUrlConfigRequest(
             authType: authType, 
@@ -3566,7 +3566,7 @@ extension Lambda {
     @inlinable
     public func getDurableExecutionHistoryPaginator(
         _ input: GetDurableExecutionHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDurableExecutionHistoryRequest, GetDurableExecutionHistoryResponse> {
         return .init(
             input: input,
@@ -3590,7 +3590,7 @@ extension Lambda {
         includeExecutionData: Bool? = nil,
         maxItems: Int? = nil,
         reverseOrder: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDurableExecutionHistoryRequest, GetDurableExecutionHistoryResponse> {
         let input = GetDurableExecutionHistoryRequest(
             durableExecutionArn: durableExecutionArn, 
@@ -3609,7 +3609,7 @@ extension Lambda {
     @inlinable
     public func getDurableExecutionStatePaginator(
         _ input: GetDurableExecutionStateRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDurableExecutionStateRequest, GetDurableExecutionStateResponse> {
         return .init(
             input: input,
@@ -3631,7 +3631,7 @@ extension Lambda {
         checkpointToken: String,
         durableExecutionArn: String,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDurableExecutionStateRequest, GetDurableExecutionStateResponse> {
         let input = GetDurableExecutionStateRequest(
             checkpointToken: checkpointToken, 
@@ -3649,7 +3649,7 @@ extension Lambda {
     @inlinable
     public func listCapacityProvidersPaginator(
         _ input: ListCapacityProvidersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCapacityProvidersRequest, ListCapacityProvidersResponse> {
         return .init(
             input: input,
@@ -3669,7 +3669,7 @@ extension Lambda {
     public func listCapacityProvidersPaginator(
         maxItems: Int? = nil,
         state: CapacityProviderState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCapacityProvidersRequest, ListCapacityProvidersResponse> {
         let input = ListCapacityProvidersRequest(
             maxItems: maxItems, 
@@ -3686,7 +3686,7 @@ extension Lambda {
     @inlinable
     public func listDurableExecutionsByFunctionPaginator(
         _ input: ListDurableExecutionsByFunctionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDurableExecutionsByFunctionRequest, ListDurableExecutionsByFunctionResponse> {
         return .init(
             input: input,
@@ -3718,7 +3718,7 @@ extension Lambda {
         startedAfter: Date? = nil,
         startedBefore: Date? = nil,
         statuses: [ExecutionStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDurableExecutionsByFunctionRequest, ListDurableExecutionsByFunctionResponse> {
         let input = ListDurableExecutionsByFunctionRequest(
             durableExecutionName: durableExecutionName, 
@@ -3741,7 +3741,7 @@ extension Lambda {
     @inlinable
     public func listFunctionVersionsByCapacityProviderPaginator(
         _ input: ListFunctionVersionsByCapacityProviderRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFunctionVersionsByCapacityProviderRequest, ListFunctionVersionsByCapacityProviderResponse> {
         return .init(
             input: input,
@@ -3761,7 +3761,7 @@ extension Lambda {
     public func listFunctionVersionsByCapacityProviderPaginator(
         capacityProviderName: String,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFunctionVersionsByCapacityProviderRequest, ListFunctionVersionsByCapacityProviderResponse> {
         let input = ListFunctionVersionsByCapacityProviderRequest(
             capacityProviderName: capacityProviderName, 
@@ -3778,7 +3778,7 @@ extension Lambda {
     @inlinable
     public func listVersionsByFunctionPaginator(
         _ input: ListVersionsByFunctionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVersionsByFunctionRequest, ListVersionsByFunctionResponse> {
         return .init(
             input: input,
@@ -3798,7 +3798,7 @@ extension Lambda {
     public func listVersionsByFunctionPaginator(
         functionName: String,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVersionsByFunctionRequest, ListVersionsByFunctionResponse> {
         let input = ListVersionsByFunctionRequest(
             functionName: functionName, 
@@ -3896,7 +3896,7 @@ extension Lambda {
     public func waitUntilFunctionActive(
         _ input: GetFunctionConfigurationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetFunctionConfigurationRequest, _>(
             acceptors: [
@@ -3920,7 +3920,7 @@ extension Lambda {
     public func waitUntilFunctionActive(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetFunctionConfigurationRequest(
             functionName: functionName, 
@@ -3938,7 +3938,7 @@ extension Lambda {
     public func waitUntilFunctionActiveV2(
         _ input: GetFunctionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetFunctionRequest, _>(
             acceptors: [
@@ -3962,7 +3962,7 @@ extension Lambda {
     public func waitUntilFunctionActiveV2(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetFunctionRequest(
             functionName: functionName, 
@@ -3980,7 +3980,7 @@ extension Lambda {
     public func waitUntilFunctionExists(
         _ input: GetFunctionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetFunctionRequest, _>(
             acceptors: [
@@ -4003,7 +4003,7 @@ extension Lambda {
     public func waitUntilFunctionExists(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetFunctionRequest(
             functionName: functionName, 
@@ -4021,7 +4021,7 @@ extension Lambda {
     public func waitUntilFunctionUpdated(
         _ input: GetFunctionConfigurationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetFunctionConfigurationRequest, _>(
             acceptors: [
@@ -4045,7 +4045,7 @@ extension Lambda {
     public func waitUntilFunctionUpdated(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetFunctionConfigurationRequest(
             functionName: functionName, 
@@ -4063,7 +4063,7 @@ extension Lambda {
     public func waitUntilFunctionUpdatedV2(
         _ input: GetFunctionRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetFunctionRequest, _>(
             acceptors: [
@@ -4087,7 +4087,7 @@ extension Lambda {
     public func waitUntilFunctionUpdatedV2(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetFunctionRequest(
             functionName: functionName, 
@@ -4105,7 +4105,7 @@ extension Lambda {
     public func waitUntilPublishedVersionActive(
         _ input: GetFunctionConfigurationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetFunctionConfigurationRequest, _>(
             acceptors: [
@@ -4129,7 +4129,7 @@ extension Lambda {
     public func waitUntilPublishedVersionActive(
         functionName: String,
         qualifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetFunctionConfigurationRequest(
             functionName: functionName, 

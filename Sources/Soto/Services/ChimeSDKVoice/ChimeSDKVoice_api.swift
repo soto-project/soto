@@ -129,7 +129,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Associates phone numbers with the specified Amazon Chime SDK Voice Connector.
     @Sendable
     @inlinable
-    public func associatePhoneNumbersWithVoiceConnector(_ input: AssociatePhoneNumbersWithVoiceConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePhoneNumbersWithVoiceConnectorResponse {
+    public func associatePhoneNumbersWithVoiceConnector(_ input: AssociatePhoneNumbersWithVoiceConnectorRequest, logger: Logger = .current) async throws -> AssociatePhoneNumbersWithVoiceConnectorResponse {
         try await self.client.execute(
             operation: "AssociatePhoneNumbersWithVoiceConnector", 
             path: "/voice-connectors/{VoiceConnectorId}?operation=associate-phone-numbers", 
@@ -151,7 +151,7 @@ public struct ChimeSDKVoice: AWSService {
         e164PhoneNumbers: [String],
         forceAssociate: Bool? = nil,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePhoneNumbersWithVoiceConnectorResponse {
         let input = AssociatePhoneNumbersWithVoiceConnectorRequest(
             e164PhoneNumbers: e164PhoneNumbers, 
@@ -164,7 +164,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Associates phone numbers with the specified Amazon Chime SDK Voice Connector group.
     @Sendable
     @inlinable
-    public func associatePhoneNumbersWithVoiceConnectorGroup(_ input: AssociatePhoneNumbersWithVoiceConnectorGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePhoneNumbersWithVoiceConnectorGroupResponse {
+    public func associatePhoneNumbersWithVoiceConnectorGroup(_ input: AssociatePhoneNumbersWithVoiceConnectorGroupRequest, logger: Logger = .current) async throws -> AssociatePhoneNumbersWithVoiceConnectorGroupResponse {
         try await self.client.execute(
             operation: "AssociatePhoneNumbersWithVoiceConnectorGroup", 
             path: "/voice-connector-groups/{VoiceConnectorGroupId}?operation=associate-phone-numbers", 
@@ -186,7 +186,7 @@ public struct ChimeSDKVoice: AWSService {
         e164PhoneNumbers: [String],
         forceAssociate: Bool? = nil,
         voiceConnectorGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociatePhoneNumbersWithVoiceConnectorGroupResponse {
         let input = AssociatePhoneNumbersWithVoiceConnectorGroupRequest(
             e164PhoneNumbers: e164PhoneNumbers, 
@@ -199,7 +199,7 @@ public struct ChimeSDKVoice: AWSService {
     ///  Moves phone numbers into the  Deletion queue. Phone numbers must be disassociated from any users or Amazon Chime SDK Voice Connectors before they can be deleted.   Phone numbers remain in the  Deletion queue for 7 days before they are deleted permanently.
     @Sendable
     @inlinable
-    public func batchDeletePhoneNumber(_ input: BatchDeletePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeletePhoneNumberResponse {
+    public func batchDeletePhoneNumber(_ input: BatchDeletePhoneNumberRequest, logger: Logger = .current) async throws -> BatchDeletePhoneNumberResponse {
         try await self.client.execute(
             operation: "BatchDeletePhoneNumber", 
             path: "/phone-numbers?operation=batch-delete", 
@@ -217,7 +217,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func batchDeletePhoneNumber(
         phoneNumberIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeletePhoneNumberResponse {
         let input = BatchDeletePhoneNumberRequest(
             phoneNumberIds: phoneNumberIds
@@ -228,7 +228,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates phone number product types, calling names, or phone number names. You can update one attribute at a time for each  UpdatePhoneNumberRequestItem. For example, you can update the product type, the calling name, or phone name.   You cannot have a duplicate phoneNumberId in a request.
     @Sendable
     @inlinable
-    public func batchUpdatePhoneNumber(_ input: BatchUpdatePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdatePhoneNumberResponse {
+    public func batchUpdatePhoneNumber(_ input: BatchUpdatePhoneNumberRequest, logger: Logger = .current) async throws -> BatchUpdatePhoneNumberResponse {
         try await self.client.execute(
             operation: "BatchUpdatePhoneNumber", 
             path: "/phone-numbers?operation=batch-update", 
@@ -246,7 +246,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func batchUpdatePhoneNumber(
         updatePhoneNumberRequestItems: [UpdatePhoneNumberRequestItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdatePhoneNumberResponse {
         let input = BatchUpdatePhoneNumberRequest(
             updatePhoneNumberRequestItems: updatePhoneNumberRequestItems
@@ -257,7 +257,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Creates an order for phone numbers to be provisioned. For numbers outside the U.S., you must use the Amazon Chime SDK SIP media application dial-in product type.
     @Sendable
     @inlinable
-    public func createPhoneNumberOrder(_ input: CreatePhoneNumberOrderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePhoneNumberOrderResponse {
+    public func createPhoneNumberOrder(_ input: CreatePhoneNumberOrderRequest, logger: Logger = .current) async throws -> CreatePhoneNumberOrderResponse {
         try await self.client.execute(
             operation: "CreatePhoneNumberOrder", 
             path: "/phone-number-orders", 
@@ -279,7 +279,7 @@ public struct ChimeSDKVoice: AWSService {
         e164PhoneNumbers: [String],
         name: String? = nil,
         productType: PhoneNumberProductType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePhoneNumberOrderResponse {
         let input = CreatePhoneNumberOrderRequest(
             e164PhoneNumbers: e164PhoneNumbers, 
@@ -293,7 +293,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "End of support notice: On April 7, 2026, AWS ended support for Amazon Chime SDK proxy sessions. For more information, refer to https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_voice-chime_CreateProxySession.html")
     @Sendable
     @inlinable
-    public func createProxySession(_ input: CreateProxySessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProxySessionResponse {
+    public func createProxySession(_ input: CreateProxySessionRequest, logger: Logger = .current) async throws -> CreateProxySessionResponse {
         try await self.client.execute(
             operation: "CreateProxySession", 
             path: "/voice-connectors/{VoiceConnectorId}/proxy-sessions", 
@@ -326,7 +326,7 @@ public struct ChimeSDKVoice: AWSService {
         numberSelectionBehavior: NumberSelectionBehavior? = nil,
         participantPhoneNumbers: [String],
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProxySessionResponse {
         let input = CreateProxySessionRequest(
             capabilities: capabilities, 
@@ -344,7 +344,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Creates a SIP media application. For more information about SIP media applications, see Managing SIP media applications  and rules in the Amazon Chime SDK Administrator Guide.
     @Sendable
     @inlinable
-    public func createSipMediaApplication(_ input: CreateSipMediaApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSipMediaApplicationResponse {
+    public func createSipMediaApplication(_ input: CreateSipMediaApplicationRequest, logger: Logger = .current) async throws -> CreateSipMediaApplicationResponse {
         try await self.client.execute(
             operation: "CreateSipMediaApplication", 
             path: "/sip-media-applications", 
@@ -368,7 +368,7 @@ public struct ChimeSDKVoice: AWSService {
         endpoints: [SipMediaApplicationEndpoint],
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSipMediaApplicationResponse {
         let input = CreateSipMediaApplicationRequest(
             awsRegion: awsRegion, 
@@ -382,7 +382,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Creates an outbound call to a phone number from the phone number specified  in the request, and it invokes the endpoint of the specified  sipMediaApplicationId.
     @Sendable
     @inlinable
-    public func createSipMediaApplicationCall(_ input: CreateSipMediaApplicationCallRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSipMediaApplicationCallResponse {
+    public func createSipMediaApplicationCall(_ input: CreateSipMediaApplicationCallRequest, logger: Logger = .current) async throws -> CreateSipMediaApplicationCallResponse {
         try await self.client.execute(
             operation: "CreateSipMediaApplicationCall", 
             path: "/sip-media-applications/{SipMediaApplicationId}/calls", 
@@ -408,7 +408,7 @@ public struct ChimeSDKVoice: AWSService {
         sipHeaders: [String: String]? = nil,
         sipMediaApplicationId: String,
         toPhoneNumber: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSipMediaApplicationCallResponse {
         let input = CreateSipMediaApplicationCallRequest(
             argumentsMap: argumentsMap, 
@@ -423,7 +423,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Creates a SIP rule, which can be used to run a SIP media application as a target for a specific trigger type. For more information about SIP rules, see Managing SIP media applications  and rules in the Amazon Chime SDK Administrator Guide.
     @Sendable
     @inlinable
-    public func createSipRule(_ input: CreateSipRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSipRuleResponse {
+    public func createSipRule(_ input: CreateSipRuleRequest, logger: Logger = .current) async throws -> CreateSipRuleResponse {
         try await self.client.execute(
             operation: "CreateSipRule", 
             path: "/sip-rules", 
@@ -449,7 +449,7 @@ public struct ChimeSDKVoice: AWSService {
         targetApplications: [SipRuleTargetApplication],
         triggerType: SipRuleTriggerType,
         triggerValue: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSipRuleResponse {
         let input = CreateSipRuleRequest(
             disabled: disabled, 
@@ -464,7 +464,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Creates an Amazon Chime SDK Voice Connector. For more information about  Voice Connectors, see Managing Amazon Chime SDK Voice Connector groups in the Amazon Chime SDK Administrator Guide.
     @Sendable
     @inlinable
-    public func createVoiceConnector(_ input: CreateVoiceConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVoiceConnectorResponse {
+    public func createVoiceConnector(_ input: CreateVoiceConnectorRequest, logger: Logger = .current) async throws -> CreateVoiceConnectorResponse {
         try await self.client.execute(
             operation: "CreateVoiceConnector", 
             path: "/voice-connectors", 
@@ -492,7 +492,7 @@ public struct ChimeSDKVoice: AWSService {
         networkType: NetworkType? = nil,
         requireEncryption: Bool,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVoiceConnectorResponse {
         let input = CreateVoiceConnectorRequest(
             awsRegion: awsRegion, 
@@ -508,7 +508,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Creates an Amazon Chime SDK Voice Connector group under the administrator's  AWS account. You can associate Amazon Chime SDK Voice Connectors with the  Voice Connector group by including VoiceConnectorItems in the  request.  You can include Voice Connectors from different AWS Regions in your group.  This creates a fault tolerant mechanism for fallback in case of availability events.
     @Sendable
     @inlinable
-    public func createVoiceConnectorGroup(_ input: CreateVoiceConnectorGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVoiceConnectorGroupResponse {
+    public func createVoiceConnectorGroup(_ input: CreateVoiceConnectorGroupRequest, logger: Logger = .current) async throws -> CreateVoiceConnectorGroupResponse {
         try await self.client.execute(
             operation: "CreateVoiceConnectorGroup", 
             path: "/voice-connector-groups", 
@@ -530,7 +530,7 @@ public struct ChimeSDKVoice: AWSService {
         callDistributionType: CallDistributionType? = nil,
         name: String,
         voiceConnectorItems: [VoiceConnectorItem]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVoiceConnectorGroupResponse {
         let input = CreateVoiceConnectorGroupRequest(
             callDistributionType: callDistributionType, 
@@ -543,7 +543,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Creates a voice profile, which consists of an enrolled user and their latest voice print.  Before creating any voice profiles, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the   AWS service terms for the Amazon Chime SDK.  For more information about voice profiles and voice analytics, see Using Amazon Chime SDK Voice Analytics  in the Amazon Chime SDK Developer Guide.
     @Sendable
     @inlinable
-    public func createVoiceProfile(_ input: CreateVoiceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVoiceProfileResponse {
+    public func createVoiceProfile(_ input: CreateVoiceProfileRequest, logger: Logger = .current) async throws -> CreateVoiceProfileResponse {
         try await self.client.execute(
             operation: "CreateVoiceProfile", 
             path: "/voice-profiles", 
@@ -561,7 +561,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func createVoiceProfile(
         speakerSearchTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVoiceProfileResponse {
         let input = CreateVoiceProfileRequest(
             speakerSearchTaskId: speakerSearchTaskId
@@ -572,7 +572,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Creates a voice profile domain, a collection of voice profiles, their voice prints, and encrypted enrollment audio.  Before creating any voice profiles, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the   AWS service terms for the Amazon Chime SDK.  For more information about voice profile domains, see Using Amazon Chime SDK Voice Analytics  in the Amazon Chime SDK Developer Guide.
     @Sendable
     @inlinable
-    public func createVoiceProfileDomain(_ input: CreateVoiceProfileDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVoiceProfileDomainResponse {
+    public func createVoiceProfileDomain(_ input: CreateVoiceProfileDomainRequest, logger: Logger = .current) async throws -> CreateVoiceProfileDomainResponse {
         try await self.client.execute(
             operation: "CreateVoiceProfileDomain", 
             path: "/voice-profile-domains", 
@@ -598,7 +598,7 @@ public struct ChimeSDKVoice: AWSService {
         name: String,
         serverSideEncryptionConfiguration: ServerSideEncryptionConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVoiceProfileDomainResponse {
         let input = CreateVoiceProfileDomainRequest(
             clientRequestToken: clientRequestToken, 
@@ -613,7 +613,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Moves the specified phone number into the  Deletion queue. A phone number must  be disassociated from any users or Amazon Chime SDK Voice Connectors before it can be  deleted. Deleted phone numbers remain in the  Deletion queue queue for 7 days before  they are deleted permanently.
     @Sendable
     @inlinable
-    public func deletePhoneNumber(_ input: DeletePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePhoneNumber(_ input: DeletePhoneNumberRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePhoneNumber", 
             path: "/phone-numbers/{PhoneNumberId}", 
@@ -631,7 +631,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deletePhoneNumber(
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePhoneNumberRequest(
             phoneNumberId: phoneNumberId
@@ -643,7 +643,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "End of support notice: On April 7, 2026, AWS ended support for Amazon Chime SDK proxy sessions. For more information, refer to https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_voice-chime_DeleteProxySession.html")
     @Sendable
     @inlinable
-    public func deleteProxySession(_ input: DeleteProxySessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProxySession(_ input: DeleteProxySessionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProxySession", 
             path: "/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}", 
@@ -664,7 +664,7 @@ public struct ChimeSDKVoice: AWSService {
     public func deleteProxySession(
         proxySessionId: String,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProxySessionRequest(
             proxySessionId: proxySessionId, 
@@ -676,7 +676,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes a SIP media application.
     @Sendable
     @inlinable
-    public func deleteSipMediaApplication(_ input: DeleteSipMediaApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSipMediaApplication(_ input: DeleteSipMediaApplicationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSipMediaApplication", 
             path: "/sip-media-applications/{SipMediaApplicationId}", 
@@ -694,7 +694,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteSipMediaApplication(
         sipMediaApplicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSipMediaApplicationRequest(
             sipMediaApplicationId: sipMediaApplicationId
@@ -705,7 +705,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes a SIP rule.
     @Sendable
     @inlinable
-    public func deleteSipRule(_ input: DeleteSipRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSipRule(_ input: DeleteSipRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSipRule", 
             path: "/sip-rules/{SipRuleId}", 
@@ -723,7 +723,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteSipRule(
         sipRuleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSipRuleRequest(
             sipRuleId: sipRuleId
@@ -734,7 +734,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes an Amazon Chime SDK Voice Connector. Any phone numbers associated  with the Amazon Chime SDK Voice Connector must be disassociated from it before it  can be deleted.
     @Sendable
     @inlinable
-    public func deleteVoiceConnector(_ input: DeleteVoiceConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceConnector(_ input: DeleteVoiceConnectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceConnector", 
             path: "/voice-connectors/{VoiceConnectorId}", 
@@ -752,7 +752,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceConnector(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceConnectorRequest(
             voiceConnectorId: voiceConnectorId
@@ -763,7 +763,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes the emergency calling details from the specified Amazon Chime SDK Voice  Connector.
     @Sendable
     @inlinable
-    public func deleteVoiceConnectorEmergencyCallingConfiguration(_ input: DeleteVoiceConnectorEmergencyCallingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceConnectorEmergencyCallingConfiguration(_ input: DeleteVoiceConnectorEmergencyCallingConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceConnectorEmergencyCallingConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration", 
@@ -781,7 +781,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceConnectorEmergencyCallingConfiguration(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceConnectorEmergencyCallingConfigurationRequest(
             voiceConnectorId: voiceConnectorId
@@ -792,7 +792,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes the external systems configuration for a Voice Connector.
     @Sendable
     @inlinable
-    public func deleteVoiceConnectorExternalSystemsConfiguration(_ input: DeleteVoiceConnectorExternalSystemsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceConnectorExternalSystemsConfiguration(_ input: DeleteVoiceConnectorExternalSystemsConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceConnectorExternalSystemsConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/external-systems-configuration", 
@@ -810,7 +810,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceConnectorExternalSystemsConfiguration(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceConnectorExternalSystemsConfigurationRequest(
             voiceConnectorId: voiceConnectorId
@@ -821,7 +821,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes an Amazon Chime SDK Voice Connector group. Any VoiceConnectorItems  and phone numbers associated with the group must be removed before it can be  deleted.
     @Sendable
     @inlinable
-    public func deleteVoiceConnectorGroup(_ input: DeleteVoiceConnectorGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceConnectorGroup(_ input: DeleteVoiceConnectorGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceConnectorGroup", 
             path: "/voice-connector-groups/{VoiceConnectorGroupId}", 
@@ -839,7 +839,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceConnectorGroup(
         voiceConnectorGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceConnectorGroupRequest(
             voiceConnectorGroupId: voiceConnectorGroupId
@@ -850,7 +850,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes the origination settings for the specified Amazon Chime SDK Voice Connector.   If emergency calling is configured for the Voice Connector, it must be  deleted prior to deleting the origination settings.
     @Sendable
     @inlinable
-    public func deleteVoiceConnectorOrigination(_ input: DeleteVoiceConnectorOriginationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceConnectorOrigination(_ input: DeleteVoiceConnectorOriginationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceConnectorOrigination", 
             path: "/voice-connectors/{VoiceConnectorId}/origination", 
@@ -868,7 +868,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceConnectorOrigination(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceConnectorOriginationRequest(
             voiceConnectorId: voiceConnectorId
@@ -880,7 +880,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "End of support notice: On April 7, 2026, AWS ended support for Amazon Chime SDK proxy sessions. For more information, refer to https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_voice-chime_DeleteVoiceConnectorProxy.html")
     @Sendable
     @inlinable
-    public func deleteVoiceConnectorProxy(_ input: DeleteVoiceConnectorProxyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceConnectorProxy(_ input: DeleteVoiceConnectorProxyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceConnectorProxy", 
             path: "/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy", 
@@ -899,7 +899,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceConnectorProxy(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceConnectorProxyRequest(
             voiceConnectorId: voiceConnectorId
@@ -910,7 +910,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes a Voice Connector's streaming configuration.
     @Sendable
     @inlinable
-    public func deleteVoiceConnectorStreamingConfiguration(_ input: DeleteVoiceConnectorStreamingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceConnectorStreamingConfiguration(_ input: DeleteVoiceConnectorStreamingConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceConnectorStreamingConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/streaming-configuration", 
@@ -928,7 +928,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceConnectorStreamingConfiguration(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceConnectorStreamingConfigurationRequest(
             voiceConnectorId: voiceConnectorId
@@ -939,7 +939,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes the termination settings for the specified Amazon Chime SDK Voice Connector.  If emergency calling is configured for the Voice Connector, it must be  deleted prior to deleting the termination settings.
     @Sendable
     @inlinable
-    public func deleteVoiceConnectorTermination(_ input: DeleteVoiceConnectorTerminationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceConnectorTermination(_ input: DeleteVoiceConnectorTerminationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceConnectorTermination", 
             path: "/voice-connectors/{VoiceConnectorId}/termination", 
@@ -957,7 +957,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceConnectorTermination(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceConnectorTerminationRequest(
             voiceConnectorId: voiceConnectorId
@@ -968,7 +968,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes the specified SIP credentials used by your equipment to  authenticate during call termination.
     @Sendable
     @inlinable
-    public func deleteVoiceConnectorTerminationCredentials(_ input: DeleteVoiceConnectorTerminationCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceConnectorTerminationCredentials(_ input: DeleteVoiceConnectorTerminationCredentialsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceConnectorTerminationCredentials", 
             path: "/voice-connectors/{VoiceConnectorId}/termination/credentials?operation=delete", 
@@ -988,7 +988,7 @@ public struct ChimeSDKVoice: AWSService {
     public func deleteVoiceConnectorTerminationCredentials(
         usernames: [String],
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceConnectorTerminationCredentialsRequest(
             usernames: usernames, 
@@ -1000,7 +1000,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes a voice profile, including its voice print and enrollment data. WARNING: This action is not reversible.
     @Sendable
     @inlinable
-    public func deleteVoiceProfile(_ input: DeleteVoiceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceProfile(_ input: DeleteVoiceProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceProfile", 
             path: "/voice-profiles/{VoiceProfileId}", 
@@ -1018,7 +1018,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceProfile(
         voiceProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceProfileRequest(
             voiceProfileId: voiceProfileId
@@ -1029,7 +1029,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Deletes all voice profiles in the domain. WARNING: This action is not reversible.
     @Sendable
     @inlinable
-    public func deleteVoiceProfileDomain(_ input: DeleteVoiceProfileDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteVoiceProfileDomain(_ input: DeleteVoiceProfileDomainRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteVoiceProfileDomain", 
             path: "/voice-profile-domains/{VoiceProfileDomainId}", 
@@ -1047,7 +1047,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func deleteVoiceProfileDomain(
         voiceProfileDomainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteVoiceProfileDomainRequest(
             voiceProfileDomainId: voiceProfileDomainId
@@ -1058,7 +1058,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Disassociates the specified phone numbers from the specified  Amazon Chime SDK Voice Connector.
     @Sendable
     @inlinable
-    public func disassociatePhoneNumbersFromVoiceConnector(_ input: DisassociatePhoneNumbersFromVoiceConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociatePhoneNumbersFromVoiceConnectorResponse {
+    public func disassociatePhoneNumbersFromVoiceConnector(_ input: DisassociatePhoneNumbersFromVoiceConnectorRequest, logger: Logger = .current) async throws -> DisassociatePhoneNumbersFromVoiceConnectorResponse {
         try await self.client.execute(
             operation: "DisassociatePhoneNumbersFromVoiceConnector", 
             path: "/voice-connectors/{VoiceConnectorId}?operation=disassociate-phone-numbers", 
@@ -1078,7 +1078,7 @@ public struct ChimeSDKVoice: AWSService {
     public func disassociatePhoneNumbersFromVoiceConnector(
         e164PhoneNumbers: [String],
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociatePhoneNumbersFromVoiceConnectorResponse {
         let input = DisassociatePhoneNumbersFromVoiceConnectorRequest(
             e164PhoneNumbers: e164PhoneNumbers, 
@@ -1090,7 +1090,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Disassociates the specified phone numbers from the specified Amazon Chime SDK Voice  Connector group.
     @Sendable
     @inlinable
-    public func disassociatePhoneNumbersFromVoiceConnectorGroup(_ input: DisassociatePhoneNumbersFromVoiceConnectorGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociatePhoneNumbersFromVoiceConnectorGroupResponse {
+    public func disassociatePhoneNumbersFromVoiceConnectorGroup(_ input: DisassociatePhoneNumbersFromVoiceConnectorGroupRequest, logger: Logger = .current) async throws -> DisassociatePhoneNumbersFromVoiceConnectorGroupResponse {
         try await self.client.execute(
             operation: "DisassociatePhoneNumbersFromVoiceConnectorGroup", 
             path: "/voice-connector-groups/{VoiceConnectorGroupId}?operation=disassociate-phone-numbers", 
@@ -1110,7 +1110,7 @@ public struct ChimeSDKVoice: AWSService {
     public func disassociatePhoneNumbersFromVoiceConnectorGroup(
         e164PhoneNumbers: [String],
         voiceConnectorGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociatePhoneNumbersFromVoiceConnectorGroupResponse {
         let input = DisassociatePhoneNumbersFromVoiceConnectorGroupRequest(
             e164PhoneNumbers: e164PhoneNumbers, 
@@ -1122,7 +1122,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the global settings for the Amazon Chime SDK Voice Connectors in an AWS account.
     @Sendable
     @inlinable
-    public func getGlobalSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlobalSettingsResponse {
+    public func getGlobalSettings(logger: Logger = .current) async throws -> GetGlobalSettingsResponse {
         try await self.client.execute(
             operation: "GetGlobalSettings", 
             path: "/settings", 
@@ -1135,7 +1135,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves details for the specified phone number ID, such as associations,  capabilities, and product type.
     @Sendable
     @inlinable
-    public func getPhoneNumber(_ input: GetPhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPhoneNumberResponse {
+    public func getPhoneNumber(_ input: GetPhoneNumberRequest, logger: Logger = .current) async throws -> GetPhoneNumberResponse {
         try await self.client.execute(
             operation: "GetPhoneNumber", 
             path: "/phone-numbers/{PhoneNumberId}", 
@@ -1153,7 +1153,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getPhoneNumber(
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPhoneNumberResponse {
         let input = GetPhoneNumberRequest(
             phoneNumberId: phoneNumberId
@@ -1164,7 +1164,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves details for the specified phone number order, such as the order  creation timestamp, phone numbers in E.164 format, product type, and  order status.
     @Sendable
     @inlinable
-    public func getPhoneNumberOrder(_ input: GetPhoneNumberOrderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPhoneNumberOrderResponse {
+    public func getPhoneNumberOrder(_ input: GetPhoneNumberOrderRequest, logger: Logger = .current) async throws -> GetPhoneNumberOrderResponse {
         try await self.client.execute(
             operation: "GetPhoneNumberOrder", 
             path: "/phone-number-orders/{PhoneNumberOrderId}", 
@@ -1182,7 +1182,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getPhoneNumberOrder(
         phoneNumberOrderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPhoneNumberOrderResponse {
         let input = GetPhoneNumberOrderRequest(
             phoneNumberOrderId: phoneNumberOrderId
@@ -1193,7 +1193,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the phone number settings for the administrator's AWS account,  such as the default outbound calling name.
     @Sendable
     @inlinable
-    public func getPhoneNumberSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetPhoneNumberSettingsResponse {
+    public func getPhoneNumberSettings(logger: Logger = .current) async throws -> GetPhoneNumberSettingsResponse {
         try await self.client.execute(
             operation: "GetPhoneNumberSettings", 
             path: "/settings/phone-number", 
@@ -1207,7 +1207,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "End of support notice: On April 7, 2026, AWS ended support for Amazon Chime SDK proxy sessions. For more information, refer to https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_voice-chime_GetProxySession.html")
     @Sendable
     @inlinable
-    public func getProxySession(_ input: GetProxySessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProxySessionResponse {
+    public func getProxySession(_ input: GetProxySessionRequest, logger: Logger = .current) async throws -> GetProxySessionResponse {
         try await self.client.execute(
             operation: "GetProxySession", 
             path: "/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}", 
@@ -1228,7 +1228,7 @@ public struct ChimeSDKVoice: AWSService {
     public func getProxySession(
         proxySessionId: String,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetProxySessionResponse {
         let input = GetProxySessionRequest(
             proxySessionId: proxySessionId, 
@@ -1240,7 +1240,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the information for a SIP media application, including name,  AWS Region, and endpoints.
     @Sendable
     @inlinable
-    public func getSipMediaApplication(_ input: GetSipMediaApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSipMediaApplicationResponse {
+    public func getSipMediaApplication(_ input: GetSipMediaApplicationRequest, logger: Logger = .current) async throws -> GetSipMediaApplicationResponse {
         try await self.client.execute(
             operation: "GetSipMediaApplication", 
             path: "/sip-media-applications/{SipMediaApplicationId}", 
@@ -1258,7 +1258,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getSipMediaApplication(
         sipMediaApplicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSipMediaApplicationResponse {
         let input = GetSipMediaApplicationRequest(
             sipMediaApplicationId: sipMediaApplicationId
@@ -1270,7 +1270,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "Due to changes made by the Amazon Alexa service, this API is no longer available for use. For more information, refer to the Alexa Smart Properties page(https://developer.amazon.com/en-US/alexa/alexasmartproperties).")
     @Sendable
     @inlinable
-    public func getSipMediaApplicationAlexaSkillConfiguration(_ input: GetSipMediaApplicationAlexaSkillConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSipMediaApplicationAlexaSkillConfigurationResponse {
+    public func getSipMediaApplicationAlexaSkillConfiguration(_ input: GetSipMediaApplicationAlexaSkillConfigurationRequest, logger: Logger = .current) async throws -> GetSipMediaApplicationAlexaSkillConfigurationResponse {
         try await self.client.execute(
             operation: "GetSipMediaApplicationAlexaSkillConfiguration", 
             path: "/sip-media-applications/{SipMediaApplicationId}/alexa-skill-configuration", 
@@ -1289,7 +1289,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getSipMediaApplicationAlexaSkillConfiguration(
         sipMediaApplicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSipMediaApplicationAlexaSkillConfigurationResponse {
         let input = GetSipMediaApplicationAlexaSkillConfigurationRequest(
             sipMediaApplicationId: sipMediaApplicationId
@@ -1300,7 +1300,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the logging configuration for the specified SIP media application.
     @Sendable
     @inlinable
-    public func getSipMediaApplicationLoggingConfiguration(_ input: GetSipMediaApplicationLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSipMediaApplicationLoggingConfigurationResponse {
+    public func getSipMediaApplicationLoggingConfiguration(_ input: GetSipMediaApplicationLoggingConfigurationRequest, logger: Logger = .current) async throws -> GetSipMediaApplicationLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "GetSipMediaApplicationLoggingConfiguration", 
             path: "/sip-media-applications/{SipMediaApplicationId}/logging-configuration", 
@@ -1318,7 +1318,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getSipMediaApplicationLoggingConfiguration(
         sipMediaApplicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSipMediaApplicationLoggingConfigurationResponse {
         let input = GetSipMediaApplicationLoggingConfigurationRequest(
             sipMediaApplicationId: sipMediaApplicationId
@@ -1329,7 +1329,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the details of a SIP rule, such as the rule ID, name, triggers, and  target endpoints.
     @Sendable
     @inlinable
-    public func getSipRule(_ input: GetSipRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSipRuleResponse {
+    public func getSipRule(_ input: GetSipRuleRequest, logger: Logger = .current) async throws -> GetSipRuleResponse {
         try await self.client.execute(
             operation: "GetSipRule", 
             path: "/sip-rules/{SipRuleId}", 
@@ -1347,7 +1347,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getSipRule(
         sipRuleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSipRuleResponse {
         let input = GetSipRuleRequest(
             sipRuleId: sipRuleId
@@ -1358,7 +1358,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the details of the specified speaker search task.
     @Sendable
     @inlinable
-    public func getSpeakerSearchTask(_ input: GetSpeakerSearchTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSpeakerSearchTaskResponse {
+    public func getSpeakerSearchTask(_ input: GetSpeakerSearchTaskRequest, logger: Logger = .current) async throws -> GetSpeakerSearchTaskResponse {
         try await self.client.execute(
             operation: "GetSpeakerSearchTask", 
             path: "/voice-connectors/{VoiceConnectorId}/speaker-search-tasks/{SpeakerSearchTaskId}", 
@@ -1378,7 +1378,7 @@ public struct ChimeSDKVoice: AWSService {
     public func getSpeakerSearchTask(
         speakerSearchTaskId: String,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSpeakerSearchTaskResponse {
         let input = GetSpeakerSearchTaskRequest(
             speakerSearchTaskId: speakerSearchTaskId, 
@@ -1390,7 +1390,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves details for the specified Amazon Chime SDK Voice Connector, such as  timestamps,name, outbound host, and encryption requirements.
     @Sendable
     @inlinable
-    public func getVoiceConnector(_ input: GetVoiceConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorResponse {
+    public func getVoiceConnector(_ input: GetVoiceConnectorRequest, logger: Logger = .current) async throws -> GetVoiceConnectorResponse {
         try await self.client.execute(
             operation: "GetVoiceConnector", 
             path: "/voice-connectors/{VoiceConnectorId}", 
@@ -1408,7 +1408,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnector(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorResponse {
         let input = GetVoiceConnectorRequest(
             voiceConnectorId: voiceConnectorId
@@ -1419,7 +1419,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the emergency calling configuration details for the specified Voice Connector.
     @Sendable
     @inlinable
-    public func getVoiceConnectorEmergencyCallingConfiguration(_ input: GetVoiceConnectorEmergencyCallingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorEmergencyCallingConfigurationResponse {
+    public func getVoiceConnectorEmergencyCallingConfiguration(_ input: GetVoiceConnectorEmergencyCallingConfigurationRequest, logger: Logger = .current) async throws -> GetVoiceConnectorEmergencyCallingConfigurationResponse {
         try await self.client.execute(
             operation: "GetVoiceConnectorEmergencyCallingConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration", 
@@ -1437,7 +1437,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnectorEmergencyCallingConfiguration(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorEmergencyCallingConfigurationResponse {
         let input = GetVoiceConnectorEmergencyCallingConfigurationRequest(
             voiceConnectorId: voiceConnectorId
@@ -1448,7 +1448,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Gets information about an external systems configuration for a Voice Connector.
     @Sendable
     @inlinable
-    public func getVoiceConnectorExternalSystemsConfiguration(_ input: GetVoiceConnectorExternalSystemsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorExternalSystemsConfigurationResponse {
+    public func getVoiceConnectorExternalSystemsConfiguration(_ input: GetVoiceConnectorExternalSystemsConfigurationRequest, logger: Logger = .current) async throws -> GetVoiceConnectorExternalSystemsConfigurationResponse {
         try await self.client.execute(
             operation: "GetVoiceConnectorExternalSystemsConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/external-systems-configuration", 
@@ -1466,7 +1466,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnectorExternalSystemsConfiguration(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorExternalSystemsConfigurationResponse {
         let input = GetVoiceConnectorExternalSystemsConfigurationRequest(
             voiceConnectorId: voiceConnectorId
@@ -1477,7 +1477,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves details for the specified Amazon Chime SDK Voice Connector group,  such as timestamps,name, and associated VoiceConnectorItems.
     @Sendable
     @inlinable
-    public func getVoiceConnectorGroup(_ input: GetVoiceConnectorGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorGroupResponse {
+    public func getVoiceConnectorGroup(_ input: GetVoiceConnectorGroupRequest, logger: Logger = .current) async throws -> GetVoiceConnectorGroupResponse {
         try await self.client.execute(
             operation: "GetVoiceConnectorGroup", 
             path: "/voice-connector-groups/{VoiceConnectorGroupId}", 
@@ -1495,7 +1495,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnectorGroup(
         voiceConnectorGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorGroupResponse {
         let input = GetVoiceConnectorGroupRequest(
             voiceConnectorGroupId: voiceConnectorGroupId
@@ -1506,7 +1506,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the logging configuration settings for the specified Voice Connector. Shows whether SIP message logs are enabled for sending to Amazon CloudWatch Logs.
     @Sendable
     @inlinable
-    public func getVoiceConnectorLoggingConfiguration(_ input: GetVoiceConnectorLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorLoggingConfigurationResponse {
+    public func getVoiceConnectorLoggingConfiguration(_ input: GetVoiceConnectorLoggingConfigurationRequest, logger: Logger = .current) async throws -> GetVoiceConnectorLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "GetVoiceConnectorLoggingConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/logging-configuration", 
@@ -1524,7 +1524,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnectorLoggingConfiguration(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorLoggingConfigurationResponse {
         let input = GetVoiceConnectorLoggingConfigurationRequest(
             voiceConnectorId: voiceConnectorId
@@ -1535,7 +1535,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the origination settings for the specified Voice Connector.
     @Sendable
     @inlinable
-    public func getVoiceConnectorOrigination(_ input: GetVoiceConnectorOriginationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorOriginationResponse {
+    public func getVoiceConnectorOrigination(_ input: GetVoiceConnectorOriginationRequest, logger: Logger = .current) async throws -> GetVoiceConnectorOriginationResponse {
         try await self.client.execute(
             operation: "GetVoiceConnectorOrigination", 
             path: "/voice-connectors/{VoiceConnectorId}/origination", 
@@ -1553,7 +1553,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnectorOrigination(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorOriginationResponse {
         let input = GetVoiceConnectorOriginationRequest(
             voiceConnectorId: voiceConnectorId
@@ -1565,7 +1565,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "End of support notice: On April 7, 2026, AWS ended support for Amazon Chime SDK proxy sessions. For more information, refer to https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_voice-chime_GetVoiceConnectorProxy.html")
     @Sendable
     @inlinable
-    public func getVoiceConnectorProxy(_ input: GetVoiceConnectorProxyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorProxyResponse {
+    public func getVoiceConnectorProxy(_ input: GetVoiceConnectorProxyRequest, logger: Logger = .current) async throws -> GetVoiceConnectorProxyResponse {
         try await self.client.execute(
             operation: "GetVoiceConnectorProxy", 
             path: "/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy", 
@@ -1584,7 +1584,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnectorProxy(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorProxyResponse {
         let input = GetVoiceConnectorProxyRequest(
             voiceConnectorId: voiceConnectorId
@@ -1595,7 +1595,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the streaming configuration details for the specified Amazon Chime SDK  Voice Connector. Shows whether media streaming is enabled for sending to Amazon  Kinesis. It also shows the retention period, in hours, for the Amazon Kinesis data.
     @Sendable
     @inlinable
-    public func getVoiceConnectorStreamingConfiguration(_ input: GetVoiceConnectorStreamingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorStreamingConfigurationResponse {
+    public func getVoiceConnectorStreamingConfiguration(_ input: GetVoiceConnectorStreamingConfigurationRequest, logger: Logger = .current) async throws -> GetVoiceConnectorStreamingConfigurationResponse {
         try await self.client.execute(
             operation: "GetVoiceConnectorStreamingConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/streaming-configuration", 
@@ -1613,7 +1613,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnectorStreamingConfiguration(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorStreamingConfigurationResponse {
         let input = GetVoiceConnectorStreamingConfigurationRequest(
             voiceConnectorId: voiceConnectorId
@@ -1624,7 +1624,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the termination setting details for the specified Voice Connector.
     @Sendable
     @inlinable
-    public func getVoiceConnectorTermination(_ input: GetVoiceConnectorTerminationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorTerminationResponse {
+    public func getVoiceConnectorTermination(_ input: GetVoiceConnectorTerminationRequest, logger: Logger = .current) async throws -> GetVoiceConnectorTerminationResponse {
         try await self.client.execute(
             operation: "GetVoiceConnectorTermination", 
             path: "/voice-connectors/{VoiceConnectorId}/termination", 
@@ -1642,7 +1642,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnectorTermination(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorTerminationResponse {
         let input = GetVoiceConnectorTerminationRequest(
             voiceConnectorId: voiceConnectorId
@@ -1653,7 +1653,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves information about the last time a SIP OPTIONS ping  was received from your SIP infrastructure for the specified Amazon Chime SDK Voice  Connector.
     @Sendable
     @inlinable
-    public func getVoiceConnectorTerminationHealth(_ input: GetVoiceConnectorTerminationHealthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceConnectorTerminationHealthResponse {
+    public func getVoiceConnectorTerminationHealth(_ input: GetVoiceConnectorTerminationHealthRequest, logger: Logger = .current) async throws -> GetVoiceConnectorTerminationHealthResponse {
         try await self.client.execute(
             operation: "GetVoiceConnectorTerminationHealth", 
             path: "/voice-connectors/{VoiceConnectorId}/termination/health", 
@@ -1671,7 +1671,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceConnectorTerminationHealth(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceConnectorTerminationHealthResponse {
         let input = GetVoiceConnectorTerminationHealthRequest(
             voiceConnectorId: voiceConnectorId
@@ -1682,7 +1682,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the details of the specified voice profile.
     @Sendable
     @inlinable
-    public func getVoiceProfile(_ input: GetVoiceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceProfileResponse {
+    public func getVoiceProfile(_ input: GetVoiceProfileRequest, logger: Logger = .current) async throws -> GetVoiceProfileResponse {
         try await self.client.execute(
             operation: "GetVoiceProfile", 
             path: "/voice-profiles/{VoiceProfileId}", 
@@ -1700,7 +1700,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceProfile(
         voiceProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceProfileResponse {
         let input = GetVoiceProfileRequest(
             voiceProfileId: voiceProfileId
@@ -1711,7 +1711,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the details of the specified voice profile domain.
     @Sendable
     @inlinable
-    public func getVoiceProfileDomain(_ input: GetVoiceProfileDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceProfileDomainResponse {
+    public func getVoiceProfileDomain(_ input: GetVoiceProfileDomainRequest, logger: Logger = .current) async throws -> GetVoiceProfileDomainResponse {
         try await self.client.execute(
             operation: "GetVoiceProfileDomain", 
             path: "/voice-profile-domains/{VoiceProfileDomainId}", 
@@ -1729,7 +1729,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func getVoiceProfileDomain(
         voiceProfileDomainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceProfileDomainResponse {
         let input = GetVoiceProfileDomainRequest(
             voiceProfileDomainId: voiceProfileDomainId
@@ -1740,7 +1740,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Retrieves the details of a voice tone analysis task.
     @Sendable
     @inlinable
-    public func getVoiceToneAnalysisTask(_ input: GetVoiceToneAnalysisTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceToneAnalysisTaskResponse {
+    public func getVoiceToneAnalysisTask(_ input: GetVoiceToneAnalysisTaskRequest, logger: Logger = .current) async throws -> GetVoiceToneAnalysisTaskResponse {
         try await self.client.execute(
             operation: "GetVoiceToneAnalysisTask", 
             path: "/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}", 
@@ -1762,7 +1762,7 @@ public struct ChimeSDKVoice: AWSService {
         isCaller: Bool,
         voiceConnectorId: String,
         voiceToneAnalysisTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetVoiceToneAnalysisTaskResponse {
         let input = GetVoiceToneAnalysisTaskRequest(
             isCaller: isCaller, 
@@ -1775,7 +1775,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the available AWS Regions in which you can create an Amazon Chime SDK Voice Connector.
     @Sendable
     @inlinable
-    public func listAvailableVoiceConnectorRegions(logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableVoiceConnectorRegionsResponse {
+    public func listAvailableVoiceConnectorRegions(logger: Logger = .current) async throws -> ListAvailableVoiceConnectorRegionsResponse {
         try await self.client.execute(
             operation: "ListAvailableVoiceConnectorRegions", 
             path: "/voice-connector-regions", 
@@ -1788,7 +1788,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the phone numbers for an administrator's Amazon Chime SDK account.
     @Sendable
     @inlinable
-    public func listPhoneNumberOrders(_ input: ListPhoneNumberOrdersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPhoneNumberOrdersResponse {
+    public func listPhoneNumberOrders(_ input: ListPhoneNumberOrdersRequest, logger: Logger = .current) async throws -> ListPhoneNumberOrdersResponse {
         try await self.client.execute(
             operation: "ListPhoneNumberOrders", 
             path: "/phone-number-orders", 
@@ -1808,7 +1808,7 @@ public struct ChimeSDKVoice: AWSService {
     public func listPhoneNumberOrders(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPhoneNumberOrdersResponse {
         let input = ListPhoneNumberOrdersRequest(
             maxResults: maxResults, 
@@ -1820,7 +1820,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the phone numbers for the specified Amazon Chime SDK account,  Amazon Chime SDK user, Amazon Chime SDK Voice Connector, or Amazon Chime SDK Voice  Connector group.
     @Sendable
     @inlinable
-    public func listPhoneNumbers(_ input: ListPhoneNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPhoneNumbersResponse {
+    public func listPhoneNumbers(_ input: ListPhoneNumbersRequest, logger: Logger = .current) async throws -> ListPhoneNumbersResponse {
         try await self.client.execute(
             operation: "ListPhoneNumbers", 
             path: "/phone-numbers", 
@@ -1848,7 +1848,7 @@ public struct ChimeSDKVoice: AWSService {
         nextToken: String? = nil,
         productType: PhoneNumberProductType? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPhoneNumbersResponse {
         let input = ListPhoneNumbersRequest(
             filterName: filterName, 
@@ -1865,7 +1865,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "End of support notice: On April 7, 2026, AWS ended support for Amazon Chime SDK proxy sessions. For more information, refer to https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_voice-chime_ListProxySessions.html")
     @Sendable
     @inlinable
-    public func listProxySessions(_ input: ListProxySessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProxySessionsResponse {
+    public func listProxySessions(_ input: ListProxySessionsRequest, logger: Logger = .current) async throws -> ListProxySessionsResponse {
         try await self.client.execute(
             operation: "ListProxySessions", 
             path: "/voice-connectors/{VoiceConnectorId}/proxy-sessions", 
@@ -1890,7 +1890,7 @@ public struct ChimeSDKVoice: AWSService {
         nextToken: String? = nil,
         status: ProxySessionStatus? = nil,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProxySessionsResponse {
         let input = ListProxySessionsRequest(
             maxResults: maxResults, 
@@ -1904,7 +1904,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the SIP media applications  under the administrator's AWS account.
     @Sendable
     @inlinable
-    public func listSipMediaApplications(_ input: ListSipMediaApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSipMediaApplicationsResponse {
+    public func listSipMediaApplications(_ input: ListSipMediaApplicationsRequest, logger: Logger = .current) async throws -> ListSipMediaApplicationsResponse {
         try await self.client.execute(
             operation: "ListSipMediaApplications", 
             path: "/sip-media-applications", 
@@ -1924,7 +1924,7 @@ public struct ChimeSDKVoice: AWSService {
     public func listSipMediaApplications(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSipMediaApplicationsResponse {
         let input = ListSipMediaApplicationsRequest(
             maxResults: maxResults, 
@@ -1936,7 +1936,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the SIP rules under the administrator's AWS account.
     @Sendable
     @inlinable
-    public func listSipRules(_ input: ListSipRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSipRulesResponse {
+    public func listSipRules(_ input: ListSipRulesRequest, logger: Logger = .current) async throws -> ListSipRulesResponse {
         try await self.client.execute(
             operation: "ListSipRules", 
             path: "/sip-rules", 
@@ -1958,7 +1958,7 @@ public struct ChimeSDKVoice: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sipMediaApplicationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSipRulesResponse {
         let input = ListSipRulesRequest(
             maxResults: maxResults, 
@@ -1971,7 +1971,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the countries that you can order phone numbers from.
     @Sendable
     @inlinable
-    public func listSupportedPhoneNumberCountries(_ input: ListSupportedPhoneNumberCountriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSupportedPhoneNumberCountriesResponse {
+    public func listSupportedPhoneNumberCountries(_ input: ListSupportedPhoneNumberCountriesRequest, logger: Logger = .current) async throws -> ListSupportedPhoneNumberCountriesResponse {
         try await self.client.execute(
             operation: "ListSupportedPhoneNumberCountries", 
             path: "/phone-number-countries", 
@@ -1989,7 +1989,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func listSupportedPhoneNumberCountries(
         productType: PhoneNumberProductType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSupportedPhoneNumberCountriesResponse {
         let input = ListSupportedPhoneNumberCountriesRequest(
             productType: productType
@@ -2000,7 +2000,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Returns a list of the tags in a given resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -2018,7 +2018,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -2029,7 +2029,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the Amazon Chime SDK Voice Connector groups in the administrator's AWS  account.
     @Sendable
     @inlinable
-    public func listVoiceConnectorGroups(_ input: ListVoiceConnectorGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVoiceConnectorGroupsResponse {
+    public func listVoiceConnectorGroups(_ input: ListVoiceConnectorGroupsRequest, logger: Logger = .current) async throws -> ListVoiceConnectorGroupsResponse {
         try await self.client.execute(
             operation: "ListVoiceConnectorGroups", 
             path: "/voice-connector-groups", 
@@ -2049,7 +2049,7 @@ public struct ChimeSDKVoice: AWSService {
     public func listVoiceConnectorGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVoiceConnectorGroupsResponse {
         let input = ListVoiceConnectorGroupsRequest(
             maxResults: maxResults, 
@@ -2061,7 +2061,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the SIP credentials for the specified Amazon Chime SDK Voice Connector.
     @Sendable
     @inlinable
-    public func listVoiceConnectorTerminationCredentials(_ input: ListVoiceConnectorTerminationCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVoiceConnectorTerminationCredentialsResponse {
+    public func listVoiceConnectorTerminationCredentials(_ input: ListVoiceConnectorTerminationCredentialsRequest, logger: Logger = .current) async throws -> ListVoiceConnectorTerminationCredentialsResponse {
         try await self.client.execute(
             operation: "ListVoiceConnectorTerminationCredentials", 
             path: "/voice-connectors/{VoiceConnectorId}/termination/credentials", 
@@ -2079,7 +2079,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func listVoiceConnectorTerminationCredentials(
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVoiceConnectorTerminationCredentialsResponse {
         let input = ListVoiceConnectorTerminationCredentialsRequest(
             voiceConnectorId: voiceConnectorId
@@ -2090,7 +2090,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the Amazon Chime SDK Voice Connectors in the administrators  AWS account.
     @Sendable
     @inlinable
-    public func listVoiceConnectors(_ input: ListVoiceConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVoiceConnectorsResponse {
+    public func listVoiceConnectors(_ input: ListVoiceConnectorsRequest, logger: Logger = .current) async throws -> ListVoiceConnectorsResponse {
         try await self.client.execute(
             operation: "ListVoiceConnectors", 
             path: "/voice-connectors", 
@@ -2110,7 +2110,7 @@ public struct ChimeSDKVoice: AWSService {
     public func listVoiceConnectors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVoiceConnectorsResponse {
         let input = ListVoiceConnectorsRequest(
             maxResults: maxResults, 
@@ -2122,7 +2122,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the specified voice profile domains in the administrator's AWS account.
     @Sendable
     @inlinable
-    public func listVoiceProfileDomains(_ input: ListVoiceProfileDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVoiceProfileDomainsResponse {
+    public func listVoiceProfileDomains(_ input: ListVoiceProfileDomainsRequest, logger: Logger = .current) async throws -> ListVoiceProfileDomainsResponse {
         try await self.client.execute(
             operation: "ListVoiceProfileDomains", 
             path: "/voice-profile-domains", 
@@ -2142,7 +2142,7 @@ public struct ChimeSDKVoice: AWSService {
     public func listVoiceProfileDomains(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVoiceProfileDomainsResponse {
         let input = ListVoiceProfileDomainsRequest(
             maxResults: maxResults, 
@@ -2154,7 +2154,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Lists the voice profiles in a voice profile domain.
     @Sendable
     @inlinable
-    public func listVoiceProfiles(_ input: ListVoiceProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVoiceProfilesResponse {
+    public func listVoiceProfiles(_ input: ListVoiceProfilesRequest, logger: Logger = .current) async throws -> ListVoiceProfilesResponse {
         try await self.client.execute(
             operation: "ListVoiceProfiles", 
             path: "/voice-profiles", 
@@ -2176,7 +2176,7 @@ public struct ChimeSDKVoice: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         voiceProfileDomainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVoiceProfilesResponse {
         let input = ListVoiceProfilesRequest(
             maxResults: maxResults, 
@@ -2190,7 +2190,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "Due to changes made by the Amazon Alexa service, this API is no longer available for use. For more information, refer to the Alexa Smart Properties page(https://developer.amazon.com/en-US/alexa/alexasmartproperties).")
     @Sendable
     @inlinable
-    public func putSipMediaApplicationAlexaSkillConfiguration(_ input: PutSipMediaApplicationAlexaSkillConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSipMediaApplicationAlexaSkillConfigurationResponse {
+    public func putSipMediaApplicationAlexaSkillConfiguration(_ input: PutSipMediaApplicationAlexaSkillConfigurationRequest, logger: Logger = .current) async throws -> PutSipMediaApplicationAlexaSkillConfigurationResponse {
         try await self.client.execute(
             operation: "PutSipMediaApplicationAlexaSkillConfiguration", 
             path: "/sip-media-applications/{SipMediaApplicationId}/alexa-skill-configuration", 
@@ -2211,7 +2211,7 @@ public struct ChimeSDKVoice: AWSService {
     public func putSipMediaApplicationAlexaSkillConfiguration(
         sipMediaApplicationAlexaSkillConfiguration: SipMediaApplicationAlexaSkillConfiguration? = nil,
         sipMediaApplicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSipMediaApplicationAlexaSkillConfigurationResponse {
         let input = PutSipMediaApplicationAlexaSkillConfigurationRequest(
             sipMediaApplicationAlexaSkillConfiguration: sipMediaApplicationAlexaSkillConfiguration, 
@@ -2223,7 +2223,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates the logging configuration for the specified SIP media application.
     @Sendable
     @inlinable
-    public func putSipMediaApplicationLoggingConfiguration(_ input: PutSipMediaApplicationLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSipMediaApplicationLoggingConfigurationResponse {
+    public func putSipMediaApplicationLoggingConfiguration(_ input: PutSipMediaApplicationLoggingConfigurationRequest, logger: Logger = .current) async throws -> PutSipMediaApplicationLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "PutSipMediaApplicationLoggingConfiguration", 
             path: "/sip-media-applications/{SipMediaApplicationId}/logging-configuration", 
@@ -2243,7 +2243,7 @@ public struct ChimeSDKVoice: AWSService {
     public func putSipMediaApplicationLoggingConfiguration(
         sipMediaApplicationId: String,
         sipMediaApplicationLoggingConfiguration: SipMediaApplicationLoggingConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSipMediaApplicationLoggingConfigurationResponse {
         let input = PutSipMediaApplicationLoggingConfigurationRequest(
             sipMediaApplicationId: sipMediaApplicationId, 
@@ -2255,7 +2255,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates a Voice Connector's emergency calling configuration.
     @Sendable
     @inlinable
-    public func putVoiceConnectorEmergencyCallingConfiguration(_ input: PutVoiceConnectorEmergencyCallingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVoiceConnectorEmergencyCallingConfigurationResponse {
+    public func putVoiceConnectorEmergencyCallingConfiguration(_ input: PutVoiceConnectorEmergencyCallingConfigurationRequest, logger: Logger = .current) async throws -> PutVoiceConnectorEmergencyCallingConfigurationResponse {
         try await self.client.execute(
             operation: "PutVoiceConnectorEmergencyCallingConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/emergency-calling-configuration", 
@@ -2275,7 +2275,7 @@ public struct ChimeSDKVoice: AWSService {
     public func putVoiceConnectorEmergencyCallingConfiguration(
         emergencyCallingConfiguration: EmergencyCallingConfiguration,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVoiceConnectorEmergencyCallingConfigurationResponse {
         let input = PutVoiceConnectorEmergencyCallingConfigurationRequest(
             emergencyCallingConfiguration: emergencyCallingConfiguration, 
@@ -2287,7 +2287,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Adds an external systems configuration to a Voice Connector.
     @Sendable
     @inlinable
-    public func putVoiceConnectorExternalSystemsConfiguration(_ input: PutVoiceConnectorExternalSystemsConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVoiceConnectorExternalSystemsConfigurationResponse {
+    public func putVoiceConnectorExternalSystemsConfiguration(_ input: PutVoiceConnectorExternalSystemsConfigurationRequest, logger: Logger = .current) async throws -> PutVoiceConnectorExternalSystemsConfigurationResponse {
         try await self.client.execute(
             operation: "PutVoiceConnectorExternalSystemsConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/external-systems-configuration", 
@@ -2309,7 +2309,7 @@ public struct ChimeSDKVoice: AWSService {
         contactCenterSystemTypes: [ContactCenterSystemType]? = nil,
         sessionBorderControllerTypes: [SessionBorderControllerType]? = nil,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVoiceConnectorExternalSystemsConfigurationResponse {
         let input = PutVoiceConnectorExternalSystemsConfigurationRequest(
             contactCenterSystemTypes: contactCenterSystemTypes, 
@@ -2322,7 +2322,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates a Voice Connector's logging configuration.
     @Sendable
     @inlinable
-    public func putVoiceConnectorLoggingConfiguration(_ input: PutVoiceConnectorLoggingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVoiceConnectorLoggingConfigurationResponse {
+    public func putVoiceConnectorLoggingConfiguration(_ input: PutVoiceConnectorLoggingConfigurationRequest, logger: Logger = .current) async throws -> PutVoiceConnectorLoggingConfigurationResponse {
         try await self.client.execute(
             operation: "PutVoiceConnectorLoggingConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/logging-configuration", 
@@ -2342,7 +2342,7 @@ public struct ChimeSDKVoice: AWSService {
     public func putVoiceConnectorLoggingConfiguration(
         loggingConfiguration: LoggingConfiguration,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVoiceConnectorLoggingConfigurationResponse {
         let input = PutVoiceConnectorLoggingConfigurationRequest(
             loggingConfiguration: loggingConfiguration, 
@@ -2354,7 +2354,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates a Voice Connector's origination settings.
     @Sendable
     @inlinable
-    public func putVoiceConnectorOrigination(_ input: PutVoiceConnectorOriginationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVoiceConnectorOriginationResponse {
+    public func putVoiceConnectorOrigination(_ input: PutVoiceConnectorOriginationRequest, logger: Logger = .current) async throws -> PutVoiceConnectorOriginationResponse {
         try await self.client.execute(
             operation: "PutVoiceConnectorOrigination", 
             path: "/voice-connectors/{VoiceConnectorId}/origination", 
@@ -2374,7 +2374,7 @@ public struct ChimeSDKVoice: AWSService {
     public func putVoiceConnectorOrigination(
         origination: Origination,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVoiceConnectorOriginationResponse {
         let input = PutVoiceConnectorOriginationRequest(
             origination: origination, 
@@ -2387,7 +2387,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "End of support notice: On April 7, 2026, AWS ended support for Amazon Chime SDK proxy sessions. For more information, refer to https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_voice-chime_PutVoiceConnectorProxy.html")
     @Sendable
     @inlinable
-    public func putVoiceConnectorProxy(_ input: PutVoiceConnectorProxyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVoiceConnectorProxyResponse {
+    public func putVoiceConnectorProxy(_ input: PutVoiceConnectorProxyRequest, logger: Logger = .current) async throws -> PutVoiceConnectorProxyResponse {
         try await self.client.execute(
             operation: "PutVoiceConnectorProxy", 
             path: "/voice-connectors/{VoiceConnectorId}/programmable-numbers/proxy", 
@@ -2414,7 +2414,7 @@ public struct ChimeSDKVoice: AWSService {
         fallBackPhoneNumber: String? = nil,
         phoneNumberPoolCountries: [String],
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVoiceConnectorProxyResponse {
         let input = PutVoiceConnectorProxyRequest(
             defaultSessionExpiryMinutes: defaultSessionExpiryMinutes, 
@@ -2429,7 +2429,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates a Voice Connector's streaming configuration settings.
     @Sendable
     @inlinable
-    public func putVoiceConnectorStreamingConfiguration(_ input: PutVoiceConnectorStreamingConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVoiceConnectorStreamingConfigurationResponse {
+    public func putVoiceConnectorStreamingConfiguration(_ input: PutVoiceConnectorStreamingConfigurationRequest, logger: Logger = .current) async throws -> PutVoiceConnectorStreamingConfigurationResponse {
         try await self.client.execute(
             operation: "PutVoiceConnectorStreamingConfiguration", 
             path: "/voice-connectors/{VoiceConnectorId}/streaming-configuration", 
@@ -2449,7 +2449,7 @@ public struct ChimeSDKVoice: AWSService {
     public func putVoiceConnectorStreamingConfiguration(
         streamingConfiguration: StreamingConfiguration,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVoiceConnectorStreamingConfigurationResponse {
         let input = PutVoiceConnectorStreamingConfigurationRequest(
             streamingConfiguration: streamingConfiguration, 
@@ -2461,7 +2461,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates a Voice Connector's termination settings.
     @Sendable
     @inlinable
-    public func putVoiceConnectorTermination(_ input: PutVoiceConnectorTerminationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVoiceConnectorTerminationResponse {
+    public func putVoiceConnectorTermination(_ input: PutVoiceConnectorTerminationRequest, logger: Logger = .current) async throws -> PutVoiceConnectorTerminationResponse {
         try await self.client.execute(
             operation: "PutVoiceConnectorTermination", 
             path: "/voice-connectors/{VoiceConnectorId}/termination", 
@@ -2481,7 +2481,7 @@ public struct ChimeSDKVoice: AWSService {
     public func putVoiceConnectorTermination(
         termination: Termination,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutVoiceConnectorTerminationResponse {
         let input = PutVoiceConnectorTerminationRequest(
             termination: termination, 
@@ -2493,7 +2493,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates a Voice Connector's termination credentials.
     @Sendable
     @inlinable
-    public func putVoiceConnectorTerminationCredentials(_ input: PutVoiceConnectorTerminationCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putVoiceConnectorTerminationCredentials(_ input: PutVoiceConnectorTerminationCredentialsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutVoiceConnectorTerminationCredentials", 
             path: "/voice-connectors/{VoiceConnectorId}/termination/credentials?operation=put", 
@@ -2513,7 +2513,7 @@ public struct ChimeSDKVoice: AWSService {
     public func putVoiceConnectorTerminationCredentials(
         credentials: [Credential]? = nil,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutVoiceConnectorTerminationCredentialsRequest(
             credentials: credentials, 
@@ -2525,7 +2525,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Restores a deleted phone number.
     @Sendable
     @inlinable
-    public func restorePhoneNumber(_ input: RestorePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestorePhoneNumberResponse {
+    public func restorePhoneNumber(_ input: RestorePhoneNumberRequest, logger: Logger = .current) async throws -> RestorePhoneNumberResponse {
         try await self.client.execute(
             operation: "RestorePhoneNumber", 
             path: "/phone-numbers/{PhoneNumberId}?operation=restore", 
@@ -2543,7 +2543,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func restorePhoneNumber(
         phoneNumberId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestorePhoneNumberResponse {
         let input = RestorePhoneNumberRequest(
             phoneNumberId: phoneNumberId
@@ -2554,7 +2554,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Searches the provisioned phone numbers in an organization.
     @Sendable
     @inlinable
-    public func searchAvailablePhoneNumbers(_ input: SearchAvailablePhoneNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAvailablePhoneNumbersResponse {
+    public func searchAvailablePhoneNumbers(_ input: SearchAvailablePhoneNumbersRequest, logger: Logger = .current) async throws -> SearchAvailablePhoneNumbersResponse {
         try await self.client.execute(
             operation: "SearchAvailablePhoneNumbers", 
             path: "/search?type=phone-numbers", 
@@ -2586,7 +2586,7 @@ public struct ChimeSDKVoice: AWSService {
         phoneNumberType: PhoneNumberType? = nil,
         state: String? = nil,
         tollFreePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAvailablePhoneNumbersResponse {
         let input = SearchAvailablePhoneNumbersRequest(
             areaCode: areaCode, 
@@ -2604,7 +2604,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Starts a speaker search task.  Before starting any speaker search tasks, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the   AWS service terms for the Amazon Chime SDK.
     @Sendable
     @inlinable
-    public func startSpeakerSearchTask(_ input: StartSpeakerSearchTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSpeakerSearchTaskResponse {
+    public func startSpeakerSearchTask(_ input: StartSpeakerSearchTaskRequest, logger: Logger = .current) async throws -> StartSpeakerSearchTaskResponse {
         try await self.client.execute(
             operation: "StartSpeakerSearchTask", 
             path: "/voice-connectors/{VoiceConnectorId}/speaker-search-tasks", 
@@ -2630,7 +2630,7 @@ public struct ChimeSDKVoice: AWSService {
         transactionId: String,
         voiceConnectorId: String,
         voiceProfileDomainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSpeakerSearchTaskResponse {
         let input = StartSpeakerSearchTaskRequest(
             callLeg: callLeg, 
@@ -2645,7 +2645,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Starts a voice tone analysis task. For more information about voice tone analysis, see  Using Amazon Chime SDK voice analytics  in the Amazon Chime SDK Developer Guide.  Before starting any voice tone analysis tasks, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the  AWS service terms for the Amazon Chime SDK.
     @Sendable
     @inlinable
-    public func startVoiceToneAnalysisTask(_ input: StartVoiceToneAnalysisTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartVoiceToneAnalysisTaskResponse {
+    public func startVoiceToneAnalysisTask(_ input: StartVoiceToneAnalysisTaskRequest, logger: Logger = .current) async throws -> StartVoiceToneAnalysisTaskResponse {
         try await self.client.execute(
             operation: "StartVoiceToneAnalysisTask", 
             path: "/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks", 
@@ -2669,7 +2669,7 @@ public struct ChimeSDKVoice: AWSService {
         languageCode: LanguageCode,
         transactionId: String,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartVoiceToneAnalysisTaskResponse {
         let input = StartVoiceToneAnalysisTaskRequest(
             clientRequestToken: clientRequestToken, 
@@ -2683,7 +2683,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Stops a speaker search task.
     @Sendable
     @inlinable
-    public func stopSpeakerSearchTask(_ input: StopSpeakerSearchTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopSpeakerSearchTask(_ input: StopSpeakerSearchTaskRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopSpeakerSearchTask", 
             path: "/voice-connectors/{VoiceConnectorId}/speaker-search-tasks/{SpeakerSearchTaskId}?operation=stop", 
@@ -2703,7 +2703,7 @@ public struct ChimeSDKVoice: AWSService {
     public func stopSpeakerSearchTask(
         speakerSearchTaskId: String,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopSpeakerSearchTaskRequest(
             speakerSearchTaskId: speakerSearchTaskId, 
@@ -2715,7 +2715,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Stops a voice tone analysis task.
     @Sendable
     @inlinable
-    public func stopVoiceToneAnalysisTask(_ input: StopVoiceToneAnalysisTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopVoiceToneAnalysisTask(_ input: StopVoiceToneAnalysisTaskRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopVoiceToneAnalysisTask", 
             path: "/voice-connectors/{VoiceConnectorId}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}?operation=stop", 
@@ -2735,7 +2735,7 @@ public struct ChimeSDKVoice: AWSService {
     public func stopVoiceToneAnalysisTask(
         voiceConnectorId: String,
         voiceToneAnalysisTaskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopVoiceToneAnalysisTaskRequest(
             voiceConnectorId: voiceConnectorId, 
@@ -2747,7 +2747,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Adds a tag to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags?operation=tag-resource", 
@@ -2767,7 +2767,7 @@ public struct ChimeSDKVoice: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -2779,7 +2779,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags?operation=untag-resource", 
@@ -2799,7 +2799,7 @@ public struct ChimeSDKVoice: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -2811,7 +2811,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates global settings for the Amazon Chime SDK Voice Connectors in an AWS account.
     @Sendable
     @inlinable
-    public func updateGlobalSettings(_ input: UpdateGlobalSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateGlobalSettings(_ input: UpdateGlobalSettingsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateGlobalSettings", 
             path: "/settings", 
@@ -2829,7 +2829,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func updateGlobalSettings(
         voiceConnector: VoiceConnectorSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateGlobalSettingsRequest(
             voiceConnector: voiceConnector
@@ -2840,7 +2840,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates phone number details, such as product type, calling name, or phone number name for the  specified phone number ID. You can update one phone number detail at a time. For  example, you can update either the product type, calling name, or phone number name in one action. For numbers outside the U.S., you must use the Amazon Chime SDK SIP Media  Application Dial-In product type. Updates to outbound calling names can take 72 hours to complete. Pending  updates to outbound calling names must be complete before you can request another  update.
     @Sendable
     @inlinable
-    public func updatePhoneNumber(_ input: UpdatePhoneNumberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePhoneNumberResponse {
+    public func updatePhoneNumber(_ input: UpdatePhoneNumberRequest, logger: Logger = .current) async throws -> UpdatePhoneNumberResponse {
         try await self.client.execute(
             operation: "UpdatePhoneNumber", 
             path: "/phone-numbers/{PhoneNumberId}", 
@@ -2864,7 +2864,7 @@ public struct ChimeSDKVoice: AWSService {
         name: String? = nil,
         phoneNumberId: String,
         productType: PhoneNumberProductType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePhoneNumberResponse {
         let input = UpdatePhoneNumberRequest(
             callingName: callingName, 
@@ -2878,7 +2878,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates the phone number settings for the administrator's AWS account, such  as the default outbound calling name. You can update the default outbound calling  name once every seven days. Outbound calling names can take up to 72 hours to  update.
     @Sendable
     @inlinable
-    public func updatePhoneNumberSettings(_ input: UpdatePhoneNumberSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updatePhoneNumberSettings(_ input: UpdatePhoneNumberSettingsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdatePhoneNumberSettings", 
             path: "/settings/phone-number", 
@@ -2896,7 +2896,7 @@ public struct ChimeSDKVoice: AWSService {
     @inlinable
     public func updatePhoneNumberSettings(
         callingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdatePhoneNumberSettingsRequest(
             callingName: callingName
@@ -2908,7 +2908,7 @@ public struct ChimeSDKVoice: AWSService {
     @available(*, deprecated, message: "End of support notice: On April 7, 2026, AWS ended support for Amazon Chime SDK proxy sessions. For more information, refer to https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_voice-chime_UpdateProxySession.html")
     @Sendable
     @inlinable
-    public func updateProxySession(_ input: UpdateProxySessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProxySessionResponse {
+    public func updateProxySession(_ input: UpdateProxySessionRequest, logger: Logger = .current) async throws -> UpdateProxySessionResponse {
         try await self.client.execute(
             operation: "UpdateProxySession", 
             path: "/voice-connectors/{VoiceConnectorId}/proxy-sessions/{ProxySessionId}", 
@@ -2933,7 +2933,7 @@ public struct ChimeSDKVoice: AWSService {
         expiryMinutes: Int? = nil,
         proxySessionId: String,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProxySessionResponse {
         let input = UpdateProxySessionRequest(
             capabilities: capabilities, 
@@ -2947,7 +2947,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates the details of the specified SIP media application.
     @Sendable
     @inlinable
-    public func updateSipMediaApplication(_ input: UpdateSipMediaApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSipMediaApplicationResponse {
+    public func updateSipMediaApplication(_ input: UpdateSipMediaApplicationRequest, logger: Logger = .current) async throws -> UpdateSipMediaApplicationResponse {
         try await self.client.execute(
             operation: "UpdateSipMediaApplication", 
             path: "/sip-media-applications/{SipMediaApplicationId}", 
@@ -2969,7 +2969,7 @@ public struct ChimeSDKVoice: AWSService {
         endpoints: [SipMediaApplicationEndpoint]? = nil,
         name: String? = nil,
         sipMediaApplicationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSipMediaApplicationResponse {
         let input = UpdateSipMediaApplicationRequest(
             endpoints: endpoints, 
@@ -2982,7 +2982,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Invokes the AWS Lambda function associated with the SIP media application and  transaction ID in an update request. The Lambda function can then return a new set  of actions.
     @Sendable
     @inlinable
-    public func updateSipMediaApplicationCall(_ input: UpdateSipMediaApplicationCallRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSipMediaApplicationCallResponse {
+    public func updateSipMediaApplicationCall(_ input: UpdateSipMediaApplicationCallRequest, logger: Logger = .current) async throws -> UpdateSipMediaApplicationCallResponse {
         try await self.client.execute(
             operation: "UpdateSipMediaApplicationCall", 
             path: "/sip-media-applications/{SipMediaApplicationId}/calls/{TransactionId}", 
@@ -3004,7 +3004,7 @@ public struct ChimeSDKVoice: AWSService {
         arguments: [String: String],
         sipMediaApplicationId: String,
         transactionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSipMediaApplicationCallResponse {
         let input = UpdateSipMediaApplicationCallRequest(
             arguments: arguments, 
@@ -3017,7 +3017,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates the details of the specified SIP rule.
     @Sendable
     @inlinable
-    public func updateSipRule(_ input: UpdateSipRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSipRuleResponse {
+    public func updateSipRule(_ input: UpdateSipRuleRequest, logger: Logger = .current) async throws -> UpdateSipRuleResponse {
         try await self.client.execute(
             operation: "UpdateSipRule", 
             path: "/sip-rules/{SipRuleId}", 
@@ -3041,7 +3041,7 @@ public struct ChimeSDKVoice: AWSService {
         name: String,
         sipRuleId: String,
         targetApplications: [SipRuleTargetApplication]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSipRuleResponse {
         let input = UpdateSipRuleRequest(
             disabled: disabled, 
@@ -3055,7 +3055,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates the details for the specified Amazon Chime SDK Voice Connector.
     @Sendable
     @inlinable
-    public func updateVoiceConnector(_ input: UpdateVoiceConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVoiceConnectorResponse {
+    public func updateVoiceConnector(_ input: UpdateVoiceConnectorRequest, logger: Logger = .current) async throws -> UpdateVoiceConnectorResponse {
         try await self.client.execute(
             operation: "UpdateVoiceConnector", 
             path: "/voice-connectors/{VoiceConnectorId}", 
@@ -3077,7 +3077,7 @@ public struct ChimeSDKVoice: AWSService {
         name: String,
         requireEncryption: Bool,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVoiceConnectorResponse {
         let input = UpdateVoiceConnectorRequest(
             name: name, 
@@ -3090,7 +3090,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates the settings for the specified Amazon Chime SDK Voice Connector group.
     @Sendable
     @inlinable
-    public func updateVoiceConnectorGroup(_ input: UpdateVoiceConnectorGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVoiceConnectorGroupResponse {
+    public func updateVoiceConnectorGroup(_ input: UpdateVoiceConnectorGroupRequest, logger: Logger = .current) async throws -> UpdateVoiceConnectorGroupResponse {
         try await self.client.execute(
             operation: "UpdateVoiceConnectorGroup", 
             path: "/voice-connector-groups/{VoiceConnectorGroupId}", 
@@ -3114,7 +3114,7 @@ public struct ChimeSDKVoice: AWSService {
         name: String,
         voiceConnectorGroupId: String,
         voiceConnectorItems: [VoiceConnectorItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVoiceConnectorGroupResponse {
         let input = UpdateVoiceConnectorGroupRequest(
             callDistributionType: callDistributionType, 
@@ -3128,7 +3128,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates the specified voice profile’s voice print and refreshes its expiration timestamp.  As a condition of using this feature, you acknowledge that the collection, use, storage, and retention of  your caller’s biometric identifiers and biometric information (“biometric data”) in the form of a digital voiceprint  requires the caller’s informed consent via a written release. Such consent is required under various state laws,  including biometrics laws in Illinois, Texas, Washington and other state privacy laws. You must provide a written release to each caller through a process that clearly reflects each caller’s informed  consent before using Amazon Chime SDK Voice Insights service, as required under the terms of your agreement  with AWS governing your use of the service.
     @Sendable
     @inlinable
-    public func updateVoiceProfile(_ input: UpdateVoiceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVoiceProfileResponse {
+    public func updateVoiceProfile(_ input: UpdateVoiceProfileRequest, logger: Logger = .current) async throws -> UpdateVoiceProfileResponse {
         try await self.client.execute(
             operation: "UpdateVoiceProfile", 
             path: "/voice-profiles/{VoiceProfileId}", 
@@ -3148,7 +3148,7 @@ public struct ChimeSDKVoice: AWSService {
     public func updateVoiceProfile(
         speakerSearchTaskId: String,
         voiceProfileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVoiceProfileResponse {
         let input = UpdateVoiceProfileRequest(
             speakerSearchTaskId: speakerSearchTaskId, 
@@ -3160,7 +3160,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Updates the settings for the specified voice profile domain.
     @Sendable
     @inlinable
-    public func updateVoiceProfileDomain(_ input: UpdateVoiceProfileDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateVoiceProfileDomainResponse {
+    public func updateVoiceProfileDomain(_ input: UpdateVoiceProfileDomainRequest, logger: Logger = .current) async throws -> UpdateVoiceProfileDomainResponse {
         try await self.client.execute(
             operation: "UpdateVoiceProfileDomain", 
             path: "/voice-profile-domains/{VoiceProfileDomainId}", 
@@ -3182,7 +3182,7 @@ public struct ChimeSDKVoice: AWSService {
         description: String? = nil,
         name: String? = nil,
         voiceProfileDomainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateVoiceProfileDomainResponse {
         let input = UpdateVoiceProfileDomainRequest(
             description: description, 
@@ -3195,7 +3195,7 @@ public struct ChimeSDKVoice: AWSService {
     /// Validates an address to be used for 911 calls made with Amazon Chime SDK Voice  Connectors. You can use validated addresses in a Presence Information Data Format  Location Object file that you include in SIP requests. That helps ensure that addresses  are routed to the appropriate Public Safety Answering Point.
     @Sendable
     @inlinable
-    public func validateE911Address(_ input: ValidateE911AddressRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidateE911AddressResponse {
+    public func validateE911Address(_ input: ValidateE911AddressRequest, logger: Logger = .current) async throws -> ValidateE911AddressResponse {
         try await self.client.execute(
             operation: "ValidateE911Address", 
             path: "/emergency-calling/address", 
@@ -3225,7 +3225,7 @@ public struct ChimeSDKVoice: AWSService {
         state: String,
         streetInfo: String,
         streetNumber: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidateE911AddressResponse {
         let input = ValidateE911AddressRequest(
             awsAccountId: awsAccountId, 
@@ -3261,7 +3261,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listPhoneNumberOrdersPaginator(
         _ input: ListPhoneNumberOrdersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPhoneNumberOrdersRequest, ListPhoneNumberOrdersResponse> {
         return .init(
             input: input,
@@ -3279,7 +3279,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listPhoneNumberOrdersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPhoneNumberOrdersRequest, ListPhoneNumberOrdersResponse> {
         let input = ListPhoneNumberOrdersRequest(
             maxResults: maxResults
@@ -3295,7 +3295,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listPhoneNumbersPaginator(
         _ input: ListPhoneNumbersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPhoneNumbersRequest, ListPhoneNumbersResponse> {
         return .init(
             input: input,
@@ -3321,7 +3321,7 @@ extension ChimeSDKVoice {
         maxResults: Int? = nil,
         productType: PhoneNumberProductType? = nil,
         status: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPhoneNumbersRequest, ListPhoneNumbersResponse> {
         let input = ListPhoneNumbersRequest(
             filterName: filterName, 
@@ -3342,7 +3342,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listProxySessionsPaginator(
         _ input: ListProxySessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProxySessionsRequest, ListProxySessionsResponse> {
         return .init(
             input: input,
@@ -3365,7 +3365,7 @@ extension ChimeSDKVoice {
         maxResults: Int? = nil,
         status: ProxySessionStatus? = nil,
         voiceConnectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProxySessionsRequest, ListProxySessionsResponse> {
         let input = ListProxySessionsRequest(
             maxResults: maxResults, 
@@ -3383,7 +3383,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listSipMediaApplicationsPaginator(
         _ input: ListSipMediaApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSipMediaApplicationsRequest, ListSipMediaApplicationsResponse> {
         return .init(
             input: input,
@@ -3401,7 +3401,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listSipMediaApplicationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSipMediaApplicationsRequest, ListSipMediaApplicationsResponse> {
         let input = ListSipMediaApplicationsRequest(
             maxResults: maxResults
@@ -3417,7 +3417,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listSipRulesPaginator(
         _ input: ListSipRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSipRulesRequest, ListSipRulesResponse> {
         return .init(
             input: input,
@@ -3437,7 +3437,7 @@ extension ChimeSDKVoice {
     public func listSipRulesPaginator(
         maxResults: Int? = nil,
         sipMediaApplicationId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSipRulesRequest, ListSipRulesResponse> {
         let input = ListSipRulesRequest(
             maxResults: maxResults, 
@@ -3454,7 +3454,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listVoiceConnectorGroupsPaginator(
         _ input: ListVoiceConnectorGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVoiceConnectorGroupsRequest, ListVoiceConnectorGroupsResponse> {
         return .init(
             input: input,
@@ -3472,7 +3472,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listVoiceConnectorGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVoiceConnectorGroupsRequest, ListVoiceConnectorGroupsResponse> {
         let input = ListVoiceConnectorGroupsRequest(
             maxResults: maxResults
@@ -3488,7 +3488,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listVoiceConnectorsPaginator(
         _ input: ListVoiceConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVoiceConnectorsRequest, ListVoiceConnectorsResponse> {
         return .init(
             input: input,
@@ -3506,7 +3506,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listVoiceConnectorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVoiceConnectorsRequest, ListVoiceConnectorsResponse> {
         let input = ListVoiceConnectorsRequest(
             maxResults: maxResults
@@ -3522,7 +3522,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listVoiceProfileDomainsPaginator(
         _ input: ListVoiceProfileDomainsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVoiceProfileDomainsRequest, ListVoiceProfileDomainsResponse> {
         return .init(
             input: input,
@@ -3540,7 +3540,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listVoiceProfileDomainsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVoiceProfileDomainsRequest, ListVoiceProfileDomainsResponse> {
         let input = ListVoiceProfileDomainsRequest(
             maxResults: maxResults
@@ -3556,7 +3556,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func listVoiceProfilesPaginator(
         _ input: ListVoiceProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVoiceProfilesRequest, ListVoiceProfilesResponse> {
         return .init(
             input: input,
@@ -3576,7 +3576,7 @@ extension ChimeSDKVoice {
     public func listVoiceProfilesPaginator(
         maxResults: Int? = nil,
         voiceProfileDomainId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVoiceProfilesRequest, ListVoiceProfilesResponse> {
         let input = ListVoiceProfilesRequest(
             maxResults: maxResults, 
@@ -3593,7 +3593,7 @@ extension ChimeSDKVoice {
     @inlinable
     public func searchAvailablePhoneNumbersPaginator(
         _ input: SearchAvailablePhoneNumbersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchAvailablePhoneNumbersRequest, SearchAvailablePhoneNumbersResponse> {
         return .init(
             input: input,
@@ -3623,7 +3623,7 @@ extension ChimeSDKVoice {
         phoneNumberType: PhoneNumberType? = nil,
         state: String? = nil,
         tollFreePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchAvailablePhoneNumbersRequest, SearchAvailablePhoneNumbersResponse> {
         let input = SearchAvailablePhoneNumbersRequest(
             areaCode: areaCode, 

@@ -121,7 +121,7 @@ public struct SignerData: AWSService {
     /// Retrieves the revocation status for a signed artifact by checking if the signing profile, job, or certificate has been revoked.
     @Sendable
     @inlinable
-    public func getRevocationStatus(_ input: GetRevocationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevocationStatusResponse {
+    public func getRevocationStatus(_ input: GetRevocationStatusRequest, logger: Logger = .current) async throws -> GetRevocationStatusResponse {
         try await self.client.execute(
             operation: "GetRevocationStatus", 
             path: "/revocations", 
@@ -147,7 +147,7 @@ public struct SignerData: AWSService {
         platformId: String,
         profileVersionArn: String,
         signatureTimestamp: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRevocationStatusResponse {
         let input = GetRevocationStatusRequest(
             certificateHashes: certificateHashes, 

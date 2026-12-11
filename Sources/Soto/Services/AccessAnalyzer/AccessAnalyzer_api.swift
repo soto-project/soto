@@ -185,7 +185,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retroactively applies the archive rule to existing findings that meet the archive rule criteria.
     @Sendable
     @inlinable
-    public func applyArchiveRule(_ input: ApplyArchiveRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func applyArchiveRule(_ input: ApplyArchiveRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "ApplyArchiveRule", 
             path: "/archive-rule", 
@@ -207,7 +207,7 @@ public struct AccessAnalyzer: AWSService {
         analyzerArn: String,
         clientToken: String? = ApplyArchiveRuleRequest.idempotencyToken(),
         ruleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ApplyArchiveRuleRequest(
             analyzerArn: analyzerArn, 
@@ -220,7 +220,7 @@ public struct AccessAnalyzer: AWSService {
     /// Cancels the requested policy generation.
     @Sendable
     @inlinable
-    public func cancelPolicyGeneration(_ input: CancelPolicyGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelPolicyGenerationResponse {
+    public func cancelPolicyGeneration(_ input: CancelPolicyGenerationRequest, logger: Logger = .current) async throws -> CancelPolicyGenerationResponse {
         try await self.client.execute(
             operation: "CancelPolicyGeneration", 
             path: "/policy/generation/{jobId}", 
@@ -238,7 +238,7 @@ public struct AccessAnalyzer: AWSService {
     @inlinable
     public func cancelPolicyGeneration(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelPolicyGenerationResponse {
         let input = CancelPolicyGenerationRequest(
             jobId: jobId
@@ -249,7 +249,7 @@ public struct AccessAnalyzer: AWSService {
     /// Checks whether the specified access isn't allowed by a policy.
     @Sendable
     @inlinable
-    public func checkAccessNotGranted(_ input: CheckAccessNotGrantedRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckAccessNotGrantedResponse {
+    public func checkAccessNotGranted(_ input: CheckAccessNotGrantedRequest, logger: Logger = .current) async throws -> CheckAccessNotGrantedResponse {
         try await self.client.execute(
             operation: "CheckAccessNotGranted", 
             path: "/policy/check-access-not-granted", 
@@ -271,7 +271,7 @@ public struct AccessAnalyzer: AWSService {
         access: [Access],
         policyDocument: String,
         policyType: AccessCheckPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckAccessNotGrantedResponse {
         let input = CheckAccessNotGrantedRequest(
             access: access, 
@@ -284,7 +284,7 @@ public struct AccessAnalyzer: AWSService {
     /// Checks whether new access is allowed for an updated policy when compared to the existing policy. You can find examples for reference policies and learn how to set up and run a custom policy check for new access in the IAM Access Analyzer custom policy checks samples repository on GitHub. The reference policies in this repository are meant to be passed to the existingPolicyDocument request parameter.
     @Sendable
     @inlinable
-    public func checkNoNewAccess(_ input: CheckNoNewAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckNoNewAccessResponse {
+    public func checkNoNewAccess(_ input: CheckNoNewAccessRequest, logger: Logger = .current) async throws -> CheckNoNewAccessResponse {
         try await self.client.execute(
             operation: "CheckNoNewAccess", 
             path: "/policy/check-no-new-access", 
@@ -306,7 +306,7 @@ public struct AccessAnalyzer: AWSService {
         existingPolicyDocument: String,
         newPolicyDocument: String,
         policyType: AccessCheckPolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckNoNewAccessResponse {
         let input = CheckNoNewAccessRequest(
             existingPolicyDocument: existingPolicyDocument, 
@@ -319,7 +319,7 @@ public struct AccessAnalyzer: AWSService {
     /// Checks whether a resource policy can grant public access to the specified resource type.
     @Sendable
     @inlinable
-    public func checkNoPublicAccess(_ input: CheckNoPublicAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckNoPublicAccessResponse {
+    public func checkNoPublicAccess(_ input: CheckNoPublicAccessRequest, logger: Logger = .current) async throws -> CheckNoPublicAccessResponse {
         try await self.client.execute(
             operation: "CheckNoPublicAccess", 
             path: "/policy/check-no-public-access", 
@@ -339,7 +339,7 @@ public struct AccessAnalyzer: AWSService {
     public func checkNoPublicAccess(
         policyDocument: String,
         resourceType: AccessCheckResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckNoPublicAccessResponse {
         let input = CheckNoPublicAccessRequest(
             policyDocument: policyDocument, 
@@ -351,7 +351,7 @@ public struct AccessAnalyzer: AWSService {
     /// Creates an access preview that allows you to preview IAM Access Analyzer findings for your resource before deploying resource permissions.
     @Sendable
     @inlinable
-    public func createAccessPreview(_ input: CreateAccessPreviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessPreviewResponse {
+    public func createAccessPreview(_ input: CreateAccessPreviewRequest, logger: Logger = .current) async throws -> CreateAccessPreviewResponse {
         try await self.client.execute(
             operation: "CreateAccessPreview", 
             path: "/access-preview", 
@@ -373,7 +373,7 @@ public struct AccessAnalyzer: AWSService {
         analyzerArn: String,
         clientToken: String? = CreateAccessPreviewRequest.idempotencyToken(),
         configurations: [String: Configuration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessPreviewResponse {
         let input = CreateAccessPreviewRequest(
             analyzerArn: analyzerArn, 
@@ -386,7 +386,7 @@ public struct AccessAnalyzer: AWSService {
     /// Creates an analyzer for your account.
     @Sendable
     @inlinable
-    public func createAnalyzer(_ input: CreateAnalyzerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAnalyzerResponse {
+    public func createAnalyzer(_ input: CreateAnalyzerRequest, logger: Logger = .current) async throws -> CreateAnalyzerResponse {
         try await self.client.execute(
             operation: "CreateAnalyzer", 
             path: "/analyzer", 
@@ -414,7 +414,7 @@ public struct AccessAnalyzer: AWSService {
         configuration: AnalyzerConfiguration? = nil,
         tags: [String: String]? = nil,
         type: `Type`,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAnalyzerResponse {
         let input = CreateAnalyzerRequest(
             analyzerName: analyzerName, 
@@ -430,7 +430,7 @@ public struct AccessAnalyzer: AWSService {
     /// Creates an archive rule for the specified analyzer. Archive rules automatically archive new findings that meet the criteria you define when you create the rule. To learn about filter keys that you can use to create an archive rule, see IAM Access Analyzer filter keys in the IAM User Guide.
     @Sendable
     @inlinable
-    public func createArchiveRule(_ input: CreateArchiveRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createArchiveRule(_ input: CreateArchiveRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateArchiveRule", 
             path: "/analyzer/{analyzerName}/archive-rule", 
@@ -454,7 +454,7 @@ public struct AccessAnalyzer: AWSService {
         clientToken: String? = CreateArchiveRuleRequest.idempotencyToken(),
         filter: [String: Criterion],
         ruleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateArchiveRuleRequest(
             analyzerName: analyzerName, 
@@ -468,7 +468,7 @@ public struct AccessAnalyzer: AWSService {
     /// Creates a service-linked analyzer managed by an Amazon Web Services service. This operation can only be invoked by authorized Amazon Web Services services. Direct customer invocation returns AccessDeniedException. Service-linked analyzers enable Amazon Web Services services to create and manage analyzers on behalf of customers. The lifecycle of these analyzers is managed by the calling service.
     @Sendable
     @inlinable
-    public func createServiceLinkedAnalyzer(_ input: CreateServiceLinkedAnalyzerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceLinkedAnalyzerResponse {
+    public func createServiceLinkedAnalyzer(_ input: CreateServiceLinkedAnalyzerRequest, logger: Logger = .current) async throws -> CreateServiceLinkedAnalyzerResponse {
         try await self.client.execute(
             operation: "CreateServiceLinkedAnalyzer", 
             path: "/service-linked-analyzer", 
@@ -492,7 +492,7 @@ public struct AccessAnalyzer: AWSService {
         clientToken: String? = CreateServiceLinkedAnalyzerRequest.idempotencyToken(),
         configuration: AnalyzerConfiguration? = nil,
         type: `Type`,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceLinkedAnalyzerResponse {
         let input = CreateServiceLinkedAnalyzerRequest(
             archiveRules: archiveRules, 
@@ -506,7 +506,7 @@ public struct AccessAnalyzer: AWSService {
     /// Deletes the specified analyzer. When you delete an analyzer, IAM Access Analyzer is disabled for the account or organization in the current or specific Region. All findings that were generated by the analyzer are deleted. You cannot undo this action.
     @Sendable
     @inlinable
-    public func deleteAnalyzer(_ input: DeleteAnalyzerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAnalyzer(_ input: DeleteAnalyzerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAnalyzer", 
             path: "/analyzer/{analyzerName}", 
@@ -526,7 +526,7 @@ public struct AccessAnalyzer: AWSService {
     public func deleteAnalyzer(
         analyzerName: String,
         clientToken: String? = DeleteAnalyzerRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAnalyzerRequest(
             analyzerName: analyzerName, 
@@ -538,7 +538,7 @@ public struct AccessAnalyzer: AWSService {
     /// Deletes the specified archive rule.
     @Sendable
     @inlinable
-    public func deleteArchiveRule(_ input: DeleteArchiveRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteArchiveRule(_ input: DeleteArchiveRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteArchiveRule", 
             path: "/analyzer/{analyzerName}/archive-rule/{ruleName}", 
@@ -560,7 +560,7 @@ public struct AccessAnalyzer: AWSService {
         analyzerName: String,
         clientToken: String? = DeleteArchiveRuleRequest.idempotencyToken(),
         ruleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteArchiveRuleRequest(
             analyzerName: analyzerName, 
@@ -573,7 +573,7 @@ public struct AccessAnalyzer: AWSService {
     /// Deletes a service-linked analyzer. This operation can be invoked by both authorized Amazon Web Services services and customers. When invoked by a customer, IAM Access Analyzer performs a callback to the managing service to verify whether the analyzer is still in use and can be deleted. If the service indicates the analyzer is still in use, the deletion is rejected with ConflictException.
     @Sendable
     @inlinable
-    public func deleteServiceLinkedAnalyzer(_ input: DeleteServiceLinkedAnalyzerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteServiceLinkedAnalyzer(_ input: DeleteServiceLinkedAnalyzerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteServiceLinkedAnalyzer", 
             path: "/service-linked-analyzer/{analyzerName}", 
@@ -593,7 +593,7 @@ public struct AccessAnalyzer: AWSService {
     public func deleteServiceLinkedAnalyzer(
         analyzerName: String,
         clientToken: String? = DeleteServiceLinkedAnalyzerRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteServiceLinkedAnalyzerRequest(
             analyzerName: analyzerName, 
@@ -605,7 +605,7 @@ public struct AccessAnalyzer: AWSService {
     /// Creates a recommendation for an unused permissions finding.
     @Sendable
     @inlinable
-    public func generateFindingRecommendation(_ input: GenerateFindingRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func generateFindingRecommendation(_ input: GenerateFindingRecommendationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "GenerateFindingRecommendation", 
             path: "/recommendation/{id}", 
@@ -625,7 +625,7 @@ public struct AccessAnalyzer: AWSService {
     public func generateFindingRecommendation(
         analyzerArn: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GenerateFindingRecommendationRequest(
             analyzerArn: analyzerArn, 
@@ -637,7 +637,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves information about an access preview for the specified analyzer.
     @Sendable
     @inlinable
-    public func getAccessPreview(_ input: GetAccessPreviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessPreviewResponse {
+    public func getAccessPreview(_ input: GetAccessPreviewRequest, logger: Logger = .current) async throws -> GetAccessPreviewResponse {
         try await self.client.execute(
             operation: "GetAccessPreview", 
             path: "/access-preview/{accessPreviewId}", 
@@ -657,7 +657,7 @@ public struct AccessAnalyzer: AWSService {
     public func getAccessPreview(
         accessPreviewId: String,
         analyzerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessPreviewResponse {
         let input = GetAccessPreviewRequest(
             accessPreviewId: accessPreviewId, 
@@ -669,7 +669,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves information about a resource that was analyzed.  This action is supported only for external access analyzers.
     @Sendable
     @inlinable
-    public func getAnalyzedResource(_ input: GetAnalyzedResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnalyzedResourceResponse {
+    public func getAnalyzedResource(_ input: GetAnalyzedResourceRequest, logger: Logger = .current) async throws -> GetAnalyzedResourceResponse {
         try await self.client.execute(
             operation: "GetAnalyzedResource", 
             path: "/analyzed-resource", 
@@ -689,7 +689,7 @@ public struct AccessAnalyzer: AWSService {
     public func getAnalyzedResource(
         analyzerArn: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnalyzedResourceResponse {
         let input = GetAnalyzedResourceRequest(
             analyzerArn: analyzerArn, 
@@ -701,7 +701,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves information about the specified analyzer.
     @Sendable
     @inlinable
-    public func getAnalyzer(_ input: GetAnalyzerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAnalyzerResponse {
+    public func getAnalyzer(_ input: GetAnalyzerRequest, logger: Logger = .current) async throws -> GetAnalyzerResponse {
         try await self.client.execute(
             operation: "GetAnalyzer", 
             path: "/analyzer/{analyzerName}", 
@@ -719,7 +719,7 @@ public struct AccessAnalyzer: AWSService {
     @inlinable
     public func getAnalyzer(
         analyzerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAnalyzerResponse {
         let input = GetAnalyzerRequest(
             analyzerName: analyzerName
@@ -730,7 +730,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves information about an archive rule. To learn about filter keys that you can use to create an archive rule, see IAM Access Analyzer filter keys in the IAM User Guide.
     @Sendable
     @inlinable
-    public func getArchiveRule(_ input: GetArchiveRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArchiveRuleResponse {
+    public func getArchiveRule(_ input: GetArchiveRuleRequest, logger: Logger = .current) async throws -> GetArchiveRuleResponse {
         try await self.client.execute(
             operation: "GetArchiveRule", 
             path: "/analyzer/{analyzerName}/archive-rule/{ruleName}", 
@@ -750,7 +750,7 @@ public struct AccessAnalyzer: AWSService {
     public func getArchiveRule(
         analyzerName: String,
         ruleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArchiveRuleResponse {
         let input = GetArchiveRuleRequest(
             analyzerName: analyzerName, 
@@ -762,7 +762,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves information about the specified finding. GetFinding and GetFindingV2 both use access-analyzer:GetFinding in the Action element of an IAM policy statement. You must have permission to perform the access-analyzer:GetFinding action.  GetFinding is supported only for external access analyzers. You must use GetFindingV2 for internal and unused access analyzers.
     @Sendable
     @inlinable
-    public func getFinding(_ input: GetFindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingResponse {
+    public func getFinding(_ input: GetFindingRequest, logger: Logger = .current) async throws -> GetFindingResponse {
         try await self.client.execute(
             operation: "GetFinding", 
             path: "/finding/{id}", 
@@ -782,7 +782,7 @@ public struct AccessAnalyzer: AWSService {
     public func getFinding(
         analyzerArn: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingResponse {
         let input = GetFindingRequest(
             analyzerArn: analyzerArn, 
@@ -794,7 +794,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves information about a finding recommendation for the specified analyzer.
     @Sendable
     @inlinable
-    public func getFindingRecommendation(_ input: GetFindingRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingRecommendationResponse {
+    public func getFindingRecommendation(_ input: GetFindingRecommendationRequest, logger: Logger = .current) async throws -> GetFindingRecommendationResponse {
         try await self.client.execute(
             operation: "GetFindingRecommendation", 
             path: "/recommendation/{id}", 
@@ -818,7 +818,7 @@ public struct AccessAnalyzer: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingRecommendationResponse {
         let input = GetFindingRecommendationRequest(
             analyzerArn: analyzerArn, 
@@ -832,7 +832,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves information about the specified finding. GetFinding and GetFindingV2 both use access-analyzer:GetFinding in the Action element of an IAM policy statement. You must have permission to perform the access-analyzer:GetFinding action.
     @Sendable
     @inlinable
-    public func getFindingV2(_ input: GetFindingV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingV2Response {
+    public func getFindingV2(_ input: GetFindingV2Request, logger: Logger = .current) async throws -> GetFindingV2Response {
         try await self.client.execute(
             operation: "GetFindingV2", 
             path: "/findingv2/{id}", 
@@ -856,7 +856,7 @@ public struct AccessAnalyzer: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingV2Response {
         let input = GetFindingV2Request(
             analyzerArn: analyzerArn, 
@@ -870,7 +870,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves a list of aggregated finding statistics for an external access or unused access analyzer.
     @Sendable
     @inlinable
-    public func getFindingsStatistics(_ input: GetFindingsStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFindingsStatisticsResponse {
+    public func getFindingsStatistics(_ input: GetFindingsStatisticsRequest, logger: Logger = .current) async throws -> GetFindingsStatisticsResponse {
         try await self.client.execute(
             operation: "GetFindingsStatistics", 
             path: "/analyzer/findings/statistics", 
@@ -888,7 +888,7 @@ public struct AccessAnalyzer: AWSService {
     @inlinable
     public func getFindingsStatistics(
         analyzerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFindingsStatisticsResponse {
         let input = GetFindingsStatisticsRequest(
             analyzerArn: analyzerArn
@@ -899,7 +899,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves the policy that was generated using StartPolicyGeneration.
     @Sendable
     @inlinable
-    public func getGeneratedPolicy(_ input: GetGeneratedPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGeneratedPolicyResponse {
+    public func getGeneratedPolicy(_ input: GetGeneratedPolicyRequest, logger: Logger = .current) async throws -> GetGeneratedPolicyResponse {
         try await self.client.execute(
             operation: "GetGeneratedPolicy", 
             path: "/policy/generation/{jobId}", 
@@ -921,7 +921,7 @@ public struct AccessAnalyzer: AWSService {
         includeResourcePlaceholders: Bool? = nil,
         includeServiceLevelTemplate: Bool? = nil,
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGeneratedPolicyResponse {
         let input = GetGeneratedPolicyRequest(
             includeResourcePlaceholders: includeResourcePlaceholders, 
@@ -934,7 +934,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves a list of access preview findings generated by the specified access preview.
     @Sendable
     @inlinable
-    public func listAccessPreviewFindings(_ input: ListAccessPreviewFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessPreviewFindingsResponse {
+    public func listAccessPreviewFindings(_ input: ListAccessPreviewFindingsRequest, logger: Logger = .current) async throws -> ListAccessPreviewFindingsResponse {
         try await self.client.execute(
             operation: "ListAccessPreviewFindings", 
             path: "/access-preview/{accessPreviewId}", 
@@ -960,7 +960,7 @@ public struct AccessAnalyzer: AWSService {
         filter: [String: Criterion]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessPreviewFindingsResponse {
         let input = ListAccessPreviewFindingsRequest(
             accessPreviewId: accessPreviewId, 
@@ -975,7 +975,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves a list of access previews for the specified analyzer.
     @Sendable
     @inlinable
-    public func listAccessPreviews(_ input: ListAccessPreviewsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessPreviewsResponse {
+    public func listAccessPreviews(_ input: ListAccessPreviewsRequest, logger: Logger = .current) async throws -> ListAccessPreviewsResponse {
         try await self.client.execute(
             operation: "ListAccessPreviews", 
             path: "/access-preview", 
@@ -997,7 +997,7 @@ public struct AccessAnalyzer: AWSService {
         analyzerArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessPreviewsResponse {
         let input = ListAccessPreviewsRequest(
             analyzerArn: analyzerArn, 
@@ -1010,7 +1010,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves a list of resources of the specified type that have been analyzed by the specified analyzer.
     @Sendable
     @inlinable
-    public func listAnalyzedResources(_ input: ListAnalyzedResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnalyzedResourcesResponse {
+    public func listAnalyzedResources(_ input: ListAnalyzedResourcesRequest, logger: Logger = .current) async throws -> ListAnalyzedResourcesResponse {
         try await self.client.execute(
             operation: "ListAnalyzedResources", 
             path: "/analyzed-resource", 
@@ -1034,7 +1034,7 @@ public struct AccessAnalyzer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceType: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnalyzedResourcesResponse {
         let input = ListAnalyzedResourcesRequest(
             analyzerArn: analyzerArn, 
@@ -1048,7 +1048,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves a list of analyzers.
     @Sendable
     @inlinable
-    public func listAnalyzers(_ input: ListAnalyzersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnalyzersResponse {
+    public func listAnalyzers(_ input: ListAnalyzersRequest, logger: Logger = .current) async throws -> ListAnalyzersResponse {
         try await self.client.execute(
             operation: "ListAnalyzers", 
             path: "/analyzer", 
@@ -1070,7 +1070,7 @@ public struct AccessAnalyzer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: `Type`? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnalyzersResponse {
         let input = ListAnalyzersRequest(
             maxResults: maxResults, 
@@ -1083,7 +1083,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves a list of archive rules created for the specified analyzer.
     @Sendable
     @inlinable
-    public func listArchiveRules(_ input: ListArchiveRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListArchiveRulesResponse {
+    public func listArchiveRules(_ input: ListArchiveRulesRequest, logger: Logger = .current) async throws -> ListArchiveRulesResponse {
         try await self.client.execute(
             operation: "ListArchiveRules", 
             path: "/analyzer/{analyzerName}/archive-rule", 
@@ -1105,7 +1105,7 @@ public struct AccessAnalyzer: AWSService {
         analyzerName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListArchiveRulesResponse {
         let input = ListArchiveRulesRequest(
             analyzerName: analyzerName, 
@@ -1118,7 +1118,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves a list of findings generated by the specified analyzer. ListFindings and ListFindingsV2 both use access-analyzer:ListFindings in the Action element of an IAM policy statement. You must have permission to perform the access-analyzer:ListFindings action. To learn about filter keys that you can use to retrieve a list of findings, see IAM Access Analyzer filter keys in the IAM User Guide.  ListFindings is supported only for external access analyzers. You must use ListFindingsV2 for internal and unused access analyzers.
     @Sendable
     @inlinable
-    public func listFindings(_ input: ListFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFindingsResponse {
+    public func listFindings(_ input: ListFindingsRequest, logger: Logger = .current) async throws -> ListFindingsResponse {
         try await self.client.execute(
             operation: "ListFindings", 
             path: "/finding", 
@@ -1144,7 +1144,7 @@ public struct AccessAnalyzer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sort: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFindingsResponse {
         let input = ListFindingsRequest(
             analyzerArn: analyzerArn, 
@@ -1159,7 +1159,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves a list of findings generated by the specified analyzer. ListFindings and ListFindingsV2 both use access-analyzer:ListFindings in the Action element of an IAM policy statement. You must have permission to perform the access-analyzer:ListFindings action. To learn about filter keys that you can use to retrieve a list of findings, see IAM Access Analyzer filter keys in the IAM User Guide.
     @Sendable
     @inlinable
-    public func listFindingsV2(_ input: ListFindingsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFindingsV2Response {
+    public func listFindingsV2(_ input: ListFindingsV2Request, logger: Logger = .current) async throws -> ListFindingsV2Response {
         try await self.client.execute(
             operation: "ListFindingsV2", 
             path: "/findingv2", 
@@ -1185,7 +1185,7 @@ public struct AccessAnalyzer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sort: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFindingsV2Response {
         let input = ListFindingsV2Request(
             analyzerArn: analyzerArn, 
@@ -1200,7 +1200,7 @@ public struct AccessAnalyzer: AWSService {
     /// Lists all of the policy generations requested in the last seven days.
     @Sendable
     @inlinable
-    public func listPolicyGenerations(_ input: ListPolicyGenerationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyGenerationsResponse {
+    public func listPolicyGenerations(_ input: ListPolicyGenerationsRequest, logger: Logger = .current) async throws -> ListPolicyGenerationsResponse {
         try await self.client.execute(
             operation: "ListPolicyGenerations", 
             path: "/policy/generation", 
@@ -1222,7 +1222,7 @@ public struct AccessAnalyzer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         principalArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyGenerationsResponse {
         let input = ListPolicyGenerationsRequest(
             maxResults: maxResults, 
@@ -1235,7 +1235,7 @@ public struct AccessAnalyzer: AWSService {
     /// Retrieves a list of tags applied to the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1253,7 +1253,7 @@ public struct AccessAnalyzer: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1264,7 +1264,7 @@ public struct AccessAnalyzer: AWSService {
     /// Starts the policy generation request.
     @Sendable
     @inlinable
-    public func startPolicyGeneration(_ input: StartPolicyGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPolicyGenerationResponse {
+    public func startPolicyGeneration(_ input: StartPolicyGenerationRequest, logger: Logger = .current) async throws -> StartPolicyGenerationResponse {
         try await self.client.execute(
             operation: "StartPolicyGeneration", 
             path: "/policy/generation", 
@@ -1286,7 +1286,7 @@ public struct AccessAnalyzer: AWSService {
         clientToken: String? = StartPolicyGenerationRequest.idempotencyToken(),
         cloudTrailDetails: CloudTrailDetails? = nil,
         policyGenerationDetails: PolicyGenerationDetails,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPolicyGenerationResponse {
         let input = StartPolicyGenerationRequest(
             clientToken: clientToken, 
@@ -1299,7 +1299,7 @@ public struct AccessAnalyzer: AWSService {
     /// Immediately starts a scan of the policies applied to the specified resource.  This action is supported only for external access analyzers.
     @Sendable
     @inlinable
-    public func startResourceScan(_ input: StartResourceScanRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startResourceScan(_ input: StartResourceScanRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartResourceScan", 
             path: "/resource/scan", 
@@ -1321,7 +1321,7 @@ public struct AccessAnalyzer: AWSService {
         analyzerArn: String,
         resourceArn: String,
         resourceOwnerAccount: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartResourceScanRequest(
             analyzerArn: analyzerArn, 
@@ -1334,7 +1334,7 @@ public struct AccessAnalyzer: AWSService {
     /// Adds a tag to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1354,7 +1354,7 @@ public struct AccessAnalyzer: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1366,7 +1366,7 @@ public struct AccessAnalyzer: AWSService {
     /// Removes a tag from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1386,7 +1386,7 @@ public struct AccessAnalyzer: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1398,7 +1398,7 @@ public struct AccessAnalyzer: AWSService {
     /// Modifies the configuration of an existing analyzer.  This action is not supported for external access analyzers.
     @Sendable
     @inlinable
-    public func updateAnalyzer(_ input: UpdateAnalyzerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAnalyzerResponse {
+    public func updateAnalyzer(_ input: UpdateAnalyzerRequest, logger: Logger = .current) async throws -> UpdateAnalyzerResponse {
         try await self.client.execute(
             operation: "UpdateAnalyzer", 
             path: "/analyzer/{analyzerName}", 
@@ -1418,7 +1418,7 @@ public struct AccessAnalyzer: AWSService {
     public func updateAnalyzer(
         analyzerName: String,
         configuration: AnalyzerConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAnalyzerResponse {
         let input = UpdateAnalyzerRequest(
             analyzerName: analyzerName, 
@@ -1430,7 +1430,7 @@ public struct AccessAnalyzer: AWSService {
     /// Updates the criteria and values for the specified archive rule.
     @Sendable
     @inlinable
-    public func updateArchiveRule(_ input: UpdateArchiveRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateArchiveRule(_ input: UpdateArchiveRuleRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateArchiveRule", 
             path: "/analyzer/{analyzerName}/archive-rule/{ruleName}", 
@@ -1454,7 +1454,7 @@ public struct AccessAnalyzer: AWSService {
         clientToken: String? = UpdateArchiveRuleRequest.idempotencyToken(),
         filter: [String: Criterion],
         ruleName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateArchiveRuleRequest(
             analyzerName: analyzerName, 
@@ -1468,7 +1468,7 @@ public struct AccessAnalyzer: AWSService {
     /// Updates the status for the specified findings.
     @Sendable
     @inlinable
-    public func updateFindings(_ input: UpdateFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateFindings(_ input: UpdateFindingsRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateFindings", 
             path: "/finding", 
@@ -1494,7 +1494,7 @@ public struct AccessAnalyzer: AWSService {
         ids: [String]? = nil,
         resourceArn: String? = nil,
         status: FindingStatusUpdate,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateFindingsRequest(
             analyzerArn: analyzerArn, 
@@ -1509,7 +1509,7 @@ public struct AccessAnalyzer: AWSService {
     /// Requests the validation of a policy and returns a list of findings. The findings help you identify issues and provide actionable recommendations to resolve the issue and enable you to author functional policies that meet security best practices.
     @Sendable
     @inlinable
-    public func validatePolicy(_ input: ValidatePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidatePolicyResponse {
+    public func validatePolicy(_ input: ValidatePolicyRequest, logger: Logger = .current) async throws -> ValidatePolicyResponse {
         try await self.client.execute(
             operation: "ValidatePolicy", 
             path: "/policy/validation", 
@@ -1537,7 +1537,7 @@ public struct AccessAnalyzer: AWSService {
         policyDocument: String,
         policyType: PolicyType,
         validatePolicyResourceType: ValidatePolicyResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ValidatePolicyResponse {
         let input = ValidatePolicyRequest(
             locale: locale, 
@@ -1572,7 +1572,7 @@ extension AccessAnalyzer {
     @inlinable
     public func getFindingRecommendationPaginator(
         _ input: GetFindingRecommendationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetFindingRecommendationRequest, GetFindingRecommendationResponse> {
         return .init(
             input: input,
@@ -1594,7 +1594,7 @@ extension AccessAnalyzer {
         analyzerArn: String,
         id: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetFindingRecommendationRequest, GetFindingRecommendationResponse> {
         let input = GetFindingRecommendationRequest(
             analyzerArn: analyzerArn, 

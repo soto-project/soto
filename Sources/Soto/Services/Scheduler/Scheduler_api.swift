@@ -120,7 +120,7 @@ public struct Scheduler: AWSService {
     /// Creates the specified schedule.
     @Sendable
     @inlinable
-    public func createSchedule(_ input: CreateScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScheduleOutput {
+    public func createSchedule(_ input: CreateScheduleInput, logger: Logger = .current) async throws -> CreateScheduleOutput {
         try await self.client.execute(
             operation: "CreateSchedule", 
             path: "/schedules/{Name}", 
@@ -162,7 +162,7 @@ public struct Scheduler: AWSService {
         startDate: Date? = nil,
         state: ScheduleState? = nil,
         target: Target,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScheduleOutput {
         let input = CreateScheduleInput(
             actionAfterCompletion: actionAfterCompletion, 
@@ -185,7 +185,7 @@ public struct Scheduler: AWSService {
     /// Creates the specified schedule group.
     @Sendable
     @inlinable
-    public func createScheduleGroup(_ input: CreateScheduleGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScheduleGroupOutput {
+    public func createScheduleGroup(_ input: CreateScheduleGroupInput, logger: Logger = .current) async throws -> CreateScheduleGroupOutput {
         try await self.client.execute(
             operation: "CreateScheduleGroup", 
             path: "/schedule-groups/{Name}", 
@@ -207,7 +207,7 @@ public struct Scheduler: AWSService {
         clientToken: String? = CreateScheduleGroupInput.idempotencyToken(),
         name: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScheduleGroupOutput {
         let input = CreateScheduleGroupInput(
             clientToken: clientToken, 
@@ -220,7 +220,7 @@ public struct Scheduler: AWSService {
     /// Deletes the specified schedule.
     @Sendable
     @inlinable
-    public func deleteSchedule(_ input: DeleteScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduleOutput {
+    public func deleteSchedule(_ input: DeleteScheduleInput, logger: Logger = .current) async throws -> DeleteScheduleOutput {
         try await self.client.execute(
             operation: "DeleteSchedule", 
             path: "/schedules/{Name}", 
@@ -242,7 +242,7 @@ public struct Scheduler: AWSService {
         clientToken: String? = DeleteScheduleInput.idempotencyToken(),
         groupName: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScheduleOutput {
         let input = DeleteScheduleInput(
             clientToken: clientToken, 
@@ -255,7 +255,7 @@ public struct Scheduler: AWSService {
     /// Deletes the specified schedule group. Deleting a schedule group results in EventBridge Scheduler deleting all schedules associated with the group. When you delete a group, it remains in a DELETING state until all of its associated schedules are deleted. Schedules associated with the group that are set to run while the schedule group is in the process of being deleted might continue to invoke their targets until the schedule group and its associated schedules are deleted.   This operation is eventually consistent.
     @Sendable
     @inlinable
-    public func deleteScheduleGroup(_ input: DeleteScheduleGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduleGroupOutput {
+    public func deleteScheduleGroup(_ input: DeleteScheduleGroupInput, logger: Logger = .current) async throws -> DeleteScheduleGroupOutput {
         try await self.client.execute(
             operation: "DeleteScheduleGroup", 
             path: "/schedule-groups/{Name}", 
@@ -275,7 +275,7 @@ public struct Scheduler: AWSService {
     public func deleteScheduleGroup(
         clientToken: String? = DeleteScheduleGroupInput.idempotencyToken(),
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScheduleGroupOutput {
         let input = DeleteScheduleGroupInput(
             clientToken: clientToken, 
@@ -287,7 +287,7 @@ public struct Scheduler: AWSService {
     /// Retrieves the specified schedule.
     @Sendable
     @inlinable
-    public func getSchedule(_ input: GetScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScheduleOutput {
+    public func getSchedule(_ input: GetScheduleInput, logger: Logger = .current) async throws -> GetScheduleOutput {
         try await self.client.execute(
             operation: "GetSchedule", 
             path: "/schedules/{Name}", 
@@ -307,7 +307,7 @@ public struct Scheduler: AWSService {
     public func getSchedule(
         groupName: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScheduleOutput {
         let input = GetScheduleInput(
             groupName: groupName, 
@@ -319,7 +319,7 @@ public struct Scheduler: AWSService {
     /// Retrieves the specified schedule group.
     @Sendable
     @inlinable
-    public func getScheduleGroup(_ input: GetScheduleGroupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScheduleGroupOutput {
+    public func getScheduleGroup(_ input: GetScheduleGroupInput, logger: Logger = .current) async throws -> GetScheduleGroupOutput {
         try await self.client.execute(
             operation: "GetScheduleGroup", 
             path: "/schedule-groups/{Name}", 
@@ -337,7 +337,7 @@ public struct Scheduler: AWSService {
     @inlinable
     public func getScheduleGroup(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScheduleGroupOutput {
         let input = GetScheduleGroupInput(
             name: name
@@ -348,7 +348,7 @@ public struct Scheduler: AWSService {
     /// Returns a paginated list of your schedule groups.
     @Sendable
     @inlinable
-    public func listScheduleGroups(_ input: ListScheduleGroupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScheduleGroupsOutput {
+    public func listScheduleGroups(_ input: ListScheduleGroupsInput, logger: Logger = .current) async throws -> ListScheduleGroupsOutput {
         try await self.client.execute(
             operation: "ListScheduleGroups", 
             path: "/schedule-groups", 
@@ -370,7 +370,7 @@ public struct Scheduler: AWSService {
         maxResults: Int? = nil,
         namePrefix: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScheduleGroupsOutput {
         let input = ListScheduleGroupsInput(
             maxResults: maxResults, 
@@ -383,7 +383,7 @@ public struct Scheduler: AWSService {
     /// Returns a paginated list of your EventBridge Scheduler schedules.
     @Sendable
     @inlinable
-    public func listSchedules(_ input: ListSchedulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchedulesOutput {
+    public func listSchedules(_ input: ListSchedulesInput, logger: Logger = .current) async throws -> ListSchedulesOutput {
         try await self.client.execute(
             operation: "ListSchedules", 
             path: "/schedules", 
@@ -409,7 +409,7 @@ public struct Scheduler: AWSService {
         namePrefix: String? = nil,
         nextToken: String? = nil,
         state: ScheduleState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchedulesOutput {
         let input = ListSchedulesInput(
             groupName: groupName, 
@@ -424,7 +424,7 @@ public struct Scheduler: AWSService {
     /// Lists the tags associated with the Scheduler resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -442,7 +442,7 @@ public struct Scheduler: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -453,7 +453,7 @@ public struct Scheduler: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified EventBridge Scheduler resource. You can only assign tags to schedule groups.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -473,7 +473,7 @@ public struct Scheduler: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -485,7 +485,7 @@ public struct Scheduler: AWSService {
     /// Removes one or more tags from the specified EventBridge Scheduler schedule group.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -505,7 +505,7 @@ public struct Scheduler: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -517,7 +517,7 @@ public struct Scheduler: AWSService {
     ///  Updates the specified schedule. When you call UpdateSchedule, EventBridge Scheduler uses all values, including empty values, specified in the request and overrides the existing schedule. This is by design. This means that if you do not set an optional field in your request, that field will be set to its system-default value after the update.   Before calling this operation, we recommend that you call the GetSchedule API operation and make a note of all optional parameters for your UpdateSchedule call.
     @Sendable
     @inlinable
-    public func updateSchedule(_ input: UpdateScheduleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScheduleOutput {
+    public func updateSchedule(_ input: UpdateScheduleInput, logger: Logger = .current) async throws -> UpdateScheduleOutput {
         try await self.client.execute(
             operation: "UpdateSchedule", 
             path: "/schedules/{Name}", 
@@ -559,7 +559,7 @@ public struct Scheduler: AWSService {
         startDate: Date? = nil,
         state: ScheduleState? = nil,
         target: Target,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScheduleOutput {
         let input = UpdateScheduleInput(
             actionAfterCompletion: actionAfterCompletion, 
@@ -601,7 +601,7 @@ extension Scheduler {
     @inlinable
     public func listScheduleGroupsPaginator(
         _ input: ListScheduleGroupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScheduleGroupsInput, ListScheduleGroupsOutput> {
         return .init(
             input: input,
@@ -621,7 +621,7 @@ extension Scheduler {
     public func listScheduleGroupsPaginator(
         maxResults: Int? = nil,
         namePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScheduleGroupsInput, ListScheduleGroupsOutput> {
         let input = ListScheduleGroupsInput(
             maxResults: maxResults, 
@@ -638,7 +638,7 @@ extension Scheduler {
     @inlinable
     public func listSchedulesPaginator(
         _ input: ListSchedulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchedulesInput, ListSchedulesOutput> {
         return .init(
             input: input,
@@ -662,7 +662,7 @@ extension Scheduler {
         maxResults: Int? = nil,
         namePrefix: String? = nil,
         state: ScheduleState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchedulesInput, ListSchedulesOutput> {
         let input = ListSchedulesInput(
             groupName: groupName, 

@@ -167,7 +167,7 @@ public struct Detective: AWSService {
     /// Accepts an invitation for the member account to contribute data to a behavior graph. This operation can only be called by an invited member account.  The request provides the ARN of behavior graph. The member account status in the graph must be INVITED.
     @Sendable
     @inlinable
-    public func acceptInvitation(_ input: AcceptInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func acceptInvitation(_ input: AcceptInvitationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AcceptInvitation", 
             path: "/invitation", 
@@ -185,7 +185,7 @@ public struct Detective: AWSService {
     @inlinable
     public func acceptInvitation(
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AcceptInvitationRequest(
             graphArn: graphArn
@@ -196,7 +196,7 @@ public struct Detective: AWSService {
     /// Gets data source package information for the behavior graph.
     @Sendable
     @inlinable
-    public func batchGetGraphMemberDatasources(_ input: BatchGetGraphMemberDatasourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetGraphMemberDatasourcesResponse {
+    public func batchGetGraphMemberDatasources(_ input: BatchGetGraphMemberDatasourcesRequest, logger: Logger = .current) async throws -> BatchGetGraphMemberDatasourcesResponse {
         try await self.client.execute(
             operation: "BatchGetGraphMemberDatasources", 
             path: "/graph/datasources/get", 
@@ -216,7 +216,7 @@ public struct Detective: AWSService {
     public func batchGetGraphMemberDatasources(
         accountIds: [String],
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetGraphMemberDatasourcesResponse {
         let input = BatchGetGraphMemberDatasourcesRequest(
             accountIds: accountIds, 
@@ -228,7 +228,7 @@ public struct Detective: AWSService {
     /// Gets information on the data source package history for an account.
     @Sendable
     @inlinable
-    public func batchGetMembershipDatasources(_ input: BatchGetMembershipDatasourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetMembershipDatasourcesResponse {
+    public func batchGetMembershipDatasources(_ input: BatchGetMembershipDatasourcesRequest, logger: Logger = .current) async throws -> BatchGetMembershipDatasourcesResponse {
         try await self.client.execute(
             operation: "BatchGetMembershipDatasources", 
             path: "/membership/datasources/get", 
@@ -246,7 +246,7 @@ public struct Detective: AWSService {
     @inlinable
     public func batchGetMembershipDatasources(
         graphArns: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetMembershipDatasourcesResponse {
         let input = BatchGetMembershipDatasourcesRequest(
             graphArns: graphArns
@@ -257,7 +257,7 @@ public struct Detective: AWSService {
     /// Creates a new behavior graph for the calling account, and sets that account as the administrator account. This operation is called by the account that is enabling Detective. The operation also enables Detective for the calling account in the currently selected Region. It returns the ARN of the new behavior graph.  CreateGraph triggers a process to create the corresponding data tables for the new behavior graph. An account can only be the administrator account for one behavior graph within a Region. If the same account calls CreateGraph with the same administrator account, it always returns the same behavior graph ARN. It does not create a new behavior graph.
     @Sendable
     @inlinable
-    public func createGraph(_ input: CreateGraphRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGraphResponse {
+    public func createGraph(_ input: CreateGraphRequest, logger: Logger = .current) async throws -> CreateGraphResponse {
         try await self.client.execute(
             operation: "CreateGraph", 
             path: "/graph", 
@@ -275,7 +275,7 @@ public struct Detective: AWSService {
     @inlinable
     public func createGraph(
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGraphResponse {
         let input = CreateGraphRequest(
             tags: tags
@@ -286,7 +286,7 @@ public struct Detective: AWSService {
     ///  CreateMembers is used to send invitations to accounts. For the organization behavior graph, the Detective administrator account uses CreateMembers to enable organization accounts as member accounts. For invited accounts, CreateMembers sends a request to invite the specified Amazon Web Services accounts to be member accounts in the behavior graph. This operation can only be called by the administrator account for a behavior graph.   CreateMembers verifies the accounts and then invites the verified accounts. The administrator can optionally specify to not send invitation emails to the member accounts. This would be used when the administrator manages their member accounts centrally. For organization accounts in the organization behavior graph, CreateMembers attempts to enable the accounts. The organization accounts do not receive invitations. The request provides the behavior graph ARN and the list of accounts to invite or to enable. The response separates the requested accounts into two lists:   The accounts that CreateMembers was able to process. For invited accounts, includes member accounts that are being verified, that have passed verification and are to be invited, and that have failed verification. For organization accounts in the organization behavior graph, includes accounts that can be enabled and that cannot be enabled.   The accounts that CreateMembers was unable to process. This list includes accounts that were already invited to be member accounts in the behavior graph.
     @Sendable
     @inlinable
-    public func createMembers(_ input: CreateMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMembersResponse {
+    public func createMembers(_ input: CreateMembersRequest, logger: Logger = .current) async throws -> CreateMembersResponse {
         try await self.client.execute(
             operation: "CreateMembers", 
             path: "/graph/members", 
@@ -310,7 +310,7 @@ public struct Detective: AWSService {
         disableEmailNotification: Bool? = nil,
         graphArn: String,
         message: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMembersResponse {
         let input = CreateMembersRequest(
             accounts: accounts, 
@@ -324,7 +324,7 @@ public struct Detective: AWSService {
     /// Disables the specified behavior graph and queues it to be deleted. This operation removes the behavior graph from each member account's list of behavior graphs.  DeleteGraph can only be called by the administrator account for a behavior graph.
     @Sendable
     @inlinable
-    public func deleteGraph(_ input: DeleteGraphRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteGraph(_ input: DeleteGraphRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteGraph", 
             path: "/graph/removal", 
@@ -342,7 +342,7 @@ public struct Detective: AWSService {
     @inlinable
     public func deleteGraph(
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteGraphRequest(
             graphArn: graphArn
@@ -353,7 +353,7 @@ public struct Detective: AWSService {
     /// Removes the specified member accounts from the behavior graph. The removed accounts no longer contribute data to the behavior graph. This operation can only be called by the administrator account for the behavior graph. For invited accounts, the removed accounts are deleted from the list of accounts in the behavior graph. To restore the account, the administrator account must send another invitation. For organization accounts in the organization behavior graph, the Detective administrator account can always enable the organization account again. Organization accounts that are not enabled as member accounts are not included in the ListMembers results for the organization behavior graph. An administrator account cannot use DeleteMembers to remove their own account from the behavior graph. To disable a behavior graph, the administrator account uses the DeleteGraph API method.
     @Sendable
     @inlinable
-    public func deleteMembers(_ input: DeleteMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMembersResponse {
+    public func deleteMembers(_ input: DeleteMembersRequest, logger: Logger = .current) async throws -> DeleteMembersResponse {
         try await self.client.execute(
             operation: "DeleteMembers", 
             path: "/graph/members/removal", 
@@ -373,7 +373,7 @@ public struct Detective: AWSService {
     public func deleteMembers(
         accountIds: [String],
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMembersResponse {
         let input = DeleteMembersRequest(
             accountIds: accountIds, 
@@ -385,7 +385,7 @@ public struct Detective: AWSService {
     /// Returns information about the configuration for the organization behavior graph. Currently indicates whether to automatically enable new organization accounts as member accounts. Can only be called by the Detective administrator account for the organization.
     @Sendable
     @inlinable
-    public func describeOrganizationConfiguration(_ input: DescribeOrganizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationConfigurationResponse {
+    public func describeOrganizationConfiguration(_ input: DescribeOrganizationConfigurationRequest, logger: Logger = .current) async throws -> DescribeOrganizationConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationConfiguration", 
             path: "/orgs/describeOrganizationConfiguration", 
@@ -403,7 +403,7 @@ public struct Detective: AWSService {
     @inlinable
     public func describeOrganizationConfiguration(
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationConfigurationResponse {
         let input = DescribeOrganizationConfigurationRequest(
             graphArn: graphArn
@@ -414,7 +414,7 @@ public struct Detective: AWSService {
     /// Removes the Detective administrator account in the current Region. Deletes the organization behavior graph. Can only be called by the organization management account. Removing the Detective administrator account does not affect the delegated administrator account for Detective in Organizations. To remove the delegated administrator account in Organizations, use the Organizations API. Removing the delegated administrator account also removes the Detective administrator account in all Regions, except for Regions where the Detective administrator account is the organization management account.
     @Sendable
     @inlinable
-    public func disableOrganizationAdminAccount(logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disableOrganizationAdminAccount(logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisableOrganizationAdminAccount", 
             path: "/orgs/disableAdminAccount", 
@@ -427,7 +427,7 @@ public struct Detective: AWSService {
     /// Removes the member account from the specified behavior graph. This operation can only be called by an invited member account that has the ENABLED status.  DisassociateMembership cannot be called by an organization account in the organization behavior graph. For the organization behavior graph, the Detective administrator account determines which organization accounts to enable or disable as member accounts.
     @Sendable
     @inlinable
-    public func disassociateMembership(_ input: DisassociateMembershipRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateMembership(_ input: DisassociateMembershipRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateMembership", 
             path: "/membership/removal", 
@@ -445,7 +445,7 @@ public struct Detective: AWSService {
     @inlinable
     public func disassociateMembership(
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateMembershipRequest(
             graphArn: graphArn
@@ -456,7 +456,7 @@ public struct Detective: AWSService {
     /// Designates the Detective administrator account for the organization in the current Region. If the account does not have Detective enabled, then enables Detective for that account and creates a new behavior graph. Can only be called by the organization management account. If the organization has a delegated administrator account in Organizations, then the Detective administrator account must be either the delegated administrator account or the organization management account. If the organization does not have a delegated administrator account in Organizations, then you can choose any account in the organization. If you choose an account other than the organization management account, Detective calls Organizations to make that account the delegated administrator account for Detective. The organization management account cannot be the delegated administrator account.
     @Sendable
     @inlinable
-    public func enableOrganizationAdminAccount(_ input: EnableOrganizationAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func enableOrganizationAdminAccount(_ input: EnableOrganizationAdminAccountRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "EnableOrganizationAdminAccount", 
             path: "/orgs/enableAdminAccount", 
@@ -474,7 +474,7 @@ public struct Detective: AWSService {
     @inlinable
     public func enableOrganizationAdminAccount(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = EnableOrganizationAdminAccountRequest(
             accountId: accountId
@@ -485,7 +485,7 @@ public struct Detective: AWSService {
     /// Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident.  GetInvestigation returns the investigation results of an investigation for a behavior graph.
     @Sendable
     @inlinable
-    public func getInvestigation(_ input: GetInvestigationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInvestigationResponse {
+    public func getInvestigation(_ input: GetInvestigationRequest, logger: Logger = .current) async throws -> GetInvestigationResponse {
         try await self.client.execute(
             operation: "GetInvestigation", 
             path: "/investigations/getInvestigation", 
@@ -505,7 +505,7 @@ public struct Detective: AWSService {
     public func getInvestigation(
         graphArn: String,
         investigationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInvestigationResponse {
         let input = GetInvestigationRequest(
             graphArn: graphArn, 
@@ -517,7 +517,7 @@ public struct Detective: AWSService {
     /// Returns the membership details for specified member accounts for a behavior graph.
     @Sendable
     @inlinable
-    public func getMembers(_ input: GetMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMembersResponse {
+    public func getMembers(_ input: GetMembersRequest, logger: Logger = .current) async throws -> GetMembersResponse {
         try await self.client.execute(
             operation: "GetMembers", 
             path: "/graph/members/get", 
@@ -537,7 +537,7 @@ public struct Detective: AWSService {
     public func getMembers(
         accountIds: [String],
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMembersResponse {
         let input = GetMembersRequest(
             accountIds: accountIds, 
@@ -549,7 +549,7 @@ public struct Detective: AWSService {
     /// Lists data source packages in the behavior graph.
     @Sendable
     @inlinable
-    public func listDatasourcePackages(_ input: ListDatasourcePackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasourcePackagesResponse {
+    public func listDatasourcePackages(_ input: ListDatasourcePackagesRequest, logger: Logger = .current) async throws -> ListDatasourcePackagesResponse {
         try await self.client.execute(
             operation: "ListDatasourcePackages", 
             path: "/graph/datasources/list", 
@@ -571,7 +571,7 @@ public struct Detective: AWSService {
         graphArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasourcePackagesResponse {
         let input = ListDatasourcePackagesRequest(
             graphArn: graphArn, 
@@ -584,7 +584,7 @@ public struct Detective: AWSService {
     /// Returns the list of behavior graphs that the calling account is an administrator account of. This operation can only be called by an administrator account. Because an account can currently only be the administrator of one behavior graph within a Region, the results always contain a single behavior graph.
     @Sendable
     @inlinable
-    public func listGraphs(_ input: ListGraphsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGraphsResponse {
+    public func listGraphs(_ input: ListGraphsRequest, logger: Logger = .current) async throws -> ListGraphsResponse {
         try await self.client.execute(
             operation: "ListGraphs", 
             path: "/graphs/list", 
@@ -604,7 +604,7 @@ public struct Detective: AWSService {
     public func listGraphs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGraphsResponse {
         let input = ListGraphsRequest(
             maxResults: maxResults, 
@@ -616,7 +616,7 @@ public struct Detective: AWSService {
     /// Gets the indicators from an investigation. You can use the information from the indicators to determine if an IAM user and/or IAM role is involved in an unusual activity that could indicate malicious behavior and its impact.
     @Sendable
     @inlinable
-    public func listIndicators(_ input: ListIndicatorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIndicatorsResponse {
+    public func listIndicators(_ input: ListIndicatorsRequest, logger: Logger = .current) async throws -> ListIndicatorsResponse {
         try await self.client.execute(
             operation: "ListIndicators", 
             path: "/investigations/listIndicators", 
@@ -642,7 +642,7 @@ public struct Detective: AWSService {
         investigationId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIndicatorsResponse {
         let input = ListIndicatorsRequest(
             graphArn: graphArn, 
@@ -657,7 +657,7 @@ public struct Detective: AWSService {
     /// Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident. ListInvestigations lists all active Detective investigations.
     @Sendable
     @inlinable
-    public func listInvestigations(_ input: ListInvestigationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvestigationsResponse {
+    public func listInvestigations(_ input: ListInvestigationsRequest, logger: Logger = .current) async throws -> ListInvestigationsResponse {
         try await self.client.execute(
             operation: "ListInvestigations", 
             path: "/investigations/listInvestigations", 
@@ -683,7 +683,7 @@ public struct Detective: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortCriteria: SortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvestigationsResponse {
         let input = ListInvestigationsRequest(
             filterCriteria: filterCriteria, 
@@ -698,7 +698,7 @@ public struct Detective: AWSService {
     /// Retrieves the list of open and accepted behavior graph invitations for the member account. This operation can only be called by an invited member account. Open invitations are invitations that the member account has not responded to. The results do not include behavior graphs for which the member account declined the invitation. The results also do not include behavior graphs that the member account resigned from or was removed from.
     @Sendable
     @inlinable
-    public func listInvitations(_ input: ListInvitationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInvitationsResponse {
+    public func listInvitations(_ input: ListInvitationsRequest, logger: Logger = .current) async throws -> ListInvitationsResponse {
         try await self.client.execute(
             operation: "ListInvitations", 
             path: "/invitations/list", 
@@ -718,7 +718,7 @@ public struct Detective: AWSService {
     public func listInvitations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInvitationsResponse {
         let input = ListInvitationsRequest(
             maxResults: maxResults, 
@@ -730,7 +730,7 @@ public struct Detective: AWSService {
     /// Retrieves the list of member accounts for a behavior graph. For invited accounts, the results do not include member accounts that were removed from the behavior graph. For the organization behavior graph, the results do not include organization accounts that the Detective administrator account has not enabled as member accounts.
     @Sendable
     @inlinable
-    public func listMembers(_ input: ListMembersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMembersResponse {
+    public func listMembers(_ input: ListMembersRequest, logger: Logger = .current) async throws -> ListMembersResponse {
         try await self.client.execute(
             operation: "ListMembers", 
             path: "/graph/members/list", 
@@ -752,7 +752,7 @@ public struct Detective: AWSService {
         graphArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMembersResponse {
         let input = ListMembersRequest(
             graphArn: graphArn, 
@@ -765,7 +765,7 @@ public struct Detective: AWSService {
     /// Returns information about the Detective administrator account for an organization. Can only be called by the organization management account.
     @Sendable
     @inlinable
-    public func listOrganizationAdminAccounts(_ input: ListOrganizationAdminAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationAdminAccountsResponse {
+    public func listOrganizationAdminAccounts(_ input: ListOrganizationAdminAccountsRequest, logger: Logger = .current) async throws -> ListOrganizationAdminAccountsResponse {
         try await self.client.execute(
             operation: "ListOrganizationAdminAccounts", 
             path: "/orgs/adminAccountslist", 
@@ -785,7 +785,7 @@ public struct Detective: AWSService {
     public func listOrganizationAdminAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationAdminAccountsResponse {
         let input = ListOrganizationAdminAccountsRequest(
             maxResults: maxResults, 
@@ -797,7 +797,7 @@ public struct Detective: AWSService {
     /// Returns the tag values that are assigned to a behavior graph.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -815,7 +815,7 @@ public struct Detective: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -826,7 +826,7 @@ public struct Detective: AWSService {
     /// Rejects an invitation to contribute the account data to a behavior graph. This operation must be called by an invited member account that has the INVITED status.  RejectInvitation cannot be called by an organization account in the organization behavior graph. In the organization behavior graph, organization accounts do not receive an invitation.
     @Sendable
     @inlinable
-    public func rejectInvitation(_ input: RejectInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func rejectInvitation(_ input: RejectInvitationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RejectInvitation", 
             path: "/invitation/removal", 
@@ -844,7 +844,7 @@ public struct Detective: AWSService {
     @inlinable
     public func rejectInvitation(
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RejectInvitationRequest(
             graphArn: graphArn
@@ -855,7 +855,7 @@ public struct Detective: AWSService {
     /// Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident. StartInvestigation initiates an investigation on an entity in a behavior graph.
     @Sendable
     @inlinable
-    public func startInvestigation(_ input: StartInvestigationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartInvestigationResponse {
+    public func startInvestigation(_ input: StartInvestigationRequest, logger: Logger = .current) async throws -> StartInvestigationResponse {
         try await self.client.execute(
             operation: "StartInvestigation", 
             path: "/investigations/startInvestigation", 
@@ -879,7 +879,7 @@ public struct Detective: AWSService {
         graphArn: String,
         scopeEndTime: Date,
         scopeStartTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartInvestigationResponse {
         let input = StartInvestigationRequest(
             entityArn: entityArn, 
@@ -893,7 +893,7 @@ public struct Detective: AWSService {
     /// Sends a request to enable data ingest for a member account that has a status of ACCEPTED_BUT_DISABLED. For valid member accounts, the status is updated as follows.   If Detective enabled the member account, then the new status is ENABLED.   If Detective cannot enable the member account, the status remains ACCEPTED_BUT_DISABLED.
     @Sendable
     @inlinable
-    public func startMonitoringMember(_ input: StartMonitoringMemberRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startMonitoringMember(_ input: StartMonitoringMemberRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartMonitoringMember", 
             path: "/graph/member/monitoringstate", 
@@ -913,7 +913,7 @@ public struct Detective: AWSService {
     public func startMonitoringMember(
         accountId: String,
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartMonitoringMemberRequest(
             accountId: accountId, 
@@ -925,7 +925,7 @@ public struct Detective: AWSService {
     /// Applies tag values to a behavior graph.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -945,7 +945,7 @@ public struct Detective: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -957,7 +957,7 @@ public struct Detective: AWSService {
     /// Removes tags from a behavior graph.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -977,7 +977,7 @@ public struct Detective: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -989,7 +989,7 @@ public struct Detective: AWSService {
     /// Starts a data source package for the Detective behavior graph.
     @Sendable
     @inlinable
-    public func updateDatasourcePackages(_ input: UpdateDatasourcePackagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateDatasourcePackages(_ input: UpdateDatasourcePackagesRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateDatasourcePackages", 
             path: "/graph/datasources/update", 
@@ -1009,7 +1009,7 @@ public struct Detective: AWSService {
     public func updateDatasourcePackages(
         datasourcePackages: [DatasourcePackage],
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateDatasourcePackagesRequest(
             datasourcePackages: datasourcePackages, 
@@ -1021,7 +1021,7 @@ public struct Detective: AWSService {
     /// Updates the state of an investigation.
     @Sendable
     @inlinable
-    public func updateInvestigationState(_ input: UpdateInvestigationStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateInvestigationState(_ input: UpdateInvestigationStateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateInvestigationState", 
             path: "/investigations/updateInvestigationState", 
@@ -1043,7 +1043,7 @@ public struct Detective: AWSService {
         graphArn: String,
         investigationId: String,
         state: State,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateInvestigationStateRequest(
             graphArn: graphArn, 
@@ -1056,7 +1056,7 @@ public struct Detective: AWSService {
     /// Updates the configuration for the Organizations integration in the current Region. Can only be called by the Detective administrator account for the organization.
     @Sendable
     @inlinable
-    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateOrganizationConfiguration(_ input: UpdateOrganizationConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateOrganizationConfiguration", 
             path: "/orgs/updateOrganizationConfiguration", 
@@ -1076,7 +1076,7 @@ public struct Detective: AWSService {
     public func updateOrganizationConfiguration(
         autoEnable: Bool? = nil,
         graphArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateOrganizationConfigurationRequest(
             autoEnable: autoEnable, 
@@ -1107,7 +1107,7 @@ extension Detective {
     @inlinable
     public func listDatasourcePackagesPaginator(
         _ input: ListDatasourcePackagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasourcePackagesRequest, ListDatasourcePackagesResponse> {
         return .init(
             input: input,
@@ -1127,7 +1127,7 @@ extension Detective {
     public func listDatasourcePackagesPaginator(
         graphArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasourcePackagesRequest, ListDatasourcePackagesResponse> {
         let input = ListDatasourcePackagesRequest(
             graphArn: graphArn, 
@@ -1144,7 +1144,7 @@ extension Detective {
     @inlinable
     public func listGraphsPaginator(
         _ input: ListGraphsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGraphsRequest, ListGraphsResponse> {
         return .init(
             input: input,
@@ -1162,7 +1162,7 @@ extension Detective {
     @inlinable
     public func listGraphsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGraphsRequest, ListGraphsResponse> {
         let input = ListGraphsRequest(
             maxResults: maxResults
@@ -1178,7 +1178,7 @@ extension Detective {
     @inlinable
     public func listInvitationsPaginator(
         _ input: ListInvitationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInvitationsRequest, ListInvitationsResponse> {
         return .init(
             input: input,
@@ -1196,7 +1196,7 @@ extension Detective {
     @inlinable
     public func listInvitationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInvitationsRequest, ListInvitationsResponse> {
         let input = ListInvitationsRequest(
             maxResults: maxResults
@@ -1212,7 +1212,7 @@ extension Detective {
     @inlinable
     public func listMembersPaginator(
         _ input: ListMembersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         return .init(
             input: input,
@@ -1232,7 +1232,7 @@ extension Detective {
     public func listMembersPaginator(
         graphArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMembersRequest, ListMembersResponse> {
         let input = ListMembersRequest(
             graphArn: graphArn, 
@@ -1249,7 +1249,7 @@ extension Detective {
     @inlinable
     public func listOrganizationAdminAccountsPaginator(
         _ input: ListOrganizationAdminAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationAdminAccountsRequest, ListOrganizationAdminAccountsResponse> {
         return .init(
             input: input,
@@ -1267,7 +1267,7 @@ extension Detective {
     @inlinable
     public func listOrganizationAdminAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationAdminAccountsRequest, ListOrganizationAdminAccountsResponse> {
         let input = ListOrganizationAdminAccountsRequest(
             maxResults: maxResults

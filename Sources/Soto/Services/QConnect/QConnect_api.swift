@@ -128,7 +128,7 @@ public struct QConnect: AWSService {
     /// Activates a specific version of the Amazon Q in Connect message template. After the version is activated, the previous active version will be deactivated automatically. You can use the $ACTIVE_VERSION qualifier later to reference the version that is in active status.
     @Sendable
     @inlinable
-    public func activateMessageTemplate(_ input: ActivateMessageTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateMessageTemplateResponse {
+    public func activateMessageTemplate(_ input: ActivateMessageTemplateRequest, logger: Logger = .current) async throws -> ActivateMessageTemplateResponse {
         try await self.client.execute(
             operation: "ActivateMessageTemplate", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/activate", 
@@ -150,7 +150,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         messageTemplateId: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateMessageTemplateResponse {
         let input = ActivateMessageTemplateRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -163,7 +163,7 @@ public struct QConnect: AWSService {
     /// Creates an Amazon Q in Connect AI Agent.
     @Sendable
     @inlinable
-    public func createAIAgent(_ input: CreateAIAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAIAgentResponse {
+    public func createAIAgent(_ input: CreateAIAgentRequest, logger: Logger = .current) async throws -> CreateAIAgentResponse {
         try await self.client.execute(
             operation: "CreateAIAgent", 
             path: "/assistants/{assistantId}/aiagents", 
@@ -195,7 +195,7 @@ public struct QConnect: AWSService {
         tags: [String: String]? = nil,
         type: AIAgentType,
         visibilityStatus: VisibilityStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAIAgentResponse {
         let input = CreateAIAgentRequest(
             assistantId: assistantId, 
@@ -213,7 +213,7 @@ public struct QConnect: AWSService {
     /// Creates and Amazon Q in Connect AI Agent version.
     @Sendable
     @inlinable
-    public func createAIAgentVersion(_ input: CreateAIAgentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAIAgentVersionResponse {
+    public func createAIAgentVersion(_ input: CreateAIAgentVersionRequest, logger: Logger = .current) async throws -> CreateAIAgentVersionResponse {
         try await self.client.execute(
             operation: "CreateAIAgentVersion", 
             path: "/assistants/{assistantId}/aiagents/{aiAgentId}/versions", 
@@ -237,7 +237,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         clientToken: String? = CreateAIAgentVersionRequest.idempotencyToken(),
         modifiedTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAIAgentVersionResponse {
         let input = CreateAIAgentVersionRequest(
             aiAgentId: aiAgentId, 
@@ -251,7 +251,7 @@ public struct QConnect: AWSService {
     /// Creates an Amazon Q in Connect AI Guardrail.
     @Sendable
     @inlinable
-    public func createAIGuardrail(_ input: CreateAIGuardrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAIGuardrailResponse {
+    public func createAIGuardrail(_ input: CreateAIGuardrailRequest, logger: Logger = .current) async throws -> CreateAIGuardrailResponse {
         try await self.client.execute(
             operation: "CreateAIGuardrail", 
             path: "/assistants/{assistantId}/aiguardrails", 
@@ -293,7 +293,7 @@ public struct QConnect: AWSService {
         topicPolicyConfig: AIGuardrailTopicPolicyConfig? = nil,
         visibilityStatus: VisibilityStatus,
         wordPolicyConfig: AIGuardrailWordPolicyConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAIGuardrailResponse {
         let input = CreateAIGuardrailRequest(
             assistantId: assistantId, 
@@ -316,7 +316,7 @@ public struct QConnect: AWSService {
     /// Creates an Amazon Q in Connect AI Guardrail version.
     @Sendable
     @inlinable
-    public func createAIGuardrailVersion(_ input: CreateAIGuardrailVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAIGuardrailVersionResponse {
+    public func createAIGuardrailVersion(_ input: CreateAIGuardrailVersionRequest, logger: Logger = .current) async throws -> CreateAIGuardrailVersionResponse {
         try await self.client.execute(
             operation: "CreateAIGuardrailVersion", 
             path: "/assistants/{assistantId}/aiguardrails/{aiGuardrailId}/versions", 
@@ -340,7 +340,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         clientToken: String? = CreateAIGuardrailVersionRequest.idempotencyToken(),
         modifiedTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAIGuardrailVersionResponse {
         let input = CreateAIGuardrailVersionRequest(
             aiGuardrailId: aiGuardrailId, 
@@ -354,7 +354,7 @@ public struct QConnect: AWSService {
     /// Creates an Amazon Q in Connect AI Prompt.
     @Sendable
     @inlinable
-    public func createAIPrompt(_ input: CreateAIPromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAIPromptResponse {
+    public func createAIPrompt(_ input: CreateAIPromptRequest, logger: Logger = .current) async throws -> CreateAIPromptResponse {
         try await self.client.execute(
             operation: "CreateAIPrompt", 
             path: "/assistants/{assistantId}/aiprompts", 
@@ -394,7 +394,7 @@ public struct QConnect: AWSService {
         templateType: AIPromptTemplateType,
         type: AIPromptType,
         visibilityStatus: VisibilityStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAIPromptResponse {
         let input = CreateAIPromptRequest(
             apiFormat: apiFormat, 
@@ -416,7 +416,7 @@ public struct QConnect: AWSService {
     /// Creates an Amazon Q in Connect AI Prompt version.
     @Sendable
     @inlinable
-    public func createAIPromptVersion(_ input: CreateAIPromptVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAIPromptVersionResponse {
+    public func createAIPromptVersion(_ input: CreateAIPromptVersionRequest, logger: Logger = .current) async throws -> CreateAIPromptVersionResponse {
         try await self.client.execute(
             operation: "CreateAIPromptVersion", 
             path: "/assistants/{assistantId}/aiprompts/{aiPromptId}/versions", 
@@ -440,7 +440,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         clientToken: String? = CreateAIPromptVersionRequest.idempotencyToken(),
         modifiedTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAIPromptVersionResponse {
         let input = CreateAIPromptVersionRequest(
             aiPromptId: aiPromptId, 
@@ -454,7 +454,7 @@ public struct QConnect: AWSService {
     /// Creates an Amazon Q in Connect assistant.
     @Sendable
     @inlinable
-    public func createAssistant(_ input: CreateAssistantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssistantResponse {
+    public func createAssistant(_ input: CreateAssistantRequest, logger: Logger = .current) async throws -> CreateAssistantResponse {
         try await self.client.execute(
             operation: "CreateAssistant", 
             path: "/assistants", 
@@ -482,7 +482,7 @@ public struct QConnect: AWSService {
         serverSideEncryptionConfiguration: ServerSideEncryptionConfiguration? = nil,
         tags: [String: String]? = nil,
         type: AssistantType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssistantResponse {
         let input = CreateAssistantRequest(
             clientToken: clientToken, 
@@ -498,7 +498,7 @@ public struct QConnect: AWSService {
     /// Creates an association between an Amazon Q in Connect assistant and another resource. Currently, the only supported association is with a knowledge base. An assistant can have only a single association.
     @Sendable
     @inlinable
-    public func createAssistantAssociation(_ input: CreateAssistantAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssistantAssociationResponse {
+    public func createAssistantAssociation(_ input: CreateAssistantAssociationRequest, logger: Logger = .current) async throws -> CreateAssistantAssociationResponse {
         try await self.client.execute(
             operation: "CreateAssistantAssociation", 
             path: "/assistants/{assistantId}/associations", 
@@ -524,7 +524,7 @@ public struct QConnect: AWSService {
         associationType: AssociationType,
         clientToken: String? = CreateAssistantAssociationRequest.idempotencyToken(),
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssistantAssociationResponse {
         let input = CreateAssistantAssociationRequest(
             assistantId: assistantId, 
@@ -539,7 +539,7 @@ public struct QConnect: AWSService {
     /// Creates Amazon Q in Connect content. Before to calling this API, use StartContentUpload to upload an asset.
     @Sendable
     @inlinable
-    public func createContent(_ input: CreateContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContentResponse {
+    public func createContent(_ input: CreateContentRequest, logger: Logger = .current) async throws -> CreateContentResponse {
         try await self.client.execute(
             operation: "CreateContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents", 
@@ -571,7 +571,7 @@ public struct QConnect: AWSService {
         tags: [String: String]? = nil,
         title: String? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContentResponse {
         let input = CreateContentRequest(
             clientToken: clientToken, 
@@ -589,7 +589,7 @@ public struct QConnect: AWSService {
     /// Creates an association between a content resource in a knowledge base and step-by-step guides. Step-by-step guides offer instructions to agents for resolving common customer issues. You create a content association to integrate Amazon Q in Connect and step-by-step guides.  After you integrate Amazon Q and step-by-step guides, when Amazon Q provides a recommendation to an agent based on the intent that it's detected, it also provides them with the option to start the step-by-step guide that you have associated with the content. Note the following limitations:   You can create only one content association for each content resource in a knowledge base.   You can associate a step-by-step guide with multiple content resources.   For more information, see Integrate Amazon Q in Connect with step-by-step guides in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func createContentAssociation(_ input: CreateContentAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContentAssociationResponse {
+    public func createContentAssociation(_ input: CreateContentAssociationRequest, logger: Logger = .current) async throws -> CreateContentAssociationResponse {
         try await self.client.execute(
             operation: "CreateContentAssociation", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/associations", 
@@ -617,7 +617,7 @@ public struct QConnect: AWSService {
         contentId: String,
         knowledgeBaseId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContentAssociationResponse {
         let input = CreateContentAssociationRequest(
             association: association, 
@@ -633,7 +633,7 @@ public struct QConnect: AWSService {
     /// Creates a knowledge base.  When using this API, you cannot reuse Amazon AppIntegrations DataIntegrations with external knowledge bases such as Salesforce and ServiceNow. If you do, you'll get an InvalidRequestException error.  For example, you're programmatically managing your external knowledge base, and you want to add or remove one of the fields that is being ingested from Salesforce. Do the following:   Call DeleteKnowledgeBase.   Call DeleteDataIntegration.   Call CreateDataIntegration to recreate the DataIntegration or a create different one.   Call CreateKnowledgeBase.
     @Sendable
     @inlinable
-    public func createKnowledgeBase(_ input: CreateKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKnowledgeBaseResponse {
+    public func createKnowledgeBase(_ input: CreateKnowledgeBaseRequest, logger: Logger = .current) async throws -> CreateKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "CreateKnowledgeBase", 
             path: "/knowledgeBases", 
@@ -667,7 +667,7 @@ public struct QConnect: AWSService {
         sourceConfiguration: SourceConfiguration? = nil,
         tags: [String: String]? = nil,
         vectorIngestionConfiguration: VectorIngestionConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKnowledgeBaseResponse {
         let input = CreateKnowledgeBaseRequest(
             clientToken: clientToken, 
@@ -686,7 +686,7 @@ public struct QConnect: AWSService {
     /// Creates an Amazon Q in Connect message template. The name of the message template has to be unique for each knowledge base. The channel subtype of the message template is immutable and cannot be modified after creation. After the message template is created, you can use the $LATEST qualifier to reference the created message template.
     @Sendable
     @inlinable
-    public func createMessageTemplate(_ input: CreateMessageTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMessageTemplateResponse {
+    public func createMessageTemplate(_ input: CreateMessageTemplateRequest, logger: Logger = .current) async throws -> CreateMessageTemplateResponse {
         try await self.client.execute(
             operation: "CreateMessageTemplate", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates", 
@@ -724,7 +724,7 @@ public struct QConnect: AWSService {
         name: String? = nil,
         sourceConfiguration: MessageTemplateSourceConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMessageTemplateResponse {
         let input = CreateMessageTemplateRequest(
             channelSubtype: channelSubtype, 
@@ -745,7 +745,7 @@ public struct QConnect: AWSService {
     /// Uploads an attachment file to the specified Amazon Q in Connect message template. The name of the message template attachment has to be unique for each message template referenced by the $LATEST qualifier. The body of the attachment file should be encoded using base64 encoding. After the file is uploaded, you can use the pre-signed Amazon S3 URL returned in response to download the uploaded file.
     @Sendable
     @inlinable
-    public func createMessageTemplateAttachment(_ input: CreateMessageTemplateAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMessageTemplateAttachmentResponse {
+    public func createMessageTemplateAttachment(_ input: CreateMessageTemplateAttachmentRequest, logger: Logger = .current) async throws -> CreateMessageTemplateAttachmentResponse {
         try await self.client.execute(
             operation: "CreateMessageTemplateAttachment", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/attachments", 
@@ -773,7 +773,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         messageTemplateId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMessageTemplateAttachmentResponse {
         let input = CreateMessageTemplateAttachmentRequest(
             body: body, 
@@ -789,7 +789,7 @@ public struct QConnect: AWSService {
     /// Creates a new Amazon Q in Connect message template version from the current content and configuration of a message template. Versions are immutable and monotonically increasing. Once a version is created, you can reference a specific version of the message template by passing in &lt;message-template-id&gt;:&lt;versionNumber&gt; as the message template identifier. An error is displayed if the supplied messageTemplateContentSha256 is different from the messageTemplateContentSha256 of the message template with $LATEST qualifier. If multiple CreateMessageTemplateVersion requests are made while the message template remains the same, only the first invocation creates a new version and the succeeding requests will return the same response as the first invocation.
     @Sendable
     @inlinable
-    public func createMessageTemplateVersion(_ input: CreateMessageTemplateVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMessageTemplateVersionResponse {
+    public func createMessageTemplateVersion(_ input: CreateMessageTemplateVersionRequest, logger: Logger = .current) async throws -> CreateMessageTemplateVersionResponse {
         try await self.client.execute(
             operation: "CreateMessageTemplateVersion", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/versions", 
@@ -811,7 +811,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         messageTemplateContentSha256: String? = nil,
         messageTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMessageTemplateVersionResponse {
         let input = CreateMessageTemplateVersionRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -824,7 +824,7 @@ public struct QConnect: AWSService {
     /// Creates an Amazon Q in Connect quick response.
     @Sendable
     @inlinable
-    public func createQuickResponse(_ input: CreateQuickResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQuickResponseResponse {
+    public func createQuickResponse(_ input: CreateQuickResponseRequest, logger: Logger = .current) async throws -> CreateQuickResponseResponse {
         try await self.client.execute(
             operation: "CreateQuickResponse", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses", 
@@ -864,7 +864,7 @@ public struct QConnect: AWSService {
         name: String,
         shortcutKey: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQuickResponseResponse {
         let input = CreateQuickResponseRequest(
             channels: channels, 
@@ -886,7 +886,7 @@ public struct QConnect: AWSService {
     /// Creates a session. A session is a contextual container used for generating recommendations. Connect Customer creates a new Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled.
     @Sendable
     @inlinable
-    public func createSession(_ input: CreateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSessionResponse {
+    public func createSession(_ input: CreateSessionRequest, logger: Logger = .current) async throws -> CreateSessionResponse {
         try await self.client.execute(
             operation: "CreateSession", 
             path: "/assistants/{assistantId}/sessions", 
@@ -922,7 +922,7 @@ public struct QConnect: AWSService {
         removeOrchestratorConfigurationList: Bool? = nil,
         tagFilter: TagFilter? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSessionResponse {
         let input = CreateSessionRequest(
             aiAgentConfiguration: aiAgentConfiguration, 
@@ -942,7 +942,7 @@ public struct QConnect: AWSService {
     /// Deactivates a specific version of the Amazon Q in Connect message template . After the version is deactivated, you can no longer use the $ACTIVE_VERSION qualifier to reference the version in active status.
     @Sendable
     @inlinable
-    public func deactivateMessageTemplate(_ input: DeactivateMessageTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeactivateMessageTemplateResponse {
+    public func deactivateMessageTemplate(_ input: DeactivateMessageTemplateRequest, logger: Logger = .current) async throws -> DeactivateMessageTemplateResponse {
         try await self.client.execute(
             operation: "DeactivateMessageTemplate", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/deactivate", 
@@ -964,7 +964,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         messageTemplateId: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeactivateMessageTemplateResponse {
         let input = DeactivateMessageTemplateRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -977,7 +977,7 @@ public struct QConnect: AWSService {
     /// Deletes an Amazon Q in Connect AI Agent.
     @Sendable
     @inlinable
-    public func deleteAIAgent(_ input: DeleteAIAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAIAgentResponse {
+    public func deleteAIAgent(_ input: DeleteAIAgentRequest, logger: Logger = .current) async throws -> DeleteAIAgentResponse {
         try await self.client.execute(
             operation: "DeleteAIAgent", 
             path: "/assistants/{assistantId}/aiagents/{aiAgentId}", 
@@ -997,7 +997,7 @@ public struct QConnect: AWSService {
     public func deleteAIAgent(
         aiAgentId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAIAgentResponse {
         let input = DeleteAIAgentRequest(
             aiAgentId: aiAgentId, 
@@ -1009,7 +1009,7 @@ public struct QConnect: AWSService {
     /// Deletes an Amazon Q in Connect AI Agent Version.
     @Sendable
     @inlinable
-    public func deleteAIAgentVersion(_ input: DeleteAIAgentVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAIAgentVersionResponse {
+    public func deleteAIAgentVersion(_ input: DeleteAIAgentVersionRequest, logger: Logger = .current) async throws -> DeleteAIAgentVersionResponse {
         try await self.client.execute(
             operation: "DeleteAIAgentVersion", 
             path: "/assistants/{assistantId}/aiagents/{aiAgentId}/versions/{versionNumber}", 
@@ -1031,7 +1031,7 @@ public struct QConnect: AWSService {
         aiAgentId: String,
         assistantId: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAIAgentVersionResponse {
         let input = DeleteAIAgentVersionRequest(
             aiAgentId: aiAgentId, 
@@ -1044,7 +1044,7 @@ public struct QConnect: AWSService {
     /// Deletes an Amazon Q in Connect AI Guardrail.
     @Sendable
     @inlinable
-    public func deleteAIGuardrail(_ input: DeleteAIGuardrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAIGuardrailResponse {
+    public func deleteAIGuardrail(_ input: DeleteAIGuardrailRequest, logger: Logger = .current) async throws -> DeleteAIGuardrailResponse {
         try await self.client.execute(
             operation: "DeleteAIGuardrail", 
             path: "/assistants/{assistantId}/aiguardrails/{aiGuardrailId}", 
@@ -1064,7 +1064,7 @@ public struct QConnect: AWSService {
     public func deleteAIGuardrail(
         aiGuardrailId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAIGuardrailResponse {
         let input = DeleteAIGuardrailRequest(
             aiGuardrailId: aiGuardrailId, 
@@ -1076,7 +1076,7 @@ public struct QConnect: AWSService {
     /// Delete and Amazon Q in Connect AI Guardrail version.
     @Sendable
     @inlinable
-    public func deleteAIGuardrailVersion(_ input: DeleteAIGuardrailVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAIGuardrailVersionResponse {
+    public func deleteAIGuardrailVersion(_ input: DeleteAIGuardrailVersionRequest, logger: Logger = .current) async throws -> DeleteAIGuardrailVersionResponse {
         try await self.client.execute(
             operation: "DeleteAIGuardrailVersion", 
             path: "/assistants/{assistantId}/aiguardrails/{aiGuardrailId}/versions/{versionNumber}", 
@@ -1098,7 +1098,7 @@ public struct QConnect: AWSService {
         aiGuardrailId: String,
         assistantId: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAIGuardrailVersionResponse {
         let input = DeleteAIGuardrailVersionRequest(
             aiGuardrailId: aiGuardrailId, 
@@ -1111,7 +1111,7 @@ public struct QConnect: AWSService {
     /// Deletes an Amazon Q in Connect AI Prompt.
     @Sendable
     @inlinable
-    public func deleteAIPrompt(_ input: DeleteAIPromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAIPromptResponse {
+    public func deleteAIPrompt(_ input: DeleteAIPromptRequest, logger: Logger = .current) async throws -> DeleteAIPromptResponse {
         try await self.client.execute(
             operation: "DeleteAIPrompt", 
             path: "/assistants/{assistantId}/aiprompts/{aiPromptId}", 
@@ -1131,7 +1131,7 @@ public struct QConnect: AWSService {
     public func deleteAIPrompt(
         aiPromptId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAIPromptResponse {
         let input = DeleteAIPromptRequest(
             aiPromptId: aiPromptId, 
@@ -1143,7 +1143,7 @@ public struct QConnect: AWSService {
     /// Delete and Amazon Q in Connect AI Prompt version.
     @Sendable
     @inlinable
-    public func deleteAIPromptVersion(_ input: DeleteAIPromptVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAIPromptVersionResponse {
+    public func deleteAIPromptVersion(_ input: DeleteAIPromptVersionRequest, logger: Logger = .current) async throws -> DeleteAIPromptVersionResponse {
         try await self.client.execute(
             operation: "DeleteAIPromptVersion", 
             path: "/assistants/{assistantId}/aiprompts/{aiPromptId}/versions/{versionNumber}", 
@@ -1165,7 +1165,7 @@ public struct QConnect: AWSService {
         aiPromptId: String,
         assistantId: String,
         versionNumber: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAIPromptVersionResponse {
         let input = DeleteAIPromptVersionRequest(
             aiPromptId: aiPromptId, 
@@ -1178,7 +1178,7 @@ public struct QConnect: AWSService {
     /// Deletes an assistant.
     @Sendable
     @inlinable
-    public func deleteAssistant(_ input: DeleteAssistantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssistantResponse {
+    public func deleteAssistant(_ input: DeleteAssistantRequest, logger: Logger = .current) async throws -> DeleteAssistantResponse {
         try await self.client.execute(
             operation: "DeleteAssistant", 
             path: "/assistants/{assistantId}", 
@@ -1196,7 +1196,7 @@ public struct QConnect: AWSService {
     @inlinable
     public func deleteAssistant(
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssistantResponse {
         let input = DeleteAssistantRequest(
             assistantId: assistantId
@@ -1207,7 +1207,7 @@ public struct QConnect: AWSService {
     /// Deletes an assistant association.
     @Sendable
     @inlinable
-    public func deleteAssistantAssociation(_ input: DeleteAssistantAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssistantAssociationResponse {
+    public func deleteAssistantAssociation(_ input: DeleteAssistantAssociationRequest, logger: Logger = .current) async throws -> DeleteAssistantAssociationResponse {
         try await self.client.execute(
             operation: "DeleteAssistantAssociation", 
             path: "/assistants/{assistantId}/associations/{assistantAssociationId}", 
@@ -1227,7 +1227,7 @@ public struct QConnect: AWSService {
     public func deleteAssistantAssociation(
         assistantAssociationId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssistantAssociationResponse {
         let input = DeleteAssistantAssociationRequest(
             assistantAssociationId: assistantAssociationId, 
@@ -1239,7 +1239,7 @@ public struct QConnect: AWSService {
     /// Deletes the content.
     @Sendable
     @inlinable
-    public func deleteContent(_ input: DeleteContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContentResponse {
+    public func deleteContent(_ input: DeleteContentRequest, logger: Logger = .current) async throws -> DeleteContentResponse {
         try await self.client.execute(
             operation: "DeleteContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}", 
@@ -1259,7 +1259,7 @@ public struct QConnect: AWSService {
     public func deleteContent(
         contentId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContentResponse {
         let input = DeleteContentRequest(
             contentId: contentId, 
@@ -1271,7 +1271,7 @@ public struct QConnect: AWSService {
     /// Deletes the content association.  For more information about content associations--what they are and when they are used--see Integrate Amazon Q in Connect with step-by-step guides in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func deleteContentAssociation(_ input: DeleteContentAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContentAssociationResponse {
+    public func deleteContentAssociation(_ input: DeleteContentAssociationRequest, logger: Logger = .current) async throws -> DeleteContentAssociationResponse {
         try await self.client.execute(
             operation: "DeleteContentAssociation", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/associations/{contentAssociationId}", 
@@ -1293,7 +1293,7 @@ public struct QConnect: AWSService {
         contentAssociationId: String,
         contentId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContentAssociationResponse {
         let input = DeleteContentAssociationRequest(
             contentAssociationId: contentAssociationId, 
@@ -1306,7 +1306,7 @@ public struct QConnect: AWSService {
     /// Deletes the quick response import job.
     @Sendable
     @inlinable
-    public func deleteImportJob(_ input: DeleteImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteImportJobResponse {
+    public func deleteImportJob(_ input: DeleteImportJobRequest, logger: Logger = .current) async throws -> DeleteImportJobResponse {
         try await self.client.execute(
             operation: "DeleteImportJob", 
             path: "/knowledgeBases/{knowledgeBaseId}/importJobs/{importJobId}", 
@@ -1326,7 +1326,7 @@ public struct QConnect: AWSService {
     public func deleteImportJob(
         importJobId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteImportJobResponse {
         let input = DeleteImportJobRequest(
             importJobId: importJobId, 
@@ -1338,7 +1338,7 @@ public struct QConnect: AWSService {
     /// Deletes the knowledge base.  When you use this API to delete an external knowledge base such as Salesforce or ServiceNow, you must also delete the Amazon AppIntegrations DataIntegration. This is because you can't reuse the DataIntegration after it's been associated with an external knowledge base. However, you can delete and recreate it. See DeleteDataIntegration and CreateDataIntegration in the Amazon AppIntegrations API Reference.
     @Sendable
     @inlinable
-    public func deleteKnowledgeBase(_ input: DeleteKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKnowledgeBaseResponse {
+    public func deleteKnowledgeBase(_ input: DeleteKnowledgeBaseRequest, logger: Logger = .current) async throws -> DeleteKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "DeleteKnowledgeBase", 
             path: "/knowledgeBases/{knowledgeBaseId}", 
@@ -1356,7 +1356,7 @@ public struct QConnect: AWSService {
     @inlinable
     public func deleteKnowledgeBase(
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKnowledgeBaseResponse {
         let input = DeleteKnowledgeBaseRequest(
             knowledgeBaseId: knowledgeBaseId
@@ -1367,7 +1367,7 @@ public struct QConnect: AWSService {
     /// Deletes an Amazon Q in Connect message template entirely or a specific version of the message template if version is supplied in the request. You can provide the message template identifier as &lt;message-template-id&gt;:&lt;versionNumber&gt; to delete a specific version of the message template. If it is not supplied, the message template and all available versions will be deleted.
     @Sendable
     @inlinable
-    public func deleteMessageTemplate(_ input: DeleteMessageTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMessageTemplateResponse {
+    public func deleteMessageTemplate(_ input: DeleteMessageTemplateRequest, logger: Logger = .current) async throws -> DeleteMessageTemplateResponse {
         try await self.client.execute(
             operation: "DeleteMessageTemplate", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}", 
@@ -1387,7 +1387,7 @@ public struct QConnect: AWSService {
     public func deleteMessageTemplate(
         knowledgeBaseId: String,
         messageTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMessageTemplateResponse {
         let input = DeleteMessageTemplateRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1399,7 +1399,7 @@ public struct QConnect: AWSService {
     /// Deletes the attachment file from the Amazon Q in Connect message template that is referenced by $LATEST qualifier. Attachments on available message template versions will remain unchanged.
     @Sendable
     @inlinable
-    public func deleteMessageTemplateAttachment(_ input: DeleteMessageTemplateAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMessageTemplateAttachmentResponse {
+    public func deleteMessageTemplateAttachment(_ input: DeleteMessageTemplateAttachmentRequest, logger: Logger = .current) async throws -> DeleteMessageTemplateAttachmentResponse {
         try await self.client.execute(
             operation: "DeleteMessageTemplateAttachment", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/attachments/{attachmentId}", 
@@ -1421,7 +1421,7 @@ public struct QConnect: AWSService {
         attachmentId: String,
         knowledgeBaseId: String,
         messageTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMessageTemplateAttachmentResponse {
         let input = DeleteMessageTemplateAttachmentRequest(
             attachmentId: attachmentId, 
@@ -1434,7 +1434,7 @@ public struct QConnect: AWSService {
     /// Deletes a quick response.
     @Sendable
     @inlinable
-    public func deleteQuickResponse(_ input: DeleteQuickResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQuickResponseResponse {
+    public func deleteQuickResponse(_ input: DeleteQuickResponseRequest, logger: Logger = .current) async throws -> DeleteQuickResponseResponse {
         try await self.client.execute(
             operation: "DeleteQuickResponse", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}", 
@@ -1454,7 +1454,7 @@ public struct QConnect: AWSService {
     public func deleteQuickResponse(
         knowledgeBaseId: String,
         quickResponseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQuickResponseResponse {
         let input = DeleteQuickResponseRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1466,7 +1466,7 @@ public struct QConnect: AWSService {
     /// Gets an Amazon Q in Connect AI Agent.
     @Sendable
     @inlinable
-    public func getAIAgent(_ input: GetAIAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAIAgentResponse {
+    public func getAIAgent(_ input: GetAIAgentRequest, logger: Logger = .current) async throws -> GetAIAgentResponse {
         try await self.client.execute(
             operation: "GetAIAgent", 
             path: "/assistants/{assistantId}/aiagents/{aiAgentId}", 
@@ -1486,7 +1486,7 @@ public struct QConnect: AWSService {
     public func getAIAgent(
         aiAgentId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAIAgentResponse {
         let input = GetAIAgentRequest(
             aiAgentId: aiAgentId, 
@@ -1498,7 +1498,7 @@ public struct QConnect: AWSService {
     /// Gets the Amazon Q in Connect AI Guardrail.
     @Sendable
     @inlinable
-    public func getAIGuardrail(_ input: GetAIGuardrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAIGuardrailResponse {
+    public func getAIGuardrail(_ input: GetAIGuardrailRequest, logger: Logger = .current) async throws -> GetAIGuardrailResponse {
         try await self.client.execute(
             operation: "GetAIGuardrail", 
             path: "/assistants/{assistantId}/aiguardrails/{aiGuardrailId}", 
@@ -1518,7 +1518,7 @@ public struct QConnect: AWSService {
     public func getAIGuardrail(
         aiGuardrailId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAIGuardrailResponse {
         let input = GetAIGuardrailRequest(
             aiGuardrailId: aiGuardrailId, 
@@ -1530,7 +1530,7 @@ public struct QConnect: AWSService {
     /// Gets and Amazon Q in Connect AI Prompt.
     @Sendable
     @inlinable
-    public func getAIPrompt(_ input: GetAIPromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAIPromptResponse {
+    public func getAIPrompt(_ input: GetAIPromptRequest, logger: Logger = .current) async throws -> GetAIPromptResponse {
         try await self.client.execute(
             operation: "GetAIPrompt", 
             path: "/assistants/{assistantId}/aiprompts/{aiPromptId}", 
@@ -1550,7 +1550,7 @@ public struct QConnect: AWSService {
     public func getAIPrompt(
         aiPromptId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAIPromptResponse {
         let input = GetAIPromptRequest(
             aiPromptId: aiPromptId, 
@@ -1562,7 +1562,7 @@ public struct QConnect: AWSService {
     /// Retrieves information about an assistant.
     @Sendable
     @inlinable
-    public func getAssistant(_ input: GetAssistantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssistantResponse {
+    public func getAssistant(_ input: GetAssistantRequest, logger: Logger = .current) async throws -> GetAssistantResponse {
         try await self.client.execute(
             operation: "GetAssistant", 
             path: "/assistants/{assistantId}", 
@@ -1580,7 +1580,7 @@ public struct QConnect: AWSService {
     @inlinable
     public func getAssistant(
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssistantResponse {
         let input = GetAssistantRequest(
             assistantId: assistantId
@@ -1591,7 +1591,7 @@ public struct QConnect: AWSService {
     /// Retrieves information about an assistant association.
     @Sendable
     @inlinable
-    public func getAssistantAssociation(_ input: GetAssistantAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssistantAssociationResponse {
+    public func getAssistantAssociation(_ input: GetAssistantAssociationRequest, logger: Logger = .current) async throws -> GetAssistantAssociationResponse {
         try await self.client.execute(
             operation: "GetAssistantAssociation", 
             path: "/assistants/{assistantId}/associations/{assistantAssociationId}", 
@@ -1611,7 +1611,7 @@ public struct QConnect: AWSService {
     public func getAssistantAssociation(
         assistantAssociationId: String,
         assistantId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssistantAssociationResponse {
         let input = GetAssistantAssociationRequest(
             assistantAssociationId: assistantAssociationId, 
@@ -1623,7 +1623,7 @@ public struct QConnect: AWSService {
     /// Retrieves content, including a pre-signed URL to download the content.
     @Sendable
     @inlinable
-    public func getContent(_ input: GetContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContentResponse {
+    public func getContent(_ input: GetContentRequest, logger: Logger = .current) async throws -> GetContentResponse {
         try await self.client.execute(
             operation: "GetContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}", 
@@ -1643,7 +1643,7 @@ public struct QConnect: AWSService {
     public func getContent(
         contentId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContentResponse {
         let input = GetContentRequest(
             contentId: contentId, 
@@ -1655,7 +1655,7 @@ public struct QConnect: AWSService {
     /// Returns the content association. For more information about content associations--what they are and when they are used--see Integrate Amazon Q in Connect with step-by-step guides in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func getContentAssociation(_ input: GetContentAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContentAssociationResponse {
+    public func getContentAssociation(_ input: GetContentAssociationRequest, logger: Logger = .current) async throws -> GetContentAssociationResponse {
         try await self.client.execute(
             operation: "GetContentAssociation", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/associations/{contentAssociationId}", 
@@ -1677,7 +1677,7 @@ public struct QConnect: AWSService {
         contentAssociationId: String,
         contentId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContentAssociationResponse {
         let input = GetContentAssociationRequest(
             contentAssociationId: contentAssociationId, 
@@ -1690,7 +1690,7 @@ public struct QConnect: AWSService {
     /// Retrieves summary information about the content.
     @Sendable
     @inlinable
-    public func getContentSummary(_ input: GetContentSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContentSummaryResponse {
+    public func getContentSummary(_ input: GetContentSummaryRequest, logger: Logger = .current) async throws -> GetContentSummaryResponse {
         try await self.client.execute(
             operation: "GetContentSummary", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/summary", 
@@ -1710,7 +1710,7 @@ public struct QConnect: AWSService {
     public func getContentSummary(
         contentId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContentSummaryResponse {
         let input = GetContentSummaryRequest(
             contentId: contentId, 
@@ -1722,7 +1722,7 @@ public struct QConnect: AWSService {
     /// Retrieves the started import job.
     @Sendable
     @inlinable
-    public func getImportJob(_ input: GetImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportJobResponse {
+    public func getImportJob(_ input: GetImportJobRequest, logger: Logger = .current) async throws -> GetImportJobResponse {
         try await self.client.execute(
             operation: "GetImportJob", 
             path: "/knowledgeBases/{knowledgeBaseId}/importJobs/{importJobId}", 
@@ -1742,7 +1742,7 @@ public struct QConnect: AWSService {
     public func getImportJob(
         importJobId: String,
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportJobResponse {
         let input = GetImportJobRequest(
             importJobId: importJobId, 
@@ -1754,7 +1754,7 @@ public struct QConnect: AWSService {
     /// Retrieves information about the knowledge base.
     @Sendable
     @inlinable
-    public func getKnowledgeBase(_ input: GetKnowledgeBaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKnowledgeBaseResponse {
+    public func getKnowledgeBase(_ input: GetKnowledgeBaseRequest, logger: Logger = .current) async throws -> GetKnowledgeBaseResponse {
         try await self.client.execute(
             operation: "GetKnowledgeBase", 
             path: "/knowledgeBases/{knowledgeBaseId}", 
@@ -1772,7 +1772,7 @@ public struct QConnect: AWSService {
     @inlinable
     public func getKnowledgeBase(
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKnowledgeBaseResponse {
         let input = GetKnowledgeBaseRequest(
             knowledgeBaseId: knowledgeBaseId
@@ -1783,7 +1783,7 @@ public struct QConnect: AWSService {
     /// Retrieves the Amazon Q in Connect message template. The message template identifier can contain an optional qualifier, for example, &lt;message-template-id&gt;:&lt;qualifier&gt;, which is either an actual version number or an Amazon Q Connect managed qualifier $ACTIVE_VERSION | $LATEST. If it is not supplied, then $LATEST is assumed implicitly.
     @Sendable
     @inlinable
-    public func getMessageTemplate(_ input: GetMessageTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMessageTemplateResponse {
+    public func getMessageTemplate(_ input: GetMessageTemplateRequest, logger: Logger = .current) async throws -> GetMessageTemplateResponse {
         try await self.client.execute(
             operation: "GetMessageTemplate", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}", 
@@ -1803,7 +1803,7 @@ public struct QConnect: AWSService {
     public func getMessageTemplate(
         knowledgeBaseId: String,
         messageTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMessageTemplateResponse {
         let input = GetMessageTemplateRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1815,7 +1815,7 @@ public struct QConnect: AWSService {
     /// Retrieves next message on an Amazon Q in Connect session.
     @Sendable
     @inlinable
-    public func getNextMessage(_ input: GetNextMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNextMessageResponse {
+    public func getNextMessage(_ input: GetNextMessageRequest, logger: Logger = .current) async throws -> GetNextMessageResponse {
         try await self.client.execute(
             operation: "GetNextMessage", 
             path: "/assistants/{assistantId}/sessions/{sessionId}/messages/next", 
@@ -1837,7 +1837,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         nextMessageToken: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNextMessageResponse {
         let input = GetNextMessageRequest(
             assistantId: assistantId, 
@@ -1850,7 +1850,7 @@ public struct QConnect: AWSService {
     /// Retrieves the quick response.
     @Sendable
     @inlinable
-    public func getQuickResponse(_ input: GetQuickResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQuickResponseResponse {
+    public func getQuickResponse(_ input: GetQuickResponseRequest, logger: Logger = .current) async throws -> GetQuickResponseResponse {
         try await self.client.execute(
             operation: "GetQuickResponse", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}", 
@@ -1870,7 +1870,7 @@ public struct QConnect: AWSService {
     public func getQuickResponse(
         knowledgeBaseId: String,
         quickResponseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQuickResponseResponse {
         let input = GetQuickResponseRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -1883,7 +1883,7 @@ public struct QConnect: AWSService {
     @available(*, deprecated, message: "GetRecommendations API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024 you will need to create a new Assistant in the Connect console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.")
     @Sendable
     @inlinable
-    public func getRecommendations(_ input: GetRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationsResponse {
+    public func getRecommendations(_ input: GetRecommendationsRequest, logger: Logger = .current) async throws -> GetRecommendationsResponse {
         try await self.client.execute(
             operation: "GetRecommendations", 
             path: "/assistants/{assistantId}/sessions/{sessionId}/recommendations", 
@@ -1912,7 +1912,7 @@ public struct QConnect: AWSService {
         recommendationType: RecommendationType? = nil,
         sessionId: String,
         waitTimeSeconds: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendationsResponse {
         let input = GetRecommendationsRequest(
             assistantId: assistantId, 
@@ -1928,7 +1928,7 @@ public struct QConnect: AWSService {
     /// Retrieves information for a specified session.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/assistants/{assistantId}/sessions/{sessionId}", 
@@ -1948,7 +1948,7 @@ public struct QConnect: AWSService {
     public func getSession(
         assistantId: String,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             assistantId: assistantId, 
@@ -1960,7 +1960,7 @@ public struct QConnect: AWSService {
     /// List AI Agent versions.
     @Sendable
     @inlinable
-    public func listAIAgentVersions(_ input: ListAIAgentVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAIAgentVersionsResponse {
+    public func listAIAgentVersions(_ input: ListAIAgentVersionsRequest, logger: Logger = .current) async throws -> ListAIAgentVersionsResponse {
         try await self.client.execute(
             operation: "ListAIAgentVersions", 
             path: "/assistants/{assistantId}/aiagents/{aiAgentId}/versions", 
@@ -1986,7 +1986,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         origin: Origin? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAIAgentVersionsResponse {
         let input = ListAIAgentVersionsRequest(
             aiAgentId: aiAgentId, 
@@ -2001,7 +2001,7 @@ public struct QConnect: AWSService {
     /// Lists AI Agents.
     @Sendable
     @inlinable
-    public func listAIAgents(_ input: ListAIAgentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAIAgentsResponse {
+    public func listAIAgents(_ input: ListAIAgentsRequest, logger: Logger = .current) async throws -> ListAIAgentsResponse {
         try await self.client.execute(
             operation: "ListAIAgents", 
             path: "/assistants/{assistantId}/aiagents", 
@@ -2025,7 +2025,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         origin: Origin? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAIAgentsResponse {
         let input = ListAIAgentsRequest(
             assistantId: assistantId, 
@@ -2039,7 +2039,7 @@ public struct QConnect: AWSService {
     /// Lists AI Guardrail versions.
     @Sendable
     @inlinable
-    public func listAIGuardrailVersions(_ input: ListAIGuardrailVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAIGuardrailVersionsResponse {
+    public func listAIGuardrailVersions(_ input: ListAIGuardrailVersionsRequest, logger: Logger = .current) async throws -> ListAIGuardrailVersionsResponse {
         try await self.client.execute(
             operation: "ListAIGuardrailVersions", 
             path: "/assistants/{assistantId}/aiguardrails/{aiGuardrailId}/versions", 
@@ -2063,7 +2063,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAIGuardrailVersionsResponse {
         let input = ListAIGuardrailVersionsRequest(
             aiGuardrailId: aiGuardrailId, 
@@ -2077,7 +2077,7 @@ public struct QConnect: AWSService {
     /// Lists the AI Guardrails available on the Amazon Q in Connect assistant.
     @Sendable
     @inlinable
-    public func listAIGuardrails(_ input: ListAIGuardrailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAIGuardrailsResponse {
+    public func listAIGuardrails(_ input: ListAIGuardrailsRequest, logger: Logger = .current) async throws -> ListAIGuardrailsResponse {
         try await self.client.execute(
             operation: "ListAIGuardrails", 
             path: "/assistants/{assistantId}/aiguardrails", 
@@ -2099,7 +2099,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAIGuardrailsResponse {
         let input = ListAIGuardrailsRequest(
             assistantId: assistantId, 
@@ -2112,7 +2112,7 @@ public struct QConnect: AWSService {
     /// Lists AI Prompt versions.
     @Sendable
     @inlinable
-    public func listAIPromptVersions(_ input: ListAIPromptVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAIPromptVersionsResponse {
+    public func listAIPromptVersions(_ input: ListAIPromptVersionsRequest, logger: Logger = .current) async throws -> ListAIPromptVersionsResponse {
         try await self.client.execute(
             operation: "ListAIPromptVersions", 
             path: "/assistants/{assistantId}/aiprompts/{aiPromptId}/versions", 
@@ -2138,7 +2138,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         origin: Origin? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAIPromptVersionsResponse {
         let input = ListAIPromptVersionsRequest(
             aiPromptId: aiPromptId, 
@@ -2153,7 +2153,7 @@ public struct QConnect: AWSService {
     /// Lists the AI Prompts available on the Amazon Q in Connect assistant.
     @Sendable
     @inlinable
-    public func listAIPrompts(_ input: ListAIPromptsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAIPromptsResponse {
+    public func listAIPrompts(_ input: ListAIPromptsRequest, logger: Logger = .current) async throws -> ListAIPromptsResponse {
         try await self.client.execute(
             operation: "ListAIPrompts", 
             path: "/assistants/{assistantId}/aiprompts", 
@@ -2177,7 +2177,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         origin: Origin? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAIPromptsResponse {
         let input = ListAIPromptsRequest(
             assistantId: assistantId, 
@@ -2191,7 +2191,7 @@ public struct QConnect: AWSService {
     /// Lists information about assistant associations.
     @Sendable
     @inlinable
-    public func listAssistantAssociations(_ input: ListAssistantAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssistantAssociationsResponse {
+    public func listAssistantAssociations(_ input: ListAssistantAssociationsRequest, logger: Logger = .current) async throws -> ListAssistantAssociationsResponse {
         try await self.client.execute(
             operation: "ListAssistantAssociations", 
             path: "/assistants/{assistantId}/associations", 
@@ -2213,7 +2213,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssistantAssociationsResponse {
         let input = ListAssistantAssociationsRequest(
             assistantId: assistantId, 
@@ -2226,7 +2226,7 @@ public struct QConnect: AWSService {
     /// Lists information about assistants.
     @Sendable
     @inlinable
-    public func listAssistants(_ input: ListAssistantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssistantsResponse {
+    public func listAssistants(_ input: ListAssistantsRequest, logger: Logger = .current) async throws -> ListAssistantsResponse {
         try await self.client.execute(
             operation: "ListAssistants", 
             path: "/assistants", 
@@ -2246,7 +2246,7 @@ public struct QConnect: AWSService {
     public func listAssistants(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssistantsResponse {
         let input = ListAssistantsRequest(
             maxResults: maxResults, 
@@ -2258,7 +2258,7 @@ public struct QConnect: AWSService {
     /// Lists the content associations. For more information about content associations--what they are and when they are used--see Integrate Amazon Q in Connect with step-by-step guides in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
-    public func listContentAssociations(_ input: ListContentAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContentAssociationsResponse {
+    public func listContentAssociations(_ input: ListContentAssociationsRequest, logger: Logger = .current) async throws -> ListContentAssociationsResponse {
         try await self.client.execute(
             operation: "ListContentAssociations", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/associations", 
@@ -2282,7 +2282,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContentAssociationsResponse {
         let input = ListContentAssociationsRequest(
             contentId: contentId, 
@@ -2296,7 +2296,7 @@ public struct QConnect: AWSService {
     /// Lists the content.
     @Sendable
     @inlinable
-    public func listContents(_ input: ListContentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContentsResponse {
+    public func listContents(_ input: ListContentsRequest, logger: Logger = .current) async throws -> ListContentsResponse {
         try await self.client.execute(
             operation: "ListContents", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents", 
@@ -2318,7 +2318,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContentsResponse {
         let input = ListContentsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -2331,7 +2331,7 @@ public struct QConnect: AWSService {
     /// Lists information about import jobs.
     @Sendable
     @inlinable
-    public func listImportJobs(_ input: ListImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportJobsResponse {
+    public func listImportJobs(_ input: ListImportJobsRequest, logger: Logger = .current) async throws -> ListImportJobsResponse {
         try await self.client.execute(
             operation: "ListImportJobs", 
             path: "/knowledgeBases/{knowledgeBaseId}/importJobs", 
@@ -2353,7 +2353,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportJobsResponse {
         let input = ListImportJobsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -2366,7 +2366,7 @@ public struct QConnect: AWSService {
     /// Lists the knowledge bases.
     @Sendable
     @inlinable
-    public func listKnowledgeBases(_ input: ListKnowledgeBasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKnowledgeBasesResponse {
+    public func listKnowledgeBases(_ input: ListKnowledgeBasesRequest, logger: Logger = .current) async throws -> ListKnowledgeBasesResponse {
         try await self.client.execute(
             operation: "ListKnowledgeBases", 
             path: "/knowledgeBases", 
@@ -2386,7 +2386,7 @@ public struct QConnect: AWSService {
     public func listKnowledgeBases(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKnowledgeBasesResponse {
         let input = ListKnowledgeBasesRequest(
             maxResults: maxResults, 
@@ -2398,7 +2398,7 @@ public struct QConnect: AWSService {
     /// Lists all the available versions for the specified Amazon Q in Connect message template.
     @Sendable
     @inlinable
-    public func listMessageTemplateVersions(_ input: ListMessageTemplateVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMessageTemplateVersionsResponse {
+    public func listMessageTemplateVersions(_ input: ListMessageTemplateVersionsRequest, logger: Logger = .current) async throws -> ListMessageTemplateVersionsResponse {
         try await self.client.execute(
             operation: "ListMessageTemplateVersions", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/versions", 
@@ -2422,7 +2422,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         messageTemplateId: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMessageTemplateVersionsResponse {
         let input = ListMessageTemplateVersionsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -2436,7 +2436,7 @@ public struct QConnect: AWSService {
     /// Lists all the available Amazon Q in Connect message templates for the specified knowledge base.
     @Sendable
     @inlinable
-    public func listMessageTemplates(_ input: ListMessageTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMessageTemplatesResponse {
+    public func listMessageTemplates(_ input: ListMessageTemplatesRequest, logger: Logger = .current) async throws -> ListMessageTemplatesResponse {
         try await self.client.execute(
             operation: "ListMessageTemplates", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates", 
@@ -2458,7 +2458,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMessageTemplatesResponse {
         let input = ListMessageTemplatesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -2471,7 +2471,7 @@ public struct QConnect: AWSService {
     /// Lists messages on an Amazon Q in Connect session.
     @Sendable
     @inlinable
-    public func listMessages(_ input: ListMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMessagesResponse {
+    public func listMessages(_ input: ListMessagesRequest, logger: Logger = .current) async throws -> ListMessagesResponse {
         try await self.client.execute(
             operation: "ListMessages", 
             path: "/assistants/{assistantId}/sessions/{sessionId}/messages", 
@@ -2497,7 +2497,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMessagesResponse {
         let input = ListMessagesRequest(
             assistantId: assistantId, 
@@ -2512,7 +2512,7 @@ public struct QConnect: AWSService {
     /// Lists the models available to an Amazon Q in Connect assistant in the assistant's Amazon Web Services Region. The available models are determined by the region of the specified assistant.
     @Sendable
     @inlinable
-    public func listModels(_ input: ListModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelsResponse {
+    public func listModels(_ input: ListModelsRequest, logger: Logger = .current) async throws -> ListModelsResponse {
         try await self.client.execute(
             operation: "ListModels", 
             path: "/assistants/{assistantId}/models", 
@@ -2538,7 +2538,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         modelLifecycle: ModelLifecycle? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelsResponse {
         let input = ListModelsRequest(
             aiPromptType: aiPromptType, 
@@ -2553,7 +2553,7 @@ public struct QConnect: AWSService {
     /// Lists information about quick response.
     @Sendable
     @inlinable
-    public func listQuickResponses(_ input: ListQuickResponsesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQuickResponsesResponse {
+    public func listQuickResponses(_ input: ListQuickResponsesRequest, logger: Logger = .current) async throws -> ListQuickResponsesResponse {
         try await self.client.execute(
             operation: "ListQuickResponses", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses", 
@@ -2575,7 +2575,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQuickResponsesResponse {
         let input = ListQuickResponsesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -2588,7 +2588,7 @@ public struct QConnect: AWSService {
     /// Retrieves AI agent execution traces for a session, providing granular visibility into agent orchestration flows, LLM interactions, and tool invocations.
     @Sendable
     @inlinable
-    public func listSpans(_ input: ListSpansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSpansResponse {
+    public func listSpans(_ input: ListSpansRequest, logger: Logger = .current) async throws -> ListSpansResponse {
         try await self.client.execute(
             operation: "ListSpans", 
             path: "/assistants/{assistantId}/sessions/{sessionId}/spans", 
@@ -2612,7 +2612,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSpansResponse {
         let input = ListSpansRequest(
             assistantId: assistantId, 
@@ -2626,7 +2626,7 @@ public struct QConnect: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -2644,7 +2644,7 @@ public struct QConnect: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2655,7 +2655,7 @@ public struct QConnect: AWSService {
     /// Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with GetRecommendations and a waitTimeSeconds input for long-polling behavior and avoiding duplicate recommendations.
     @Sendable
     @inlinable
-    public func notifyRecommendationsReceived(_ input: NotifyRecommendationsReceivedRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> NotifyRecommendationsReceivedResponse {
+    public func notifyRecommendationsReceived(_ input: NotifyRecommendationsReceivedRequest, logger: Logger = .current) async throws -> NotifyRecommendationsReceivedResponse {
         try await self.client.execute(
             operation: "NotifyRecommendationsReceived", 
             path: "/assistants/{assistantId}/sessions/{sessionId}/recommendations/notify", 
@@ -2677,7 +2677,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         recommendationIds: [String],
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotifyRecommendationsReceivedResponse {
         let input = NotifyRecommendationsReceivedRequest(
             assistantId: assistantId, 
@@ -2690,7 +2690,7 @@ public struct QConnect: AWSService {
     /// Provides feedback against the specified assistant for the specified target. This API only supports generative targets.
     @Sendable
     @inlinable
-    public func putFeedback(_ input: PutFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFeedbackResponse {
+    public func putFeedback(_ input: PutFeedbackRequest, logger: Logger = .current) async throws -> PutFeedbackResponse {
         try await self.client.execute(
             operation: "PutFeedback", 
             path: "/assistants/{assistantId}/feedback", 
@@ -2714,7 +2714,7 @@ public struct QConnect: AWSService {
         contentFeedback: ContentFeedbackData,
         targetId: String,
         targetType: TargetType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFeedbackResponse {
         let input = PutFeedbackRequest(
             assistantId: assistantId, 
@@ -2729,7 +2729,7 @@ public struct QConnect: AWSService {
     @available(*, deprecated, message: "QueryAssistant API will be discontinued starting June 1, 2024. To receive generative responses after March 1, 2024 you will need to create a new Assistant in the Connect console and integrate the Amazon Q in Connect JavaScript library (amazon-q-connectjs) into your applications.")
     @Sendable
     @inlinable
-    public func queryAssistant(_ input: QueryAssistantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> QueryAssistantResponse {
+    public func queryAssistant(_ input: QueryAssistantRequest, logger: Logger = .current) async throws -> QueryAssistantResponse {
         try await self.client.execute(
             operation: "QueryAssistant", 
             path: "/assistants/{assistantId}/query", 
@@ -2762,7 +2762,7 @@ public struct QConnect: AWSService {
         queryInputData: QueryInputData? = nil,
         queryText: String? = nil,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> QueryAssistantResponse {
         let input = QueryAssistantRequest(
             assistantId: assistantId, 
@@ -2780,7 +2780,7 @@ public struct QConnect: AWSService {
     /// Removes the AI Agent that is set for use by default on an Amazon Q in Connect Assistant.
     @Sendable
     @inlinable
-    public func removeAssistantAIAgent(_ input: RemoveAssistantAIAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveAssistantAIAgentResponse {
+    public func removeAssistantAIAgent(_ input: RemoveAssistantAIAgentRequest, logger: Logger = .current) async throws -> RemoveAssistantAIAgentResponse {
         try await self.client.execute(
             operation: "RemoveAssistantAIAgent", 
             path: "/assistants/{assistantId}/aiagentConfiguration", 
@@ -2802,7 +2802,7 @@ public struct QConnect: AWSService {
         aiAgentType: AIAgentType,
         assistantId: String,
         orchestratorUseCase: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveAssistantAIAgentResponse {
         let input = RemoveAssistantAIAgentRequest(
             aiAgentType: aiAgentType, 
@@ -2815,7 +2815,7 @@ public struct QConnect: AWSService {
     /// Removes a URI template from a knowledge base.
     @Sendable
     @inlinable
-    public func removeKnowledgeBaseTemplateUri(_ input: RemoveKnowledgeBaseTemplateUriRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveKnowledgeBaseTemplateUriResponse {
+    public func removeKnowledgeBaseTemplateUri(_ input: RemoveKnowledgeBaseTemplateUriRequest, logger: Logger = .current) async throws -> RemoveKnowledgeBaseTemplateUriResponse {
         try await self.client.execute(
             operation: "RemoveKnowledgeBaseTemplateUri", 
             path: "/knowledgeBases/{knowledgeBaseId}/templateUri", 
@@ -2833,7 +2833,7 @@ public struct QConnect: AWSService {
     @inlinable
     public func removeKnowledgeBaseTemplateUri(
         knowledgeBaseId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveKnowledgeBaseTemplateUriResponse {
         let input = RemoveKnowledgeBaseTemplateUriRequest(
             knowledgeBaseId: knowledgeBaseId
@@ -2844,7 +2844,7 @@ public struct QConnect: AWSService {
     /// Renders the Amazon Q in Connect message template based on the attribute values provided and generates the message content. For any variable present in the message template, if the attribute value is neither provided in the attribute request parameter nor the default attribute of the message template, the rendered message content will keep the variable placeholder as it is and return the attribute keys that are missing.
     @Sendable
     @inlinable
-    public func renderMessageTemplate(_ input: RenderMessageTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RenderMessageTemplateResponse {
+    public func renderMessageTemplate(_ input: RenderMessageTemplateRequest, logger: Logger = .current) async throws -> RenderMessageTemplateResponse {
         try await self.client.execute(
             operation: "RenderMessageTemplate", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/render", 
@@ -2866,7 +2866,7 @@ public struct QConnect: AWSService {
         attributes: MessageTemplateAttributes,
         knowledgeBaseId: String,
         messageTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RenderMessageTemplateResponse {
         let input = RenderMessageTemplateRequest(
             attributes: attributes, 
@@ -2879,7 +2879,7 @@ public struct QConnect: AWSService {
     /// Retrieves content from knowledge sources based on a query.
     @Sendable
     @inlinable
-    public func retrieve(_ input: RetrieveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveResponse {
+    public func retrieve(_ input: RetrieveRequest, logger: Logger = .current) async throws -> RetrieveResponse {
         try await self.client.execute(
             operation: "Retrieve", 
             path: "/assistants/{assistantId}/retrieve", 
@@ -2901,7 +2901,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         retrievalConfiguration: RetrievalConfiguration,
         retrievalQuery: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetrieveResponse {
         let input = RetrieveRequest(
             assistantId: assistantId, 
@@ -2914,7 +2914,7 @@ public struct QConnect: AWSService {
     /// Searches for content in a specified knowledge base. Can be used to get a specific content resource by its name.
     @Sendable
     @inlinable
-    public func searchContent(_ input: SearchContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchContentResponse {
+    public func searchContent(_ input: SearchContentRequest, logger: Logger = .current) async throws -> SearchContentResponse {
         try await self.client.execute(
             operation: "SearchContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/search", 
@@ -2938,7 +2938,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchExpression: SearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchContentResponse {
         let input = SearchContentRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -2952,7 +2952,7 @@ public struct QConnect: AWSService {
     /// Searches for Amazon Q in Connect message templates in the specified knowledge base.
     @Sendable
     @inlinable
-    public func searchMessageTemplates(_ input: SearchMessageTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchMessageTemplatesResponse {
+    public func searchMessageTemplates(_ input: SearchMessageTemplatesRequest, logger: Logger = .current) async throws -> SearchMessageTemplatesResponse {
         try await self.client.execute(
             operation: "SearchMessageTemplates", 
             path: "/knowledgeBases/{knowledgeBaseId}/search/messageTemplates", 
@@ -2976,7 +2976,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchExpression: MessageTemplateSearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchMessageTemplatesResponse {
         let input = SearchMessageTemplatesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -2990,7 +2990,7 @@ public struct QConnect: AWSService {
     /// Searches existing Amazon Q in Connect quick responses in an Amazon Q in Connect knowledge base.
     @Sendable
     @inlinable
-    public func searchQuickResponses(_ input: SearchQuickResponsesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchQuickResponsesResponse {
+    public func searchQuickResponses(_ input: SearchQuickResponsesRequest, logger: Logger = .current) async throws -> SearchQuickResponsesResponse {
         try await self.client.execute(
             operation: "SearchQuickResponses", 
             path: "/knowledgeBases/{knowledgeBaseId}/search/quickResponses", 
@@ -3016,7 +3016,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchExpression: QuickResponseSearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchQuickResponsesResponse {
         let input = SearchQuickResponsesRequest(
             attributes: attributes, 
@@ -3031,7 +3031,7 @@ public struct QConnect: AWSService {
     /// Searches for sessions.
     @Sendable
     @inlinable
-    public func searchSessions(_ input: SearchSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchSessionsResponse {
+    public func searchSessions(_ input: SearchSessionsRequest, logger: Logger = .current) async throws -> SearchSessionsResponse {
         try await self.client.execute(
             operation: "SearchSessions", 
             path: "/assistants/{assistantId}/searchSessions", 
@@ -3055,7 +3055,7 @@ public struct QConnect: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchExpression: SearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchSessionsResponse {
         let input = SearchSessionsRequest(
             assistantId: assistantId, 
@@ -3069,7 +3069,7 @@ public struct QConnect: AWSService {
     /// Submits a message to the Amazon Q in Connect session.
     @Sendable
     @inlinable
-    public func sendMessage(_ input: SendMessageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendMessageResponse {
+    public func sendMessage(_ input: SendMessageRequest, logger: Logger = .current) async throws -> SendMessageResponse {
         try await self.client.execute(
             operation: "SendMessage", 
             path: "/assistants/{assistantId}/sessions/{sessionId}/message", 
@@ -3107,7 +3107,7 @@ public struct QConnect: AWSService {
         originRequestId: String? = nil,
         sessionId: String,
         type: MessageType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendMessageResponse {
         let input = SendMessageRequest(
             aiAgentId: aiAgentId, 
@@ -3128,7 +3128,7 @@ public struct QConnect: AWSService {
     /// Get a URL to upload content to a knowledge base. To upload content, first make a PUT request to the returned URL with your file, making sure to include the required headers. Then use CreateContent to finalize the content creation process or UpdateContent to modify an existing resource. You can only upload content to a knowledge base of type CUSTOM.
     @Sendable
     @inlinable
-    public func startContentUpload(_ input: StartContentUploadRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartContentUploadResponse {
+    public func startContentUpload(_ input: StartContentUploadRequest, logger: Logger = .current) async throws -> StartContentUploadResponse {
         try await self.client.execute(
             operation: "StartContentUpload", 
             path: "/knowledgeBases/{knowledgeBaseId}/upload", 
@@ -3150,7 +3150,7 @@ public struct QConnect: AWSService {
         contentType: String,
         knowledgeBaseId: String,
         presignedUrlTimeToLive: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartContentUploadResponse {
         let input = StartContentUploadRequest(
             contentType: contentType, 
@@ -3163,7 +3163,7 @@ public struct QConnect: AWSService {
     /// Start an asynchronous job to import Amazon Q in Connect resources from an uploaded source file. Before calling this API, use StartContentUpload to upload an asset that contains the resource data.   For importing Amazon Q in Connect quick responses, you need to upload a csv file including the quick responses. For information about how to format the csv file for importing quick responses, see Import quick responses.
     @Sendable
     @inlinable
-    public func startImportJob(_ input: StartImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportJobResponse {
+    public func startImportJob(_ input: StartImportJobRequest, logger: Logger = .current) async throws -> StartImportJobResponse {
         try await self.client.execute(
             operation: "StartImportJob", 
             path: "/knowledgeBases/{knowledgeBaseId}/importJobs", 
@@ -3191,7 +3191,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         metadata: [String: String]? = nil,
         uploadId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportJobResponse {
         let input = StartImportJobRequest(
             clientToken: clientToken, 
@@ -3207,7 +3207,7 @@ public struct QConnect: AWSService {
     /// Adds the specified tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -3227,7 +3227,7 @@ public struct QConnect: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3239,7 +3239,7 @@ public struct QConnect: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -3259,7 +3259,7 @@ public struct QConnect: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3271,7 +3271,7 @@ public struct QConnect: AWSService {
     /// Updates an AI Agent.
     @Sendable
     @inlinable
-    public func updateAIAgent(_ input: UpdateAIAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAIAgentResponse {
+    public func updateAIAgent(_ input: UpdateAIAgentRequest, logger: Logger = .current) async throws -> UpdateAIAgentResponse {
         try await self.client.execute(
             operation: "UpdateAIAgent", 
             path: "/assistants/{assistantId}/aiagents/{aiAgentId}", 
@@ -3299,7 +3299,7 @@ public struct QConnect: AWSService {
         configuration: AIAgentConfiguration? = nil,
         description: String? = nil,
         visibilityStatus: VisibilityStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAIAgentResponse {
         let input = UpdateAIAgentRequest(
             aiAgentId: aiAgentId, 
@@ -3315,7 +3315,7 @@ public struct QConnect: AWSService {
     /// Updates an AI Guardrail.
     @Sendable
     @inlinable
-    public func updateAIGuardrail(_ input: UpdateAIGuardrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAIGuardrailResponse {
+    public func updateAIGuardrail(_ input: UpdateAIGuardrailRequest, logger: Logger = .current) async throws -> UpdateAIGuardrailResponse {
         try await self.client.execute(
             operation: "UpdateAIGuardrail", 
             path: "/assistants/{assistantId}/aiguardrails/{aiGuardrailId}", 
@@ -3355,7 +3355,7 @@ public struct QConnect: AWSService {
         topicPolicyConfig: AIGuardrailTopicPolicyConfig? = nil,
         visibilityStatus: VisibilityStatus,
         wordPolicyConfig: AIGuardrailWordPolicyConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAIGuardrailResponse {
         let input = UpdateAIGuardrailRequest(
             aiGuardrailId: aiGuardrailId, 
@@ -3377,7 +3377,7 @@ public struct QConnect: AWSService {
     /// Updates an AI Prompt.
     @Sendable
     @inlinable
-    public func updateAIPrompt(_ input: UpdateAIPromptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAIPromptResponse {
+    public func updateAIPrompt(_ input: UpdateAIPromptRequest, logger: Logger = .current) async throws -> UpdateAIPromptResponse {
         try await self.client.execute(
             operation: "UpdateAIPrompt", 
             path: "/assistants/{assistantId}/aiprompts/{aiPromptId}", 
@@ -3409,7 +3409,7 @@ public struct QConnect: AWSService {
         modelId: String? = nil,
         templateConfiguration: AIPromptTemplateConfiguration? = nil,
         visibilityStatus: VisibilityStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAIPromptResponse {
         let input = UpdateAIPromptRequest(
             aiPromptId: aiPromptId, 
@@ -3427,7 +3427,7 @@ public struct QConnect: AWSService {
     /// Updates the AI Agent that is set for use by default on an Amazon Q in Connect Assistant.
     @Sendable
     @inlinable
-    public func updateAssistantAIAgent(_ input: UpdateAssistantAIAgentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssistantAIAgentResponse {
+    public func updateAssistantAIAgent(_ input: UpdateAssistantAIAgentRequest, logger: Logger = .current) async throws -> UpdateAssistantAIAgentResponse {
         try await self.client.execute(
             operation: "UpdateAssistantAIAgent", 
             path: "/assistants/{assistantId}/aiagentConfiguration", 
@@ -3451,7 +3451,7 @@ public struct QConnect: AWSService {
         assistantId: String,
         configuration: AIAgentConfigurationData,
         orchestratorUseCase: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssistantAIAgentResponse {
         let input = UpdateAssistantAIAgentRequest(
             aiAgentType: aiAgentType, 
@@ -3465,7 +3465,7 @@ public struct QConnect: AWSService {
     /// Updates information about the content.
     @Sendable
     @inlinable
-    public func updateContent(_ input: UpdateContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContentResponse {
+    public func updateContent(_ input: UpdateContentRequest, logger: Logger = .current) async throws -> UpdateContentResponse {
         try await self.client.execute(
             operation: "UpdateContent", 
             path: "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}", 
@@ -3497,7 +3497,7 @@ public struct QConnect: AWSService {
         revisionId: String? = nil,
         title: String? = nil,
         uploadId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContentResponse {
         let input = UpdateContentRequest(
             contentId: contentId, 
@@ -3515,7 +3515,7 @@ public struct QConnect: AWSService {
     /// Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in ${variable} format; this interpolated by Amazon Q in Connect using ingested content. For example, if you ingest a Salesforce article, it has an Id value, and you can set the template URI to https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}*/view.
     @Sendable
     @inlinable
-    public func updateKnowledgeBaseTemplateUri(_ input: UpdateKnowledgeBaseTemplateUriRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKnowledgeBaseTemplateUriResponse {
+    public func updateKnowledgeBaseTemplateUri(_ input: UpdateKnowledgeBaseTemplateUriRequest, logger: Logger = .current) async throws -> UpdateKnowledgeBaseTemplateUriResponse {
         try await self.client.execute(
             operation: "UpdateKnowledgeBaseTemplateUri", 
             path: "/knowledgeBases/{knowledgeBaseId}/templateUri", 
@@ -3535,7 +3535,7 @@ public struct QConnect: AWSService {
     public func updateKnowledgeBaseTemplateUri(
         knowledgeBaseId: String,
         templateUri: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKnowledgeBaseTemplateUriResponse {
         let input = UpdateKnowledgeBaseTemplateUriRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -3547,7 +3547,7 @@ public struct QConnect: AWSService {
     /// Updates the Amazon Q in Connect message template. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template that is referenced by the $LATEST qualifier. Any modification will only apply to the message template that is referenced by the $LATEST qualifier. The fields for all available versions will remain unchanged.
     @Sendable
     @inlinable
-    public func updateMessageTemplate(_ input: UpdateMessageTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMessageTemplateResponse {
+    public func updateMessageTemplate(_ input: UpdateMessageTemplateRequest, logger: Logger = .current) async throws -> UpdateMessageTemplateResponse {
         try await self.client.execute(
             operation: "UpdateMessageTemplate", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}", 
@@ -3575,7 +3575,7 @@ public struct QConnect: AWSService {
         language: String? = nil,
         messageTemplateId: String,
         sourceConfiguration: MessageTemplateSourceConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMessageTemplateResponse {
         let input = UpdateMessageTemplateRequest(
             content: content, 
@@ -3591,7 +3591,7 @@ public struct QConnect: AWSService {
     /// Updates the Amazon Q in Connect message template metadata. Note that any modification to the message template’s name, description and grouping configuration will applied to the message template pointed by the $LATEST qualifier and all available versions. Partial update is supported. If any field is not supplied, it will remain unchanged for the message template.
     @Sendable
     @inlinable
-    public func updateMessageTemplateMetadata(_ input: UpdateMessageTemplateMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMessageTemplateMetadataResponse {
+    public func updateMessageTemplateMetadata(_ input: UpdateMessageTemplateMetadataRequest, logger: Logger = .current) async throws -> UpdateMessageTemplateMetadataResponse {
         try await self.client.execute(
             operation: "UpdateMessageTemplateMetadata", 
             path: "/knowledgeBases/{knowledgeBaseId}/messageTemplates/{messageTemplateId}/metadata", 
@@ -3617,7 +3617,7 @@ public struct QConnect: AWSService {
         knowledgeBaseId: String,
         messageTemplateId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMessageTemplateMetadataResponse {
         let input = UpdateMessageTemplateMetadataRequest(
             description: description, 
@@ -3632,7 +3632,7 @@ public struct QConnect: AWSService {
     /// Updates an existing Amazon Q in Connect quick response.
     @Sendable
     @inlinable
-    public func updateQuickResponse(_ input: UpdateQuickResponseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQuickResponseResponse {
+    public func updateQuickResponse(_ input: UpdateQuickResponseRequest, logger: Logger = .current) async throws -> UpdateQuickResponseResponse {
         try await self.client.execute(
             operation: "UpdateQuickResponse", 
             path: "/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}", 
@@ -3676,7 +3676,7 @@ public struct QConnect: AWSService {
         removeGroupingConfiguration: Bool? = nil,
         removeShortcutKey: Bool? = nil,
         shortcutKey: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateQuickResponseResponse {
         let input = UpdateQuickResponseRequest(
             channels: channels, 
@@ -3700,7 +3700,7 @@ public struct QConnect: AWSService {
     /// Updates a session. A session is a contextual container used for generating recommendations. Connect Customer updates the existing Amazon Q in Connect session for each contact on which Amazon Q in Connect is enabled.
     @Sendable
     @inlinable
-    public func updateSession(_ input: UpdateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSessionResponse {
+    public func updateSession(_ input: UpdateSessionRequest, logger: Logger = .current) async throws -> UpdateSessionResponse {
         try await self.client.execute(
             operation: "UpdateSession", 
             path: "/assistants/{assistantId}/sessions/{sessionId}", 
@@ -3730,7 +3730,7 @@ public struct QConnect: AWSService {
         removeOrchestratorConfigurationList: Bool? = nil,
         sessionId: String,
         tagFilter: TagFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSessionResponse {
         let input = UpdateSessionRequest(
             aiAgentConfiguration: aiAgentConfiguration, 
@@ -3747,7 +3747,7 @@ public struct QConnect: AWSService {
     /// Updates the data stored on an Amazon Q in Connect Session.
     @Sendable
     @inlinable
-    public func updateSessionData(_ input: UpdateSessionDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSessionDataResponse {
+    public func updateSessionData(_ input: UpdateSessionDataRequest, logger: Logger = .current) async throws -> UpdateSessionDataResponse {
         try await self.client.execute(
             operation: "UpdateSessionData", 
             path: "/assistants/{assistantId}/sessions/{sessionId}/data", 
@@ -3771,7 +3771,7 @@ public struct QConnect: AWSService {
         data: [RuntimeSessionData],
         namespace: SessionDataNamespace? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSessionDataResponse {
         let input = UpdateSessionDataRequest(
             assistantId: assistantId, 
@@ -3804,7 +3804,7 @@ extension QConnect {
     @inlinable
     public func listAIAgentVersionsPaginator(
         _ input: ListAIAgentVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAIAgentVersionsRequest, ListAIAgentVersionsResponse> {
         return .init(
             input: input,
@@ -3828,7 +3828,7 @@ extension QConnect {
         assistantId: String,
         maxResults: Int? = nil,
         origin: Origin? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAIAgentVersionsRequest, ListAIAgentVersionsResponse> {
         let input = ListAIAgentVersionsRequest(
             aiAgentId: aiAgentId, 
@@ -3847,7 +3847,7 @@ extension QConnect {
     @inlinable
     public func listAIAgentsPaginator(
         _ input: ListAIAgentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAIAgentsRequest, ListAIAgentsResponse> {
         return .init(
             input: input,
@@ -3869,7 +3869,7 @@ extension QConnect {
         assistantId: String,
         maxResults: Int? = nil,
         origin: Origin? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAIAgentsRequest, ListAIAgentsResponse> {
         let input = ListAIAgentsRequest(
             assistantId: assistantId, 
@@ -3887,7 +3887,7 @@ extension QConnect {
     @inlinable
     public func listAIGuardrailVersionsPaginator(
         _ input: ListAIGuardrailVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAIGuardrailVersionsRequest, ListAIGuardrailVersionsResponse> {
         return .init(
             input: input,
@@ -3909,7 +3909,7 @@ extension QConnect {
         aiGuardrailId: String,
         assistantId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAIGuardrailVersionsRequest, ListAIGuardrailVersionsResponse> {
         let input = ListAIGuardrailVersionsRequest(
             aiGuardrailId: aiGuardrailId, 
@@ -3927,7 +3927,7 @@ extension QConnect {
     @inlinable
     public func listAIGuardrailsPaginator(
         _ input: ListAIGuardrailsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAIGuardrailsRequest, ListAIGuardrailsResponse> {
         return .init(
             input: input,
@@ -3947,7 +3947,7 @@ extension QConnect {
     public func listAIGuardrailsPaginator(
         assistantId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAIGuardrailsRequest, ListAIGuardrailsResponse> {
         let input = ListAIGuardrailsRequest(
             assistantId: assistantId, 
@@ -3964,7 +3964,7 @@ extension QConnect {
     @inlinable
     public func listAIPromptVersionsPaginator(
         _ input: ListAIPromptVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAIPromptVersionsRequest, ListAIPromptVersionsResponse> {
         return .init(
             input: input,
@@ -3988,7 +3988,7 @@ extension QConnect {
         assistantId: String,
         maxResults: Int? = nil,
         origin: Origin? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAIPromptVersionsRequest, ListAIPromptVersionsResponse> {
         let input = ListAIPromptVersionsRequest(
             aiPromptId: aiPromptId, 
@@ -4007,7 +4007,7 @@ extension QConnect {
     @inlinable
     public func listAIPromptsPaginator(
         _ input: ListAIPromptsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAIPromptsRequest, ListAIPromptsResponse> {
         return .init(
             input: input,
@@ -4029,7 +4029,7 @@ extension QConnect {
         assistantId: String,
         maxResults: Int? = nil,
         origin: Origin? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAIPromptsRequest, ListAIPromptsResponse> {
         let input = ListAIPromptsRequest(
             assistantId: assistantId, 
@@ -4047,7 +4047,7 @@ extension QConnect {
     @inlinable
     public func listAssistantAssociationsPaginator(
         _ input: ListAssistantAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssistantAssociationsRequest, ListAssistantAssociationsResponse> {
         return .init(
             input: input,
@@ -4067,7 +4067,7 @@ extension QConnect {
     public func listAssistantAssociationsPaginator(
         assistantId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssistantAssociationsRequest, ListAssistantAssociationsResponse> {
         let input = ListAssistantAssociationsRequest(
             assistantId: assistantId, 
@@ -4084,7 +4084,7 @@ extension QConnect {
     @inlinable
     public func listAssistantsPaginator(
         _ input: ListAssistantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssistantsRequest, ListAssistantsResponse> {
         return .init(
             input: input,
@@ -4102,7 +4102,7 @@ extension QConnect {
     @inlinable
     public func listAssistantsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssistantsRequest, ListAssistantsResponse> {
         let input = ListAssistantsRequest(
             maxResults: maxResults
@@ -4118,7 +4118,7 @@ extension QConnect {
     @inlinable
     public func listContentAssociationsPaginator(
         _ input: ListContentAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContentAssociationsRequest, ListContentAssociationsResponse> {
         return .init(
             input: input,
@@ -4140,7 +4140,7 @@ extension QConnect {
         contentId: String,
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContentAssociationsRequest, ListContentAssociationsResponse> {
         let input = ListContentAssociationsRequest(
             contentId: contentId, 
@@ -4158,7 +4158,7 @@ extension QConnect {
     @inlinable
     public func listContentsPaginator(
         _ input: ListContentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContentsRequest, ListContentsResponse> {
         return .init(
             input: input,
@@ -4178,7 +4178,7 @@ extension QConnect {
     public func listContentsPaginator(
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContentsRequest, ListContentsResponse> {
         let input = ListContentsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -4195,7 +4195,7 @@ extension QConnect {
     @inlinable
     public func listImportJobsPaginator(
         _ input: ListImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportJobsRequest, ListImportJobsResponse> {
         return .init(
             input: input,
@@ -4215,7 +4215,7 @@ extension QConnect {
     public func listImportJobsPaginator(
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportJobsRequest, ListImportJobsResponse> {
         let input = ListImportJobsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -4232,7 +4232,7 @@ extension QConnect {
     @inlinable
     public func listKnowledgeBasesPaginator(
         _ input: ListKnowledgeBasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBasesRequest, ListKnowledgeBasesResponse> {
         return .init(
             input: input,
@@ -4250,7 +4250,7 @@ extension QConnect {
     @inlinable
     public func listKnowledgeBasesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKnowledgeBasesRequest, ListKnowledgeBasesResponse> {
         let input = ListKnowledgeBasesRequest(
             maxResults: maxResults
@@ -4266,7 +4266,7 @@ extension QConnect {
     @inlinable
     public func listMessageTemplateVersionsPaginator(
         _ input: ListMessageTemplateVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMessageTemplateVersionsRequest, ListMessageTemplateVersionsResponse> {
         return .init(
             input: input,
@@ -4288,7 +4288,7 @@ extension QConnect {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         messageTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMessageTemplateVersionsRequest, ListMessageTemplateVersionsResponse> {
         let input = ListMessageTemplateVersionsRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -4306,7 +4306,7 @@ extension QConnect {
     @inlinable
     public func listMessageTemplatesPaginator(
         _ input: ListMessageTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMessageTemplatesRequest, ListMessageTemplatesResponse> {
         return .init(
             input: input,
@@ -4326,7 +4326,7 @@ extension QConnect {
     public func listMessageTemplatesPaginator(
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMessageTemplatesRequest, ListMessageTemplatesResponse> {
         let input = ListMessageTemplatesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -4343,7 +4343,7 @@ extension QConnect {
     @inlinable
     public func listMessagesPaginator(
         _ input: ListMessagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMessagesRequest, ListMessagesResponse> {
         return .init(
             input: input,
@@ -4367,7 +4367,7 @@ extension QConnect {
         filter: MessageFilterType? = nil,
         maxResults: Int? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMessagesRequest, ListMessagesResponse> {
         let input = ListMessagesRequest(
             assistantId: assistantId, 
@@ -4386,7 +4386,7 @@ extension QConnect {
     @inlinable
     public func listModelsPaginator(
         _ input: ListModelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListModelsRequest, ListModelsResponse> {
         return .init(
             input: input,
@@ -4410,7 +4410,7 @@ extension QConnect {
         assistantId: String,
         maxResults: Int? = nil,
         modelLifecycle: ModelLifecycle? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListModelsRequest, ListModelsResponse> {
         let input = ListModelsRequest(
             aiPromptType: aiPromptType, 
@@ -4429,7 +4429,7 @@ extension QConnect {
     @inlinable
     public func listQuickResponsesPaginator(
         _ input: ListQuickResponsesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQuickResponsesRequest, ListQuickResponsesResponse> {
         return .init(
             input: input,
@@ -4449,7 +4449,7 @@ extension QConnect {
     public func listQuickResponsesPaginator(
         knowledgeBaseId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQuickResponsesRequest, ListQuickResponsesResponse> {
         let input = ListQuickResponsesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -4466,7 +4466,7 @@ extension QConnect {
     @inlinable
     public func listSpansPaginator(
         _ input: ListSpansRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSpansRequest, ListSpansResponse> {
         return .init(
             input: input,
@@ -4488,7 +4488,7 @@ extension QConnect {
         assistantId: String,
         maxResults: Int? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSpansRequest, ListSpansResponse> {
         let input = ListSpansRequest(
             assistantId: assistantId, 
@@ -4507,7 +4507,7 @@ extension QConnect {
     @inlinable
     public func queryAssistantPaginator(
         _ input: QueryAssistantRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<QueryAssistantRequest, QueryAssistantResponse> {
         return .init(
             input: input,
@@ -4538,7 +4538,7 @@ extension QConnect {
         queryInputData: QueryInputData? = nil,
         queryText: String? = nil,
         sessionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<QueryAssistantRequest, QueryAssistantResponse> {
         let input = QueryAssistantRequest(
             assistantId: assistantId, 
@@ -4560,7 +4560,7 @@ extension QConnect {
     @inlinable
     public func searchContentPaginator(
         _ input: SearchContentRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchContentRequest, SearchContentResponse> {
         return .init(
             input: input,
@@ -4582,7 +4582,7 @@ extension QConnect {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         searchExpression: SearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchContentRequest, SearchContentResponse> {
         let input = SearchContentRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -4600,7 +4600,7 @@ extension QConnect {
     @inlinable
     public func searchMessageTemplatesPaginator(
         _ input: SearchMessageTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchMessageTemplatesRequest, SearchMessageTemplatesResponse> {
         return .init(
             input: input,
@@ -4622,7 +4622,7 @@ extension QConnect {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         searchExpression: MessageTemplateSearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchMessageTemplatesRequest, SearchMessageTemplatesResponse> {
         let input = SearchMessageTemplatesRequest(
             knowledgeBaseId: knowledgeBaseId, 
@@ -4640,7 +4640,7 @@ extension QConnect {
     @inlinable
     public func searchQuickResponsesPaginator(
         _ input: SearchQuickResponsesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchQuickResponsesRequest, SearchQuickResponsesResponse> {
         return .init(
             input: input,
@@ -4664,7 +4664,7 @@ extension QConnect {
         knowledgeBaseId: String,
         maxResults: Int? = nil,
         searchExpression: QuickResponseSearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchQuickResponsesRequest, SearchQuickResponsesResponse> {
         let input = SearchQuickResponsesRequest(
             attributes: attributes, 
@@ -4683,7 +4683,7 @@ extension QConnect {
     @inlinable
     public func searchSessionsPaginator(
         _ input: SearchSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchSessionsRequest, SearchSessionsResponse> {
         return .init(
             input: input,
@@ -4705,7 +4705,7 @@ extension QConnect {
         assistantId: String,
         maxResults: Int? = nil,
         searchExpression: SearchExpression,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchSessionsRequest, SearchSessionsResponse> {
         let input = SearchSessionsRequest(
             assistantId: assistantId, 

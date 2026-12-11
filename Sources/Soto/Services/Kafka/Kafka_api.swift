@@ -137,7 +137,7 @@ public struct Kafka: AWSService {
     /// Associates one or more Scram Secrets with an Amazon MSK cluster.
     @Sendable
     @inlinable
-    public func batchAssociateScramSecret(_ input: BatchAssociateScramSecretRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchAssociateScramSecretResponse {
+    public func batchAssociateScramSecret(_ input: BatchAssociateScramSecretRequest, logger: Logger = .current) async throws -> BatchAssociateScramSecretResponse {
         try await self.client.execute(
             operation: "BatchAssociateScramSecret", 
             path: "/v1/clusters/{ClusterArn}/scram-secrets", 
@@ -157,7 +157,7 @@ public struct Kafka: AWSService {
     public func batchAssociateScramSecret(
         clusterArn: String,
         secretArnList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchAssociateScramSecretResponse {
         let input = BatchAssociateScramSecretRequest(
             clusterArn: clusterArn, 
@@ -169,7 +169,7 @@ public struct Kafka: AWSService {
     /// Disassociates one or more Scram Secrets from an Amazon MSK cluster.
     @Sendable
     @inlinable
-    public func batchDisassociateScramSecret(_ input: BatchDisassociateScramSecretRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDisassociateScramSecretResponse {
+    public func batchDisassociateScramSecret(_ input: BatchDisassociateScramSecretRequest, logger: Logger = .current) async throws -> BatchDisassociateScramSecretResponse {
         try await self.client.execute(
             operation: "BatchDisassociateScramSecret", 
             path: "/v1/clusters/{ClusterArn}/scram-secrets", 
@@ -189,7 +189,7 @@ public struct Kafka: AWSService {
     public func batchDisassociateScramSecret(
         clusterArn: String,
         secretArnList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDisassociateScramSecretResponse {
         let input = BatchDisassociateScramSecretRequest(
             clusterArn: clusterArn, 
@@ -201,7 +201,7 @@ public struct Kafka: AWSService {
     /// Creates a Channel that streams records from an Amazon MSK Express cluster topic to Amazon S3 or Apache Iceberg.
     @Sendable
     @inlinable
-    public func createChannel(_ input: CreateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelResponse {
+    public func createChannel(_ input: CreateChannelRequest, logger: Logger = .current) async throws -> CreateChannelResponse {
         try await self.client.execute(
             operation: "CreateChannel", 
             path: "/v1/clusters/{ClusterArn}/channels", 
@@ -233,7 +233,7 @@ public struct Kafka: AWSService {
         s3DestinationConfiguration: S3DestinationConfiguration? = nil,
         tags: [String: String]? = nil,
         topicConfigurationList: [TopicConfiguration]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelResponse {
         let input = CreateChannelRequest(
             channelName: channelName, 
@@ -251,7 +251,7 @@ public struct Kafka: AWSService {
     /// Creates a new MSK cluster.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResponse {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResponse {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/v1/clusters", 
@@ -293,7 +293,7 @@ public struct Kafka: AWSService {
         rebalancing: Rebalancing? = nil,
         storageMode: StorageMode? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResponse {
         let input = CreateClusterRequest(
             brokerNodeGroupInfo: brokerNodeGroupInfo, 
@@ -316,7 +316,7 @@ public struct Kafka: AWSService {
     /// Creates a new MSK cluster.
     @Sendable
     @inlinable
-    public func createClusterV2(_ input: CreateClusterV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterV2Response {
+    public func createClusterV2(_ input: CreateClusterV2Request, logger: Logger = .current) async throws -> CreateClusterV2Response {
         try await self.client.execute(
             operation: "CreateClusterV2", 
             path: "/api/v2/clusters", 
@@ -340,7 +340,7 @@ public struct Kafka: AWSService {
         provisioned: ProvisionedRequest? = nil,
         serverless: ServerlessRequest? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterV2Response {
         let input = CreateClusterV2Request(
             clusterName: clusterName, 
@@ -354,7 +354,7 @@ public struct Kafka: AWSService {
     /// Creates a new MSK configuration.
     @Sendable
     @inlinable
-    public func createConfiguration(_ input: CreateConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationResponse {
+    public func createConfiguration(_ input: CreateConfigurationRequest, logger: Logger = .current) async throws -> CreateConfigurationResponse {
         try await self.client.execute(
             operation: "CreateConfiguration", 
             path: "/v1/configurations", 
@@ -378,7 +378,7 @@ public struct Kafka: AWSService {
         kafkaVersions: [String]? = nil,
         name: String? = nil,
         serverProperties: AWSBase64Data? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationResponse {
         let input = CreateConfigurationRequest(
             description: description, 
@@ -392,7 +392,7 @@ public struct Kafka: AWSService {
     /// Creates the replicator.
     @Sendable
     @inlinable
-    public func createReplicator(_ input: CreateReplicatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReplicatorResponse {
+    public func createReplicator(_ input: CreateReplicatorRequest, logger: Logger = .current) async throws -> CreateReplicatorResponse {
         try await self.client.execute(
             operation: "CreateReplicator", 
             path: "/replication/v1/replicators", 
@@ -422,7 +422,7 @@ public struct Kafka: AWSService {
         replicatorName: String? = nil,
         serviceExecutionRoleArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReplicatorResponse {
         let input = CreateReplicatorRequest(
             description: description, 
@@ -439,7 +439,7 @@ public struct Kafka: AWSService {
     /// Creates a topic in the specified MSK cluster.
     @Sendable
     @inlinable
-    public func createTopic(_ input: CreateTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTopicResponse {
+    public func createTopic(_ input: CreateTopicRequest, logger: Logger = .current) async throws -> CreateTopicResponse {
         try await self.client.execute(
             operation: "CreateTopic", 
             path: "/v1/clusters/{ClusterArn}/topics", 
@@ -465,7 +465,7 @@ public struct Kafka: AWSService {
         partitionCount: Int? = nil,
         replicationFactor: Int? = nil,
         topicName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTopicResponse {
         let input = CreateTopicRequest(
             clusterArn: clusterArn, 
@@ -480,7 +480,7 @@ public struct Kafka: AWSService {
     /// Creates a new MSK VPC connection.
     @Sendable
     @inlinable
-    public func createVpcConnection(_ input: CreateVpcConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcConnectionResponse {
+    public func createVpcConnection(_ input: CreateVpcConnectionRequest, logger: Logger = .current) async throws -> CreateVpcConnectionResponse {
         try await self.client.execute(
             operation: "CreateVpcConnection", 
             path: "/v1/vpc-connection", 
@@ -508,7 +508,7 @@ public struct Kafka: AWSService {
         tags: [String: String]? = nil,
         targetClusterArn: String? = nil,
         vpcId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVpcConnectionResponse {
         let input = CreateVpcConnectionRequest(
             authentication: authentication, 
@@ -524,7 +524,7 @@ public struct Kafka: AWSService {
     /// Deletes the channel specified by channelArn from the cluster specified by clusterArn. The channel transitions through DELETING and is removed when the asynchronous delete completes.
     @Sendable
     @inlinable
-    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelResponse {
+    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = .current) async throws -> DeleteChannelResponse {
         try await self.client.execute(
             operation: "DeleteChannel", 
             path: "/v1/clusters/{ClusterArn}/channels/{ChannelArn}", 
@@ -544,7 +544,7 @@ public struct Kafka: AWSService {
     public func deleteChannel(
         channelArn: String,
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelResponse {
         let input = DeleteChannelRequest(
             channelArn: channelArn, 
@@ -556,7 +556,7 @@ public struct Kafka: AWSService {
     /// Deletes the MSK cluster specified by the Amazon Resource Name (ARN) in the request.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResponse {
+    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = .current) async throws -> DeleteClusterResponse {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/v1/clusters/{ClusterArn}", 
@@ -576,7 +576,7 @@ public struct Kafka: AWSService {
     public func deleteCluster(
         clusterArn: String,
         currentVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResponse {
         let input = DeleteClusterRequest(
             clusterArn: clusterArn, 
@@ -588,7 +588,7 @@ public struct Kafka: AWSService {
     /// Deletes the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request.
     @Sendable
     @inlinable
-    public func deleteClusterPolicy(_ input: DeleteClusterPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterPolicyResponse {
+    public func deleteClusterPolicy(_ input: DeleteClusterPolicyRequest, logger: Logger = .current) async throws -> DeleteClusterPolicyResponse {
         try await self.client.execute(
             operation: "DeleteClusterPolicy", 
             path: "/v1/clusters/{ClusterArn}/policy", 
@@ -606,7 +606,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func deleteClusterPolicy(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterPolicyResponse {
         let input = DeleteClusterPolicyRequest(
             clusterArn: clusterArn
@@ -617,7 +617,7 @@ public struct Kafka: AWSService {
     /// Deletes an MSK Configuration.
     @Sendable
     @inlinable
-    public func deleteConfiguration(_ input: DeleteConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationResponse {
+    public func deleteConfiguration(_ input: DeleteConfigurationRequest, logger: Logger = .current) async throws -> DeleteConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteConfiguration", 
             path: "/v1/configurations/{Arn}", 
@@ -635,7 +635,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func deleteConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationResponse {
         let input = DeleteConfigurationRequest(
             arn: arn
@@ -646,7 +646,7 @@ public struct Kafka: AWSService {
     /// Deletes a replicator.
     @Sendable
     @inlinable
-    public func deleteReplicator(_ input: DeleteReplicatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReplicatorResponse {
+    public func deleteReplicator(_ input: DeleteReplicatorRequest, logger: Logger = .current) async throws -> DeleteReplicatorResponse {
         try await self.client.execute(
             operation: "DeleteReplicator", 
             path: "/replication/v1/replicators/{ReplicatorArn}", 
@@ -666,7 +666,7 @@ public struct Kafka: AWSService {
     public func deleteReplicator(
         currentVersion: String? = nil,
         replicatorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReplicatorResponse {
         let input = DeleteReplicatorRequest(
             currentVersion: currentVersion, 
@@ -678,7 +678,7 @@ public struct Kafka: AWSService {
     /// Deletes a topic in the specified MSK cluster.
     @Sendable
     @inlinable
-    public func deleteTopic(_ input: DeleteTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTopicResponse {
+    public func deleteTopic(_ input: DeleteTopicRequest, logger: Logger = .current) async throws -> DeleteTopicResponse {
         try await self.client.execute(
             operation: "DeleteTopic", 
             path: "/v1/clusters/{ClusterArn}/topics/{TopicName}", 
@@ -698,7 +698,7 @@ public struct Kafka: AWSService {
     public func deleteTopic(
         clusterArn: String,
         topicName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTopicResponse {
         let input = DeleteTopicRequest(
             clusterArn: clusterArn, 
@@ -710,7 +710,7 @@ public struct Kafka: AWSService {
     /// Deletes a MSK VPC connection.
     @Sendable
     @inlinable
-    public func deleteVpcConnection(_ input: DeleteVpcConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVpcConnectionResponse {
+    public func deleteVpcConnection(_ input: DeleteVpcConnectionRequest, logger: Logger = .current) async throws -> DeleteVpcConnectionResponse {
         try await self.client.execute(
             operation: "DeleteVpcConnection", 
             path: "/v1/vpc-connection/{Arn}", 
@@ -728,7 +728,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func deleteVpcConnection(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVpcConnectionResponse {
         let input = DeleteVpcConnectionRequest(
             arn: arn
@@ -739,7 +739,7 @@ public struct Kafka: AWSService {
     /// Returns the current configuration and state of a channel.
     @Sendable
     @inlinable
-    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeChannelResponse {
+    public func describeChannel(_ input: DescribeChannelRequest, logger: Logger = .current) async throws -> DescribeChannelResponse {
         try await self.client.execute(
             operation: "DescribeChannel", 
             path: "/v1/clusters/{ClusterArn}/channels/{ChannelArn}", 
@@ -759,7 +759,7 @@ public struct Kafka: AWSService {
     public func describeChannel(
         channelArn: String,
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeChannelResponse {
         let input = DescribeChannelRequest(
             channelArn: channelArn, 
@@ -771,7 +771,7 @@ public struct Kafka: AWSService {
     /// Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request.
     @Sendable
     @inlinable
-    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterResponse {
+    public func describeCluster(_ input: DescribeClusterRequest, logger: Logger = .current) async throws -> DescribeClusterResponse {
         try await self.client.execute(
             operation: "DescribeCluster", 
             path: "/v1/clusters/{ClusterArn}", 
@@ -789,7 +789,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func describeCluster(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterResponse {
         let input = DescribeClusterRequest(
             clusterArn: clusterArn
@@ -800,7 +800,7 @@ public struct Kafka: AWSService {
     /// Returns a description of the cluster operation specified by the ARN.
     @Sendable
     @inlinable
-    public func describeClusterOperation(_ input: DescribeClusterOperationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterOperationResponse {
+    public func describeClusterOperation(_ input: DescribeClusterOperationRequest, logger: Logger = .current) async throws -> DescribeClusterOperationResponse {
         try await self.client.execute(
             operation: "DescribeClusterOperation", 
             path: "/v1/operations/{ClusterOperationArn}", 
@@ -818,7 +818,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func describeClusterOperation(
         clusterOperationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterOperationResponse {
         let input = DescribeClusterOperationRequest(
             clusterOperationArn: clusterOperationArn
@@ -829,7 +829,7 @@ public struct Kafka: AWSService {
     /// Returns a description of the cluster operation specified by the ARN.
     @Sendable
     @inlinable
-    public func describeClusterOperationV2(_ input: DescribeClusterOperationV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterOperationV2Response {
+    public func describeClusterOperationV2(_ input: DescribeClusterOperationV2Request, logger: Logger = .current) async throws -> DescribeClusterOperationV2Response {
         try await self.client.execute(
             operation: "DescribeClusterOperationV2", 
             path: "/api/v2/operations/{ClusterOperationArn}", 
@@ -847,7 +847,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func describeClusterOperationV2(
         clusterOperationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterOperationV2Response {
         let input = DescribeClusterOperationV2Request(
             clusterOperationArn: clusterOperationArn
@@ -858,7 +858,7 @@ public struct Kafka: AWSService {
     /// Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request.
     @Sendable
     @inlinable
-    public func describeClusterV2(_ input: DescribeClusterV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterV2Response {
+    public func describeClusterV2(_ input: DescribeClusterV2Request, logger: Logger = .current) async throws -> DescribeClusterV2Response {
         try await self.client.execute(
             operation: "DescribeClusterV2", 
             path: "/api/v2/clusters/{ClusterArn}", 
@@ -876,7 +876,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func describeClusterV2(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClusterV2Response {
         let input = DescribeClusterV2Request(
             clusterArn: clusterArn
@@ -887,7 +887,7 @@ public struct Kafka: AWSService {
     /// Returns a description of this MSK configuration.
     @Sendable
     @inlinable
-    public func describeConfiguration(_ input: DescribeConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationResponse {
+    public func describeConfiguration(_ input: DescribeConfigurationRequest, logger: Logger = .current) async throws -> DescribeConfigurationResponse {
         try await self.client.execute(
             operation: "DescribeConfiguration", 
             path: "/v1/configurations/{Arn}", 
@@ -905,7 +905,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func describeConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationResponse {
         let input = DescribeConfigurationRequest(
             arn: arn
@@ -916,7 +916,7 @@ public struct Kafka: AWSService {
     /// Returns a description of this revision of the configuration.
     @Sendable
     @inlinable
-    public func describeConfigurationRevision(_ input: DescribeConfigurationRevisionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationRevisionResponse {
+    public func describeConfigurationRevision(_ input: DescribeConfigurationRevisionRequest, logger: Logger = .current) async throws -> DescribeConfigurationRevisionResponse {
         try await self.client.execute(
             operation: "DescribeConfigurationRevision", 
             path: "/v1/configurations/{Arn}/revisions/{Revision}", 
@@ -936,7 +936,7 @@ public struct Kafka: AWSService {
     public func describeConfigurationRevision(
         arn: String,
         revision: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationRevisionResponse {
         let input = DescribeConfigurationRevisionRequest(
             arn: arn, 
@@ -948,7 +948,7 @@ public struct Kafka: AWSService {
     /// Describes a replicator.
     @Sendable
     @inlinable
-    public func describeReplicator(_ input: DescribeReplicatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReplicatorResponse {
+    public func describeReplicator(_ input: DescribeReplicatorRequest, logger: Logger = .current) async throws -> DescribeReplicatorResponse {
         try await self.client.execute(
             operation: "DescribeReplicator", 
             path: "/replication/v1/replicators/{ReplicatorArn}", 
@@ -966,7 +966,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func describeReplicator(
         replicatorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReplicatorResponse {
         let input = DescribeReplicatorRequest(
             replicatorArn: replicatorArn
@@ -977,7 +977,7 @@ public struct Kafka: AWSService {
     /// Returns topic details of this topic on a MSK cluster.
     @Sendable
     @inlinable
-    public func describeTopic(_ input: DescribeTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicResponse {
+    public func describeTopic(_ input: DescribeTopicRequest, logger: Logger = .current) async throws -> DescribeTopicResponse {
         try await self.client.execute(
             operation: "DescribeTopic", 
             path: "/v1/clusters/{ClusterArn}/topics/{TopicName}", 
@@ -997,7 +997,7 @@ public struct Kafka: AWSService {
     public func describeTopic(
         clusterArn: String,
         topicName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTopicResponse {
         let input = DescribeTopicRequest(
             clusterArn: clusterArn, 
@@ -1009,7 +1009,7 @@ public struct Kafka: AWSService {
     /// Returns partition details of this topic on a MSK cluster.
     @Sendable
     @inlinable
-    public func describeTopicPartitions(_ input: DescribeTopicPartitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicPartitionsResponse {
+    public func describeTopicPartitions(_ input: DescribeTopicPartitionsRequest, logger: Logger = .current) async throws -> DescribeTopicPartitionsResponse {
         try await self.client.execute(
             operation: "DescribeTopicPartitions", 
             path: "/v1/clusters/{ClusterArn}/topics/{TopicName}/partitions", 
@@ -1033,7 +1033,7 @@ public struct Kafka: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         topicName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTopicPartitionsResponse {
         let input = DescribeTopicPartitionsRequest(
             clusterArn: clusterArn, 
@@ -1047,7 +1047,7 @@ public struct Kafka: AWSService {
     /// Returns a description of this MSK VPC connection.
     @Sendable
     @inlinable
-    public func describeVpcConnection(_ input: DescribeVpcConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVpcConnectionResponse {
+    public func describeVpcConnection(_ input: DescribeVpcConnectionRequest, logger: Logger = .current) async throws -> DescribeVpcConnectionResponse {
         try await self.client.execute(
             operation: "DescribeVpcConnection", 
             path: "/v1/vpc-connection/{Arn}", 
@@ -1065,7 +1065,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func describeVpcConnection(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeVpcConnectionResponse {
         let input = DescribeVpcConnectionRequest(
             arn: arn
@@ -1076,7 +1076,7 @@ public struct Kafka: AWSService {
     /// A list of brokers that a client application can use to bootstrap. This list doesn't necessarily include all of the brokers in the cluster. The following Python 3.6 example shows how you can use the Amazon Resource Name (ARN) of a cluster to get its bootstrap brokers. If you don't know the ARN of your cluster, you can use the ListClusters operation to get the ARNs of all the clusters in this account and Region.
     @Sendable
     @inlinable
-    public func getBootstrapBrokers(_ input: GetBootstrapBrokersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBootstrapBrokersResponse {
+    public func getBootstrapBrokers(_ input: GetBootstrapBrokersRequest, logger: Logger = .current) async throws -> GetBootstrapBrokersResponse {
         try await self.client.execute(
             operation: "GetBootstrapBrokers", 
             path: "/v1/clusters/{ClusterArn}/bootstrap-brokers", 
@@ -1094,7 +1094,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func getBootstrapBrokers(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBootstrapBrokersResponse {
         let input = GetBootstrapBrokersRequest(
             clusterArn: clusterArn
@@ -1105,7 +1105,7 @@ public struct Kafka: AWSService {
     /// Get the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request.
     @Sendable
     @inlinable
-    public func getClusterPolicy(_ input: GetClusterPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClusterPolicyResponse {
+    public func getClusterPolicy(_ input: GetClusterPolicyRequest, logger: Logger = .current) async throws -> GetClusterPolicyResponse {
         try await self.client.execute(
             operation: "GetClusterPolicy", 
             path: "/v1/clusters/{ClusterArn}/policy", 
@@ -1123,7 +1123,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func getClusterPolicy(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClusterPolicyResponse {
         let input = GetClusterPolicyRequest(
             clusterArn: clusterArn
@@ -1134,7 +1134,7 @@ public struct Kafka: AWSService {
     /// Gets the Apache Kafka versions to which you can update the MSK cluster.
     @Sendable
     @inlinable
-    public func getCompatibleKafkaVersions(_ input: GetCompatibleKafkaVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCompatibleKafkaVersionsResponse {
+    public func getCompatibleKafkaVersions(_ input: GetCompatibleKafkaVersionsRequest, logger: Logger = .current) async throws -> GetCompatibleKafkaVersionsResponse {
         try await self.client.execute(
             operation: "GetCompatibleKafkaVersions", 
             path: "/v1/compatible-kafka-versions", 
@@ -1152,7 +1152,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func getCompatibleKafkaVersions(
         clusterArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCompatibleKafkaVersionsResponse {
         let input = GetCompatibleKafkaVersionsRequest(
             clusterArn: clusterArn
@@ -1163,7 +1163,7 @@ public struct Kafka: AWSService {
     /// Returns the list of channels in a cluster.
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsResponse {
+    public func listChannels(_ input: ListChannelsRequest, logger: Logger = .current) async throws -> ListChannelsResponse {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/v1/clusters/{ClusterArn}/channels", 
@@ -1187,7 +1187,7 @@ public struct Kafka: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         topicNameFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsResponse {
         let input = ListChannelsRequest(
             clusterArn: clusterArn, 
@@ -1201,7 +1201,7 @@ public struct Kafka: AWSService {
     /// Returns a list of all the VPC connections in this Region.
     @Sendable
     @inlinable
-    public func listClientVpcConnections(_ input: ListClientVpcConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClientVpcConnectionsResponse {
+    public func listClientVpcConnections(_ input: ListClientVpcConnectionsRequest, logger: Logger = .current) async throws -> ListClientVpcConnectionsResponse {
         try await self.client.execute(
             operation: "ListClientVpcConnections", 
             path: "/v1/clusters/{ClusterArn}/client-vpc-connections", 
@@ -1223,7 +1223,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClientVpcConnectionsResponse {
         let input = ListClientVpcConnectionsRequest(
             clusterArn: clusterArn, 
@@ -1236,7 +1236,7 @@ public struct Kafka: AWSService {
     /// Returns a list of all the operations that have been performed on the specified MSK cluster.
     @Sendable
     @inlinable
-    public func listClusterOperations(_ input: ListClusterOperationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClusterOperationsResponse {
+    public func listClusterOperations(_ input: ListClusterOperationsRequest, logger: Logger = .current) async throws -> ListClusterOperationsResponse {
         try await self.client.execute(
             operation: "ListClusterOperations", 
             path: "/v1/clusters/{ClusterArn}/operations", 
@@ -1258,7 +1258,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClusterOperationsResponse {
         let input = ListClusterOperationsRequest(
             clusterArn: clusterArn, 
@@ -1271,7 +1271,7 @@ public struct Kafka: AWSService {
     /// Returns a list of all the operations that have been performed on the specified MSK cluster.
     @Sendable
     @inlinable
-    public func listClusterOperationsV2(_ input: ListClusterOperationsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClusterOperationsV2Response {
+    public func listClusterOperationsV2(_ input: ListClusterOperationsV2Request, logger: Logger = .current) async throws -> ListClusterOperationsV2Response {
         try await self.client.execute(
             operation: "ListClusterOperationsV2", 
             path: "/api/v2/clusters/{ClusterArn}/operations", 
@@ -1293,7 +1293,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClusterOperationsV2Response {
         let input = ListClusterOperationsV2Request(
             clusterArn: clusterArn, 
@@ -1306,7 +1306,7 @@ public struct Kafka: AWSService {
     /// Returns a list of all the MSK clusters in the current Region.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersResponse {
+    public func listClusters(_ input: ListClustersRequest, logger: Logger = .current) async throws -> ListClustersResponse {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/v1/clusters", 
@@ -1328,7 +1328,7 @@ public struct Kafka: AWSService {
         clusterNameFilter: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersResponse {
         let input = ListClustersRequest(
             clusterNameFilter: clusterNameFilter, 
@@ -1341,7 +1341,7 @@ public struct Kafka: AWSService {
     /// Returns a list of all the MSK clusters in the current Region.
     @Sendable
     @inlinable
-    public func listClustersV2(_ input: ListClustersV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersV2Response {
+    public func listClustersV2(_ input: ListClustersV2Request, logger: Logger = .current) async throws -> ListClustersV2Response {
         try await self.client.execute(
             operation: "ListClustersV2", 
             path: "/api/v2/clusters", 
@@ -1365,7 +1365,7 @@ public struct Kafka: AWSService {
         clusterTypeFilter: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersV2Response {
         let input = ListClustersV2Request(
             clusterNameFilter: clusterNameFilter, 
@@ -1379,7 +1379,7 @@ public struct Kafka: AWSService {
     /// Returns a list of all the MSK configurations in this Region.
     @Sendable
     @inlinable
-    public func listConfigurationRevisions(_ input: ListConfigurationRevisionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationRevisionsResponse {
+    public func listConfigurationRevisions(_ input: ListConfigurationRevisionsRequest, logger: Logger = .current) async throws -> ListConfigurationRevisionsResponse {
         try await self.client.execute(
             operation: "ListConfigurationRevisions", 
             path: "/v1/configurations/{Arn}/revisions", 
@@ -1401,7 +1401,7 @@ public struct Kafka: AWSService {
         arn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationRevisionsResponse {
         let input = ListConfigurationRevisionsRequest(
             arn: arn, 
@@ -1414,7 +1414,7 @@ public struct Kafka: AWSService {
     /// Returns a list of all the MSK configurations in this Region.
     @Sendable
     @inlinable
-    public func listConfigurations(_ input: ListConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationsResponse {
+    public func listConfigurations(_ input: ListConfigurationsRequest, logger: Logger = .current) async throws -> ListConfigurationsResponse {
         try await self.client.execute(
             operation: "ListConfigurations", 
             path: "/v1/configurations", 
@@ -1434,7 +1434,7 @@ public struct Kafka: AWSService {
     public func listConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationsResponse {
         let input = ListConfigurationsRequest(
             maxResults: maxResults, 
@@ -1446,7 +1446,7 @@ public struct Kafka: AWSService {
     /// Returns a list of Apache Kafka versions.
     @Sendable
     @inlinable
-    public func listKafkaVersions(_ input: ListKafkaVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKafkaVersionsResponse {
+    public func listKafkaVersions(_ input: ListKafkaVersionsRequest, logger: Logger = .current) async throws -> ListKafkaVersionsResponse {
         try await self.client.execute(
             operation: "ListKafkaVersions", 
             path: "/v1/kafka-versions", 
@@ -1466,7 +1466,7 @@ public struct Kafka: AWSService {
     public func listKafkaVersions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKafkaVersionsResponse {
         let input = ListKafkaVersionsRequest(
             maxResults: maxResults, 
@@ -1478,7 +1478,7 @@ public struct Kafka: AWSService {
     /// Returns a list of the broker nodes in the cluster.
     @Sendable
     @inlinable
-    public func listNodes(_ input: ListNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNodesResponse {
+    public func listNodes(_ input: ListNodesRequest, logger: Logger = .current) async throws -> ListNodesResponse {
         try await self.client.execute(
             operation: "ListNodes", 
             path: "/v1/clusters/{ClusterArn}/nodes", 
@@ -1500,7 +1500,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNodesResponse {
         let input = ListNodesRequest(
             clusterArn: clusterArn, 
@@ -1513,7 +1513,7 @@ public struct Kafka: AWSService {
     /// Lists the replicators.
     @Sendable
     @inlinable
-    public func listReplicators(_ input: ListReplicatorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReplicatorsResponse {
+    public func listReplicators(_ input: ListReplicatorsRequest, logger: Logger = .current) async throws -> ListReplicatorsResponse {
         try await self.client.execute(
             operation: "ListReplicators", 
             path: "/replication/v1/replicators", 
@@ -1535,7 +1535,7 @@ public struct Kafka: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         replicatorNameFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReplicatorsResponse {
         let input = ListReplicatorsRequest(
             maxResults: maxResults, 
@@ -1548,7 +1548,7 @@ public struct Kafka: AWSService {
     /// Returns a list of the Scram Secrets associated with an Amazon MSK cluster.
     @Sendable
     @inlinable
-    public func listScramSecrets(_ input: ListScramSecretsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScramSecretsResponse {
+    public func listScramSecrets(_ input: ListScramSecretsRequest, logger: Logger = .current) async throws -> ListScramSecretsResponse {
         try await self.client.execute(
             operation: "ListScramSecrets", 
             path: "/v1/clusters/{ClusterArn}/scram-secrets", 
@@ -1570,7 +1570,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScramSecretsResponse {
         let input = ListScramSecretsRequest(
             clusterArn: clusterArn, 
@@ -1583,7 +1583,7 @@ public struct Kafka: AWSService {
     /// Returns a list of the tags associated with the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v1/tags/{ResourceArn}", 
@@ -1601,7 +1601,7 @@ public struct Kafka: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1612,7 +1612,7 @@ public struct Kafka: AWSService {
     /// List topics in a MSK cluster.
     @Sendable
     @inlinable
-    public func listTopics(_ input: ListTopicsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTopicsResponse {
+    public func listTopics(_ input: ListTopicsRequest, logger: Logger = .current) async throws -> ListTopicsResponse {
         try await self.client.execute(
             operation: "ListTopics", 
             path: "/v1/clusters/{ClusterArn}/topics", 
@@ -1636,7 +1636,7 @@ public struct Kafka: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         topicNameFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTopicsResponse {
         let input = ListTopicsRequest(
             clusterArn: clusterArn, 
@@ -1650,7 +1650,7 @@ public struct Kafka: AWSService {
     /// Returns a list of all the VPC connections in this Region.
     @Sendable
     @inlinable
-    public func listVpcConnections(_ input: ListVpcConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVpcConnectionsResponse {
+    public func listVpcConnections(_ input: ListVpcConnectionsRequest, logger: Logger = .current) async throws -> ListVpcConnectionsResponse {
         try await self.client.execute(
             operation: "ListVpcConnections", 
             path: "/v1/vpc-connections", 
@@ -1670,7 +1670,7 @@ public struct Kafka: AWSService {
     public func listVpcConnections(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVpcConnectionsResponse {
         let input = ListVpcConnectionsRequest(
             maxResults: maxResults, 
@@ -1682,7 +1682,7 @@ public struct Kafka: AWSService {
     /// Creates or updates the MSK cluster policy specified by the cluster Amazon Resource Name (ARN) in the request.
     @Sendable
     @inlinable
-    public func putClusterPolicy(_ input: PutClusterPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutClusterPolicyResponse {
+    public func putClusterPolicy(_ input: PutClusterPolicyRequest, logger: Logger = .current) async throws -> PutClusterPolicyResponse {
         try await self.client.execute(
             operation: "PutClusterPolicy", 
             path: "/v1/clusters/{ClusterArn}/policy", 
@@ -1704,7 +1704,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         currentVersion: String? = nil,
         policy: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutClusterPolicyResponse {
         let input = PutClusterPolicyRequest(
             clusterArn: clusterArn, 
@@ -1717,7 +1717,7 @@ public struct Kafka: AWSService {
     /// Reboots brokers.
     @Sendable
     @inlinable
-    public func rebootBroker(_ input: RebootBrokerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootBrokerResponse {
+    public func rebootBroker(_ input: RebootBrokerRequest, logger: Logger = .current) async throws -> RebootBrokerResponse {
         try await self.client.execute(
             operation: "RebootBroker", 
             path: "/v1/clusters/{ClusterArn}/reboot-broker", 
@@ -1737,7 +1737,7 @@ public struct Kafka: AWSService {
     public func rebootBroker(
         brokerIds: [String]? = nil,
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootBrokerResponse {
         let input = RebootBrokerRequest(
             brokerIds: brokerIds, 
@@ -1749,7 +1749,7 @@ public struct Kafka: AWSService {
     /// Returns empty response.
     @Sendable
     @inlinable
-    public func rejectClientVpcConnection(_ input: RejectClientVpcConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectClientVpcConnectionResponse {
+    public func rejectClientVpcConnection(_ input: RejectClientVpcConnectionRequest, logger: Logger = .current) async throws -> RejectClientVpcConnectionResponse {
         try await self.client.execute(
             operation: "RejectClientVpcConnection", 
             path: "/v1/clusters/{ClusterArn}/client-vpc-connection", 
@@ -1769,7 +1769,7 @@ public struct Kafka: AWSService {
     public func rejectClientVpcConnection(
         clusterArn: String,
         vpcConnectionArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectClientVpcConnectionResponse {
         let input = RejectClientVpcConnectionRequest(
             clusterArn: clusterArn, 
@@ -1781,7 +1781,7 @@ public struct Kafka: AWSService {
     /// Adds tags to the specified MSK resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v1/tags/{ResourceArn}", 
@@ -1801,7 +1801,7 @@ public struct Kafka: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1813,7 +1813,7 @@ public struct Kafka: AWSService {
     /// Removes the tags associated with the keys that are provided in the query.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v1/tags/{ResourceArn}", 
@@ -1833,7 +1833,7 @@ public struct Kafka: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1845,7 +1845,7 @@ public struct Kafka: AWSService {
     /// Updates the number of broker nodes in the cluster.
     @Sendable
     @inlinable
-    public func updateBrokerCount(_ input: UpdateBrokerCountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBrokerCountResponse {
+    public func updateBrokerCount(_ input: UpdateBrokerCountRequest, logger: Logger = .current) async throws -> UpdateBrokerCountResponse {
         try await self.client.execute(
             operation: "UpdateBrokerCount", 
             path: "/v1/clusters/{ClusterArn}/nodes/count", 
@@ -1867,7 +1867,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         currentVersion: String? = nil,
         targetNumberOfBrokerNodes: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBrokerCountResponse {
         let input = UpdateBrokerCountRequest(
             clusterArn: clusterArn, 
@@ -1880,7 +1880,7 @@ public struct Kafka: AWSService {
     /// Updates the EBS storage associated with MSK brokers.
     @Sendable
     @inlinable
-    public func updateBrokerStorage(_ input: UpdateBrokerStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBrokerStorageResponse {
+    public func updateBrokerStorage(_ input: UpdateBrokerStorageRequest, logger: Logger = .current) async throws -> UpdateBrokerStorageResponse {
         try await self.client.execute(
             operation: "UpdateBrokerStorage", 
             path: "/v1/clusters/{ClusterArn}/nodes/storage", 
@@ -1902,7 +1902,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         currentVersion: String? = nil,
         targetBrokerEBSVolumeInfo: [BrokerEBSVolumeInfo]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBrokerStorageResponse {
         let input = UpdateBrokerStorageRequest(
             clusterArn: clusterArn, 
@@ -1915,7 +1915,7 @@ public struct Kafka: AWSService {
     /// Updates EC2 instance type.
     @Sendable
     @inlinable
-    public func updateBrokerType(_ input: UpdateBrokerTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBrokerTypeResponse {
+    public func updateBrokerType(_ input: UpdateBrokerTypeRequest, logger: Logger = .current) async throws -> UpdateBrokerTypeResponse {
         try await self.client.execute(
             operation: "UpdateBrokerType", 
             path: "/v1/clusters/{ClusterArn}/nodes/type", 
@@ -1937,7 +1937,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         currentVersion: String? = nil,
         targetInstanceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBrokerTypeResponse {
         let input = UpdateBrokerTypeRequest(
             clusterArn: clusterArn, 
@@ -1950,7 +1950,7 @@ public struct Kafka: AWSService {
     /// Updates the destination configuration of an existing channel. Exactly one of icebergDestinationUpdate or s3DestinationUpdate must be supplied.
     @Sendable
     @inlinable
-    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelResponse {
+    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = .current) async throws -> UpdateChannelResponse {
         try await self.client.execute(
             operation: "UpdateChannel", 
             path: "/v1/clusters/{ClusterArn}/channels/{ChannelArn}", 
@@ -1974,7 +1974,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         icebergDestinationUpdate: IcebergDestinationUpdate? = nil,
         s3DestinationUpdate: S3DestinationUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelResponse {
         let input = UpdateChannelRequest(
             channelArn: channelArn, 
@@ -1988,7 +1988,7 @@ public struct Kafka: AWSService {
     /// Updates the cluster with the configuration that is specified in the request body.
     @Sendable
     @inlinable
-    public func updateClusterConfiguration(_ input: UpdateClusterConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterConfigurationResponse {
+    public func updateClusterConfiguration(_ input: UpdateClusterConfigurationRequest, logger: Logger = .current) async throws -> UpdateClusterConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateClusterConfiguration", 
             path: "/v1/clusters/{ClusterArn}/configuration", 
@@ -2010,7 +2010,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         configurationInfo: ConfigurationInfo? = nil,
         currentVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterConfigurationResponse {
         let input = UpdateClusterConfigurationRequest(
             clusterArn: clusterArn, 
@@ -2023,7 +2023,7 @@ public struct Kafka: AWSService {
     /// Updates the Apache Kafka version for the cluster.
     @Sendable
     @inlinable
-    public func updateClusterKafkaVersion(_ input: UpdateClusterKafkaVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterKafkaVersionResponse {
+    public func updateClusterKafkaVersion(_ input: UpdateClusterKafkaVersionRequest, logger: Logger = .current) async throws -> UpdateClusterKafkaVersionResponse {
         try await self.client.execute(
             operation: "UpdateClusterKafkaVersion", 
             path: "/v1/clusters/{ClusterArn}/version", 
@@ -2047,7 +2047,7 @@ public struct Kafka: AWSService {
         configurationInfo: ConfigurationInfo? = nil,
         currentVersion: String? = nil,
         targetKafkaVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterKafkaVersionResponse {
         let input = UpdateClusterKafkaVersionRequest(
             clusterArn: clusterArn, 
@@ -2061,7 +2061,7 @@ public struct Kafka: AWSService {
     /// Updates an MSK configuration.
     @Sendable
     @inlinable
-    public func updateConfiguration(_ input: UpdateConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationResponse {
+    public func updateConfiguration(_ input: UpdateConfigurationRequest, logger: Logger = .current) async throws -> UpdateConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateConfiguration", 
             path: "/v1/configurations/{Arn}", 
@@ -2083,7 +2083,7 @@ public struct Kafka: AWSService {
         arn: String,
         description: String? = nil,
         serverProperties: AWSBase64Data? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationResponse {
         let input = UpdateConfigurationRequest(
             arn: arn, 
@@ -2096,7 +2096,7 @@ public struct Kafka: AWSService {
     /// Updates the cluster's connectivity configuration.
     @Sendable
     @inlinable
-    public func updateConnectivity(_ input: UpdateConnectivityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectivityResponse {
+    public func updateConnectivity(_ input: UpdateConnectivityRequest, logger: Logger = .current) async throws -> UpdateConnectivityResponse {
         try await self.client.execute(
             operation: "UpdateConnectivity", 
             path: "/v1/clusters/{ClusterArn}/connectivity", 
@@ -2120,7 +2120,7 @@ public struct Kafka: AWSService {
         connectivityInfo: ConnectivityInfo? = nil,
         currentVersion: String? = nil,
         zookeeperAccess: ZookeeperAccess? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectivityResponse {
         let input = UpdateConnectivityRequest(
             clusterArn: clusterArn, 
@@ -2134,7 +2134,7 @@ public struct Kafka: AWSService {
     /// Updates the monitoring settings for the cluster. You can use this operation to specify which Apache Kafka metrics you want Amazon MSK to send to Amazon CloudWatch. You can also specify settings for open monitoring with Prometheus.
     @Sendable
     @inlinable
-    public func updateMonitoring(_ input: UpdateMonitoringRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMonitoringResponse {
+    public func updateMonitoring(_ input: UpdateMonitoringRequest, logger: Logger = .current) async throws -> UpdateMonitoringResponse {
         try await self.client.execute(
             operation: "UpdateMonitoring", 
             path: "/v1/clusters/{ClusterArn}/monitoring", 
@@ -2160,7 +2160,7 @@ public struct Kafka: AWSService {
         enhancedMonitoring: EnhancedMonitoring? = nil,
         loggingInfo: LoggingInfo? = nil,
         openMonitoring: OpenMonitoringInfo? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMonitoringResponse {
         let input = UpdateMonitoringRequest(
             clusterArn: clusterArn, 
@@ -2175,7 +2175,7 @@ public struct Kafka: AWSService {
     /// Use this resource to update the intelligent rebalancing status of an Amazon MSK Provisioned cluster with Express brokers.
     @Sendable
     @inlinable
-    public func updateRebalancing(_ input: UpdateRebalancingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRebalancingResponse {
+    public func updateRebalancing(_ input: UpdateRebalancingRequest, logger: Logger = .current) async throws -> UpdateRebalancingResponse {
         try await self.client.execute(
             operation: "UpdateRebalancing", 
             path: "/v1/clusters/{ClusterArn}/rebalancing", 
@@ -2197,7 +2197,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         currentVersion: String? = nil,
         rebalancing: Rebalancing? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRebalancingResponse {
         let input = UpdateRebalancingRequest(
             clusterArn: clusterArn, 
@@ -2210,7 +2210,7 @@ public struct Kafka: AWSService {
     /// Updates replication info of a replicator.
     @Sendable
     @inlinable
-    public func updateReplicationInfo(_ input: UpdateReplicationInfoRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReplicationInfoResponse {
+    public func updateReplicationInfo(_ input: UpdateReplicationInfoRequest, logger: Logger = .current) async throws -> UpdateReplicationInfoResponse {
         try await self.client.execute(
             operation: "UpdateReplicationInfo", 
             path: "/replication/v1/replicators/{ReplicatorArn}/replication-info", 
@@ -2244,7 +2244,7 @@ public struct Kafka: AWSService {
         targetKafkaClusterArn: String? = nil,
         targetKafkaClusterId: String? = nil,
         topicReplication: TopicReplicationUpdate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReplicationInfoResponse {
         let input = UpdateReplicationInfoRequest(
             consumerGroupReplication: consumerGroupReplication, 
@@ -2263,7 +2263,7 @@ public struct Kafka: AWSService {
     /// Updates the security settings for the cluster. You can use this operation to specify encryption and authentication on existing clusters.
     @Sendable
     @inlinable
-    public func updateSecurity(_ input: UpdateSecurityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSecurityResponse {
+    public func updateSecurity(_ input: UpdateSecurityRequest, logger: Logger = .current) async throws -> UpdateSecurityResponse {
         try await self.client.execute(
             operation: "UpdateSecurity", 
             path: "/v1/clusters/{ClusterArn}/security", 
@@ -2287,7 +2287,7 @@ public struct Kafka: AWSService {
         clusterArn: String,
         currentVersion: String? = nil,
         encryptionInfo: EncryptionInfo? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSecurityResponse {
         let input = UpdateSecurityRequest(
             clientAuthentication: clientAuthentication, 
@@ -2301,7 +2301,7 @@ public struct Kafka: AWSService {
     /// Updates cluster broker volume size (or) sets cluster storage mode to TIERED.
     @Sendable
     @inlinable
-    public func updateStorage(_ input: UpdateStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStorageResponse {
+    public func updateStorage(_ input: UpdateStorageRequest, logger: Logger = .current) async throws -> UpdateStorageResponse {
         try await self.client.execute(
             operation: "UpdateStorage", 
             path: "/v1/clusters/{ClusterArn}/storage", 
@@ -2327,7 +2327,7 @@ public struct Kafka: AWSService {
         provisionedThroughput: ProvisionedThroughput? = nil,
         storageMode: StorageMode? = nil,
         volumeSizeGB: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateStorageResponse {
         let input = UpdateStorageRequest(
             clusterArn: clusterArn, 
@@ -2342,7 +2342,7 @@ public struct Kafka: AWSService {
     /// Updates the configuration of the specified topic.
     @Sendable
     @inlinable
-    public func updateTopic(_ input: UpdateTopicRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTopicResponse {
+    public func updateTopic(_ input: UpdateTopicRequest, logger: Logger = .current) async throws -> UpdateTopicResponse {
         try await self.client.execute(
             operation: "UpdateTopic", 
             path: "/v1/clusters/{ClusterArn}/topics/{TopicName}", 
@@ -2366,7 +2366,7 @@ public struct Kafka: AWSService {
         configs: String? = nil,
         partitionCount: Int? = nil,
         topicName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTopicResponse {
         let input = UpdateTopicRequest(
             clusterArn: clusterArn, 
@@ -2399,7 +2399,7 @@ extension Kafka {
     @inlinable
     public func describeTopicPartitionsPaginator(
         _ input: DescribeTopicPartitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeTopicPartitionsRequest, DescribeTopicPartitionsResponse> {
         return .init(
             input: input,
@@ -2421,7 +2421,7 @@ extension Kafka {
         clusterArn: String,
         maxResults: Int? = nil,
         topicName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeTopicPartitionsRequest, DescribeTopicPartitionsResponse> {
         let input = DescribeTopicPartitionsRequest(
             clusterArn: clusterArn, 
@@ -2439,7 +2439,7 @@ extension Kafka {
     @inlinable
     public func listClientVpcConnectionsPaginator(
         _ input: ListClientVpcConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClientVpcConnectionsRequest, ListClientVpcConnectionsResponse> {
         return .init(
             input: input,
@@ -2459,7 +2459,7 @@ extension Kafka {
     public func listClientVpcConnectionsPaginator(
         clusterArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClientVpcConnectionsRequest, ListClientVpcConnectionsResponse> {
         let input = ListClientVpcConnectionsRequest(
             clusterArn: clusterArn, 
@@ -2476,7 +2476,7 @@ extension Kafka {
     @inlinable
     public func listClusterOperationsPaginator(
         _ input: ListClusterOperationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClusterOperationsRequest, ListClusterOperationsResponse> {
         return .init(
             input: input,
@@ -2496,7 +2496,7 @@ extension Kafka {
     public func listClusterOperationsPaginator(
         clusterArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClusterOperationsRequest, ListClusterOperationsResponse> {
         let input = ListClusterOperationsRequest(
             clusterArn: clusterArn, 
@@ -2513,7 +2513,7 @@ extension Kafka {
     @inlinable
     public func listClusterOperationsV2Paginator(
         _ input: ListClusterOperationsV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClusterOperationsV2Request, ListClusterOperationsV2Response> {
         return .init(
             input: input,
@@ -2533,7 +2533,7 @@ extension Kafka {
     public func listClusterOperationsV2Paginator(
         clusterArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClusterOperationsV2Request, ListClusterOperationsV2Response> {
         let input = ListClusterOperationsV2Request(
             clusterArn: clusterArn, 
@@ -2550,7 +2550,7 @@ extension Kafka {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         return .init(
             input: input,
@@ -2570,7 +2570,7 @@ extension Kafka {
     public func listClustersPaginator(
         clusterNameFilter: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersRequest, ListClustersResponse> {
         let input = ListClustersRequest(
             clusterNameFilter: clusterNameFilter, 
@@ -2587,7 +2587,7 @@ extension Kafka {
     @inlinable
     public func listClustersV2Paginator(
         _ input: ListClustersV2Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersV2Request, ListClustersV2Response> {
         return .init(
             input: input,
@@ -2609,7 +2609,7 @@ extension Kafka {
         clusterNameFilter: String? = nil,
         clusterTypeFilter: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersV2Request, ListClustersV2Response> {
         let input = ListClustersV2Request(
             clusterNameFilter: clusterNameFilter, 
@@ -2627,7 +2627,7 @@ extension Kafka {
     @inlinable
     public func listConfigurationRevisionsPaginator(
         _ input: ListConfigurationRevisionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationRevisionsRequest, ListConfigurationRevisionsResponse> {
         return .init(
             input: input,
@@ -2647,7 +2647,7 @@ extension Kafka {
     public func listConfigurationRevisionsPaginator(
         arn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationRevisionsRequest, ListConfigurationRevisionsResponse> {
         let input = ListConfigurationRevisionsRequest(
             arn: arn, 
@@ -2664,7 +2664,7 @@ extension Kafka {
     @inlinable
     public func listConfigurationsPaginator(
         _ input: ListConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationsRequest, ListConfigurationsResponse> {
         return .init(
             input: input,
@@ -2682,7 +2682,7 @@ extension Kafka {
     @inlinable
     public func listConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationsRequest, ListConfigurationsResponse> {
         let input = ListConfigurationsRequest(
             maxResults: maxResults
@@ -2698,7 +2698,7 @@ extension Kafka {
     @inlinable
     public func listKafkaVersionsPaginator(
         _ input: ListKafkaVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKafkaVersionsRequest, ListKafkaVersionsResponse> {
         return .init(
             input: input,
@@ -2716,7 +2716,7 @@ extension Kafka {
     @inlinable
     public func listKafkaVersionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKafkaVersionsRequest, ListKafkaVersionsResponse> {
         let input = ListKafkaVersionsRequest(
             maxResults: maxResults
@@ -2732,7 +2732,7 @@ extension Kafka {
     @inlinable
     public func listNodesPaginator(
         _ input: ListNodesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNodesRequest, ListNodesResponse> {
         return .init(
             input: input,
@@ -2752,7 +2752,7 @@ extension Kafka {
     public func listNodesPaginator(
         clusterArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNodesRequest, ListNodesResponse> {
         let input = ListNodesRequest(
             clusterArn: clusterArn, 
@@ -2769,7 +2769,7 @@ extension Kafka {
     @inlinable
     public func listReplicatorsPaginator(
         _ input: ListReplicatorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReplicatorsRequest, ListReplicatorsResponse> {
         return .init(
             input: input,
@@ -2789,7 +2789,7 @@ extension Kafka {
     public func listReplicatorsPaginator(
         maxResults: Int? = nil,
         replicatorNameFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReplicatorsRequest, ListReplicatorsResponse> {
         let input = ListReplicatorsRequest(
             maxResults: maxResults, 
@@ -2806,7 +2806,7 @@ extension Kafka {
     @inlinable
     public func listScramSecretsPaginator(
         _ input: ListScramSecretsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScramSecretsRequest, ListScramSecretsResponse> {
         return .init(
             input: input,
@@ -2826,7 +2826,7 @@ extension Kafka {
     public func listScramSecretsPaginator(
         clusterArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScramSecretsRequest, ListScramSecretsResponse> {
         let input = ListScramSecretsRequest(
             clusterArn: clusterArn, 
@@ -2843,7 +2843,7 @@ extension Kafka {
     @inlinable
     public func listTopicsPaginator(
         _ input: ListTopicsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTopicsRequest, ListTopicsResponse> {
         return .init(
             input: input,
@@ -2865,7 +2865,7 @@ extension Kafka {
         clusterArn: String,
         maxResults: Int? = nil,
         topicNameFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTopicsRequest, ListTopicsResponse> {
         let input = ListTopicsRequest(
             clusterArn: clusterArn, 
@@ -2883,7 +2883,7 @@ extension Kafka {
     @inlinable
     public func listVpcConnectionsPaginator(
         _ input: ListVpcConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListVpcConnectionsRequest, ListVpcConnectionsResponse> {
         return .init(
             input: input,
@@ -2901,7 +2901,7 @@ extension Kafka {
     @inlinable
     public func listVpcConnectionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListVpcConnectionsRequest, ListVpcConnectionsResponse> {
         let input = ListVpcConnectionsRequest(
             maxResults: maxResults

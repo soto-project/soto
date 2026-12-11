@@ -120,7 +120,7 @@ public struct Schemas: AWSService {
     /// Creates a discoverer.
     @Sendable
     @inlinable
-    public func createDiscoverer(_ input: CreateDiscovererRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDiscovererResponse {
+    public func createDiscoverer(_ input: CreateDiscovererRequest, logger: Logger = .current) async throws -> CreateDiscovererResponse {
         try await self.client.execute(
             operation: "CreateDiscoverer", 
             path: "/v1/discoverers", 
@@ -144,7 +144,7 @@ public struct Schemas: AWSService {
         description: String? = nil,
         sourceArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDiscovererResponse {
         let input = CreateDiscovererRequest(
             crossAccount: crossAccount, 
@@ -158,7 +158,7 @@ public struct Schemas: AWSService {
     /// Creates a registry.
     @Sendable
     @inlinable
-    public func createRegistry(_ input: CreateRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistryResponse {
+    public func createRegistry(_ input: CreateRegistryRequest, logger: Logger = .current) async throws -> CreateRegistryResponse {
         try await self.client.execute(
             operation: "CreateRegistry", 
             path: "/v1/registries/name/{RegistryName}", 
@@ -180,7 +180,7 @@ public struct Schemas: AWSService {
         description: String? = nil,
         registryName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistryResponse {
         let input = CreateRegistryRequest(
             description: description, 
@@ -193,7 +193,7 @@ public struct Schemas: AWSService {
     /// Creates a schema definition. Inactive schemas will be deleted after two years.
     @Sendable
     @inlinable
-    public func createSchema(_ input: CreateSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSchemaResponse {
+    public func createSchema(_ input: CreateSchemaRequest, logger: Logger = .current) async throws -> CreateSchemaResponse {
         try await self.client.execute(
             operation: "CreateSchema", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}", 
@@ -221,7 +221,7 @@ public struct Schemas: AWSService {
         schemaName: String,
         tags: [String: String]? = nil,
         type: `Type`? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSchemaResponse {
         let input = CreateSchemaRequest(
             content: content, 
@@ -237,7 +237,7 @@ public struct Schemas: AWSService {
     /// Deletes a discoverer.
     @Sendable
     @inlinable
-    public func deleteDiscoverer(_ input: DeleteDiscovererRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDiscoverer(_ input: DeleteDiscovererRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDiscoverer", 
             path: "/v1/discoverers/id/{DiscovererId}", 
@@ -255,7 +255,7 @@ public struct Schemas: AWSService {
     @inlinable
     public func deleteDiscoverer(
         discovererId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDiscovererRequest(
             discovererId: discovererId
@@ -266,7 +266,7 @@ public struct Schemas: AWSService {
     /// Deletes a Registry.
     @Sendable
     @inlinable
-    public func deleteRegistry(_ input: DeleteRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRegistry(_ input: DeleteRegistryRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRegistry", 
             path: "/v1/registries/name/{RegistryName}", 
@@ -284,7 +284,7 @@ public struct Schemas: AWSService {
     @inlinable
     public func deleteRegistry(
         registryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRegistryRequest(
             registryName: registryName
@@ -295,7 +295,7 @@ public struct Schemas: AWSService {
     /// Delete the resource-based policy attached to the specified registry.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/v1/policy", 
@@ -313,7 +313,7 @@ public struct Schemas: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         registryName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourcePolicyRequest(
             registryName: registryName
@@ -324,7 +324,7 @@ public struct Schemas: AWSService {
     /// Delete a schema definition.
     @Sendable
     @inlinable
-    public func deleteSchema(_ input: DeleteSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSchema(_ input: DeleteSchemaRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSchema", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}", 
@@ -344,7 +344,7 @@ public struct Schemas: AWSService {
     public func deleteSchema(
         registryName: String,
         schemaName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSchemaRequest(
             registryName: registryName, 
@@ -356,7 +356,7 @@ public struct Schemas: AWSService {
     /// Delete the schema version definition
     @Sendable
     @inlinable
-    public func deleteSchemaVersion(_ input: DeleteSchemaVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSchemaVersion(_ input: DeleteSchemaVersionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSchemaVersion", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/version/{SchemaVersion}", 
@@ -378,7 +378,7 @@ public struct Schemas: AWSService {
         registryName: String,
         schemaName: String,
         schemaVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSchemaVersionRequest(
             registryName: registryName, 
@@ -391,7 +391,7 @@ public struct Schemas: AWSService {
     /// Describe the code binding URI.
     @Sendable
     @inlinable
-    public func describeCodeBinding(_ input: DescribeCodeBindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCodeBindingResponse {
+    public func describeCodeBinding(_ input: DescribeCodeBindingRequest, logger: Logger = .current) async throws -> DescribeCodeBindingResponse {
         try await self.client.execute(
             operation: "DescribeCodeBinding", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/language/{Language}", 
@@ -415,7 +415,7 @@ public struct Schemas: AWSService {
         registryName: String,
         schemaName: String,
         schemaVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCodeBindingResponse {
         let input = DescribeCodeBindingRequest(
             language: language, 
@@ -429,7 +429,7 @@ public struct Schemas: AWSService {
     /// Describes the discoverer.
     @Sendable
     @inlinable
-    public func describeDiscoverer(_ input: DescribeDiscovererRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDiscovererResponse {
+    public func describeDiscoverer(_ input: DescribeDiscovererRequest, logger: Logger = .current) async throws -> DescribeDiscovererResponse {
         try await self.client.execute(
             operation: "DescribeDiscoverer", 
             path: "/v1/discoverers/id/{DiscovererId}", 
@@ -447,7 +447,7 @@ public struct Schemas: AWSService {
     @inlinable
     public func describeDiscoverer(
         discovererId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDiscovererResponse {
         let input = DescribeDiscovererRequest(
             discovererId: discovererId
@@ -458,7 +458,7 @@ public struct Schemas: AWSService {
     /// Describes the registry.
     @Sendable
     @inlinable
-    public func describeRegistry(_ input: DescribeRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRegistryResponse {
+    public func describeRegistry(_ input: DescribeRegistryRequest, logger: Logger = .current) async throws -> DescribeRegistryResponse {
         try await self.client.execute(
             operation: "DescribeRegistry", 
             path: "/v1/registries/name/{RegistryName}", 
@@ -476,7 +476,7 @@ public struct Schemas: AWSService {
     @inlinable
     public func describeRegistry(
         registryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRegistryResponse {
         let input = DescribeRegistryRequest(
             registryName: registryName
@@ -487,7 +487,7 @@ public struct Schemas: AWSService {
     /// Retrieve the schema definition.
     @Sendable
     @inlinable
-    public func describeSchema(_ input: DescribeSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSchemaResponse {
+    public func describeSchema(_ input: DescribeSchemaRequest, logger: Logger = .current) async throws -> DescribeSchemaResponse {
         try await self.client.execute(
             operation: "DescribeSchema", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}", 
@@ -509,7 +509,7 @@ public struct Schemas: AWSService {
         registryName: String,
         schemaName: String,
         schemaVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSchemaResponse {
         let input = DescribeSchemaRequest(
             registryName: registryName, 
@@ -521,7 +521,7 @@ public struct Schemas: AWSService {
 
     @Sendable
     @inlinable
-    public func exportSchema(_ input: ExportSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExportSchemaResponse {
+    public func exportSchema(_ input: ExportSchemaRequest, logger: Logger = .current) async throws -> ExportSchemaResponse {
         try await self.client.execute(
             operation: "ExportSchema", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/export", 
@@ -544,7 +544,7 @@ public struct Schemas: AWSService {
         schemaName: String,
         schemaVersion: String? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExportSchemaResponse {
         let input = ExportSchemaRequest(
             registryName: registryName, 
@@ -558,7 +558,7 @@ public struct Schemas: AWSService {
     /// Get the code binding source URI.
     @Sendable
     @inlinable
-    public func getCodeBindingSource(_ input: GetCodeBindingSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCodeBindingSourceResponse {
+    public func getCodeBindingSource(_ input: GetCodeBindingSourceRequest, logger: Logger = .current) async throws -> GetCodeBindingSourceResponse {
         try await self.client.execute(
             operation: "GetCodeBindingSource", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/language/{Language}/source", 
@@ -582,7 +582,7 @@ public struct Schemas: AWSService {
         registryName: String,
         schemaName: String,
         schemaVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCodeBindingSourceResponse {
         let input = GetCodeBindingSourceRequest(
             language: language, 
@@ -596,7 +596,7 @@ public struct Schemas: AWSService {
     /// Get the discovered schema that was generated based on sampled events.
     @Sendable
     @inlinable
-    public func getDiscoveredSchema(_ input: GetDiscoveredSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDiscoveredSchemaResponse {
+    public func getDiscoveredSchema(_ input: GetDiscoveredSchemaRequest, logger: Logger = .current) async throws -> GetDiscoveredSchemaResponse {
         try await self.client.execute(
             operation: "GetDiscoveredSchema", 
             path: "/v1/discover", 
@@ -616,7 +616,7 @@ public struct Schemas: AWSService {
     public func getDiscoveredSchema(
         events: [String]? = nil,
         type: `Type`? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDiscoveredSchemaResponse {
         let input = GetDiscoveredSchemaRequest(
             events: events, 
@@ -628,7 +628,7 @@ public struct Schemas: AWSService {
     /// Retrieves the resource-based policy attached to a given registry.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/v1/policy", 
@@ -646,7 +646,7 @@ public struct Schemas: AWSService {
     @inlinable
     public func getResourcePolicy(
         registryName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             registryName: registryName
@@ -657,7 +657,7 @@ public struct Schemas: AWSService {
     /// List the discoverers.
     @Sendable
     @inlinable
-    public func listDiscoverers(_ input: ListDiscoverersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDiscoverersResponse {
+    public func listDiscoverers(_ input: ListDiscoverersRequest, logger: Logger = .current) async throws -> ListDiscoverersResponse {
         try await self.client.execute(
             operation: "ListDiscoverers", 
             path: "/v1/discoverers", 
@@ -681,7 +681,7 @@ public struct Schemas: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         sourceArnPrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDiscoverersResponse {
         let input = ListDiscoverersRequest(
             discovererIdPrefix: discovererIdPrefix, 
@@ -695,7 +695,7 @@ public struct Schemas: AWSService {
     /// List the registries.
     @Sendable
     @inlinable
-    public func listRegistries(_ input: ListRegistriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegistriesResponse {
+    public func listRegistries(_ input: ListRegistriesRequest, logger: Logger = .current) async throws -> ListRegistriesResponse {
         try await self.client.execute(
             operation: "ListRegistries", 
             path: "/v1/registries", 
@@ -719,7 +719,7 @@ public struct Schemas: AWSService {
         nextToken: String? = nil,
         registryNamePrefix: String? = nil,
         scope: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegistriesResponse {
         let input = ListRegistriesRequest(
             limit: limit, 
@@ -733,7 +733,7 @@ public struct Schemas: AWSService {
     /// Provides a list of the schema versions and related information.
     @Sendable
     @inlinable
-    public func listSchemaVersions(_ input: ListSchemaVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchemaVersionsResponse {
+    public func listSchemaVersions(_ input: ListSchemaVersionsRequest, logger: Logger = .current) async throws -> ListSchemaVersionsResponse {
         try await self.client.execute(
             operation: "ListSchemaVersions", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/versions", 
@@ -757,7 +757,7 @@ public struct Schemas: AWSService {
         nextToken: String? = nil,
         registryName: String,
         schemaName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchemaVersionsResponse {
         let input = ListSchemaVersionsRequest(
             limit: limit, 
@@ -771,7 +771,7 @@ public struct Schemas: AWSService {
     /// List the schemas.
     @Sendable
     @inlinable
-    public func listSchemas(_ input: ListSchemasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchemasResponse {
+    public func listSchemas(_ input: ListSchemasRequest, logger: Logger = .current) async throws -> ListSchemasResponse {
         try await self.client.execute(
             operation: "ListSchemas", 
             path: "/v1/registries/name/{RegistryName}/schemas", 
@@ -795,7 +795,7 @@ public struct Schemas: AWSService {
         nextToken: String? = nil,
         registryName: String,
         schemaNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchemasResponse {
         let input = ListSchemasRequest(
             limit: limit, 
@@ -809,7 +809,7 @@ public struct Schemas: AWSService {
     /// Get tags for resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -827,7 +827,7 @@ public struct Schemas: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -838,7 +838,7 @@ public struct Schemas: AWSService {
     /// Put code binding URI
     @Sendable
     @inlinable
-    public func putCodeBinding(_ input: PutCodeBindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutCodeBindingResponse {
+    public func putCodeBinding(_ input: PutCodeBindingRequest, logger: Logger = .current) async throws -> PutCodeBindingResponse {
         try await self.client.execute(
             operation: "PutCodeBinding", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/language/{Language}", 
@@ -862,7 +862,7 @@ public struct Schemas: AWSService {
         registryName: String,
         schemaName: String,
         schemaVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutCodeBindingResponse {
         let input = PutCodeBindingRequest(
             language: language, 
@@ -876,7 +876,7 @@ public struct Schemas: AWSService {
     /// The name of the policy.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/v1/policy", 
@@ -898,7 +898,7 @@ public struct Schemas: AWSService {
         policy: String? = nil,
         registryName: String? = nil,
         revisionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -911,7 +911,7 @@ public struct Schemas: AWSService {
     /// Search the schemas
     @Sendable
     @inlinable
-    public func searchSchemas(_ input: SearchSchemasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchSchemasResponse {
+    public func searchSchemas(_ input: SearchSchemasRequest, logger: Logger = .current) async throws -> SearchSchemasResponse {
         try await self.client.execute(
             operation: "SearchSchemas", 
             path: "/v1/registries/name/{RegistryName}/schemas/search", 
@@ -935,7 +935,7 @@ public struct Schemas: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         registryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchSchemasResponse {
         let input = SearchSchemasRequest(
             keywords: keywords, 
@@ -949,7 +949,7 @@ public struct Schemas: AWSService {
     /// Starts the discoverer
     @Sendable
     @inlinable
-    public func startDiscoverer(_ input: StartDiscovererRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDiscovererResponse {
+    public func startDiscoverer(_ input: StartDiscovererRequest, logger: Logger = .current) async throws -> StartDiscovererResponse {
         try await self.client.execute(
             operation: "StartDiscoverer", 
             path: "/v1/discoverers/id/{DiscovererId}/start", 
@@ -967,7 +967,7 @@ public struct Schemas: AWSService {
     @inlinable
     public func startDiscoverer(
         discovererId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDiscovererResponse {
         let input = StartDiscovererRequest(
             discovererId: discovererId
@@ -978,7 +978,7 @@ public struct Schemas: AWSService {
     /// Stops the discoverer
     @Sendable
     @inlinable
-    public func stopDiscoverer(_ input: StopDiscovererRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDiscovererResponse {
+    public func stopDiscoverer(_ input: StopDiscovererRequest, logger: Logger = .current) async throws -> StopDiscovererResponse {
         try await self.client.execute(
             operation: "StopDiscoverer", 
             path: "/v1/discoverers/id/{DiscovererId}/stop", 
@@ -996,7 +996,7 @@ public struct Schemas: AWSService {
     @inlinable
     public func stopDiscoverer(
         discovererId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDiscovererResponse {
         let input = StopDiscovererRequest(
             discovererId: discovererId
@@ -1007,7 +1007,7 @@ public struct Schemas: AWSService {
     /// Add tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1027,7 +1027,7 @@ public struct Schemas: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1039,7 +1039,7 @@ public struct Schemas: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1059,7 +1059,7 @@ public struct Schemas: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1071,7 +1071,7 @@ public struct Schemas: AWSService {
     /// Updates the discoverer
     @Sendable
     @inlinable
-    public func updateDiscoverer(_ input: UpdateDiscovererRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDiscovererResponse {
+    public func updateDiscoverer(_ input: UpdateDiscovererRequest, logger: Logger = .current) async throws -> UpdateDiscovererResponse {
         try await self.client.execute(
             operation: "UpdateDiscoverer", 
             path: "/v1/discoverers/id/{DiscovererId}", 
@@ -1093,7 +1093,7 @@ public struct Schemas: AWSService {
         crossAccount: Bool? = nil,
         description: String? = nil,
         discovererId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDiscovererResponse {
         let input = UpdateDiscovererRequest(
             crossAccount: crossAccount, 
@@ -1106,7 +1106,7 @@ public struct Schemas: AWSService {
     /// Updates a registry.
     @Sendable
     @inlinable
-    public func updateRegistry(_ input: UpdateRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegistryResponse {
+    public func updateRegistry(_ input: UpdateRegistryRequest, logger: Logger = .current) async throws -> UpdateRegistryResponse {
         try await self.client.execute(
             operation: "UpdateRegistry", 
             path: "/v1/registries/name/{RegistryName}", 
@@ -1126,7 +1126,7 @@ public struct Schemas: AWSService {
     public func updateRegistry(
         description: String? = nil,
         registryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegistryResponse {
         let input = UpdateRegistryRequest(
             description: description, 
@@ -1138,7 +1138,7 @@ public struct Schemas: AWSService {
     /// Updates the schema definition Inactive schemas will be deleted after two years.
     @Sendable
     @inlinable
-    public func updateSchema(_ input: UpdateSchemaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSchemaResponse {
+    public func updateSchema(_ input: UpdateSchemaRequest, logger: Logger = .current) async throws -> UpdateSchemaResponse {
         try await self.client.execute(
             operation: "UpdateSchema", 
             path: "/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}", 
@@ -1166,7 +1166,7 @@ public struct Schemas: AWSService {
         registryName: String,
         schemaName: String,
         type: `Type`? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSchemaResponse {
         let input = UpdateSchemaRequest(
             clientTokenId: clientTokenId, 
@@ -1201,7 +1201,7 @@ extension Schemas {
     @inlinable
     public func listDiscoverersPaginator(
         _ input: ListDiscoverersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDiscoverersRequest, ListDiscoverersResponse> {
         return .init(
             input: input,
@@ -1223,7 +1223,7 @@ extension Schemas {
         discovererIdPrefix: String? = nil,
         limit: Int? = nil,
         sourceArnPrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDiscoverersRequest, ListDiscoverersResponse> {
         let input = ListDiscoverersRequest(
             discovererIdPrefix: discovererIdPrefix, 
@@ -1241,7 +1241,7 @@ extension Schemas {
     @inlinable
     public func listRegistriesPaginator(
         _ input: ListRegistriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegistriesRequest, ListRegistriesResponse> {
         return .init(
             input: input,
@@ -1263,7 +1263,7 @@ extension Schemas {
         limit: Int? = nil,
         registryNamePrefix: String? = nil,
         scope: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegistriesRequest, ListRegistriesResponse> {
         let input = ListRegistriesRequest(
             limit: limit, 
@@ -1281,7 +1281,7 @@ extension Schemas {
     @inlinable
     public func listSchemaVersionsPaginator(
         _ input: ListSchemaVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchemaVersionsRequest, ListSchemaVersionsResponse> {
         return .init(
             input: input,
@@ -1303,7 +1303,7 @@ extension Schemas {
         limit: Int? = nil,
         registryName: String,
         schemaName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchemaVersionsRequest, ListSchemaVersionsResponse> {
         let input = ListSchemaVersionsRequest(
             limit: limit, 
@@ -1321,7 +1321,7 @@ extension Schemas {
     @inlinable
     public func listSchemasPaginator(
         _ input: ListSchemasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchemasRequest, ListSchemasResponse> {
         return .init(
             input: input,
@@ -1343,7 +1343,7 @@ extension Schemas {
         limit: Int? = nil,
         registryName: String,
         schemaNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchemasRequest, ListSchemasResponse> {
         let input = ListSchemasRequest(
             limit: limit, 
@@ -1361,7 +1361,7 @@ extension Schemas {
     @inlinable
     public func searchSchemasPaginator(
         _ input: SearchSchemasRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchSchemasRequest, SearchSchemasResponse> {
         return .init(
             input: input,
@@ -1383,7 +1383,7 @@ extension Schemas {
         keywords: String? = nil,
         limit: Int? = nil,
         registryName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchSchemasRequest, SearchSchemasResponse> {
         let input = SearchSchemasRequest(
             keywords: keywords, 
@@ -1467,7 +1467,7 @@ extension Schemas {
     public func waitUntilCodeBindingExists(
         _ input: DescribeCodeBindingRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeCodeBindingRequest, _>(
             acceptors: [
@@ -1494,7 +1494,7 @@ extension Schemas {
         registryName: String,
         schemaName: String,
         schemaVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeCodeBindingRequest(
             language: language, 

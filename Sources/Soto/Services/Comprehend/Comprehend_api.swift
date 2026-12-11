@@ -154,7 +154,7 @@ public struct Comprehend: AWSService {
     /// Determines the dominant language of the input text for a batch of documents. For a list of languages that Amazon Comprehend can detect, see Amazon Comprehend Supported Languages.
     @Sendable
     @inlinable
-    public func batchDetectDominantLanguage(_ input: BatchDetectDominantLanguageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDetectDominantLanguageResponse {
+    public func batchDetectDominantLanguage(_ input: BatchDetectDominantLanguageRequest, logger: Logger = .current) async throws -> BatchDetectDominantLanguageResponse {
         try await self.client.execute(
             operation: "BatchDetectDominantLanguage", 
             path: "/", 
@@ -172,7 +172,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func batchDetectDominantLanguage(
         textList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDetectDominantLanguageResponse {
         let input = BatchDetectDominantLanguageRequest(
             textList: textList
@@ -183,7 +183,7 @@ public struct Comprehend: AWSService {
     /// Inspects the text of a batch of documents for named entities and returns information about them. For more information about named entities, see Entities in the Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func batchDetectEntities(_ input: BatchDetectEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDetectEntitiesResponse {
+    public func batchDetectEntities(_ input: BatchDetectEntitiesRequest, logger: Logger = .current) async throws -> BatchDetectEntitiesResponse {
         try await self.client.execute(
             operation: "BatchDetectEntities", 
             path: "/", 
@@ -203,7 +203,7 @@ public struct Comprehend: AWSService {
     public func batchDetectEntities(
         languageCode: LanguageCode,
         textList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDetectEntitiesResponse {
         let input = BatchDetectEntitiesRequest(
             languageCode: languageCode, 
@@ -215,7 +215,7 @@ public struct Comprehend: AWSService {
     /// Detects the key noun phrases found in a batch of documents.
     @Sendable
     @inlinable
-    public func batchDetectKeyPhrases(_ input: BatchDetectKeyPhrasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDetectKeyPhrasesResponse {
+    public func batchDetectKeyPhrases(_ input: BatchDetectKeyPhrasesRequest, logger: Logger = .current) async throws -> BatchDetectKeyPhrasesResponse {
         try await self.client.execute(
             operation: "BatchDetectKeyPhrases", 
             path: "/", 
@@ -235,7 +235,7 @@ public struct Comprehend: AWSService {
     public func batchDetectKeyPhrases(
         languageCode: LanguageCode,
         textList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDetectKeyPhrasesResponse {
         let input = BatchDetectKeyPhrasesRequest(
             languageCode: languageCode, 
@@ -247,7 +247,7 @@ public struct Comprehend: AWSService {
     /// Inspects a batch of documents and returns an inference of the prevailing sentiment, POSITIVE, NEUTRAL, MIXED, or NEGATIVE, in each one.
     @Sendable
     @inlinable
-    public func batchDetectSentiment(_ input: BatchDetectSentimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDetectSentimentResponse {
+    public func batchDetectSentiment(_ input: BatchDetectSentimentRequest, logger: Logger = .current) async throws -> BatchDetectSentimentResponse {
         try await self.client.execute(
             operation: "BatchDetectSentiment", 
             path: "/", 
@@ -267,7 +267,7 @@ public struct Comprehend: AWSService {
     public func batchDetectSentiment(
         languageCode: LanguageCode,
         textList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDetectSentimentResponse {
         let input = BatchDetectSentimentRequest(
             languageCode: languageCode, 
@@ -279,7 +279,7 @@ public struct Comprehend: AWSService {
     /// Inspects the text of a batch of documents for the syntax and part of speech of the words in the document and returns information about them. For more information, see Syntax in the Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func batchDetectSyntax(_ input: BatchDetectSyntaxRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDetectSyntaxResponse {
+    public func batchDetectSyntax(_ input: BatchDetectSyntaxRequest, logger: Logger = .current) async throws -> BatchDetectSyntaxResponse {
         try await self.client.execute(
             operation: "BatchDetectSyntax", 
             path: "/", 
@@ -299,7 +299,7 @@ public struct Comprehend: AWSService {
     public func batchDetectSyntax(
         languageCode: SyntaxLanguageCode,
         textList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDetectSyntaxResponse {
         let input = BatchDetectSyntaxRequest(
             languageCode: languageCode, 
@@ -311,7 +311,7 @@ public struct Comprehend: AWSService {
     /// Inspects a batch of documents and returns a sentiment analysis for each entity identified in the documents. For more information about targeted sentiment, see Targeted sentiment in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func batchDetectTargetedSentiment(_ input: BatchDetectTargetedSentimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDetectTargetedSentimentResponse {
+    public func batchDetectTargetedSentiment(_ input: BatchDetectTargetedSentimentRequest, logger: Logger = .current) async throws -> BatchDetectTargetedSentimentResponse {
         try await self.client.execute(
             operation: "BatchDetectTargetedSentiment", 
             path: "/", 
@@ -331,7 +331,7 @@ public struct Comprehend: AWSService {
     public func batchDetectTargetedSentiment(
         languageCode: LanguageCode,
         textList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDetectTargetedSentimentResponse {
         let input = BatchDetectTargetedSentimentRequest(
             languageCode: languageCode, 
@@ -343,7 +343,7 @@ public struct Comprehend: AWSService {
     /// Creates a classification request to analyze a single document in real-time. ClassifyDocument  supports the following model types:   Custom classifier - a custom model that you have created and trained.  For input, you can provide plain text, a single-page document (PDF, Word, or image), or  Amazon Textract API output. For more information, see Custom classification in the Amazon Comprehend Developer Guide.   Prompt safety classifier - Amazon Comprehend provides a pre-trained model for classifying  input prompts for generative AI applications.  For input, you provide English plain text input. For prompt safety classification, the response includes only the Classes field. For more information about prompt safety classifiers, see Prompt safety classification in the Amazon Comprehend Developer Guide.   If the system detects errors while processing a page in the input document, the API response includes an Errors field that describes the errors. If the system detects a document-level error in your input document, the API returns an InvalidRequestException error response. For details about this exception, see  Errors in semi-structured documents in the Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func classifyDocument(_ input: ClassifyDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ClassifyDocumentResponse {
+    public func classifyDocument(_ input: ClassifyDocumentRequest, logger: Logger = .current) async throws -> ClassifyDocumentResponse {
         try await self.client.execute(
             operation: "ClassifyDocument", 
             path: "/", 
@@ -367,7 +367,7 @@ public struct Comprehend: AWSService {
         documentReaderConfig: DocumentReaderConfig? = nil,
         endpointArn: String,
         text: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ClassifyDocumentResponse {
         let input = ClassifyDocumentRequest(
             bytes: bytes, 
@@ -381,7 +381,7 @@ public struct Comprehend: AWSService {
     /// Analyzes input text for the presence of personally identifiable information (PII) and returns the labels of identified PII entity types such as name, address, bank account number, or phone number.
     @Sendable
     @inlinable
-    public func containsPiiEntities(_ input: ContainsPiiEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ContainsPiiEntitiesResponse {
+    public func containsPiiEntities(_ input: ContainsPiiEntitiesRequest, logger: Logger = .current) async throws -> ContainsPiiEntitiesResponse {
         try await self.client.execute(
             operation: "ContainsPiiEntities", 
             path: "/", 
@@ -401,7 +401,7 @@ public struct Comprehend: AWSService {
     public func containsPiiEntities(
         languageCode: LanguageCode,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ContainsPiiEntitiesResponse {
         let input = ContainsPiiEntitiesRequest(
             languageCode: languageCode, 
@@ -413,7 +413,7 @@ public struct Comprehend: AWSService {
     /// Creates a dataset to upload training or test data for a model associated with a flywheel. For more information about datasets, see  Flywheel overview in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetResponse {
+    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = .current) async throws -> CreateDatasetResponse {
         try await self.client.execute(
             operation: "CreateDataset", 
             path: "/", 
@@ -443,7 +443,7 @@ public struct Comprehend: AWSService {
         flywheelArn: String,
         inputDataConfig: DatasetInputDataConfig,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetResponse {
         let input = CreateDatasetRequest(
             clientRequestToken: clientRequestToken, 
@@ -460,7 +460,7 @@ public struct Comprehend: AWSService {
     /// Creates a new document classifier that you can use to categorize documents. To create a classifier, you provide a set of training documents that are labeled with the categories that you want to use. For more information, see Training classifier models  in the Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func createDocumentClassifier(_ input: CreateDocumentClassifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDocumentClassifierResponse {
+    public func createDocumentClassifier(_ input: CreateDocumentClassifierRequest, logger: Logger = .current) async throws -> CreateDocumentClassifierResponse {
         try await self.client.execute(
             operation: "CreateDocumentClassifier", 
             path: "/", 
@@ -502,7 +502,7 @@ public struct Comprehend: AWSService {
         versionName: String? = nil,
         volumeKmsKeyId: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDocumentClassifierResponse {
         let input = CreateDocumentClassifierRequest(
             clientRequestToken: clientRequestToken, 
@@ -525,7 +525,7 @@ public struct Comprehend: AWSService {
     /// Creates a model-specific endpoint for synchronous inference for a previously trained custom model  For information about endpoints, see Managing endpoints.
     @Sendable
     @inlinable
-    public func createEndpoint(_ input: CreateEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEndpointResponse {
+    public func createEndpoint(_ input: CreateEndpointRequest, logger: Logger = .current) async throws -> CreateEndpointResponse {
         try await self.client.execute(
             operation: "CreateEndpoint", 
             path: "/", 
@@ -555,7 +555,7 @@ public struct Comprehend: AWSService {
         flywheelArn: String? = nil,
         modelArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEndpointResponse {
         let input = CreateEndpointRequest(
             clientRequestToken: clientRequestToken, 
@@ -572,7 +572,7 @@ public struct Comprehend: AWSService {
     /// Creates an entity recognizer using submitted files. After your CreateEntityRecognizer request is submitted, you can check job status using the DescribeEntityRecognizer API.
     @Sendable
     @inlinable
-    public func createEntityRecognizer(_ input: CreateEntityRecognizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEntityRecognizerResponse {
+    public func createEntityRecognizer(_ input: CreateEntityRecognizerRequest, logger: Logger = .current) async throws -> CreateEntityRecognizerResponse {
         try await self.client.execute(
             operation: "CreateEntityRecognizer", 
             path: "/", 
@@ -610,7 +610,7 @@ public struct Comprehend: AWSService {
         versionName: String? = nil,
         volumeKmsKeyId: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEntityRecognizerResponse {
         let input = CreateEntityRecognizerRequest(
             clientRequestToken: clientRequestToken, 
@@ -631,7 +631,7 @@ public struct Comprehend: AWSService {
     /// A flywheel is an Amazon Web Services resource that orchestrates the ongoing training of a model for custom classification or custom entity recognition. You can create a flywheel to start with an existing trained model, or Comprehend can create and train a new model. When you create the flywheel, Comprehend creates a data lake in your account. The data lake holds the training data and test data for all versions of the model. To use a flywheel with an existing trained model, you specify the active model version. Comprehend copies the model's training data and test data into the flywheel's data lake. To use the flywheel with a new model, you need to provide a dataset for training data (and optional test data) when you create the flywheel. For more information about flywheels, see  Flywheel overview in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func createFlywheel(_ input: CreateFlywheelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFlywheelResponse {
+    public func createFlywheel(_ input: CreateFlywheelRequest, logger: Logger = .current) async throws -> CreateFlywheelResponse {
         try await self.client.execute(
             operation: "CreateFlywheel", 
             path: "/", 
@@ -665,7 +665,7 @@ public struct Comprehend: AWSService {
         modelType: ModelType? = nil,
         tags: [Tag]? = nil,
         taskConfig: TaskConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFlywheelResponse {
         let input = CreateFlywheelRequest(
             activeModelArn: activeModelArn, 
@@ -684,7 +684,7 @@ public struct Comprehend: AWSService {
     /// Deletes a previously created document classifier Only those classifiers that are in terminated states (IN_ERROR, TRAINED) will be deleted. If an active inference job is using the model, a ResourceInUseException will be returned. This is an asynchronous action that puts the classifier into a DELETING state, and it is then removed by a background job. Once removed, the classifier disappears from your account and is no longer available for use.
     @Sendable
     @inlinable
-    public func deleteDocumentClassifier(_ input: DeleteDocumentClassifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDocumentClassifierResponse {
+    public func deleteDocumentClassifier(_ input: DeleteDocumentClassifierRequest, logger: Logger = .current) async throws -> DeleteDocumentClassifierResponse {
         try await self.client.execute(
             operation: "DeleteDocumentClassifier", 
             path: "/", 
@@ -702,7 +702,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func deleteDocumentClassifier(
         documentClassifierArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDocumentClassifierResponse {
         let input = DeleteDocumentClassifierRequest(
             documentClassifierArn: documentClassifierArn
@@ -713,7 +713,7 @@ public struct Comprehend: AWSService {
     /// Deletes a model-specific endpoint for a previously-trained custom model. All endpoints must be deleted in order for the model to be deleted. For information about endpoints, see Managing endpoints.
     @Sendable
     @inlinable
-    public func deleteEndpoint(_ input: DeleteEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEndpointResponse {
+    public func deleteEndpoint(_ input: DeleteEndpointRequest, logger: Logger = .current) async throws -> DeleteEndpointResponse {
         try await self.client.execute(
             operation: "DeleteEndpoint", 
             path: "/", 
@@ -731,7 +731,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func deleteEndpoint(
         endpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEndpointResponse {
         let input = DeleteEndpointRequest(
             endpointArn: endpointArn
@@ -742,7 +742,7 @@ public struct Comprehend: AWSService {
     /// Deletes an entity recognizer. Only those recognizers that are in terminated states (IN_ERROR, TRAINED) will be deleted. If an active inference job is using the model, a ResourceInUseException will be returned. This is an asynchronous action that puts the recognizer into a DELETING state, and it is then removed by a background job. Once removed, the recognizer disappears from your account and is no longer available for use.
     @Sendable
     @inlinable
-    public func deleteEntityRecognizer(_ input: DeleteEntityRecognizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEntityRecognizerResponse {
+    public func deleteEntityRecognizer(_ input: DeleteEntityRecognizerRequest, logger: Logger = .current) async throws -> DeleteEntityRecognizerResponse {
         try await self.client.execute(
             operation: "DeleteEntityRecognizer", 
             path: "/", 
@@ -760,7 +760,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func deleteEntityRecognizer(
         entityRecognizerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEntityRecognizerResponse {
         let input = DeleteEntityRecognizerRequest(
             entityRecognizerArn: entityRecognizerArn
@@ -771,7 +771,7 @@ public struct Comprehend: AWSService {
     /// Deletes a flywheel. When you delete the flywheel, Amazon Comprehend does not delete the data lake or the model associated with the flywheel. For more information about flywheels, see  Flywheel overview in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func deleteFlywheel(_ input: DeleteFlywheelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFlywheelResponse {
+    public func deleteFlywheel(_ input: DeleteFlywheelRequest, logger: Logger = .current) async throws -> DeleteFlywheelResponse {
         try await self.client.execute(
             operation: "DeleteFlywheel", 
             path: "/", 
@@ -789,7 +789,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func deleteFlywheel(
         flywheelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFlywheelResponse {
         let input = DeleteFlywheelRequest(
             flywheelArn: flywheelArn
@@ -800,7 +800,7 @@ public struct Comprehend: AWSService {
     /// Deletes a resource-based policy that is attached to a custom model.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -820,7 +820,7 @@ public struct Comprehend: AWSService {
     public func deleteResourcePolicy(
         policyRevisionId: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             policyRevisionId: policyRevisionId, 
@@ -832,7 +832,7 @@ public struct Comprehend: AWSService {
     /// Returns information about the dataset that you specify.  For more information about datasets, see  Flywheel overview in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDatasetResponse {
+    public func describeDataset(_ input: DescribeDatasetRequest, logger: Logger = .current) async throws -> DescribeDatasetResponse {
         try await self.client.execute(
             operation: "DescribeDataset", 
             path: "/", 
@@ -850,7 +850,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeDataset(
         datasetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDatasetResponse {
         let input = DescribeDatasetRequest(
             datasetArn: datasetArn
@@ -861,7 +861,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with a document classification job. Use this operation to get the status of a classification job.
     @Sendable
     @inlinable
-    public func describeDocumentClassificationJob(_ input: DescribeDocumentClassificationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDocumentClassificationJobResponse {
+    public func describeDocumentClassificationJob(_ input: DescribeDocumentClassificationJobRequest, logger: Logger = .current) async throws -> DescribeDocumentClassificationJobResponse {
         try await self.client.execute(
             operation: "DescribeDocumentClassificationJob", 
             path: "/", 
@@ -879,7 +879,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeDocumentClassificationJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDocumentClassificationJobResponse {
         let input = DescribeDocumentClassificationJobRequest(
             jobId: jobId
@@ -890,7 +890,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with a document classifier.
     @Sendable
     @inlinable
-    public func describeDocumentClassifier(_ input: DescribeDocumentClassifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDocumentClassifierResponse {
+    public func describeDocumentClassifier(_ input: DescribeDocumentClassifierRequest, logger: Logger = .current) async throws -> DescribeDocumentClassifierResponse {
         try await self.client.execute(
             operation: "DescribeDocumentClassifier", 
             path: "/", 
@@ -908,7 +908,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeDocumentClassifier(
         documentClassifierArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDocumentClassifierResponse {
         let input = DescribeDocumentClassifierRequest(
             documentClassifierArn: documentClassifierArn
@@ -919,7 +919,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with a dominant language detection job. Use this operation to get the status of a detection job.
     @Sendable
     @inlinable
-    public func describeDominantLanguageDetectionJob(_ input: DescribeDominantLanguageDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDominantLanguageDetectionJobResponse {
+    public func describeDominantLanguageDetectionJob(_ input: DescribeDominantLanguageDetectionJobRequest, logger: Logger = .current) async throws -> DescribeDominantLanguageDetectionJobResponse {
         try await self.client.execute(
             operation: "DescribeDominantLanguageDetectionJob", 
             path: "/", 
@@ -937,7 +937,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeDominantLanguageDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDominantLanguageDetectionJobResponse {
         let input = DescribeDominantLanguageDetectionJobRequest(
             jobId: jobId
@@ -948,7 +948,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with a specific endpoint. Use this operation to get the status of an endpoint. For information about endpoints, see Managing endpoints.
     @Sendable
     @inlinable
-    public func describeEndpoint(_ input: DescribeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEndpointResponse {
+    public func describeEndpoint(_ input: DescribeEndpointRequest, logger: Logger = .current) async throws -> DescribeEndpointResponse {
         try await self.client.execute(
             operation: "DescribeEndpoint", 
             path: "/", 
@@ -966,7 +966,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeEndpoint(
         endpointArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEndpointResponse {
         let input = DescribeEndpointRequest(
             endpointArn: endpointArn
@@ -977,7 +977,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with an entities detection job. Use this operation to get the status of a detection job.
     @Sendable
     @inlinable
-    public func describeEntitiesDetectionJob(_ input: DescribeEntitiesDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntitiesDetectionJobResponse {
+    public func describeEntitiesDetectionJob(_ input: DescribeEntitiesDetectionJobRequest, logger: Logger = .current) async throws -> DescribeEntitiesDetectionJobResponse {
         try await self.client.execute(
             operation: "DescribeEntitiesDetectionJob", 
             path: "/", 
@@ -995,7 +995,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeEntitiesDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEntitiesDetectionJobResponse {
         let input = DescribeEntitiesDetectionJobRequest(
             jobId: jobId
@@ -1006,7 +1006,7 @@ public struct Comprehend: AWSService {
     /// Provides details about an entity recognizer including status, S3 buckets containing training data, recognizer metadata, metrics, and so on.
     @Sendable
     @inlinable
-    public func describeEntityRecognizer(_ input: DescribeEntityRecognizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntityRecognizerResponse {
+    public func describeEntityRecognizer(_ input: DescribeEntityRecognizerRequest, logger: Logger = .current) async throws -> DescribeEntityRecognizerResponse {
         try await self.client.execute(
             operation: "DescribeEntityRecognizer", 
             path: "/", 
@@ -1024,7 +1024,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeEntityRecognizer(
         entityRecognizerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEntityRecognizerResponse {
         let input = DescribeEntityRecognizerRequest(
             entityRecognizerArn: entityRecognizerArn
@@ -1035,7 +1035,7 @@ public struct Comprehend: AWSService {
     /// Gets the status and details of an events detection job.
     @Sendable
     @inlinable
-    public func describeEventsDetectionJob(_ input: DescribeEventsDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventsDetectionJobResponse {
+    public func describeEventsDetectionJob(_ input: DescribeEventsDetectionJobRequest, logger: Logger = .current) async throws -> DescribeEventsDetectionJobResponse {
         try await self.client.execute(
             operation: "DescribeEventsDetectionJob", 
             path: "/", 
@@ -1053,7 +1053,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeEventsDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventsDetectionJobResponse {
         let input = DescribeEventsDetectionJobRequest(
             jobId: jobId
@@ -1064,7 +1064,7 @@ public struct Comprehend: AWSService {
     /// Provides configuration information about the flywheel. For more information about flywheels, see  Flywheel overview in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func describeFlywheel(_ input: DescribeFlywheelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlywheelResponse {
+    public func describeFlywheel(_ input: DescribeFlywheelRequest, logger: Logger = .current) async throws -> DescribeFlywheelResponse {
         try await self.client.execute(
             operation: "DescribeFlywheel", 
             path: "/", 
@@ -1082,7 +1082,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeFlywheel(
         flywheelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlywheelResponse {
         let input = DescribeFlywheelRequest(
             flywheelArn: flywheelArn
@@ -1093,7 +1093,7 @@ public struct Comprehend: AWSService {
     /// Retrieve the configuration properties of a flywheel iteration. For more information about flywheels, see  Flywheel overview in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func describeFlywheelIteration(_ input: DescribeFlywheelIterationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFlywheelIterationResponse {
+    public func describeFlywheelIteration(_ input: DescribeFlywheelIterationRequest, logger: Logger = .current) async throws -> DescribeFlywheelIterationResponse {
         try await self.client.execute(
             operation: "DescribeFlywheelIteration", 
             path: "/", 
@@ -1113,7 +1113,7 @@ public struct Comprehend: AWSService {
     public func describeFlywheelIteration(
         flywheelArn: String,
         flywheelIterationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFlywheelIterationResponse {
         let input = DescribeFlywheelIterationRequest(
             flywheelArn: flywheelArn, 
@@ -1125,7 +1125,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with a key phrases detection job. Use this operation to get the status of a detection job.
     @Sendable
     @inlinable
-    public func describeKeyPhrasesDetectionJob(_ input: DescribeKeyPhrasesDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKeyPhrasesDetectionJobResponse {
+    public func describeKeyPhrasesDetectionJob(_ input: DescribeKeyPhrasesDetectionJobRequest, logger: Logger = .current) async throws -> DescribeKeyPhrasesDetectionJobResponse {
         try await self.client.execute(
             operation: "DescribeKeyPhrasesDetectionJob", 
             path: "/", 
@@ -1143,7 +1143,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeKeyPhrasesDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeKeyPhrasesDetectionJobResponse {
         let input = DescribeKeyPhrasesDetectionJobRequest(
             jobId: jobId
@@ -1154,7 +1154,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with a PII entities detection job. For example, you can use this operation to get the job status.
     @Sendable
     @inlinable
-    public func describePiiEntitiesDetectionJob(_ input: DescribePiiEntitiesDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePiiEntitiesDetectionJobResponse {
+    public func describePiiEntitiesDetectionJob(_ input: DescribePiiEntitiesDetectionJobRequest, logger: Logger = .current) async throws -> DescribePiiEntitiesDetectionJobResponse {
         try await self.client.execute(
             operation: "DescribePiiEntitiesDetectionJob", 
             path: "/", 
@@ -1172,7 +1172,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describePiiEntitiesDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePiiEntitiesDetectionJobResponse {
         let input = DescribePiiEntitiesDetectionJobRequest(
             jobId: jobId
@@ -1183,7 +1183,7 @@ public struct Comprehend: AWSService {
     /// Gets the details of a resource-based policy that is attached to a custom model, including the JSON body of the policy.
     @Sendable
     @inlinable
-    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourcePolicyResponse {
+    public func describeResourcePolicy(_ input: DescribeResourcePolicyRequest, logger: Logger = .current) async throws -> DescribeResourcePolicyResponse {
         try await self.client.execute(
             operation: "DescribeResourcePolicy", 
             path: "/", 
@@ -1201,7 +1201,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourcePolicyResponse {
         let input = DescribeResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1212,7 +1212,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with a sentiment detection job. Use this operation to get the status of a detection job.
     @Sendable
     @inlinable
-    public func describeSentimentDetectionJob(_ input: DescribeSentimentDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSentimentDetectionJobResponse {
+    public func describeSentimentDetectionJob(_ input: DescribeSentimentDetectionJobRequest, logger: Logger = .current) async throws -> DescribeSentimentDetectionJobResponse {
         try await self.client.execute(
             operation: "DescribeSentimentDetectionJob", 
             path: "/", 
@@ -1230,7 +1230,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeSentimentDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSentimentDetectionJobResponse {
         let input = DescribeSentimentDetectionJobRequest(
             jobId: jobId
@@ -1241,7 +1241,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with a targeted sentiment detection job. Use this operation to get the status of the job.
     @Sendable
     @inlinable
-    public func describeTargetedSentimentDetectionJob(_ input: DescribeTargetedSentimentDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTargetedSentimentDetectionJobResponse {
+    public func describeTargetedSentimentDetectionJob(_ input: DescribeTargetedSentimentDetectionJobRequest, logger: Logger = .current) async throws -> DescribeTargetedSentimentDetectionJobResponse {
         try await self.client.execute(
             operation: "DescribeTargetedSentimentDetectionJob", 
             path: "/", 
@@ -1259,7 +1259,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeTargetedSentimentDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTargetedSentimentDetectionJobResponse {
         let input = DescribeTargetedSentimentDetectionJobRequest(
             jobId: jobId
@@ -1270,7 +1270,7 @@ public struct Comprehend: AWSService {
     /// Gets the properties associated with a topic detection job. Use this operation to get the status of a detection job.
     @Sendable
     @inlinable
-    public func describeTopicsDetectionJob(_ input: DescribeTopicsDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicsDetectionJobResponse {
+    public func describeTopicsDetectionJob(_ input: DescribeTopicsDetectionJobRequest, logger: Logger = .current) async throws -> DescribeTopicsDetectionJobResponse {
         try await self.client.execute(
             operation: "DescribeTopicsDetectionJob", 
             path: "/", 
@@ -1288,7 +1288,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func describeTopicsDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTopicsDetectionJobResponse {
         let input = DescribeTopicsDetectionJobRequest(
             jobId: jobId
@@ -1299,7 +1299,7 @@ public struct Comprehend: AWSService {
     /// Determines the dominant language of the input text. For a list of languages that Amazon Comprehend can detect, see Amazon Comprehend Supported Languages.
     @Sendable
     @inlinable
-    public func detectDominantLanguage(_ input: DetectDominantLanguageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectDominantLanguageResponse {
+    public func detectDominantLanguage(_ input: DetectDominantLanguageRequest, logger: Logger = .current) async throws -> DetectDominantLanguageResponse {
         try await self.client.execute(
             operation: "DetectDominantLanguage", 
             path: "/", 
@@ -1317,7 +1317,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func detectDominantLanguage(
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectDominantLanguageResponse {
         let input = DetectDominantLanguageRequest(
             text: text
@@ -1328,7 +1328,7 @@ public struct Comprehend: AWSService {
     /// Detects named entities in input text when you use the pre-trained model. Detects custom entities if you have a custom entity recognition model.   When detecting named entities using the pre-trained model, use plain text as the input. For more information about named entities, see Entities in the Comprehend Developer Guide. When you use a custom entity recognition model, you can input plain text or you can upload a single-page input document (text, PDF, Word, or image).  If the system detects errors while processing a page in the input document, the API response includes an entry in Errors for each error.  If the system detects a document-level error in your input document, the API returns an InvalidRequestException error response. For details about this exception, see  Errors in semi-structured documents in the Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func detectEntities(_ input: DetectEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectEntitiesResponse {
+    public func detectEntities(_ input: DetectEntitiesRequest, logger: Logger = .current) async throws -> DetectEntitiesResponse {
         try await self.client.execute(
             operation: "DetectEntities", 
             path: "/", 
@@ -1354,7 +1354,7 @@ public struct Comprehend: AWSService {
         endpointArn: String? = nil,
         languageCode: LanguageCode? = nil,
         text: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectEntitiesResponse {
         let input = DetectEntitiesRequest(
             bytes: bytes, 
@@ -1369,7 +1369,7 @@ public struct Comprehend: AWSService {
     /// Detects the key noun phrases found in the text.
     @Sendable
     @inlinable
-    public func detectKeyPhrases(_ input: DetectKeyPhrasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectKeyPhrasesResponse {
+    public func detectKeyPhrases(_ input: DetectKeyPhrasesRequest, logger: Logger = .current) async throws -> DetectKeyPhrasesResponse {
         try await self.client.execute(
             operation: "DetectKeyPhrases", 
             path: "/", 
@@ -1389,7 +1389,7 @@ public struct Comprehend: AWSService {
     public func detectKeyPhrases(
         languageCode: LanguageCode,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectKeyPhrasesResponse {
         let input = DetectKeyPhrasesRequest(
             languageCode: languageCode, 
@@ -1401,7 +1401,7 @@ public struct Comprehend: AWSService {
     /// Inspects the input text for entities that contain personally identifiable information (PII) and returns information about them.
     @Sendable
     @inlinable
-    public func detectPiiEntities(_ input: DetectPiiEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectPiiEntitiesResponse {
+    public func detectPiiEntities(_ input: DetectPiiEntitiesRequest, logger: Logger = .current) async throws -> DetectPiiEntitiesResponse {
         try await self.client.execute(
             operation: "DetectPiiEntities", 
             path: "/", 
@@ -1421,7 +1421,7 @@ public struct Comprehend: AWSService {
     public func detectPiiEntities(
         languageCode: LanguageCode,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectPiiEntitiesResponse {
         let input = DetectPiiEntitiesRequest(
             languageCode: languageCode, 
@@ -1433,7 +1433,7 @@ public struct Comprehend: AWSService {
     /// Inspects text and returns an inference of the prevailing sentiment (POSITIVE, NEUTRAL, MIXED, or NEGATIVE).
     @Sendable
     @inlinable
-    public func detectSentiment(_ input: DetectSentimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectSentimentResponse {
+    public func detectSentiment(_ input: DetectSentimentRequest, logger: Logger = .current) async throws -> DetectSentimentResponse {
         try await self.client.execute(
             operation: "DetectSentiment", 
             path: "/", 
@@ -1453,7 +1453,7 @@ public struct Comprehend: AWSService {
     public func detectSentiment(
         languageCode: LanguageCode,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectSentimentResponse {
         let input = DetectSentimentRequest(
             languageCode: languageCode, 
@@ -1465,7 +1465,7 @@ public struct Comprehend: AWSService {
     /// Inspects text for syntax and the part of speech of words in the document. For more information, see Syntax in the Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func detectSyntax(_ input: DetectSyntaxRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectSyntaxResponse {
+    public func detectSyntax(_ input: DetectSyntaxRequest, logger: Logger = .current) async throws -> DetectSyntaxResponse {
         try await self.client.execute(
             operation: "DetectSyntax", 
             path: "/", 
@@ -1485,7 +1485,7 @@ public struct Comprehend: AWSService {
     public func detectSyntax(
         languageCode: SyntaxLanguageCode,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectSyntaxResponse {
         let input = DetectSyntaxRequest(
             languageCode: languageCode, 
@@ -1497,7 +1497,7 @@ public struct Comprehend: AWSService {
     /// Inspects the input text and returns a sentiment analysis for each entity identified in the text. For more information about targeted sentiment, see Targeted sentiment in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func detectTargetedSentiment(_ input: DetectTargetedSentimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectTargetedSentimentResponse {
+    public func detectTargetedSentiment(_ input: DetectTargetedSentimentRequest, logger: Logger = .current) async throws -> DetectTargetedSentimentResponse {
         try await self.client.execute(
             operation: "DetectTargetedSentiment", 
             path: "/", 
@@ -1517,7 +1517,7 @@ public struct Comprehend: AWSService {
     public func detectTargetedSentiment(
         languageCode: LanguageCode,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectTargetedSentimentResponse {
         let input = DetectTargetedSentimentRequest(
             languageCode: languageCode, 
@@ -1529,7 +1529,7 @@ public struct Comprehend: AWSService {
     /// Performs toxicity analysis on the list of text strings that you provide as input. The API response contains a results list that matches the size of the input list. For more information about toxicity detection, see Toxicity detection in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func detectToxicContent(_ input: DetectToxicContentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DetectToxicContentResponse {
+    public func detectToxicContent(_ input: DetectToxicContentRequest, logger: Logger = .current) async throws -> DetectToxicContentResponse {
         try await self.client.execute(
             operation: "DetectToxicContent", 
             path: "/", 
@@ -1549,7 +1549,7 @@ public struct Comprehend: AWSService {
     public func detectToxicContent(
         languageCode: LanguageCode,
         textSegments: [TextSegment],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DetectToxicContentResponse {
         let input = DetectToxicContentRequest(
             languageCode: languageCode, 
@@ -1561,7 +1561,7 @@ public struct Comprehend: AWSService {
     /// Creates a new custom model that replicates a source custom model that you import. The source model can be in your Amazon Web Services account or another one. If the source model is in another Amazon Web Services account, then it must have a resource-based policy that authorizes you to import it. The source model must be in the same Amazon Web Services Region that you're using when you import. You can't import a model that's in a different Region.
     @Sendable
     @inlinable
-    public func importModel(_ input: ImportModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportModelResponse {
+    public func importModel(_ input: ImportModelRequest, logger: Logger = .current) async throws -> ImportModelResponse {
         try await self.client.execute(
             operation: "ImportModel", 
             path: "/", 
@@ -1589,7 +1589,7 @@ public struct Comprehend: AWSService {
         sourceModelArn: String,
         tags: [Tag]? = nil,
         versionName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportModelResponse {
         let input = ImportModelRequest(
             dataAccessRoleArn: dataAccessRoleArn, 
@@ -1605,7 +1605,7 @@ public struct Comprehend: AWSService {
     /// List the datasets that you have configured in this Region. For more information about datasets, see  Flywheel overview in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetsResponse {
+    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = .current) async throws -> ListDatasetsResponse {
         try await self.client.execute(
             operation: "ListDatasets", 
             path: "/", 
@@ -1629,7 +1629,7 @@ public struct Comprehend: AWSService {
         flywheelArn: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetsResponse {
         let input = ListDatasetsRequest(
             filter: filter, 
@@ -1643,7 +1643,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of the documentation classification jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listDocumentClassificationJobs(_ input: ListDocumentClassificationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDocumentClassificationJobsResponse {
+    public func listDocumentClassificationJobs(_ input: ListDocumentClassificationJobsRequest, logger: Logger = .current) async throws -> ListDocumentClassificationJobsResponse {
         try await self.client.execute(
             operation: "ListDocumentClassificationJobs", 
             path: "/", 
@@ -1665,7 +1665,7 @@ public struct Comprehend: AWSService {
         filter: DocumentClassificationJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDocumentClassificationJobsResponse {
         let input = ListDocumentClassificationJobsRequest(
             filter: filter, 
@@ -1678,7 +1678,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of summaries of the document classifiers that you have created
     @Sendable
     @inlinable
-    public func listDocumentClassifierSummaries(_ input: ListDocumentClassifierSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDocumentClassifierSummariesResponse {
+    public func listDocumentClassifierSummaries(_ input: ListDocumentClassifierSummariesRequest, logger: Logger = .current) async throws -> ListDocumentClassifierSummariesResponse {
         try await self.client.execute(
             operation: "ListDocumentClassifierSummaries", 
             path: "/", 
@@ -1698,7 +1698,7 @@ public struct Comprehend: AWSService {
     public func listDocumentClassifierSummaries(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDocumentClassifierSummariesResponse {
         let input = ListDocumentClassifierSummariesRequest(
             maxResults: maxResults, 
@@ -1710,7 +1710,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of the document classifiers that you have created.
     @Sendable
     @inlinable
-    public func listDocumentClassifiers(_ input: ListDocumentClassifiersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDocumentClassifiersResponse {
+    public func listDocumentClassifiers(_ input: ListDocumentClassifiersRequest, logger: Logger = .current) async throws -> ListDocumentClassifiersResponse {
         try await self.client.execute(
             operation: "ListDocumentClassifiers", 
             path: "/", 
@@ -1732,7 +1732,7 @@ public struct Comprehend: AWSService {
         filter: DocumentClassifierFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDocumentClassifiersResponse {
         let input = ListDocumentClassifiersRequest(
             filter: filter, 
@@ -1745,7 +1745,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of the dominant language detection jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listDominantLanguageDetectionJobs(_ input: ListDominantLanguageDetectionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDominantLanguageDetectionJobsResponse {
+    public func listDominantLanguageDetectionJobs(_ input: ListDominantLanguageDetectionJobsRequest, logger: Logger = .current) async throws -> ListDominantLanguageDetectionJobsResponse {
         try await self.client.execute(
             operation: "ListDominantLanguageDetectionJobs", 
             path: "/", 
@@ -1767,7 +1767,7 @@ public struct Comprehend: AWSService {
         filter: DominantLanguageDetectionJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDominantLanguageDetectionJobsResponse {
         let input = ListDominantLanguageDetectionJobsRequest(
             filter: filter, 
@@ -1780,7 +1780,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of all existing endpoints that you've created. For information about endpoints, see Managing endpoints.
     @Sendable
     @inlinable
-    public func listEndpoints(_ input: ListEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEndpointsResponse {
+    public func listEndpoints(_ input: ListEndpointsRequest, logger: Logger = .current) async throws -> ListEndpointsResponse {
         try await self.client.execute(
             operation: "ListEndpoints", 
             path: "/", 
@@ -1802,7 +1802,7 @@ public struct Comprehend: AWSService {
         filter: EndpointFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEndpointsResponse {
         let input = ListEndpointsRequest(
             filter: filter, 
@@ -1815,7 +1815,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of the entity detection jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listEntitiesDetectionJobs(_ input: ListEntitiesDetectionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntitiesDetectionJobsResponse {
+    public func listEntitiesDetectionJobs(_ input: ListEntitiesDetectionJobsRequest, logger: Logger = .current) async throws -> ListEntitiesDetectionJobsResponse {
         try await self.client.execute(
             operation: "ListEntitiesDetectionJobs", 
             path: "/", 
@@ -1837,7 +1837,7 @@ public struct Comprehend: AWSService {
         filter: EntitiesDetectionJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntitiesDetectionJobsResponse {
         let input = ListEntitiesDetectionJobsRequest(
             filter: filter, 
@@ -1850,7 +1850,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of summaries for the entity recognizers that you have created.
     @Sendable
     @inlinable
-    public func listEntityRecognizerSummaries(_ input: ListEntityRecognizerSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntityRecognizerSummariesResponse {
+    public func listEntityRecognizerSummaries(_ input: ListEntityRecognizerSummariesRequest, logger: Logger = .current) async throws -> ListEntityRecognizerSummariesResponse {
         try await self.client.execute(
             operation: "ListEntityRecognizerSummaries", 
             path: "/", 
@@ -1870,7 +1870,7 @@ public struct Comprehend: AWSService {
     public func listEntityRecognizerSummaries(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntityRecognizerSummariesResponse {
         let input = ListEntityRecognizerSummariesRequest(
             maxResults: maxResults, 
@@ -1882,7 +1882,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of the properties of all entity recognizers that you created, including recognizers currently in training. Allows you to filter the list of recognizers based on criteria such as status and submission time. This call returns up to 500 entity recognizers in the list, with a default number of 100 recognizers in the list. The results of this list are not in any particular order. Please get the list and sort locally if needed.
     @Sendable
     @inlinable
-    public func listEntityRecognizers(_ input: ListEntityRecognizersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntityRecognizersResponse {
+    public func listEntityRecognizers(_ input: ListEntityRecognizersRequest, logger: Logger = .current) async throws -> ListEntityRecognizersResponse {
         try await self.client.execute(
             operation: "ListEntityRecognizers", 
             path: "/", 
@@ -1904,7 +1904,7 @@ public struct Comprehend: AWSService {
         filter: EntityRecognizerFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntityRecognizersResponse {
         let input = ListEntityRecognizersRequest(
             filter: filter, 
@@ -1917,7 +1917,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of the events detection jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listEventsDetectionJobs(_ input: ListEventsDetectionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventsDetectionJobsResponse {
+    public func listEventsDetectionJobs(_ input: ListEventsDetectionJobsRequest, logger: Logger = .current) async throws -> ListEventsDetectionJobsResponse {
         try await self.client.execute(
             operation: "ListEventsDetectionJobs", 
             path: "/", 
@@ -1939,7 +1939,7 @@ public struct Comprehend: AWSService {
         filter: EventsDetectionJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventsDetectionJobsResponse {
         let input = ListEventsDetectionJobsRequest(
             filter: filter, 
@@ -1952,7 +1952,7 @@ public struct Comprehend: AWSService {
     /// Information about the history of a flywheel iteration. For more information about flywheels, see  Flywheel overview in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func listFlywheelIterationHistory(_ input: ListFlywheelIterationHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlywheelIterationHistoryResponse {
+    public func listFlywheelIterationHistory(_ input: ListFlywheelIterationHistoryRequest, logger: Logger = .current) async throws -> ListFlywheelIterationHistoryResponse {
         try await self.client.execute(
             operation: "ListFlywheelIterationHistory", 
             path: "/", 
@@ -1976,7 +1976,7 @@ public struct Comprehend: AWSService {
         flywheelArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlywheelIterationHistoryResponse {
         let input = ListFlywheelIterationHistoryRequest(
             filter: filter, 
@@ -1990,7 +1990,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of the flywheels that you have created.
     @Sendable
     @inlinable
-    public func listFlywheels(_ input: ListFlywheelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFlywheelsResponse {
+    public func listFlywheels(_ input: ListFlywheelsRequest, logger: Logger = .current) async throws -> ListFlywheelsResponse {
         try await self.client.execute(
             operation: "ListFlywheels", 
             path: "/", 
@@ -2012,7 +2012,7 @@ public struct Comprehend: AWSService {
         filter: FlywheelFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFlywheelsResponse {
         let input = ListFlywheelsRequest(
             filter: filter, 
@@ -2025,7 +2025,7 @@ public struct Comprehend: AWSService {
     /// Get a list of key phrase detection jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listKeyPhrasesDetectionJobs(_ input: ListKeyPhrasesDetectionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKeyPhrasesDetectionJobsResponse {
+    public func listKeyPhrasesDetectionJobs(_ input: ListKeyPhrasesDetectionJobsRequest, logger: Logger = .current) async throws -> ListKeyPhrasesDetectionJobsResponse {
         try await self.client.execute(
             operation: "ListKeyPhrasesDetectionJobs", 
             path: "/", 
@@ -2047,7 +2047,7 @@ public struct Comprehend: AWSService {
         filter: KeyPhrasesDetectionJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKeyPhrasesDetectionJobsResponse {
         let input = ListKeyPhrasesDetectionJobsRequest(
             filter: filter, 
@@ -2060,7 +2060,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of the PII entity detection jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listPiiEntitiesDetectionJobs(_ input: ListPiiEntitiesDetectionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPiiEntitiesDetectionJobsResponse {
+    public func listPiiEntitiesDetectionJobs(_ input: ListPiiEntitiesDetectionJobsRequest, logger: Logger = .current) async throws -> ListPiiEntitiesDetectionJobsResponse {
         try await self.client.execute(
             operation: "ListPiiEntitiesDetectionJobs", 
             path: "/", 
@@ -2082,7 +2082,7 @@ public struct Comprehend: AWSService {
         filter: PiiEntitiesDetectionJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPiiEntitiesDetectionJobsResponse {
         let input = ListPiiEntitiesDetectionJobsRequest(
             filter: filter, 
@@ -2095,7 +2095,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of sentiment detection jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listSentimentDetectionJobs(_ input: ListSentimentDetectionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSentimentDetectionJobsResponse {
+    public func listSentimentDetectionJobs(_ input: ListSentimentDetectionJobsRequest, logger: Logger = .current) async throws -> ListSentimentDetectionJobsResponse {
         try await self.client.execute(
             operation: "ListSentimentDetectionJobs", 
             path: "/", 
@@ -2117,7 +2117,7 @@ public struct Comprehend: AWSService {
         filter: SentimentDetectionJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSentimentDetectionJobsResponse {
         let input = ListSentimentDetectionJobsRequest(
             filter: filter, 
@@ -2130,7 +2130,7 @@ public struct Comprehend: AWSService {
     /// Lists all tags associated with a given Amazon Comprehend resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2148,7 +2148,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2159,7 +2159,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of targeted sentiment detection jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listTargetedSentimentDetectionJobs(_ input: ListTargetedSentimentDetectionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetedSentimentDetectionJobsResponse {
+    public func listTargetedSentimentDetectionJobs(_ input: ListTargetedSentimentDetectionJobsRequest, logger: Logger = .current) async throws -> ListTargetedSentimentDetectionJobsResponse {
         try await self.client.execute(
             operation: "ListTargetedSentimentDetectionJobs", 
             path: "/", 
@@ -2181,7 +2181,7 @@ public struct Comprehend: AWSService {
         filter: TargetedSentimentDetectionJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetedSentimentDetectionJobsResponse {
         let input = ListTargetedSentimentDetectionJobsRequest(
             filter: filter, 
@@ -2194,7 +2194,7 @@ public struct Comprehend: AWSService {
     /// Gets a list of the topic detection jobs that you have submitted.
     @Sendable
     @inlinable
-    public func listTopicsDetectionJobs(_ input: ListTopicsDetectionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTopicsDetectionJobsResponse {
+    public func listTopicsDetectionJobs(_ input: ListTopicsDetectionJobsRequest, logger: Logger = .current) async throws -> ListTopicsDetectionJobsResponse {
         try await self.client.execute(
             operation: "ListTopicsDetectionJobs", 
             path: "/", 
@@ -2216,7 +2216,7 @@ public struct Comprehend: AWSService {
         filter: TopicsDetectionJobFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTopicsDetectionJobsResponse {
         let input = ListTopicsDetectionJobsRequest(
             filter: filter, 
@@ -2229,7 +2229,7 @@ public struct Comprehend: AWSService {
     /// Attaches a resource-based policy to a custom model. You can use this policy to authorize an entity in another Amazon Web Services account to import the custom model, which replicates it in Amazon Comprehend in their account.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -2251,7 +2251,7 @@ public struct Comprehend: AWSService {
         policyRevisionId: String? = nil,
         resourceArn: String,
         resourcePolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policyRevisionId: policyRevisionId, 
@@ -2264,7 +2264,7 @@ public struct Comprehend: AWSService {
     /// Starts an asynchronous document classification job using a custom classification model.  Use the  DescribeDocumentClassificationJob operation to track the progress of the job.
     @Sendable
     @inlinable
-    public func startDocumentClassificationJob(_ input: StartDocumentClassificationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDocumentClassificationJobResponse {
+    public func startDocumentClassificationJob(_ input: StartDocumentClassificationJobRequest, logger: Logger = .current) async throws -> StartDocumentClassificationJobResponse {
         try await self.client.execute(
             operation: "StartDocumentClassificationJob", 
             path: "/", 
@@ -2300,7 +2300,7 @@ public struct Comprehend: AWSService {
         tags: [Tag]? = nil,
         volumeKmsKeyId: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDocumentClassificationJobResponse {
         let input = StartDocumentClassificationJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2320,7 +2320,7 @@ public struct Comprehend: AWSService {
     /// Starts an asynchronous dominant language detection job for a collection of documents. Use the  operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startDominantLanguageDetectionJob(_ input: StartDominantLanguageDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDominantLanguageDetectionJobResponse {
+    public func startDominantLanguageDetectionJob(_ input: StartDominantLanguageDetectionJobRequest, logger: Logger = .current) async throws -> StartDominantLanguageDetectionJobResponse {
         try await self.client.execute(
             operation: "StartDominantLanguageDetectionJob", 
             path: "/", 
@@ -2352,7 +2352,7 @@ public struct Comprehend: AWSService {
         tags: [Tag]? = nil,
         volumeKmsKeyId: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDominantLanguageDetectionJobResponse {
         let input = StartDominantLanguageDetectionJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2370,7 +2370,7 @@ public struct Comprehend: AWSService {
     /// Starts an asynchronous entity detection job for a collection of documents. Use the  operation to track the status of a job. This API can be used for either standard entity detection or custom entity recognition. In order to be used for custom entity recognition, the optional EntityRecognizerArn must be used in order to provide access to the recognizer being used to detect the custom entity.
     @Sendable
     @inlinable
-    public func startEntitiesDetectionJob(_ input: StartEntitiesDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartEntitiesDetectionJobResponse {
+    public func startEntitiesDetectionJob(_ input: StartEntitiesDetectionJobRequest, logger: Logger = .current) async throws -> StartEntitiesDetectionJobResponse {
         try await self.client.execute(
             operation: "StartEntitiesDetectionJob", 
             path: "/", 
@@ -2408,7 +2408,7 @@ public struct Comprehend: AWSService {
         tags: [Tag]? = nil,
         volumeKmsKeyId: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartEntitiesDetectionJobResponse {
         let input = StartEntitiesDetectionJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2429,7 +2429,7 @@ public struct Comprehend: AWSService {
     /// Starts an asynchronous event detection job for a collection of documents.
     @Sendable
     @inlinable
-    public func startEventsDetectionJob(_ input: StartEventsDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartEventsDetectionJobResponse {
+    public func startEventsDetectionJob(_ input: StartEventsDetectionJobRequest, logger: Logger = .current) async throws -> StartEventsDetectionJobResponse {
         try await self.client.execute(
             operation: "StartEventsDetectionJob", 
             path: "/", 
@@ -2461,7 +2461,7 @@ public struct Comprehend: AWSService {
         outputDataConfig: OutputDataConfig,
         tags: [Tag]? = nil,
         targetEventTypes: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartEventsDetectionJobResponse {
         let input = StartEventsDetectionJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2479,7 +2479,7 @@ public struct Comprehend: AWSService {
     /// Start the flywheel iteration.This operation uses any new datasets to train a new model version. For more information about flywheels, see  Flywheel overview in the Amazon Comprehend Developer Guide.
     @Sendable
     @inlinable
-    public func startFlywheelIteration(_ input: StartFlywheelIterationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFlywheelIterationResponse {
+    public func startFlywheelIteration(_ input: StartFlywheelIterationRequest, logger: Logger = .current) async throws -> StartFlywheelIterationResponse {
         try await self.client.execute(
             operation: "StartFlywheelIteration", 
             path: "/", 
@@ -2499,7 +2499,7 @@ public struct Comprehend: AWSService {
     public func startFlywheelIteration(
         clientRequestToken: String? = nil,
         flywheelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFlywheelIterationResponse {
         let input = StartFlywheelIterationRequest(
             clientRequestToken: clientRequestToken, 
@@ -2511,7 +2511,7 @@ public struct Comprehend: AWSService {
     /// Starts an asynchronous key phrase detection job for a collection of documents. Use the operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startKeyPhrasesDetectionJob(_ input: StartKeyPhrasesDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartKeyPhrasesDetectionJobResponse {
+    public func startKeyPhrasesDetectionJob(_ input: StartKeyPhrasesDetectionJobRequest, logger: Logger = .current) async throws -> StartKeyPhrasesDetectionJobResponse {
         try await self.client.execute(
             operation: "StartKeyPhrasesDetectionJob", 
             path: "/", 
@@ -2545,7 +2545,7 @@ public struct Comprehend: AWSService {
         tags: [Tag]? = nil,
         volumeKmsKeyId: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartKeyPhrasesDetectionJobResponse {
         let input = StartKeyPhrasesDetectionJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2564,7 +2564,7 @@ public struct Comprehend: AWSService {
     /// Starts an asynchronous PII entity detection job for a collection of documents.
     @Sendable
     @inlinable
-    public func startPiiEntitiesDetectionJob(_ input: StartPiiEntitiesDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPiiEntitiesDetectionJobResponse {
+    public func startPiiEntitiesDetectionJob(_ input: StartPiiEntitiesDetectionJobRequest, logger: Logger = .current) async throws -> StartPiiEntitiesDetectionJobResponse {
         try await self.client.execute(
             operation: "StartPiiEntitiesDetectionJob", 
             path: "/", 
@@ -2598,7 +2598,7 @@ public struct Comprehend: AWSService {
         outputDataConfig: OutputDataConfig,
         redactionConfig: RedactionConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPiiEntitiesDetectionJobResponse {
         let input = StartPiiEntitiesDetectionJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2617,7 +2617,7 @@ public struct Comprehend: AWSService {
     /// Starts an asynchronous sentiment detection job for a collection of documents. Use the operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startSentimentDetectionJob(_ input: StartSentimentDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSentimentDetectionJobResponse {
+    public func startSentimentDetectionJob(_ input: StartSentimentDetectionJobRequest, logger: Logger = .current) async throws -> StartSentimentDetectionJobResponse {
         try await self.client.execute(
             operation: "StartSentimentDetectionJob", 
             path: "/", 
@@ -2651,7 +2651,7 @@ public struct Comprehend: AWSService {
         tags: [Tag]? = nil,
         volumeKmsKeyId: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSentimentDetectionJobResponse {
         let input = StartSentimentDetectionJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2670,7 +2670,7 @@ public struct Comprehend: AWSService {
     /// Starts an asynchronous targeted sentiment detection job for a collection of documents. Use the DescribeTargetedSentimentDetectionJob operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startTargetedSentimentDetectionJob(_ input: StartTargetedSentimentDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTargetedSentimentDetectionJobResponse {
+    public func startTargetedSentimentDetectionJob(_ input: StartTargetedSentimentDetectionJobRequest, logger: Logger = .current) async throws -> StartTargetedSentimentDetectionJobResponse {
         try await self.client.execute(
             operation: "StartTargetedSentimentDetectionJob", 
             path: "/", 
@@ -2704,7 +2704,7 @@ public struct Comprehend: AWSService {
         tags: [Tag]? = nil,
         volumeKmsKeyId: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTargetedSentimentDetectionJobResponse {
         let input = StartTargetedSentimentDetectionJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2723,7 +2723,7 @@ public struct Comprehend: AWSService {
     /// Starts an asynchronous topic detection job. Use the DescribeTopicDetectionJob operation to track the status of a job.
     @Sendable
     @inlinable
-    public func startTopicsDetectionJob(_ input: StartTopicsDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTopicsDetectionJobResponse {
+    public func startTopicsDetectionJob(_ input: StartTopicsDetectionJobRequest, logger: Logger = .current) async throws -> StartTopicsDetectionJobResponse {
         try await self.client.execute(
             operation: "StartTopicsDetectionJob", 
             path: "/", 
@@ -2757,7 +2757,7 @@ public struct Comprehend: AWSService {
         tags: [Tag]? = nil,
         volumeKmsKeyId: String? = nil,
         vpcConfig: VpcConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTopicsDetectionJobResponse {
         let input = StartTopicsDetectionJobRequest(
             clientRequestToken: clientRequestToken, 
@@ -2776,7 +2776,7 @@ public struct Comprehend: AWSService {
     /// Stops a dominant language detection job in progress. If the job state is IN_PROGRESS the job is marked for termination and put into the STOP_REQUESTED state. If the job completes before it can be stopped, it is put into the COMPLETED state; otherwise the job is stopped and put into the STOPPED state. If the job is in the COMPLETED or FAILED state when you call the StopDominantLanguageDetectionJob operation, the operation returns a 400 Internal Request Exception.  When a job is stopped, any documents already processed are written to the output location.
     @Sendable
     @inlinable
-    public func stopDominantLanguageDetectionJob(_ input: StopDominantLanguageDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDominantLanguageDetectionJobResponse {
+    public func stopDominantLanguageDetectionJob(_ input: StopDominantLanguageDetectionJobRequest, logger: Logger = .current) async throws -> StopDominantLanguageDetectionJobResponse {
         try await self.client.execute(
             operation: "StopDominantLanguageDetectionJob", 
             path: "/", 
@@ -2794,7 +2794,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func stopDominantLanguageDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopDominantLanguageDetectionJobResponse {
         let input = StopDominantLanguageDetectionJobRequest(
             jobId: jobId
@@ -2805,7 +2805,7 @@ public struct Comprehend: AWSService {
     /// Stops an entities detection job in progress. If the job state is IN_PROGRESS the job is marked for termination and put into the STOP_REQUESTED state. If the job completes before it can be stopped, it is put into the COMPLETED state; otherwise the job is stopped and put into the STOPPED state. If the job is in the COMPLETED or FAILED state when you call the StopDominantLanguageDetectionJob operation, the operation returns a 400 Internal Request Exception.  When a job is stopped, any documents already processed are written to the output location.
     @Sendable
     @inlinable
-    public func stopEntitiesDetectionJob(_ input: StopEntitiesDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopEntitiesDetectionJobResponse {
+    public func stopEntitiesDetectionJob(_ input: StopEntitiesDetectionJobRequest, logger: Logger = .current) async throws -> StopEntitiesDetectionJobResponse {
         try await self.client.execute(
             operation: "StopEntitiesDetectionJob", 
             path: "/", 
@@ -2823,7 +2823,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func stopEntitiesDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopEntitiesDetectionJobResponse {
         let input = StopEntitiesDetectionJobRequest(
             jobId: jobId
@@ -2834,7 +2834,7 @@ public struct Comprehend: AWSService {
     /// Stops an events detection job in progress.
     @Sendable
     @inlinable
-    public func stopEventsDetectionJob(_ input: StopEventsDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopEventsDetectionJobResponse {
+    public func stopEventsDetectionJob(_ input: StopEventsDetectionJobRequest, logger: Logger = .current) async throws -> StopEventsDetectionJobResponse {
         try await self.client.execute(
             operation: "StopEventsDetectionJob", 
             path: "/", 
@@ -2852,7 +2852,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func stopEventsDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopEventsDetectionJobResponse {
         let input = StopEventsDetectionJobRequest(
             jobId: jobId
@@ -2863,7 +2863,7 @@ public struct Comprehend: AWSService {
     /// Stops a key phrases detection job in progress. If the job state is IN_PROGRESS the job is marked for termination and put into the STOP_REQUESTED state. If the job completes before it can be stopped, it is put into the COMPLETED state; otherwise the job is stopped and put into the STOPPED state. If the job is in the COMPLETED or FAILED state when you call the StopDominantLanguageDetectionJob operation, the operation returns a 400 Internal Request Exception.  When a job is stopped, any documents already processed are written to the output location.
     @Sendable
     @inlinable
-    public func stopKeyPhrasesDetectionJob(_ input: StopKeyPhrasesDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopKeyPhrasesDetectionJobResponse {
+    public func stopKeyPhrasesDetectionJob(_ input: StopKeyPhrasesDetectionJobRequest, logger: Logger = .current) async throws -> StopKeyPhrasesDetectionJobResponse {
         try await self.client.execute(
             operation: "StopKeyPhrasesDetectionJob", 
             path: "/", 
@@ -2881,7 +2881,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func stopKeyPhrasesDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopKeyPhrasesDetectionJobResponse {
         let input = StopKeyPhrasesDetectionJobRequest(
             jobId: jobId
@@ -2892,7 +2892,7 @@ public struct Comprehend: AWSService {
     /// Stops a PII entities detection job in progress.
     @Sendable
     @inlinable
-    public func stopPiiEntitiesDetectionJob(_ input: StopPiiEntitiesDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopPiiEntitiesDetectionJobResponse {
+    public func stopPiiEntitiesDetectionJob(_ input: StopPiiEntitiesDetectionJobRequest, logger: Logger = .current) async throws -> StopPiiEntitiesDetectionJobResponse {
         try await self.client.execute(
             operation: "StopPiiEntitiesDetectionJob", 
             path: "/", 
@@ -2910,7 +2910,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func stopPiiEntitiesDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopPiiEntitiesDetectionJobResponse {
         let input = StopPiiEntitiesDetectionJobRequest(
             jobId: jobId
@@ -2921,7 +2921,7 @@ public struct Comprehend: AWSService {
     /// Stops a sentiment detection job in progress. If the job state is IN_PROGRESS, the job is marked for termination and put into the STOP_REQUESTED state. If the job completes before it can be stopped, it is put into the COMPLETED state; otherwise the job is be stopped and put into the STOPPED state. If the job is in the COMPLETED or FAILED state when you call the StopDominantLanguageDetectionJob operation, the operation returns a 400 Internal Request Exception.  When a job is stopped, any documents already processed are written to the output location.
     @Sendable
     @inlinable
-    public func stopSentimentDetectionJob(_ input: StopSentimentDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopSentimentDetectionJobResponse {
+    public func stopSentimentDetectionJob(_ input: StopSentimentDetectionJobRequest, logger: Logger = .current) async throws -> StopSentimentDetectionJobResponse {
         try await self.client.execute(
             operation: "StopSentimentDetectionJob", 
             path: "/", 
@@ -2939,7 +2939,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func stopSentimentDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopSentimentDetectionJobResponse {
         let input = StopSentimentDetectionJobRequest(
             jobId: jobId
@@ -2950,7 +2950,7 @@ public struct Comprehend: AWSService {
     /// Stops a targeted sentiment detection job in progress. If the job state is IN_PROGRESS, the job is marked for termination and put into the STOP_REQUESTED state. If the job completes before it can be stopped, it is put into the COMPLETED state; otherwise the job is be stopped and put into the STOPPED state. If the job is in the COMPLETED or FAILED state when you call the StopDominantLanguageDetectionJob operation, the operation returns a 400 Internal Request Exception.  When a job is stopped, any documents already processed are written to the output location.
     @Sendable
     @inlinable
-    public func stopTargetedSentimentDetectionJob(_ input: StopTargetedSentimentDetectionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTargetedSentimentDetectionJobResponse {
+    public func stopTargetedSentimentDetectionJob(_ input: StopTargetedSentimentDetectionJobRequest, logger: Logger = .current) async throws -> StopTargetedSentimentDetectionJobResponse {
         try await self.client.execute(
             operation: "StopTargetedSentimentDetectionJob", 
             path: "/", 
@@ -2968,7 +2968,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func stopTargetedSentimentDetectionJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopTargetedSentimentDetectionJobResponse {
         let input = StopTargetedSentimentDetectionJobRequest(
             jobId: jobId
@@ -2979,7 +2979,7 @@ public struct Comprehend: AWSService {
     /// Stops a document classifier training job while in progress. If the training job state is TRAINING, the job is marked for termination and put into the STOP_REQUESTED state. If the training job completes before it can be stopped, it is put into the TRAINED; otherwise the training job is stopped and put into the STOPPED state and the service sends back an HTTP 200 response with an empty HTTP body.
     @Sendable
     @inlinable
-    public func stopTrainingDocumentClassifier(_ input: StopTrainingDocumentClassifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTrainingDocumentClassifierResponse {
+    public func stopTrainingDocumentClassifier(_ input: StopTrainingDocumentClassifierRequest, logger: Logger = .current) async throws -> StopTrainingDocumentClassifierResponse {
         try await self.client.execute(
             operation: "StopTrainingDocumentClassifier", 
             path: "/", 
@@ -2997,7 +2997,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func stopTrainingDocumentClassifier(
         documentClassifierArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopTrainingDocumentClassifierResponse {
         let input = StopTrainingDocumentClassifierRequest(
             documentClassifierArn: documentClassifierArn
@@ -3008,7 +3008,7 @@ public struct Comprehend: AWSService {
     /// Stops an entity recognizer training job while in progress. If the training job state is TRAINING, the job is marked for termination and put into the STOP_REQUESTED state. If the training job completes before it can be stopped, it is put into the TRAINED; otherwise the training job is stopped and putted into the STOPPED state and the service sends back an HTTP 200 response with an empty HTTP body.
     @Sendable
     @inlinable
-    public func stopTrainingEntityRecognizer(_ input: StopTrainingEntityRecognizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTrainingEntityRecognizerResponse {
+    public func stopTrainingEntityRecognizer(_ input: StopTrainingEntityRecognizerRequest, logger: Logger = .current) async throws -> StopTrainingEntityRecognizerResponse {
         try await self.client.execute(
             operation: "StopTrainingEntityRecognizer", 
             path: "/", 
@@ -3026,7 +3026,7 @@ public struct Comprehend: AWSService {
     @inlinable
     public func stopTrainingEntityRecognizer(
         entityRecognizerArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopTrainingEntityRecognizerResponse {
         let input = StopTrainingEntityRecognizerRequest(
             entityRecognizerArn: entityRecognizerArn
@@ -3037,7 +3037,7 @@ public struct Comprehend: AWSService {
     /// Associates a specific tag with an Amazon Comprehend resource. A tag is a key-value pair that adds as a metadata to a resource used by Amazon Comprehend. For example, a tag with "Sales" as the key might be added to a resource to indicate its use by the sales department.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -3057,7 +3057,7 @@ public struct Comprehend: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3069,7 +3069,7 @@ public struct Comprehend: AWSService {
     /// Removes a specific tag associated with an Amazon Comprehend resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -3089,7 +3089,7 @@ public struct Comprehend: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3101,7 +3101,7 @@ public struct Comprehend: AWSService {
     /// Updates information about the specified endpoint. For information about endpoints, see Managing endpoints.
     @Sendable
     @inlinable
-    public func updateEndpoint(_ input: UpdateEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEndpointResponse {
+    public func updateEndpoint(_ input: UpdateEndpointRequest, logger: Logger = .current) async throws -> UpdateEndpointResponse {
         try await self.client.execute(
             operation: "UpdateEndpoint", 
             path: "/", 
@@ -3127,7 +3127,7 @@ public struct Comprehend: AWSService {
         desiredModelArn: String? = nil,
         endpointArn: String,
         flywheelArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEndpointResponse {
         let input = UpdateEndpointRequest(
             desiredDataAccessRoleArn: desiredDataAccessRoleArn, 
@@ -3142,7 +3142,7 @@ public struct Comprehend: AWSService {
     /// Update the configuration information for an existing flywheel.
     @Sendable
     @inlinable
-    public func updateFlywheel(_ input: UpdateFlywheelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFlywheelResponse {
+    public func updateFlywheel(_ input: UpdateFlywheelRequest, logger: Logger = .current) async throws -> UpdateFlywheelResponse {
         try await self.client.execute(
             operation: "UpdateFlywheel", 
             path: "/", 
@@ -3166,7 +3166,7 @@ public struct Comprehend: AWSService {
         dataAccessRoleArn: String? = nil,
         dataSecurityConfig: UpdateDataSecurityConfig? = nil,
         flywheelArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFlywheelResponse {
         let input = UpdateFlywheelRequest(
             activeModelArn: activeModelArn, 
@@ -3199,7 +3199,7 @@ extension Comprehend {
     @inlinable
     public func listDatasetsPaginator(
         _ input: ListDatasetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         return .init(
             input: input,
@@ -3221,7 +3221,7 @@ extension Comprehend {
         filter: DatasetFilter? = nil,
         flywheelArn: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         let input = ListDatasetsRequest(
             filter: filter, 
@@ -3239,7 +3239,7 @@ extension Comprehend {
     @inlinable
     public func listDocumentClassificationJobsPaginator(
         _ input: ListDocumentClassificationJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDocumentClassificationJobsRequest, ListDocumentClassificationJobsResponse> {
         return .init(
             input: input,
@@ -3259,7 +3259,7 @@ extension Comprehend {
     public func listDocumentClassificationJobsPaginator(
         filter: DocumentClassificationJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDocumentClassificationJobsRequest, ListDocumentClassificationJobsResponse> {
         let input = ListDocumentClassificationJobsRequest(
             filter: filter, 
@@ -3276,7 +3276,7 @@ extension Comprehend {
     @inlinable
     public func listDocumentClassifierSummariesPaginator(
         _ input: ListDocumentClassifierSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDocumentClassifierSummariesRequest, ListDocumentClassifierSummariesResponse> {
         return .init(
             input: input,
@@ -3294,7 +3294,7 @@ extension Comprehend {
     @inlinable
     public func listDocumentClassifierSummariesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDocumentClassifierSummariesRequest, ListDocumentClassifierSummariesResponse> {
         let input = ListDocumentClassifierSummariesRequest(
             maxResults: maxResults
@@ -3310,7 +3310,7 @@ extension Comprehend {
     @inlinable
     public func listDocumentClassifiersPaginator(
         _ input: ListDocumentClassifiersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDocumentClassifiersRequest, ListDocumentClassifiersResponse> {
         return .init(
             input: input,
@@ -3330,7 +3330,7 @@ extension Comprehend {
     public func listDocumentClassifiersPaginator(
         filter: DocumentClassifierFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDocumentClassifiersRequest, ListDocumentClassifiersResponse> {
         let input = ListDocumentClassifiersRequest(
             filter: filter, 
@@ -3347,7 +3347,7 @@ extension Comprehend {
     @inlinable
     public func listDominantLanguageDetectionJobsPaginator(
         _ input: ListDominantLanguageDetectionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDominantLanguageDetectionJobsRequest, ListDominantLanguageDetectionJobsResponse> {
         return .init(
             input: input,
@@ -3367,7 +3367,7 @@ extension Comprehend {
     public func listDominantLanguageDetectionJobsPaginator(
         filter: DominantLanguageDetectionJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDominantLanguageDetectionJobsRequest, ListDominantLanguageDetectionJobsResponse> {
         let input = ListDominantLanguageDetectionJobsRequest(
             filter: filter, 
@@ -3384,7 +3384,7 @@ extension Comprehend {
     @inlinable
     public func listEndpointsPaginator(
         _ input: ListEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEndpointsRequest, ListEndpointsResponse> {
         return .init(
             input: input,
@@ -3404,7 +3404,7 @@ extension Comprehend {
     public func listEndpointsPaginator(
         filter: EndpointFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEndpointsRequest, ListEndpointsResponse> {
         let input = ListEndpointsRequest(
             filter: filter, 
@@ -3421,7 +3421,7 @@ extension Comprehend {
     @inlinable
     public func listEntitiesDetectionJobsPaginator(
         _ input: ListEntitiesDetectionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntitiesDetectionJobsRequest, ListEntitiesDetectionJobsResponse> {
         return .init(
             input: input,
@@ -3441,7 +3441,7 @@ extension Comprehend {
     public func listEntitiesDetectionJobsPaginator(
         filter: EntitiesDetectionJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntitiesDetectionJobsRequest, ListEntitiesDetectionJobsResponse> {
         let input = ListEntitiesDetectionJobsRequest(
             filter: filter, 
@@ -3458,7 +3458,7 @@ extension Comprehend {
     @inlinable
     public func listEntityRecognizerSummariesPaginator(
         _ input: ListEntityRecognizerSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntityRecognizerSummariesRequest, ListEntityRecognizerSummariesResponse> {
         return .init(
             input: input,
@@ -3476,7 +3476,7 @@ extension Comprehend {
     @inlinable
     public func listEntityRecognizerSummariesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntityRecognizerSummariesRequest, ListEntityRecognizerSummariesResponse> {
         let input = ListEntityRecognizerSummariesRequest(
             maxResults: maxResults
@@ -3492,7 +3492,7 @@ extension Comprehend {
     @inlinable
     public func listEntityRecognizersPaginator(
         _ input: ListEntityRecognizersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntityRecognizersRequest, ListEntityRecognizersResponse> {
         return .init(
             input: input,
@@ -3512,7 +3512,7 @@ extension Comprehend {
     public func listEntityRecognizersPaginator(
         filter: EntityRecognizerFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntityRecognizersRequest, ListEntityRecognizersResponse> {
         let input = ListEntityRecognizersRequest(
             filter: filter, 
@@ -3529,7 +3529,7 @@ extension Comprehend {
     @inlinable
     public func listEventsDetectionJobsPaginator(
         _ input: ListEventsDetectionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventsDetectionJobsRequest, ListEventsDetectionJobsResponse> {
         return .init(
             input: input,
@@ -3549,7 +3549,7 @@ extension Comprehend {
     public func listEventsDetectionJobsPaginator(
         filter: EventsDetectionJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventsDetectionJobsRequest, ListEventsDetectionJobsResponse> {
         let input = ListEventsDetectionJobsRequest(
             filter: filter, 
@@ -3566,7 +3566,7 @@ extension Comprehend {
     @inlinable
     public func listFlywheelIterationHistoryPaginator(
         _ input: ListFlywheelIterationHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlywheelIterationHistoryRequest, ListFlywheelIterationHistoryResponse> {
         return .init(
             input: input,
@@ -3588,7 +3588,7 @@ extension Comprehend {
         filter: FlywheelIterationFilter? = nil,
         flywheelArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlywheelIterationHistoryRequest, ListFlywheelIterationHistoryResponse> {
         let input = ListFlywheelIterationHistoryRequest(
             filter: filter, 
@@ -3606,7 +3606,7 @@ extension Comprehend {
     @inlinable
     public func listFlywheelsPaginator(
         _ input: ListFlywheelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFlywheelsRequest, ListFlywheelsResponse> {
         return .init(
             input: input,
@@ -3626,7 +3626,7 @@ extension Comprehend {
     public func listFlywheelsPaginator(
         filter: FlywheelFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFlywheelsRequest, ListFlywheelsResponse> {
         let input = ListFlywheelsRequest(
             filter: filter, 
@@ -3643,7 +3643,7 @@ extension Comprehend {
     @inlinable
     public func listKeyPhrasesDetectionJobsPaginator(
         _ input: ListKeyPhrasesDetectionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKeyPhrasesDetectionJobsRequest, ListKeyPhrasesDetectionJobsResponse> {
         return .init(
             input: input,
@@ -3663,7 +3663,7 @@ extension Comprehend {
     public func listKeyPhrasesDetectionJobsPaginator(
         filter: KeyPhrasesDetectionJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKeyPhrasesDetectionJobsRequest, ListKeyPhrasesDetectionJobsResponse> {
         let input = ListKeyPhrasesDetectionJobsRequest(
             filter: filter, 
@@ -3680,7 +3680,7 @@ extension Comprehend {
     @inlinable
     public func listPiiEntitiesDetectionJobsPaginator(
         _ input: ListPiiEntitiesDetectionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPiiEntitiesDetectionJobsRequest, ListPiiEntitiesDetectionJobsResponse> {
         return .init(
             input: input,
@@ -3700,7 +3700,7 @@ extension Comprehend {
     public func listPiiEntitiesDetectionJobsPaginator(
         filter: PiiEntitiesDetectionJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPiiEntitiesDetectionJobsRequest, ListPiiEntitiesDetectionJobsResponse> {
         let input = ListPiiEntitiesDetectionJobsRequest(
             filter: filter, 
@@ -3717,7 +3717,7 @@ extension Comprehend {
     @inlinable
     public func listSentimentDetectionJobsPaginator(
         _ input: ListSentimentDetectionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSentimentDetectionJobsRequest, ListSentimentDetectionJobsResponse> {
         return .init(
             input: input,
@@ -3737,7 +3737,7 @@ extension Comprehend {
     public func listSentimentDetectionJobsPaginator(
         filter: SentimentDetectionJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSentimentDetectionJobsRequest, ListSentimentDetectionJobsResponse> {
         let input = ListSentimentDetectionJobsRequest(
             filter: filter, 
@@ -3754,7 +3754,7 @@ extension Comprehend {
     @inlinable
     public func listTargetedSentimentDetectionJobsPaginator(
         _ input: ListTargetedSentimentDetectionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetedSentimentDetectionJobsRequest, ListTargetedSentimentDetectionJobsResponse> {
         return .init(
             input: input,
@@ -3774,7 +3774,7 @@ extension Comprehend {
     public func listTargetedSentimentDetectionJobsPaginator(
         filter: TargetedSentimentDetectionJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetedSentimentDetectionJobsRequest, ListTargetedSentimentDetectionJobsResponse> {
         let input = ListTargetedSentimentDetectionJobsRequest(
             filter: filter, 
@@ -3791,7 +3791,7 @@ extension Comprehend {
     @inlinable
     public func listTopicsDetectionJobsPaginator(
         _ input: ListTopicsDetectionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTopicsDetectionJobsRequest, ListTopicsDetectionJobsResponse> {
         return .init(
             input: input,
@@ -3811,7 +3811,7 @@ extension Comprehend {
     public func listTopicsDetectionJobsPaginator(
         filter: TopicsDetectionJobFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTopicsDetectionJobsRequest, ListTopicsDetectionJobsResponse> {
         let input = ListTopicsDetectionJobsRequest(
             filter: filter, 

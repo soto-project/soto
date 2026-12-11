@@ -119,7 +119,7 @@ public struct PersonalizeRuntime: AWSService {
     /// Returns a list of recommended actions in sorted in descending order by prediction score.  Use the GetActionRecommendations API if you have a custom campaign that deploys a solution version trained with a PERSONALIZED_ACTIONS recipe.  For more information about PERSONALIZED_ACTIONS recipes, see PERSONALIZED_ACTIONS recipes. For more information about getting action recommendations, see Getting action recommendations.
     @Sendable
     @inlinable
-    public func getActionRecommendations(_ input: GetActionRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetActionRecommendationsResponse {
+    public func getActionRecommendations(_ input: GetActionRecommendationsRequest, logger: Logger = .current) async throws -> GetActionRecommendationsResponse {
         try await self.client.execute(
             operation: "GetActionRecommendations", 
             path: "/action-recommendations", 
@@ -145,7 +145,7 @@ public struct PersonalizeRuntime: AWSService {
         filterValues: [String: String]? = nil,
         numResults: Int? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetActionRecommendationsResponse {
         let input = GetActionRecommendationsRequest(
             campaignArn: campaignArn, 
@@ -160,7 +160,7 @@ public struct PersonalizeRuntime: AWSService {
     /// Re-ranks a list of recommended items for the given user. The first item in the list is deemed the most likely item to be of interest to the user.  The solution backing the campaign must have been created using a recipe of type PERSONALIZED_RANKING.
     @Sendable
     @inlinable
-    public func getPersonalizedRanking(_ input: GetPersonalizedRankingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPersonalizedRankingResponse {
+    public func getPersonalizedRanking(_ input: GetPersonalizedRankingRequest, logger: Logger = .current) async throws -> GetPersonalizedRankingResponse {
         try await self.client.execute(
             operation: "GetPersonalizedRanking", 
             path: "/personalize-ranking", 
@@ -190,7 +190,7 @@ public struct PersonalizeRuntime: AWSService {
         inputList: [String],
         metadataColumns: [String: [String]]? = nil,
         userId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPersonalizedRankingResponse {
         let input = GetPersonalizedRankingRequest(
             campaignArn: campaignArn, 
@@ -207,7 +207,7 @@ public struct PersonalizeRuntime: AWSService {
     /// Returns a list of recommended items. For campaigns, the campaign's Amazon Resource Name (ARN) is required and the required user and item input depends on the recipe type used to create the solution backing the campaign as follows:   USER_PERSONALIZATION - userId required, itemId not used   RELATED_ITEMS - itemId required, userId not used    Campaigns that are backed by a solution created using a recipe of type PERSONALIZED_RANKING use the  API.   For recommenders, the recommender's ARN is required and the required item and user input depends on the use case (domain-based recipe) backing the recommender. For information on use case requirements see Choosing recommender use cases.
     @Sendable
     @inlinable
-    public func getRecommendations(_ input: GetRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationsResponse {
+    public func getRecommendations(_ input: GetRecommendationsRequest, logger: Logger = .current) async throws -> GetRecommendationsResponse {
         try await self.client.execute(
             operation: "GetRecommendations", 
             path: "/recommendations", 
@@ -243,7 +243,7 @@ public struct PersonalizeRuntime: AWSService {
         promotions: [Promotion]? = nil,
         recommenderArn: String? = nil,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecommendationsResponse {
         let input = GetRecommendationsRequest(
             campaignArn: campaignArn, 

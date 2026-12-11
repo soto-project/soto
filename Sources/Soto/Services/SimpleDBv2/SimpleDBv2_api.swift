@@ -127,7 +127,7 @@ public struct SimpleDBv2: AWSService {
     /// Returns information for an existing domain export.
     @Sendable
     @inlinable
-    public func getExport(_ input: GetExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportResponse {
+    public func getExport(_ input: GetExportRequest, logger: Logger = .current) async throws -> GetExportResponse {
         try await self.client.execute(
             operation: "GetExport", 
             path: "/v2/GetExport", 
@@ -145,7 +145,7 @@ public struct SimpleDBv2: AWSService {
     @inlinable
     public func getExport(
         exportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExportResponse {
         let input = GetExportRequest(
             exportArn: exportArn
@@ -156,7 +156,7 @@ public struct SimpleDBv2: AWSService {
     /// Lists all exports that were created. The results are paginated and can be filtered by domain name.
     @Sendable
     @inlinable
-    public func listExports(_ input: ListExportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportsResponse {
+    public func listExports(_ input: ListExportsRequest, logger: Logger = .current) async throws -> ListExportsResponse {
         try await self.client.execute(
             operation: "ListExports", 
             path: "/v2/ListExports", 
@@ -178,7 +178,7 @@ public struct SimpleDBv2: AWSService {
         domainName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExportsResponse {
         let input = ListExportsRequest(
             domainName: domainName, 
@@ -191,7 +191,7 @@ public struct SimpleDBv2: AWSService {
     /// Initiates the export of a SimpleDB domain to an S3 bucket.
     @Sendable
     @inlinable
-    public func startDomainExport(_ input: StartDomainExportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDomainExportResponse {
+    public func startDomainExport(_ input: StartDomainExportRequest, logger: Logger = .current) async throws -> StartDomainExportResponse {
         try await self.client.execute(
             operation: "StartDomainExport", 
             path: "/v2/StartDomainExport", 
@@ -221,7 +221,7 @@ public struct SimpleDBv2: AWSService {
         s3KeyPrefix: String? = nil,
         s3SseAlgorithm: S3SseAlgorithm? = nil,
         s3SseKmsKeyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDomainExportResponse {
         let input = StartDomainExportRequest(
             clientToken: clientToken, 
@@ -257,7 +257,7 @@ extension SimpleDBv2 {
     @inlinable
     public func listExportsPaginator(
         _ input: ListExportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExportsRequest, ListExportsResponse> {
         return .init(
             input: input,
@@ -277,7 +277,7 @@ extension SimpleDBv2 {
     public func listExportsPaginator(
         domainName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExportsRequest, ListExportsResponse> {
         let input = ListExportsRequest(
             domainName: domainName, 
@@ -311,7 +311,7 @@ extension SimpleDBv2 {
     public func waitUntilExportSucceeded(
         _ input: GetExportRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetExportRequest, _>(
             acceptors: [
@@ -331,7 +331,7 @@ extension SimpleDBv2 {
     @inlinable
     public func waitUntilExportSucceeded(
         exportArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetExportRequest(
             exportArn: exportArn

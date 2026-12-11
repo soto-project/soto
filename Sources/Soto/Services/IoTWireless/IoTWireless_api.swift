@@ -132,7 +132,7 @@ public struct IoTWireless: AWSService {
     /// Associates a partner account with your AWS account.
     @Sendable
     @inlinable
-    public func associateAwsAccountWithPartnerAccount(_ input: AssociateAwsAccountWithPartnerAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAwsAccountWithPartnerAccountResponse {
+    public func associateAwsAccountWithPartnerAccount(_ input: AssociateAwsAccountWithPartnerAccountRequest, logger: Logger = .current) async throws -> AssociateAwsAccountWithPartnerAccountResponse {
         try await self.client.execute(
             operation: "AssociateAwsAccountWithPartnerAccount", 
             path: "/partner-accounts", 
@@ -154,7 +154,7 @@ public struct IoTWireless: AWSService {
         clientRequestToken: String? = AssociateAwsAccountWithPartnerAccountRequest.idempotencyToken(),
         sidewalk: SidewalkAccountInfo,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateAwsAccountWithPartnerAccountResponse {
         let input = AssociateAwsAccountWithPartnerAccountRequest(
             clientRequestToken: clientRequestToken, 
@@ -167,7 +167,7 @@ public struct IoTWireless: AWSService {
     /// Associate a multicast group with a FUOTA task.
     @Sendable
     @inlinable
-    public func associateMulticastGroupWithFuotaTask(_ input: AssociateMulticastGroupWithFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateMulticastGroupWithFuotaTaskResponse {
+    public func associateMulticastGroupWithFuotaTask(_ input: AssociateMulticastGroupWithFuotaTaskRequest, logger: Logger = .current) async throws -> AssociateMulticastGroupWithFuotaTaskResponse {
         try await self.client.execute(
             operation: "AssociateMulticastGroupWithFuotaTask", 
             path: "/fuota-tasks/{Id}/multicast-group", 
@@ -187,7 +187,7 @@ public struct IoTWireless: AWSService {
     public func associateMulticastGroupWithFuotaTask(
         id: String,
         multicastGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateMulticastGroupWithFuotaTaskResponse {
         let input = AssociateMulticastGroupWithFuotaTaskRequest(
             id: id, 
@@ -199,7 +199,7 @@ public struct IoTWireless: AWSService {
     /// Associate a wireless device with a FUOTA task.
     @Sendable
     @inlinable
-    public func associateWirelessDeviceWithFuotaTask(_ input: AssociateWirelessDeviceWithFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWirelessDeviceWithFuotaTaskResponse {
+    public func associateWirelessDeviceWithFuotaTask(_ input: AssociateWirelessDeviceWithFuotaTaskRequest, logger: Logger = .current) async throws -> AssociateWirelessDeviceWithFuotaTaskResponse {
         try await self.client.execute(
             operation: "AssociateWirelessDeviceWithFuotaTask", 
             path: "/fuota-tasks/{Id}/wireless-device", 
@@ -219,7 +219,7 @@ public struct IoTWireless: AWSService {
     public func associateWirelessDeviceWithFuotaTask(
         id: String,
         wirelessDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWirelessDeviceWithFuotaTaskResponse {
         let input = AssociateWirelessDeviceWithFuotaTaskRequest(
             id: id, 
@@ -231,7 +231,7 @@ public struct IoTWireless: AWSService {
     /// Associates a wireless device with a multicast group.
     @Sendable
     @inlinable
-    public func associateWirelessDeviceWithMulticastGroup(_ input: AssociateWirelessDeviceWithMulticastGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWirelessDeviceWithMulticastGroupResponse {
+    public func associateWirelessDeviceWithMulticastGroup(_ input: AssociateWirelessDeviceWithMulticastGroupRequest, logger: Logger = .current) async throws -> AssociateWirelessDeviceWithMulticastGroupResponse {
         try await self.client.execute(
             operation: "AssociateWirelessDeviceWithMulticastGroup", 
             path: "/multicast-groups/{Id}/wireless-device", 
@@ -251,7 +251,7 @@ public struct IoTWireless: AWSService {
     public func associateWirelessDeviceWithMulticastGroup(
         id: String,
         wirelessDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWirelessDeviceWithMulticastGroupResponse {
         let input = AssociateWirelessDeviceWithMulticastGroupRequest(
             id: id, 
@@ -263,7 +263,7 @@ public struct IoTWireless: AWSService {
     /// Associates a wireless device with a thing.
     @Sendable
     @inlinable
-    public func associateWirelessDeviceWithThing(_ input: AssociateWirelessDeviceWithThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWirelessDeviceWithThingResponse {
+    public func associateWirelessDeviceWithThing(_ input: AssociateWirelessDeviceWithThingRequest, logger: Logger = .current) async throws -> AssociateWirelessDeviceWithThingResponse {
         try await self.client.execute(
             operation: "AssociateWirelessDeviceWithThing", 
             path: "/wireless-devices/{Id}/thing", 
@@ -283,7 +283,7 @@ public struct IoTWireless: AWSService {
     public func associateWirelessDeviceWithThing(
         id: String,
         thingArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWirelessDeviceWithThingResponse {
         let input = AssociateWirelessDeviceWithThingRequest(
             id: id, 
@@ -295,7 +295,7 @@ public struct IoTWireless: AWSService {
     /// Associates a wireless gateway with a certificate.
     @Sendable
     @inlinable
-    public func associateWirelessGatewayWithCertificate(_ input: AssociateWirelessGatewayWithCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWirelessGatewayWithCertificateResponse {
+    public func associateWirelessGatewayWithCertificate(_ input: AssociateWirelessGatewayWithCertificateRequest, logger: Logger = .current) async throws -> AssociateWirelessGatewayWithCertificateResponse {
         try await self.client.execute(
             operation: "AssociateWirelessGatewayWithCertificate", 
             path: "/wireless-gateways/{Id}/certificate", 
@@ -315,7 +315,7 @@ public struct IoTWireless: AWSService {
     public func associateWirelessGatewayWithCertificate(
         id: String,
         iotCertificateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWirelessGatewayWithCertificateResponse {
         let input = AssociateWirelessGatewayWithCertificateRequest(
             id: id, 
@@ -327,7 +327,7 @@ public struct IoTWireless: AWSService {
     /// Associates a wireless gateway with a thing.
     @Sendable
     @inlinable
-    public func associateWirelessGatewayWithThing(_ input: AssociateWirelessGatewayWithThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWirelessGatewayWithThingResponse {
+    public func associateWirelessGatewayWithThing(_ input: AssociateWirelessGatewayWithThingRequest, logger: Logger = .current) async throws -> AssociateWirelessGatewayWithThingResponse {
         try await self.client.execute(
             operation: "AssociateWirelessGatewayWithThing", 
             path: "/wireless-gateways/{Id}/thing", 
@@ -347,7 +347,7 @@ public struct IoTWireless: AWSService {
     public func associateWirelessGatewayWithThing(
         id: String,
         thingArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWirelessGatewayWithThingResponse {
         let input = AssociateWirelessGatewayWithThingRequest(
             id: id, 
@@ -359,7 +359,7 @@ public struct IoTWireless: AWSService {
     /// Cancels an existing multicast group session.
     @Sendable
     @inlinable
-    public func cancelMulticastGroupSession(_ input: CancelMulticastGroupSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMulticastGroupSessionResponse {
+    public func cancelMulticastGroupSession(_ input: CancelMulticastGroupSessionRequest, logger: Logger = .current) async throws -> CancelMulticastGroupSessionResponse {
         try await self.client.execute(
             operation: "CancelMulticastGroupSession", 
             path: "/multicast-groups/{Id}/session", 
@@ -377,7 +377,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func cancelMulticastGroupSession(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMulticastGroupSessionResponse {
         let input = CancelMulticastGroupSessionRequest(
             id: id
@@ -388,7 +388,7 @@ public struct IoTWireless: AWSService {
     /// Creates a new destination that maps a device message to an AWS IoT rule.
     @Sendable
     @inlinable
-    public func createDestination(_ input: CreateDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDestinationResponse {
+    public func createDestination(_ input: CreateDestinationRequest, logger: Logger = .current) async throws -> CreateDestinationResponse {
         try await self.client.execute(
             operation: "CreateDestination", 
             path: "/destinations", 
@@ -418,7 +418,7 @@ public struct IoTWireless: AWSService {
         name: String,
         roleArn: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDestinationResponse {
         let input = CreateDestinationRequest(
             clientRequestToken: clientRequestToken, 
@@ -435,7 +435,7 @@ public struct IoTWireless: AWSService {
     /// Creates a new device profile.
     @Sendable
     @inlinable
-    public func createDeviceProfile(_ input: CreateDeviceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeviceProfileResponse {
+    public func createDeviceProfile(_ input: CreateDeviceProfileRequest, logger: Logger = .current) async throws -> CreateDeviceProfileResponse {
         try await self.client.execute(
             operation: "CreateDeviceProfile", 
             path: "/device-profiles", 
@@ -461,7 +461,7 @@ public struct IoTWireless: AWSService {
         name: String? = nil,
         sidewalk: SidewalkCreateDeviceProfile? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeviceProfileResponse {
         let input = CreateDeviceProfileRequest(
             clientRequestToken: clientRequestToken, 
@@ -476,7 +476,7 @@ public struct IoTWireless: AWSService {
     /// Creates a FUOTA task.
     @Sendable
     @inlinable
-    public func createFuotaTask(_ input: CreateFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFuotaTaskResponse {
+    public func createFuotaTask(_ input: CreateFuotaTaskRequest, logger: Logger = .current) async throws -> CreateFuotaTaskResponse {
         try await self.client.execute(
             operation: "CreateFuotaTask", 
             path: "/fuota-tasks", 
@@ -514,7 +514,7 @@ public struct IoTWireless: AWSService {
         name: String? = nil,
         redundancyPercent: Int? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFuotaTaskResponse {
         let input = CreateFuotaTaskRequest(
             clientRequestToken: clientRequestToken, 
@@ -535,7 +535,7 @@ public struct IoTWireless: AWSService {
     /// Creates a multicast group.
     @Sendable
     @inlinable
-    public func createMulticastGroup(_ input: CreateMulticastGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMulticastGroupResponse {
+    public func createMulticastGroup(_ input: CreateMulticastGroupRequest, logger: Logger = .current) async throws -> CreateMulticastGroupResponse {
         try await self.client.execute(
             operation: "CreateMulticastGroup", 
             path: "/multicast-groups", 
@@ -561,7 +561,7 @@ public struct IoTWireless: AWSService {
         loRaWAN: LoRaWANMulticast,
         name: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMulticastGroupResponse {
         let input = CreateMulticastGroupRequest(
             clientRequestToken: clientRequestToken, 
@@ -576,7 +576,7 @@ public struct IoTWireless: AWSService {
     /// Creates a new network analyzer configuration.
     @Sendable
     @inlinable
-    public func createNetworkAnalyzerConfiguration(_ input: CreateNetworkAnalyzerConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNetworkAnalyzerConfigurationResponse {
+    public func createNetworkAnalyzerConfiguration(_ input: CreateNetworkAnalyzerConfigurationRequest, logger: Logger = .current) async throws -> CreateNetworkAnalyzerConfigurationResponse {
         try await self.client.execute(
             operation: "CreateNetworkAnalyzerConfiguration", 
             path: "/network-analyzer-configurations", 
@@ -608,7 +608,7 @@ public struct IoTWireless: AWSService {
         traceContent: TraceContent? = nil,
         wirelessDevices: [String]? = nil,
         wirelessGateways: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNetworkAnalyzerConfigurationResponse {
         let input = CreateNetworkAnalyzerConfigurationRequest(
             clientRequestToken: clientRequestToken, 
@@ -626,7 +626,7 @@ public struct IoTWireless: AWSService {
     /// Creates a new service profile.
     @Sendable
     @inlinable
-    public func createServiceProfile(_ input: CreateServiceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceProfileResponse {
+    public func createServiceProfile(_ input: CreateServiceProfileRequest, logger: Logger = .current) async throws -> CreateServiceProfileResponse {
         try await self.client.execute(
             operation: "CreateServiceProfile", 
             path: "/service-profiles", 
@@ -650,7 +650,7 @@ public struct IoTWireless: AWSService {
         loRaWAN: LoRaWANServiceProfile? = nil,
         name: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceProfileResponse {
         let input = CreateServiceProfileRequest(
             clientRequestToken: clientRequestToken, 
@@ -664,7 +664,7 @@ public struct IoTWireless: AWSService {
     /// Provisions a wireless device.
     @Sendable
     @inlinable
-    public func createWirelessDevice(_ input: CreateWirelessDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWirelessDeviceResponse {
+    public func createWirelessDevice(_ input: CreateWirelessDeviceRequest, logger: Logger = .current) async throws -> CreateWirelessDeviceResponse {
         try await self.client.execute(
             operation: "CreateWirelessDevice", 
             path: "/wireless-devices", 
@@ -698,7 +698,7 @@ public struct IoTWireless: AWSService {
         sidewalk: SidewalkCreateWirelessDevice? = nil,
         tags: [Tag]? = nil,
         type: WirelessDeviceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWirelessDeviceResponse {
         let input = CreateWirelessDeviceRequest(
             clientRequestToken: clientRequestToken, 
@@ -717,7 +717,7 @@ public struct IoTWireless: AWSService {
     /// Provisions a wireless gateway.  When provisioning a wireless gateway, you might run into duplication errors for the following reasons.   If you specify a GatewayEui value that already exists.   If you used a ClientRequestToken with the same parameters within the last 10 minutes.   To avoid this error, make sure that you use unique identifiers and parameters for each request within the specified time period.
     @Sendable
     @inlinable
-    public func createWirelessGateway(_ input: CreateWirelessGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWirelessGatewayResponse {
+    public func createWirelessGateway(_ input: CreateWirelessGatewayRequest, logger: Logger = .current) async throws -> CreateWirelessGatewayResponse {
         try await self.client.execute(
             operation: "CreateWirelessGateway", 
             path: "/wireless-gateways", 
@@ -743,7 +743,7 @@ public struct IoTWireless: AWSService {
         loRaWAN: LoRaWANGateway,
         name: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWirelessGatewayResponse {
         let input = CreateWirelessGatewayRequest(
             clientRequestToken: clientRequestToken, 
@@ -758,7 +758,7 @@ public struct IoTWireless: AWSService {
     /// Creates a task for a wireless gateway.
     @Sendable
     @inlinable
-    public func createWirelessGatewayTask(_ input: CreateWirelessGatewayTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWirelessGatewayTaskResponse {
+    public func createWirelessGatewayTask(_ input: CreateWirelessGatewayTaskRequest, logger: Logger = .current) async throws -> CreateWirelessGatewayTaskResponse {
         try await self.client.execute(
             operation: "CreateWirelessGatewayTask", 
             path: "/wireless-gateways/{Id}/tasks", 
@@ -778,7 +778,7 @@ public struct IoTWireless: AWSService {
     public func createWirelessGatewayTask(
         id: String,
         wirelessGatewayTaskDefinitionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWirelessGatewayTaskResponse {
         let input = CreateWirelessGatewayTaskRequest(
             id: id, 
@@ -790,7 +790,7 @@ public struct IoTWireless: AWSService {
     /// Creates a gateway task definition.
     @Sendable
     @inlinable
-    public func createWirelessGatewayTaskDefinition(_ input: CreateWirelessGatewayTaskDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWirelessGatewayTaskDefinitionResponse {
+    public func createWirelessGatewayTaskDefinition(_ input: CreateWirelessGatewayTaskDefinitionRequest, logger: Logger = .current) async throws -> CreateWirelessGatewayTaskDefinitionResponse {
         try await self.client.execute(
             operation: "CreateWirelessGatewayTaskDefinition", 
             path: "/wireless-gateway-task-definitions", 
@@ -816,7 +816,7 @@ public struct IoTWireless: AWSService {
         name: String? = nil,
         tags: [Tag]? = nil,
         update: UpdateWirelessGatewayTaskCreate? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWirelessGatewayTaskDefinitionResponse {
         let input = CreateWirelessGatewayTaskDefinitionRequest(
             autoCreateTasks: autoCreateTasks, 
@@ -831,7 +831,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a destination.
     @Sendable
     @inlinable
-    public func deleteDestination(_ input: DeleteDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDestinationResponse {
+    public func deleteDestination(_ input: DeleteDestinationRequest, logger: Logger = .current) async throws -> DeleteDestinationResponse {
         try await self.client.execute(
             operation: "DeleteDestination", 
             path: "/destinations/{Name}", 
@@ -849,7 +849,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteDestination(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDestinationResponse {
         let input = DeleteDestinationRequest(
             name: name
@@ -860,7 +860,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a device profile.
     @Sendable
     @inlinable
-    public func deleteDeviceProfile(_ input: DeleteDeviceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDeviceProfileResponse {
+    public func deleteDeviceProfile(_ input: DeleteDeviceProfileRequest, logger: Logger = .current) async throws -> DeleteDeviceProfileResponse {
         try await self.client.execute(
             operation: "DeleteDeviceProfile", 
             path: "/device-profiles/{Id}", 
@@ -878,7 +878,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteDeviceProfile(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDeviceProfileResponse {
         let input = DeleteDeviceProfileRequest(
             id: id
@@ -889,7 +889,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a FUOTA task.
     @Sendable
     @inlinable
-    public func deleteFuotaTask(_ input: DeleteFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFuotaTaskResponse {
+    public func deleteFuotaTask(_ input: DeleteFuotaTaskRequest, logger: Logger = .current) async throws -> DeleteFuotaTaskResponse {
         try await self.client.execute(
             operation: "DeleteFuotaTask", 
             path: "/fuota-tasks/{Id}", 
@@ -907,7 +907,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteFuotaTask(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFuotaTaskResponse {
         let input = DeleteFuotaTaskRequest(
             id: id
@@ -918,7 +918,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a multicast group if it is not in use by a FUOTA task.
     @Sendable
     @inlinable
-    public func deleteMulticastGroup(_ input: DeleteMulticastGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMulticastGroupResponse {
+    public func deleteMulticastGroup(_ input: DeleteMulticastGroupRequest, logger: Logger = .current) async throws -> DeleteMulticastGroupResponse {
         try await self.client.execute(
             operation: "DeleteMulticastGroup", 
             path: "/multicast-groups/{Id}", 
@@ -936,7 +936,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteMulticastGroup(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMulticastGroupResponse {
         let input = DeleteMulticastGroupRequest(
             id: id
@@ -947,7 +947,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a network analyzer configuration.
     @Sendable
     @inlinable
-    public func deleteNetworkAnalyzerConfiguration(_ input: DeleteNetworkAnalyzerConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkAnalyzerConfigurationResponse {
+    public func deleteNetworkAnalyzerConfiguration(_ input: DeleteNetworkAnalyzerConfigurationRequest, logger: Logger = .current) async throws -> DeleteNetworkAnalyzerConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteNetworkAnalyzerConfiguration", 
             path: "/network-analyzer-configurations/{ConfigurationName}", 
@@ -965,7 +965,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteNetworkAnalyzerConfiguration(
         configurationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNetworkAnalyzerConfigurationResponse {
         let input = DeleteNetworkAnalyzerConfigurationRequest(
             configurationName: configurationName
@@ -976,7 +976,7 @@ public struct IoTWireless: AWSService {
     /// Remove queued messages from the downlink queue.
     @Sendable
     @inlinable
-    public func deleteQueuedMessages(_ input: DeleteQueuedMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueuedMessagesResponse {
+    public func deleteQueuedMessages(_ input: DeleteQueuedMessagesRequest, logger: Logger = .current) async throws -> DeleteQueuedMessagesResponse {
         try await self.client.execute(
             operation: "DeleteQueuedMessages", 
             path: "/wireless-devices/{Id}/data", 
@@ -998,7 +998,7 @@ public struct IoTWireless: AWSService {
         id: String,
         messageId: String,
         wirelessDeviceType: WirelessDeviceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueuedMessagesResponse {
         let input = DeleteQueuedMessagesRequest(
             id: id, 
@@ -1011,7 +1011,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a service profile.
     @Sendable
     @inlinable
-    public func deleteServiceProfile(_ input: DeleteServiceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceProfileResponse {
+    public func deleteServiceProfile(_ input: DeleteServiceProfileRequest, logger: Logger = .current) async throws -> DeleteServiceProfileResponse {
         try await self.client.execute(
             operation: "DeleteServiceProfile", 
             path: "/service-profiles/{Id}", 
@@ -1029,7 +1029,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteServiceProfile(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceProfileResponse {
         let input = DeleteServiceProfileRequest(
             id: id
@@ -1040,7 +1040,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a wireless device.
     @Sendable
     @inlinable
-    public func deleteWirelessDevice(_ input: DeleteWirelessDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWirelessDeviceResponse {
+    public func deleteWirelessDevice(_ input: DeleteWirelessDeviceRequest, logger: Logger = .current) async throws -> DeleteWirelessDeviceResponse {
         try await self.client.execute(
             operation: "DeleteWirelessDevice", 
             path: "/wireless-devices/{Id}", 
@@ -1058,7 +1058,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteWirelessDevice(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWirelessDeviceResponse {
         let input = DeleteWirelessDeviceRequest(
             id: id
@@ -1069,7 +1069,7 @@ public struct IoTWireless: AWSService {
     /// Delete an import task.
     @Sendable
     @inlinable
-    public func deleteWirelessDeviceImportTask(_ input: DeleteWirelessDeviceImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWirelessDeviceImportTaskResponse {
+    public func deleteWirelessDeviceImportTask(_ input: DeleteWirelessDeviceImportTaskRequest, logger: Logger = .current) async throws -> DeleteWirelessDeviceImportTaskResponse {
         try await self.client.execute(
             operation: "DeleteWirelessDeviceImportTask", 
             path: "/wireless_device_import_task/{Id}", 
@@ -1087,7 +1087,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteWirelessDeviceImportTask(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWirelessDeviceImportTaskResponse {
         let input = DeleteWirelessDeviceImportTaskRequest(
             id: id
@@ -1098,7 +1098,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a wireless gateway.  When deleting a wireless gateway, you might run into duplication errors for the following reasons.   If you specify a GatewayEui value that already exists.   If you used a ClientRequestToken with the same parameters within the last 10 minutes.   To avoid this error, make sure that you use unique identifiers and parameters for each request within the specified time period.
     @Sendable
     @inlinable
-    public func deleteWirelessGateway(_ input: DeleteWirelessGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWirelessGatewayResponse {
+    public func deleteWirelessGateway(_ input: DeleteWirelessGatewayRequest, logger: Logger = .current) async throws -> DeleteWirelessGatewayResponse {
         try await self.client.execute(
             operation: "DeleteWirelessGateway", 
             path: "/wireless-gateways/{Id}", 
@@ -1116,7 +1116,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteWirelessGateway(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWirelessGatewayResponse {
         let input = DeleteWirelessGatewayRequest(
             id: id
@@ -1127,7 +1127,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a wireless gateway task.
     @Sendable
     @inlinable
-    public func deleteWirelessGatewayTask(_ input: DeleteWirelessGatewayTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWirelessGatewayTaskResponse {
+    public func deleteWirelessGatewayTask(_ input: DeleteWirelessGatewayTaskRequest, logger: Logger = .current) async throws -> DeleteWirelessGatewayTaskResponse {
         try await self.client.execute(
             operation: "DeleteWirelessGatewayTask", 
             path: "/wireless-gateways/{Id}/tasks", 
@@ -1145,7 +1145,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteWirelessGatewayTask(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWirelessGatewayTaskResponse {
         let input = DeleteWirelessGatewayTaskRequest(
             id: id
@@ -1156,7 +1156,7 @@ public struct IoTWireless: AWSService {
     /// Deletes a wireless gateway task definition. Deleting this task definition does not affect tasks that are currently in progress.
     @Sendable
     @inlinable
-    public func deleteWirelessGatewayTaskDefinition(_ input: DeleteWirelessGatewayTaskDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWirelessGatewayTaskDefinitionResponse {
+    public func deleteWirelessGatewayTaskDefinition(_ input: DeleteWirelessGatewayTaskDefinitionRequest, logger: Logger = .current) async throws -> DeleteWirelessGatewayTaskDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteWirelessGatewayTaskDefinition", 
             path: "/wireless-gateway-task-definitions/{Id}", 
@@ -1174,7 +1174,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func deleteWirelessGatewayTaskDefinition(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWirelessGatewayTaskDefinitionResponse {
         let input = DeleteWirelessGatewayTaskDefinitionRequest(
             id: id
@@ -1185,7 +1185,7 @@ public struct IoTWireless: AWSService {
     /// Deregister a wireless device from AWS IoT Wireless.
     @Sendable
     @inlinable
-    public func deregisterWirelessDevice(_ input: DeregisterWirelessDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterWirelessDeviceResponse {
+    public func deregisterWirelessDevice(_ input: DeregisterWirelessDeviceRequest, logger: Logger = .current) async throws -> DeregisterWirelessDeviceResponse {
         try await self.client.execute(
             operation: "DeregisterWirelessDevice", 
             path: "/wireless-devices/{Identifier}/deregister", 
@@ -1205,7 +1205,7 @@ public struct IoTWireless: AWSService {
     public func deregisterWirelessDevice(
         identifier: String,
         wirelessDeviceType: WirelessDeviceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterWirelessDeviceResponse {
         let input = DeregisterWirelessDeviceRequest(
             identifier: identifier, 
@@ -1217,7 +1217,7 @@ public struct IoTWireless: AWSService {
     /// Disassociates your AWS account from a partner account. If PartnerAccountId and PartnerType are null, disassociates your AWS account from all partner accounts.
     @Sendable
     @inlinable
-    public func disassociateAwsAccountFromPartnerAccount(_ input: DisassociateAwsAccountFromPartnerAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAwsAccountFromPartnerAccountResponse {
+    public func disassociateAwsAccountFromPartnerAccount(_ input: DisassociateAwsAccountFromPartnerAccountRequest, logger: Logger = .current) async throws -> DisassociateAwsAccountFromPartnerAccountResponse {
         try await self.client.execute(
             operation: "DisassociateAwsAccountFromPartnerAccount", 
             path: "/partner-accounts/{PartnerAccountId}", 
@@ -1237,7 +1237,7 @@ public struct IoTWireless: AWSService {
     public func disassociateAwsAccountFromPartnerAccount(
         partnerAccountId: String,
         partnerType: PartnerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateAwsAccountFromPartnerAccountResponse {
         let input = DisassociateAwsAccountFromPartnerAccountRequest(
             partnerAccountId: partnerAccountId, 
@@ -1249,7 +1249,7 @@ public struct IoTWireless: AWSService {
     /// Disassociates a multicast group from a FUOTA task.
     @Sendable
     @inlinable
-    public func disassociateMulticastGroupFromFuotaTask(_ input: DisassociateMulticastGroupFromFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateMulticastGroupFromFuotaTaskResponse {
+    public func disassociateMulticastGroupFromFuotaTask(_ input: DisassociateMulticastGroupFromFuotaTaskRequest, logger: Logger = .current) async throws -> DisassociateMulticastGroupFromFuotaTaskResponse {
         try await self.client.execute(
             operation: "DisassociateMulticastGroupFromFuotaTask", 
             path: "/fuota-tasks/{Id}/multicast-groups/{MulticastGroupId}", 
@@ -1269,7 +1269,7 @@ public struct IoTWireless: AWSService {
     public func disassociateMulticastGroupFromFuotaTask(
         id: String,
         multicastGroupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateMulticastGroupFromFuotaTaskResponse {
         let input = DisassociateMulticastGroupFromFuotaTaskRequest(
             id: id, 
@@ -1281,7 +1281,7 @@ public struct IoTWireless: AWSService {
     /// Disassociates a wireless device from a FUOTA task.
     @Sendable
     @inlinable
-    public func disassociateWirelessDeviceFromFuotaTask(_ input: DisassociateWirelessDeviceFromFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWirelessDeviceFromFuotaTaskResponse {
+    public func disassociateWirelessDeviceFromFuotaTask(_ input: DisassociateWirelessDeviceFromFuotaTaskRequest, logger: Logger = .current) async throws -> DisassociateWirelessDeviceFromFuotaTaskResponse {
         try await self.client.execute(
             operation: "DisassociateWirelessDeviceFromFuotaTask", 
             path: "/fuota-tasks/{Id}/wireless-devices/{WirelessDeviceId}", 
@@ -1301,7 +1301,7 @@ public struct IoTWireless: AWSService {
     public func disassociateWirelessDeviceFromFuotaTask(
         id: String,
         wirelessDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWirelessDeviceFromFuotaTaskResponse {
         let input = DisassociateWirelessDeviceFromFuotaTaskRequest(
             id: id, 
@@ -1313,7 +1313,7 @@ public struct IoTWireless: AWSService {
     /// Disassociates a wireless device from a multicast group.
     @Sendable
     @inlinable
-    public func disassociateWirelessDeviceFromMulticastGroup(_ input: DisassociateWirelessDeviceFromMulticastGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWirelessDeviceFromMulticastGroupResponse {
+    public func disassociateWirelessDeviceFromMulticastGroup(_ input: DisassociateWirelessDeviceFromMulticastGroupRequest, logger: Logger = .current) async throws -> DisassociateWirelessDeviceFromMulticastGroupResponse {
         try await self.client.execute(
             operation: "DisassociateWirelessDeviceFromMulticastGroup", 
             path: "/multicast-groups/{Id}/wireless-devices/{WirelessDeviceId}", 
@@ -1333,7 +1333,7 @@ public struct IoTWireless: AWSService {
     public func disassociateWirelessDeviceFromMulticastGroup(
         id: String,
         wirelessDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWirelessDeviceFromMulticastGroupResponse {
         let input = DisassociateWirelessDeviceFromMulticastGroupRequest(
             id: id, 
@@ -1345,7 +1345,7 @@ public struct IoTWireless: AWSService {
     /// Disassociates a wireless device from its currently associated thing.
     @Sendable
     @inlinable
-    public func disassociateWirelessDeviceFromThing(_ input: DisassociateWirelessDeviceFromThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWirelessDeviceFromThingResponse {
+    public func disassociateWirelessDeviceFromThing(_ input: DisassociateWirelessDeviceFromThingRequest, logger: Logger = .current) async throws -> DisassociateWirelessDeviceFromThingResponse {
         try await self.client.execute(
             operation: "DisassociateWirelessDeviceFromThing", 
             path: "/wireless-devices/{Id}/thing", 
@@ -1363,7 +1363,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func disassociateWirelessDeviceFromThing(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWirelessDeviceFromThingResponse {
         let input = DisassociateWirelessDeviceFromThingRequest(
             id: id
@@ -1374,7 +1374,7 @@ public struct IoTWireless: AWSService {
     /// Disassociates a wireless gateway from its currently associated certificate.
     @Sendable
     @inlinable
-    public func disassociateWirelessGatewayFromCertificate(_ input: DisassociateWirelessGatewayFromCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWirelessGatewayFromCertificateResponse {
+    public func disassociateWirelessGatewayFromCertificate(_ input: DisassociateWirelessGatewayFromCertificateRequest, logger: Logger = .current) async throws -> DisassociateWirelessGatewayFromCertificateResponse {
         try await self.client.execute(
             operation: "DisassociateWirelessGatewayFromCertificate", 
             path: "/wireless-gateways/{Id}/certificate", 
@@ -1392,7 +1392,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func disassociateWirelessGatewayFromCertificate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWirelessGatewayFromCertificateResponse {
         let input = DisassociateWirelessGatewayFromCertificateRequest(
             id: id
@@ -1403,7 +1403,7 @@ public struct IoTWireless: AWSService {
     /// Disassociates a wireless gateway from its currently associated thing.
     @Sendable
     @inlinable
-    public func disassociateWirelessGatewayFromThing(_ input: DisassociateWirelessGatewayFromThingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWirelessGatewayFromThingResponse {
+    public func disassociateWirelessGatewayFromThing(_ input: DisassociateWirelessGatewayFromThingRequest, logger: Logger = .current) async throws -> DisassociateWirelessGatewayFromThingResponse {
         try await self.client.execute(
             operation: "DisassociateWirelessGatewayFromThing", 
             path: "/wireless-gateways/{Id}/thing", 
@@ -1421,7 +1421,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func disassociateWirelessGatewayFromThing(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWirelessGatewayFromThingResponse {
         let input = DisassociateWirelessGatewayFromThingRequest(
             id: id
@@ -1432,7 +1432,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a destination.
     @Sendable
     @inlinable
-    public func getDestination(_ input: GetDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDestinationResponse {
+    public func getDestination(_ input: GetDestinationRequest, logger: Logger = .current) async throws -> GetDestinationResponse {
         try await self.client.execute(
             operation: "GetDestination", 
             path: "/destinations/{Name}", 
@@ -1450,7 +1450,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getDestination(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDestinationResponse {
         let input = GetDestinationRequest(
             name: name
@@ -1461,7 +1461,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a device profile.
     @Sendable
     @inlinable
-    public func getDeviceProfile(_ input: GetDeviceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeviceProfileResponse {
+    public func getDeviceProfile(_ input: GetDeviceProfileRequest, logger: Logger = .current) async throws -> GetDeviceProfileResponse {
         try await self.client.execute(
             operation: "GetDeviceProfile", 
             path: "/device-profiles/{Id}", 
@@ -1479,7 +1479,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getDeviceProfile(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeviceProfileResponse {
         let input = GetDeviceProfileRequest(
             id: id
@@ -1490,7 +1490,7 @@ public struct IoTWireless: AWSService {
     /// Get the event configuration based on resource types.
     @Sendable
     @inlinable
-    public func getEventConfigurationByResourceTypes(logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventConfigurationByResourceTypesResponse {
+    public func getEventConfigurationByResourceTypes(logger: Logger = .current) async throws -> GetEventConfigurationByResourceTypesResponse {
         try await self.client.execute(
             operation: "GetEventConfigurationByResourceTypes", 
             path: "/event-configurations-resource-types", 
@@ -1503,7 +1503,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a FUOTA task.
     @Sendable
     @inlinable
-    public func getFuotaTask(_ input: GetFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFuotaTaskResponse {
+    public func getFuotaTask(_ input: GetFuotaTaskRequest, logger: Logger = .current) async throws -> GetFuotaTaskResponse {
         try await self.client.execute(
             operation: "GetFuotaTask", 
             path: "/fuota-tasks/{Id}", 
@@ -1521,7 +1521,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getFuotaTask(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFuotaTaskResponse {
         let input = GetFuotaTaskRequest(
             id: id
@@ -1532,7 +1532,7 @@ public struct IoTWireless: AWSService {
     /// Returns current default log levels or log levels by resource types. Based on the resource type, log levels can be returned for wireless device, wireless gateway, or FUOTA task log options.
     @Sendable
     @inlinable
-    public func getLogLevelsByResourceTypes(logger: Logger = AWSClient.loggingDisabled) async throws -> GetLogLevelsByResourceTypesResponse {
+    public func getLogLevelsByResourceTypes(logger: Logger = .current) async throws -> GetLogLevelsByResourceTypesResponse {
         try await self.client.execute(
             operation: "GetLogLevelsByResourceTypes", 
             path: "/log-levels", 
@@ -1545,7 +1545,7 @@ public struct IoTWireless: AWSService {
     /// Get the metric configuration status for this AWS account.
     @Sendable
     @inlinable
-    public func getMetricConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetricConfigurationResponse {
+    public func getMetricConfiguration(logger: Logger = .current) async throws -> GetMetricConfigurationResponse {
         try await self.client.execute(
             operation: "GetMetricConfiguration", 
             path: "/metric-configuration", 
@@ -1558,7 +1558,7 @@ public struct IoTWireless: AWSService {
     /// Get the summary metrics for this AWS account.
     @Sendable
     @inlinable
-    public func getMetrics(_ input: GetMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMetricsResponse {
+    public func getMetrics(_ input: GetMetricsRequest, logger: Logger = .current) async throws -> GetMetricsResponse {
         try await self.client.execute(
             operation: "GetMetrics", 
             path: "/metrics", 
@@ -1576,7 +1576,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getMetrics(
         summaryMetricQueries: [SummaryMetricQuery]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMetricsResponse {
         let input = GetMetricsRequest(
             summaryMetricQueries: summaryMetricQueries
@@ -1587,7 +1587,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a multicast group.
     @Sendable
     @inlinable
-    public func getMulticastGroup(_ input: GetMulticastGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMulticastGroupResponse {
+    public func getMulticastGroup(_ input: GetMulticastGroupRequest, logger: Logger = .current) async throws -> GetMulticastGroupResponse {
         try await self.client.execute(
             operation: "GetMulticastGroup", 
             path: "/multicast-groups/{Id}", 
@@ -1605,7 +1605,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getMulticastGroup(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMulticastGroupResponse {
         let input = GetMulticastGroupRequest(
             id: id
@@ -1616,7 +1616,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a multicast group session.
     @Sendable
     @inlinable
-    public func getMulticastGroupSession(_ input: GetMulticastGroupSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMulticastGroupSessionResponse {
+    public func getMulticastGroupSession(_ input: GetMulticastGroupSessionRequest, logger: Logger = .current) async throws -> GetMulticastGroupSessionResponse {
         try await self.client.execute(
             operation: "GetMulticastGroupSession", 
             path: "/multicast-groups/{Id}/session", 
@@ -1634,7 +1634,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getMulticastGroupSession(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMulticastGroupSessionResponse {
         let input = GetMulticastGroupSessionRequest(
             id: id
@@ -1645,7 +1645,7 @@ public struct IoTWireless: AWSService {
     /// Get network analyzer configuration.
     @Sendable
     @inlinable
-    public func getNetworkAnalyzerConfiguration(_ input: GetNetworkAnalyzerConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkAnalyzerConfigurationResponse {
+    public func getNetworkAnalyzerConfiguration(_ input: GetNetworkAnalyzerConfigurationRequest, logger: Logger = .current) async throws -> GetNetworkAnalyzerConfigurationResponse {
         try await self.client.execute(
             operation: "GetNetworkAnalyzerConfiguration", 
             path: "/network-analyzer-configurations/{ConfigurationName}", 
@@ -1663,7 +1663,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getNetworkAnalyzerConfiguration(
         configurationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkAnalyzerConfigurationResponse {
         let input = GetNetworkAnalyzerConfigurationRequest(
             configurationName: configurationName
@@ -1674,7 +1674,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a partner account. If PartnerAccountId and PartnerType are null, returns all partner accounts.
     @Sendable
     @inlinable
-    public func getPartnerAccount(_ input: GetPartnerAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPartnerAccountResponse {
+    public func getPartnerAccount(_ input: GetPartnerAccountRequest, logger: Logger = .current) async throws -> GetPartnerAccountResponse {
         try await self.client.execute(
             operation: "GetPartnerAccount", 
             path: "/partner-accounts/{PartnerAccountId}", 
@@ -1694,7 +1694,7 @@ public struct IoTWireless: AWSService {
     public func getPartnerAccount(
         partnerAccountId: String,
         partnerType: PartnerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPartnerAccountResponse {
         let input = GetPartnerAccountRequest(
             partnerAccountId: partnerAccountId, 
@@ -1707,7 +1707,7 @@ public struct IoTWireless: AWSService {
     @available(*, deprecated, message: "This operation is no longer supported.")
     @Sendable
     @inlinable
-    public func getPosition(_ input: GetPositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPositionResponse {
+    public func getPosition(_ input: GetPositionRequest, logger: Logger = .current) async throws -> GetPositionResponse {
         try await self.client.execute(
             operation: "GetPosition", 
             path: "/positions/{ResourceIdentifier}", 
@@ -1728,7 +1728,7 @@ public struct IoTWireless: AWSService {
     public func getPosition(
         resourceIdentifier: String,
         resourceType: PositionResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPositionResponse {
         let input = GetPositionRequest(
             resourceIdentifier: resourceIdentifier, 
@@ -1741,7 +1741,7 @@ public struct IoTWireless: AWSService {
     @available(*, deprecated, message: "This operation is no longer supported.")
     @Sendable
     @inlinable
-    public func getPositionConfiguration(_ input: GetPositionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPositionConfigurationResponse {
+    public func getPositionConfiguration(_ input: GetPositionConfigurationRequest, logger: Logger = .current) async throws -> GetPositionConfigurationResponse {
         try await self.client.execute(
             operation: "GetPositionConfiguration", 
             path: "/position-configurations/{ResourceIdentifier}", 
@@ -1762,7 +1762,7 @@ public struct IoTWireless: AWSService {
     public func getPositionConfiguration(
         resourceIdentifier: String,
         resourceType: PositionResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPositionConfigurationResponse {
         let input = GetPositionConfigurationRequest(
             resourceIdentifier: resourceIdentifier, 
@@ -1774,7 +1774,7 @@ public struct IoTWireless: AWSService {
     /// Get estimated position information as a payload in GeoJSON format. The payload measurement data is resolved using solvers that are provided by third-party vendors.
     @Sendable
     @inlinable
-    public func getPositionEstimate(_ input: GetPositionEstimateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPositionEstimateResponse {
+    public func getPositionEstimate(_ input: GetPositionEstimateRequest, logger: Logger = .current) async throws -> GetPositionEstimateResponse {
         try await self.client.execute(
             operation: "GetPositionEstimate", 
             path: "/position-estimate", 
@@ -1804,7 +1804,7 @@ public struct IoTWireless: AWSService {
         ip: Ip? = nil,
         timestamp: Date? = nil,
         wiFiAccessPoints: [WiFiAccessPoint]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPositionEstimateResponse {
         let input = GetPositionEstimateRequest(
             advancedConfiguration: advancedConfiguration, 
@@ -1821,7 +1821,7 @@ public struct IoTWireless: AWSService {
     /// Get the event configuration for a particular resource identifier.
     @Sendable
     @inlinable
-    public func getResourceEventConfiguration(_ input: GetResourceEventConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceEventConfigurationResponse {
+    public func getResourceEventConfiguration(_ input: GetResourceEventConfigurationRequest, logger: Logger = .current) async throws -> GetResourceEventConfigurationResponse {
         try await self.client.execute(
             operation: "GetResourceEventConfiguration", 
             path: "/event-configurations/{Identifier}", 
@@ -1843,7 +1843,7 @@ public struct IoTWireless: AWSService {
         identifier: String,
         identifierType: IdentifierType,
         partnerType: EventNotificationPartnerType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceEventConfigurationResponse {
         let input = GetResourceEventConfigurationRequest(
             identifier: identifier, 
@@ -1856,7 +1856,7 @@ public struct IoTWireless: AWSService {
     /// Fetches the log-level override, if any, for a given resource ID and resource type..
     @Sendable
     @inlinable
-    public func getResourceLogLevel(_ input: GetResourceLogLevelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceLogLevelResponse {
+    public func getResourceLogLevel(_ input: GetResourceLogLevelRequest, logger: Logger = .current) async throws -> GetResourceLogLevelResponse {
         try await self.client.execute(
             operation: "GetResourceLogLevel", 
             path: "/log-levels/{ResourceIdentifier}", 
@@ -1876,7 +1876,7 @@ public struct IoTWireless: AWSService {
     public func getResourceLogLevel(
         resourceIdentifier: String,
         resourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceLogLevelResponse {
         let input = GetResourceLogLevelRequest(
             resourceIdentifier: resourceIdentifier, 
@@ -1888,7 +1888,7 @@ public struct IoTWireless: AWSService {
     /// Get the position information for a given wireless device or a wireless gateway resource. The position information uses the  World Geodetic System (WGS84).
     @Sendable
     @inlinable
-    public func getResourcePosition(_ input: GetResourcePositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePositionResponse {
+    public func getResourcePosition(_ input: GetResourcePositionRequest, logger: Logger = .current) async throws -> GetResourcePositionResponse {
         try await self.client.execute(
             operation: "GetResourcePosition", 
             path: "/resource-positions/{ResourceIdentifier}", 
@@ -1908,7 +1908,7 @@ public struct IoTWireless: AWSService {
     public func getResourcePosition(
         resourceIdentifier: String,
         resourceType: PositionResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePositionResponse {
         let input = GetResourcePositionRequest(
             resourceIdentifier: resourceIdentifier, 
@@ -1920,7 +1920,7 @@ public struct IoTWireless: AWSService {
     /// Gets the account-specific endpoint for Configuration and Update Server (CUPS) protocol or LoRaWAN Network Server (LNS) connections.
     @Sendable
     @inlinable
-    public func getServiceEndpoint(_ input: GetServiceEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceEndpointResponse {
+    public func getServiceEndpoint(_ input: GetServiceEndpointRequest, logger: Logger = .current) async throws -> GetServiceEndpointResponse {
         try await self.client.execute(
             operation: "GetServiceEndpoint", 
             path: "/service-endpoint", 
@@ -1938,7 +1938,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getServiceEndpoint(
         serviceType: WirelessGatewayServiceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceEndpointResponse {
         let input = GetServiceEndpointRequest(
             serviceType: serviceType
@@ -1949,7 +1949,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a service profile.
     @Sendable
     @inlinable
-    public func getServiceProfile(_ input: GetServiceProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceProfileResponse {
+    public func getServiceProfile(_ input: GetServiceProfileRequest, logger: Logger = .current) async throws -> GetServiceProfileResponse {
         try await self.client.execute(
             operation: "GetServiceProfile", 
             path: "/service-profiles/{Id}", 
@@ -1967,7 +1967,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getServiceProfile(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceProfileResponse {
         let input = GetServiceProfileRequest(
             id: id
@@ -1978,7 +1978,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a wireless device.
     @Sendable
     @inlinable
-    public func getWirelessDevice(_ input: GetWirelessDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWirelessDeviceResponse {
+    public func getWirelessDevice(_ input: GetWirelessDeviceRequest, logger: Logger = .current) async throws -> GetWirelessDeviceResponse {
         try await self.client.execute(
             operation: "GetWirelessDevice", 
             path: "/wireless-devices/{Identifier}", 
@@ -1998,7 +1998,7 @@ public struct IoTWireless: AWSService {
     public func getWirelessDevice(
         identifier: String,
         identifierType: WirelessDeviceIdType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWirelessDeviceResponse {
         let input = GetWirelessDeviceRequest(
             identifier: identifier, 
@@ -2010,7 +2010,7 @@ public struct IoTWireless: AWSService {
     /// Get information about an import task and count of device onboarding summary information for the import task.
     @Sendable
     @inlinable
-    public func getWirelessDeviceImportTask(_ input: GetWirelessDeviceImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWirelessDeviceImportTaskResponse {
+    public func getWirelessDeviceImportTask(_ input: GetWirelessDeviceImportTaskRequest, logger: Logger = .current) async throws -> GetWirelessDeviceImportTaskResponse {
         try await self.client.execute(
             operation: "GetWirelessDeviceImportTask", 
             path: "/wireless_device_import_task/{Id}", 
@@ -2028,7 +2028,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getWirelessDeviceImportTask(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWirelessDeviceImportTaskResponse {
         let input = GetWirelessDeviceImportTaskRequest(
             id: id
@@ -2039,7 +2039,7 @@ public struct IoTWireless: AWSService {
     /// Gets operating information about a wireless device.
     @Sendable
     @inlinable
-    public func getWirelessDeviceStatistics(_ input: GetWirelessDeviceStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWirelessDeviceStatisticsResponse {
+    public func getWirelessDeviceStatistics(_ input: GetWirelessDeviceStatisticsRequest, logger: Logger = .current) async throws -> GetWirelessDeviceStatisticsResponse {
         try await self.client.execute(
             operation: "GetWirelessDeviceStatistics", 
             path: "/wireless-devices/{WirelessDeviceId}/statistics", 
@@ -2057,7 +2057,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getWirelessDeviceStatistics(
         wirelessDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWirelessDeviceStatisticsResponse {
         let input = GetWirelessDeviceStatisticsRequest(
             wirelessDeviceId: wirelessDeviceId
@@ -2068,7 +2068,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a wireless gateway.
     @Sendable
     @inlinable
-    public func getWirelessGateway(_ input: GetWirelessGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWirelessGatewayResponse {
+    public func getWirelessGateway(_ input: GetWirelessGatewayRequest, logger: Logger = .current) async throws -> GetWirelessGatewayResponse {
         try await self.client.execute(
             operation: "GetWirelessGateway", 
             path: "/wireless-gateways/{Identifier}", 
@@ -2088,7 +2088,7 @@ public struct IoTWireless: AWSService {
     public func getWirelessGateway(
         identifier: String,
         identifierType: WirelessGatewayIdType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWirelessGatewayResponse {
         let input = GetWirelessGatewayRequest(
             identifier: identifier, 
@@ -2100,7 +2100,7 @@ public struct IoTWireless: AWSService {
     /// Gets the ID of the certificate that is currently associated with a wireless gateway.
     @Sendable
     @inlinable
-    public func getWirelessGatewayCertificate(_ input: GetWirelessGatewayCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWirelessGatewayCertificateResponse {
+    public func getWirelessGatewayCertificate(_ input: GetWirelessGatewayCertificateRequest, logger: Logger = .current) async throws -> GetWirelessGatewayCertificateResponse {
         try await self.client.execute(
             operation: "GetWirelessGatewayCertificate", 
             path: "/wireless-gateways/{Id}/certificate", 
@@ -2118,7 +2118,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getWirelessGatewayCertificate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWirelessGatewayCertificateResponse {
         let input = GetWirelessGatewayCertificateRequest(
             id: id
@@ -2129,7 +2129,7 @@ public struct IoTWireless: AWSService {
     /// Gets the firmware version and other information about a wireless gateway.
     @Sendable
     @inlinable
-    public func getWirelessGatewayFirmwareInformation(_ input: GetWirelessGatewayFirmwareInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWirelessGatewayFirmwareInformationResponse {
+    public func getWirelessGatewayFirmwareInformation(_ input: GetWirelessGatewayFirmwareInformationRequest, logger: Logger = .current) async throws -> GetWirelessGatewayFirmwareInformationResponse {
         try await self.client.execute(
             operation: "GetWirelessGatewayFirmwareInformation", 
             path: "/wireless-gateways/{Id}/firmware-information", 
@@ -2147,7 +2147,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getWirelessGatewayFirmwareInformation(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWirelessGatewayFirmwareInformationResponse {
         let input = GetWirelessGatewayFirmwareInformationRequest(
             id: id
@@ -2158,7 +2158,7 @@ public struct IoTWireless: AWSService {
     /// Gets operating information about a wireless gateway.
     @Sendable
     @inlinable
-    public func getWirelessGatewayStatistics(_ input: GetWirelessGatewayStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWirelessGatewayStatisticsResponse {
+    public func getWirelessGatewayStatistics(_ input: GetWirelessGatewayStatisticsRequest, logger: Logger = .current) async throws -> GetWirelessGatewayStatisticsResponse {
         try await self.client.execute(
             operation: "GetWirelessGatewayStatistics", 
             path: "/wireless-gateways/{WirelessGatewayId}/statistics", 
@@ -2176,7 +2176,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getWirelessGatewayStatistics(
         wirelessGatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWirelessGatewayStatisticsResponse {
         let input = GetWirelessGatewayStatisticsRequest(
             wirelessGatewayId: wirelessGatewayId
@@ -2187,7 +2187,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a wireless gateway task.
     @Sendable
     @inlinable
-    public func getWirelessGatewayTask(_ input: GetWirelessGatewayTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWirelessGatewayTaskResponse {
+    public func getWirelessGatewayTask(_ input: GetWirelessGatewayTaskRequest, logger: Logger = .current) async throws -> GetWirelessGatewayTaskResponse {
         try await self.client.execute(
             operation: "GetWirelessGatewayTask", 
             path: "/wireless-gateways/{Id}/tasks", 
@@ -2205,7 +2205,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getWirelessGatewayTask(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWirelessGatewayTaskResponse {
         let input = GetWirelessGatewayTaskRequest(
             id: id
@@ -2216,7 +2216,7 @@ public struct IoTWireless: AWSService {
     /// Gets information about a wireless gateway task definition.
     @Sendable
     @inlinable
-    public func getWirelessGatewayTaskDefinition(_ input: GetWirelessGatewayTaskDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWirelessGatewayTaskDefinitionResponse {
+    public func getWirelessGatewayTaskDefinition(_ input: GetWirelessGatewayTaskDefinitionRequest, logger: Logger = .current) async throws -> GetWirelessGatewayTaskDefinitionResponse {
         try await self.client.execute(
             operation: "GetWirelessGatewayTaskDefinition", 
             path: "/wireless-gateway-task-definitions/{Id}", 
@@ -2234,7 +2234,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func getWirelessGatewayTaskDefinition(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWirelessGatewayTaskDefinitionResponse {
         let input = GetWirelessGatewayTaskDefinitionRequest(
             id: id
@@ -2245,7 +2245,7 @@ public struct IoTWireless: AWSService {
     /// Lists the destinations registered to your AWS account.
     @Sendable
     @inlinable
-    public func listDestinations(_ input: ListDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDestinationsResponse {
+    public func listDestinations(_ input: ListDestinationsRequest, logger: Logger = .current) async throws -> ListDestinationsResponse {
         try await self.client.execute(
             operation: "ListDestinations", 
             path: "/destinations", 
@@ -2265,7 +2265,7 @@ public struct IoTWireless: AWSService {
     public func listDestinations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDestinationsResponse {
         let input = ListDestinationsRequest(
             maxResults: maxResults, 
@@ -2277,7 +2277,7 @@ public struct IoTWireless: AWSService {
     /// Lists the device profiles registered to your AWS account.
     @Sendable
     @inlinable
-    public func listDeviceProfiles(_ input: ListDeviceProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeviceProfilesResponse {
+    public func listDeviceProfiles(_ input: ListDeviceProfilesRequest, logger: Logger = .current) async throws -> ListDeviceProfilesResponse {
         try await self.client.execute(
             operation: "ListDeviceProfiles", 
             path: "/device-profiles", 
@@ -2299,7 +2299,7 @@ public struct IoTWireless: AWSService {
         deviceProfileType: DeviceProfileType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeviceProfilesResponse {
         let input = ListDeviceProfilesRequest(
             deviceProfileType: deviceProfileType, 
@@ -2312,7 +2312,7 @@ public struct IoTWireless: AWSService {
     /// List the Sidewalk devices in an import task and their onboarding status.
     @Sendable
     @inlinable
-    public func listDevicesForWirelessDeviceImportTask(_ input: ListDevicesForWirelessDeviceImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevicesForWirelessDeviceImportTaskResponse {
+    public func listDevicesForWirelessDeviceImportTask(_ input: ListDevicesForWirelessDeviceImportTaskRequest, logger: Logger = .current) async throws -> ListDevicesForWirelessDeviceImportTaskResponse {
         try await self.client.execute(
             operation: "ListDevicesForWirelessDeviceImportTask", 
             path: "/wireless_device_import_task", 
@@ -2336,7 +2336,7 @@ public struct IoTWireless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: OnboardStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevicesForWirelessDeviceImportTaskResponse {
         let input = ListDevicesForWirelessDeviceImportTaskRequest(
             id: id, 
@@ -2350,7 +2350,7 @@ public struct IoTWireless: AWSService {
     /// List event configurations where at least one event topic has been enabled.
     @Sendable
     @inlinable
-    public func listEventConfigurations(_ input: ListEventConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventConfigurationsResponse {
+    public func listEventConfigurations(_ input: ListEventConfigurationsRequest, logger: Logger = .current) async throws -> ListEventConfigurationsResponse {
         try await self.client.execute(
             operation: "ListEventConfigurations", 
             path: "/event-configurations", 
@@ -2372,7 +2372,7 @@ public struct IoTWireless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceType: EventNotificationResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventConfigurationsResponse {
         let input = ListEventConfigurationsRequest(
             maxResults: maxResults, 
@@ -2385,7 +2385,7 @@ public struct IoTWireless: AWSService {
     /// Lists the FUOTA tasks registered to your AWS account.
     @Sendable
     @inlinable
-    public func listFuotaTasks(_ input: ListFuotaTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFuotaTasksResponse {
+    public func listFuotaTasks(_ input: ListFuotaTasksRequest, logger: Logger = .current) async throws -> ListFuotaTasksResponse {
         try await self.client.execute(
             operation: "ListFuotaTasks", 
             path: "/fuota-tasks", 
@@ -2405,7 +2405,7 @@ public struct IoTWireless: AWSService {
     public func listFuotaTasks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFuotaTasksResponse {
         let input = ListFuotaTasksRequest(
             maxResults: maxResults, 
@@ -2417,7 +2417,7 @@ public struct IoTWireless: AWSService {
     /// Lists the multicast groups registered to your AWS account.
     @Sendable
     @inlinable
-    public func listMulticastGroups(_ input: ListMulticastGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMulticastGroupsResponse {
+    public func listMulticastGroups(_ input: ListMulticastGroupsRequest, logger: Logger = .current) async throws -> ListMulticastGroupsResponse {
         try await self.client.execute(
             operation: "ListMulticastGroups", 
             path: "/multicast-groups", 
@@ -2437,7 +2437,7 @@ public struct IoTWireless: AWSService {
     public func listMulticastGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMulticastGroupsResponse {
         let input = ListMulticastGroupsRequest(
             maxResults: maxResults, 
@@ -2449,7 +2449,7 @@ public struct IoTWireless: AWSService {
     /// List all multicast groups associated with a FUOTA task.
     @Sendable
     @inlinable
-    public func listMulticastGroupsByFuotaTask(_ input: ListMulticastGroupsByFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMulticastGroupsByFuotaTaskResponse {
+    public func listMulticastGroupsByFuotaTask(_ input: ListMulticastGroupsByFuotaTaskRequest, logger: Logger = .current) async throws -> ListMulticastGroupsByFuotaTaskResponse {
         try await self.client.execute(
             operation: "ListMulticastGroupsByFuotaTask", 
             path: "/fuota-tasks/{Id}/multicast-groups", 
@@ -2471,7 +2471,7 @@ public struct IoTWireless: AWSService {
         id: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMulticastGroupsByFuotaTaskResponse {
         let input = ListMulticastGroupsByFuotaTaskRequest(
             id: id, 
@@ -2484,7 +2484,7 @@ public struct IoTWireless: AWSService {
     /// Lists the network analyzer configurations.
     @Sendable
     @inlinable
-    public func listNetworkAnalyzerConfigurations(_ input: ListNetworkAnalyzerConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkAnalyzerConfigurationsResponse {
+    public func listNetworkAnalyzerConfigurations(_ input: ListNetworkAnalyzerConfigurationsRequest, logger: Logger = .current) async throws -> ListNetworkAnalyzerConfigurationsResponse {
         try await self.client.execute(
             operation: "ListNetworkAnalyzerConfigurations", 
             path: "/network-analyzer-configurations", 
@@ -2504,7 +2504,7 @@ public struct IoTWireless: AWSService {
     public func listNetworkAnalyzerConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkAnalyzerConfigurationsResponse {
         let input = ListNetworkAnalyzerConfigurationsRequest(
             maxResults: maxResults, 
@@ -2516,7 +2516,7 @@ public struct IoTWireless: AWSService {
     /// Lists the partner accounts associated with your AWS account.
     @Sendable
     @inlinable
-    public func listPartnerAccounts(_ input: ListPartnerAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPartnerAccountsResponse {
+    public func listPartnerAccounts(_ input: ListPartnerAccountsRequest, logger: Logger = .current) async throws -> ListPartnerAccountsResponse {
         try await self.client.execute(
             operation: "ListPartnerAccounts", 
             path: "/partner-accounts", 
@@ -2536,7 +2536,7 @@ public struct IoTWireless: AWSService {
     public func listPartnerAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPartnerAccountsResponse {
         let input = ListPartnerAccountsRequest(
             maxResults: maxResults, 
@@ -2549,7 +2549,7 @@ public struct IoTWireless: AWSService {
     @available(*, deprecated, message: "This operation is no longer supported.")
     @Sendable
     @inlinable
-    public func listPositionConfigurations(_ input: ListPositionConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPositionConfigurationsResponse {
+    public func listPositionConfigurations(_ input: ListPositionConfigurationsRequest, logger: Logger = .current) async throws -> ListPositionConfigurationsResponse {
         try await self.client.execute(
             operation: "ListPositionConfigurations", 
             path: "/position-configurations", 
@@ -2572,7 +2572,7 @@ public struct IoTWireless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceType: PositionResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPositionConfigurationsResponse {
         let input = ListPositionConfigurationsRequest(
             maxResults: maxResults, 
@@ -2585,7 +2585,7 @@ public struct IoTWireless: AWSService {
     /// List queued messages in the downlink queue.
     @Sendable
     @inlinable
-    public func listQueuedMessages(_ input: ListQueuedMessagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueuedMessagesResponse {
+    public func listQueuedMessages(_ input: ListQueuedMessagesRequest, logger: Logger = .current) async throws -> ListQueuedMessagesResponse {
         try await self.client.execute(
             operation: "ListQueuedMessages", 
             path: "/wireless-devices/{Id}/data", 
@@ -2609,7 +2609,7 @@ public struct IoTWireless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         wirelessDeviceType: WirelessDeviceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueuedMessagesResponse {
         let input = ListQueuedMessagesRequest(
             id: id, 
@@ -2623,7 +2623,7 @@ public struct IoTWireless: AWSService {
     /// Lists the service profiles registered to your AWS account.
     @Sendable
     @inlinable
-    public func listServiceProfiles(_ input: ListServiceProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceProfilesResponse {
+    public func listServiceProfiles(_ input: ListServiceProfilesRequest, logger: Logger = .current) async throws -> ListServiceProfilesResponse {
         try await self.client.execute(
             operation: "ListServiceProfiles", 
             path: "/service-profiles", 
@@ -2643,7 +2643,7 @@ public struct IoTWireless: AWSService {
     public func listServiceProfiles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceProfilesResponse {
         let input = ListServiceProfilesRequest(
             maxResults: maxResults, 
@@ -2655,7 +2655,7 @@ public struct IoTWireless: AWSService {
     /// Lists the tags (metadata) you have assigned to the resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -2673,7 +2673,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2684,7 +2684,7 @@ public struct IoTWireless: AWSService {
     /// List of import tasks and summary information of onboarding status of devices in each import task.
     @Sendable
     @inlinable
-    public func listWirelessDeviceImportTasks(_ input: ListWirelessDeviceImportTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWirelessDeviceImportTasksResponse {
+    public func listWirelessDeviceImportTasks(_ input: ListWirelessDeviceImportTasksRequest, logger: Logger = .current) async throws -> ListWirelessDeviceImportTasksResponse {
         try await self.client.execute(
             operation: "ListWirelessDeviceImportTasks", 
             path: "/wireless_device_import_tasks", 
@@ -2704,7 +2704,7 @@ public struct IoTWireless: AWSService {
     public func listWirelessDeviceImportTasks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWirelessDeviceImportTasksResponse {
         let input = ListWirelessDeviceImportTasksRequest(
             maxResults: maxResults, 
@@ -2716,7 +2716,7 @@ public struct IoTWireless: AWSService {
     /// Lists the wireless devices registered to your AWS account.
     @Sendable
     @inlinable
-    public func listWirelessDevices(_ input: ListWirelessDevicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWirelessDevicesResponse {
+    public func listWirelessDevices(_ input: ListWirelessDevicesRequest, logger: Logger = .current) async throws -> ListWirelessDevicesResponse {
         try await self.client.execute(
             operation: "ListWirelessDevices", 
             path: "/wireless-devices", 
@@ -2748,7 +2748,7 @@ public struct IoTWireless: AWSService {
         nextToken: String? = nil,
         serviceProfileId: String? = nil,
         wirelessDeviceType: WirelessDeviceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWirelessDevicesResponse {
         let input = ListWirelessDevicesRequest(
             destinationName: destinationName, 
@@ -2766,7 +2766,7 @@ public struct IoTWireless: AWSService {
     /// List the wireless gateway tasks definitions registered to your AWS account.
     @Sendable
     @inlinable
-    public func listWirelessGatewayTaskDefinitions(_ input: ListWirelessGatewayTaskDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWirelessGatewayTaskDefinitionsResponse {
+    public func listWirelessGatewayTaskDefinitions(_ input: ListWirelessGatewayTaskDefinitionsRequest, logger: Logger = .current) async throws -> ListWirelessGatewayTaskDefinitionsResponse {
         try await self.client.execute(
             operation: "ListWirelessGatewayTaskDefinitions", 
             path: "/wireless-gateway-task-definitions", 
@@ -2788,7 +2788,7 @@ public struct IoTWireless: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         taskDefinitionType: WirelessGatewayTaskDefinitionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWirelessGatewayTaskDefinitionsResponse {
         let input = ListWirelessGatewayTaskDefinitionsRequest(
             maxResults: maxResults, 
@@ -2801,7 +2801,7 @@ public struct IoTWireless: AWSService {
     /// Lists the wireless gateways registered to your AWS account.
     @Sendable
     @inlinable
-    public func listWirelessGateways(_ input: ListWirelessGatewaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWirelessGatewaysResponse {
+    public func listWirelessGateways(_ input: ListWirelessGatewaysRequest, logger: Logger = .current) async throws -> ListWirelessGatewaysResponse {
         try await self.client.execute(
             operation: "ListWirelessGateways", 
             path: "/wireless-gateways", 
@@ -2821,7 +2821,7 @@ public struct IoTWireless: AWSService {
     public func listWirelessGateways(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWirelessGatewaysResponse {
         let input = ListWirelessGatewaysRequest(
             maxResults: maxResults, 
@@ -2834,7 +2834,7 @@ public struct IoTWireless: AWSService {
     @available(*, deprecated, message: "This operation is no longer supported.")
     @Sendable
     @inlinable
-    public func putPositionConfiguration(_ input: PutPositionConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPositionConfigurationResponse {
+    public func putPositionConfiguration(_ input: PutPositionConfigurationRequest, logger: Logger = .current) async throws -> PutPositionConfigurationResponse {
         try await self.client.execute(
             operation: "PutPositionConfiguration", 
             path: "/position-configurations/{ResourceIdentifier}", 
@@ -2859,7 +2859,7 @@ public struct IoTWireless: AWSService {
         resourceIdentifier: String,
         resourceType: PositionResourceType,
         solvers: PositionSolverConfigurations? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutPositionConfigurationResponse {
         let input = PutPositionConfigurationRequest(
             destination: destination, 
@@ -2873,7 +2873,7 @@ public struct IoTWireless: AWSService {
     /// Sets the log-level override for a resource ID and resource type. A limit of 200 log level override can be set per account.
     @Sendable
     @inlinable
-    public func putResourceLogLevel(_ input: PutResourceLogLevelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourceLogLevelResponse {
+    public func putResourceLogLevel(_ input: PutResourceLogLevelRequest, logger: Logger = .current) async throws -> PutResourceLogLevelResponse {
         try await self.client.execute(
             operation: "PutResourceLogLevel", 
             path: "/log-levels/{ResourceIdentifier}", 
@@ -2895,7 +2895,7 @@ public struct IoTWireless: AWSService {
         logLevel: LogLevel,
         resourceIdentifier: String,
         resourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourceLogLevelResponse {
         let input = PutResourceLogLevelRequest(
             logLevel: logLevel, 
@@ -2908,7 +2908,7 @@ public struct IoTWireless: AWSService {
     /// Removes the log-level overrides for all resources; wireless devices, wireless gateways, and FUOTA tasks.
     @Sendable
     @inlinable
-    public func resetAllResourceLogLevels(logger: Logger = AWSClient.loggingDisabled) async throws -> ResetAllResourceLogLevelsResponse {
+    public func resetAllResourceLogLevels(logger: Logger = .current) async throws -> ResetAllResourceLogLevelsResponse {
         try await self.client.execute(
             operation: "ResetAllResourceLogLevels", 
             path: "/log-levels", 
@@ -2921,7 +2921,7 @@ public struct IoTWireless: AWSService {
     /// Removes the log-level override, if any, for a specific resource ID and resource type. It can be used for a wireless device, a wireless gateway, or a FUOTA task.
     @Sendable
     @inlinable
-    public func resetResourceLogLevel(_ input: ResetResourceLogLevelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetResourceLogLevelResponse {
+    public func resetResourceLogLevel(_ input: ResetResourceLogLevelRequest, logger: Logger = .current) async throws -> ResetResourceLogLevelResponse {
         try await self.client.execute(
             operation: "ResetResourceLogLevel", 
             path: "/log-levels/{ResourceIdentifier}", 
@@ -2941,7 +2941,7 @@ public struct IoTWireless: AWSService {
     public func resetResourceLogLevel(
         resourceIdentifier: String,
         resourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetResourceLogLevelResponse {
         let input = ResetResourceLogLevelRequest(
             resourceIdentifier: resourceIdentifier, 
@@ -2953,7 +2953,7 @@ public struct IoTWireless: AWSService {
     /// Sends the specified data to a multicast group.
     @Sendable
     @inlinable
-    public func sendDataToMulticastGroup(_ input: SendDataToMulticastGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendDataToMulticastGroupResponse {
+    public func sendDataToMulticastGroup(_ input: SendDataToMulticastGroupRequest, logger: Logger = .current) async throws -> SendDataToMulticastGroupResponse {
         try await self.client.execute(
             operation: "SendDataToMulticastGroup", 
             path: "/multicast-groups/{Id}/data", 
@@ -2975,7 +2975,7 @@ public struct IoTWireless: AWSService {
         id: String,
         payloadData: String,
         wirelessMetadata: MulticastWirelessMetadata,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendDataToMulticastGroupResponse {
         let input = SendDataToMulticastGroupRequest(
             id: id, 
@@ -2988,7 +2988,7 @@ public struct IoTWireless: AWSService {
     /// Sends a decrypted application data frame to a device.
     @Sendable
     @inlinable
-    public func sendDataToWirelessDevice(_ input: SendDataToWirelessDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendDataToWirelessDeviceResponse {
+    public func sendDataToWirelessDevice(_ input: SendDataToWirelessDeviceRequest, logger: Logger = .current) async throws -> SendDataToWirelessDeviceResponse {
         try await self.client.execute(
             operation: "SendDataToWirelessDevice", 
             path: "/wireless-devices/{Id}/data", 
@@ -3012,7 +3012,7 @@ public struct IoTWireless: AWSService {
         payloadData: String,
         transmitMode: Int,
         wirelessMetadata: WirelessMetadata? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendDataToWirelessDeviceResponse {
         let input = SendDataToWirelessDeviceRequest(
             id: id, 
@@ -3026,7 +3026,7 @@ public struct IoTWireless: AWSService {
     /// Starts a bulk association of all qualifying wireless devices with a multicast group.
     @Sendable
     @inlinable
-    public func startBulkAssociateWirelessDeviceWithMulticastGroup(_ input: StartBulkAssociateWirelessDeviceWithMulticastGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBulkAssociateWirelessDeviceWithMulticastGroupResponse {
+    public func startBulkAssociateWirelessDeviceWithMulticastGroup(_ input: StartBulkAssociateWirelessDeviceWithMulticastGroupRequest, logger: Logger = .current) async throws -> StartBulkAssociateWirelessDeviceWithMulticastGroupResponse {
         try await self.client.execute(
             operation: "StartBulkAssociateWirelessDeviceWithMulticastGroup", 
             path: "/multicast-groups/{Id}/bulk", 
@@ -3048,7 +3048,7 @@ public struct IoTWireless: AWSService {
         id: String,
         queryString: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBulkAssociateWirelessDeviceWithMulticastGroupResponse {
         let input = StartBulkAssociateWirelessDeviceWithMulticastGroupRequest(
             id: id, 
@@ -3061,7 +3061,7 @@ public struct IoTWireless: AWSService {
     /// Starts a bulk disassociatin of all qualifying wireless devices from a multicast group.
     @Sendable
     @inlinable
-    public func startBulkDisassociateWirelessDeviceFromMulticastGroup(_ input: StartBulkDisassociateWirelessDeviceFromMulticastGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBulkDisassociateWirelessDeviceFromMulticastGroupResponse {
+    public func startBulkDisassociateWirelessDeviceFromMulticastGroup(_ input: StartBulkDisassociateWirelessDeviceFromMulticastGroupRequest, logger: Logger = .current) async throws -> StartBulkDisassociateWirelessDeviceFromMulticastGroupResponse {
         try await self.client.execute(
             operation: "StartBulkDisassociateWirelessDeviceFromMulticastGroup", 
             path: "/multicast-groups/{Id}/bulk", 
@@ -3083,7 +3083,7 @@ public struct IoTWireless: AWSService {
         id: String,
         queryString: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBulkDisassociateWirelessDeviceFromMulticastGroupResponse {
         let input = StartBulkDisassociateWirelessDeviceFromMulticastGroupRequest(
             id: id, 
@@ -3096,7 +3096,7 @@ public struct IoTWireless: AWSService {
     /// Starts a FUOTA task.
     @Sendable
     @inlinable
-    public func startFuotaTask(_ input: StartFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFuotaTaskResponse {
+    public func startFuotaTask(_ input: StartFuotaTaskRequest, logger: Logger = .current) async throws -> StartFuotaTaskResponse {
         try await self.client.execute(
             operation: "StartFuotaTask", 
             path: "/fuota-tasks/{Id}", 
@@ -3116,7 +3116,7 @@ public struct IoTWireless: AWSService {
     public func startFuotaTask(
         id: String,
         loRaWAN: LoRaWANStartFuotaTask? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFuotaTaskResponse {
         let input = StartFuotaTaskRequest(
             id: id, 
@@ -3128,7 +3128,7 @@ public struct IoTWireless: AWSService {
     /// Starts a multicast group session.
     @Sendable
     @inlinable
-    public func startMulticastGroupSession(_ input: StartMulticastGroupSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMulticastGroupSessionResponse {
+    public func startMulticastGroupSession(_ input: StartMulticastGroupSessionRequest, logger: Logger = .current) async throws -> StartMulticastGroupSessionResponse {
         try await self.client.execute(
             operation: "StartMulticastGroupSession", 
             path: "/multicast-groups/{Id}/session", 
@@ -3148,7 +3148,7 @@ public struct IoTWireless: AWSService {
     public func startMulticastGroupSession(
         id: String,
         loRaWAN: LoRaWANMulticastSession,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMulticastGroupSessionResponse {
         let input = StartMulticastGroupSessionRequest(
             id: id, 
@@ -3160,7 +3160,7 @@ public struct IoTWireless: AWSService {
     /// Start import task for a single wireless device.
     @Sendable
     @inlinable
-    public func startSingleWirelessDeviceImportTask(_ input: StartSingleWirelessDeviceImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSingleWirelessDeviceImportTaskResponse {
+    public func startSingleWirelessDeviceImportTask(_ input: StartSingleWirelessDeviceImportTaskRequest, logger: Logger = .current) async throws -> StartSingleWirelessDeviceImportTaskResponse {
         try await self.client.execute(
             operation: "StartSingleWirelessDeviceImportTask", 
             path: "/wireless_single_device_import_task", 
@@ -3188,7 +3188,7 @@ public struct IoTWireless: AWSService {
         positioning: PositioningConfigStatus? = nil,
         sidewalk: SidewalkSingleStartImportInfo,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSingleWirelessDeviceImportTaskResponse {
         let input = StartSingleWirelessDeviceImportTaskRequest(
             clientRequestToken: clientRequestToken, 
@@ -3204,7 +3204,7 @@ public struct IoTWireless: AWSService {
     /// Start import task for provisioning Sidewalk devices in bulk using an S3 CSV file.
     @Sendable
     @inlinable
-    public func startWirelessDeviceImportTask(_ input: StartWirelessDeviceImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartWirelessDeviceImportTaskResponse {
+    public func startWirelessDeviceImportTask(_ input: StartWirelessDeviceImportTaskRequest, logger: Logger = .current) async throws -> StartWirelessDeviceImportTaskResponse {
         try await self.client.execute(
             operation: "StartWirelessDeviceImportTask", 
             path: "/wireless_device_import_task", 
@@ -3230,7 +3230,7 @@ public struct IoTWireless: AWSService {
         positioning: PositioningConfigStatus? = nil,
         sidewalk: SidewalkStartImportInfo,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartWirelessDeviceImportTaskResponse {
         let input = StartWirelessDeviceImportTaskRequest(
             clientRequestToken: clientRequestToken, 
@@ -3245,7 +3245,7 @@ public struct IoTWireless: AWSService {
     /// Adds a tag to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags", 
@@ -3265,7 +3265,7 @@ public struct IoTWireless: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3277,7 +3277,7 @@ public struct IoTWireless: AWSService {
     /// Simulates a provisioned device by sending an uplink data payload of Hello.
     @Sendable
     @inlinable
-    public func testWirelessDevice(_ input: TestWirelessDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestWirelessDeviceResponse {
+    public func testWirelessDevice(_ input: TestWirelessDeviceRequest, logger: Logger = .current) async throws -> TestWirelessDeviceResponse {
         try await self.client.execute(
             operation: "TestWirelessDevice", 
             path: "/wireless-devices/{Id}/test", 
@@ -3295,7 +3295,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func testWirelessDevice(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestWirelessDeviceResponse {
         let input = TestWirelessDeviceRequest(
             id: id
@@ -3306,7 +3306,7 @@ public struct IoTWireless: AWSService {
     /// Removes one or more tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags", 
@@ -3326,7 +3326,7 @@ public struct IoTWireless: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3338,7 +3338,7 @@ public struct IoTWireless: AWSService {
     /// Updates properties of a destination.
     @Sendable
     @inlinable
-    public func updateDestination(_ input: UpdateDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDestinationResponse {
+    public func updateDestination(_ input: UpdateDestinationRequest, logger: Logger = .current) async throws -> UpdateDestinationResponse {
         try await self.client.execute(
             operation: "UpdateDestination", 
             path: "/destinations/{Name}", 
@@ -3364,7 +3364,7 @@ public struct IoTWireless: AWSService {
         expressionType: ExpressionType? = nil,
         name: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDestinationResponse {
         let input = UpdateDestinationRequest(
             description: description, 
@@ -3379,7 +3379,7 @@ public struct IoTWireless: AWSService {
     /// Update the event configuration based on resource types.
     @Sendable
     @inlinable
-    public func updateEventConfigurationByResourceTypes(_ input: UpdateEventConfigurationByResourceTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventConfigurationByResourceTypesResponse {
+    public func updateEventConfigurationByResourceTypes(_ input: UpdateEventConfigurationByResourceTypesRequest, logger: Logger = .current) async throws -> UpdateEventConfigurationByResourceTypesResponse {
         try await self.client.execute(
             operation: "UpdateEventConfigurationByResourceTypes", 
             path: "/event-configurations-resource-types", 
@@ -3405,7 +3405,7 @@ public struct IoTWireless: AWSService {
         join: JoinResourceTypeEventConfiguration? = nil,
         messageDeliveryStatus: MessageDeliveryStatusResourceTypeEventConfiguration? = nil,
         proximity: ProximityResourceTypeEventConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventConfigurationByResourceTypesResponse {
         let input = UpdateEventConfigurationByResourceTypesRequest(
             connectionStatus: connectionStatus, 
@@ -3420,7 +3420,7 @@ public struct IoTWireless: AWSService {
     /// Updates properties of a FUOTA task.
     @Sendable
     @inlinable
-    public func updateFuotaTask(_ input: UpdateFuotaTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFuotaTaskResponse {
+    public func updateFuotaTask(_ input: UpdateFuotaTaskRequest, logger: Logger = .current) async throws -> UpdateFuotaTaskResponse {
         try await self.client.execute(
             operation: "UpdateFuotaTask", 
             path: "/fuota-tasks/{Id}", 
@@ -3456,7 +3456,7 @@ public struct IoTWireless: AWSService {
         loRaWAN: LoRaWANFuotaTask? = nil,
         name: String? = nil,
         redundancyPercent: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFuotaTaskResponse {
         let input = UpdateFuotaTaskRequest(
             description: description, 
@@ -3476,7 +3476,7 @@ public struct IoTWireless: AWSService {
     /// Set default log level, or log levels by resource types. This can be for wireless device, wireless gateway, or FUOTA task log options, and is used to control the log messages that'll be displayed in CloudWatch.
     @Sendable
     @inlinable
-    public func updateLogLevelsByResourceTypes(_ input: UpdateLogLevelsByResourceTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLogLevelsByResourceTypesResponse {
+    public func updateLogLevelsByResourceTypes(_ input: UpdateLogLevelsByResourceTypesRequest, logger: Logger = .current) async throws -> UpdateLogLevelsByResourceTypesResponse {
         try await self.client.execute(
             operation: "UpdateLogLevelsByResourceTypes", 
             path: "/log-levels", 
@@ -3500,7 +3500,7 @@ public struct IoTWireless: AWSService {
         fuotaTaskLogOptions: [FuotaTaskLogOption]? = nil,
         wirelessDeviceLogOptions: [WirelessDeviceLogOption]? = nil,
         wirelessGatewayLogOptions: [WirelessGatewayLogOption]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLogLevelsByResourceTypesResponse {
         let input = UpdateLogLevelsByResourceTypesRequest(
             defaultLogLevel: defaultLogLevel, 
@@ -3514,7 +3514,7 @@ public struct IoTWireless: AWSService {
     /// Update the summary metric configuration.
     @Sendable
     @inlinable
-    public func updateMetricConfiguration(_ input: UpdateMetricConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMetricConfigurationResponse {
+    public func updateMetricConfiguration(_ input: UpdateMetricConfigurationRequest, logger: Logger = .current) async throws -> UpdateMetricConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateMetricConfiguration", 
             path: "/metric-configuration", 
@@ -3532,7 +3532,7 @@ public struct IoTWireless: AWSService {
     @inlinable
     public func updateMetricConfiguration(
         summaryMetric: SummaryMetricConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMetricConfigurationResponse {
         let input = UpdateMetricConfigurationRequest(
             summaryMetric: summaryMetric
@@ -3543,7 +3543,7 @@ public struct IoTWireless: AWSService {
     /// Updates properties of a multicast group session.
     @Sendable
     @inlinable
-    public func updateMulticastGroup(_ input: UpdateMulticastGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMulticastGroupResponse {
+    public func updateMulticastGroup(_ input: UpdateMulticastGroupRequest, logger: Logger = .current) async throws -> UpdateMulticastGroupResponse {
         try await self.client.execute(
             operation: "UpdateMulticastGroup", 
             path: "/multicast-groups/{Id}", 
@@ -3567,7 +3567,7 @@ public struct IoTWireless: AWSService {
         id: String,
         loRaWAN: LoRaWANMulticast? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMulticastGroupResponse {
         let input = UpdateMulticastGroupRequest(
             description: description, 
@@ -3581,7 +3581,7 @@ public struct IoTWireless: AWSService {
     /// Update network analyzer configuration.
     @Sendable
     @inlinable
-    public func updateNetworkAnalyzerConfiguration(_ input: UpdateNetworkAnalyzerConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNetworkAnalyzerConfigurationResponse {
+    public func updateNetworkAnalyzerConfiguration(_ input: UpdateNetworkAnalyzerConfigurationRequest, logger: Logger = .current) async throws -> UpdateNetworkAnalyzerConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateNetworkAnalyzerConfiguration", 
             path: "/network-analyzer-configurations/{ConfigurationName}", 
@@ -3615,7 +3615,7 @@ public struct IoTWireless: AWSService {
         wirelessDevicesToRemove: [String]? = nil,
         wirelessGatewaysToAdd: [String]? = nil,
         wirelessGatewaysToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNetworkAnalyzerConfigurationResponse {
         let input = UpdateNetworkAnalyzerConfigurationRequest(
             configurationName: configurationName, 
@@ -3634,7 +3634,7 @@ public struct IoTWireless: AWSService {
     /// Updates properties of a partner account.
     @Sendable
     @inlinable
-    public func updatePartnerAccount(_ input: UpdatePartnerAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePartnerAccountResponse {
+    public func updatePartnerAccount(_ input: UpdatePartnerAccountRequest, logger: Logger = .current) async throws -> UpdatePartnerAccountResponse {
         try await self.client.execute(
             operation: "UpdatePartnerAccount", 
             path: "/partner-accounts/{PartnerAccountId}", 
@@ -3656,7 +3656,7 @@ public struct IoTWireless: AWSService {
         partnerAccountId: String,
         partnerType: PartnerType,
         sidewalk: SidewalkUpdateAccount,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePartnerAccountResponse {
         let input = UpdatePartnerAccountRequest(
             partnerAccountId: partnerAccountId, 
@@ -3670,7 +3670,7 @@ public struct IoTWireless: AWSService {
     @available(*, deprecated, message: "This operation is no longer supported.")
     @Sendable
     @inlinable
-    public func updatePosition(_ input: UpdatePositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePositionResponse {
+    public func updatePosition(_ input: UpdatePositionRequest, logger: Logger = .current) async throws -> UpdatePositionResponse {
         try await self.client.execute(
             operation: "UpdatePosition", 
             path: "/positions/{ResourceIdentifier}", 
@@ -3693,7 +3693,7 @@ public struct IoTWireless: AWSService {
         position: [Float],
         resourceIdentifier: String,
         resourceType: PositionResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePositionResponse {
         let input = UpdatePositionRequest(
             position: position, 
@@ -3706,7 +3706,7 @@ public struct IoTWireless: AWSService {
     /// Update the event configuration for a particular resource identifier.
     @Sendable
     @inlinable
-    public func updateResourceEventConfiguration(_ input: UpdateResourceEventConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceEventConfigurationResponse {
+    public func updateResourceEventConfiguration(_ input: UpdateResourceEventConfigurationRequest, logger: Logger = .current) async throws -> UpdateResourceEventConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateResourceEventConfiguration", 
             path: "/event-configurations/{Identifier}", 
@@ -3738,7 +3738,7 @@ public struct IoTWireless: AWSService {
         messageDeliveryStatus: MessageDeliveryStatusEventConfiguration? = nil,
         partnerType: EventNotificationPartnerType? = nil,
         proximity: ProximityEventConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceEventConfigurationResponse {
         let input = UpdateResourceEventConfigurationRequest(
             connectionStatus: connectionStatus, 
@@ -3756,7 +3756,7 @@ public struct IoTWireless: AWSService {
     /// Update the position information of a given wireless device or a wireless gateway resource. The position coordinates are based on the  World Geodetic System (WGS84).
     @Sendable
     @inlinable
-    public func updateResourcePosition(_ input: UpdateResourcePositionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourcePositionResponse {
+    public func updateResourcePosition(_ input: UpdateResourcePositionRequest, logger: Logger = .current) async throws -> UpdateResourcePositionResponse {
         try await self.client.execute(
             operation: "UpdateResourcePosition", 
             path: "/resource-positions/{ResourceIdentifier}", 
@@ -3778,7 +3778,7 @@ public struct IoTWireless: AWSService {
         geoJsonPayload: AWSHTTPBody? = nil,
         resourceIdentifier: String,
         resourceType: PositionResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourcePositionResponse {
         let input = UpdateResourcePositionRequest(
             geoJsonPayload: geoJsonPayload, 
@@ -3791,7 +3791,7 @@ public struct IoTWireless: AWSService {
     /// Updates properties of a wireless device.
     @Sendable
     @inlinable
-    public func updateWirelessDevice(_ input: UpdateWirelessDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWirelessDeviceResponse {
+    public func updateWirelessDevice(_ input: UpdateWirelessDeviceRequest, logger: Logger = .current) async throws -> UpdateWirelessDeviceResponse {
         try await self.client.execute(
             operation: "UpdateWirelessDevice", 
             path: "/wireless-devices/{Id}", 
@@ -3821,7 +3821,7 @@ public struct IoTWireless: AWSService {
         name: String? = nil,
         positioning: PositioningConfigStatus? = nil,
         sidewalk: SidewalkUpdateWirelessDevice? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWirelessDeviceResponse {
         let input = UpdateWirelessDeviceRequest(
             description: description, 
@@ -3838,7 +3838,7 @@ public struct IoTWireless: AWSService {
     /// Update an import task to add more devices to the task.
     @Sendable
     @inlinable
-    public func updateWirelessDeviceImportTask(_ input: UpdateWirelessDeviceImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWirelessDeviceImportTaskResponse {
+    public func updateWirelessDeviceImportTask(_ input: UpdateWirelessDeviceImportTaskRequest, logger: Logger = .current) async throws -> UpdateWirelessDeviceImportTaskResponse {
         try await self.client.execute(
             operation: "UpdateWirelessDeviceImportTask", 
             path: "/wireless_device_import_task/{Id}", 
@@ -3858,7 +3858,7 @@ public struct IoTWireless: AWSService {
     public func updateWirelessDeviceImportTask(
         id: String,
         sidewalk: SidewalkUpdateImportInfo,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWirelessDeviceImportTaskResponse {
         let input = UpdateWirelessDeviceImportTaskRequest(
             id: id, 
@@ -3870,7 +3870,7 @@ public struct IoTWireless: AWSService {
     /// Updates properties of a wireless gateway.
     @Sendable
     @inlinable
-    public func updateWirelessGateway(_ input: UpdateWirelessGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWirelessGatewayResponse {
+    public func updateWirelessGateway(_ input: UpdateWirelessGatewayRequest, logger: Logger = .current) async throws -> UpdateWirelessGatewayResponse {
         try await self.client.execute(
             operation: "UpdateWirelessGateway", 
             path: "/wireless-gateways/{Id}", 
@@ -3898,7 +3898,7 @@ public struct IoTWireless: AWSService {
         maxEirp: Float? = nil,
         name: String? = nil,
         netIdFilters: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWirelessGatewayResponse {
         let input = UpdateWirelessGatewayRequest(
             description: description, 
@@ -3933,7 +3933,7 @@ extension IoTWireless {
     @inlinable
     public func listDestinationsPaginator(
         _ input: ListDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDestinationsRequest, ListDestinationsResponse> {
         return .init(
             input: input,
@@ -3951,7 +3951,7 @@ extension IoTWireless {
     @inlinable
     public func listDestinationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDestinationsRequest, ListDestinationsResponse> {
         let input = ListDestinationsRequest(
             maxResults: maxResults
@@ -3967,7 +3967,7 @@ extension IoTWireless {
     @inlinable
     public func listDeviceProfilesPaginator(
         _ input: ListDeviceProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeviceProfilesRequest, ListDeviceProfilesResponse> {
         return .init(
             input: input,
@@ -3987,7 +3987,7 @@ extension IoTWireless {
     public func listDeviceProfilesPaginator(
         deviceProfileType: DeviceProfileType? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeviceProfilesRequest, ListDeviceProfilesResponse> {
         let input = ListDeviceProfilesRequest(
             deviceProfileType: deviceProfileType, 
@@ -4004,7 +4004,7 @@ extension IoTWireless {
     @inlinable
     public func listFuotaTasksPaginator(
         _ input: ListFuotaTasksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFuotaTasksRequest, ListFuotaTasksResponse> {
         return .init(
             input: input,
@@ -4022,7 +4022,7 @@ extension IoTWireless {
     @inlinable
     public func listFuotaTasksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFuotaTasksRequest, ListFuotaTasksResponse> {
         let input = ListFuotaTasksRequest(
             maxResults: maxResults
@@ -4038,7 +4038,7 @@ extension IoTWireless {
     @inlinable
     public func listMulticastGroupsPaginator(
         _ input: ListMulticastGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMulticastGroupsRequest, ListMulticastGroupsResponse> {
         return .init(
             input: input,
@@ -4056,7 +4056,7 @@ extension IoTWireless {
     @inlinable
     public func listMulticastGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMulticastGroupsRequest, ListMulticastGroupsResponse> {
         let input = ListMulticastGroupsRequest(
             maxResults: maxResults
@@ -4072,7 +4072,7 @@ extension IoTWireless {
     @inlinable
     public func listMulticastGroupsByFuotaTaskPaginator(
         _ input: ListMulticastGroupsByFuotaTaskRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMulticastGroupsByFuotaTaskRequest, ListMulticastGroupsByFuotaTaskResponse> {
         return .init(
             input: input,
@@ -4092,7 +4092,7 @@ extension IoTWireless {
     public func listMulticastGroupsByFuotaTaskPaginator(
         id: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMulticastGroupsByFuotaTaskRequest, ListMulticastGroupsByFuotaTaskResponse> {
         let input = ListMulticastGroupsByFuotaTaskRequest(
             id: id, 
@@ -4109,7 +4109,7 @@ extension IoTWireless {
     @inlinable
     public func listNetworkAnalyzerConfigurationsPaginator(
         _ input: ListNetworkAnalyzerConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkAnalyzerConfigurationsRequest, ListNetworkAnalyzerConfigurationsResponse> {
         return .init(
             input: input,
@@ -4127,7 +4127,7 @@ extension IoTWireless {
     @inlinable
     public func listNetworkAnalyzerConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkAnalyzerConfigurationsRequest, ListNetworkAnalyzerConfigurationsResponse> {
         let input = ListNetworkAnalyzerConfigurationsRequest(
             maxResults: maxResults
@@ -4144,7 +4144,7 @@ extension IoTWireless {
     @inlinable
     public func listPositionConfigurationsPaginator(
         _ input: ListPositionConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPositionConfigurationsRequest, ListPositionConfigurationsResponse> {
         return .init(
             input: input,
@@ -4165,7 +4165,7 @@ extension IoTWireless {
     public func listPositionConfigurationsPaginator(
         maxResults: Int? = nil,
         resourceType: PositionResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPositionConfigurationsRequest, ListPositionConfigurationsResponse> {
         let input = ListPositionConfigurationsRequest(
             maxResults: maxResults, 
@@ -4182,7 +4182,7 @@ extension IoTWireless {
     @inlinable
     public func listQueuedMessagesPaginator(
         _ input: ListQueuedMessagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueuedMessagesRequest, ListQueuedMessagesResponse> {
         return .init(
             input: input,
@@ -4204,7 +4204,7 @@ extension IoTWireless {
         id: String,
         maxResults: Int? = nil,
         wirelessDeviceType: WirelessDeviceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueuedMessagesRequest, ListQueuedMessagesResponse> {
         let input = ListQueuedMessagesRequest(
             id: id, 
@@ -4222,7 +4222,7 @@ extension IoTWireless {
     @inlinable
     public func listServiceProfilesPaginator(
         _ input: ListServiceProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceProfilesRequest, ListServiceProfilesResponse> {
         return .init(
             input: input,
@@ -4240,7 +4240,7 @@ extension IoTWireless {
     @inlinable
     public func listServiceProfilesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceProfilesRequest, ListServiceProfilesResponse> {
         let input = ListServiceProfilesRequest(
             maxResults: maxResults
@@ -4256,7 +4256,7 @@ extension IoTWireless {
     @inlinable
     public func listWirelessDevicesPaginator(
         _ input: ListWirelessDevicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWirelessDevicesRequest, ListWirelessDevicesResponse> {
         return .init(
             input: input,
@@ -4286,7 +4286,7 @@ extension IoTWireless {
         multicastGroupId: String? = nil,
         serviceProfileId: String? = nil,
         wirelessDeviceType: WirelessDeviceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWirelessDevicesRequest, ListWirelessDevicesResponse> {
         let input = ListWirelessDevicesRequest(
             destinationName: destinationName, 
@@ -4308,7 +4308,7 @@ extension IoTWireless {
     @inlinable
     public func listWirelessGatewaysPaginator(
         _ input: ListWirelessGatewaysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWirelessGatewaysRequest, ListWirelessGatewaysResponse> {
         return .init(
             input: input,
@@ -4326,7 +4326,7 @@ extension IoTWireless {
     @inlinable
     public func listWirelessGatewaysPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWirelessGatewaysRequest, ListWirelessGatewaysResponse> {
         let input = ListWirelessGatewaysRequest(
             maxResults: maxResults

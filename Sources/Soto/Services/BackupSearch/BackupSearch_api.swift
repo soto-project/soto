@@ -120,7 +120,7 @@ public struct BackupSearch: AWSService {
     /// This operation retrieves metadata of a search job, including its progress.
     @Sendable
     @inlinable
-    public func getSearchJob(_ input: GetSearchJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSearchJobOutput {
+    public func getSearchJob(_ input: GetSearchJobInput, logger: Logger = .current) async throws -> GetSearchJobOutput {
         try await self.client.execute(
             operation: "GetSearchJob", 
             path: "/search-jobs/{SearchJobIdentifier}", 
@@ -138,7 +138,7 @@ public struct BackupSearch: AWSService {
     @inlinable
     public func getSearchJob(
         searchJobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSearchJobOutput {
         let input = GetSearchJobInput(
             searchJobIdentifier: searchJobIdentifier
@@ -149,7 +149,7 @@ public struct BackupSearch: AWSService {
     /// This operation retrieves the metadata of an export job. An export job is an operation that transmits the results of a search job to a specified S3 bucket in a .csv file. An export job allows you to retain results of a search beyond the search job's scheduled retention of 7 days.
     @Sendable
     @inlinable
-    public func getSearchResultExportJob(_ input: GetSearchResultExportJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSearchResultExportJobOutput {
+    public func getSearchResultExportJob(_ input: GetSearchResultExportJobInput, logger: Logger = .current) async throws -> GetSearchResultExportJobOutput {
         try await self.client.execute(
             operation: "GetSearchResultExportJob", 
             path: "/export-search-jobs/{ExportJobIdentifier}", 
@@ -167,7 +167,7 @@ public struct BackupSearch: AWSService {
     @inlinable
     public func getSearchResultExportJob(
         exportJobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSearchResultExportJobOutput {
         let input = GetSearchResultExportJobInput(
             exportJobIdentifier: exportJobIdentifier
@@ -178,7 +178,7 @@ public struct BackupSearch: AWSService {
     /// This operation returns a list of all backups (recovery points) in a paginated format that were included in the search job. If a search does not display an expected backup in the results, you can call this operation to display each backup included in the search. Any backups that were not included because they have a FAILED status from a permissions issue will be displayed, along with a status message. Only recovery points with a backup index that has a status of ACTIVE will be included in search results. If the index has any other status, its status will be displayed along with a status message.
     @Sendable
     @inlinable
-    public func listSearchJobBackups(_ input: ListSearchJobBackupsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSearchJobBackupsOutput {
+    public func listSearchJobBackups(_ input: ListSearchJobBackupsInput, logger: Logger = .current) async throws -> ListSearchJobBackupsOutput {
         try await self.client.execute(
             operation: "ListSearchJobBackups", 
             path: "/search-jobs/{SearchJobIdentifier}/backups", 
@@ -200,7 +200,7 @@ public struct BackupSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchJobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSearchJobBackupsOutput {
         let input = ListSearchJobBackupsInput(
             maxResults: maxResults, 
@@ -213,7 +213,7 @@ public struct BackupSearch: AWSService {
     /// This operation returns a list of a specified search job.
     @Sendable
     @inlinable
-    public func listSearchJobResults(_ input: ListSearchJobResultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSearchJobResultsOutput {
+    public func listSearchJobResults(_ input: ListSearchJobResultsInput, logger: Logger = .current) async throws -> ListSearchJobResultsOutput {
         try await self.client.execute(
             operation: "ListSearchJobResults", 
             path: "/search-jobs/{SearchJobIdentifier}/search-results", 
@@ -235,7 +235,7 @@ public struct BackupSearch: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchJobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSearchJobResultsOutput {
         let input = ListSearchJobResultsInput(
             maxResults: maxResults, 
@@ -248,7 +248,7 @@ public struct BackupSearch: AWSService {
     /// This operation returns a list of search jobs belonging to an account.
     @Sendable
     @inlinable
-    public func listSearchJobs(_ input: ListSearchJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSearchJobsOutput {
+    public func listSearchJobs(_ input: ListSearchJobsInput, logger: Logger = .current) async throws -> ListSearchJobsOutput {
         try await self.client.execute(
             operation: "ListSearchJobs", 
             path: "/search-jobs", 
@@ -270,7 +270,7 @@ public struct BackupSearch: AWSService {
         byStatus: SearchJobState? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSearchJobsOutput {
         let input = ListSearchJobsInput(
             byStatus: byStatus, 
@@ -283,7 +283,7 @@ public struct BackupSearch: AWSService {
     /// This operation exports search results of a search job to a specified destination S3 bucket.
     @Sendable
     @inlinable
-    public func listSearchResultExportJobs(_ input: ListSearchResultExportJobsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSearchResultExportJobsOutput {
+    public func listSearchResultExportJobs(_ input: ListSearchResultExportJobsInput, logger: Logger = .current) async throws -> ListSearchResultExportJobsOutput {
         try await self.client.execute(
             operation: "ListSearchResultExportJobs", 
             path: "/export-search-jobs", 
@@ -307,7 +307,7 @@ public struct BackupSearch: AWSService {
         nextToken: String? = nil,
         searchJobIdentifier: String? = nil,
         status: ExportJobStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSearchResultExportJobsOutput {
         let input = ListSearchResultExportJobsInput(
             maxResults: maxResults, 
@@ -321,7 +321,7 @@ public struct BackupSearch: AWSService {
     /// This operation returns the tags for a resource type.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -339,7 +339,7 @@ public struct BackupSearch: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -350,7 +350,7 @@ public struct BackupSearch: AWSService {
     /// This operation creates a search job which returns recovery points filtered by SearchScope and items filtered by ItemFilters. You can optionally include ClientToken, EncryptionKeyArn, Name, and/or Tags.
     @Sendable
     @inlinable
-    public func startSearchJob(_ input: StartSearchJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSearchJobOutput {
+    public func startSearchJob(_ input: StartSearchJobInput, logger: Logger = .current) async throws -> StartSearchJobOutput {
         try await self.client.execute(
             operation: "StartSearchJob", 
             path: "/search-jobs", 
@@ -378,7 +378,7 @@ public struct BackupSearch: AWSService {
         name: String? = nil,
         searchScope: SearchScope,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSearchJobOutput {
         let input = StartSearchJobInput(
             clientToken: clientToken, 
@@ -394,7 +394,7 @@ public struct BackupSearch: AWSService {
     /// This operations starts a job to export the results of search job to a designated S3 bucket.
     @Sendable
     @inlinable
-    public func startSearchResultExportJob(_ input: StartSearchResultExportJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSearchResultExportJobOutput {
+    public func startSearchResultExportJob(_ input: StartSearchResultExportJobInput, logger: Logger = .current) async throws -> StartSearchResultExportJobOutput {
         try await self.client.execute(
             operation: "StartSearchResultExportJob", 
             path: "/export-search-jobs", 
@@ -420,7 +420,7 @@ public struct BackupSearch: AWSService {
         roleArn: String? = nil,
         searchJobIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartSearchResultExportJobOutput {
         let input = StartSearchResultExportJobInput(
             clientToken: clientToken, 
@@ -435,7 +435,7 @@ public struct BackupSearch: AWSService {
     /// This operations ends a search job. Only a search job with a status of RUNNING can be stopped.
     @Sendable
     @inlinable
-    public func stopSearchJob(_ input: StopSearchJobInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopSearchJobOutput {
+    public func stopSearchJob(_ input: StopSearchJobInput, logger: Logger = .current) async throws -> StopSearchJobOutput {
         try await self.client.execute(
             operation: "StopSearchJob", 
             path: "/search-jobs/{SearchJobIdentifier}/actions/cancel", 
@@ -453,7 +453,7 @@ public struct BackupSearch: AWSService {
     @inlinable
     public func stopSearchJob(
         searchJobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopSearchJobOutput {
         let input = StopSearchJobInput(
             searchJobIdentifier: searchJobIdentifier
@@ -464,7 +464,7 @@ public struct BackupSearch: AWSService {
     /// This operation puts tags on the resource you indicate.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -484,7 +484,7 @@ public struct BackupSearch: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -496,7 +496,7 @@ public struct BackupSearch: AWSService {
     /// This operation removes tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -516,7 +516,7 @@ public struct BackupSearch: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -547,7 +547,7 @@ extension BackupSearch {
     @inlinable
     public func listSearchJobBackupsPaginator(
         _ input: ListSearchJobBackupsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSearchJobBackupsInput, ListSearchJobBackupsOutput> {
         return .init(
             input: input,
@@ -567,7 +567,7 @@ extension BackupSearch {
     public func listSearchJobBackupsPaginator(
         maxResults: Int? = nil,
         searchJobIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSearchJobBackupsInput, ListSearchJobBackupsOutput> {
         let input = ListSearchJobBackupsInput(
             maxResults: maxResults, 

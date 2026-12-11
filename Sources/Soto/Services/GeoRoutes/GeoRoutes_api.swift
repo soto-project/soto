@@ -135,7 +135,7 @@ public struct GeoRoutes: AWSService {
     /// Calculates areas that can be reached within specified time or distance thresholds from a given point. For example, you can use this operation to determine the area within a 30-minute drive of a store location, find neighborhoods within walking distance of a school, or identify delivery zones based on drive time. Isolines (also known as isochrones for time-based calculations) are useful for various applications including:   Service area visualization - Show customers the area you can serve within promised delivery times   Site selection - Analyze potential business locations based on population within travel distance   Site selection - Determine areas that can be reached within specified response times    Route preferences such as avoiding toll roads or ferries are treated as preferences rather than absolute restrictions. If a viable route cannot be calculated while honoring all preferences, some may be ignored.  For more information, see Calculate isolines in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func calculateIsolines(_ input: CalculateIsolinesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CalculateIsolinesResponse {
+    public func calculateIsolines(_ input: CalculateIsolinesRequest, logger: Logger = .current) async throws -> CalculateIsolinesResponse {
         try await self.client.execute(
             operation: "CalculateIsolines", 
             path: "/v2/isolines", 
@@ -187,7 +187,7 @@ public struct GeoRoutes: AWSService {
         traffic: IsolineTrafficOptions? = nil,
         travelMode: IsolineTravelMode? = nil,
         travelModeOptions: IsolineTravelModeOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CalculateIsolinesResponse {
         let input = CalculateIsolinesRequest(
             allow: allow, 
@@ -215,7 +215,7 @@ public struct GeoRoutes: AWSService {
     ///  Use CalculateRouteMatrix to compute results for all pairs of Origins to Destinations. Each row corresponds to one entry in Origins. Each entry in the row corresponds to the route from that entry in Origins to an entry in Destinations positions. For more information, see Calculate route matrix in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func calculateRouteMatrix(_ input: CalculateRouteMatrixRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CalculateRouteMatrixResponse {
+    public func calculateRouteMatrix(_ input: CalculateRouteMatrixRequest, logger: Logger = .current) async throws -> CalculateRouteMatrixResponse {
         try await self.client.execute(
             operation: "CalculateRouteMatrix", 
             path: "/v2/route-matrix", 
@@ -257,7 +257,7 @@ public struct GeoRoutes: AWSService {
         traffic: RouteMatrixTrafficOptions? = nil,
         travelMode: RouteMatrixTravelMode? = nil,
         travelModeOptions: RouteMatrixTravelModeOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CalculateRouteMatrixResponse {
         let input = CalculateRouteMatrixRequest(
             allow: allow, 
@@ -280,7 +280,7 @@ public struct GeoRoutes: AWSService {
     ///  CalculateRoutes computes routes given the following required parameters: Origin and Destination. For more information, see Calculate routes in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func calculateRoutes(_ input: CalculateRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CalculateRoutesResponse {
+    public func calculateRoutes(_ input: CalculateRoutesRequest, logger: Logger = .current) async throws -> CalculateRoutesResponse {
         try await self.client.execute(
             operation: "CalculateRoutes", 
             path: "/v2/routes", 
@@ -346,7 +346,7 @@ public struct GeoRoutes: AWSService {
         travelModeOptions: RouteTravelModeOptions? = nil,
         travelStepType: RouteTravelStepType? = nil,
         waypoints: [RouteWaypoint]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CalculateRoutesResponse {
         let input = CalculateRoutesRequest(
             allow: allow, 
@@ -381,7 +381,7 @@ public struct GeoRoutes: AWSService {
     ///  OptimizeWaypoints calculates the optimal order to travel between a set of waypoints to minimize either the travel time or the distance travelled during the journey, based on road network restrictions and the traffic pattern data. For more information, see Optimize waypoints in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func optimizeWaypoints(_ input: OptimizeWaypointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> OptimizeWaypointsResponse {
+    public func optimizeWaypoints(_ input: OptimizeWaypointsRequest, logger: Logger = .current) async throws -> OptimizeWaypointsResponse {
         try await self.client.execute(
             operation: "OptimizeWaypoints", 
             path: "/v2/optimize-waypoints", 
@@ -427,7 +427,7 @@ public struct GeoRoutes: AWSService {
         travelMode: WaypointOptimizationTravelMode? = nil,
         travelModeOptions: WaypointOptimizationTravelModeOptions? = nil,
         waypoints: [WaypointOptimizationWaypoint]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> OptimizeWaypointsResponse {
         let input = OptimizeWaypointsRequest(
             avoid: avoid, 
@@ -452,7 +452,7 @@ public struct GeoRoutes: AWSService {
     ///  SnapToRoads matches GPS trace to roads most likely traveled on. For more information, see Snap to Roads in the Amazon Location Service Developer Guide.
     @Sendable
     @inlinable
-    public func snapToRoads(_ input: SnapToRoadsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SnapToRoadsResponse {
+    public func snapToRoads(_ input: SnapToRoadsRequest, logger: Logger = .current) async throws -> SnapToRoadsResponse {
         try await self.client.execute(
             operation: "SnapToRoads", 
             path: "/v2/snap-to-roads", 
@@ -480,7 +480,7 @@ public struct GeoRoutes: AWSService {
         tracePoints: [RoadSnapTracePoint],
         travelMode: RoadSnapTravelMode? = nil,
         travelModeOptions: RoadSnapTravelModeOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SnapToRoadsResponse {
         let input = SnapToRoadsRequest(
             key: key, 

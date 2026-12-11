@@ -120,7 +120,7 @@ public struct Account: AWSService {
     /// Accepts the request that originated from StartPrimaryEmailUpdate to update the primary email address (also known as the root user email address) for the specified account.
     @Sendable
     @inlinable
-    public func acceptPrimaryEmailUpdate(_ input: AcceptPrimaryEmailUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptPrimaryEmailUpdateResponse {
+    public func acceptPrimaryEmailUpdate(_ input: AcceptPrimaryEmailUpdateRequest, logger: Logger = .current) async throws -> AcceptPrimaryEmailUpdateResponse {
         try await self.client.execute(
             operation: "AcceptPrimaryEmailUpdate", 
             path: "/acceptPrimaryEmailUpdate", 
@@ -142,7 +142,7 @@ public struct Account: AWSService {
         accountId: String,
         otp: String,
         primaryEmail: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptPrimaryEmailUpdateResponse {
         let input = AcceptPrimaryEmailUpdateRequest(
             accountId: accountId, 
@@ -155,7 +155,7 @@ public struct Account: AWSService {
     /// Deletes the specified alternate contact from an Amazon Web Services account. For complete details about how to use the alternate contact operations, see Update the alternate contacts for your Amazon Web Services account.  Before you can update the alternate contact information for an Amazon Web Services account that is managed by Organizations, you must first enable integration between Amazon Web Services Account Management and Organizations. For more information, see Enable trusted access for Amazon Web Services Account Management.
     @Sendable
     @inlinable
-    public func deleteAlternateContact(_ input: DeleteAlternateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAlternateContact(_ input: DeleteAlternateContactRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAlternateContact", 
             path: "/deleteAlternateContact", 
@@ -175,7 +175,7 @@ public struct Account: AWSService {
     public func deleteAlternateContact(
         accountId: String? = nil,
         alternateContactType: AlternateContactType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAlternateContactRequest(
             accountId: accountId, 
@@ -187,7 +187,7 @@ public struct Account: AWSService {
     /// Disables (opts-out) a particular Region for an account.  The act of disabling a Region will remove all IAM access to any resources that reside in that Region.
     @Sendable
     @inlinable
-    public func disableRegion(_ input: DisableRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disableRegion(_ input: DisableRegionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisableRegion", 
             path: "/disableRegion", 
@@ -207,7 +207,7 @@ public struct Account: AWSService {
     public func disableRegion(
         accountId: String? = nil,
         regionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisableRegionRequest(
             accountId: accountId, 
@@ -219,7 +219,7 @@ public struct Account: AWSService {
     /// Enables (opts-in) a particular Region for an account.
     @Sendable
     @inlinable
-    public func enableRegion(_ input: EnableRegionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func enableRegion(_ input: EnableRegionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "EnableRegion", 
             path: "/enableRegion", 
@@ -239,7 +239,7 @@ public struct Account: AWSService {
     public func enableRegion(
         accountId: String? = nil,
         regionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = EnableRegionRequest(
             accountId: accountId, 
@@ -251,7 +251,7 @@ public struct Account: AWSService {
     /// Retrieves information about the specified account including its account name, account ID, account creation date and time, and account state. To use this API, an IAM user or role must have the account:GetAccountInformation IAM permission.
     @Sendable
     @inlinable
-    public func getAccountInformation(_ input: GetAccountInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountInformationResponse {
+    public func getAccountInformation(_ input: GetAccountInformationRequest, logger: Logger = .current) async throws -> GetAccountInformationResponse {
         try await self.client.execute(
             operation: "GetAccountInformation", 
             path: "/getAccountInformation", 
@@ -269,7 +269,7 @@ public struct Account: AWSService {
     @inlinable
     public func getAccountInformation(
         accountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccountInformationResponse {
         let input = GetAccountInformationRequest(
             accountId: accountId
@@ -280,7 +280,7 @@ public struct Account: AWSService {
     /// Retrieves the specified alternate contact attached to an Amazon Web Services account. For complete details about how to use the alternate contact operations, see Update the alternate contacts for your Amazon Web Services account.  Before you can update the alternate contact information for an Amazon Web Services account that is managed by Organizations, you must first enable integration between Amazon Web Services Account Management and Organizations. For more information, see Enable trusted access for Amazon Web Services Account Management.
     @Sendable
     @inlinable
-    public func getAlternateContact(_ input: GetAlternateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAlternateContactResponse {
+    public func getAlternateContact(_ input: GetAlternateContactRequest, logger: Logger = .current) async throws -> GetAlternateContactResponse {
         try await self.client.execute(
             operation: "GetAlternateContact", 
             path: "/getAlternateContact", 
@@ -300,7 +300,7 @@ public struct Account: AWSService {
     public func getAlternateContact(
         accountId: String? = nil,
         alternateContactType: AlternateContactType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAlternateContactResponse {
         let input = GetAlternateContactRequest(
             accountId: accountId, 
@@ -312,7 +312,7 @@ public struct Account: AWSService {
     /// Retrieves the primary contact information of an Amazon Web Services account. For complete details about how to use the primary contact operations, see Update the primary contact for your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getContactInformation(_ input: GetContactInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactInformationResponse {
+    public func getContactInformation(_ input: GetContactInformationRequest, logger: Logger = .current) async throws -> GetContactInformationResponse {
         try await self.client.execute(
             operation: "GetContactInformation", 
             path: "/getContactInformation", 
@@ -330,7 +330,7 @@ public struct Account: AWSService {
     @inlinable
     public func getContactInformation(
         accountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactInformationResponse {
         let input = GetContactInformationRequest(
             accountId: accountId
@@ -341,7 +341,7 @@ public struct Account: AWSService {
     /// Retrieves information about the GovCloud account linked to the specified standard account (if it exists) including the GovCloud account ID and state. To use this API, an IAM user or role must have the account:GetGovCloudAccountInformation IAM permission.
     @Sendable
     @inlinable
-    public func getGovCloudAccountInformation(_ input: GetGovCloudAccountInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGovCloudAccountInformationResponse {
+    public func getGovCloudAccountInformation(_ input: GetGovCloudAccountInformationRequest, logger: Logger = .current) async throws -> GetGovCloudAccountInformationResponse {
         try await self.client.execute(
             operation: "GetGovCloudAccountInformation", 
             path: "/getGovCloudAccountInformation", 
@@ -359,7 +359,7 @@ public struct Account: AWSService {
     @inlinable
     public func getGovCloudAccountInformation(
         standardAccountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGovCloudAccountInformationResponse {
         let input = GetGovCloudAccountInformationRequest(
             standardAccountId: standardAccountId
@@ -370,7 +370,7 @@ public struct Account: AWSService {
     /// Retrieves the primary email address for the specified account.
     @Sendable
     @inlinable
-    public func getPrimaryEmail(_ input: GetPrimaryEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPrimaryEmailResponse {
+    public func getPrimaryEmail(_ input: GetPrimaryEmailRequest, logger: Logger = .current) async throws -> GetPrimaryEmailResponse {
         try await self.client.execute(
             operation: "GetPrimaryEmail", 
             path: "/getPrimaryEmail", 
@@ -388,7 +388,7 @@ public struct Account: AWSService {
     @inlinable
     public func getPrimaryEmail(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPrimaryEmailResponse {
         let input = GetPrimaryEmailRequest(
             accountId: accountId
@@ -399,7 +399,7 @@ public struct Account: AWSService {
     /// Retrieves the status of the most recent primary email update for the specified account. For complete details about how to update the primary email address, see Update the primary email address for your AWS account.
     @Sendable
     @inlinable
-    public func getPrimaryEmailUpdateStatus(_ input: GetPrimaryEmailUpdateStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPrimaryEmailUpdateStatusResponse {
+    public func getPrimaryEmailUpdateStatus(_ input: GetPrimaryEmailUpdateStatusRequest, logger: Logger = .current) async throws -> GetPrimaryEmailUpdateStatusResponse {
         try await self.client.execute(
             operation: "GetPrimaryEmailUpdateStatus", 
             path: "/getPrimaryEmailUpdateStatus", 
@@ -417,7 +417,7 @@ public struct Account: AWSService {
     @inlinable
     public func getPrimaryEmailUpdateStatus(
         accountId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPrimaryEmailUpdateStatusResponse {
         let input = GetPrimaryEmailUpdateStatusRequest(
             accountId: accountId
@@ -428,7 +428,7 @@ public struct Account: AWSService {
     /// Retrieves the opt-in status of a particular Region.
     @Sendable
     @inlinable
-    public func getRegionOptStatus(_ input: GetRegionOptStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegionOptStatusResponse {
+    public func getRegionOptStatus(_ input: GetRegionOptStatusRequest, logger: Logger = .current) async throws -> GetRegionOptStatusResponse {
         try await self.client.execute(
             operation: "GetRegionOptStatus", 
             path: "/getRegionOptStatus", 
@@ -448,7 +448,7 @@ public struct Account: AWSService {
     public func getRegionOptStatus(
         accountId: String? = nil,
         regionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegionOptStatusResponse {
         let input = GetRegionOptStatusRequest(
             accountId: accountId, 
@@ -460,7 +460,7 @@ public struct Account: AWSService {
     /// Lists all the Regions for a given account and their respective opt-in statuses. Optionally, this list can be filtered by the region-opt-status-contains parameter.
     @Sendable
     @inlinable
-    public func listRegions(_ input: ListRegionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegionsResponse {
+    public func listRegions(_ input: ListRegionsRequest, logger: Logger = .current) async throws -> ListRegionsResponse {
         try await self.client.execute(
             operation: "ListRegions", 
             path: "/listRegions", 
@@ -484,7 +484,7 @@ public struct Account: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         regionOptStatusContains: [RegionOptStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegionsResponse {
         let input = ListRegionsRequest(
             accountId: accountId, 
@@ -498,7 +498,7 @@ public struct Account: AWSService {
     /// Updates the account name of the specified account. To use this API, IAM principals must have the account:PutAccountName IAM permission.
     @Sendable
     @inlinable
-    public func putAccountName(_ input: PutAccountNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putAccountName(_ input: PutAccountNameRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutAccountName", 
             path: "/putAccountName", 
@@ -518,7 +518,7 @@ public struct Account: AWSService {
     public func putAccountName(
         accountId: String? = nil,
         accountName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutAccountNameRequest(
             accountId: accountId, 
@@ -530,7 +530,7 @@ public struct Account: AWSService {
     /// Modifies the specified alternate contact attached to an Amazon Web Services account. For complete details about how to use the alternate contact operations, see Update the alternate contacts for your Amazon Web Services account.  Before you can update the alternate contact information for an Amazon Web Services account that is managed by Organizations, you must first enable integration between Amazon Web Services Account Management and Organizations. For more information, see Enable trusted access for Amazon Web Services Account Management.
     @Sendable
     @inlinable
-    public func putAlternateContact(_ input: PutAlternateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putAlternateContact(_ input: PutAlternateContactRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutAlternateContact", 
             path: "/putAlternateContact", 
@@ -558,7 +558,7 @@ public struct Account: AWSService {
         name: String,
         phoneNumber: String,
         title: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutAlternateContactRequest(
             accountId: accountId, 
@@ -574,7 +574,7 @@ public struct Account: AWSService {
     /// Updates the primary contact information of an Amazon Web Services account. For complete details about how to use the primary contact operations, see Update the primary contact for your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func putContactInformation(_ input: PutContactInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putContactInformation(_ input: PutContactInformationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutContactInformation", 
             path: "/putContactInformation", 
@@ -594,7 +594,7 @@ public struct Account: AWSService {
     public func putContactInformation(
         accountId: String? = nil,
         contactInformation: ContactInformation,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutContactInformationRequest(
             accountId: accountId, 
@@ -606,7 +606,7 @@ public struct Account: AWSService {
     /// Starts the process to update the primary email address for the specified account.
     @Sendable
     @inlinable
-    public func startPrimaryEmailUpdate(_ input: StartPrimaryEmailUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPrimaryEmailUpdateResponse {
+    public func startPrimaryEmailUpdate(_ input: StartPrimaryEmailUpdateRequest, logger: Logger = .current) async throws -> StartPrimaryEmailUpdateResponse {
         try await self.client.execute(
             operation: "StartPrimaryEmailUpdate", 
             path: "/startPrimaryEmailUpdate", 
@@ -626,7 +626,7 @@ public struct Account: AWSService {
     public func startPrimaryEmailUpdate(
         accountId: String,
         primaryEmail: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPrimaryEmailUpdateResponse {
         let input = StartPrimaryEmailUpdateRequest(
             accountId: accountId, 
@@ -657,7 +657,7 @@ extension Account {
     @inlinable
     public func listRegionsPaginator(
         _ input: ListRegionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegionsRequest, ListRegionsResponse> {
         return .init(
             input: input,
@@ -679,7 +679,7 @@ extension Account {
         accountId: String? = nil,
         maxResults: Int? = nil,
         regionOptStatusContains: [RegionOptStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegionsRequest, ListRegionsResponse> {
         let input = ListRegionsRequest(
             accountId: accountId, 

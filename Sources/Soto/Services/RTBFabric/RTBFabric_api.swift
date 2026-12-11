@@ -120,7 +120,7 @@ public struct RTBFabric: AWSService {
     /// Accepts a link request between gateways. When a requester gateway requests to link with a responder gateway, the responder can use this operation to accept the link request and establish the connection.
     @Sendable
     @inlinable
-    public func acceptLink(_ input: AcceptLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptLinkResponse {
+    public func acceptLink(_ input: AcceptLinkRequest, logger: Logger = .current) async throws -> AcceptLinkResponse {
         try await self.client.execute(
             operation: "AcceptLink", 
             path: "/gateway/{gatewayId}/link/{linkId}/accept", 
@@ -146,7 +146,7 @@ public struct RTBFabric: AWSService {
         linkId: String,
         logSettings: LinkLogSettings,
         timeoutInMillis: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptLinkResponse {
         let input = AcceptLinkRequest(
             attributes: attributes, 
@@ -161,7 +161,7 @@ public struct RTBFabric: AWSService {
     /// Associates an ACM certificate with a responder gateway.
     @Sendable
     @inlinable
-    public func associateCertificate(_ input: AssociateCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateCertificateResponse {
+    public func associateCertificate(_ input: AssociateCertificateRequest, logger: Logger = .current) async throws -> AssociateCertificateResponse {
         try await self.client.execute(
             operation: "AssociateCertificate", 
             path: "/responder-gateway/{gatewayId}/certificate", 
@@ -183,7 +183,7 @@ public struct RTBFabric: AWSService {
         acmCertificateArn: String,
         clientToken: String = AssociateCertificateRequest.idempotencyToken(),
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateCertificateResponse {
         let input = AssociateCertificateRequest(
             acmCertificateArn: acmCertificateArn, 
@@ -196,7 +196,7 @@ public struct RTBFabric: AWSService {
     /// Creates an inbound external link.
     @Sendable
     @inlinable
-    public func createInboundExternalLink(_ input: CreateInboundExternalLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInboundExternalLinkResponse {
+    public func createInboundExternalLink(_ input: CreateInboundExternalLinkRequest, logger: Logger = .current) async throws -> CreateInboundExternalLinkResponse {
         try await self.client.execute(
             operation: "CreateInboundExternalLink", 
             path: "/responder-gateway/{gatewayId}/inbound-external-link", 
@@ -222,7 +222,7 @@ public struct RTBFabric: AWSService {
         gatewayId: String,
         logSettings: LinkLogSettings,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInboundExternalLinkResponse {
         let input = CreateInboundExternalLinkRequest(
             attributes: attributes, 
@@ -237,7 +237,7 @@ public struct RTBFabric: AWSService {
     /// Creates a new link between gateways. Establishes a connection that allows gateways to communicate and exchange bid requests and responses.
     @Sendable
     @inlinable
-    public func createLink(_ input: CreateLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLinkResponse {
+    public func createLink(_ input: CreateLinkRequest, logger: Logger = .current) async throws -> CreateLinkResponse {
         try await self.client.execute(
             operation: "CreateLink", 
             path: "/gateway/{gatewayId}/create-link", 
@@ -267,7 +267,7 @@ public struct RTBFabric: AWSService {
         peerGatewayId: String,
         tags: [String: String]? = nil,
         timeoutInMillis: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLinkResponse {
         let input = CreateLinkRequest(
             attributes: attributes, 
@@ -284,7 +284,7 @@ public struct RTBFabric: AWSService {
     /// Creates a routing rule for a link. Routing rules use priority-based evaluation where lower priority numbers are evaluated first. Each rule specifies conditions that must all match for the rule to apply.
     @Sendable
     @inlinable
-    public func createLinkRoutingRule(_ input: CreateLinkRoutingRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLinkRoutingRuleResponse {
+    public func createLinkRoutingRule(_ input: CreateLinkRoutingRuleRequest, logger: Logger = .current) async throws -> CreateLinkRoutingRuleResponse {
         try await self.client.execute(
             operation: "CreateLinkRoutingRule", 
             path: "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule", 
@@ -312,7 +312,7 @@ public struct RTBFabric: AWSService {
         linkId: String,
         priority: Int,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLinkRoutingRuleResponse {
         let input = CreateLinkRoutingRuleRequest(
             clientToken: clientToken, 
@@ -328,7 +328,7 @@ public struct RTBFabric: AWSService {
     /// Creates an outbound external link.
     @Sendable
     @inlinable
-    public func createOutboundExternalLink(_ input: CreateOutboundExternalLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOutboundExternalLinkResponse {
+    public func createOutboundExternalLink(_ input: CreateOutboundExternalLinkRequest, logger: Logger = .current) async throws -> CreateOutboundExternalLinkResponse {
         try await self.client.execute(
             operation: "CreateOutboundExternalLink", 
             path: "/requester-gateway/{gatewayId}/outbound-external-link", 
@@ -356,7 +356,7 @@ public struct RTBFabric: AWSService {
         logSettings: LinkLogSettings,
         publicEndpoint: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOutboundExternalLinkResponse {
         let input = CreateOutboundExternalLinkRequest(
             attributes: attributes, 
@@ -372,7 +372,7 @@ public struct RTBFabric: AWSService {
     /// Creates a requester gateway.
     @Sendable
     @inlinable
-    public func createRequesterGateway(_ input: CreateRequesterGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRequesterGatewayResponse {
+    public func createRequesterGateway(_ input: CreateRequesterGatewayRequest, logger: Logger = .current) async throws -> CreateRequesterGatewayResponse {
         try await self.client.execute(
             operation: "CreateRequesterGateway", 
             path: "/requester-gateway", 
@@ -400,7 +400,7 @@ public struct RTBFabric: AWSService {
         subnetIds: [String],
         tags: [String: String]? = nil,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRequesterGatewayResponse {
         let input = CreateRequesterGatewayRequest(
             clientToken: clientToken, 
@@ -416,7 +416,7 @@ public struct RTBFabric: AWSService {
     /// Creates a responder gateway.  A domain name or managed endpoint is required.
     @Sendable
     @inlinable
-    public func createResponderGateway(_ input: CreateResponderGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResponderGatewayResponse {
+    public func createResponderGateway(_ input: CreateResponderGatewayRequest, logger: Logger = .current) async throws -> CreateResponderGatewayResponse {
         try await self.client.execute(
             operation: "CreateResponderGateway", 
             path: "/responder-gateway", 
@@ -460,7 +460,7 @@ public struct RTBFabric: AWSService {
         tags: [String: String]? = nil,
         trustStoreConfiguration: TrustStoreConfiguration? = nil,
         vpcId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResponderGatewayResponse {
         let input = CreateResponderGatewayRequest(
             clientRoutingPolicy: clientRoutingPolicy, 
@@ -484,7 +484,7 @@ public struct RTBFabric: AWSService {
     /// Deletes an inbound external link.
     @Sendable
     @inlinable
-    public func deleteInboundExternalLink(_ input: DeleteInboundExternalLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInboundExternalLinkResponse {
+    public func deleteInboundExternalLink(_ input: DeleteInboundExternalLinkRequest, logger: Logger = .current) async throws -> DeleteInboundExternalLinkResponse {
         try await self.client.execute(
             operation: "DeleteInboundExternalLink", 
             path: "/responder-gateway/{gatewayId}/inbound-external-link/{linkId}", 
@@ -504,7 +504,7 @@ public struct RTBFabric: AWSService {
     public func deleteInboundExternalLink(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInboundExternalLinkResponse {
         let input = DeleteInboundExternalLinkRequest(
             gatewayId: gatewayId, 
@@ -516,7 +516,7 @@ public struct RTBFabric: AWSService {
     /// Deletes a link between gateways. Permanently removes the connection between gateways. This action cannot be undone.
     @Sendable
     @inlinable
-    public func deleteLink(_ input: DeleteLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLinkResponse {
+    public func deleteLink(_ input: DeleteLinkRequest, logger: Logger = .current) async throws -> DeleteLinkResponse {
         try await self.client.execute(
             operation: "DeleteLink", 
             path: "/gateway/{gatewayId}/link/{linkId}", 
@@ -536,7 +536,7 @@ public struct RTBFabric: AWSService {
     public func deleteLink(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLinkResponse {
         let input = DeleteLinkRequest(
             gatewayId: gatewayId, 
@@ -548,7 +548,7 @@ public struct RTBFabric: AWSService {
     /// Deletes a routing rule from a link.
     @Sendable
     @inlinable
-    public func deleteLinkRoutingRule(_ input: DeleteLinkRoutingRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLinkRoutingRuleResponse {
+    public func deleteLinkRoutingRule(_ input: DeleteLinkRoutingRuleRequest, logger: Logger = .current) async throws -> DeleteLinkRoutingRuleResponse {
         try await self.client.execute(
             operation: "DeleteLinkRoutingRule", 
             path: "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}", 
@@ -570,7 +570,7 @@ public struct RTBFabric: AWSService {
         gatewayId: String,
         linkId: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLinkRoutingRuleResponse {
         let input = DeleteLinkRoutingRuleRequest(
             gatewayId: gatewayId, 
@@ -583,7 +583,7 @@ public struct RTBFabric: AWSService {
     /// Deletes an outbound external link.
     @Sendable
     @inlinable
-    public func deleteOutboundExternalLink(_ input: DeleteOutboundExternalLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOutboundExternalLinkResponse {
+    public func deleteOutboundExternalLink(_ input: DeleteOutboundExternalLinkRequest, logger: Logger = .current) async throws -> DeleteOutboundExternalLinkResponse {
         try await self.client.execute(
             operation: "DeleteOutboundExternalLink", 
             path: "/requester-gateway/{gatewayId}/outbound-external-link/{linkId}", 
@@ -603,7 +603,7 @@ public struct RTBFabric: AWSService {
     public func deleteOutboundExternalLink(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOutboundExternalLinkResponse {
         let input = DeleteOutboundExternalLinkRequest(
             gatewayId: gatewayId, 
@@ -615,7 +615,7 @@ public struct RTBFabric: AWSService {
     /// Deletes a requester gateway.
     @Sendable
     @inlinable
-    public func deleteRequesterGateway(_ input: DeleteRequesterGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRequesterGatewayResponse {
+    public func deleteRequesterGateway(_ input: DeleteRequesterGatewayRequest, logger: Logger = .current) async throws -> DeleteRequesterGatewayResponse {
         try await self.client.execute(
             operation: "DeleteRequesterGateway", 
             path: "/requester-gateway/{gatewayId}", 
@@ -633,7 +633,7 @@ public struct RTBFabric: AWSService {
     @inlinable
     public func deleteRequesterGateway(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRequesterGatewayResponse {
         let input = DeleteRequesterGatewayRequest(
             gatewayId: gatewayId
@@ -644,7 +644,7 @@ public struct RTBFabric: AWSService {
     /// Deletes a responder gateway.
     @Sendable
     @inlinable
-    public func deleteResponderGateway(_ input: DeleteResponderGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResponderGatewayResponse {
+    public func deleteResponderGateway(_ input: DeleteResponderGatewayRequest, logger: Logger = .current) async throws -> DeleteResponderGatewayResponse {
         try await self.client.execute(
             operation: "DeleteResponderGateway", 
             path: "/responder-gateway/{gatewayId}", 
@@ -662,7 +662,7 @@ public struct RTBFabric: AWSService {
     @inlinable
     public func deleteResponderGateway(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResponderGatewayResponse {
         let input = DeleteResponderGatewayRequest(
             gatewayId: gatewayId
@@ -673,7 +673,7 @@ public struct RTBFabric: AWSService {
     /// Removes a certificate association from a responder gateway.
     @Sendable
     @inlinable
-    public func disassociateCertificate(_ input: DisassociateCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateCertificateResponse {
+    public func disassociateCertificate(_ input: DisassociateCertificateRequest, logger: Logger = .current) async throws -> DisassociateCertificateResponse {
         try await self.client.execute(
             operation: "DisassociateCertificate", 
             path: "/responder-gateway/{gatewayId}/certificate", 
@@ -693,7 +693,7 @@ public struct RTBFabric: AWSService {
     public func disassociateCertificate(
         acmCertificateArn: String,
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateCertificateResponse {
         let input = DisassociateCertificateRequest(
             acmCertificateArn: acmCertificateArn, 
@@ -705,7 +705,7 @@ public struct RTBFabric: AWSService {
     /// Retrieves the details of a certificate association with a responder gateway.
     @Sendable
     @inlinable
-    public func getCertificateAssociation(_ input: GetCertificateAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCertificateAssociationResponse {
+    public func getCertificateAssociation(_ input: GetCertificateAssociationRequest, logger: Logger = .current) async throws -> GetCertificateAssociationResponse {
         try await self.client.execute(
             operation: "GetCertificateAssociation", 
             path: "/responder-gateway/{gatewayId}/certificate", 
@@ -725,7 +725,7 @@ public struct RTBFabric: AWSService {
     public func getCertificateAssociation(
         acmCertificateArn: String,
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCertificateAssociationResponse {
         let input = GetCertificateAssociationRequest(
             acmCertificateArn: acmCertificateArn, 
@@ -737,7 +737,7 @@ public struct RTBFabric: AWSService {
     /// Retrieves information about an inbound external link.
     @Sendable
     @inlinable
-    public func getInboundExternalLink(_ input: GetInboundExternalLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInboundExternalLinkResponse {
+    public func getInboundExternalLink(_ input: GetInboundExternalLinkRequest, logger: Logger = .current) async throws -> GetInboundExternalLinkResponse {
         try await self.client.execute(
             operation: "GetInboundExternalLink", 
             path: "/responder-gateway/{gatewayId}/inbound-external-link/{linkId}", 
@@ -757,7 +757,7 @@ public struct RTBFabric: AWSService {
     public func getInboundExternalLink(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInboundExternalLinkResponse {
         let input = GetInboundExternalLinkRequest(
             gatewayId: gatewayId, 
@@ -769,7 +769,7 @@ public struct RTBFabric: AWSService {
     /// Retrieves information about a link between gateways. Returns detailed information about the link configuration, status, and associated gateways.
     @Sendable
     @inlinable
-    public func getLink(_ input: GetLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLinkResponse {
+    public func getLink(_ input: GetLinkRequest, logger: Logger = .current) async throws -> GetLinkResponse {
         try await self.client.execute(
             operation: "GetLink", 
             path: "/gateway/{gatewayId}/link/{linkId}", 
@@ -789,7 +789,7 @@ public struct RTBFabric: AWSService {
     public func getLink(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLinkResponse {
         let input = GetLinkRequest(
             gatewayId: gatewayId, 
@@ -801,7 +801,7 @@ public struct RTBFabric: AWSService {
     /// Retrieves the details of a routing rule for a link.
     @Sendable
     @inlinable
-    public func getLinkRoutingRule(_ input: GetLinkRoutingRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLinkRoutingRuleResponse {
+    public func getLinkRoutingRule(_ input: GetLinkRoutingRuleRequest, logger: Logger = .current) async throws -> GetLinkRoutingRuleResponse {
         try await self.client.execute(
             operation: "GetLinkRoutingRule", 
             path: "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}", 
@@ -823,7 +823,7 @@ public struct RTBFabric: AWSService {
         gatewayId: String,
         linkId: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLinkRoutingRuleResponse {
         let input = GetLinkRoutingRuleRequest(
             gatewayId: gatewayId, 
@@ -836,7 +836,7 @@ public struct RTBFabric: AWSService {
     /// Retrieves information about an outbound external link.
     @Sendable
     @inlinable
-    public func getOutboundExternalLink(_ input: GetOutboundExternalLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOutboundExternalLinkResponse {
+    public func getOutboundExternalLink(_ input: GetOutboundExternalLinkRequest, logger: Logger = .current) async throws -> GetOutboundExternalLinkResponse {
         try await self.client.execute(
             operation: "GetOutboundExternalLink", 
             path: "/requester-gateway/{gatewayId}/outbound-external-link/{linkId}", 
@@ -856,7 +856,7 @@ public struct RTBFabric: AWSService {
     public func getOutboundExternalLink(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOutboundExternalLinkResponse {
         let input = GetOutboundExternalLinkRequest(
             gatewayId: gatewayId, 
@@ -868,7 +868,7 @@ public struct RTBFabric: AWSService {
     /// Retrieves information about a requester gateway.
     @Sendable
     @inlinable
-    public func getRequesterGateway(_ input: GetRequesterGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRequesterGatewayResponse {
+    public func getRequesterGateway(_ input: GetRequesterGatewayRequest, logger: Logger = .current) async throws -> GetRequesterGatewayResponse {
         try await self.client.execute(
             operation: "GetRequesterGateway", 
             path: "/requester-gateway/{gatewayId}", 
@@ -886,7 +886,7 @@ public struct RTBFabric: AWSService {
     @inlinable
     public func getRequesterGateway(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRequesterGatewayResponse {
         let input = GetRequesterGatewayRequest(
             gatewayId: gatewayId
@@ -897,7 +897,7 @@ public struct RTBFabric: AWSService {
     /// Retrieves information about a responder gateway.
     @Sendable
     @inlinable
-    public func getResponderGateway(_ input: GetResponderGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResponderGatewayResponse {
+    public func getResponderGateway(_ input: GetResponderGatewayRequest, logger: Logger = .current) async throws -> GetResponderGatewayResponse {
         try await self.client.execute(
             operation: "GetResponderGateway", 
             path: "/responder-gateway/{gatewayId}", 
@@ -915,7 +915,7 @@ public struct RTBFabric: AWSService {
     @inlinable
     public func getResponderGateway(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResponderGatewayResponse {
         let input = GetResponderGatewayRequest(
             gatewayId: gatewayId
@@ -926,7 +926,7 @@ public struct RTBFabric: AWSService {
     /// Lists the certificate associations for a responder gateway.
     @Sendable
     @inlinable
-    public func listCertificateAssociations(_ input: ListCertificateAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificateAssociationsResponse {
+    public func listCertificateAssociations(_ input: ListCertificateAssociationsRequest, logger: Logger = .current) async throws -> ListCertificateAssociationsResponse {
         try await self.client.execute(
             operation: "ListCertificateAssociations", 
             path: "/responder-gateway/{gatewayId}/certificates", 
@@ -948,7 +948,7 @@ public struct RTBFabric: AWSService {
         gatewayId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificateAssociationsResponse {
         let input = ListCertificateAssociationsRequest(
             gatewayId: gatewayId, 
@@ -961,7 +961,7 @@ public struct RTBFabric: AWSService {
     /// Lists the routing rules for a link.
     @Sendable
     @inlinable
-    public func listLinkRoutingRules(_ input: ListLinkRoutingRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLinkRoutingRulesResponse {
+    public func listLinkRoutingRules(_ input: ListLinkRoutingRulesRequest, logger: Logger = .current) async throws -> ListLinkRoutingRulesResponse {
         try await self.client.execute(
             operation: "ListLinkRoutingRules", 
             path: "/responder-gateway/{gatewayId}/link/{linkId}/routing-rules", 
@@ -985,7 +985,7 @@ public struct RTBFabric: AWSService {
         linkId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLinkRoutingRulesResponse {
         let input = ListLinkRoutingRulesRequest(
             gatewayId: gatewayId, 
@@ -999,7 +999,7 @@ public struct RTBFabric: AWSService {
     /// Lists links associated with gateways. Returns a list of all links for the specified gateways, including their status and configuration details.
     @Sendable
     @inlinable
-    public func listLinks(_ input: ListLinksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLinksResponse {
+    public func listLinks(_ input: ListLinksRequest, logger: Logger = .current) async throws -> ListLinksResponse {
         try await self.client.execute(
             operation: "ListLinks", 
             path: "/gateway/{gatewayId}/links/", 
@@ -1021,7 +1021,7 @@ public struct RTBFabric: AWSService {
         gatewayId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLinksResponse {
         let input = ListLinksRequest(
             gatewayId: gatewayId, 
@@ -1034,7 +1034,7 @@ public struct RTBFabric: AWSService {
     /// Lists requester gateways.
     @Sendable
     @inlinable
-    public func listRequesterGateways(_ input: ListRequesterGatewaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRequesterGatewaysResponse {
+    public func listRequesterGateways(_ input: ListRequesterGatewaysRequest, logger: Logger = .current) async throws -> ListRequesterGatewaysResponse {
         try await self.client.execute(
             operation: "ListRequesterGateways", 
             path: "/requester-gateways", 
@@ -1054,7 +1054,7 @@ public struct RTBFabric: AWSService {
     public func listRequesterGateways(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRequesterGatewaysResponse {
         let input = ListRequesterGatewaysRequest(
             maxResults: maxResults, 
@@ -1066,7 +1066,7 @@ public struct RTBFabric: AWSService {
     /// Lists reponder gateways.
     @Sendable
     @inlinable
-    public func listResponderGateways(_ input: ListResponderGatewaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResponderGatewaysResponse {
+    public func listResponderGateways(_ input: ListResponderGatewaysRequest, logger: Logger = .current) async throws -> ListResponderGatewaysResponse {
         try await self.client.execute(
             operation: "ListResponderGateways", 
             path: "/responder-gateways", 
@@ -1086,7 +1086,7 @@ public struct RTBFabric: AWSService {
     public func listResponderGateways(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResponderGatewaysResponse {
         let input = ListResponderGatewaysRequest(
             maxResults: maxResults, 
@@ -1098,7 +1098,7 @@ public struct RTBFabric: AWSService {
     /// Lists tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1116,7 +1116,7 @@ public struct RTBFabric: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1127,7 +1127,7 @@ public struct RTBFabric: AWSService {
     /// Rejects a link request between gateways. When a requester gateway requests to link with a responder gateway, the responder can use this operation to decline the link request.
     @Sendable
     @inlinable
-    public func rejectLink(_ input: RejectLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectLinkResponse {
+    public func rejectLink(_ input: RejectLinkRequest, logger: Logger = .current) async throws -> RejectLinkResponse {
         try await self.client.execute(
             operation: "RejectLink", 
             path: "/gateway/{gatewayId}/link/{linkId}/reject", 
@@ -1147,7 +1147,7 @@ public struct RTBFabric: AWSService {
     public func rejectLink(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectLinkResponse {
         let input = RejectLinkRequest(
             gatewayId: gatewayId, 
@@ -1159,7 +1159,7 @@ public struct RTBFabric: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1179,7 +1179,7 @@ public struct RTBFabric: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1191,7 +1191,7 @@ public struct RTBFabric: AWSService {
     /// Removes a tag or tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1211,7 +1211,7 @@ public struct RTBFabric: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1223,7 +1223,7 @@ public struct RTBFabric: AWSService {
     /// Updates the configuration of a link between gateways. Allows you to modify settings and parameters for an existing link.
     @Sendable
     @inlinable
-    public func updateLink(_ input: UpdateLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLinkResponse {
+    public func updateLink(_ input: UpdateLinkRequest, logger: Logger = .current) async throws -> UpdateLinkResponse {
         try await self.client.execute(
             operation: "UpdateLink", 
             path: "/gateway/{gatewayId}/link/{linkId}", 
@@ -1247,7 +1247,7 @@ public struct RTBFabric: AWSService {
         linkId: String,
         logSettings: LinkLogSettings? = nil,
         timeoutInMillis: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLinkResponse {
         let input = UpdateLinkRequest(
             gatewayId: gatewayId, 
@@ -1261,7 +1261,7 @@ public struct RTBFabric: AWSService {
     /// Updates a link module flow.
     @Sendable
     @inlinable
-    public func updateLinkModuleFlow(_ input: UpdateLinkModuleFlowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLinkModuleFlowResponse {
+    public func updateLinkModuleFlow(_ input: UpdateLinkModuleFlowRequest, logger: Logger = .current) async throws -> UpdateLinkModuleFlowResponse {
         try await self.client.execute(
             operation: "UpdateLinkModuleFlow", 
             path: "/gateway/{gatewayId}/link/{linkId}/module-flow", 
@@ -1285,7 +1285,7 @@ public struct RTBFabric: AWSService {
         gatewayId: String,
         linkId: String,
         modules: [ModuleConfiguration],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLinkModuleFlowResponse {
         let input = UpdateLinkModuleFlowRequest(
             clientToken: clientToken, 
@@ -1299,7 +1299,7 @@ public struct RTBFabric: AWSService {
     /// Updates a routing rule for a link.
     @Sendable
     @inlinable
-    public func updateLinkRoutingRule(_ input: UpdateLinkRoutingRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLinkRoutingRuleResponse {
+    public func updateLinkRoutingRule(_ input: UpdateLinkRoutingRuleRequest, logger: Logger = .current) async throws -> UpdateLinkRoutingRuleResponse {
         try await self.client.execute(
             operation: "UpdateLinkRoutingRule", 
             path: "/responder-gateway/{gatewayId}/link/{linkId}/routing-rule/{ruleId}", 
@@ -1325,7 +1325,7 @@ public struct RTBFabric: AWSService {
         linkId: String,
         priority: Int,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLinkRoutingRuleResponse {
         let input = UpdateLinkRoutingRuleRequest(
             conditions: conditions, 
@@ -1340,7 +1340,7 @@ public struct RTBFabric: AWSService {
     /// Updates a requester gateway.
     @Sendable
     @inlinable
-    public func updateRequesterGateway(_ input: UpdateRequesterGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRequesterGatewayResponse {
+    public func updateRequesterGateway(_ input: UpdateRequesterGatewayRequest, logger: Logger = .current) async throws -> UpdateRequesterGatewayResponse {
         try await self.client.execute(
             operation: "UpdateRequesterGateway", 
             path: "/requester-gateway/{gatewayId}/update", 
@@ -1362,7 +1362,7 @@ public struct RTBFabric: AWSService {
         clientToken: String = UpdateRequesterGatewayRequest.idempotencyToken(),
         description: String? = nil,
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRequesterGatewayResponse {
         let input = UpdateRequesterGatewayRequest(
             clientToken: clientToken, 
@@ -1375,7 +1375,7 @@ public struct RTBFabric: AWSService {
     /// Updates the description, Auto Scaling group managed endpoint configuration, trust store configuration, and client routing policy of a responder gateway. This operation also updates the protocols list in the listener configuration. You cannot change the domainName, port, and protocol values that you set when you create a responder gateway. To change any of them, delete the gateway and create a new one.
     @Sendable
     @inlinable
-    public func updateResponderGateway(_ input: UpdateResponderGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResponderGatewayResponse {
+    public func updateResponderGateway(_ input: UpdateResponderGatewayRequest, logger: Logger = .current) async throws -> UpdateResponderGatewayResponse {
         try await self.client.execute(
             operation: "UpdateResponderGateway", 
             path: "/responder-gateway/{gatewayId}/update", 
@@ -1411,7 +1411,7 @@ public struct RTBFabric: AWSService {
         port: Int,
         protocol: `Protocol`,
         trustStoreConfiguration: TrustStoreConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResponderGatewayResponse {
         let input = UpdateResponderGatewayRequest(
             clientRoutingPolicy: clientRoutingPolicy, 
@@ -1450,7 +1450,7 @@ extension RTBFabric {
     @inlinable
     public func listCertificateAssociationsPaginator(
         _ input: ListCertificateAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCertificateAssociationsRequest, ListCertificateAssociationsResponse> {
         return .init(
             input: input,
@@ -1470,7 +1470,7 @@ extension RTBFabric {
     public func listCertificateAssociationsPaginator(
         gatewayId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCertificateAssociationsRequest, ListCertificateAssociationsResponse> {
         let input = ListCertificateAssociationsRequest(
             gatewayId: gatewayId, 
@@ -1487,7 +1487,7 @@ extension RTBFabric {
     @inlinable
     public func listLinkRoutingRulesPaginator(
         _ input: ListLinkRoutingRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLinkRoutingRulesRequest, ListLinkRoutingRulesResponse> {
         return .init(
             input: input,
@@ -1509,7 +1509,7 @@ extension RTBFabric {
         gatewayId: String,
         linkId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLinkRoutingRulesRequest, ListLinkRoutingRulesResponse> {
         let input = ListLinkRoutingRulesRequest(
             gatewayId: gatewayId, 
@@ -1527,7 +1527,7 @@ extension RTBFabric {
     @inlinable
     public func listLinksPaginator(
         _ input: ListLinksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLinksRequest, ListLinksResponse> {
         return .init(
             input: input,
@@ -1547,7 +1547,7 @@ extension RTBFabric {
     public func listLinksPaginator(
         gatewayId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLinksRequest, ListLinksResponse> {
         let input = ListLinksRequest(
             gatewayId: gatewayId, 
@@ -1564,7 +1564,7 @@ extension RTBFabric {
     @inlinable
     public func listRequesterGatewaysPaginator(
         _ input: ListRequesterGatewaysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRequesterGatewaysRequest, ListRequesterGatewaysResponse> {
         return .init(
             input: input,
@@ -1582,7 +1582,7 @@ extension RTBFabric {
     @inlinable
     public func listRequesterGatewaysPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRequesterGatewaysRequest, ListRequesterGatewaysResponse> {
         let input = ListRequesterGatewaysRequest(
             maxResults: maxResults
@@ -1598,7 +1598,7 @@ extension RTBFabric {
     @inlinable
     public func listResponderGatewaysPaginator(
         _ input: ListResponderGatewaysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResponderGatewaysRequest, ListResponderGatewaysResponse> {
         return .init(
             input: input,
@@ -1616,7 +1616,7 @@ extension RTBFabric {
     @inlinable
     public func listResponderGatewaysPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResponderGatewaysRequest, ListResponderGatewaysResponse> {
         let input = ListResponderGatewaysRequest(
             maxResults: maxResults
@@ -1692,7 +1692,7 @@ extension RTBFabric {
     public func waitUntilCertificateAssociated(
         _ input: GetCertificateAssociationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetCertificateAssociationRequest, _>(
             acceptors: [
@@ -1717,7 +1717,7 @@ extension RTBFabric {
     public func waitUntilCertificateAssociated(
         acmCertificateArn: String,
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetCertificateAssociationRequest(
             acmCertificateArn: acmCertificateArn, 
@@ -1735,7 +1735,7 @@ extension RTBFabric {
     public func waitUntilCertificateDisassociated(
         _ input: GetCertificateAssociationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetCertificateAssociationRequest, _>(
             acceptors: [
@@ -1759,7 +1759,7 @@ extension RTBFabric {
     public func waitUntilCertificateDisassociated(
         acmCertificateArn: String,
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetCertificateAssociationRequest(
             acmCertificateArn: acmCertificateArn, 
@@ -1777,7 +1777,7 @@ extension RTBFabric {
     public func waitUntilInboundExternalLinkActive(
         _ input: GetInboundExternalLinkRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetInboundExternalLinkRequest, _>(
             acceptors: [
@@ -1802,7 +1802,7 @@ extension RTBFabric {
     public func waitUntilInboundExternalLinkActive(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetInboundExternalLinkRequest(
             gatewayId: gatewayId, 
@@ -1820,7 +1820,7 @@ extension RTBFabric {
     public func waitUntilInboundExternalLinkDeleted(
         _ input: GetInboundExternalLinkRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetInboundExternalLinkRequest, _>(
             acceptors: [
@@ -1843,7 +1843,7 @@ extension RTBFabric {
     public func waitUntilInboundExternalLinkDeleted(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetInboundExternalLinkRequest(
             gatewayId: gatewayId, 
@@ -1861,7 +1861,7 @@ extension RTBFabric {
     public func waitUntilLinkAccepted(
         _ input: GetLinkRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRequest, _>(
             acceptors: [
@@ -1885,7 +1885,7 @@ extension RTBFabric {
     public func waitUntilLinkAccepted(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetLinkRequest(
             gatewayId: gatewayId, 
@@ -1903,7 +1903,7 @@ extension RTBFabric {
     public func waitUntilLinkActive(
         _ input: GetLinkRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRequest, _>(
             acceptors: [
@@ -1927,7 +1927,7 @@ extension RTBFabric {
     public func waitUntilLinkActive(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetLinkRequest(
             gatewayId: gatewayId, 
@@ -1945,7 +1945,7 @@ extension RTBFabric {
     public func waitUntilLinkDeleted(
         _ input: GetLinkRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRequest, _>(
             acceptors: [
@@ -1968,7 +1968,7 @@ extension RTBFabric {
     public func waitUntilLinkDeleted(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetLinkRequest(
             gatewayId: gatewayId, 
@@ -1986,7 +1986,7 @@ extension RTBFabric {
     public func waitUntilLinkRoutingRuleActive(
         _ input: GetLinkRoutingRuleRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRoutingRuleRequest, _>(
             acceptors: [
@@ -2011,7 +2011,7 @@ extension RTBFabric {
         gatewayId: String,
         linkId: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetLinkRoutingRuleRequest(
             gatewayId: gatewayId, 
@@ -2030,7 +2030,7 @@ extension RTBFabric {
     public func waitUntilLinkRoutingRuleDeleted(
         _ input: GetLinkRoutingRuleRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRoutingRuleRequest, _>(
             acceptors: [
@@ -2055,7 +2055,7 @@ extension RTBFabric {
         gatewayId: String,
         linkId: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetLinkRoutingRuleRequest(
             gatewayId: gatewayId, 
@@ -2074,7 +2074,7 @@ extension RTBFabric {
     public func waitUntilOutboundExternalLinkActive(
         _ input: GetOutboundExternalLinkRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetOutboundExternalLinkRequest, _>(
             acceptors: [
@@ -2099,7 +2099,7 @@ extension RTBFabric {
     public func waitUntilOutboundExternalLinkActive(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetOutboundExternalLinkRequest(
             gatewayId: gatewayId, 
@@ -2117,7 +2117,7 @@ extension RTBFabric {
     public func waitUntilOutboundExternalLinkDeleted(
         _ input: GetOutboundExternalLinkRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetOutboundExternalLinkRequest, _>(
             acceptors: [
@@ -2140,7 +2140,7 @@ extension RTBFabric {
     public func waitUntilOutboundExternalLinkDeleted(
         gatewayId: String,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetOutboundExternalLinkRequest(
             gatewayId: gatewayId, 
@@ -2158,7 +2158,7 @@ extension RTBFabric {
     public func waitUntilRequesterGatewayActive(
         _ input: GetRequesterGatewayRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRequesterGatewayRequest, _>(
             acceptors: [
@@ -2180,7 +2180,7 @@ extension RTBFabric {
     @inlinable
     public func waitUntilRequesterGatewayActive(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRequesterGatewayRequest(
             gatewayId: gatewayId
@@ -2197,7 +2197,7 @@ extension RTBFabric {
     public func waitUntilRequesterGatewayDeleted(
         _ input: GetRequesterGatewayRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetRequesterGatewayRequest, _>(
             acceptors: [
@@ -2219,7 +2219,7 @@ extension RTBFabric {
     @inlinable
     public func waitUntilRequesterGatewayDeleted(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetRequesterGatewayRequest(
             gatewayId: gatewayId
@@ -2236,7 +2236,7 @@ extension RTBFabric {
     public func waitUntilResponderGatewayActive(
         _ input: GetResponderGatewayRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetResponderGatewayRequest, _>(
             acceptors: [
@@ -2258,7 +2258,7 @@ extension RTBFabric {
     @inlinable
     public func waitUntilResponderGatewayActive(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetResponderGatewayRequest(
             gatewayId: gatewayId
@@ -2275,7 +2275,7 @@ extension RTBFabric {
     public func waitUntilResponderGatewayDeleted(
         _ input: GetResponderGatewayRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetResponderGatewayRequest, _>(
             acceptors: [
@@ -2297,7 +2297,7 @@ extension RTBFabric {
     @inlinable
     public func waitUntilResponderGatewayDeleted(
         gatewayId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetResponderGatewayRequest(
             gatewayId: gatewayId

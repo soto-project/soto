@@ -169,7 +169,7 @@ public struct LambdaCore: AWSService {
     /// Creates a network connector that enables Lambda compute resources to route outbound traffic through your Amazon VPC. The network connector provisions elastic network interfaces (ENIs) in the subnets you specify, providing a managed network path to private resources such as databases, caches, and internal APIs. This operation is asynchronous. The network connector starts in PENDING state while ENIs are provisioned in your VPC (provisioning typically takes up to 10 minutes). Use GetNetworkConnector to poll the connector state until it reaches ACTIVE. Once active, you can attach the connector to Lambda MicroVMs at run time using the egressNetworkConnectors parameter on RunMicroVm. This operation is idempotent when you provide a ClientToken — if you retry a request that completed successfully using the same client token, the operation returns the existing connector without creating a duplicate.
     @Sendable
     @inlinable
-    public func createNetworkConnector(_ input: CreateNetworkConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNetworkConnectorResponse {
+    public func createNetworkConnector(_ input: CreateNetworkConnectorRequest, logger: Logger = .current) async throws -> CreateNetworkConnectorResponse {
         try await self.client.execute(
             operation: "CreateNetworkConnector", 
             path: "/2026-04-04/network-connectors", 
@@ -195,7 +195,7 @@ public struct LambdaCore: AWSService {
         name: String,
         operatorRole: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNetworkConnectorResponse {
         let input = CreateNetworkConnectorRequest(
             clientToken: clientToken, 
@@ -210,7 +210,7 @@ public struct LambdaCore: AWSService {
     /// Initiates deletion of a network connector. The connector transitions to DELETING state while elastic network interfaces are cleaned up asynchronously. After deletion completes, subsequent calls to GetNetworkConnector return ResourceNotFoundException. This operation is idempotent — calling delete on a connector that is already deleting or has been deleted succeeds without error. You can delete connectors in ACTIVE or FAILED states. Before deleting a connector, ensure that no Lambda MicroVMs are using it, as they will lose VPC egress connectivity immediately.
     @Sendable
     @inlinable
-    public func deleteNetworkConnector(_ input: DeleteNetworkConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkConnectorResponse {
+    public func deleteNetworkConnector(_ input: DeleteNetworkConnectorRequest, logger: Logger = .current) async throws -> DeleteNetworkConnectorResponse {
         try await self.client.execute(
             operation: "DeleteNetworkConnector", 
             path: "/2026-04-04/network-connectors/{Identifier}", 
@@ -228,7 +228,7 @@ public struct LambdaCore: AWSService {
     @inlinable
     public func deleteNetworkConnector(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNetworkConnectorResponse {
         let input = DeleteNetworkConnectorRequest(
             identifier: identifier
@@ -239,7 +239,7 @@ public struct LambdaCore: AWSService {
     /// Retrieves the current configuration, state, and metadata of a network connector. The Identifier parameter accepts the connector ID, name, or full ARN. Use this operation to poll connector state after creation or update, or to inspect the current VPC configuration and any failure reasons. The response includes the full connector configuration, current state, and — if the connector has been updated — the LastUpdateStatus and LastUpdateStatusReasonCode fields that indicate whether the most recent update succeeded or failed.
     @Sendable
     @inlinable
-    public func getNetworkConnector(_ input: GetNetworkConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkConnectorResponse {
+    public func getNetworkConnector(_ input: GetNetworkConnectorRequest, logger: Logger = .current) async throws -> GetNetworkConnectorResponse {
         try await self.client.execute(
             operation: "GetNetworkConnector", 
             path: "/2026-04-04/network-connectors/{Identifier}", 
@@ -257,7 +257,7 @@ public struct LambdaCore: AWSService {
     @inlinable
     public func getNetworkConnector(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNetworkConnectorResponse {
         let input = GetNetworkConnectorRequest(
             identifier: identifier
@@ -268,7 +268,7 @@ public struct LambdaCore: AWSService {
     /// Returns a paginated list of network connectors in your account for the current Region. You can optionally filter results by connector state. Use the Marker parameter from a previous response to retrieve the next page of results. Each item in the response includes the connector ARN, name, ID, type, current state, and last modified timestamp. To retrieve full configuration details for a specific connector, use GetNetworkConnector.
     @Sendable
     @inlinable
-    public func listNetworkConnectors(_ input: ListNetworkConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkConnectorsResponse {
+    public func listNetworkConnectors(_ input: ListNetworkConnectorsRequest, logger: Logger = .current) async throws -> ListNetworkConnectorsResponse {
         try await self.client.execute(
             operation: "ListNetworkConnectors", 
             path: "/2026-04-04/network-connectors", 
@@ -290,7 +290,7 @@ public struct LambdaCore: AWSService {
         marker: String? = nil,
         maxItems: Int? = nil,
         state: NetworkConnectorState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNetworkConnectorsResponse {
         let input = ListNetworkConnectorsRequest(
             marker: marker, 
@@ -303,7 +303,7 @@ public struct LambdaCore: AWSService {
     /// Updates the VPC configuration or operator role of an existing network connector. You can modify the subnet IDs, security group IDs, network protocol, or operator role. The connector must be in ACTIVE state to accept updates. This operation is asynchronous. The connector remains in ACTIVE state during the update — existing workloads that reference this connector are not disrupted. Use GetNetworkConnector to monitor the LastUpdateStatus field, which transitions through InProgress to Successful or Failed. If the update fails, the LastUpdateStatusReasonCode field provides a specific error code for troubleshooting. This operation is idempotent when you provide a ClientToken.
     @Sendable
     @inlinable
-    public func updateNetworkConnector(_ input: UpdateNetworkConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNetworkConnectorResponse {
+    public func updateNetworkConnector(_ input: UpdateNetworkConnectorRequest, logger: Logger = .current) async throws -> UpdateNetworkConnectorResponse {
         try await self.client.execute(
             operation: "UpdateNetworkConnector", 
             path: "/2026-04-04/network-connectors/{Identifier}", 
@@ -327,7 +327,7 @@ public struct LambdaCore: AWSService {
         configuration: NetworkConnectorConfiguration? = nil,
         identifier: String,
         operatorRole: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNetworkConnectorResponse {
         let input = UpdateNetworkConnectorRequest(
             clientToken: clientToken, 
@@ -360,7 +360,7 @@ extension LambdaCore {
     @inlinable
     public func listNetworkConnectorsPaginator(
         _ input: ListNetworkConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNetworkConnectorsRequest, ListNetworkConnectorsResponse> {
         return .init(
             input: input,
@@ -380,7 +380,7 @@ extension LambdaCore {
     public func listNetworkConnectorsPaginator(
         maxItems: Int? = nil,
         state: NetworkConnectorState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNetworkConnectorsRequest, ListNetworkConnectorsResponse> {
         let input = ListNetworkConnectorsRequest(
             maxItems: maxItems, 

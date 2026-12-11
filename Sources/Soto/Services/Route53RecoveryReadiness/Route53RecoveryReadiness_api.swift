@@ -120,7 +120,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Creates a cell in an account.
     @Sendable
     @inlinable
-    public func createCell(_ input: CreateCellRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCellResponse {
+    public func createCell(_ input: CreateCellRequest, logger: Logger = .current) async throws -> CreateCellResponse {
         try await self.client.execute(
             operation: "CreateCell", 
             path: "/cells", 
@@ -142,7 +142,7 @@ public struct Route53RecoveryReadiness: AWSService {
         cellName: String? = nil,
         cells: [String]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCellResponse {
         let input = CreateCellRequest(
             cellName: cellName, 
@@ -155,7 +155,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Creates a cross-account readiness authorization. This lets you authorize another account to work with Route 53 Application Recovery Controller, for example, to check the readiness status of resources in a separate account.
     @Sendable
     @inlinable
-    public func createCrossAccountAuthorization(_ input: CreateCrossAccountAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCrossAccountAuthorizationResponse {
+    public func createCrossAccountAuthorization(_ input: CreateCrossAccountAuthorizationRequest, logger: Logger = .current) async throws -> CreateCrossAccountAuthorizationResponse {
         try await self.client.execute(
             operation: "CreateCrossAccountAuthorization", 
             path: "/crossaccountauthorizations", 
@@ -173,7 +173,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func createCrossAccountAuthorization(
         crossAccountAuthorization: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCrossAccountAuthorizationResponse {
         let input = CreateCrossAccountAuthorizationRequest(
             crossAccountAuthorization: crossAccountAuthorization
@@ -184,7 +184,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Creates a readiness check in an account. A readiness check monitors a resource set in your application, such as a set of Amazon Aurora instances, that Application Recovery Controller is auditing recovery readiness for. The audits run once every minute on every resource that's associated with a readiness check.
     @Sendable
     @inlinable
-    public func createReadinessCheck(_ input: CreateReadinessCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReadinessCheckResponse {
+    public func createReadinessCheck(_ input: CreateReadinessCheckRequest, logger: Logger = .current) async throws -> CreateReadinessCheckResponse {
         try await self.client.execute(
             operation: "CreateReadinessCheck", 
             path: "/readinesschecks", 
@@ -206,7 +206,7 @@ public struct Route53RecoveryReadiness: AWSService {
         readinessCheckName: String? = nil,
         resourceSetName: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReadinessCheckResponse {
         let input = CreateReadinessCheckRequest(
             readinessCheckName: readinessCheckName, 
@@ -219,7 +219,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Creates a recovery group in an account. A recovery group corresponds to an application and includes a list of the cells that make up the application.
     @Sendable
     @inlinable
-    public func createRecoveryGroup(_ input: CreateRecoveryGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRecoveryGroupResponse {
+    public func createRecoveryGroup(_ input: CreateRecoveryGroupRequest, logger: Logger = .current) async throws -> CreateRecoveryGroupResponse {
         try await self.client.execute(
             operation: "CreateRecoveryGroup", 
             path: "/recoverygroups", 
@@ -241,7 +241,7 @@ public struct Route53RecoveryReadiness: AWSService {
         cells: [String]? = nil,
         recoveryGroupName: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRecoveryGroupResponse {
         let input = CreateRecoveryGroupRequest(
             cells: cells, 
@@ -254,7 +254,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Creates a resource set. A resource set is a set of resources of one type that span multiple cells. You can associate a resource set with a readiness check to monitor the resources for failover readiness.
     @Sendable
     @inlinable
-    public func createResourceSet(_ input: CreateResourceSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceSetResponse {
+    public func createResourceSet(_ input: CreateResourceSetRequest, logger: Logger = .current) async throws -> CreateResourceSetResponse {
         try await self.client.execute(
             operation: "CreateResourceSet", 
             path: "/resourcesets", 
@@ -278,7 +278,7 @@ public struct Route53RecoveryReadiness: AWSService {
         resourceSetName: String? = nil,
         resourceSetType: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateResourceSetResponse {
         let input = CreateResourceSetRequest(
             resources: resources, 
@@ -292,7 +292,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Delete a cell. When successful, the response code is 204, with no response body.
     @Sendable
     @inlinable
-    public func deleteCell(_ input: DeleteCellRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCell(_ input: DeleteCellRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCell", 
             path: "/cells/{CellName}", 
@@ -310,7 +310,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func deleteCell(
         cellName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCellRequest(
             cellName: cellName
@@ -321,7 +321,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Deletes cross account readiness authorization.
     @Sendable
     @inlinable
-    public func deleteCrossAccountAuthorization(_ input: DeleteCrossAccountAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCrossAccountAuthorizationResponse {
+    public func deleteCrossAccountAuthorization(_ input: DeleteCrossAccountAuthorizationRequest, logger: Logger = .current) async throws -> DeleteCrossAccountAuthorizationResponse {
         try await self.client.execute(
             operation: "DeleteCrossAccountAuthorization", 
             path: "/crossaccountauthorizations/{CrossAccountAuthorization}", 
@@ -339,7 +339,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func deleteCrossAccountAuthorization(
         crossAccountAuthorization: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCrossAccountAuthorizationResponse {
         let input = DeleteCrossAccountAuthorizationRequest(
             crossAccountAuthorization: crossAccountAuthorization
@@ -350,7 +350,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Deletes a readiness check.
     @Sendable
     @inlinable
-    public func deleteReadinessCheck(_ input: DeleteReadinessCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteReadinessCheck(_ input: DeleteReadinessCheckRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteReadinessCheck", 
             path: "/readinesschecks/{ReadinessCheckName}", 
@@ -368,7 +368,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func deleteReadinessCheck(
         readinessCheckName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteReadinessCheckRequest(
             readinessCheckName: readinessCheckName
@@ -379,7 +379,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Deletes a recovery group.
     @Sendable
     @inlinable
-    public func deleteRecoveryGroup(_ input: DeleteRecoveryGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRecoveryGroup(_ input: DeleteRecoveryGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRecoveryGroup", 
             path: "/recoverygroups/{RecoveryGroupName}", 
@@ -397,7 +397,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func deleteRecoveryGroup(
         recoveryGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRecoveryGroupRequest(
             recoveryGroupName: recoveryGroupName
@@ -408,7 +408,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Deletes a resource set.
     @Sendable
     @inlinable
-    public func deleteResourceSet(_ input: DeleteResourceSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourceSet(_ input: DeleteResourceSetRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourceSet", 
             path: "/resourcesets/{ResourceSetName}", 
@@ -426,7 +426,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func deleteResourceSet(
         resourceSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourceSetRequest(
             resourceSetName: resourceSetName
@@ -437,7 +437,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Gets recommendations about architecture designs for improving resiliency for an application, based on a recovery group.
     @Sendable
     @inlinable
-    public func getArchitectureRecommendations(_ input: GetArchitectureRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetArchitectureRecommendationsResponse {
+    public func getArchitectureRecommendations(_ input: GetArchitectureRecommendationsRequest, logger: Logger = .current) async throws -> GetArchitectureRecommendationsResponse {
         try await self.client.execute(
             operation: "GetArchitectureRecommendations", 
             path: "/recoverygroups/{RecoveryGroupName}/architectureRecommendations", 
@@ -459,7 +459,7 @@ public struct Route53RecoveryReadiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         recoveryGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetArchitectureRecommendationsResponse {
         let input = GetArchitectureRecommendationsRequest(
             maxResults: maxResults, 
@@ -472,7 +472,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Gets information about a cell including cell name, cell Amazon Resource Name (ARN), ARNs of nested cells for this cell, and a list of those cell ARNs with their associated recovery group ARNs.
     @Sendable
     @inlinable
-    public func getCell(_ input: GetCellRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCellResponse {
+    public func getCell(_ input: GetCellRequest, logger: Logger = .current) async throws -> GetCellResponse {
         try await self.client.execute(
             operation: "GetCell", 
             path: "/cells/{CellName}", 
@@ -490,7 +490,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func getCell(
         cellName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCellResponse {
         let input = GetCellRequest(
             cellName: cellName
@@ -501,7 +501,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Gets readiness for a cell. Aggregates the readiness of all the resources that are associated with the cell into a single value.
     @Sendable
     @inlinable
-    public func getCellReadinessSummary(_ input: GetCellReadinessSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCellReadinessSummaryResponse {
+    public func getCellReadinessSummary(_ input: GetCellReadinessSummaryRequest, logger: Logger = .current) async throws -> GetCellReadinessSummaryResponse {
         try await self.client.execute(
             operation: "GetCellReadinessSummary", 
             path: "/cellreadiness/{CellName}", 
@@ -523,7 +523,7 @@ public struct Route53RecoveryReadiness: AWSService {
         cellName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCellReadinessSummaryResponse {
         let input = GetCellReadinessSummaryRequest(
             cellName: cellName, 
@@ -536,7 +536,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Gets details about a readiness check.
     @Sendable
     @inlinable
-    public func getReadinessCheck(_ input: GetReadinessCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReadinessCheckResponse {
+    public func getReadinessCheck(_ input: GetReadinessCheckRequest, logger: Logger = .current) async throws -> GetReadinessCheckResponse {
         try await self.client.execute(
             operation: "GetReadinessCheck", 
             path: "/readinesschecks/{ReadinessCheckName}", 
@@ -554,7 +554,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func getReadinessCheck(
         readinessCheckName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReadinessCheckResponse {
         let input = GetReadinessCheckRequest(
             readinessCheckName: readinessCheckName
@@ -565,7 +565,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Gets individual readiness status for a readiness check. To see the overall readiness status for a recovery group, that considers the readiness status for all the readiness checks in the recovery group, use GetRecoveryGroupReadinessSummary.
     @Sendable
     @inlinable
-    public func getReadinessCheckResourceStatus(_ input: GetReadinessCheckResourceStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReadinessCheckResourceStatusResponse {
+    public func getReadinessCheckResourceStatus(_ input: GetReadinessCheckResourceStatusRequest, logger: Logger = .current) async throws -> GetReadinessCheckResourceStatusResponse {
         try await self.client.execute(
             operation: "GetReadinessCheckResourceStatus", 
             path: "/readinesschecks/{ReadinessCheckName}/resource/{ResourceIdentifier}/status", 
@@ -589,7 +589,7 @@ public struct Route53RecoveryReadiness: AWSService {
         nextToken: String? = nil,
         readinessCheckName: String,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReadinessCheckResourceStatusResponse {
         let input = GetReadinessCheckResourceStatusRequest(
             maxResults: maxResults, 
@@ -603,7 +603,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Gets the readiness status for an individual readiness check. To see the overall readiness status for a recovery group, that considers the readiness status for all the readiness checks in a recovery group, use GetRecoveryGroupReadinessSummary.
     @Sendable
     @inlinable
-    public func getReadinessCheckStatus(_ input: GetReadinessCheckStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReadinessCheckStatusResponse {
+    public func getReadinessCheckStatus(_ input: GetReadinessCheckStatusRequest, logger: Logger = .current) async throws -> GetReadinessCheckStatusResponse {
         try await self.client.execute(
             operation: "GetReadinessCheckStatus", 
             path: "/readinesschecks/{ReadinessCheckName}/status", 
@@ -625,7 +625,7 @@ public struct Route53RecoveryReadiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         readinessCheckName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReadinessCheckStatusResponse {
         let input = GetReadinessCheckStatusRequest(
             maxResults: maxResults, 
@@ -638,7 +638,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Gets details about a recovery group, including a list of the cells that are included in it.
     @Sendable
     @inlinable
-    public func getRecoveryGroup(_ input: GetRecoveryGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecoveryGroupResponse {
+    public func getRecoveryGroup(_ input: GetRecoveryGroupRequest, logger: Logger = .current) async throws -> GetRecoveryGroupResponse {
         try await self.client.execute(
             operation: "GetRecoveryGroup", 
             path: "/recoverygroups/{RecoveryGroupName}", 
@@ -656,7 +656,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func getRecoveryGroup(
         recoveryGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecoveryGroupResponse {
         let input = GetRecoveryGroupRequest(
             recoveryGroupName: recoveryGroupName
@@ -667,7 +667,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Displays a summary of information about a recovery group's readiness status. Includes the readiness checks for resources in the recovery group and the readiness status of each one.
     @Sendable
     @inlinable
-    public func getRecoveryGroupReadinessSummary(_ input: GetRecoveryGroupReadinessSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecoveryGroupReadinessSummaryResponse {
+    public func getRecoveryGroupReadinessSummary(_ input: GetRecoveryGroupReadinessSummaryRequest, logger: Logger = .current) async throws -> GetRecoveryGroupReadinessSummaryResponse {
         try await self.client.execute(
             operation: "GetRecoveryGroupReadinessSummary", 
             path: "/recoverygroupreadiness/{RecoveryGroupName}", 
@@ -689,7 +689,7 @@ public struct Route53RecoveryReadiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         recoveryGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRecoveryGroupReadinessSummaryResponse {
         let input = GetRecoveryGroupReadinessSummaryRequest(
             maxResults: maxResults, 
@@ -702,7 +702,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Displays the details about a resource set, including a list of the resources in the set.
     @Sendable
     @inlinable
-    public func getResourceSet(_ input: GetResourceSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceSetResponse {
+    public func getResourceSet(_ input: GetResourceSetRequest, logger: Logger = .current) async throws -> GetResourceSetResponse {
         try await self.client.execute(
             operation: "GetResourceSet", 
             path: "/resourcesets/{ResourceSetName}", 
@@ -720,7 +720,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func getResourceSet(
         resourceSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceSetResponse {
         let input = GetResourceSetRequest(
             resourceSetName: resourceSetName
@@ -731,7 +731,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Lists the cells for an account.
     @Sendable
     @inlinable
-    public func listCells(_ input: ListCellsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCellsResponse {
+    public func listCells(_ input: ListCellsRequest, logger: Logger = .current) async throws -> ListCellsResponse {
         try await self.client.execute(
             operation: "ListCells", 
             path: "/cells", 
@@ -751,7 +751,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func listCells(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCellsResponse {
         let input = ListCellsRequest(
             maxResults: maxResults, 
@@ -763,7 +763,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Lists the cross-account readiness authorizations that are in place for an account.
     @Sendable
     @inlinable
-    public func listCrossAccountAuthorizations(_ input: ListCrossAccountAuthorizationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCrossAccountAuthorizationsResponse {
+    public func listCrossAccountAuthorizations(_ input: ListCrossAccountAuthorizationsRequest, logger: Logger = .current) async throws -> ListCrossAccountAuthorizationsResponse {
         try await self.client.execute(
             operation: "ListCrossAccountAuthorizations", 
             path: "/crossaccountauthorizations", 
@@ -783,7 +783,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func listCrossAccountAuthorizations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCrossAccountAuthorizationsResponse {
         let input = ListCrossAccountAuthorizationsRequest(
             maxResults: maxResults, 
@@ -795,7 +795,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Lists the readiness checks for an account.
     @Sendable
     @inlinable
-    public func listReadinessChecks(_ input: ListReadinessChecksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReadinessChecksResponse {
+    public func listReadinessChecks(_ input: ListReadinessChecksRequest, logger: Logger = .current) async throws -> ListReadinessChecksResponse {
         try await self.client.execute(
             operation: "ListReadinessChecks", 
             path: "/readinesschecks", 
@@ -815,7 +815,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func listReadinessChecks(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReadinessChecksResponse {
         let input = ListReadinessChecksRequest(
             maxResults: maxResults, 
@@ -827,7 +827,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Lists the recovery groups in an account.
     @Sendable
     @inlinable
-    public func listRecoveryGroups(_ input: ListRecoveryGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecoveryGroupsResponse {
+    public func listRecoveryGroups(_ input: ListRecoveryGroupsRequest, logger: Logger = .current) async throws -> ListRecoveryGroupsResponse {
         try await self.client.execute(
             operation: "ListRecoveryGroups", 
             path: "/recoverygroups", 
@@ -847,7 +847,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func listRecoveryGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecoveryGroupsResponse {
         let input = ListRecoveryGroupsRequest(
             maxResults: maxResults, 
@@ -859,7 +859,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Lists the resource sets in an account.
     @Sendable
     @inlinable
-    public func listResourceSets(_ input: ListResourceSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceSetsResponse {
+    public func listResourceSets(_ input: ListResourceSetsRequest, logger: Logger = .current) async throws -> ListResourceSetsResponse {
         try await self.client.execute(
             operation: "ListResourceSets", 
             path: "/resourcesets", 
@@ -879,7 +879,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func listResourceSets(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceSetsResponse {
         let input = ListResourceSetsRequest(
             maxResults: maxResults, 
@@ -891,7 +891,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Lists all readiness rules, or lists the readiness rules for a specific resource type.
     @Sendable
     @inlinable
-    public func listRules(_ input: ListRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRulesResponse {
+    public func listRules(_ input: ListRulesRequest, logger: Logger = .current) async throws -> ListRulesResponse {
         try await self.client.execute(
             operation: "ListRules", 
             path: "/rules", 
@@ -913,7 +913,7 @@ public struct Route53RecoveryReadiness: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRulesResponse {
         let input = ListRulesRequest(
             maxResults: maxResults, 
@@ -926,7 +926,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Lists the tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResources(_ input: ListTagsForResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourcesResponse {
+    public func listTagsForResources(_ input: ListTagsForResourcesRequest, logger: Logger = .current) async throws -> ListTagsForResourcesResponse {
         try await self.client.execute(
             operation: "ListTagsForResources", 
             path: "/tags/{ResourceArn}", 
@@ -944,7 +944,7 @@ public struct Route53RecoveryReadiness: AWSService {
     @inlinable
     public func listTagsForResources(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourcesResponse {
         let input = ListTagsForResourcesRequest(
             resourceArn: resourceArn
@@ -955,7 +955,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Adds a tag to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -975,7 +975,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -987,7 +987,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -1007,7 +1007,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1019,7 +1019,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Updates a cell to replace the list of nested cells with a new list of nested cells.
     @Sendable
     @inlinable
-    public func updateCell(_ input: UpdateCellRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCellResponse {
+    public func updateCell(_ input: UpdateCellRequest, logger: Logger = .current) async throws -> UpdateCellResponse {
         try await self.client.execute(
             operation: "UpdateCell", 
             path: "/cells/{CellName}", 
@@ -1039,7 +1039,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func updateCell(
         cellName: String,
         cells: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCellResponse {
         let input = UpdateCellRequest(
             cellName: cellName, 
@@ -1051,7 +1051,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Updates a readiness check.
     @Sendable
     @inlinable
-    public func updateReadinessCheck(_ input: UpdateReadinessCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReadinessCheckResponse {
+    public func updateReadinessCheck(_ input: UpdateReadinessCheckRequest, logger: Logger = .current) async throws -> UpdateReadinessCheckResponse {
         try await self.client.execute(
             operation: "UpdateReadinessCheck", 
             path: "/readinesschecks/{ReadinessCheckName}", 
@@ -1071,7 +1071,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func updateReadinessCheck(
         readinessCheckName: String,
         resourceSetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReadinessCheckResponse {
         let input = UpdateReadinessCheckRequest(
             readinessCheckName: readinessCheckName, 
@@ -1083,7 +1083,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Updates a recovery group.
     @Sendable
     @inlinable
-    public func updateRecoveryGroup(_ input: UpdateRecoveryGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecoveryGroupResponse {
+    public func updateRecoveryGroup(_ input: UpdateRecoveryGroupRequest, logger: Logger = .current) async throws -> UpdateRecoveryGroupResponse {
         try await self.client.execute(
             operation: "UpdateRecoveryGroup", 
             path: "/recoverygroups/{RecoveryGroupName}", 
@@ -1103,7 +1103,7 @@ public struct Route53RecoveryReadiness: AWSService {
     public func updateRecoveryGroup(
         cells: [String]? = nil,
         recoveryGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRecoveryGroupResponse {
         let input = UpdateRecoveryGroupRequest(
             cells: cells, 
@@ -1115,7 +1115,7 @@ public struct Route53RecoveryReadiness: AWSService {
     /// Updates a resource set.
     @Sendable
     @inlinable
-    public func updateResourceSet(_ input: UpdateResourceSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceSetResponse {
+    public func updateResourceSet(_ input: UpdateResourceSetRequest, logger: Logger = .current) async throws -> UpdateResourceSetResponse {
         try await self.client.execute(
             operation: "UpdateResourceSet", 
             path: "/resourcesets/{ResourceSetName}", 
@@ -1137,7 +1137,7 @@ public struct Route53RecoveryReadiness: AWSService {
         resources: [Resource]? = nil,
         resourceSetName: String,
         resourceSetType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceSetResponse {
         let input = UpdateResourceSetRequest(
             resources: resources, 
@@ -1169,7 +1169,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func getCellReadinessSummaryPaginator(
         _ input: GetCellReadinessSummaryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCellReadinessSummaryRequest, GetCellReadinessSummaryResponse> {
         return .init(
             input: input,
@@ -1189,7 +1189,7 @@ extension Route53RecoveryReadiness {
     public func getCellReadinessSummaryPaginator(
         cellName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCellReadinessSummaryRequest, GetCellReadinessSummaryResponse> {
         let input = GetCellReadinessSummaryRequest(
             cellName: cellName, 
@@ -1206,7 +1206,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func getReadinessCheckResourceStatusPaginator(
         _ input: GetReadinessCheckResourceStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetReadinessCheckResourceStatusRequest, GetReadinessCheckResourceStatusResponse> {
         return .init(
             input: input,
@@ -1228,7 +1228,7 @@ extension Route53RecoveryReadiness {
         maxResults: Int? = nil,
         readinessCheckName: String,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetReadinessCheckResourceStatusRequest, GetReadinessCheckResourceStatusResponse> {
         let input = GetReadinessCheckResourceStatusRequest(
             maxResults: maxResults, 
@@ -1246,7 +1246,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func getReadinessCheckStatusPaginator(
         _ input: GetReadinessCheckStatusRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetReadinessCheckStatusRequest, GetReadinessCheckStatusResponse> {
         return .init(
             input: input,
@@ -1266,7 +1266,7 @@ extension Route53RecoveryReadiness {
     public func getReadinessCheckStatusPaginator(
         maxResults: Int? = nil,
         readinessCheckName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetReadinessCheckStatusRequest, GetReadinessCheckStatusResponse> {
         let input = GetReadinessCheckStatusRequest(
             maxResults: maxResults, 
@@ -1283,7 +1283,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func getRecoveryGroupReadinessSummaryPaginator(
         _ input: GetRecoveryGroupReadinessSummaryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetRecoveryGroupReadinessSummaryRequest, GetRecoveryGroupReadinessSummaryResponse> {
         return .init(
             input: input,
@@ -1303,7 +1303,7 @@ extension Route53RecoveryReadiness {
     public func getRecoveryGroupReadinessSummaryPaginator(
         maxResults: Int? = nil,
         recoveryGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetRecoveryGroupReadinessSummaryRequest, GetRecoveryGroupReadinessSummaryResponse> {
         let input = GetRecoveryGroupReadinessSummaryRequest(
             maxResults: maxResults, 
@@ -1320,7 +1320,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listCellsPaginator(
         _ input: ListCellsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCellsRequest, ListCellsResponse> {
         return .init(
             input: input,
@@ -1338,7 +1338,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listCellsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCellsRequest, ListCellsResponse> {
         let input = ListCellsRequest(
             maxResults: maxResults
@@ -1354,7 +1354,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listCrossAccountAuthorizationsPaginator(
         _ input: ListCrossAccountAuthorizationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCrossAccountAuthorizationsRequest, ListCrossAccountAuthorizationsResponse> {
         return .init(
             input: input,
@@ -1372,7 +1372,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listCrossAccountAuthorizationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCrossAccountAuthorizationsRequest, ListCrossAccountAuthorizationsResponse> {
         let input = ListCrossAccountAuthorizationsRequest(
             maxResults: maxResults
@@ -1388,7 +1388,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listReadinessChecksPaginator(
         _ input: ListReadinessChecksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReadinessChecksRequest, ListReadinessChecksResponse> {
         return .init(
             input: input,
@@ -1406,7 +1406,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listReadinessChecksPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReadinessChecksRequest, ListReadinessChecksResponse> {
         let input = ListReadinessChecksRequest(
             maxResults: maxResults
@@ -1422,7 +1422,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listRecoveryGroupsPaginator(
         _ input: ListRecoveryGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecoveryGroupsRequest, ListRecoveryGroupsResponse> {
         return .init(
             input: input,
@@ -1440,7 +1440,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listRecoveryGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecoveryGroupsRequest, ListRecoveryGroupsResponse> {
         let input = ListRecoveryGroupsRequest(
             maxResults: maxResults
@@ -1456,7 +1456,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listResourceSetsPaginator(
         _ input: ListResourceSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceSetsRequest, ListResourceSetsResponse> {
         return .init(
             input: input,
@@ -1474,7 +1474,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listResourceSetsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceSetsRequest, ListResourceSetsResponse> {
         let input = ListResourceSetsRequest(
             maxResults: maxResults
@@ -1490,7 +1490,7 @@ extension Route53RecoveryReadiness {
     @inlinable
     public func listRulesPaginator(
         _ input: ListRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRulesRequest, ListRulesResponse> {
         return .init(
             input: input,
@@ -1510,7 +1510,7 @@ extension Route53RecoveryReadiness {
     public func listRulesPaginator(
         maxResults: Int? = nil,
         resourceType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRulesRequest, ListRulesResponse> {
         let input = ListRulesRequest(
             maxResults: maxResults, 

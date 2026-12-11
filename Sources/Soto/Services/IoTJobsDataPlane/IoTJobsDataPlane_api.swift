@@ -133,7 +133,7 @@ public struct IoTJobsDataPlane: AWSService {
     /// Gets details of a job execution. Requires permission to access the DescribeJobExecution action.
     @Sendable
     @inlinable
-    public func describeJobExecution(_ input: DescribeJobExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeJobExecutionResponse {
+    public func describeJobExecution(_ input: DescribeJobExecutionRequest, logger: Logger = .current) async throws -> DescribeJobExecutionResponse {
         try await self.client.execute(
             operation: "DescribeJobExecution", 
             path: "/things/{thingName}/jobs/{jobId}", 
@@ -157,7 +157,7 @@ public struct IoTJobsDataPlane: AWSService {
         includeJobDocument: Bool? = nil,
         jobId: String,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeJobExecutionResponse {
         let input = DescribeJobExecutionRequest(
             executionNumber: executionNumber, 
@@ -171,7 +171,7 @@ public struct IoTJobsDataPlane: AWSService {
     /// Gets the list of all jobs for a thing that are not in a terminal status. Requires permission to access the GetPendingJobExecutions action.
     @Sendable
     @inlinable
-    public func getPendingJobExecutions(_ input: GetPendingJobExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPendingJobExecutionsResponse {
+    public func getPendingJobExecutions(_ input: GetPendingJobExecutionsRequest, logger: Logger = .current) async throws -> GetPendingJobExecutionsResponse {
         try await self.client.execute(
             operation: "GetPendingJobExecutions", 
             path: "/things/{thingName}/jobs", 
@@ -189,7 +189,7 @@ public struct IoTJobsDataPlane: AWSService {
     @inlinable
     public func getPendingJobExecutions(
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPendingJobExecutionsResponse {
         let input = GetPendingJobExecutionsRequest(
             thingName: thingName
@@ -200,7 +200,7 @@ public struct IoTJobsDataPlane: AWSService {
     /// Using the command created with the CreateCommand API, start a command execution on a specific device.
     @Sendable
     @inlinable
-    public func startCommandExecution(_ input: StartCommandExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCommandExecutionResponse {
+    public func startCommandExecution(_ input: StartCommandExecutionRequest, logger: Logger = .current) async throws -> StartCommandExecutionResponse {
         try await self.client.execute(
             operation: "StartCommandExecution", 
             path: "/command-executions", 
@@ -226,7 +226,7 @@ public struct IoTJobsDataPlane: AWSService {
         executionTimeoutSeconds: Int64? = nil,
         parameters: [String: CommandParameterValue]? = nil,
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCommandExecutionResponse {
         let input = StartCommandExecutionRequest(
             clientToken: clientToken, 
@@ -241,7 +241,7 @@ public struct IoTJobsDataPlane: AWSService {
     /// Gets and starts the next pending (status IN_PROGRESS or QUEUED) job execution for a thing. Requires permission to access the StartNextPendingJobExecution action.
     @Sendable
     @inlinable
-    public func startNextPendingJobExecution(_ input: StartNextPendingJobExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartNextPendingJobExecutionResponse {
+    public func startNextPendingJobExecution(_ input: StartNextPendingJobExecutionRequest, logger: Logger = .current) async throws -> StartNextPendingJobExecutionResponse {
         try await self.client.execute(
             operation: "StartNextPendingJobExecution", 
             path: "/things/{thingName}/jobs/$next", 
@@ -263,7 +263,7 @@ public struct IoTJobsDataPlane: AWSService {
         statusDetails: [String: String]? = nil,
         stepTimeoutInMinutes: Int64? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartNextPendingJobExecutionResponse {
         let input = StartNextPendingJobExecutionRequest(
             statusDetails: statusDetails, 
@@ -276,7 +276,7 @@ public struct IoTJobsDataPlane: AWSService {
     /// Updates the status of a job execution. Requires permission to access the UpdateJobExecution action.
     @Sendable
     @inlinable
-    public func updateJobExecution(_ input: UpdateJobExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJobExecutionResponse {
+    public func updateJobExecution(_ input: UpdateJobExecutionRequest, logger: Logger = .current) async throws -> UpdateJobExecutionResponse {
         try await self.client.execute(
             operation: "UpdateJobExecution", 
             path: "/things/{thingName}/jobs/{jobId}", 
@@ -310,7 +310,7 @@ public struct IoTJobsDataPlane: AWSService {
         statusDetails: [String: String]? = nil,
         stepTimeoutInMinutes: Int64? = nil,
         thingName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJobExecutionResponse {
         let input = UpdateJobExecutionRequest(
             executionNumber: executionNumber, 

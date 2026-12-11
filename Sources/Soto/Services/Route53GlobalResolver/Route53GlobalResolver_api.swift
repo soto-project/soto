@@ -120,7 +120,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Associates a Route 53 private hosted zone with a Route 53 Global Resolver resource. This allows the resolver to resolve DNS queries for the private hosted zone from anywhere globally.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func associateHostedZone(_ input: AssociateHostedZoneInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateHostedZoneOutput {
+    public func associateHostedZone(_ input: AssociateHostedZoneInput, logger: Logger = .current) async throws -> AssociateHostedZoneOutput {
         try await self.client.execute(
             operation: "AssociateHostedZone", 
             path: "/hosted-zone-associations/{hostedZoneId}", 
@@ -142,7 +142,7 @@ public struct Route53GlobalResolver: AWSService {
         hostedZoneId: String,
         name: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateHostedZoneOutput {
         let input = AssociateHostedZoneInput(
             hostedZoneId: hostedZoneId, 
@@ -155,7 +155,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Creates multiple DNS firewall rules in a single operation. This is more efficient than creating rules individually when you need to set up multiple rules at once.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func batchCreateFirewallRule(_ input: BatchCreateFirewallRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateFirewallRuleOutput {
+    public func batchCreateFirewallRule(_ input: BatchCreateFirewallRuleInput, logger: Logger = .current) async throws -> BatchCreateFirewallRuleOutput {
         try await self.client.execute(
             operation: "BatchCreateFirewallRule", 
             path: "/firewall-rules/batch-create", 
@@ -173,7 +173,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func batchCreateFirewallRule(
         firewallRules: [BatchCreateFirewallRuleInputItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreateFirewallRuleOutput {
         let input = BatchCreateFirewallRuleInput(
             firewallRules: firewallRules
@@ -184,7 +184,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Deletes multiple DNS firewall rules in a single operation. This is more efficient than deleting rules individually.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func batchDeleteFirewallRule(_ input: BatchDeleteFirewallRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteFirewallRuleOutput {
+    public func batchDeleteFirewallRule(_ input: BatchDeleteFirewallRuleInput, logger: Logger = .current) async throws -> BatchDeleteFirewallRuleOutput {
         try await self.client.execute(
             operation: "BatchDeleteFirewallRule", 
             path: "/firewall-rules/batch-delete", 
@@ -202,7 +202,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func batchDeleteFirewallRule(
         firewallRules: [BatchDeleteFirewallRuleInputItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteFirewallRuleOutput {
         let input = BatchDeleteFirewallRuleInput(
             firewallRules: firewallRules
@@ -213,7 +213,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Updates multiple DNS firewall rules in a single operation. This is more efficient than updating rules individually.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func batchUpdateFirewallRule(_ input: BatchUpdateFirewallRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateFirewallRuleOutput {
+    public func batchUpdateFirewallRule(_ input: BatchUpdateFirewallRuleInput, logger: Logger = .current) async throws -> BatchUpdateFirewallRuleOutput {
         try await self.client.execute(
             operation: "BatchUpdateFirewallRule", 
             path: "/firewall-rules/batch-update", 
@@ -231,7 +231,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func batchUpdateFirewallRule(
         firewallRules: [BatchUpdateFirewallRuleInputItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateFirewallRuleOutput {
         let input = BatchUpdateFirewallRuleInput(
             firewallRules: firewallRules
@@ -242,7 +242,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Creates an access source for a DNS view. Access sources define IP addresses or CIDR ranges that are allowed to send DNS queries to the Route 53 Global Resolver, along with the permitted DNS protocols.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func createAccessSource(_ input: CreateAccessSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessSourceOutput {
+    public func createAccessSource(_ input: CreateAccessSourceInput, logger: Logger = .current) async throws -> CreateAccessSourceOutput {
         try await self.client.execute(
             operation: "CreateAccessSource", 
             path: "/access-sources", 
@@ -272,7 +272,7 @@ public struct Route53GlobalResolver: AWSService {
         name: String? = nil,
         protocol: DnsProtocol,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessSourceOutput {
         let input = CreateAccessSourceInput(
             cidr: cidr, 
@@ -289,7 +289,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Creates an access token for a DNS view. Access tokens provide token-based authentication for DNS-over-HTTPS (DoH) and DNS-over-TLS (DoT) connections to the Route 53 Global Resolver.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func createAccessToken(_ input: CreateAccessTokenInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessTokenOutput {
+    public func createAccessToken(_ input: CreateAccessTokenInput, logger: Logger = .current) async throws -> CreateAccessTokenOutput {
         try await self.client.execute(
             operation: "CreateAccessToken", 
             path: "/tokens/{dnsViewId}", 
@@ -315,7 +315,7 @@ public struct Route53GlobalResolver: AWSService {
         expiresAt: Date? = nil,
         name: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessTokenOutput {
         let input = CreateAccessTokenInput(
             clientToken: clientToken, 
@@ -330,7 +330,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Creates a DNS view within a Route 53 Global Resolver. A DNS view models end users, user groups, networks, and devices, and serves as a parent resource that holds configurations controlling access, authorization, DNS firewall rules, and forwarding rules.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func createDNSView(_ input: CreateDNSViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDNSViewOutput {
+    public func createDNSView(_ input: CreateDNSViewInput, logger: Logger = .current) async throws -> CreateDNSViewOutput {
         try await self.client.execute(
             operation: "CreateDNSView", 
             path: "/dns-views/{globalResolverId}", 
@@ -362,7 +362,7 @@ public struct Route53GlobalResolver: AWSService {
         globalResolverId: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDNSViewOutput {
         let input = CreateDNSViewInput(
             clientToken: clientToken, 
@@ -380,7 +380,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Creates a firewall domain list. Domain lists are reusable sets of domain specifications that you use in DNS firewall rules to allow, block, or alert on DNS queries to specific domains.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func createFirewallDomainList(_ input: CreateFirewallDomainListInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFirewallDomainListOutput {
+    public func createFirewallDomainList(_ input: CreateFirewallDomainListInput, logger: Logger = .current) async throws -> CreateFirewallDomainListOutput {
         try await self.client.execute(
             operation: "CreateFirewallDomainList", 
             path: "/firewall-domain-lists/{globalResolverId}", 
@@ -406,7 +406,7 @@ public struct Route53GlobalResolver: AWSService {
         globalResolverId: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFirewallDomainListOutput {
         let input = CreateFirewallDomainListInput(
             clientToken: clientToken, 
@@ -421,7 +421,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Creates a DNS firewall rule. Firewall rules define actions (ALLOW, BLOCK, or ALERT) to take on DNS queries that match specified domain lists, managed domain lists, or advanced threat protections.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func createFirewallRule(_ input: CreateFirewallRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFirewallRuleOutput {
+    public func createFirewallRule(_ input: CreateFirewallRuleInput, logger: Logger = .current) async throws -> CreateFirewallRuleOutput {
         try await self.client.execute(
             operation: "CreateFirewallRule", 
             path: "/firewall-rules", 
@@ -465,7 +465,7 @@ public struct Route53GlobalResolver: AWSService {
         name: String,
         priority: Int64? = nil,
         qType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateFirewallRuleOutput {
         let input = CreateFirewallRuleInput(
             action: action, 
@@ -489,7 +489,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Creates a new Route 53 Global Resolver instance. A Route 53 Global Resolver is a global, internet-accessible DNS resolver that provides secure DNS resolution for both public and private domains through global anycast IP addresses.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func createGlobalResolver(_ input: CreateGlobalResolverInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGlobalResolverOutput {
+    public func createGlobalResolver(_ input: CreateGlobalResolverInput, logger: Logger = .current) async throws -> CreateGlobalResolverOutput {
         try await self.client.execute(
             operation: "CreateGlobalResolver", 
             path: "/global-resolver", 
@@ -519,7 +519,7 @@ public struct Route53GlobalResolver: AWSService {
         observabilityRegion: String? = nil,
         regions: [String],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGlobalResolverOutput {
         let input = CreateGlobalResolverInput(
             clientToken: clientToken, 
@@ -536,7 +536,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Deletes an access source. This operation cannot be undone.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func deleteAccessSource(_ input: DeleteAccessSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessSourceOutput {
+    public func deleteAccessSource(_ input: DeleteAccessSourceInput, logger: Logger = .current) async throws -> DeleteAccessSourceOutput {
         try await self.client.execute(
             operation: "DeleteAccessSource", 
             path: "/access-sources/{accessSourceId}", 
@@ -554,7 +554,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func deleteAccessSource(
         accessSourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessSourceOutput {
         let input = DeleteAccessSourceInput(
             accessSourceId: accessSourceId
@@ -565,7 +565,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Deletes an access token. This operation cannot be undone.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func deleteAccessToken(_ input: DeleteAccessTokenInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessTokenOutput {
+    public func deleteAccessToken(_ input: DeleteAccessTokenInput, logger: Logger = .current) async throws -> DeleteAccessTokenOutput {
         try await self.client.execute(
             operation: "DeleteAccessToken", 
             path: "/tokens/{accessTokenId}", 
@@ -583,7 +583,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func deleteAccessToken(
         accessTokenId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccessTokenOutput {
         let input = DeleteAccessTokenInput(
             accessTokenId: accessTokenId
@@ -594,7 +594,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Deletes a DNS view. This operation cannot be undone.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func deleteDNSView(_ input: DeleteDNSViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDNSViewOutput {
+    public func deleteDNSView(_ input: DeleteDNSViewInput, logger: Logger = .current) async throws -> DeleteDNSViewOutput {
         try await self.client.execute(
             operation: "DeleteDNSView", 
             path: "/dns-views/{dnsViewId}", 
@@ -612,7 +612,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func deleteDNSView(
         dnsViewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDNSViewOutput {
         let input = DeleteDNSViewInput(
             dnsViewId: dnsViewId
@@ -623,7 +623,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Deletes a firewall domain list. This operation cannot be undone.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func deleteFirewallDomainList(_ input: DeleteFirewallDomainListInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFirewallDomainListOutput {
+    public func deleteFirewallDomainList(_ input: DeleteFirewallDomainListInput, logger: Logger = .current) async throws -> DeleteFirewallDomainListOutput {
         try await self.client.execute(
             operation: "DeleteFirewallDomainList", 
             path: "/firewall-domain-lists/{firewallDomainListId}", 
@@ -641,7 +641,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func deleteFirewallDomainList(
         firewallDomainListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFirewallDomainListOutput {
         let input = DeleteFirewallDomainListInput(
             firewallDomainListId: firewallDomainListId
@@ -652,7 +652,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Deletes a DNS firewall rule. This operation cannot be undone.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func deleteFirewallRule(_ input: DeleteFirewallRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFirewallRuleOutput {
+    public func deleteFirewallRule(_ input: DeleteFirewallRuleInput, logger: Logger = .current) async throws -> DeleteFirewallRuleOutput {
         try await self.client.execute(
             operation: "DeleteFirewallRule", 
             path: "/firewall-rules/{firewallRuleId}", 
@@ -670,7 +670,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func deleteFirewallRule(
         firewallRuleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFirewallRuleOutput {
         let input = DeleteFirewallRuleInput(
             firewallRuleId: firewallRuleId
@@ -681,7 +681,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Deletes a Route 53 Global Resolver instance. This operation cannot be undone. All associated DNS views, access sources, tokens, and firewall rules are also deleted.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func deleteGlobalResolver(_ input: DeleteGlobalResolverInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGlobalResolverOutput {
+    public func deleteGlobalResolver(_ input: DeleteGlobalResolverInput, logger: Logger = .current) async throws -> DeleteGlobalResolverOutput {
         try await self.client.execute(
             operation: "DeleteGlobalResolver", 
             path: "/global-resolver/{globalResolverId}", 
@@ -699,7 +699,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func deleteGlobalResolver(
         globalResolverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGlobalResolverOutput {
         let input = DeleteGlobalResolverInput(
             globalResolverId: globalResolverId
@@ -710,7 +710,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Disables a DNS view, preventing it from serving DNS queries.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func disableDNSView(_ input: DisableDNSViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableDNSViewOutput {
+    public func disableDNSView(_ input: DisableDNSViewInput, logger: Logger = .current) async throws -> DisableDNSViewOutput {
         try await self.client.execute(
             operation: "DisableDNSView", 
             path: "/dns-views/{dnsViewId}/disable", 
@@ -728,7 +728,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func disableDNSView(
         dnsViewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableDNSViewOutput {
         let input = DisableDNSViewInput(
             dnsViewId: dnsViewId
@@ -739,7 +739,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Disassociates a Route 53 private hosted zone from a Route 53 Global Resolver resource.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func disassociateHostedZone(_ input: DisassociateHostedZoneInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateHostedZoneOutput {
+    public func disassociateHostedZone(_ input: DisassociateHostedZoneInput, logger: Logger = .current) async throws -> DisassociateHostedZoneOutput {
         try await self.client.execute(
             operation: "DisassociateHostedZone", 
             path: "/hosted-zone-associations/hosted-zone/{hostedZoneId}/resource-arn/{resourceArn+}", 
@@ -759,7 +759,7 @@ public struct Route53GlobalResolver: AWSService {
     public func disassociateHostedZone(
         hostedZoneId: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateHostedZoneOutput {
         let input = DisassociateHostedZoneInput(
             hostedZoneId: hostedZoneId, 
@@ -771,7 +771,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Enables a disabled DNS view, allowing it to serve DNS queries again.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func enableDNSView(_ input: EnableDNSViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableDNSViewOutput {
+    public func enableDNSView(_ input: EnableDNSViewInput, logger: Logger = .current) async throws -> EnableDNSViewOutput {
         try await self.client.execute(
             operation: "EnableDNSView", 
             path: "/dns-views/{dnsViewId}/enable", 
@@ -789,7 +789,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func enableDNSView(
         dnsViewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableDNSViewOutput {
         let input = EnableDNSViewInput(
             dnsViewId: dnsViewId
@@ -800,7 +800,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Retrieves information about an access source.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func getAccessSource(_ input: GetAccessSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessSourceOutput {
+    public func getAccessSource(_ input: GetAccessSourceInput, logger: Logger = .current) async throws -> GetAccessSourceOutput {
         try await self.client.execute(
             operation: "GetAccessSource", 
             path: "/access-sources/{accessSourceId}", 
@@ -818,7 +818,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func getAccessSource(
         accessSourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessSourceOutput {
         let input = GetAccessSourceInput(
             accessSourceId: accessSourceId
@@ -829,7 +829,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Retrieves information about an access token.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func getAccessToken(_ input: GetAccessTokenInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccessTokenOutput {
+    public func getAccessToken(_ input: GetAccessTokenInput, logger: Logger = .current) async throws -> GetAccessTokenOutput {
         try await self.client.execute(
             operation: "GetAccessToken", 
             path: "/tokens/{accessTokenId}", 
@@ -847,7 +847,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func getAccessToken(
         accessTokenId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccessTokenOutput {
         let input = GetAccessTokenInput(
             accessTokenId: accessTokenId
@@ -858,7 +858,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Retrieves information about a DNS view.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func getDNSView(_ input: GetDNSViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDNSViewOutput {
+    public func getDNSView(_ input: GetDNSViewInput, logger: Logger = .current) async throws -> GetDNSViewOutput {
         try await self.client.execute(
             operation: "GetDNSView", 
             path: "/dns-views/{dnsViewId}", 
@@ -876,7 +876,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func getDNSView(
         dnsViewId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDNSViewOutput {
         let input = GetDNSViewInput(
             dnsViewId: dnsViewId
@@ -887,7 +887,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Retrieves information about a firewall domain list.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func getFirewallDomainList(_ input: GetFirewallDomainListInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFirewallDomainListOutput {
+    public func getFirewallDomainList(_ input: GetFirewallDomainListInput, logger: Logger = .current) async throws -> GetFirewallDomainListOutput {
         try await self.client.execute(
             operation: "GetFirewallDomainList", 
             path: "/firewall-domain-lists/{firewallDomainListId}", 
@@ -905,7 +905,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func getFirewallDomainList(
         firewallDomainListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFirewallDomainListOutput {
         let input = GetFirewallDomainListInput(
             firewallDomainListId: firewallDomainListId
@@ -916,7 +916,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Retrieves information about a DNS firewall rule.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func getFirewallRule(_ input: GetFirewallRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFirewallRuleOutput {
+    public func getFirewallRule(_ input: GetFirewallRuleInput, logger: Logger = .current) async throws -> GetFirewallRuleOutput {
         try await self.client.execute(
             operation: "GetFirewallRule", 
             path: "/firewall-rules/{firewallRuleId}", 
@@ -934,7 +934,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func getFirewallRule(
         firewallRuleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFirewallRuleOutput {
         let input = GetFirewallRuleInput(
             firewallRuleId: firewallRuleId
@@ -945,7 +945,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Retrieves information about a Route 53 Global Resolver instance.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func getGlobalResolver(_ input: GetGlobalResolverInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlobalResolverOutput {
+    public func getGlobalResolver(_ input: GetGlobalResolverInput, logger: Logger = .current) async throws -> GetGlobalResolverOutput {
         try await self.client.execute(
             operation: "GetGlobalResolver", 
             path: "/global-resolver/{globalResolverId}", 
@@ -963,7 +963,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func getGlobalResolver(
         globalResolverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGlobalResolverOutput {
         let input = GetGlobalResolverInput(
             globalResolverId: globalResolverId
@@ -974,7 +974,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Retrieves information about a hosted zone association.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func getHostedZoneAssociation(_ input: GetHostedZoneAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHostedZoneAssociationOutput {
+    public func getHostedZoneAssociation(_ input: GetHostedZoneAssociationInput, logger: Logger = .current) async throws -> GetHostedZoneAssociationOutput {
         try await self.client.execute(
             operation: "GetHostedZoneAssociation", 
             path: "/hosted-zone-associations/{hostedZoneAssociationId}", 
@@ -992,7 +992,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func getHostedZoneAssociation(
         hostedZoneAssociationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHostedZoneAssociationOutput {
         let input = GetHostedZoneAssociationInput(
             hostedZoneAssociationId: hostedZoneAssociationId
@@ -1003,7 +1003,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Retrieves information about an Amazon Web Services-managed firewall domain list. Managed domain lists contain domains associated with malicious activity, content categories, or specific threats.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func getManagedFirewallDomainList(_ input: GetManagedFirewallDomainListInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedFirewallDomainListOutput {
+    public func getManagedFirewallDomainList(_ input: GetManagedFirewallDomainListInput, logger: Logger = .current) async throws -> GetManagedFirewallDomainListOutput {
         try await self.client.execute(
             operation: "GetManagedFirewallDomainList", 
             path: "/managed-firewall-domain-lists/{managedFirewallDomainListId}", 
@@ -1021,7 +1021,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func getManagedFirewallDomainList(
         managedFirewallDomainListId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedFirewallDomainListOutput {
         let input = GetManagedFirewallDomainListInput(
             managedFirewallDomainListId: managedFirewallDomainListId
@@ -1032,7 +1032,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Imports a list of domains from an Amazon S3 file into a firewall domain list. The file should contain one domain per line.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func importFirewallDomains(_ input: ImportFirewallDomainsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportFirewallDomainsOutput {
+    public func importFirewallDomains(_ input: ImportFirewallDomainsInput, logger: Logger = .current) async throws -> ImportFirewallDomainsOutput {
         try await self.client.execute(
             operation: "ImportFirewallDomains", 
             path: "/firewall-domain-lists/{firewallDomainListId}/domains/s3_file_url", 
@@ -1054,7 +1054,7 @@ public struct Route53GlobalResolver: AWSService {
         domainFileUrl: String,
         firewallDomainListId: String,
         operation: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportFirewallDomainsOutput {
         let input = ImportFirewallDomainsInput(
             domainFileUrl: domainFileUrl, 
@@ -1067,7 +1067,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists all access sources with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listAccessSources(_ input: ListAccessSourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessSourcesOutput {
+    public func listAccessSources(_ input: ListAccessSourcesInput, logger: Logger = .current) async throws -> ListAccessSourcesOutput {
         try await self.client.execute(
             operation: "ListAccessSources", 
             path: "/access-sources", 
@@ -1089,7 +1089,7 @@ public struct Route53GlobalResolver: AWSService {
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessSourcesOutput {
         let input = ListAccessSourcesInput(
             filters: filters, 
@@ -1102,7 +1102,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists all access tokens for a DNS view with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listAccessTokens(_ input: ListAccessTokensInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessTokensOutput {
+    public func listAccessTokens(_ input: ListAccessTokensInput, logger: Logger = .current) async throws -> ListAccessTokensOutput {
         try await self.client.execute(
             operation: "ListAccessTokens", 
             path: "/tokens/dns-view/{dnsViewId}", 
@@ -1126,7 +1126,7 @@ public struct Route53GlobalResolver: AWSService {
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessTokensOutput {
         let input = ListAccessTokensInput(
             dnsViewId: dnsViewId, 
@@ -1140,7 +1140,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists all DNS views for a Route 53 Global Resolver with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listDNSViews(_ input: ListDNSViewsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDNSViewsOutput {
+    public func listDNSViews(_ input: ListDNSViewsInput, logger: Logger = .current) async throws -> ListDNSViewsOutput {
         try await self.client.execute(
             operation: "ListDNSViews", 
             path: "/dns-views/resolver/{globalResolverId}", 
@@ -1162,7 +1162,7 @@ public struct Route53GlobalResolver: AWSService {
         globalResolverId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDNSViewsOutput {
         let input = ListDNSViewsInput(
             globalResolverId: globalResolverId, 
@@ -1175,7 +1175,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists all firewall domain lists for a Route 53 Global Resolver with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listFirewallDomainLists(_ input: ListFirewallDomainListsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallDomainListsOutput {
+    public func listFirewallDomainLists(_ input: ListFirewallDomainListsInput, logger: Logger = .current) async throws -> ListFirewallDomainListsOutput {
         try await self.client.execute(
             operation: "ListFirewallDomainLists", 
             path: "/firewall-domain-lists", 
@@ -1197,7 +1197,7 @@ public struct Route53GlobalResolver: AWSService {
         globalResolverId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallDomainListsOutput {
         let input = ListFirewallDomainListsInput(
             globalResolverId: globalResolverId, 
@@ -1210,7 +1210,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists all the domains in DNS Firewall domain list you have created.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listFirewallDomains(_ input: ListFirewallDomainsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallDomainsOutput {
+    public func listFirewallDomains(_ input: ListFirewallDomainsInput, logger: Logger = .current) async throws -> ListFirewallDomainsOutput {
         try await self.client.execute(
             operation: "ListFirewallDomains", 
             path: "/firewall-domain-lists/{firewallDomainListId}/domains", 
@@ -1232,7 +1232,7 @@ public struct Route53GlobalResolver: AWSService {
         firewallDomainListId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallDomainsOutput {
         let input = ListFirewallDomainsInput(
             firewallDomainListId: firewallDomainListId, 
@@ -1245,7 +1245,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists all DNS firewall rules for a DNS view with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listFirewallRules(_ input: ListFirewallRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallRulesOutput {
+    public func listFirewallRules(_ input: ListFirewallRulesInput, logger: Logger = .current) async throws -> ListFirewallRulesOutput {
         try await self.client.execute(
             operation: "ListFirewallRules", 
             path: "/firewall-rules", 
@@ -1269,7 +1269,7 @@ public struct Route53GlobalResolver: AWSService {
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFirewallRulesOutput {
         let input = ListFirewallRulesInput(
             dnsViewId: dnsViewId, 
@@ -1283,7 +1283,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists all Route 53 Global Resolver instances in your account with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listGlobalResolvers(_ input: ListGlobalResolversInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGlobalResolversOutput {
+    public func listGlobalResolvers(_ input: ListGlobalResolversInput, logger: Logger = .current) async throws -> ListGlobalResolversOutput {
         try await self.client.execute(
             operation: "ListGlobalResolvers", 
             path: "/global-resolver", 
@@ -1303,7 +1303,7 @@ public struct Route53GlobalResolver: AWSService {
     public func listGlobalResolvers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGlobalResolversOutput {
         let input = ListGlobalResolversInput(
             maxResults: maxResults, 
@@ -1315,7 +1315,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists hosted zone associations with pagination support. Specify a DNS view through the resourceArn parameter to list the hosted zone associations for that DNS view, or omit it to list all hosted zone associations in your Amazon Web Services account.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listHostedZoneAssociations(_ input: ListHostedZoneAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHostedZoneAssociationsOutput {
+    public func listHostedZoneAssociations(_ input: ListHostedZoneAssociationsInput, logger: Logger = .current) async throws -> ListHostedZoneAssociationsOutput {
         try await self.client.execute(
             operation: "ListHostedZoneAssociations", 
             path: "/hosted-zone-associations", 
@@ -1337,7 +1337,7 @@ public struct Route53GlobalResolver: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHostedZoneAssociationsOutput {
         let input = ListHostedZoneAssociationsInput(
             maxResults: maxResults, 
@@ -1350,7 +1350,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Returns a paginated list of the Amazon Web Services Managed DNS Lists and the categories for DNS Firewall. The categories are either THREAT or CONTENT.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listManagedFirewallDomainLists(_ input: ListManagedFirewallDomainListsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedFirewallDomainListsOutput {
+    public func listManagedFirewallDomainLists(_ input: ListManagedFirewallDomainListsInput, logger: Logger = .current) async throws -> ListManagedFirewallDomainListsOutput {
         try await self.client.execute(
             operation: "ListManagedFirewallDomainLists", 
             path: "/list-managed-firewall-domain-lists/{managedFirewallDomainListType}", 
@@ -1372,7 +1372,7 @@ public struct Route53GlobalResolver: AWSService {
         managedFirewallDomainListType: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedFirewallDomainListsOutput {
         let input = ListManagedFirewallDomainListsInput(
             managedFirewallDomainListType: managedFirewallDomainListType, 
@@ -1385,7 +1385,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists the DNS views that have been shared with your Amazon Web Services account through Amazon Web Services Resource Access Manager (Amazon Web Services RAM), with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listSharedDNSViews(_ input: ListSharedDNSViewsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSharedDNSViewsOutput {
+    public func listSharedDNSViews(_ input: ListSharedDNSViewsInput, logger: Logger = .current) async throws -> ListSharedDNSViewsOutput {
         try await self.client.execute(
             operation: "ListSharedDNSViews", 
             path: "/shared-dns-views", 
@@ -1405,7 +1405,7 @@ public struct Route53GlobalResolver: AWSService {
     public func listSharedDNSViews(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSharedDNSViewsOutput {
         let input = ListSharedDNSViewsInput(
             maxResults: maxResults, 
@@ -1417,7 +1417,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Lists the tags associated with a Route 53 Global Resolver resource.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/get-all-tags", 
@@ -1435,7 +1435,7 @@ public struct Route53GlobalResolver: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1446,7 +1446,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Adds or updates tags for a Route 53 Global Resolver resource. Tags are key-value pairs that help you organize and identify your resources.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tag-resource", 
@@ -1466,7 +1466,7 @@ public struct Route53GlobalResolver: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1478,7 +1478,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Removes tags from a Route 53 Global Resolver resource.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/untag-resource", 
@@ -1498,7 +1498,7 @@ public struct Route53GlobalResolver: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1510,7 +1510,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Updates the configuration of an access source.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func updateAccessSource(_ input: UpdateAccessSourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessSourceOutput {
+    public func updateAccessSource(_ input: UpdateAccessSourceInput, logger: Logger = .current) async throws -> UpdateAccessSourceOutput {
         try await self.client.execute(
             operation: "UpdateAccessSource", 
             path: "/access-sources/{accessSourceId}", 
@@ -1536,7 +1536,7 @@ public struct Route53GlobalResolver: AWSService {
         ipAddressType: IpAddressType? = nil,
         name: String? = nil,
         protocol: DnsProtocol? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccessSourceOutput {
         let input = UpdateAccessSourceInput(
             accessSourceId: accessSourceId, 
@@ -1551,7 +1551,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Updates the configuration of an access token.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func updateAccessToken(_ input: UpdateAccessTokenInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessTokenOutput {
+    public func updateAccessToken(_ input: UpdateAccessTokenInput, logger: Logger = .current) async throws -> UpdateAccessTokenOutput {
         try await self.client.execute(
             operation: "UpdateAccessToken", 
             path: "/tokens/{accessTokenId}", 
@@ -1571,7 +1571,7 @@ public struct Route53GlobalResolver: AWSService {
     public func updateAccessToken(
         accessTokenId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccessTokenOutput {
         let input = UpdateAccessTokenInput(
             accessTokenId: accessTokenId, 
@@ -1583,7 +1583,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Updates the configuration of a DNS view.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func updateDNSView(_ input: UpdateDNSViewInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDNSViewOutput {
+    public func updateDNSView(_ input: UpdateDNSViewInput, logger: Logger = .current) async throws -> UpdateDNSViewOutput {
         try await self.client.execute(
             operation: "UpdateDNSView", 
             path: "/dns-views/{dnsViewId}", 
@@ -1611,7 +1611,7 @@ public struct Route53GlobalResolver: AWSService {
         ednsClientSubnet: EdnsClientSubnetType? = nil,
         firewallRulesFailOpen: FirewallRulesFailOpenType? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDNSViewOutput {
         let input = UpdateDNSViewInput(
             description: description, 
@@ -1627,7 +1627,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Updates a DNS Firewall domain list from an array of specified domains.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func updateFirewallDomains(_ input: UpdateFirewallDomainsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallDomainsOutput {
+    public func updateFirewallDomains(_ input: UpdateFirewallDomainsInput, logger: Logger = .current) async throws -> UpdateFirewallDomainsOutput {
         try await self.client.execute(
             operation: "UpdateFirewallDomains", 
             path: "/firewall-domain-lists/{firewallDomainListId}/domains", 
@@ -1649,7 +1649,7 @@ public struct Route53GlobalResolver: AWSService {
         domains: [String],
         firewallDomainListId: String,
         operation: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallDomainsOutput {
         let input = UpdateFirewallDomainsInput(
             domains: domains, 
@@ -1662,7 +1662,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Updates the configuration of a DNS firewall rule.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func updateFirewallRule(_ input: UpdateFirewallRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallRuleOutput {
+    public func updateFirewallRule(_ input: UpdateFirewallRuleInput, logger: Logger = .current) async throws -> UpdateFirewallRuleOutput {
         try await self.client.execute(
             operation: "UpdateFirewallRule", 
             path: "/firewall-rules/{firewallRuleId}", 
@@ -1702,7 +1702,7 @@ public struct Route53GlobalResolver: AWSService {
         firewallRuleId: String,
         name: String? = nil,
         priority: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFirewallRuleOutput {
         let input = UpdateFirewallRuleInput(
             action: action, 
@@ -1724,7 +1724,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Updates the configuration of a Route 53 Global Resolver instance. You can modify the name, description, and observability Region.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func updateGlobalResolver(_ input: UpdateGlobalResolverInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGlobalResolverOutput {
+    public func updateGlobalResolver(_ input: UpdateGlobalResolverInput, logger: Logger = .current) async throws -> UpdateGlobalResolverOutput {
         try await self.client.execute(
             operation: "UpdateGlobalResolver", 
             path: "/global-resolver/{globalResolverId}", 
@@ -1752,7 +1752,7 @@ public struct Route53GlobalResolver: AWSService {
         name: String? = nil,
         observabilityRegion: String? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGlobalResolverOutput {
         let input = UpdateGlobalResolverInput(
             description: description, 
@@ -1768,7 +1768,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Updates the configuration of a hosted zone association.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
     @Sendable
     @inlinable
-    public func updateHostedZoneAssociation(_ input: UpdateHostedZoneAssociationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHostedZoneAssociationOutput {
+    public func updateHostedZoneAssociation(_ input: UpdateHostedZoneAssociationInput, logger: Logger = .current) async throws -> UpdateHostedZoneAssociationOutput {
         try await self.client.execute(
             operation: "UpdateHostedZoneAssociation", 
             path: "/hosted-zone-associations/{hostedZoneAssociationId}", 
@@ -1788,7 +1788,7 @@ public struct Route53GlobalResolver: AWSService {
     public func updateHostedZoneAssociation(
         hostedZoneAssociationId: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHostedZoneAssociationOutput {
         let input = UpdateHostedZoneAssociationInput(
             hostedZoneAssociationId: hostedZoneAssociationId, 
@@ -1819,7 +1819,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listAccessSourcesPaginator(
         _ input: ListAccessSourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessSourcesInput, ListAccessSourcesOutput> {
         return .init(
             input: input,
@@ -1839,7 +1839,7 @@ extension Route53GlobalResolver {
     public func listAccessSourcesPaginator(
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessSourcesInput, ListAccessSourcesOutput> {
         let input = ListAccessSourcesInput(
             filters: filters, 
@@ -1856,7 +1856,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listAccessTokensPaginator(
         _ input: ListAccessTokensInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessTokensInput, ListAccessTokensOutput> {
         return .init(
             input: input,
@@ -1878,7 +1878,7 @@ extension Route53GlobalResolver {
         dnsViewId: String,
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessTokensInput, ListAccessTokensOutput> {
         let input = ListAccessTokensInput(
             dnsViewId: dnsViewId, 
@@ -1896,7 +1896,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listDNSViewsPaginator(
         _ input: ListDNSViewsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDNSViewsInput, ListDNSViewsOutput> {
         return .init(
             input: input,
@@ -1916,7 +1916,7 @@ extension Route53GlobalResolver {
     public func listDNSViewsPaginator(
         globalResolverId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDNSViewsInput, ListDNSViewsOutput> {
         let input = ListDNSViewsInput(
             globalResolverId: globalResolverId, 
@@ -1933,7 +1933,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listFirewallDomainListsPaginator(
         _ input: ListFirewallDomainListsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallDomainListsInput, ListFirewallDomainListsOutput> {
         return .init(
             input: input,
@@ -1953,7 +1953,7 @@ extension Route53GlobalResolver {
     public func listFirewallDomainListsPaginator(
         globalResolverId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallDomainListsInput, ListFirewallDomainListsOutput> {
         let input = ListFirewallDomainListsInput(
             globalResolverId: globalResolverId, 
@@ -1970,7 +1970,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listFirewallDomainsPaginator(
         _ input: ListFirewallDomainsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallDomainsInput, ListFirewallDomainsOutput> {
         return .init(
             input: input,
@@ -1990,7 +1990,7 @@ extension Route53GlobalResolver {
     public func listFirewallDomainsPaginator(
         firewallDomainListId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallDomainsInput, ListFirewallDomainsOutput> {
         let input = ListFirewallDomainsInput(
             firewallDomainListId: firewallDomainListId, 
@@ -2007,7 +2007,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listFirewallRulesPaginator(
         _ input: ListFirewallRulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFirewallRulesInput, ListFirewallRulesOutput> {
         return .init(
             input: input,
@@ -2029,7 +2029,7 @@ extension Route53GlobalResolver {
         dnsViewId: String,
         filters: [String: [String]]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFirewallRulesInput, ListFirewallRulesOutput> {
         let input = ListFirewallRulesInput(
             dnsViewId: dnsViewId, 
@@ -2047,7 +2047,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listGlobalResolversPaginator(
         _ input: ListGlobalResolversInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGlobalResolversInput, ListGlobalResolversOutput> {
         return .init(
             input: input,
@@ -2065,7 +2065,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listGlobalResolversPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGlobalResolversInput, ListGlobalResolversOutput> {
         let input = ListGlobalResolversInput(
             maxResults: maxResults
@@ -2081,7 +2081,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listHostedZoneAssociationsPaginator(
         _ input: ListHostedZoneAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHostedZoneAssociationsInput, ListHostedZoneAssociationsOutput> {
         return .init(
             input: input,
@@ -2101,7 +2101,7 @@ extension Route53GlobalResolver {
     public func listHostedZoneAssociationsPaginator(
         maxResults: Int? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHostedZoneAssociationsInput, ListHostedZoneAssociationsOutput> {
         let input = ListHostedZoneAssociationsInput(
             maxResults: maxResults, 
@@ -2118,7 +2118,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listManagedFirewallDomainListsPaginator(
         _ input: ListManagedFirewallDomainListsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedFirewallDomainListsInput, ListManagedFirewallDomainListsOutput> {
         return .init(
             input: input,
@@ -2138,7 +2138,7 @@ extension Route53GlobalResolver {
     public func listManagedFirewallDomainListsPaginator(
         managedFirewallDomainListType: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedFirewallDomainListsInput, ListManagedFirewallDomainListsOutput> {
         let input = ListManagedFirewallDomainListsInput(
             managedFirewallDomainListType: managedFirewallDomainListType, 
@@ -2155,7 +2155,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listSharedDNSViewsPaginator(
         _ input: ListSharedDNSViewsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSharedDNSViewsInput, ListSharedDNSViewsOutput> {
         return .init(
             input: input,
@@ -2173,7 +2173,7 @@ extension Route53GlobalResolver {
     @inlinable
     public func listSharedDNSViewsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSharedDNSViewsInput, ListSharedDNSViewsOutput> {
         let input = ListSharedDNSViewsInput(
             maxResults: maxResults

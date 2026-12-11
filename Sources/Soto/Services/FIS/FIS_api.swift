@@ -120,7 +120,7 @@ public struct FIS: AWSService {
     /// Creates an experiment template.  An experiment template includes the following components:    Targets: A target can be a specific resource in  your Amazon Web Services environment, or one or more resources that match criteria that you specify, for example, resources that have specific tags.    Actions: The actions to carry out on the target. You can specify multiple actions, the duration of each action, and when to start each action during an experiment.    Stop conditions: If a stop condition is triggered while an experiment is running, the experiment is automatically stopped. You can define a stop condition as a CloudWatch alarm.   For more information, see experiment templates in the Fault Injection Service User Guide.
     @Sendable
     @inlinable
-    public func createExperimentTemplate(_ input: CreateExperimentTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExperimentTemplateResponse {
+    public func createExperimentTemplate(_ input: CreateExperimentTemplateRequest, logger: Logger = .current) async throws -> CreateExperimentTemplateResponse {
         try await self.client.execute(
             operation: "CreateExperimentTemplate", 
             path: "/experimentTemplates", 
@@ -156,7 +156,7 @@ public struct FIS: AWSService {
         stopConditions: [CreateExperimentTemplateStopConditionInput],
         tags: [String: String]? = nil,
         targets: [String: CreateExperimentTemplateTargetInput]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExperimentTemplateResponse {
         let input = CreateExperimentTemplateRequest(
             actions: actions, 
@@ -176,7 +176,7 @@ public struct FIS: AWSService {
     /// Creates a target account configuration for the experiment template. A target account configuration is required when accountTargeting of experimentOptions is set to multi-account. For more information, see experiment options in the Fault Injection Service User Guide.
     @Sendable
     @inlinable
-    public func createTargetAccountConfiguration(_ input: CreateTargetAccountConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTargetAccountConfigurationResponse {
+    public func createTargetAccountConfiguration(_ input: CreateTargetAccountConfigurationRequest, logger: Logger = .current) async throws -> CreateTargetAccountConfigurationResponse {
         try await self.client.execute(
             operation: "CreateTargetAccountConfiguration", 
             path: "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}", 
@@ -202,7 +202,7 @@ public struct FIS: AWSService {
         description: String? = nil,
         experimentTemplateId: String,
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTargetAccountConfigurationResponse {
         let input = CreateTargetAccountConfigurationRequest(
             accountId: accountId, 
@@ -217,7 +217,7 @@ public struct FIS: AWSService {
     /// Deletes the specified experiment template.
     @Sendable
     @inlinable
-    public func deleteExperimentTemplate(_ input: DeleteExperimentTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteExperimentTemplateResponse {
+    public func deleteExperimentTemplate(_ input: DeleteExperimentTemplateRequest, logger: Logger = .current) async throws -> DeleteExperimentTemplateResponse {
         try await self.client.execute(
             operation: "DeleteExperimentTemplate", 
             path: "/experimentTemplates/{id}", 
@@ -235,7 +235,7 @@ public struct FIS: AWSService {
     @inlinable
     public func deleteExperimentTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteExperimentTemplateResponse {
         let input = DeleteExperimentTemplateRequest(
             id: id
@@ -246,7 +246,7 @@ public struct FIS: AWSService {
     /// Deletes the specified target account configuration of the experiment template.
     @Sendable
     @inlinable
-    public func deleteTargetAccountConfiguration(_ input: DeleteTargetAccountConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTargetAccountConfigurationResponse {
+    public func deleteTargetAccountConfiguration(_ input: DeleteTargetAccountConfigurationRequest, logger: Logger = .current) async throws -> DeleteTargetAccountConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteTargetAccountConfiguration", 
             path: "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}", 
@@ -266,7 +266,7 @@ public struct FIS: AWSService {
     public func deleteTargetAccountConfiguration(
         accountId: String,
         experimentTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTargetAccountConfigurationResponse {
         let input = DeleteTargetAccountConfigurationRequest(
             accountId: accountId, 
@@ -278,7 +278,7 @@ public struct FIS: AWSService {
     /// Gets information about the specified FIS action.
     @Sendable
     @inlinable
-    public func getAction(_ input: GetActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetActionResponse {
+    public func getAction(_ input: GetActionRequest, logger: Logger = .current) async throws -> GetActionResponse {
         try await self.client.execute(
             operation: "GetAction", 
             path: "/actions/{id}", 
@@ -296,7 +296,7 @@ public struct FIS: AWSService {
     @inlinable
     public func getAction(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetActionResponse {
         let input = GetActionRequest(
             id: id
@@ -307,7 +307,7 @@ public struct FIS: AWSService {
     /// Gets information about the specified experiment.
     @Sendable
     @inlinable
-    public func getExperiment(_ input: GetExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExperimentResponse {
+    public func getExperiment(_ input: GetExperimentRequest, logger: Logger = .current) async throws -> GetExperimentResponse {
         try await self.client.execute(
             operation: "GetExperiment", 
             path: "/experiments/{id}", 
@@ -325,7 +325,7 @@ public struct FIS: AWSService {
     @inlinable
     public func getExperiment(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExperimentResponse {
         let input = GetExperimentRequest(
             id: id
@@ -336,7 +336,7 @@ public struct FIS: AWSService {
     /// Gets information about the specified target account configuration of the experiment.
     @Sendable
     @inlinable
-    public func getExperimentTargetAccountConfiguration(_ input: GetExperimentTargetAccountConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExperimentTargetAccountConfigurationResponse {
+    public func getExperimentTargetAccountConfiguration(_ input: GetExperimentTargetAccountConfigurationRequest, logger: Logger = .current) async throws -> GetExperimentTargetAccountConfigurationResponse {
         try await self.client.execute(
             operation: "GetExperimentTargetAccountConfiguration", 
             path: "/experiments/{experimentId}/targetAccountConfigurations/{accountId}", 
@@ -356,7 +356,7 @@ public struct FIS: AWSService {
     public func getExperimentTargetAccountConfiguration(
         accountId: String,
         experimentId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExperimentTargetAccountConfigurationResponse {
         let input = GetExperimentTargetAccountConfigurationRequest(
             accountId: accountId, 
@@ -368,7 +368,7 @@ public struct FIS: AWSService {
     /// Gets information about the specified experiment template.
     @Sendable
     @inlinable
-    public func getExperimentTemplate(_ input: GetExperimentTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExperimentTemplateResponse {
+    public func getExperimentTemplate(_ input: GetExperimentTemplateRequest, logger: Logger = .current) async throws -> GetExperimentTemplateResponse {
         try await self.client.execute(
             operation: "GetExperimentTemplate", 
             path: "/experimentTemplates/{id}", 
@@ -386,7 +386,7 @@ public struct FIS: AWSService {
     @inlinable
     public func getExperimentTemplate(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExperimentTemplateResponse {
         let input = GetExperimentTemplateRequest(
             id: id
@@ -397,7 +397,7 @@ public struct FIS: AWSService {
     ///  Gets information about the specified safety lever.
     @Sendable
     @inlinable
-    public func getSafetyLever(_ input: GetSafetyLeverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSafetyLeverResponse {
+    public func getSafetyLever(_ input: GetSafetyLeverRequest, logger: Logger = .current) async throws -> GetSafetyLeverResponse {
         try await self.client.execute(
             operation: "GetSafetyLever", 
             path: "/safetyLevers/{id}", 
@@ -415,7 +415,7 @@ public struct FIS: AWSService {
     @inlinable
     public func getSafetyLever(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSafetyLeverResponse {
         let input = GetSafetyLeverRequest(
             id: id
@@ -426,7 +426,7 @@ public struct FIS: AWSService {
     /// Gets information about the specified target account configuration of the experiment template.
     @Sendable
     @inlinable
-    public func getTargetAccountConfiguration(_ input: GetTargetAccountConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTargetAccountConfigurationResponse {
+    public func getTargetAccountConfiguration(_ input: GetTargetAccountConfigurationRequest, logger: Logger = .current) async throws -> GetTargetAccountConfigurationResponse {
         try await self.client.execute(
             operation: "GetTargetAccountConfiguration", 
             path: "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}", 
@@ -446,7 +446,7 @@ public struct FIS: AWSService {
     public func getTargetAccountConfiguration(
         accountId: String,
         experimentTemplateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTargetAccountConfigurationResponse {
         let input = GetTargetAccountConfigurationRequest(
             accountId: accountId, 
@@ -458,7 +458,7 @@ public struct FIS: AWSService {
     /// Gets information about the specified resource type.
     @Sendable
     @inlinable
-    public func getTargetResourceType(_ input: GetTargetResourceTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTargetResourceTypeResponse {
+    public func getTargetResourceType(_ input: GetTargetResourceTypeRequest, logger: Logger = .current) async throws -> GetTargetResourceTypeResponse {
         try await self.client.execute(
             operation: "GetTargetResourceType", 
             path: "/targetResourceTypes/{resourceType}", 
@@ -476,7 +476,7 @@ public struct FIS: AWSService {
     @inlinable
     public func getTargetResourceType(
         resourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTargetResourceTypeResponse {
         let input = GetTargetResourceTypeRequest(
             resourceType: resourceType
@@ -487,7 +487,7 @@ public struct FIS: AWSService {
     /// Lists the available FIS actions.
     @Sendable
     @inlinable
-    public func listActions(_ input: ListActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActionsResponse {
+    public func listActions(_ input: ListActionsRequest, logger: Logger = .current) async throws -> ListActionsResponse {
         try await self.client.execute(
             operation: "ListActions", 
             path: "/actions", 
@@ -507,7 +507,7 @@ public struct FIS: AWSService {
     public func listActions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActionsResponse {
         let input = ListActionsRequest(
             maxResults: maxResults, 
@@ -519,7 +519,7 @@ public struct FIS: AWSService {
     /// Lists the resolved targets information of the specified experiment.
     @Sendable
     @inlinable
-    public func listExperimentResolvedTargets(_ input: ListExperimentResolvedTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExperimentResolvedTargetsResponse {
+    public func listExperimentResolvedTargets(_ input: ListExperimentResolvedTargetsRequest, logger: Logger = .current) async throws -> ListExperimentResolvedTargetsResponse {
         try await self.client.execute(
             operation: "ListExperimentResolvedTargets", 
             path: "/experiments/{experimentId}/resolvedTargets", 
@@ -543,7 +543,7 @@ public struct FIS: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         targetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExperimentResolvedTargetsResponse {
         let input = ListExperimentResolvedTargetsRequest(
             experimentId: experimentId, 
@@ -557,7 +557,7 @@ public struct FIS: AWSService {
     /// Lists the target account configurations of the specified experiment.
     @Sendable
     @inlinable
-    public func listExperimentTargetAccountConfigurations(_ input: ListExperimentTargetAccountConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExperimentTargetAccountConfigurationsResponse {
+    public func listExperimentTargetAccountConfigurations(_ input: ListExperimentTargetAccountConfigurationsRequest, logger: Logger = .current) async throws -> ListExperimentTargetAccountConfigurationsResponse {
         try await self.client.execute(
             operation: "ListExperimentTargetAccountConfigurations", 
             path: "/experiments/{experimentId}/targetAccountConfigurations", 
@@ -577,7 +577,7 @@ public struct FIS: AWSService {
     public func listExperimentTargetAccountConfigurations(
         experimentId: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExperimentTargetAccountConfigurationsResponse {
         let input = ListExperimentTargetAccountConfigurationsRequest(
             experimentId: experimentId, 
@@ -589,7 +589,7 @@ public struct FIS: AWSService {
     /// Lists your experiment templates.
     @Sendable
     @inlinable
-    public func listExperimentTemplates(_ input: ListExperimentTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExperimentTemplatesResponse {
+    public func listExperimentTemplates(_ input: ListExperimentTemplatesRequest, logger: Logger = .current) async throws -> ListExperimentTemplatesResponse {
         try await self.client.execute(
             operation: "ListExperimentTemplates", 
             path: "/experimentTemplates", 
@@ -609,7 +609,7 @@ public struct FIS: AWSService {
     public func listExperimentTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExperimentTemplatesResponse {
         let input = ListExperimentTemplatesRequest(
             maxResults: maxResults, 
@@ -621,7 +621,7 @@ public struct FIS: AWSService {
     /// Lists your experiments.
     @Sendable
     @inlinable
-    public func listExperiments(_ input: ListExperimentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExperimentsResponse {
+    public func listExperiments(_ input: ListExperimentsRequest, logger: Logger = .current) async throws -> ListExperimentsResponse {
         try await self.client.execute(
             operation: "ListExperiments", 
             path: "/experiments", 
@@ -643,7 +643,7 @@ public struct FIS: AWSService {
         experimentTemplateId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExperimentsResponse {
         let input = ListExperimentsRequest(
             experimentTemplateId: experimentTemplateId, 
@@ -656,7 +656,7 @@ public struct FIS: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -674,7 +674,7 @@ public struct FIS: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -685,7 +685,7 @@ public struct FIS: AWSService {
     /// Lists the target account configurations of the specified experiment template.
     @Sendable
     @inlinable
-    public func listTargetAccountConfigurations(_ input: ListTargetAccountConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetAccountConfigurationsResponse {
+    public func listTargetAccountConfigurations(_ input: ListTargetAccountConfigurationsRequest, logger: Logger = .current) async throws -> ListTargetAccountConfigurationsResponse {
         try await self.client.execute(
             operation: "ListTargetAccountConfigurations", 
             path: "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations", 
@@ -707,7 +707,7 @@ public struct FIS: AWSService {
         experimentTemplateId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetAccountConfigurationsResponse {
         let input = ListTargetAccountConfigurationsRequest(
             experimentTemplateId: experimentTemplateId, 
@@ -720,7 +720,7 @@ public struct FIS: AWSService {
     /// Lists the target resource types.
     @Sendable
     @inlinable
-    public func listTargetResourceTypes(_ input: ListTargetResourceTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTargetResourceTypesResponse {
+    public func listTargetResourceTypes(_ input: ListTargetResourceTypesRequest, logger: Logger = .current) async throws -> ListTargetResourceTypesResponse {
         try await self.client.execute(
             operation: "ListTargetResourceTypes", 
             path: "/targetResourceTypes", 
@@ -740,7 +740,7 @@ public struct FIS: AWSService {
     public func listTargetResourceTypes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTargetResourceTypesResponse {
         let input = ListTargetResourceTypesRequest(
             maxResults: maxResults, 
@@ -752,7 +752,7 @@ public struct FIS: AWSService {
     /// Starts running an experiment from the specified experiment template.
     @Sendable
     @inlinable
-    public func startExperiment(_ input: StartExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartExperimentResponse {
+    public func startExperiment(_ input: StartExperimentRequest, logger: Logger = .current) async throws -> StartExperimentResponse {
         try await self.client.execute(
             operation: "StartExperiment", 
             path: "/experiments", 
@@ -776,7 +776,7 @@ public struct FIS: AWSService {
         experimentOptions: StartExperimentExperimentOptionsInput? = nil,
         experimentTemplateId: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartExperimentResponse {
         let input = StartExperimentRequest(
             clientToken: clientToken, 
@@ -790,7 +790,7 @@ public struct FIS: AWSService {
     /// Stops the specified experiment.
     @Sendable
     @inlinable
-    public func stopExperiment(_ input: StopExperimentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopExperimentResponse {
+    public func stopExperiment(_ input: StopExperimentRequest, logger: Logger = .current) async throws -> StopExperimentResponse {
         try await self.client.execute(
             operation: "StopExperiment", 
             path: "/experiments/{id}", 
@@ -808,7 +808,7 @@ public struct FIS: AWSService {
     @inlinable
     public func stopExperiment(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopExperimentResponse {
         let input = StopExperimentRequest(
             id: id
@@ -819,7 +819,7 @@ public struct FIS: AWSService {
     /// Applies the specified tags to the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -839,7 +839,7 @@ public struct FIS: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -851,7 +851,7 @@ public struct FIS: AWSService {
     /// Removes the specified tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -871,7 +871,7 @@ public struct FIS: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -883,7 +883,7 @@ public struct FIS: AWSService {
     /// Updates the specified experiment template.
     @Sendable
     @inlinable
-    public func updateExperimentTemplate(_ input: UpdateExperimentTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateExperimentTemplateResponse {
+    public func updateExperimentTemplate(_ input: UpdateExperimentTemplateRequest, logger: Logger = .current) async throws -> UpdateExperimentTemplateResponse {
         try await self.client.execute(
             operation: "UpdateExperimentTemplate", 
             path: "/experimentTemplates/{id}", 
@@ -917,7 +917,7 @@ public struct FIS: AWSService {
         roleArn: String? = nil,
         stopConditions: [UpdateExperimentTemplateStopConditionInput]? = nil,
         targets: [String: UpdateExperimentTemplateTargetInput]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateExperimentTemplateResponse {
         let input = UpdateExperimentTemplateRequest(
             actions: actions, 
@@ -936,7 +936,7 @@ public struct FIS: AWSService {
     ///  Updates the specified safety lever state.
     @Sendable
     @inlinable
-    public func updateSafetyLeverState(_ input: UpdateSafetyLeverStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSafetyLeverStateResponse {
+    public func updateSafetyLeverState(_ input: UpdateSafetyLeverStateRequest, logger: Logger = .current) async throws -> UpdateSafetyLeverStateResponse {
         try await self.client.execute(
             operation: "UpdateSafetyLeverState", 
             path: "/safetyLevers/{id}/state", 
@@ -956,7 +956,7 @@ public struct FIS: AWSService {
     public func updateSafetyLeverState(
         id: String,
         state: UpdateSafetyLeverStateInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSafetyLeverStateResponse {
         let input = UpdateSafetyLeverStateRequest(
             id: id, 
@@ -968,7 +968,7 @@ public struct FIS: AWSService {
     /// Updates the target account configuration for the specified experiment template.
     @Sendable
     @inlinable
-    public func updateTargetAccountConfiguration(_ input: UpdateTargetAccountConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTargetAccountConfigurationResponse {
+    public func updateTargetAccountConfiguration(_ input: UpdateTargetAccountConfigurationRequest, logger: Logger = .current) async throws -> UpdateTargetAccountConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateTargetAccountConfiguration", 
             path: "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}", 
@@ -992,7 +992,7 @@ public struct FIS: AWSService {
         description: String? = nil,
         experimentTemplateId: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTargetAccountConfigurationResponse {
         let input = UpdateTargetAccountConfigurationRequest(
             accountId: accountId, 
@@ -1025,7 +1025,7 @@ extension FIS {
     @inlinable
     public func listActionsPaginator(
         _ input: ListActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActionsRequest, ListActionsResponse> {
         return .init(
             input: input,
@@ -1043,7 +1043,7 @@ extension FIS {
     @inlinable
     public func listActionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActionsRequest, ListActionsResponse> {
         let input = ListActionsRequest(
             maxResults: maxResults
@@ -1059,7 +1059,7 @@ extension FIS {
     @inlinable
     public func listExperimentResolvedTargetsPaginator(
         _ input: ListExperimentResolvedTargetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExperimentResolvedTargetsRequest, ListExperimentResolvedTargetsResponse> {
         return .init(
             input: input,
@@ -1081,7 +1081,7 @@ extension FIS {
         experimentId: String,
         maxResults: Int? = nil,
         targetName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExperimentResolvedTargetsRequest, ListExperimentResolvedTargetsResponse> {
         let input = ListExperimentResolvedTargetsRequest(
             experimentId: experimentId, 
@@ -1099,7 +1099,7 @@ extension FIS {
     @inlinable
     public func listExperimentTemplatesPaginator(
         _ input: ListExperimentTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExperimentTemplatesRequest, ListExperimentTemplatesResponse> {
         return .init(
             input: input,
@@ -1117,7 +1117,7 @@ extension FIS {
     @inlinable
     public func listExperimentTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExperimentTemplatesRequest, ListExperimentTemplatesResponse> {
         let input = ListExperimentTemplatesRequest(
             maxResults: maxResults
@@ -1133,7 +1133,7 @@ extension FIS {
     @inlinable
     public func listExperimentsPaginator(
         _ input: ListExperimentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExperimentsRequest, ListExperimentsResponse> {
         return .init(
             input: input,
@@ -1153,7 +1153,7 @@ extension FIS {
     public func listExperimentsPaginator(
         experimentTemplateId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExperimentsRequest, ListExperimentsResponse> {
         let input = ListExperimentsRequest(
             experimentTemplateId: experimentTemplateId, 
@@ -1170,7 +1170,7 @@ extension FIS {
     @inlinable
     public func listTargetAccountConfigurationsPaginator(
         _ input: ListTargetAccountConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetAccountConfigurationsRequest, ListTargetAccountConfigurationsResponse> {
         return .init(
             input: input,
@@ -1190,7 +1190,7 @@ extension FIS {
     public func listTargetAccountConfigurationsPaginator(
         experimentTemplateId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetAccountConfigurationsRequest, ListTargetAccountConfigurationsResponse> {
         let input = ListTargetAccountConfigurationsRequest(
             experimentTemplateId: experimentTemplateId, 
@@ -1207,7 +1207,7 @@ extension FIS {
     @inlinable
     public func listTargetResourceTypesPaginator(
         _ input: ListTargetResourceTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTargetResourceTypesRequest, ListTargetResourceTypesResponse> {
         return .init(
             input: input,
@@ -1225,7 +1225,7 @@ extension FIS {
     @inlinable
     public func listTargetResourceTypesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTargetResourceTypesRequest, ListTargetResourceTypesResponse> {
         let input = ListTargetResourceTypesRequest(
             maxResults: maxResults

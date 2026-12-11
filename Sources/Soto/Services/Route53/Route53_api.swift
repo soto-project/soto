@@ -148,7 +148,7 @@ public struct Route53: AWSService {
     /// 			operation changes the KSK status to ACTIVE.
     @Sendable
     @inlinable
-    public func activateKeySigningKey(_ input: ActivateKeySigningKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ActivateKeySigningKeyResponse {
+    public func activateKeySigningKey(_ input: ActivateKeySigningKeyRequest, logger: Logger = .current) async throws -> ActivateKeySigningKeyResponse {
         try await self.client.execute(
             operation: "ActivateKeySigningKey", 
             path: "/2013-04-01/keysigningkey/{HostedZoneId}/{Name}/activate", 
@@ -169,7 +169,7 @@ public struct Route53: AWSService {
     public func activateKeySigningKey(
         hostedZoneId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ActivateKeySigningKeyResponse {
         let input = ActivateKeySigningKeyRequest(
             hostedZoneId: hostedZoneId, 
@@ -189,7 +189,7 @@ public struct Route53: AWSService {
     /// 				in the Amazon Web Services General Reference.
     @Sendable
     @inlinable
-    public func associateVPCWithHostedZone(_ input: AssociateVPCWithHostedZoneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateVPCWithHostedZoneResponse {
+    public func associateVPCWithHostedZone(_ input: AssociateVPCWithHostedZoneRequest, logger: Logger = .current) async throws -> AssociateVPCWithHostedZoneResponse {
         try await self.client.execute(
             operation: "AssociateVPCWithHostedZone", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/associatevpc", 
@@ -219,7 +219,7 @@ public struct Route53: AWSService {
         comment: String? = nil,
         hostedZoneId: String,
         vpc: VPC,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateVPCWithHostedZoneResponse {
         let input = AssociateVPCWithHostedZoneRequest(
             comment: comment, 
@@ -237,7 +237,7 @@ public struct Route53: AWSService {
     /// 					collection.
     @Sendable
     @inlinable
-    public func changeCidrCollection(_ input: ChangeCidrCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ChangeCidrCollectionResponse {
+    public func changeCidrCollection(_ input: ChangeCidrCollectionRequest, logger: Logger = .current) async throws -> ChangeCidrCollectionResponse {
         try await self.client.execute(
             operation: "ChangeCidrCollection", 
             path: "/2013-04-01/cidrcollection/{Id}", 
@@ -264,7 +264,7 @@ public struct Route53: AWSService {
         changes: [CidrCollectionChange],
         collectionVersion: Int64? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ChangeCidrCollectionResponse {
         let input = ChangeCidrCollectionRequest(
             changes: changes, 
@@ -318,7 +318,7 @@ public struct Route53: AWSService {
     /// 			see Limits in the Amazon Route 53 Developer Guide.
     @Sendable
     @inlinable
-    public func changeResourceRecordSets(_ input: ChangeResourceRecordSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ChangeResourceRecordSetsResponse {
+    public func changeResourceRecordSets(_ input: ChangeResourceRecordSetsRequest, logger: Logger = .current) async throws -> ChangeResourceRecordSetsResponse {
         try await self.client.execute(
             operation: "ChangeResourceRecordSets", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/rrset", 
@@ -379,7 +379,7 @@ public struct Route53: AWSService {
     public func changeResourceRecordSets(
         changeBatch: ChangeBatch,
         hostedZoneId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ChangeResourceRecordSetsResponse {
         let input = ChangeResourceRecordSetsRequest(
             changeBatch: changeBatch, 
@@ -392,7 +392,7 @@ public struct Route53: AWSService {
     /// 				Tags in the Billing and Cost Management User Guide.
     @Sendable
     @inlinable
-    public func changeTagsForResource(_ input: ChangeTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ChangeTagsForResourceResponse {
+    public func changeTagsForResource(_ input: ChangeTagsForResourceRequest, logger: Logger = .current) async throws -> ChangeTagsForResourceResponse {
         try await self.client.execute(
             operation: "ChangeTagsForResource", 
             path: "/2013-04-01/tags/{ResourceType}/{ResourceId}", 
@@ -417,7 +417,7 @@ public struct Route53: AWSService {
         removeTagKeys: [String]? = nil,
         resourceId: String,
         resourceType: TagResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ChangeTagsForResourceResponse {
         let input = ChangeTagsForResourceRequest(
             addTags: addTags, 
@@ -431,7 +431,7 @@ public struct Route53: AWSService {
     /// Creates a CIDR collection in the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func createCidrCollection(_ input: CreateCidrCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCidrCollectionResponse {
+    public func createCidrCollection(_ input: CreateCidrCollectionRequest, logger: Logger = .current) async throws -> CreateCidrCollectionResponse {
         try await self.client.execute(
             operation: "CreateCidrCollection", 
             path: "/2013-04-01/cidrcollection", 
@@ -451,7 +451,7 @@ public struct Route53: AWSService {
     public func createCidrCollection(
         callerReference: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCidrCollectionResponse {
         let input = CreateCidrCollectionRequest(
             callerReference: callerReference, 
@@ -477,7 +477,7 @@ public struct Route53: AWSService {
     /// 						CloudWatch User Guide.
     @Sendable
     @inlinable
-    public func createHealthCheck(_ input: CreateHealthCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHealthCheckResponse {
+    public func createHealthCheck(_ input: CreateHealthCheckRequest, logger: Logger = .current) async throws -> CreateHealthCheckResponse {
         try await self.client.execute(
             operation: "CreateHealthCheck", 
             path: "/2013-04-01/healthcheck", 
@@ -511,7 +511,7 @@ public struct Route53: AWSService {
     public func createHealthCheck(
         callerReference: String,
         healthCheckConfig: HealthCheckConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHealthCheckResponse {
         let input = CreateHealthCheckRequest(
             callerReference: callerReference, 
@@ -547,7 +547,7 @@ public struct Route53: AWSService {
     /// 				in the Amazon Web Services General Reference.
     @Sendable
     @inlinable
-    public func createHostedZone(_ input: CreateHostedZoneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHostedZoneResponse {
+    public func createHostedZone(_ input: CreateHostedZoneRequest, logger: Logger = .current) async throws -> CreateHostedZoneResponse {
         try await self.client.execute(
             operation: "CreateHostedZone", 
             path: "/2013-04-01/hostedzone", 
@@ -597,7 +597,7 @@ public struct Route53: AWSService {
         hostedZoneConfig: HostedZoneConfig? = nil,
         name: String,
         vpc: VPC? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHostedZoneResponse {
         let input = CreateHostedZoneRequest(
             callerReference: callerReference, 
@@ -613,7 +613,7 @@ public struct Route53: AWSService {
     /// 			two KSKs per hosted zone.
     @Sendable
     @inlinable
-    public func createKeySigningKey(_ input: CreateKeySigningKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKeySigningKeyResponse {
+    public func createKeySigningKey(_ input: CreateKeySigningKeyRequest, logger: Logger = .current) async throws -> CreateKeySigningKeyResponse {
         try await self.client.execute(
             operation: "CreateKeySigningKey", 
             path: "/2013-04-01/keysigningkey", 
@@ -640,7 +640,7 @@ public struct Route53: AWSService {
         keyManagementServiceArn: String,
         name: String,
         status: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateKeySigningKeyResponse {
         let input = CreateKeySigningKeyRequest(
             callerReference: callerReference, 
@@ -723,7 +723,7 @@ public struct Route53: AWSService {
     /// 						the query logging configuration. For more information, see DeleteQueryLoggingConfig.
     @Sendable
     @inlinable
-    public func createQueryLoggingConfig(_ input: CreateQueryLoggingConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueryLoggingConfigResponse {
+    public func createQueryLoggingConfig(_ input: CreateQueryLoggingConfigRequest, logger: Logger = .current) async throws -> CreateQueryLoggingConfigResponse {
         try await self.client.execute(
             operation: "CreateQueryLoggingConfig", 
             path: "/2013-04-01/queryloggingconfig", 
@@ -811,7 +811,7 @@ public struct Route53: AWSService {
     public func createQueryLoggingConfig(
         cloudWatchLogsLogGroupArn: String,
         hostedZoneId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateQueryLoggingConfigResponse {
         let input = CreateQueryLoggingConfigRequest(
             cloudWatchLogsLogGroupArn: cloudWatchLogsLogGroupArn, 
@@ -842,7 +842,7 @@ public struct Route53: AWSService {
     /// 					set.
     @Sendable
     @inlinable
-    public func createReusableDelegationSet(_ input: CreateReusableDelegationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReusableDelegationSetResponse {
+    public func createReusableDelegationSet(_ input: CreateReusableDelegationSetRequest, logger: Logger = .current) async throws -> CreateReusableDelegationSetResponse {
         try await self.client.execute(
             operation: "CreateReusableDelegationSet", 
             path: "/2013-04-01/delegationset", 
@@ -881,7 +881,7 @@ public struct Route53: AWSService {
     public func createReusableDelegationSet(
         callerReference: String,
         hostedZoneId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReusableDelegationSetResponse {
         let input = CreateReusableDelegationSetRequest(
             callerReference: callerReference, 
@@ -895,7 +895,7 @@ public struct Route53: AWSService {
     /// 			www.example.com).
     @Sendable
     @inlinable
-    public func createTrafficPolicy(_ input: CreateTrafficPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrafficPolicyResponse {
+    public func createTrafficPolicy(_ input: CreateTrafficPolicyRequest, logger: Logger = .current) async throws -> CreateTrafficPolicyResponse {
         try await self.client.execute(
             operation: "CreateTrafficPolicy", 
             path: "/2013-04-01/trafficpolicy", 
@@ -919,7 +919,7 @@ public struct Route53: AWSService {
         comment: String? = nil,
         document: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrafficPolicyResponse {
         let input = CreateTrafficPolicyRequest(
             comment: comment, 
@@ -942,7 +942,7 @@ public struct Route53: AWSService {
     /// 				State response element.
     @Sendable
     @inlinable
-    public func createTrafficPolicyInstance(_ input: CreateTrafficPolicyInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrafficPolicyInstanceResponse {
+    public func createTrafficPolicyInstance(_ input: CreateTrafficPolicyInstanceRequest, logger: Logger = .current) async throws -> CreateTrafficPolicyInstanceResponse {
         try await self.client.execute(
             operation: "CreateTrafficPolicyInstance", 
             path: "/2013-04-01/trafficpolicyinstance", 
@@ -978,7 +978,7 @@ public struct Route53: AWSService {
         trafficPolicyId: String,
         trafficPolicyVersion: Int,
         ttl: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrafficPolicyInstanceResponse {
         let input = CreateTrafficPolicyInstanceRequest(
             hostedZoneId: hostedZoneId, 
@@ -999,7 +999,7 @@ public struct Route53: AWSService {
     /// 			need to start a new traffic policy.
     @Sendable
     @inlinable
-    public func createTrafficPolicyVersion(_ input: CreateTrafficPolicyVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrafficPolicyVersionResponse {
+    public func createTrafficPolicyVersion(_ input: CreateTrafficPolicyVersionRequest, logger: Logger = .current) async throws -> CreateTrafficPolicyVersionResponse {
         try await self.client.execute(
             operation: "CreateTrafficPolicyVersion", 
             path: "/2013-04-01/trafficpolicy/{Id}", 
@@ -1027,7 +1027,7 @@ public struct Route53: AWSService {
         comment: String? = nil,
         document: String,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrafficPolicyVersionResponse {
         let input = CreateTrafficPolicyVersionRequest(
             comment: comment, 
@@ -1047,7 +1047,7 @@ public struct Route53: AWSService {
     /// 				authorization request for each VPC.
     @Sendable
     @inlinable
-    public func createVPCAssociationAuthorization(_ input: CreateVPCAssociationAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVPCAssociationAuthorizationResponse {
+    public func createVPCAssociationAuthorization(_ input: CreateVPCAssociationAuthorizationRequest, logger: Logger = .current) async throws -> CreateVPCAssociationAuthorizationResponse {
         try await self.client.execute(
             operation: "CreateVPCAssociationAuthorization", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/authorizevpcassociation", 
@@ -1074,7 +1074,7 @@ public struct Route53: AWSService {
     public func createVPCAssociationAuthorization(
         hostedZoneId: String,
         vpc: VPC,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateVPCAssociationAuthorizationResponse {
         let input = CreateVPCAssociationAuthorizationRequest(
             hostedZoneId: hostedZoneId, 
@@ -1087,7 +1087,7 @@ public struct Route53: AWSService {
     /// 			This operation changes the KSK status to INACTIVE.
     @Sendable
     @inlinable
-    public func deactivateKeySigningKey(_ input: DeactivateKeySigningKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeactivateKeySigningKeyResponse {
+    public func deactivateKeySigningKey(_ input: DeactivateKeySigningKeyRequest, logger: Logger = .current) async throws -> DeactivateKeySigningKeyResponse {
         try await self.client.execute(
             operation: "DeactivateKeySigningKey", 
             path: "/2013-04-01/keysigningkey/{HostedZoneId}/{Name}/deactivate", 
@@ -1108,7 +1108,7 @@ public struct Route53: AWSService {
     public func deactivateKeySigningKey(
         hostedZoneId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeactivateKeySigningKeyResponse {
         let input = DeactivateKeySigningKeyRequest(
             hostedZoneId: hostedZoneId, 
@@ -1121,7 +1121,7 @@ public struct Route53: AWSService {
     /// 			must be empty before it can be deleted.
     @Sendable
     @inlinable
-    public func deleteCidrCollection(_ input: DeleteCidrCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCidrCollectionResponse {
+    public func deleteCidrCollection(_ input: DeleteCidrCollectionRequest, logger: Logger = .current) async throws -> DeleteCidrCollectionResponse {
         try await self.client.execute(
             operation: "DeleteCidrCollection", 
             path: "/2013-04-01/cidrcollection/{Id}", 
@@ -1140,7 +1140,7 @@ public struct Route53: AWSService {
     @inlinable
     public func deleteCidrCollection(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCidrCollectionResponse {
         let input = DeleteCidrCollectionRequest(
             id: id
@@ -1161,7 +1161,7 @@ public struct Route53: AWSService {
     /// 			several hours before the health check is deleted from Route 53.
     @Sendable
     @inlinable
-    public func deleteHealthCheck(_ input: DeleteHealthCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHealthCheckResponse {
+    public func deleteHealthCheck(_ input: DeleteHealthCheckRequest, logger: Logger = .current) async throws -> DeleteHealthCheckResponse {
         try await self.client.execute(
             operation: "DeleteHealthCheck", 
             path: "/2013-04-01/healthcheck/{HealthCheckId}", 
@@ -1189,7 +1189,7 @@ public struct Route53: AWSService {
     @inlinable
     public func deleteHealthCheck(
         healthCheckId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHealthCheckResponse {
         let input = DeleteHealthCheckRequest(
             healthCheckId: healthCheckId
@@ -1225,7 +1225,7 @@ public struct Route53: AWSService {
     /// 					associated with the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func deleteHostedZone(_ input: DeleteHostedZoneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHostedZoneResponse {
+    public func deleteHostedZone(_ input: DeleteHostedZoneRequest, logger: Logger = .current) async throws -> DeleteHostedZoneResponse {
         try await self.client.execute(
             operation: "DeleteHostedZone", 
             path: "/2013-04-01/hostedzone/{Id}", 
@@ -1268,7 +1268,7 @@ public struct Route53: AWSService {
     @inlinable
     public func deleteHostedZone(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHostedZoneResponse {
         let input = DeleteHostedZoneRequest(
             id: id
@@ -1282,7 +1282,7 @@ public struct Route53: AWSService {
     /// 			status.
     @Sendable
     @inlinable
-    public func deleteKeySigningKey(_ input: DeleteKeySigningKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKeySigningKeyResponse {
+    public func deleteKeySigningKey(_ input: DeleteKeySigningKeyRequest, logger: Logger = .current) async throws -> DeleteKeySigningKeyResponse {
         try await self.client.execute(
             operation: "DeleteKeySigningKey", 
             path: "/2013-04-01/keysigningkey/{HostedZoneId}/{Name}", 
@@ -1305,7 +1305,7 @@ public struct Route53: AWSService {
     public func deleteKeySigningKey(
         hostedZoneId: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKeySigningKeyResponse {
         let input = DeleteKeySigningKeyRequest(
             hostedZoneId: hostedZoneId, 
@@ -1319,7 +1319,7 @@ public struct Route53: AWSService {
     /// 			that are already in CloudWatch Logs. For more information about DNS query logs, see CreateQueryLoggingConfig.
     @Sendable
     @inlinable
-    public func deleteQueryLoggingConfig(_ input: DeleteQueryLoggingConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueryLoggingConfigResponse {
+    public func deleteQueryLoggingConfig(_ input: DeleteQueryLoggingConfigRequest, logger: Logger = .current) async throws -> DeleteQueryLoggingConfigResponse {
         try await self.client.execute(
             operation: "DeleteQueryLoggingConfig", 
             path: "/2013-04-01/queryloggingconfig/{Id}", 
@@ -1339,7 +1339,7 @@ public struct Route53: AWSService {
     @inlinable
     public func deleteQueryLoggingConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueryLoggingConfigResponse {
         let input = DeleteQueryLoggingConfigRequest(
             id: id
@@ -1353,7 +1353,7 @@ public struct Route53: AWSService {
     /// 			delegation set that you want to delete.
     @Sendable
     @inlinable
-    public func deleteReusableDelegationSet(_ input: DeleteReusableDelegationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReusableDelegationSetResponse {
+    public func deleteReusableDelegationSet(_ input: DeleteReusableDelegationSetRequest, logger: Logger = .current) async throws -> DeleteReusableDelegationSetResponse {
         try await self.client.execute(
             operation: "DeleteReusableDelegationSet", 
             path: "/2013-04-01/delegationset/{Id}", 
@@ -1374,7 +1374,7 @@ public struct Route53: AWSService {
     @inlinable
     public func deleteReusableDelegationSet(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteReusableDelegationSetResponse {
         let input = DeleteReusableDelegationSetRequest(
             id: id
@@ -1388,7 +1388,7 @@ public struct Route53: AWSService {
     /// 					including the traffic policy document, by running GetTrafficPolicy.
     @Sendable
     @inlinable
-    public func deleteTrafficPolicy(_ input: DeleteTrafficPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrafficPolicyResponse {
+    public func deleteTrafficPolicy(_ input: DeleteTrafficPolicyRequest, logger: Logger = .current) async throws -> DeleteTrafficPolicyResponse {
         try await self.client.execute(
             operation: "DeleteTrafficPolicy", 
             path: "/2013-04-01/trafficpolicy/{Id}/{Version}", 
@@ -1411,7 +1411,7 @@ public struct Route53: AWSService {
     public func deleteTrafficPolicy(
         id: String,
         version: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrafficPolicyResponse {
         let input = DeleteTrafficPolicyRequest(
             id: id, 
@@ -1425,7 +1425,7 @@ public struct Route53: AWSService {
     /// 				records.
     @Sendable
     @inlinable
-    public func deleteTrafficPolicyInstance(_ input: DeleteTrafficPolicyInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrafficPolicyInstanceResponse {
+    public func deleteTrafficPolicyInstance(_ input: DeleteTrafficPolicyInstanceRequest, logger: Logger = .current) async throws -> DeleteTrafficPolicyInstanceResponse {
         try await self.client.execute(
             operation: "DeleteTrafficPolicyInstance", 
             path: "/2013-04-01/trafficpolicyinstance/{Id}", 
@@ -1445,7 +1445,7 @@ public struct Route53: AWSService {
     @inlinable
     public func deleteTrafficPolicyInstance(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrafficPolicyInstanceResponse {
         let input = DeleteTrafficPolicyInstanceRequest(
             id: id
@@ -1464,7 +1464,7 @@ public struct Route53: AWSService {
     /// 					DisassociateVPCFromHostedZone.
     @Sendable
     @inlinable
-    public func deleteVPCAssociationAuthorization(_ input: DeleteVPCAssociationAuthorizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVPCAssociationAuthorizationResponse {
+    public func deleteVPCAssociationAuthorization(_ input: DeleteVPCAssociationAuthorizationRequest, logger: Logger = .current) async throws -> DeleteVPCAssociationAuthorizationResponse {
         try await self.client.execute(
             operation: "DeleteVPCAssociationAuthorization", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/deauthorizevpcassociation", 
@@ -1492,7 +1492,7 @@ public struct Route53: AWSService {
     public func deleteVPCAssociationAuthorization(
         hostedZoneId: String,
         vpc: VPC,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteVPCAssociationAuthorizationResponse {
         let input = DeleteVPCAssociationAuthorizationRequest(
             hostedZoneId: hostedZoneId, 
@@ -1505,7 +1505,7 @@ public struct Route53: AWSService {
     /// 			key-signing keys (KSKs) that are active in the hosted zone.
     @Sendable
     @inlinable
-    public func disableHostedZoneDNSSEC(_ input: DisableHostedZoneDNSSECRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableHostedZoneDNSSECResponse {
+    public func disableHostedZoneDNSSEC(_ input: DisableHostedZoneDNSSECRequest, logger: Logger = .current) async throws -> DisableHostedZoneDNSSECResponse {
         try await self.client.execute(
             operation: "DisableHostedZoneDNSSEC", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/disable-dnssec", 
@@ -1524,7 +1524,7 @@ public struct Route53: AWSService {
     @inlinable
     public func disableHostedZoneDNSSEC(
         hostedZoneId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableHostedZoneDNSSECResponse {
         let input = DisableHostedZoneDNSSECRequest(
             hostedZoneId: hostedZoneId
@@ -1549,7 +1549,7 @@ public struct Route53: AWSService {
     /// 				in the Amazon Web Services General Reference.
     @Sendable
     @inlinable
-    public func disassociateVPCFromHostedZone(_ input: DisassociateVPCFromHostedZoneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateVPCFromHostedZoneResponse {
+    public func disassociateVPCFromHostedZone(_ input: DisassociateVPCFromHostedZoneRequest, logger: Logger = .current) async throws -> DisassociateVPCFromHostedZoneResponse {
         try await self.client.execute(
             operation: "DisassociateVPCFromHostedZone", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/disassociatevpc", 
@@ -1585,7 +1585,7 @@ public struct Route53: AWSService {
         comment: String? = nil,
         hostedZoneId: String,
         vpc: VPC,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateVPCFromHostedZoneResponse {
         let input = DisassociateVPCFromHostedZoneRequest(
             comment: comment, 
@@ -1598,7 +1598,7 @@ public struct Route53: AWSService {
     /// Enables DNSSEC signing in a specific hosted zone.
     @Sendable
     @inlinable
-    public func enableHostedZoneDNSSEC(_ input: EnableHostedZoneDNSSECRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableHostedZoneDNSSECResponse {
+    public func enableHostedZoneDNSSEC(_ input: EnableHostedZoneDNSSECRequest, logger: Logger = .current) async throws -> EnableHostedZoneDNSSECResponse {
         try await self.client.execute(
             operation: "EnableHostedZoneDNSSEC", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/enable-dnssec", 
@@ -1616,7 +1616,7 @@ public struct Route53: AWSService {
     @inlinable
     public func enableHostedZoneDNSSEC(
         hostedZoneId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableHostedZoneDNSSECResponse {
         let input = EnableHostedZoneDNSSECRequest(
             hostedZoneId: hostedZoneId
@@ -1631,7 +1631,7 @@ public struct Route53: AWSService {
     /// 				the Amazon Web Services Management Console and open the Trusted Advisor console at https://console.aws.amazon.com/trustedadvisor/. Then choose Service limits in the navigation pane.
     @Sendable
     @inlinable
-    public func getAccountLimit(_ input: GetAccountLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountLimitResponse {
+    public func getAccountLimit(_ input: GetAccountLimitRequest, logger: Logger = .current) async throws -> GetAccountLimitResponse {
         try await self.client.execute(
             operation: "GetAccountLimit", 
             path: "/2013-04-01/accountlimit/{Type}", 
@@ -1653,7 +1653,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getAccountLimit(
         type: AccountLimitType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccountLimitResponse {
         let input = GetAccountLimitRequest(
             type: type
@@ -1668,7 +1668,7 @@ public struct Route53: AWSService {
     /// 					DNS servers managing the hosted zone.
     @Sendable
     @inlinable
-    public func getChange(_ input: GetChangeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChangeResponse {
+    public func getChange(_ input: GetChangeRequest, logger: Logger = .current) async throws -> GetChangeResponse {
         try await self.client.execute(
             operation: "GetChange", 
             path: "/2013-04-01/change/{Id}", 
@@ -1690,7 +1690,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getChange(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChangeResponse {
         let input = GetChangeRequest(
             id: id
@@ -1706,7 +1706,7 @@ public struct Route53: AWSService {
     /// 					Guide.
     @Sendable
     @inlinable
-    public func getCheckerIpRanges(logger: Logger = AWSClient.loggingDisabled) async throws -> GetCheckerIpRangesResponse {
+    public func getCheckerIpRanges(logger: Logger = .current) async throws -> GetCheckerIpRangesResponse {
         try await self.client.execute(
             operation: "GetCheckerIpRanges", 
             path: "/2013-04-01/checkeripranges", 
@@ -1720,7 +1720,7 @@ public struct Route53: AWSService {
     /// 			keys (KSKs) in the hosted zone.
     @Sendable
     @inlinable
-    public func getDNSSEC(_ input: GetDNSSECRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDNSSECResponse {
+    public func getDNSSEC(_ input: GetDNSSECRequest, logger: Logger = .current) async throws -> GetDNSSECResponse {
         try await self.client.execute(
             operation: "GetDNSSEC", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/dnssec", 
@@ -1739,7 +1739,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getDNSSEC(
         hostedZoneId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDNSSECResponse {
         let input = GetDNSSECRequest(
             hostedZoneId: hostedZoneId
@@ -1759,7 +1759,7 @@ public struct Route53: AWSService {
     /// 			code
     @Sendable
     @inlinable
-    public func getGeoLocation(_ input: GetGeoLocationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGeoLocationResponse {
+    public func getGeoLocation(_ input: GetGeoLocationRequest, logger: Logger = .current) async throws -> GetGeoLocationResponse {
         try await self.client.execute(
             operation: "GetGeoLocation", 
             path: "/2013-04-01/geolocation", 
@@ -1790,7 +1790,7 @@ public struct Route53: AWSService {
         continentCode: String? = nil,
         countryCode: String? = nil,
         subdivisionCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGeoLocationResponse {
         let input = GetGeoLocationRequest(
             continentCode: continentCode, 
@@ -1803,7 +1803,7 @@ public struct Route53: AWSService {
     /// Gets information about a specified health check.
     @Sendable
     @inlinable
-    public func getHealthCheck(_ input: GetHealthCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHealthCheckResponse {
+    public func getHealthCheck(_ input: GetHealthCheckRequest, logger: Logger = .current) async throws -> GetHealthCheckResponse {
         try await self.client.execute(
             operation: "GetHealthCheck", 
             path: "/2013-04-01/healthcheck/{HealthCheckId}", 
@@ -1821,7 +1821,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getHealthCheck(
         healthCheckId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHealthCheckResponse {
         let input = GetHealthCheckRequest(
             healthCheckId: healthCheckId
@@ -1832,7 +1832,7 @@ public struct Route53: AWSService {
     /// Retrieves the number of health checks that are associated with the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getHealthCheckCount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetHealthCheckCountResponse {
+    public func getHealthCheckCount(logger: Logger = .current) async throws -> GetHealthCheckCountResponse {
         try await self.client.execute(
             operation: "GetHealthCheckCount", 
             path: "/2013-04-01/healthcheckcount", 
@@ -1845,7 +1845,7 @@ public struct Route53: AWSService {
     /// Gets the reason that a specified health check failed most recently.
     @Sendable
     @inlinable
-    public func getHealthCheckLastFailureReason(_ input: GetHealthCheckLastFailureReasonRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHealthCheckLastFailureReasonResponse {
+    public func getHealthCheckLastFailureReason(_ input: GetHealthCheckLastFailureReasonRequest, logger: Logger = .current) async throws -> GetHealthCheckLastFailureReasonResponse {
         try await self.client.execute(
             operation: "GetHealthCheckLastFailureReason", 
             path: "/2013-04-01/healthcheck/{HealthCheckId}/lastfailurereason", 
@@ -1863,7 +1863,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getHealthCheckLastFailureReason(
         healthCheckId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHealthCheckLastFailureReasonResponse {
         let input = GetHealthCheckLastFailureReasonRequest(
             healthCheckId: healthCheckId
@@ -1876,7 +1876,7 @@ public struct Route53: AWSService {
     /// 				actionable responses.
     @Sendable
     @inlinable
-    public func getHealthCheckStatus(_ input: GetHealthCheckStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHealthCheckStatusResponse {
+    public func getHealthCheckStatus(_ input: GetHealthCheckStatusRequest, logger: Logger = .current) async throws -> GetHealthCheckStatusResponse {
         try await self.client.execute(
             operation: "GetHealthCheckStatus", 
             path: "/2013-04-01/healthcheck/{HealthCheckId}/status", 
@@ -1896,7 +1896,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getHealthCheckStatus(
         healthCheckId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHealthCheckStatusResponse {
         let input = GetHealthCheckStatusRequest(
             healthCheckId: healthCheckId
@@ -1909,7 +1909,7 @@ public struct Route53: AWSService {
     /// 			associations by Route 53 Profiles. To get the associations to a Profile, call the ListProfileAssociations API.
     @Sendable
     @inlinable
-    public func getHostedZone(_ input: GetHostedZoneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHostedZoneResponse {
+    public func getHostedZone(_ input: GetHostedZoneRequest, logger: Logger = .current) async throws -> GetHostedZoneResponse {
         try await self.client.execute(
             operation: "GetHostedZone", 
             path: "/2013-04-01/hostedzone/{Id}", 
@@ -1929,7 +1929,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getHostedZone(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHostedZoneResponse {
         let input = GetHostedZoneRequest(
             id: id
@@ -1940,7 +1940,7 @@ public struct Route53: AWSService {
     /// Retrieves the number of hosted zones that are associated with the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getHostedZoneCount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetHostedZoneCountResponse {
+    public func getHostedZoneCount(logger: Logger = .current) async throws -> GetHostedZoneCountResponse {
         try await self.client.execute(
             operation: "GetHostedZoneCount", 
             path: "/2013-04-01/hostedzonecount", 
@@ -1956,7 +1956,7 @@ public struct Route53: AWSService {
     /// 				open a case.
     @Sendable
     @inlinable
-    public func getHostedZoneLimit(_ input: GetHostedZoneLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHostedZoneLimitResponse {
+    public func getHostedZoneLimit(_ input: GetHostedZoneLimitRequest, logger: Logger = .current) async throws -> GetHostedZoneLimitResponse {
         try await self.client.execute(
             operation: "GetHostedZoneLimit", 
             path: "/2013-04-01/hostedzonelimit/{HostedZoneId}/{Type}", 
@@ -1979,7 +1979,7 @@ public struct Route53: AWSService {
     public func getHostedZoneLimit(
         hostedZoneId: String,
         type: HostedZoneLimitType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHostedZoneLimitResponse {
         let input = GetHostedZoneLimitRequest(
             hostedZoneId: hostedZoneId, 
@@ -1992,7 +1992,7 @@ public struct Route53: AWSService {
     /// 			Queries.
     @Sendable
     @inlinable
-    public func getQueryLoggingConfig(_ input: GetQueryLoggingConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryLoggingConfigResponse {
+    public func getQueryLoggingConfig(_ input: GetQueryLoggingConfigRequest, logger: Logger = .current) async throws -> GetQueryLoggingConfigResponse {
         try await self.client.execute(
             operation: "GetQueryLoggingConfig", 
             path: "/2013-04-01/queryloggingconfig/{Id}", 
@@ -2011,7 +2011,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getQueryLoggingConfig(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryLoggingConfigResponse {
         let input = GetQueryLoggingConfigRequest(
             id: id
@@ -2023,7 +2023,7 @@ public struct Route53: AWSService {
     /// 			name servers that are assigned to the delegation set.
     @Sendable
     @inlinable
-    public func getReusableDelegationSet(_ input: GetReusableDelegationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReusableDelegationSetResponse {
+    public func getReusableDelegationSet(_ input: GetReusableDelegationSetRequest, logger: Logger = .current) async throws -> GetReusableDelegationSetResponse {
         try await self.client.execute(
             operation: "GetReusableDelegationSet", 
             path: "/2013-04-01/delegationset/{Id}", 
@@ -2042,7 +2042,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getReusableDelegationSet(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReusableDelegationSetResponse {
         let input = GetReusableDelegationSetRequest(
             id: id
@@ -2056,7 +2056,7 @@ public struct Route53: AWSService {
     /// 				open a case.
     @Sendable
     @inlinable
-    public func getReusableDelegationSetLimit(_ input: GetReusableDelegationSetLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReusableDelegationSetLimitResponse {
+    public func getReusableDelegationSetLimit(_ input: GetReusableDelegationSetLimitRequest, logger: Logger = .current) async throws -> GetReusableDelegationSetLimitResponse {
         try await self.client.execute(
             operation: "GetReusableDelegationSetLimit", 
             path: "/2013-04-01/reusabledelegationsetlimit/{DelegationSetId}/{Type}", 
@@ -2079,7 +2079,7 @@ public struct Route53: AWSService {
     public func getReusableDelegationSetLimit(
         delegationSetId: String,
         type: ReusableDelegationSetLimitType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReusableDelegationSetLimitResponse {
         let input = GetReusableDelegationSetLimitRequest(
             delegationSetId: delegationSetId, 
@@ -2092,7 +2092,7 @@ public struct Route53: AWSService {
     /// 				GetTrafficPolicy, see DeleteTrafficPolicy.
     @Sendable
     @inlinable
-    public func getTrafficPolicy(_ input: GetTrafficPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrafficPolicyResponse {
+    public func getTrafficPolicy(_ input: GetTrafficPolicyRequest, logger: Logger = .current) async throws -> GetTrafficPolicyResponse {
         try await self.client.execute(
             operation: "GetTrafficPolicy", 
             path: "/2013-04-01/trafficpolicy/{Id}/{Version}", 
@@ -2113,7 +2113,7 @@ public struct Route53: AWSService {
     public func getTrafficPolicy(
         id: String,
         version: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrafficPolicyResponse {
         let input = GetTrafficPolicyRequest(
             id: id, 
@@ -2130,7 +2130,7 @@ public struct Route53: AWSService {
     /// 				records.
     @Sendable
     @inlinable
-    public func getTrafficPolicyInstance(_ input: GetTrafficPolicyInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrafficPolicyInstanceResponse {
+    public func getTrafficPolicyInstance(_ input: GetTrafficPolicyInstanceRequest, logger: Logger = .current) async throws -> GetTrafficPolicyInstanceResponse {
         try await self.client.execute(
             operation: "GetTrafficPolicyInstance", 
             path: "/2013-04-01/trafficpolicyinstance/{Id}", 
@@ -2153,7 +2153,7 @@ public struct Route53: AWSService {
     @inlinable
     public func getTrafficPolicyInstance(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrafficPolicyInstanceResponse {
         let input = GetTrafficPolicyInstanceRequest(
             id: id
@@ -2165,7 +2165,7 @@ public struct Route53: AWSService {
     /// 				Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getTrafficPolicyInstanceCount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrafficPolicyInstanceCountResponse {
+    public func getTrafficPolicyInstanceCount(logger: Logger = .current) async throws -> GetTrafficPolicyInstanceCountResponse {
         try await self.client.execute(
             operation: "GetTrafficPolicyInstanceCount", 
             path: "/2013-04-01/trafficpolicyinstancecount", 
@@ -2178,7 +2178,7 @@ public struct Route53: AWSService {
     /// Returns a paginated list of location objects and their CIDR blocks.
     @Sendable
     @inlinable
-    public func listCidrBlocks(_ input: ListCidrBlocksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCidrBlocksResponse {
+    public func listCidrBlocks(_ input: ListCidrBlocksRequest, logger: Logger = .current) async throws -> ListCidrBlocksResponse {
         try await self.client.execute(
             operation: "ListCidrBlocks", 
             path: "/2013-04-01/cidrcollection/{CollectionId}/cidrblocks", 
@@ -2202,7 +2202,7 @@ public struct Route53: AWSService {
         locationName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCidrBlocksResponse {
         let input = ListCidrBlocksRequest(
             collectionId: collectionId, 
@@ -2217,7 +2217,7 @@ public struct Route53: AWSService {
     /// 			(metadata only).
     @Sendable
     @inlinable
-    public func listCidrCollections(_ input: ListCidrCollectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCidrCollectionsResponse {
+    public func listCidrCollections(_ input: ListCidrCollectionsRequest, logger: Logger = .current) async throws -> ListCidrCollectionsResponse {
         try await self.client.execute(
             operation: "ListCidrCollections", 
             path: "/2013-04-01/cidrcollection", 
@@ -2238,7 +2238,7 @@ public struct Route53: AWSService {
     public func listCidrCollections(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCidrCollectionsResponse {
         let input = ListCidrCollectionsRequest(
             maxResults: maxResults, 
@@ -2251,7 +2251,7 @@ public struct Route53: AWSService {
     /// 			does not include CIDR blocks).
     @Sendable
     @inlinable
-    public func listCidrLocations(_ input: ListCidrLocationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCidrLocationsResponse {
+    public func listCidrLocations(_ input: ListCidrLocationsRequest, logger: Logger = .current) async throws -> ListCidrLocationsResponse {
         try await self.client.execute(
             operation: "ListCidrLocations", 
             path: "/2013-04-01/cidrcollection/{CollectionId}", 
@@ -2274,7 +2274,7 @@ public struct Route53: AWSService {
         collectionId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCidrLocationsResponse {
         let input = ListCidrLocationsRequest(
             collectionId: collectionId, 
@@ -2292,7 +2292,7 @@ public struct Route53: AWSService {
     /// 			type.
     @Sendable
     @inlinable
-    public func listGeoLocations(_ input: ListGeoLocationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGeoLocationsResponse {
+    public func listGeoLocations(_ input: ListGeoLocationsRequest, logger: Logger = .current) async throws -> ListGeoLocationsResponse {
         try await self.client.execute(
             operation: "ListGeoLocations", 
             path: "/2013-04-01/geolocations", 
@@ -2321,7 +2321,7 @@ public struct Route53: AWSService {
         startContinentCode: String? = nil,
         startCountryCode: String? = nil,
         startSubdivisionCode: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGeoLocationsResponse {
         let input = ListGeoLocationsRequest(
             maxItems: maxItems, 
@@ -2335,7 +2335,7 @@ public struct Route53: AWSService {
     /// Retrieve a list of the health checks that are associated with the current Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listHealthChecks(_ input: ListHealthChecksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHealthChecksResponse {
+    public func listHealthChecks(_ input: ListHealthChecksRequest, logger: Logger = .current) async throws -> ListHealthChecksResponse {
         try await self.client.execute(
             operation: "ListHealthChecks", 
             path: "/2013-04-01/healthcheck", 
@@ -2355,7 +2355,7 @@ public struct Route53: AWSService {
     public func listHealthChecks(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHealthChecksResponse {
         let input = ListHealthChecksRequest(
             marker: marker, 
@@ -2371,7 +2371,7 @@ public struct Route53: AWSService {
     /// 			up to 100.
     @Sendable
     @inlinable
-    public func listHostedZones(_ input: ListHostedZonesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHostedZonesResponse {
+    public func listHostedZones(_ input: ListHostedZonesRequest, logger: Logger = .current) async throws -> ListHostedZonesResponse {
         try await self.client.execute(
             operation: "ListHostedZones", 
             path: "/2013-04-01/hostedzone", 
@@ -2399,7 +2399,7 @@ public struct Route53: AWSService {
         hostedZoneType: HostedZoneType? = nil,
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHostedZonesResponse {
         let input = ListHostedZonesRequest(
             delegationSetId: delegationSetId, 
@@ -2441,7 +2441,7 @@ public struct Route53: AWSService {
     /// 						hostedzoneid parameters, respectively.
     @Sendable
     @inlinable
-    public func listHostedZonesByName(_ input: ListHostedZonesByNameRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHostedZonesByNameResponse {
+    public func listHostedZonesByName(_ input: ListHostedZonesByNameRequest, logger: Logger = .current) async throws -> ListHostedZonesByNameResponse {
         try await self.client.execute(
             operation: "ListHostedZonesByName", 
             path: "/2013-04-01/hostedzonesbyname", 
@@ -2491,7 +2491,7 @@ public struct Route53: AWSService {
         dnsName: String? = nil,
         hostedZoneId: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHostedZonesByNameResponse {
         let input = ListHostedZonesByNameRequest(
             dnsName: dnsName, 
@@ -2517,7 +2517,7 @@ public struct Route53: AWSService {
     /// 				in the Amazon Web Services General Reference.
     @Sendable
     @inlinable
-    public func listHostedZonesByVPC(_ input: ListHostedZonesByVPCRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHostedZonesByVPCResponse {
+    public func listHostedZonesByVPC(_ input: ListHostedZonesByVPCRequest, logger: Logger = .current) async throws -> ListHostedZonesByVPCResponse {
         try await self.client.execute(
             operation: "ListHostedZonesByVPC", 
             path: "/2013-04-01/hostedzonesbyvpc", 
@@ -2554,7 +2554,7 @@ public struct Route53: AWSService {
         nextToken: String? = nil,
         vpcId: String,
         vpcRegion: VPCRegion,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHostedZonesByVPCResponse {
         let input = ListHostedZonesByVPCRequest(
             maxItems: maxItems, 
@@ -2572,7 +2572,7 @@ public struct Route53: AWSService {
     /// 			the Amazon Route 53 Developer Guide.
     @Sendable
     @inlinable
-    public func listQueryLoggingConfigs(_ input: ListQueryLoggingConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueryLoggingConfigsResponse {
+    public func listQueryLoggingConfigs(_ input: ListQueryLoggingConfigsRequest, logger: Logger = .current) async throws -> ListQueryLoggingConfigsResponse {
         try await self.client.execute(
             operation: "ListQueryLoggingConfigs", 
             path: "/2013-04-01/queryloggingconfig", 
@@ -2598,7 +2598,7 @@ public struct Route53: AWSService {
         hostedZoneId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueryLoggingConfigsResponse {
         let input = ListQueryLoggingConfigsRequest(
             hostedZoneId: hostedZoneId, 
@@ -2634,7 +2634,7 @@ public struct Route53: AWSService {
     /// 				StartRecordIdentifier.
     @Sendable
     @inlinable
-    public func listResourceRecordSets(_ input: ListResourceRecordSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceRecordSetsResponse {
+    public func listResourceRecordSets(_ input: ListResourceRecordSetsRequest, logger: Logger = .current) async throws -> ListResourceRecordSetsResponse {
         try await self.client.execute(
             operation: "ListResourceRecordSets", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/rrset", 
@@ -2683,7 +2683,7 @@ public struct Route53: AWSService {
         startRecordIdentifier: String? = nil,
         startRecordName: String? = nil,
         startRecordType: RRType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceRecordSetsResponse {
         let input = ListResourceRecordSetsRequest(
             hostedZoneId: hostedZoneId, 
@@ -2699,7 +2699,7 @@ public struct Route53: AWSService {
     /// 				Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listReusableDelegationSets(_ input: ListReusableDelegationSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReusableDelegationSetsResponse {
+    public func listReusableDelegationSets(_ input: ListReusableDelegationSetsRequest, logger: Logger = .current) async throws -> ListReusableDelegationSetsResponse {
         try await self.client.execute(
             operation: "ListReusableDelegationSets", 
             path: "/2013-04-01/delegationset", 
@@ -2720,7 +2720,7 @@ public struct Route53: AWSService {
     public func listReusableDelegationSets(
         marker: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReusableDelegationSetsResponse {
         let input = ListReusableDelegationSetsRequest(
             marker: marker, 
@@ -2733,7 +2733,7 @@ public struct Route53: AWSService {
     /// 				Tags in the Billing and Cost Management User Guide.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/2013-04-01/tags/{ResourceType}/{ResourceId}", 
@@ -2754,7 +2754,7 @@ public struct Route53: AWSService {
     public func listTagsForResource(
         resourceId: String,
         resourceType: TagResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceId: resourceId, 
@@ -2767,7 +2767,7 @@ public struct Route53: AWSService {
     /// 				Tags in the Billing and Cost Management User Guide.
     @Sendable
     @inlinable
-    public func listTagsForResources(_ input: ListTagsForResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourcesResponse {
+    public func listTagsForResources(_ input: ListTagsForResourcesRequest, logger: Logger = .current) async throws -> ListTagsForResourcesResponse {
         try await self.client.execute(
             operation: "ListTagsForResources", 
             path: "/2013-04-01/tags/{ResourceType}", 
@@ -2788,7 +2788,7 @@ public struct Route53: AWSService {
     public func listTagsForResources(
         resourceIds: [String],
         resourceType: TagResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourcesResponse {
         let input = ListTagsForResourcesRequest(
             resourceIds: resourceIds, 
@@ -2803,7 +2803,7 @@ public struct Route53: AWSService {
     /// 				ListTrafficPolicies, see DeleteTrafficPolicy.
     @Sendable
     @inlinable
-    public func listTrafficPolicies(_ input: ListTrafficPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrafficPoliciesResponse {
+    public func listTrafficPolicies(_ input: ListTrafficPoliciesRequest, logger: Logger = .current) async throws -> ListTrafficPoliciesResponse {
         try await self.client.execute(
             operation: "ListTrafficPolicies", 
             path: "/2013-04-01/trafficpolicies", 
@@ -2826,7 +2826,7 @@ public struct Route53: AWSService {
     public func listTrafficPolicies(
         maxItems: Int? = nil,
         trafficPolicyIdMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrafficPoliciesResponse {
         let input = ListTrafficPoliciesRequest(
             maxItems: maxItems, 
@@ -2844,7 +2844,7 @@ public struct Route53: AWSService {
     /// 			of up to 100.
     @Sendable
     @inlinable
-    public func listTrafficPolicyInstances(_ input: ListTrafficPolicyInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrafficPolicyInstancesResponse {
+    public func listTrafficPolicyInstances(_ input: ListTrafficPolicyInstancesRequest, logger: Logger = .current) async throws -> ListTrafficPolicyInstancesResponse {
         try await self.client.execute(
             operation: "ListTrafficPolicyInstances", 
             path: "/2013-04-01/trafficpolicyinstances", 
@@ -2874,7 +2874,7 @@ public struct Route53: AWSService {
         maxItems: Int? = nil,
         trafficPolicyInstanceNameMarker: String? = nil,
         trafficPolicyInstanceTypeMarker: RRType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrafficPolicyInstancesResponse {
         let input = ListTrafficPolicyInstancesRequest(
             hostedZoneIdMarker: hostedZoneIdMarker, 
@@ -2895,7 +2895,7 @@ public struct Route53: AWSService {
     /// 			of up to 100.
     @Sendable
     @inlinable
-    public func listTrafficPolicyInstancesByHostedZone(_ input: ListTrafficPolicyInstancesByHostedZoneRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrafficPolicyInstancesByHostedZoneResponse {
+    public func listTrafficPolicyInstancesByHostedZone(_ input: ListTrafficPolicyInstancesByHostedZoneRequest, logger: Logger = .current) async throws -> ListTrafficPolicyInstancesByHostedZoneResponse {
         try await self.client.execute(
             operation: "ListTrafficPolicyInstancesByHostedZone", 
             path: "/2013-04-01/trafficpolicyinstances/hostedzone", 
@@ -2926,7 +2926,7 @@ public struct Route53: AWSService {
         maxItems: Int? = nil,
         trafficPolicyInstanceNameMarker: String? = nil,
         trafficPolicyInstanceTypeMarker: RRType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrafficPolicyInstancesByHostedZoneResponse {
         let input = ListTrafficPolicyInstancesByHostedZoneRequest(
             hostedZoneId: hostedZoneId, 
@@ -2947,7 +2947,7 @@ public struct Route53: AWSService {
     /// 			of up to 100.
     @Sendable
     @inlinable
-    public func listTrafficPolicyInstancesByPolicy(_ input: ListTrafficPolicyInstancesByPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrafficPolicyInstancesByPolicyResponse {
+    public func listTrafficPolicyInstancesByPolicy(_ input: ListTrafficPolicyInstancesByPolicyRequest, logger: Logger = .current) async throws -> ListTrafficPolicyInstancesByPolicyResponse {
         try await self.client.execute(
             operation: "ListTrafficPolicyInstancesByPolicy", 
             path: "/2013-04-01/trafficpolicyinstances/trafficpolicy", 
@@ -2982,7 +2982,7 @@ public struct Route53: AWSService {
         trafficPolicyInstanceNameMarker: String? = nil,
         trafficPolicyInstanceTypeMarker: RRType? = nil,
         trafficPolicyVersion: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrafficPolicyInstancesByPolicyResponse {
         let input = ListTrafficPolicyInstancesByPolicyRequest(
             hostedZoneIdMarker: hostedZoneIdMarker, 
@@ -2999,7 +2999,7 @@ public struct Route53: AWSService {
     /// 			VersionNumber.
     @Sendable
     @inlinable
-    public func listTrafficPolicyVersions(_ input: ListTrafficPolicyVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrafficPolicyVersionsResponse {
+    public func listTrafficPolicyVersions(_ input: ListTrafficPolicyVersionsRequest, logger: Logger = .current) async throws -> ListTrafficPolicyVersionsResponse {
         try await self.client.execute(
             operation: "ListTrafficPolicyVersions", 
             path: "/2013-04-01/trafficpolicies/{Id}/versions", 
@@ -3022,7 +3022,7 @@ public struct Route53: AWSService {
         id: String,
         maxItems: Int? = nil,
         trafficPolicyVersionMarker: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrafficPolicyVersionsResponse {
         let input = ListTrafficPolicyVersionsRequest(
             id: id, 
@@ -3038,7 +3038,7 @@ public struct Route53: AWSService {
     /// 			element for each VPC that can be associated with the hosted zone.
     @Sendable
     @inlinable
-    public func listVPCAssociationAuthorizations(_ input: ListVPCAssociationAuthorizationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListVPCAssociationAuthorizationsResponse {
+    public func listVPCAssociationAuthorizations(_ input: ListVPCAssociationAuthorizationsRequest, logger: Logger = .current) async throws -> ListVPCAssociationAuthorizationsResponse {
         try await self.client.execute(
             operation: "ListVPCAssociationAuthorizations", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/authorizevpcassociation", 
@@ -3063,7 +3063,7 @@ public struct Route53: AWSService {
         hostedZoneId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListVPCAssociationAuthorizationsResponse {
         let input = ListVPCAssociationAuthorizationsRequest(
             hostedZoneId: hostedZoneId, 
@@ -3081,7 +3081,7 @@ public struct Route53: AWSService {
     /// 			returned.
     @Sendable
     @inlinable
-    public func testDNSAnswer(_ input: TestDNSAnswerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestDNSAnswerResponse {
+    public func testDNSAnswer(_ input: TestDNSAnswerRequest, logger: Logger = .current) async throws -> TestDNSAnswerResponse {
         try await self.client.execute(
             operation: "TestDNSAnswer", 
             path: "/2013-04-01/testdnsanswer", 
@@ -3114,7 +3114,7 @@ public struct Route53: AWSService {
         recordName: String,
         recordType: RRType,
         resolverIP: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestDNSAnswerResponse {
         let input = TestDNSAnswerRequest(
             edns0ClientSubnetIP: edns0ClientSubnetIP, 
@@ -3132,7 +3132,7 @@ public struct Route53: AWSService {
     /// 				Developer Guide.
     @Sendable
     @inlinable
-    public func updateHealthCheck(_ input: UpdateHealthCheckRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHealthCheckResponse {
+    public func updateHealthCheck(_ input: UpdateHealthCheckRequest, logger: Logger = .current) async throws -> UpdateHealthCheckResponse {
         try await self.client.execute(
             operation: "UpdateHealthCheck", 
             path: "/2013-04-01/healthcheck/{HealthCheckId}", 
@@ -3184,7 +3184,7 @@ public struct Route53: AWSService {
         resetElements: [ResettableElementName]? = nil,
         resourcePath: String? = nil,
         searchString: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHealthCheckResponse {
         let input = UpdateHealthCheckRequest(
             alarmIdentifier: alarmIdentifier, 
@@ -3211,7 +3211,7 @@ public struct Route53: AWSService {
     /// Updates the comment for a specified hosted zone.
     @Sendable
     @inlinable
-    public func updateHostedZoneComment(_ input: UpdateHostedZoneCommentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHostedZoneCommentResponse {
+    public func updateHostedZoneComment(_ input: UpdateHostedZoneCommentRequest, logger: Logger = .current) async throws -> UpdateHostedZoneCommentResponse {
         try await self.client.execute(
             operation: "UpdateHostedZoneComment", 
             path: "/2013-04-01/hostedzone/{Id}", 
@@ -3231,7 +3231,7 @@ public struct Route53: AWSService {
     public func updateHostedZoneComment(
         comment: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHostedZoneCommentResponse {
         let input = UpdateHostedZoneCommentRequest(
             comment: comment, 
@@ -3243,7 +3243,7 @@ public struct Route53: AWSService {
     /// Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery. Accelerated recovery enables you to update DNS records in your public hosted zone even when the us-east-1 region is unavailable.
     @Sendable
     @inlinable
-    public func updateHostedZoneFeatures(_ input: UpdateHostedZoneFeaturesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHostedZoneFeaturesResponse {
+    public func updateHostedZoneFeatures(_ input: UpdateHostedZoneFeaturesRequest, logger: Logger = .current) async throws -> UpdateHostedZoneFeaturesResponse {
         try await self.client.execute(
             operation: "UpdateHostedZoneFeatures", 
             path: "/2013-04-01/hostedzone/{HostedZoneId}/features", 
@@ -3263,7 +3263,7 @@ public struct Route53: AWSService {
     public func updateHostedZoneFeatures(
         enableAcceleratedRecovery: Bool? = nil,
         hostedZoneId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHostedZoneFeaturesResponse {
         let input = UpdateHostedZoneFeaturesRequest(
             enableAcceleratedRecovery: enableAcceleratedRecovery, 
@@ -3275,7 +3275,7 @@ public struct Route53: AWSService {
     /// Updates the comment for a specified traffic policy version.
     @Sendable
     @inlinable
-    public func updateTrafficPolicyComment(_ input: UpdateTrafficPolicyCommentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrafficPolicyCommentResponse {
+    public func updateTrafficPolicyComment(_ input: UpdateTrafficPolicyCommentRequest, logger: Logger = .current) async throws -> UpdateTrafficPolicyCommentResponse {
         try await self.client.execute(
             operation: "UpdateTrafficPolicyComment", 
             path: "/2013-04-01/trafficpolicy/{Id}/{Version}", 
@@ -3297,7 +3297,7 @@ public struct Route53: AWSService {
         comment: String,
         id: String,
         version: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrafficPolicyCommentResponse {
         let input = UpdateTrafficPolicyCommentRequest(
             comment: comment, 
@@ -3323,7 +3323,7 @@ public struct Route53: AWSService {
     /// 					with the root resource record set name.
     @Sendable
     @inlinable
-    public func updateTrafficPolicyInstance(_ input: UpdateTrafficPolicyInstanceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrafficPolicyInstanceResponse {
+    public func updateTrafficPolicyInstance(_ input: UpdateTrafficPolicyInstanceRequest, logger: Logger = .current) async throws -> UpdateTrafficPolicyInstanceResponse {
         try await self.client.execute(
             operation: "UpdateTrafficPolicyInstance", 
             path: "/2013-04-01/trafficpolicyinstance/{Id}", 
@@ -3360,7 +3360,7 @@ public struct Route53: AWSService {
         trafficPolicyId: String,
         trafficPolicyVersion: Int,
         ttl: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrafficPolicyInstanceResponse {
         let input = UpdateTrafficPolicyInstanceRequest(
             id: id, 
@@ -3393,7 +3393,7 @@ extension Route53 {
     @inlinable
     public func listCidrBlocksPaginator(
         _ input: ListCidrBlocksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCidrBlocksRequest, ListCidrBlocksResponse> {
         return .init(
             input: input,
@@ -3415,7 +3415,7 @@ extension Route53 {
         collectionId: String,
         locationName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCidrBlocksRequest, ListCidrBlocksResponse> {
         let input = ListCidrBlocksRequest(
             collectionId: collectionId, 
@@ -3433,7 +3433,7 @@ extension Route53 {
     @inlinable
     public func listCidrCollectionsPaginator(
         _ input: ListCidrCollectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCidrCollectionsRequest, ListCidrCollectionsResponse> {
         return .init(
             input: input,
@@ -3451,7 +3451,7 @@ extension Route53 {
     @inlinable
     public func listCidrCollectionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCidrCollectionsRequest, ListCidrCollectionsResponse> {
         let input = ListCidrCollectionsRequest(
             maxResults: maxResults
@@ -3467,7 +3467,7 @@ extension Route53 {
     @inlinable
     public func listCidrLocationsPaginator(
         _ input: ListCidrLocationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCidrLocationsRequest, ListCidrLocationsResponse> {
         return .init(
             input: input,
@@ -3487,7 +3487,7 @@ extension Route53 {
     public func listCidrLocationsPaginator(
         collectionId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCidrLocationsRequest, ListCidrLocationsResponse> {
         let input = ListCidrLocationsRequest(
             collectionId: collectionId, 
@@ -3504,7 +3504,7 @@ extension Route53 {
     @inlinable
     public func listHealthChecksPaginator(
         _ input: ListHealthChecksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHealthChecksRequest, ListHealthChecksResponse> {
         return .init(
             input: input,
@@ -3522,7 +3522,7 @@ extension Route53 {
     @inlinable
     public func listHealthChecksPaginator(
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHealthChecksRequest, ListHealthChecksResponse> {
         let input = ListHealthChecksRequest(
             maxItems: maxItems
@@ -3538,7 +3538,7 @@ extension Route53 {
     @inlinable
     public func listHostedZonesPaginator(
         _ input: ListHostedZonesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHostedZonesRequest, ListHostedZonesResponse> {
         return .init(
             input: input,
@@ -3560,7 +3560,7 @@ extension Route53 {
         delegationSetId: String? = nil,
         hostedZoneType: HostedZoneType? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHostedZonesRequest, ListHostedZonesResponse> {
         let input = ListHostedZonesRequest(
             delegationSetId: delegationSetId, 
@@ -3578,7 +3578,7 @@ extension Route53 {
     @inlinable
     public func listQueryLoggingConfigsPaginator(
         _ input: ListQueryLoggingConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueryLoggingConfigsRequest, ListQueryLoggingConfigsResponse> {
         return .init(
             input: input,
@@ -3598,7 +3598,7 @@ extension Route53 {
     public func listQueryLoggingConfigsPaginator(
         hostedZoneId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueryLoggingConfigsRequest, ListQueryLoggingConfigsResponse> {
         let input = ListQueryLoggingConfigsRequest(
             hostedZoneId: hostedZoneId, 
@@ -3687,7 +3687,7 @@ extension Route53 {
     public func waitUntilResourceRecordSetsChanged(
         _ input: GetChangeRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetChangeRequest, _>(
             acceptors: [
@@ -3706,7 +3706,7 @@ extension Route53 {
     @inlinable
     public func waitUntilResourceRecordSetsChanged(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetChangeRequest(
             id: id

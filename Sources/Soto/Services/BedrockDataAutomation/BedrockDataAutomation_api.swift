@@ -121,7 +121,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Copies a Blueprint from one stage to another
     @Sendable
     @inlinable
-    public func copyBlueprintStage(_ input: CopyBlueprintStageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyBlueprintStageResponse {
+    public func copyBlueprintStage(_ input: CopyBlueprintStageRequest, logger: Logger = .current) async throws -> CopyBlueprintStageResponse {
         try await self.client.execute(
             operation: "CopyBlueprintStage", 
             path: "/blueprints/{blueprintArn}/copy-stage", 
@@ -145,7 +145,7 @@ public struct BedrockDataAutomation: AWSService {
         clientToken: String? = CopyBlueprintStageRequest.idempotencyToken(),
         sourceStage: BlueprintStage,
         targetStage: BlueprintStage,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyBlueprintStageResponse {
         let input = CopyBlueprintStageRequest(
             blueprintArn: blueprintArn, 
@@ -159,7 +159,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Creates an Amazon Bedrock Data Automation Blueprint
     @Sendable
     @inlinable
-    public func createBlueprint(_ input: CreateBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBlueprintResponse {
+    public func createBlueprint(_ input: CreateBlueprintRequest, logger: Logger = .current) async throws -> CreateBlueprintResponse {
         try await self.client.execute(
             operation: "CreateBlueprint", 
             path: "/blueprints/", 
@@ -189,7 +189,7 @@ public struct BedrockDataAutomation: AWSService {
         schema: String,
         tags: [Tag]? = nil,
         type: `Type`,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBlueprintResponse {
         let input = CreateBlueprintRequest(
             blueprintName: blueprintName, 
@@ -206,7 +206,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Creates a new version of an existing Amazon Bedrock Data Automation Blueprint
     @Sendable
     @inlinable
-    public func createBlueprintVersion(_ input: CreateBlueprintVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBlueprintVersionResponse {
+    public func createBlueprintVersion(_ input: CreateBlueprintVersionRequest, logger: Logger = .current) async throws -> CreateBlueprintVersionResponse {
         try await self.client.execute(
             operation: "CreateBlueprintVersion", 
             path: "/blueprints/{blueprintArn}/versions/", 
@@ -226,7 +226,7 @@ public struct BedrockDataAutomation: AWSService {
     public func createBlueprintVersion(
         blueprintArn: String,
         clientToken: String? = CreateBlueprintVersionRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBlueprintVersionResponse {
         let input = CreateBlueprintVersionRequest(
             blueprintArn: blueprintArn, 
@@ -238,7 +238,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Creates an Amazon Bedrock Data Automation Library
     @Sendable
     @inlinable
-    public func createDataAutomationLibrary(_ input: CreateDataAutomationLibraryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataAutomationLibraryResponse {
+    public func createDataAutomationLibrary(_ input: CreateDataAutomationLibraryRequest, logger: Logger = .current) async throws -> CreateDataAutomationLibraryResponse {
         try await self.client.execute(
             operation: "CreateDataAutomationLibrary", 
             path: "/data-automation-libraries/", 
@@ -264,7 +264,7 @@ public struct BedrockDataAutomation: AWSService {
         libraryDescription: String? = nil,
         libraryName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataAutomationLibraryResponse {
         let input = CreateDataAutomationLibraryRequest(
             clientToken: clientToken, 
@@ -279,7 +279,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Creates an Amazon Bedrock Data Automation Project
     @Sendable
     @inlinable
-    public func createDataAutomationProject(_ input: CreateDataAutomationProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataAutomationProjectResponse {
+    public func createDataAutomationProject(_ input: CreateDataAutomationProjectRequest, logger: Logger = .current) async throws -> CreateDataAutomationProjectResponse {
         try await self.client.execute(
             operation: "CreateDataAutomationProject", 
             path: "/data-automation-projects/", 
@@ -317,7 +317,7 @@ public struct BedrockDataAutomation: AWSService {
         projectType: DataAutomationProjectType? = nil,
         standardOutputConfiguration: StandardOutputConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataAutomationProjectResponse {
         let input = CreateDataAutomationProjectRequest(
             clientToken: clientToken, 
@@ -338,7 +338,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Deletes an existing Amazon Bedrock Data Automation Blueprint
     @Sendable
     @inlinable
-    public func deleteBlueprint(_ input: DeleteBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBlueprintResponse {
+    public func deleteBlueprint(_ input: DeleteBlueprintRequest, logger: Logger = .current) async throws -> DeleteBlueprintResponse {
         try await self.client.execute(
             operation: "DeleteBlueprint", 
             path: "/blueprints/{blueprintArn}/", 
@@ -358,7 +358,7 @@ public struct BedrockDataAutomation: AWSService {
     public func deleteBlueprint(
         blueprintArn: String,
         blueprintVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBlueprintResponse {
         let input = DeleteBlueprintRequest(
             blueprintArn: blueprintArn, 
@@ -370,7 +370,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Deletes an existing Amazon Bedrock Data Automation Library
     @Sendable
     @inlinable
-    public func deleteDataAutomationLibrary(_ input: DeleteDataAutomationLibraryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataAutomationLibraryResponse {
+    public func deleteDataAutomationLibrary(_ input: DeleteDataAutomationLibraryRequest, logger: Logger = .current) async throws -> DeleteDataAutomationLibraryResponse {
         try await self.client.execute(
             operation: "DeleteDataAutomationLibrary", 
             path: "/data-automation-libraries/{libraryArn}/", 
@@ -388,7 +388,7 @@ public struct BedrockDataAutomation: AWSService {
     @inlinable
     public func deleteDataAutomationLibrary(
         libraryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataAutomationLibraryResponse {
         let input = DeleteDataAutomationLibraryRequest(
             libraryArn: libraryArn
@@ -399,7 +399,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Deletes an existing Amazon Bedrock Data Automation Project
     @Sendable
     @inlinable
-    public func deleteDataAutomationProject(_ input: DeleteDataAutomationProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataAutomationProjectResponse {
+    public func deleteDataAutomationProject(_ input: DeleteDataAutomationProjectRequest, logger: Logger = .current) async throws -> DeleteDataAutomationProjectResponse {
         try await self.client.execute(
             operation: "DeleteDataAutomationProject", 
             path: "/data-automation-projects/{projectArn}/", 
@@ -417,7 +417,7 @@ public struct BedrockDataAutomation: AWSService {
     @inlinable
     public func deleteDataAutomationProject(
         projectArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataAutomationProjectResponse {
         let input = DeleteDataAutomationProjectRequest(
             projectArn: projectArn
@@ -428,7 +428,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Gets an existing Amazon Bedrock Data Automation Blueprint
     @Sendable
     @inlinable
-    public func getBlueprint(_ input: GetBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlueprintResponse {
+    public func getBlueprint(_ input: GetBlueprintRequest, logger: Logger = .current) async throws -> GetBlueprintResponse {
         try await self.client.execute(
             operation: "GetBlueprint", 
             path: "/blueprints/{blueprintArn}/", 
@@ -450,7 +450,7 @@ public struct BedrockDataAutomation: AWSService {
         blueprintArn: String,
         blueprintStage: BlueprintStage? = nil,
         blueprintVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBlueprintResponse {
         let input = GetBlueprintRequest(
             blueprintArn: blueprintArn, 
@@ -463,7 +463,7 @@ public struct BedrockDataAutomation: AWSService {
     /// API used to get blueprint optimization status.
     @Sendable
     @inlinable
-    public func getBlueprintOptimizationStatus(_ input: GetBlueprintOptimizationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlueprintOptimizationStatusResponse {
+    public func getBlueprintOptimizationStatus(_ input: GetBlueprintOptimizationStatusRequest, logger: Logger = .current) async throws -> GetBlueprintOptimizationStatusResponse {
         try await self.client.execute(
             operation: "GetBlueprintOptimizationStatus", 
             path: "/getBlueprintOptimizationStatus/{invocationArn}", 
@@ -481,7 +481,7 @@ public struct BedrockDataAutomation: AWSService {
     @inlinable
     public func getBlueprintOptimizationStatus(
         invocationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBlueprintOptimizationStatusResponse {
         let input = GetBlueprintOptimizationStatusRequest(
             invocationArn: invocationArn
@@ -492,7 +492,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Gets an existing Amazon Bedrock Data Automation Library
     @Sendable
     @inlinable
-    public func getDataAutomationLibrary(_ input: GetDataAutomationLibraryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataAutomationLibraryResponse {
+    public func getDataAutomationLibrary(_ input: GetDataAutomationLibraryRequest, logger: Logger = .current) async throws -> GetDataAutomationLibraryResponse {
         try await self.client.execute(
             operation: "GetDataAutomationLibrary", 
             path: "/data-automation-libraries/{libraryArn}/", 
@@ -510,7 +510,7 @@ public struct BedrockDataAutomation: AWSService {
     @inlinable
     public func getDataAutomationLibrary(
         libraryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataAutomationLibraryResponse {
         let input = GetDataAutomationLibraryRequest(
             libraryArn: libraryArn
@@ -521,7 +521,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Gets an existing entity based on entity type from the library
     @Sendable
     @inlinable
-    public func getDataAutomationLibraryEntity(_ input: GetDataAutomationLibraryEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataAutomationLibraryEntityResponse {
+    public func getDataAutomationLibraryEntity(_ input: GetDataAutomationLibraryEntityRequest, logger: Logger = .current) async throws -> GetDataAutomationLibraryEntityResponse {
         try await self.client.execute(
             operation: "GetDataAutomationLibraryEntity", 
             path: "/data-automation-libraries/{libraryArn}/entityType/{entityType}/entities/{entityId}", 
@@ -543,7 +543,7 @@ public struct BedrockDataAutomation: AWSService {
         entityId: String,
         entityType: EntityType,
         libraryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataAutomationLibraryEntityResponse {
         let input = GetDataAutomationLibraryEntityRequest(
             entityId: entityId, 
@@ -556,7 +556,7 @@ public struct BedrockDataAutomation: AWSService {
     /// API used to get status of data automation library ingestion job
     @Sendable
     @inlinable
-    public func getDataAutomationLibraryIngestionJob(_ input: GetDataAutomationLibraryIngestionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataAutomationLibraryIngestionJobResponse {
+    public func getDataAutomationLibraryIngestionJob(_ input: GetDataAutomationLibraryIngestionJobRequest, logger: Logger = .current) async throws -> GetDataAutomationLibraryIngestionJobResponse {
         try await self.client.execute(
             operation: "GetDataAutomationLibraryIngestionJob", 
             path: "/data-automation-libraries/{libraryArn}/library-ingestion-jobs/{jobArn}", 
@@ -576,7 +576,7 @@ public struct BedrockDataAutomation: AWSService {
     public func getDataAutomationLibraryIngestionJob(
         jobArn: String,
         libraryArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataAutomationLibraryIngestionJobResponse {
         let input = GetDataAutomationLibraryIngestionJobRequest(
             jobArn: jobArn, 
@@ -588,7 +588,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Gets an existing Amazon Bedrock Data Automation Project
     @Sendable
     @inlinable
-    public func getDataAutomationProject(_ input: GetDataAutomationProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataAutomationProjectResponse {
+    public func getDataAutomationProject(_ input: GetDataAutomationProjectRequest, logger: Logger = .current) async throws -> GetDataAutomationProjectResponse {
         try await self.client.execute(
             operation: "GetDataAutomationProject", 
             path: "/data-automation-projects/{projectArn}/", 
@@ -608,7 +608,7 @@ public struct BedrockDataAutomation: AWSService {
     public func getDataAutomationProject(
         projectArn: String,
         projectStage: DataAutomationProjectStage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataAutomationProjectResponse {
         let input = GetDataAutomationProjectRequest(
             projectArn: projectArn, 
@@ -620,7 +620,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Invoke an async job to perform Blueprint Optimization
     @Sendable
     @inlinable
-    public func invokeBlueprintOptimizationAsync(_ input: InvokeBlueprintOptimizationAsyncRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeBlueprintOptimizationAsyncResponse {
+    public func invokeBlueprintOptimizationAsync(_ input: InvokeBlueprintOptimizationAsyncRequest, logger: Logger = .current) async throws -> InvokeBlueprintOptimizationAsyncResponse {
         try await self.client.execute(
             operation: "InvokeBlueprintOptimizationAsync", 
             path: "/invokeBlueprintOptimizationAsync", 
@@ -648,7 +648,7 @@ public struct BedrockDataAutomation: AWSService {
         outputConfiguration: BlueprintOptimizationOutputConfiguration,
         samples: [BlueprintOptimizationSample],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeBlueprintOptimizationAsyncResponse {
         let input = InvokeBlueprintOptimizationAsyncRequest(
             blueprint: blueprint, 
@@ -664,7 +664,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Async API: Invoke data automation library ingestion job
     @Sendable
     @inlinable
-    public func invokeDataAutomationLibraryIngestionJob(_ input: InvokeDataAutomationLibraryIngestionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeDataAutomationLibraryIngestionJobResponse {
+    public func invokeDataAutomationLibraryIngestionJob(_ input: InvokeDataAutomationLibraryIngestionJobRequest, logger: Logger = .current) async throws -> InvokeDataAutomationLibraryIngestionJobResponse {
         try await self.client.execute(
             operation: "InvokeDataAutomationLibraryIngestionJob", 
             path: "/data-automation-libraries/{libraryArn}/library-ingestion-jobs/", 
@@ -696,7 +696,7 @@ public struct BedrockDataAutomation: AWSService {
         operationType: LibraryIngestionJobOperationType,
         outputConfiguration: OutputConfiguration,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeDataAutomationLibraryIngestionJobResponse {
         let input = InvokeDataAutomationLibraryIngestionJobRequest(
             clientToken: clientToken, 
@@ -714,7 +714,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Lists all existing Amazon Bedrock Data Automation Blueprints
     @Sendable
     @inlinable
-    public func listBlueprints(_ input: ListBlueprintsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBlueprintsResponse {
+    public func listBlueprints(_ input: ListBlueprintsRequest, logger: Logger = .current) async throws -> ListBlueprintsResponse {
         try await self.client.execute(
             operation: "ListBlueprints", 
             path: "/blueprints/", 
@@ -742,7 +742,7 @@ public struct BedrockDataAutomation: AWSService {
         nextToken: String? = nil,
         projectFilter: DataAutomationProjectFilter? = nil,
         resourceOwner: ResourceOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBlueprintsResponse {
         let input = ListBlueprintsRequest(
             blueprintArn: blueprintArn, 
@@ -758,7 +758,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Lists all existing Amazon Bedrock Data Automation Libraries
     @Sendable
     @inlinable
-    public func listDataAutomationLibraries(_ input: ListDataAutomationLibrariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataAutomationLibrariesResponse {
+    public func listDataAutomationLibraries(_ input: ListDataAutomationLibrariesRequest, logger: Logger = .current) async throws -> ListDataAutomationLibrariesResponse {
         try await self.client.execute(
             operation: "ListDataAutomationLibraries", 
             path: "/data-automation-libraries/", 
@@ -780,7 +780,7 @@ public struct BedrockDataAutomation: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         projectFilter: DataAutomationProjectFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataAutomationLibrariesResponse {
         let input = ListDataAutomationLibrariesRequest(
             maxResults: maxResults, 
@@ -793,7 +793,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Lists all stored entities in the library
     @Sendable
     @inlinable
-    public func listDataAutomationLibraryEntities(_ input: ListDataAutomationLibraryEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataAutomationLibraryEntitiesResponse {
+    public func listDataAutomationLibraryEntities(_ input: ListDataAutomationLibraryEntitiesRequest, logger: Logger = .current) async throws -> ListDataAutomationLibraryEntitiesResponse {
         try await self.client.execute(
             operation: "ListDataAutomationLibraryEntities", 
             path: "/data-automation-libraries/{libraryArn}/entityType/{entityType}/entities/", 
@@ -817,7 +817,7 @@ public struct BedrockDataAutomation: AWSService {
         libraryArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataAutomationLibraryEntitiesResponse {
         let input = ListDataAutomationLibraryEntitiesRequest(
             entityType: entityType, 
@@ -831,7 +831,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Lists all data automation library ingestion jobs
     @Sendable
     @inlinable
-    public func listDataAutomationLibraryIngestionJobs(_ input: ListDataAutomationLibraryIngestionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataAutomationLibraryIngestionJobsResponse {
+    public func listDataAutomationLibraryIngestionJobs(_ input: ListDataAutomationLibraryIngestionJobsRequest, logger: Logger = .current) async throws -> ListDataAutomationLibraryIngestionJobsResponse {
         try await self.client.execute(
             operation: "ListDataAutomationLibraryIngestionJobs", 
             path: "/data-automation-libraries/{libraryArn}/library-ingestion-jobs/", 
@@ -853,7 +853,7 @@ public struct BedrockDataAutomation: AWSService {
         libraryArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataAutomationLibraryIngestionJobsResponse {
         let input = ListDataAutomationLibraryIngestionJobsRequest(
             libraryArn: libraryArn, 
@@ -866,7 +866,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Lists all existing Amazon Bedrock Data Automation Projects
     @Sendable
     @inlinable
-    public func listDataAutomationProjects(_ input: ListDataAutomationProjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataAutomationProjectsResponse {
+    public func listDataAutomationProjects(_ input: ListDataAutomationProjectsRequest, logger: Logger = .current) async throws -> ListDataAutomationProjectsResponse {
         try await self.client.execute(
             operation: "ListDataAutomationProjects", 
             path: "/data-automation-projects/", 
@@ -894,7 +894,7 @@ public struct BedrockDataAutomation: AWSService {
         nextToken: String? = nil,
         projectStageFilter: DataAutomationProjectStageFilter? = nil,
         resourceOwner: ResourceOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataAutomationProjectsResponse {
         let input = ListDataAutomationProjectsRequest(
             blueprintFilter: blueprintFilter, 
@@ -910,7 +910,7 @@ public struct BedrockDataAutomation: AWSService {
     /// List tags for an Amazon Bedrock Data Automation resource
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/listTagsForResource", 
@@ -928,7 +928,7 @@ public struct BedrockDataAutomation: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -939,7 +939,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Tag an Amazon Bedrock Data Automation resource
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tagResource", 
@@ -959,7 +959,7 @@ public struct BedrockDataAutomation: AWSService {
     public func tagResource(
         resourceARN: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -971,7 +971,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Untag an Amazon Bedrock Data Automation resource
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/untagResource", 
@@ -991,7 +991,7 @@ public struct BedrockDataAutomation: AWSService {
     public func untagResource(
         resourceARN: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -1003,7 +1003,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Updates an existing Amazon Bedrock Data Automation Blueprint
     @Sendable
     @inlinable
-    public func updateBlueprint(_ input: UpdateBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBlueprintResponse {
+    public func updateBlueprint(_ input: UpdateBlueprintRequest, logger: Logger = .current) async throws -> UpdateBlueprintResponse {
         try await self.client.execute(
             operation: "UpdateBlueprint", 
             path: "/blueprints/{blueprintArn}/", 
@@ -1027,7 +1027,7 @@ public struct BedrockDataAutomation: AWSService {
         blueprintStage: BlueprintStage? = nil,
         encryptionConfiguration: EncryptionConfiguration? = nil,
         schema: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBlueprintResponse {
         let input = UpdateBlueprintRequest(
             blueprintArn: blueprintArn, 
@@ -1041,7 +1041,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Updates an existing Amazon Bedrock Data Automation Library
     @Sendable
     @inlinable
-    public func updateDataAutomationLibrary(_ input: UpdateDataAutomationLibraryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataAutomationLibraryResponse {
+    public func updateDataAutomationLibrary(_ input: UpdateDataAutomationLibraryRequest, logger: Logger = .current) async throws -> UpdateDataAutomationLibraryResponse {
         try await self.client.execute(
             operation: "UpdateDataAutomationLibrary", 
             path: "/data-automation-libraries/{libraryArn}/", 
@@ -1063,7 +1063,7 @@ public struct BedrockDataAutomation: AWSService {
         clientToken: String? = UpdateDataAutomationLibraryRequest.idempotencyToken(),
         libraryArn: String,
         libraryDescription: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataAutomationLibraryResponse {
         let input = UpdateDataAutomationLibraryRequest(
             clientToken: clientToken, 
@@ -1076,7 +1076,7 @@ public struct BedrockDataAutomation: AWSService {
     /// Updates an existing Amazon Bedrock Data Automation Project
     @Sendable
     @inlinable
-    public func updateDataAutomationProject(_ input: UpdateDataAutomationProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataAutomationProjectResponse {
+    public func updateDataAutomationProject(_ input: UpdateDataAutomationProjectRequest, logger: Logger = .current) async throws -> UpdateDataAutomationProjectResponse {
         try await self.client.execute(
             operation: "UpdateDataAutomationProject", 
             path: "/data-automation-projects/{projectArn}/", 
@@ -1108,7 +1108,7 @@ public struct BedrockDataAutomation: AWSService {
         projectDescription: String? = nil,
         projectStage: DataAutomationProjectStage? = nil,
         standardOutputConfiguration: StandardOutputConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataAutomationProjectResponse {
         let input = UpdateDataAutomationProjectRequest(
             customOutputConfiguration: customOutputConfiguration, 
@@ -1145,7 +1145,7 @@ extension BedrockDataAutomation {
     @inlinable
     public func listBlueprintsPaginator(
         _ input: ListBlueprintsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBlueprintsRequest, ListBlueprintsResponse> {
         return .init(
             input: input,
@@ -1171,7 +1171,7 @@ extension BedrockDataAutomation {
         maxResults: Int? = nil,
         projectFilter: DataAutomationProjectFilter? = nil,
         resourceOwner: ResourceOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBlueprintsRequest, ListBlueprintsResponse> {
         let input = ListBlueprintsRequest(
             blueprintArn: blueprintArn, 
@@ -1191,7 +1191,7 @@ extension BedrockDataAutomation {
     @inlinable
     public func listDataAutomationLibrariesPaginator(
         _ input: ListDataAutomationLibrariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataAutomationLibrariesRequest, ListDataAutomationLibrariesResponse> {
         return .init(
             input: input,
@@ -1211,7 +1211,7 @@ extension BedrockDataAutomation {
     public func listDataAutomationLibrariesPaginator(
         maxResults: Int? = nil,
         projectFilter: DataAutomationProjectFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataAutomationLibrariesRequest, ListDataAutomationLibrariesResponse> {
         let input = ListDataAutomationLibrariesRequest(
             maxResults: maxResults, 
@@ -1228,7 +1228,7 @@ extension BedrockDataAutomation {
     @inlinable
     public func listDataAutomationLibraryEntitiesPaginator(
         _ input: ListDataAutomationLibraryEntitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataAutomationLibraryEntitiesRequest, ListDataAutomationLibraryEntitiesResponse> {
         return .init(
             input: input,
@@ -1250,7 +1250,7 @@ extension BedrockDataAutomation {
         entityType: EntityType,
         libraryArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataAutomationLibraryEntitiesRequest, ListDataAutomationLibraryEntitiesResponse> {
         let input = ListDataAutomationLibraryEntitiesRequest(
             entityType: entityType, 
@@ -1268,7 +1268,7 @@ extension BedrockDataAutomation {
     @inlinable
     public func listDataAutomationLibraryIngestionJobsPaginator(
         _ input: ListDataAutomationLibraryIngestionJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataAutomationLibraryIngestionJobsRequest, ListDataAutomationLibraryIngestionJobsResponse> {
         return .init(
             input: input,
@@ -1288,7 +1288,7 @@ extension BedrockDataAutomation {
     public func listDataAutomationLibraryIngestionJobsPaginator(
         libraryArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataAutomationLibraryIngestionJobsRequest, ListDataAutomationLibraryIngestionJobsResponse> {
         let input = ListDataAutomationLibraryIngestionJobsRequest(
             libraryArn: libraryArn, 
@@ -1305,7 +1305,7 @@ extension BedrockDataAutomation {
     @inlinable
     public func listDataAutomationProjectsPaginator(
         _ input: ListDataAutomationProjectsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataAutomationProjectsRequest, ListDataAutomationProjectsResponse> {
         return .init(
             input: input,
@@ -1331,7 +1331,7 @@ extension BedrockDataAutomation {
         maxResults: Int? = nil,
         projectStageFilter: DataAutomationProjectStageFilter? = nil,
         resourceOwner: ResourceOwner? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataAutomationProjectsRequest, ListDataAutomationProjectsResponse> {
         let input = ListDataAutomationProjectsRequest(
             blueprintFilter: blueprintFilter, 

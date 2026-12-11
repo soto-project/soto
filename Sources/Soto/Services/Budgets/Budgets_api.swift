@@ -142,7 +142,7 @@ public struct Budgets: AWSService {
     /// Creates a budget and, if included, notifications and subscribers.   Only one of BudgetLimit or PlannedBudgetLimits can be present in the syntax at one time. Use the syntax that matches your use case. The Request Syntax section shows the BudgetLimit syntax. For PlannedBudgetLimits, see the Examples section. Similarly, only one set of filter and metric selections can be present in the syntax at one time. Either FilterExpression and Metrics or CostFilters and CostTypes, not both or a different combination. We recommend using FilterExpression and Metrics as they provide more flexible and powerful filtering capabilities. The Request Syntax section shows the FilterExpression/Metrics syntax.
     @Sendable
     @inlinable
-    public func createBudget(_ input: CreateBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBudgetResponse {
+    public func createBudget(_ input: CreateBudgetRequest, logger: Logger = .current) async throws -> CreateBudgetResponse {
         try await self.client.execute(
             operation: "CreateBudget", 
             path: "/", 
@@ -166,7 +166,7 @@ public struct Budgets: AWSService {
         budget: Budget,
         notificationsWithSubscribers: [NotificationWithSubscribers]? = nil,
         resourceTags: [ResourceTag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBudgetResponse {
         let input = CreateBudgetRequest(
             accountId: accountId, 
@@ -180,7 +180,7 @@ public struct Budgets: AWSService {
     ///  Creates a budget action.
     @Sendable
     @inlinable
-    public func createBudgetAction(_ input: CreateBudgetActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBudgetActionResponse {
+    public func createBudgetAction(_ input: CreateBudgetActionRequest, logger: Logger = .current) async throws -> CreateBudgetActionResponse {
         try await self.client.execute(
             operation: "CreateBudgetAction", 
             path: "/", 
@@ -216,7 +216,7 @@ public struct Budgets: AWSService {
         notificationType: NotificationType,
         resourceTags: [ResourceTag]? = nil,
         subscribers: [Subscriber],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBudgetActionResponse {
         let input = CreateBudgetActionRequest(
             accountId: accountId, 
@@ -236,7 +236,7 @@ public struct Budgets: AWSService {
     /// Creates a notification. You must create the budget before you create the associated notification.
     @Sendable
     @inlinable
-    public func createNotification(_ input: CreateNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotificationResponse {
+    public func createNotification(_ input: CreateNotificationRequest, logger: Logger = .current) async throws -> CreateNotificationResponse {
         try await self.client.execute(
             operation: "CreateNotification", 
             path: "/", 
@@ -260,7 +260,7 @@ public struct Budgets: AWSService {
         budgetName: String,
         notification: Notification,
         subscribers: [Subscriber],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotificationResponse {
         let input = CreateNotificationRequest(
             accountId: accountId, 
@@ -274,7 +274,7 @@ public struct Budgets: AWSService {
     /// Creates a subscriber. You must create the associated budget and notification before you create the subscriber.
     @Sendable
     @inlinable
-    public func createSubscriber(_ input: CreateSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubscriberResponse {
+    public func createSubscriber(_ input: CreateSubscriberRequest, logger: Logger = .current) async throws -> CreateSubscriberResponse {
         try await self.client.execute(
             operation: "CreateSubscriber", 
             path: "/", 
@@ -298,7 +298,7 @@ public struct Budgets: AWSService {
         budgetName: String,
         notification: Notification,
         subscriber: Subscriber,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubscriberResponse {
         let input = CreateSubscriberRequest(
             accountId: accountId, 
@@ -312,7 +312,7 @@ public struct Budgets: AWSService {
     /// Deletes a budget. You can delete your budget at any time.  Deleting a budget also deletes the notifications and subscribers that are associated with that budget.
     @Sendable
     @inlinable
-    public func deleteBudget(_ input: DeleteBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBudgetResponse {
+    public func deleteBudget(_ input: DeleteBudgetRequest, logger: Logger = .current) async throws -> DeleteBudgetResponse {
         try await self.client.execute(
             operation: "DeleteBudget", 
             path: "/", 
@@ -332,7 +332,7 @@ public struct Budgets: AWSService {
     public func deleteBudget(
         accountId: String,
         budgetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBudgetResponse {
         let input = DeleteBudgetRequest(
             accountId: accountId, 
@@ -344,7 +344,7 @@ public struct Budgets: AWSService {
     ///  Deletes a budget action.
     @Sendable
     @inlinable
-    public func deleteBudgetAction(_ input: DeleteBudgetActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBudgetActionResponse {
+    public func deleteBudgetAction(_ input: DeleteBudgetActionRequest, logger: Logger = .current) async throws -> DeleteBudgetActionResponse {
         try await self.client.execute(
             operation: "DeleteBudgetAction", 
             path: "/", 
@@ -366,7 +366,7 @@ public struct Budgets: AWSService {
         accountId: String,
         actionId: String,
         budgetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBudgetActionResponse {
         let input = DeleteBudgetActionRequest(
             accountId: accountId, 
@@ -379,7 +379,7 @@ public struct Budgets: AWSService {
     /// Deletes a notification.  Deleting a notification also deletes the subscribers that are associated with the notification.
     @Sendable
     @inlinable
-    public func deleteNotification(_ input: DeleteNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNotificationResponse {
+    public func deleteNotification(_ input: DeleteNotificationRequest, logger: Logger = .current) async throws -> DeleteNotificationResponse {
         try await self.client.execute(
             operation: "DeleteNotification", 
             path: "/", 
@@ -401,7 +401,7 @@ public struct Budgets: AWSService {
         accountId: String,
         budgetName: String,
         notification: Notification,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNotificationResponse {
         let input = DeleteNotificationRequest(
             accountId: accountId, 
@@ -414,7 +414,7 @@ public struct Budgets: AWSService {
     /// Deletes a subscriber.  Deleting the last subscriber to a notification also deletes the notification.
     @Sendable
     @inlinable
-    public func deleteSubscriber(_ input: DeleteSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSubscriberResponse {
+    public func deleteSubscriber(_ input: DeleteSubscriberRequest, logger: Logger = .current) async throws -> DeleteSubscriberResponse {
         try await self.client.execute(
             operation: "DeleteSubscriber", 
             path: "/", 
@@ -438,7 +438,7 @@ public struct Budgets: AWSService {
         budgetName: String,
         notification: Notification,
         subscriber: Subscriber,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSubscriberResponse {
         let input = DeleteSubscriberRequest(
             accountId: accountId, 
@@ -452,7 +452,7 @@ public struct Budgets: AWSService {
     /// Describes a budget.  The Request Syntax section shows the BudgetLimit syntax. For PlannedBudgetLimits, see the Examples section.
     @Sendable
     @inlinable
-    public func describeBudget(_ input: DescribeBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBudgetResponse {
+    public func describeBudget(_ input: DescribeBudgetRequest, logger: Logger = .current) async throws -> DescribeBudgetResponse {
         try await self.client.execute(
             operation: "DescribeBudget", 
             path: "/", 
@@ -474,7 +474,7 @@ public struct Budgets: AWSService {
         accountId: String,
         budgetName: String,
         showFilterExpression: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBudgetResponse {
         let input = DescribeBudgetRequest(
             accountId: accountId, 
@@ -487,7 +487,7 @@ public struct Budgets: AWSService {
     ///  Describes a budget action detail.
     @Sendable
     @inlinable
-    public func describeBudgetAction(_ input: DescribeBudgetActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBudgetActionResponse {
+    public func describeBudgetAction(_ input: DescribeBudgetActionRequest, logger: Logger = .current) async throws -> DescribeBudgetActionResponse {
         try await self.client.execute(
             operation: "DescribeBudgetAction", 
             path: "/", 
@@ -509,7 +509,7 @@ public struct Budgets: AWSService {
         accountId: String,
         actionId: String,
         budgetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBudgetActionResponse {
         let input = DescribeBudgetActionRequest(
             accountId: accountId, 
@@ -522,7 +522,7 @@ public struct Budgets: AWSService {
     ///  Describes a budget action history detail.
     @Sendable
     @inlinable
-    public func describeBudgetActionHistories(_ input: DescribeBudgetActionHistoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBudgetActionHistoriesResponse {
+    public func describeBudgetActionHistories(_ input: DescribeBudgetActionHistoriesRequest, logger: Logger = .current) async throws -> DescribeBudgetActionHistoriesResponse {
         try await self.client.execute(
             operation: "DescribeBudgetActionHistories", 
             path: "/", 
@@ -550,7 +550,7 @@ public struct Budgets: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         timePeriod: TimePeriod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBudgetActionHistoriesResponse {
         let input = DescribeBudgetActionHistoriesRequest(
             accountId: accountId, 
@@ -566,7 +566,7 @@ public struct Budgets: AWSService {
     ///  Describes all of the budget actions for an account.
     @Sendable
     @inlinable
-    public func describeBudgetActionsForAccount(_ input: DescribeBudgetActionsForAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBudgetActionsForAccountResponse {
+    public func describeBudgetActionsForAccount(_ input: DescribeBudgetActionsForAccountRequest, logger: Logger = .current) async throws -> DescribeBudgetActionsForAccountResponse {
         try await self.client.execute(
             operation: "DescribeBudgetActionsForAccount", 
             path: "/", 
@@ -588,7 +588,7 @@ public struct Budgets: AWSService {
         accountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBudgetActionsForAccountResponse {
         let input = DescribeBudgetActionsForAccountRequest(
             accountId: accountId, 
@@ -601,7 +601,7 @@ public struct Budgets: AWSService {
     ///  Describes all of the budget actions for a budget.
     @Sendable
     @inlinable
-    public func describeBudgetActionsForBudget(_ input: DescribeBudgetActionsForBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBudgetActionsForBudgetResponse {
+    public func describeBudgetActionsForBudget(_ input: DescribeBudgetActionsForBudgetRequest, logger: Logger = .current) async throws -> DescribeBudgetActionsForBudgetResponse {
         try await self.client.execute(
             operation: "DescribeBudgetActionsForBudget", 
             path: "/", 
@@ -625,7 +625,7 @@ public struct Budgets: AWSService {
         budgetName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBudgetActionsForBudgetResponse {
         let input = DescribeBudgetActionsForBudgetRequest(
             accountId: accountId, 
@@ -639,7 +639,7 @@ public struct Budgets: AWSService {
     ///  Lists the budget names and notifications that are associated with an account.
     @Sendable
     @inlinable
-    public func describeBudgetNotificationsForAccount(_ input: DescribeBudgetNotificationsForAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBudgetNotificationsForAccountResponse {
+    public func describeBudgetNotificationsForAccount(_ input: DescribeBudgetNotificationsForAccountRequest, logger: Logger = .current) async throws -> DescribeBudgetNotificationsForAccountResponse {
         try await self.client.execute(
             operation: "DescribeBudgetNotificationsForAccount", 
             path: "/", 
@@ -661,7 +661,7 @@ public struct Budgets: AWSService {
         accountId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBudgetNotificationsForAccountResponse {
         let input = DescribeBudgetNotificationsForAccountRequest(
             accountId: accountId, 
@@ -674,7 +674,7 @@ public struct Budgets: AWSService {
     /// Describes the history for DAILY, MONTHLY, and QUARTERLY budgets. Budget history isn't available for ANNUAL budgets.
     @Sendable
     @inlinable
-    public func describeBudgetPerformanceHistory(_ input: DescribeBudgetPerformanceHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBudgetPerformanceHistoryResponse {
+    public func describeBudgetPerformanceHistory(_ input: DescribeBudgetPerformanceHistoryRequest, logger: Logger = .current) async throws -> DescribeBudgetPerformanceHistoryResponse {
         try await self.client.execute(
             operation: "DescribeBudgetPerformanceHistory", 
             path: "/", 
@@ -700,7 +700,7 @@ public struct Budgets: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         timePeriod: TimePeriod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBudgetPerformanceHistoryResponse {
         let input = DescribeBudgetPerformanceHistoryRequest(
             accountId: accountId, 
@@ -715,7 +715,7 @@ public struct Budgets: AWSService {
     /// Lists the budgets that are associated with an account.  The Request Syntax section shows the BudgetLimit syntax. For PlannedBudgetLimits, see the Examples section.
     @Sendable
     @inlinable
-    public func describeBudgets(_ input: DescribeBudgetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBudgetsResponse {
+    public func describeBudgets(_ input: DescribeBudgetsRequest, logger: Logger = .current) async throws -> DescribeBudgetsResponse {
         try await self.client.execute(
             operation: "DescribeBudgets", 
             path: "/", 
@@ -739,7 +739,7 @@ public struct Budgets: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         showFilterExpression: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBudgetsResponse {
         let input = DescribeBudgetsRequest(
             accountId: accountId, 
@@ -753,7 +753,7 @@ public struct Budgets: AWSService {
     /// Lists the notifications that are associated with a budget.
     @Sendable
     @inlinable
-    public func describeNotificationsForBudget(_ input: DescribeNotificationsForBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNotificationsForBudgetResponse {
+    public func describeNotificationsForBudget(_ input: DescribeNotificationsForBudgetRequest, logger: Logger = .current) async throws -> DescribeNotificationsForBudgetResponse {
         try await self.client.execute(
             operation: "DescribeNotificationsForBudget", 
             path: "/", 
@@ -777,7 +777,7 @@ public struct Budgets: AWSService {
         budgetName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeNotificationsForBudgetResponse {
         let input = DescribeNotificationsForBudgetRequest(
             accountId: accountId, 
@@ -791,7 +791,7 @@ public struct Budgets: AWSService {
     /// Lists the subscribers that are associated with a notification.
     @Sendable
     @inlinable
-    public func describeSubscribersForNotification(_ input: DescribeSubscribersForNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSubscribersForNotificationResponse {
+    public func describeSubscribersForNotification(_ input: DescribeSubscribersForNotificationRequest, logger: Logger = .current) async throws -> DescribeSubscribersForNotificationResponse {
         try await self.client.execute(
             operation: "DescribeSubscribersForNotification", 
             path: "/", 
@@ -817,7 +817,7 @@ public struct Budgets: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         notification: Notification,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSubscribersForNotificationResponse {
         let input = DescribeSubscribersForNotificationRequest(
             accountId: accountId, 
@@ -832,7 +832,7 @@ public struct Budgets: AWSService {
     ///  Executes a budget action.
     @Sendable
     @inlinable
-    public func executeBudgetAction(_ input: ExecuteBudgetActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ExecuteBudgetActionResponse {
+    public func executeBudgetAction(_ input: ExecuteBudgetActionRequest, logger: Logger = .current) async throws -> ExecuteBudgetActionResponse {
         try await self.client.execute(
             operation: "ExecuteBudgetAction", 
             path: "/", 
@@ -856,7 +856,7 @@ public struct Budgets: AWSService {
         actionId: String,
         budgetName: String,
         executionType: ExecutionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ExecuteBudgetActionResponse {
         let input = ExecuteBudgetActionRequest(
             accountId: accountId, 
@@ -870,7 +870,7 @@ public struct Budgets: AWSService {
     /// Lists tags associated with a budget or budget action resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -888,7 +888,7 @@ public struct Budgets: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceARN: resourceARN
@@ -899,7 +899,7 @@ public struct Budgets: AWSService {
     /// Creates tags for a budget or budget action resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -919,7 +919,7 @@ public struct Budgets: AWSService {
     public func tagResource(
         resourceARN: String,
         resourceTags: [ResourceTag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceARN: resourceARN, 
@@ -931,7 +931,7 @@ public struct Budgets: AWSService {
     /// Deletes tags associated with a budget or budget action resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -951,7 +951,7 @@ public struct Budgets: AWSService {
     public func untagResource(
         resourceARN: String,
         resourceTagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceARN: resourceARN, 
@@ -963,7 +963,7 @@ public struct Budgets: AWSService {
     /// Updates a budget. You can change every part of a budget except for the budgetName and the calculatedSpend. When you modify a budget, the calculatedSpend drops to zero until Amazon Web Services has new usage data to use for forecasting.  Only one of BudgetLimit or PlannedBudgetLimits can be present in the syntax at one time. Use the syntax that matches your case. The Request Syntax section shows the BudgetLimit syntax. For PlannedBudgetLimits, see the Examples section. Similarly, only one set of filter and metric selections can be present in the syntax at one time. Either FilterExpression and Metrics or CostFilters and CostTypes, not both or a different combination. We recommend using FilterExpression and Metrics as they provide more flexible and powerful filtering capabilities. The Request Syntax section shows the FilterExpression/Metrics syntax.
     @Sendable
     @inlinable
-    public func updateBudget(_ input: UpdateBudgetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBudgetResponse {
+    public func updateBudget(_ input: UpdateBudgetRequest, logger: Logger = .current) async throws -> UpdateBudgetResponse {
         try await self.client.execute(
             operation: "UpdateBudget", 
             path: "/", 
@@ -983,7 +983,7 @@ public struct Budgets: AWSService {
     public func updateBudget(
         accountId: String,
         newBudget: Budget,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBudgetResponse {
         let input = UpdateBudgetRequest(
             accountId: accountId, 
@@ -995,7 +995,7 @@ public struct Budgets: AWSService {
     ///  Updates a budget action.
     @Sendable
     @inlinable
-    public func updateBudgetAction(_ input: UpdateBudgetActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBudgetActionResponse {
+    public func updateBudgetAction(_ input: UpdateBudgetActionRequest, logger: Logger = .current) async throws -> UpdateBudgetActionResponse {
         try await self.client.execute(
             operation: "UpdateBudgetAction", 
             path: "/", 
@@ -1029,7 +1029,7 @@ public struct Budgets: AWSService {
         executionRoleArn: String? = nil,
         notificationType: NotificationType? = nil,
         subscribers: [Subscriber]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBudgetActionResponse {
         let input = UpdateBudgetActionRequest(
             accountId: accountId, 
@@ -1048,7 +1048,7 @@ public struct Budgets: AWSService {
     /// Updates a notification.
     @Sendable
     @inlinable
-    public func updateNotification(_ input: UpdateNotificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotificationResponse {
+    public func updateNotification(_ input: UpdateNotificationRequest, logger: Logger = .current) async throws -> UpdateNotificationResponse {
         try await self.client.execute(
             operation: "UpdateNotification", 
             path: "/", 
@@ -1072,7 +1072,7 @@ public struct Budgets: AWSService {
         budgetName: String,
         newNotification: Notification,
         oldNotification: Notification,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotificationResponse {
         let input = UpdateNotificationRequest(
             accountId: accountId, 
@@ -1086,7 +1086,7 @@ public struct Budgets: AWSService {
     /// Updates a subscriber.
     @Sendable
     @inlinable
-    public func updateSubscriber(_ input: UpdateSubscriberRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubscriberResponse {
+    public func updateSubscriber(_ input: UpdateSubscriberRequest, logger: Logger = .current) async throws -> UpdateSubscriberResponse {
         try await self.client.execute(
             operation: "UpdateSubscriber", 
             path: "/", 
@@ -1112,7 +1112,7 @@ public struct Budgets: AWSService {
         newSubscriber: Subscriber,
         notification: Notification,
         oldSubscriber: Subscriber,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubscriberResponse {
         let input = UpdateSubscriberRequest(
             accountId: accountId, 
@@ -1146,7 +1146,7 @@ extension Budgets {
     @inlinable
     public func describeBudgetActionHistoriesPaginator(
         _ input: DescribeBudgetActionHistoriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBudgetActionHistoriesRequest, DescribeBudgetActionHistoriesResponse> {
         return .init(
             input: input,
@@ -1172,7 +1172,7 @@ extension Budgets {
         budgetName: String,
         maxResults: Int? = nil,
         timePeriod: TimePeriod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBudgetActionHistoriesRequest, DescribeBudgetActionHistoriesResponse> {
         let input = DescribeBudgetActionHistoriesRequest(
             accountId: accountId, 
@@ -1192,7 +1192,7 @@ extension Budgets {
     @inlinable
     public func describeBudgetActionsForAccountPaginator(
         _ input: DescribeBudgetActionsForAccountRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBudgetActionsForAccountRequest, DescribeBudgetActionsForAccountResponse> {
         return .init(
             input: input,
@@ -1212,7 +1212,7 @@ extension Budgets {
     public func describeBudgetActionsForAccountPaginator(
         accountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBudgetActionsForAccountRequest, DescribeBudgetActionsForAccountResponse> {
         let input = DescribeBudgetActionsForAccountRequest(
             accountId: accountId, 
@@ -1229,7 +1229,7 @@ extension Budgets {
     @inlinable
     public func describeBudgetActionsForBudgetPaginator(
         _ input: DescribeBudgetActionsForBudgetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBudgetActionsForBudgetRequest, DescribeBudgetActionsForBudgetResponse> {
         return .init(
             input: input,
@@ -1251,7 +1251,7 @@ extension Budgets {
         accountId: String,
         budgetName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBudgetActionsForBudgetRequest, DescribeBudgetActionsForBudgetResponse> {
         let input = DescribeBudgetActionsForBudgetRequest(
             accountId: accountId, 
@@ -1269,7 +1269,7 @@ extension Budgets {
     @inlinable
     public func describeBudgetNotificationsForAccountPaginator(
         _ input: DescribeBudgetNotificationsForAccountRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBudgetNotificationsForAccountRequest, DescribeBudgetNotificationsForAccountResponse> {
         return .init(
             input: input,
@@ -1289,7 +1289,7 @@ extension Budgets {
     public func describeBudgetNotificationsForAccountPaginator(
         accountId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBudgetNotificationsForAccountRequest, DescribeBudgetNotificationsForAccountResponse> {
         let input = DescribeBudgetNotificationsForAccountRequest(
             accountId: accountId, 
@@ -1306,7 +1306,7 @@ extension Budgets {
     @inlinable
     public func describeBudgetPerformanceHistoryPaginator(
         _ input: DescribeBudgetPerformanceHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBudgetPerformanceHistoryRequest, DescribeBudgetPerformanceHistoryResponse> {
         return .init(
             input: input,
@@ -1330,7 +1330,7 @@ extension Budgets {
         budgetName: String,
         maxResults: Int? = nil,
         timePeriod: TimePeriod? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBudgetPerformanceHistoryRequest, DescribeBudgetPerformanceHistoryResponse> {
         let input = DescribeBudgetPerformanceHistoryRequest(
             accountId: accountId, 
@@ -1349,7 +1349,7 @@ extension Budgets {
     @inlinable
     public func describeBudgetsPaginator(
         _ input: DescribeBudgetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeBudgetsRequest, DescribeBudgetsResponse> {
         return .init(
             input: input,
@@ -1371,7 +1371,7 @@ extension Budgets {
         accountId: String,
         maxResults: Int? = nil,
         showFilterExpression: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeBudgetsRequest, DescribeBudgetsResponse> {
         let input = DescribeBudgetsRequest(
             accountId: accountId, 
@@ -1389,7 +1389,7 @@ extension Budgets {
     @inlinable
     public func describeNotificationsForBudgetPaginator(
         _ input: DescribeNotificationsForBudgetRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeNotificationsForBudgetRequest, DescribeNotificationsForBudgetResponse> {
         return .init(
             input: input,
@@ -1411,7 +1411,7 @@ extension Budgets {
         accountId: String,
         budgetName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeNotificationsForBudgetRequest, DescribeNotificationsForBudgetResponse> {
         let input = DescribeNotificationsForBudgetRequest(
             accountId: accountId, 
@@ -1429,7 +1429,7 @@ extension Budgets {
     @inlinable
     public func describeSubscribersForNotificationPaginator(
         _ input: DescribeSubscribersForNotificationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSubscribersForNotificationRequest, DescribeSubscribersForNotificationResponse> {
         return .init(
             input: input,
@@ -1453,7 +1453,7 @@ extension Budgets {
         budgetName: String,
         maxResults: Int? = nil,
         notification: Notification,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSubscribersForNotificationRequest, DescribeSubscribersForNotificationResponse> {
         let input = DescribeSubscribersForNotificationRequest(
             accountId: accountId, 

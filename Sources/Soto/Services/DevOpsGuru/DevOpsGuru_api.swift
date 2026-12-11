@@ -145,7 +145,7 @@ public struct DevOpsGuru: AWSService {
     /// 				Amazon Web Services KMS–encrypted Amazon SNS topics.
     @Sendable
     @inlinable
-    public func addNotificationChannel(_ input: AddNotificationChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddNotificationChannelResponse {
+    public func addNotificationChannel(_ input: AddNotificationChannelRequest, logger: Logger = .current) async throws -> AddNotificationChannelResponse {
         try await self.client.execute(
             operation: "AddNotificationChannel", 
             path: "/channels", 
@@ -169,7 +169,7 @@ public struct DevOpsGuru: AWSService {
     @inlinable
     public func addNotificationChannel(
         config: NotificationChannelConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddNotificationChannelResponse {
         let input = AddNotificationChannelRequest(
             config: config
@@ -180,7 +180,7 @@ public struct DevOpsGuru: AWSService {
     /// Deletes the insight along with the associated anomalies, events and recommendations.
     @Sendable
     @inlinable
-    public func deleteInsight(_ input: DeleteInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInsightResponse {
+    public func deleteInsight(_ input: DeleteInsightRequest, logger: Logger = .current) async throws -> DeleteInsightResponse {
         try await self.client.execute(
             operation: "DeleteInsight", 
             path: "/insights/{Id}", 
@@ -198,7 +198,7 @@ public struct DevOpsGuru: AWSService {
     @inlinable
     public func deleteInsight(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInsightResponse {
         let input = DeleteInsightRequest(
             id: id
@@ -211,7 +211,7 @@ public struct DevOpsGuru: AWSService {
     /// 			health of operations in your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func describeAccountHealth(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountHealthResponse {
+    public func describeAccountHealth(logger: Logger = .current) async throws -> DescribeAccountHealthResponse {
         try await self.client.execute(
             operation: "DescribeAccountHealth", 
             path: "/accounts/health", 
@@ -226,7 +226,7 @@ public struct DevOpsGuru: AWSService {
     /// 			closed reactive insights.
     @Sendable
     @inlinable
-    public func describeAccountOverview(_ input: DescribeAccountOverviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountOverviewResponse {
+    public func describeAccountOverview(_ input: DescribeAccountOverviewRequest, logger: Logger = .current) async throws -> DescribeAccountOverviewResponse {
         try await self.client.execute(
             operation: "DescribeAccountOverview", 
             path: "/accounts/overview", 
@@ -248,7 +248,7 @@ public struct DevOpsGuru: AWSService {
     public func describeAccountOverview(
         fromTime: Date,
         toTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountOverviewResponse {
         let input = DescribeAccountOverviewRequest(
             fromTime: fromTime, 
@@ -260,7 +260,7 @@ public struct DevOpsGuru: AWSService {
     ///  Returns details about an anomaly that you specify using its ID.
     @Sendable
     @inlinable
-    public func describeAnomaly(_ input: DescribeAnomalyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAnomalyResponse {
+    public func describeAnomaly(_ input: DescribeAnomalyRequest, logger: Logger = .current) async throws -> DescribeAnomalyResponse {
         try await self.client.execute(
             operation: "DescribeAnomaly", 
             path: "/anomalies/{Id}", 
@@ -280,7 +280,7 @@ public struct DevOpsGuru: AWSService {
     public func describeAnomaly(
         accountId: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAnomalyResponse {
         let input = DescribeAnomalyRequest(
             accountId: accountId, 
@@ -295,7 +295,7 @@ public struct DevOpsGuru: AWSService {
     /// 			DevOps Guru.
     @Sendable
     @inlinable
-    public func describeEventSourcesConfig(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventSourcesConfigResponse {
+    public func describeEventSourcesConfig(logger: Logger = .current) async throws -> DescribeEventSourcesConfigResponse {
         try await self.client.execute(
             operation: "DescribeEventSourcesConfig", 
             path: "/event-sources", 
@@ -309,7 +309,7 @@ public struct DevOpsGuru: AWSService {
     ///
     @Sendable
     @inlinable
-    public func describeFeedback(_ input: DescribeFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFeedbackResponse {
+    public func describeFeedback(_ input: DescribeFeedbackRequest, logger: Logger = .current) async throws -> DescribeFeedbackResponse {
         try await self.client.execute(
             operation: "DescribeFeedback", 
             path: "/feedback", 
@@ -328,7 +328,7 @@ public struct DevOpsGuru: AWSService {
     @inlinable
     public func describeFeedback(
         insightId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFeedbackResponse {
         let input = DescribeFeedbackRequest(
             insightId: insightId
@@ -339,7 +339,7 @@ public struct DevOpsGuru: AWSService {
     ///  Returns details about an insight that you specify using its ID.
     @Sendable
     @inlinable
-    public func describeInsight(_ input: DescribeInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInsightResponse {
+    public func describeInsight(_ input: DescribeInsightRequest, logger: Logger = .current) async throws -> DescribeInsightResponse {
         try await self.client.execute(
             operation: "DescribeInsight", 
             path: "/insights/{Id}", 
@@ -359,7 +359,7 @@ public struct DevOpsGuru: AWSService {
     public func describeInsight(
         accountId: String? = nil,
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInsightResponse {
         let input = DescribeInsightRequest(
             accountId: accountId, 
@@ -372,7 +372,7 @@ public struct DevOpsGuru: AWSService {
     /// 			hour.
     @Sendable
     @inlinable
-    public func describeOrganizationHealth(_ input: DescribeOrganizationHealthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationHealthResponse {
+    public func describeOrganizationHealth(_ input: DescribeOrganizationHealthRequest, logger: Logger = .current) async throws -> DescribeOrganizationHealthResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationHealth", 
             path: "/organization/health", 
@@ -393,7 +393,7 @@ public struct DevOpsGuru: AWSService {
     public func describeOrganizationHealth(
         accountIds: [String]? = nil,
         organizationalUnitIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationHealthResponse {
         let input = DescribeOrganizationHealthRequest(
             accountIds: accountIds, 
@@ -406,7 +406,7 @@ public struct DevOpsGuru: AWSService {
     /// 			The overview includes the total reactive and proactive insights.
     @Sendable
     @inlinable
-    public func describeOrganizationOverview(_ input: DescribeOrganizationOverviewRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationOverviewResponse {
+    public func describeOrganizationOverview(_ input: DescribeOrganizationOverviewRequest, logger: Logger = .current) async throws -> DescribeOrganizationOverviewResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationOverview", 
             path: "/organization/overview", 
@@ -431,7 +431,7 @@ public struct DevOpsGuru: AWSService {
         fromTime: Date,
         organizationalUnitIds: [String]? = nil,
         toTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationOverviewResponse {
         let input = DescribeOrganizationOverviewRequest(
             accountIds: accountIds, 
@@ -447,7 +447,7 @@ public struct DevOpsGuru: AWSService {
     /// 			field.
     @Sendable
     @inlinable
-    public func describeOrganizationResourceCollectionHealth(_ input: DescribeOrganizationResourceCollectionHealthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeOrganizationResourceCollectionHealthResponse {
+    public func describeOrganizationResourceCollectionHealth(_ input: DescribeOrganizationResourceCollectionHealthRequest, logger: Logger = .current) async throws -> DescribeOrganizationResourceCollectionHealthResponse {
         try await self.client.execute(
             operation: "DescribeOrganizationResourceCollectionHealth", 
             path: "/organization/health/resource-collection", 
@@ -475,7 +475,7 @@ public struct DevOpsGuru: AWSService {
         nextToken: String? = nil,
         organizationalUnitIds: [String]? = nil,
         organizationResourceCollectionType: OrganizationResourceCollectionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeOrganizationResourceCollectionHealthResponse {
         let input = DescribeOrganizationResourceCollectionHealthRequest(
             accountIds: accountIds, 
@@ -492,7 +492,7 @@ public struct DevOpsGuru: AWSService {
     /// 			Amazon Web Services resources collection. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and  Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze  	the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag key. You can specify up to 500 Amazon Web Services CloudFormation stacks.
     @Sendable
     @inlinable
-    public func describeResourceCollectionHealth(_ input: DescribeResourceCollectionHealthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourceCollectionHealthResponse {
+    public func describeResourceCollectionHealth(_ input: DescribeResourceCollectionHealthRequest, logger: Logger = .current) async throws -> DescribeResourceCollectionHealthResponse {
         try await self.client.execute(
             operation: "DescribeResourceCollectionHealth", 
             path: "/accounts/health/resource-collection/{ResourceCollectionType}", 
@@ -514,7 +514,7 @@ public struct DevOpsGuru: AWSService {
     public func describeResourceCollectionHealth(
         nextToken: String? = nil,
         resourceCollectionType: ResourceCollectionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourceCollectionHealthResponse {
         let input = DescribeResourceCollectionHealthRequest(
             nextToken: nextToken, 
@@ -527,7 +527,7 @@ public struct DevOpsGuru: AWSService {
     /// 			The one service that can be integrated with DevOps Guru  	is Amazon Web Services Systems Manager, which can be used to create an OpsItem for each generated insight.
     @Sendable
     @inlinable
-    public func describeServiceIntegration(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServiceIntegrationResponse {
+    public func describeServiceIntegration(logger: Logger = .current) async throws -> DescribeServiceIntegrationResponse {
         try await self.client.execute(
             operation: "DescribeServiceIntegration", 
             path: "/service-integrations", 
@@ -544,7 +544,7 @@ public struct DevOpsGuru: AWSService {
     /// 			Amazon DevOps Guru pricing.
     @Sendable
     @inlinable
-    public func getCostEstimation(_ input: GetCostEstimationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCostEstimationResponse {
+    public func getCostEstimation(_ input: GetCostEstimationRequest, logger: Logger = .current) async throws -> GetCostEstimationResponse {
         try await self.client.execute(
             operation: "GetCostEstimation", 
             path: "/cost-estimation", 
@@ -566,7 +566,7 @@ public struct DevOpsGuru: AWSService {
     @inlinable
     public func getCostEstimation(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCostEstimationResponse {
         let input = GetCostEstimationRequest(
             nextToken: nextToken
@@ -578,7 +578,7 @@ public struct DevOpsGuru: AWSService {
     /// 			The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and  Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze  	the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag key. You can specify up to 500 Amazon Web Services CloudFormation stacks.
     @Sendable
     @inlinable
-    public func getResourceCollection(_ input: GetResourceCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourceCollectionResponse {
+    public func getResourceCollection(_ input: GetResourceCollectionRequest, logger: Logger = .current) async throws -> GetResourceCollectionResponse {
         try await self.client.execute(
             operation: "GetResourceCollection", 
             path: "/resource-collections/{ResourceCollectionType}", 
@@ -599,7 +599,7 @@ public struct DevOpsGuru: AWSService {
     public func getResourceCollection(
         nextToken: String? = nil,
         resourceCollectionType: ResourceCollectionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourceCollectionResponse {
         let input = GetResourceCollectionRequest(
             nextToken: nextToken, 
@@ -612,7 +612,7 @@ public struct DevOpsGuru: AWSService {
     /// 			ID.
     @Sendable
     @inlinable
-    public func listAnomaliesForInsight(_ input: ListAnomaliesForInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnomaliesForInsightResponse {
+    public func listAnomaliesForInsight(_ input: ListAnomaliesForInsightRequest, logger: Logger = .current) async throws -> ListAnomaliesForInsightResponse {
         try await self.client.execute(
             operation: "ListAnomaliesForInsight", 
             path: "/anomalies/insight/{InsightId}", 
@@ -641,7 +641,7 @@ public struct DevOpsGuru: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTimeRange: StartTimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnomaliesForInsightResponse {
         let input = ListAnomaliesForInsightRequest(
             accountId: accountId, 
@@ -658,7 +658,7 @@ public struct DevOpsGuru: AWSService {
     ///
     @Sendable
     @inlinable
-    public func listAnomalousLogGroups(_ input: ListAnomalousLogGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnomalousLogGroupsResponse {
+    public func listAnomalousLogGroups(_ input: ListAnomalousLogGroupsRequest, logger: Logger = .current) async throws -> ListAnomalousLogGroupsResponse {
         try await self.client.execute(
             operation: "ListAnomalousLogGroups", 
             path: "/list-log-anomalies", 
@@ -681,7 +681,7 @@ public struct DevOpsGuru: AWSService {
         insightId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnomalousLogGroupsResponse {
         let input = ListAnomalousLogGroupsRequest(
             insightId: insightId, 
@@ -695,7 +695,7 @@ public struct DevOpsGuru: AWSService {
     /// 			You can use filters to specify which events are returned.
     @Sendable
     @inlinable
-    public func listEvents(_ input: ListEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventsResponse {
+    public func listEvents(_ input: ListEventsRequest, logger: Logger = .current) async throws -> ListEventsResponse {
         try await self.client.execute(
             operation: "ListEvents", 
             path: "/events", 
@@ -720,7 +720,7 @@ public struct DevOpsGuru: AWSService {
         filters: ListEventsFilters,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventsResponse {
         let input = ListEventsRequest(
             accountId: accountId, 
@@ -736,7 +736,7 @@ public struct DevOpsGuru: AWSService {
     /// 				ANY).
     @Sendable
     @inlinable
-    public func listInsights(_ input: ListInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInsightsResponse {
+    public func listInsights(_ input: ListInsightsRequest, logger: Logger = .current) async throws -> ListInsightsResponse {
         try await self.client.execute(
             operation: "ListInsights", 
             path: "/insights", 
@@ -760,7 +760,7 @@ public struct DevOpsGuru: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         statusFilter: ListInsightsStatusFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInsightsResponse {
         let input = ListInsightsRequest(
             maxResults: maxResults, 
@@ -774,7 +774,7 @@ public struct DevOpsGuru: AWSService {
     ///
     @Sendable
     @inlinable
-    public func listMonitoredResources(_ input: ListMonitoredResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMonitoredResourcesResponse {
+    public func listMonitoredResources(_ input: ListMonitoredResourcesRequest, logger: Logger = .current) async throws -> ListMonitoredResourcesResponse {
         try await self.client.execute(
             operation: "ListMonitoredResources", 
             path: "/monitoredResources", 
@@ -797,7 +797,7 @@ public struct DevOpsGuru: AWSService {
         filters: ListMonitoredResourcesFilters? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMonitoredResourcesResponse {
         let input = ListMonitoredResourcesRequest(
             filters: filters, 
@@ -812,7 +812,7 @@ public struct DevOpsGuru: AWSService {
     /// 			about how to improve your operations. The one  	supported notification channel is Amazon Simple Notification Service (Amazon SNS).
     @Sendable
     @inlinable
-    public func listNotificationChannels(_ input: ListNotificationChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationChannelsResponse {
+    public func listNotificationChannels(_ input: ListNotificationChannelsRequest, logger: Logger = .current) async throws -> ListNotificationChannelsResponse {
         try await self.client.execute(
             operation: "ListNotificationChannels", 
             path: "/channels", 
@@ -832,7 +832,7 @@ public struct DevOpsGuru: AWSService {
     @inlinable
     public func listNotificationChannels(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationChannelsResponse {
         let input = ListNotificationChannelsRequest(
             nextToken: nextToken
@@ -843,7 +843,7 @@ public struct DevOpsGuru: AWSService {
     /// Returns a list of insights associated with the account or OU Id.
     @Sendable
     @inlinable
-    public func listOrganizationInsights(_ input: ListOrganizationInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationInsightsResponse {
+    public func listOrganizationInsights(_ input: ListOrganizationInsightsRequest, logger: Logger = .current) async throws -> ListOrganizationInsightsResponse {
         try await self.client.execute(
             operation: "ListOrganizationInsights", 
             path: "/organization/insights", 
@@ -869,7 +869,7 @@ public struct DevOpsGuru: AWSService {
         nextToken: String? = nil,
         organizationalUnitIds: [String]? = nil,
         statusFilter: ListInsightsStatusFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationInsightsResponse {
         let input = ListOrganizationInsightsRequest(
             accountIds: accountIds, 
@@ -885,7 +885,7 @@ public struct DevOpsGuru: AWSService {
     /// 			a list of related metrics and a list of related events.
     @Sendable
     @inlinable
-    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationsResponse {
+    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = .current) async throws -> ListRecommendationsResponse {
         try await self.client.execute(
             operation: "ListRecommendations", 
             path: "/recommendations", 
@@ -910,7 +910,7 @@ public struct DevOpsGuru: AWSService {
         insightId: String,
         locale: Locale? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationsResponse {
         let input = ListRecommendationsRequest(
             accountId: accountId, 
@@ -924,7 +924,7 @@ public struct DevOpsGuru: AWSService {
     ///  Collects customer feedback about the specified insight.
     @Sendable
     @inlinable
-    public func putFeedback(_ input: PutFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFeedbackResponse {
+    public func putFeedback(_ input: PutFeedbackRequest, logger: Logger = .current) async throws -> PutFeedbackResponse {
         try await self.client.execute(
             operation: "PutFeedback", 
             path: "/feedback", 
@@ -942,7 +942,7 @@ public struct DevOpsGuru: AWSService {
     @inlinable
     public func putFeedback(
         insightFeedback: InsightFeedback? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFeedbackResponse {
         let input = PutFeedbackRequest(
             insightFeedback: insightFeedback
@@ -955,7 +955,7 @@ public struct DevOpsGuru: AWSService {
     /// 			operations.
     @Sendable
     @inlinable
-    public func removeNotificationChannel(_ input: RemoveNotificationChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveNotificationChannelResponse {
+    public func removeNotificationChannel(_ input: RemoveNotificationChannelRequest, logger: Logger = .current) async throws -> RemoveNotificationChannelResponse {
         try await self.client.execute(
             operation: "RemoveNotificationChannel", 
             path: "/channels/{Id}", 
@@ -975,7 +975,7 @@ public struct DevOpsGuru: AWSService {
     @inlinable
     public func removeNotificationChannel(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveNotificationChannelResponse {
         let input = RemoveNotificationChannelRequest(
             id: id
@@ -991,7 +991,7 @@ public struct DevOpsGuru: AWSService {
     /// 				PROACTIVE in your search.
     @Sendable
     @inlinable
-    public func searchInsights(_ input: SearchInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchInsightsResponse {
+    public func searchInsights(_ input: SearchInsightsRequest, logger: Logger = .current) async throws -> SearchInsightsResponse {
         try await self.client.execute(
             operation: "SearchInsights", 
             path: "/insights/search", 
@@ -1022,7 +1022,7 @@ public struct DevOpsGuru: AWSService {
         nextToken: String? = nil,
         startTimeRange: StartTimeRange,
         type: InsightType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchInsightsResponse {
         let input = SearchInsightsRequest(
             filters: filters, 
@@ -1043,7 +1043,7 @@ public struct DevOpsGuru: AWSService {
     /// 				PROACTIVE in your search.
     @Sendable
     @inlinable
-    public func searchOrganizationInsights(_ input: SearchOrganizationInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchOrganizationInsightsResponse {
+    public func searchOrganizationInsights(_ input: SearchOrganizationInsightsRequest, logger: Logger = .current) async throws -> SearchOrganizationInsightsResponse {
         try await self.client.execute(
             operation: "SearchOrganizationInsights", 
             path: "/organization/insights/search", 
@@ -1077,7 +1077,7 @@ public struct DevOpsGuru: AWSService {
         nextToken: String? = nil,
         startTimeRange: StartTimeRange,
         type: InsightType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchOrganizationInsightsResponse {
         let input = SearchOrganizationInsightsRequest(
             accountIds: accountIds, 
@@ -1094,7 +1094,7 @@ public struct DevOpsGuru: AWSService {
     /// 			resources.
     @Sendable
     @inlinable
-    public func startCostEstimation(_ input: StartCostEstimationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCostEstimationResponse {
+    public func startCostEstimation(_ input: StartCostEstimationRequest, logger: Logger = .current) async throws -> StartCostEstimationResponse {
         try await self.client.execute(
             operation: "StartCostEstimation", 
             path: "/cost-estimation", 
@@ -1115,7 +1115,7 @@ public struct DevOpsGuru: AWSService {
     public func startCostEstimation(
         clientToken: String? = StartCostEstimationRequest.idempotencyToken(),
         resourceCollection: CostEstimationResourceCollectionFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCostEstimationResponse {
         let input = StartCostEstimationRequest(
             clientToken: clientToken, 
@@ -1129,7 +1129,7 @@ public struct DevOpsGuru: AWSService {
     /// 			can produce proactive recommendations which can be stored and viewed in DevOps Guru.
     @Sendable
     @inlinable
-    public func updateEventSourcesConfig(_ input: UpdateEventSourcesConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventSourcesConfigResponse {
+    public func updateEventSourcesConfig(_ input: UpdateEventSourcesConfigRequest, logger: Logger = .current) async throws -> UpdateEventSourcesConfigResponse {
         try await self.client.execute(
             operation: "UpdateEventSourcesConfig", 
             path: "/event-sources", 
@@ -1149,7 +1149,7 @@ public struct DevOpsGuru: AWSService {
     @inlinable
     public func updateEventSourcesConfig(
         eventSources: EventSourcesConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventSourcesConfigResponse {
         let input = UpdateEventSourcesConfigRequest(
             eventSources: eventSources
@@ -1162,7 +1162,7 @@ public struct DevOpsGuru: AWSService {
     /// 			you to use DevOps Guru.
     @Sendable
     @inlinable
-    public func updateResourceCollection(_ input: UpdateResourceCollectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourceCollectionResponse {
+    public func updateResourceCollection(_ input: UpdateResourceCollectionRequest, logger: Logger = .current) async throws -> UpdateResourceCollectionResponse {
         try await self.client.execute(
             operation: "UpdateResourceCollection", 
             path: "/resource-collections", 
@@ -1184,7 +1184,7 @@ public struct DevOpsGuru: AWSService {
     public func updateResourceCollection(
         action: UpdateResourceCollectionAction,
         resourceCollection: UpdateResourceCollectionFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateResourceCollectionResponse {
         let input = UpdateResourceCollectionRequest(
             action: action, 
@@ -1198,7 +1198,7 @@ public struct DevOpsGuru: AWSService {
     /// 			an OpsItem for each generated insight.
     @Sendable
     @inlinable
-    public func updateServiceIntegration(_ input: UpdateServiceIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceIntegrationResponse {
+    public func updateServiceIntegration(_ input: UpdateServiceIntegrationRequest, logger: Logger = .current) async throws -> UpdateServiceIntegrationResponse {
         try await self.client.execute(
             operation: "UpdateServiceIntegration", 
             path: "/service-integrations", 
@@ -1218,7 +1218,7 @@ public struct DevOpsGuru: AWSService {
     @inlinable
     public func updateServiceIntegration(
         serviceIntegration: UpdateServiceIntegrationConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceIntegrationResponse {
         let input = UpdateServiceIntegrationRequest(
             serviceIntegration: serviceIntegration
@@ -1248,7 +1248,7 @@ extension DevOpsGuru {
     @inlinable
     public func describeOrganizationResourceCollectionHealthPaginator(
         _ input: DescribeOrganizationResourceCollectionHealthRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationResourceCollectionHealthRequest, DescribeOrganizationResourceCollectionHealthResponse> {
         return .init(
             input: input,
@@ -1272,7 +1272,7 @@ extension DevOpsGuru {
         maxResults: Int? = nil,
         organizationalUnitIds: [String]? = nil,
         organizationResourceCollectionType: OrganizationResourceCollectionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeOrganizationResourceCollectionHealthRequest, DescribeOrganizationResourceCollectionHealthResponse> {
         let input = DescribeOrganizationResourceCollectionHealthRequest(
             accountIds: accountIds, 
@@ -1291,7 +1291,7 @@ extension DevOpsGuru {
     @inlinable
     public func describeResourceCollectionHealthPaginator(
         _ input: DescribeResourceCollectionHealthRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeResourceCollectionHealthRequest, DescribeResourceCollectionHealthResponse> {
         return .init(
             input: input,
@@ -1309,7 +1309,7 @@ extension DevOpsGuru {
     @inlinable
     public func describeResourceCollectionHealthPaginator(
         resourceCollectionType: ResourceCollectionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeResourceCollectionHealthRequest, DescribeResourceCollectionHealthResponse> {
         let input = DescribeResourceCollectionHealthRequest(
             resourceCollectionType: resourceCollectionType
@@ -1325,7 +1325,7 @@ extension DevOpsGuru {
     @inlinable
     public func getCostEstimationPaginator(
         _ input: GetCostEstimationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCostEstimationRequest, GetCostEstimationResponse> {
         return .init(
             input: input,
@@ -1341,7 +1341,7 @@ extension DevOpsGuru {
     ///   - logger: Logger used for logging
     @inlinable
     public func getCostEstimationPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCostEstimationRequest, GetCostEstimationResponse> {
         let input = GetCostEstimationRequest(
         )
@@ -1356,7 +1356,7 @@ extension DevOpsGuru {
     @inlinable
     public func getResourceCollectionPaginator(
         _ input: GetResourceCollectionRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourceCollectionRequest, GetResourceCollectionResponse> {
         return .init(
             input: input,
@@ -1374,7 +1374,7 @@ extension DevOpsGuru {
     @inlinable
     public func getResourceCollectionPaginator(
         resourceCollectionType: ResourceCollectionType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourceCollectionRequest, GetResourceCollectionResponse> {
         let input = GetResourceCollectionRequest(
             resourceCollectionType: resourceCollectionType
@@ -1390,7 +1390,7 @@ extension DevOpsGuru {
     @inlinable
     public func listAnomaliesForInsightPaginator(
         _ input: ListAnomaliesForInsightRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnomaliesForInsightRequest, ListAnomaliesForInsightResponse> {
         return .init(
             input: input,
@@ -1416,7 +1416,7 @@ extension DevOpsGuru {
         insightId: String,
         maxResults: Int? = nil,
         startTimeRange: StartTimeRange? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnomaliesForInsightRequest, ListAnomaliesForInsightResponse> {
         let input = ListAnomaliesForInsightRequest(
             accountId: accountId, 
@@ -1436,7 +1436,7 @@ extension DevOpsGuru {
     @inlinable
     public func listAnomalousLogGroupsPaginator(
         _ input: ListAnomalousLogGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnomalousLogGroupsRequest, ListAnomalousLogGroupsResponse> {
         return .init(
             input: input,
@@ -1456,7 +1456,7 @@ extension DevOpsGuru {
     public func listAnomalousLogGroupsPaginator(
         insightId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnomalousLogGroupsRequest, ListAnomalousLogGroupsResponse> {
         let input = ListAnomalousLogGroupsRequest(
             insightId: insightId, 
@@ -1473,7 +1473,7 @@ extension DevOpsGuru {
     @inlinable
     public func listEventsPaginator(
         _ input: ListEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventsRequest, ListEventsResponse> {
         return .init(
             input: input,
@@ -1495,7 +1495,7 @@ extension DevOpsGuru {
         accountId: String? = nil,
         filters: ListEventsFilters,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventsRequest, ListEventsResponse> {
         let input = ListEventsRequest(
             accountId: accountId, 
@@ -1513,7 +1513,7 @@ extension DevOpsGuru {
     @inlinable
     public func listInsightsPaginator(
         _ input: ListInsightsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInsightsRequest, ListInsightsResponse> {
         return .init(
             input: input,
@@ -1533,7 +1533,7 @@ extension DevOpsGuru {
     public func listInsightsPaginator(
         maxResults: Int? = nil,
         statusFilter: ListInsightsStatusFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInsightsRequest, ListInsightsResponse> {
         let input = ListInsightsRequest(
             maxResults: maxResults, 
@@ -1550,7 +1550,7 @@ extension DevOpsGuru {
     @inlinable
     public func listMonitoredResourcesPaginator(
         _ input: ListMonitoredResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMonitoredResourcesRequest, ListMonitoredResourcesResponse> {
         return .init(
             input: input,
@@ -1570,7 +1570,7 @@ extension DevOpsGuru {
     public func listMonitoredResourcesPaginator(
         filters: ListMonitoredResourcesFilters? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMonitoredResourcesRequest, ListMonitoredResourcesResponse> {
         let input = ListMonitoredResourcesRequest(
             filters: filters, 
@@ -1587,7 +1587,7 @@ extension DevOpsGuru {
     @inlinable
     public func listNotificationChannelsPaginator(
         _ input: ListNotificationChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotificationChannelsRequest, ListNotificationChannelsResponse> {
         return .init(
             input: input,
@@ -1603,7 +1603,7 @@ extension DevOpsGuru {
     ///   - logger: Logger used for logging
     @inlinable
     public func listNotificationChannelsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotificationChannelsRequest, ListNotificationChannelsResponse> {
         let input = ListNotificationChannelsRequest(
         )
@@ -1618,7 +1618,7 @@ extension DevOpsGuru {
     @inlinable
     public func listOrganizationInsightsPaginator(
         _ input: ListOrganizationInsightsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationInsightsRequest, ListOrganizationInsightsResponse> {
         return .init(
             input: input,
@@ -1642,7 +1642,7 @@ extension DevOpsGuru {
         maxResults: Int? = nil,
         organizationalUnitIds: [String]? = nil,
         statusFilter: ListInsightsStatusFilter,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationInsightsRequest, ListOrganizationInsightsResponse> {
         let input = ListOrganizationInsightsRequest(
             accountIds: accountIds, 
@@ -1661,7 +1661,7 @@ extension DevOpsGuru {
     @inlinable
     public func listRecommendationsPaginator(
         _ input: ListRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         return .init(
             input: input,
@@ -1683,7 +1683,7 @@ extension DevOpsGuru {
         accountId: String? = nil,
         insightId: String,
         locale: Locale? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         let input = ListRecommendationsRequest(
             accountId: accountId, 
@@ -1701,7 +1701,7 @@ extension DevOpsGuru {
     @inlinable
     public func searchInsightsPaginator(
         _ input: SearchInsightsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchInsightsRequest, SearchInsightsResponse> {
         return .init(
             input: input,
@@ -1725,7 +1725,7 @@ extension DevOpsGuru {
         maxResults: Int? = nil,
         startTimeRange: StartTimeRange,
         type: InsightType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchInsightsRequest, SearchInsightsResponse> {
         let input = SearchInsightsRequest(
             filters: filters, 
@@ -1744,7 +1744,7 @@ extension DevOpsGuru {
     @inlinable
     public func searchOrganizationInsightsPaginator(
         _ input: SearchOrganizationInsightsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchOrganizationInsightsRequest, SearchOrganizationInsightsResponse> {
         return .init(
             input: input,
@@ -1770,7 +1770,7 @@ extension DevOpsGuru {
         maxResults: Int? = nil,
         startTimeRange: StartTimeRange,
         type: InsightType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchOrganizationInsightsRequest, SearchOrganizationInsightsResponse> {
         let input = SearchOrganizationInsightsRequest(
             accountIds: accountIds, 

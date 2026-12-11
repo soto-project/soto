@@ -134,7 +134,7 @@ public struct Transfer: AWSService {
     /// Used by administrators to choose which groups in the directory should have access to upload and download files over the enabled protocols using Transfer Family. For example, a Microsoft Active Directory might contain 50,000 users, but only a small fraction might need the ability to transfer files to the server. An administrator can use CreateAccess to limit the access to the correct set of users who need this ability.
     @Sendable
     @inlinable
-    public func createAccess(_ input: CreateAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessResponse {
+    public func createAccess(_ input: CreateAccessRequest, logger: Logger = .current) async throws -> CreateAccessResponse {
         try await self.client.execute(
             operation: "CreateAccess", 
             path: "/", 
@@ -166,7 +166,7 @@ public struct Transfer: AWSService {
         posixProfile: PosixProfile? = nil,
         role: String,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccessResponse {
         let input = CreateAccessRequest(
             externalId: externalId, 
@@ -184,7 +184,7 @@ public struct Transfer: AWSService {
     /// Creates an agreement. An agreement is a bilateral trading partner agreement, or partnership, between an Transfer Family server and an AS2 process. The agreement defines the file and message transfer relationship between the server and the AS2 process. To define an agreement, Transfer Family combines a server, local profile, partner profile, certificate, and other attributes. The partner is identified with the PartnerProfileId, and the AS2 process is identified with the LocalProfileId.  Specify either BaseDirectory or CustomDirectories, but not both. Specifying both causes the command to fail.
     @Sendable
     @inlinable
-    public func createAgreement(_ input: CreateAgreementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgreementResponse {
+    public func createAgreement(_ input: CreateAgreementRequest, logger: Logger = .current) async throws -> CreateAgreementResponse {
         try await self.client.execute(
             operation: "CreateAgreement", 
             path: "/", 
@@ -222,7 +222,7 @@ public struct Transfer: AWSService {
         serverId: String,
         status: AgreementStatusType? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgreementResponse {
         let input = CreateAgreementRequest(
             accessRole: accessRole, 
@@ -243,7 +243,7 @@ public struct Transfer: AWSService {
     /// Creates the connector, which captures the parameters for a connection for the AS2 or SFTP protocol. For AS2, the connector is required for sending files to an externally hosted AS2 server. For SFTP, the connector is required when sending files to an SFTP server or receiving files from an SFTP server. For more details about connectors, see Configure AS2 connectors and Create SFTP connectors.  You must specify exactly one configuration object: either for AS2 (As2Config) or SFTP (SftpConfig).
     @Sendable
     @inlinable
-    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorResponse {
+    public func createConnector(_ input: CreateConnectorRequest, logger: Logger = .current) async throws -> CreateConnectorResponse {
         try await self.client.execute(
             operation: "CreateConnector", 
             path: "/", 
@@ -277,7 +277,7 @@ public struct Transfer: AWSService {
         sftpConfig: SftpConnectorConfig? = nil,
         tags: [Tag]? = nil,
         url: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectorResponse {
         let input = CreateConnectorRequest(
             accessRole: accessRole, 
@@ -296,7 +296,7 @@ public struct Transfer: AWSService {
     /// Creates the local or partner profile to use for AS2 transfers.
     @Sendable
     @inlinable
-    public func createProfile(_ input: CreateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProfileResponse {
+    public func createProfile(_ input: CreateProfileRequest, logger: Logger = .current) async throws -> CreateProfileResponse {
         try await self.client.execute(
             operation: "CreateProfile", 
             path: "/", 
@@ -320,7 +320,7 @@ public struct Transfer: AWSService {
         certificateIds: [String]? = nil,
         profileType: ProfileType,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateProfileResponse {
         let input = CreateProfileRequest(
             as2Id: as2Id, 
@@ -334,7 +334,7 @@ public struct Transfer: AWSService {
     /// Instantiates an auto-scaling virtual server based on the selected file transfer protocol in Amazon Web Services. When you make updates to your file transfer protocol-enabled server or when you work with users, use the service-generated ServerId property that is assigned to the newly created server.
     @Sendable
     @inlinable
-    public func createServer(_ input: CreateServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServerResponse {
+    public func createServer(_ input: CreateServerRequest, logger: Logger = .current) async throws -> CreateServerResponse {
         try await self.client.execute(
             operation: "CreateServer", 
             path: "/", 
@@ -386,7 +386,7 @@ public struct Transfer: AWSService {
         structuredLogDestinations: [String]? = nil,
         tags: [Tag]? = nil,
         workflowDetails: WorkflowDetails? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServerResponse {
         let input = CreateServerRequest(
             certificate: certificate, 
@@ -414,7 +414,7 @@ public struct Transfer: AWSService {
     /// Creates a user and associates them with an existing file transfer protocol-enabled server. You can only create and associate users with servers that have the IdentityProviderType set to SERVICE_MANAGED. Using parameters for CreateUser, you can specify the user name, set the home directory, store the user's public key, and assign the user's Identity and Access Management (IAM) role. You can also optionally add a session policy, and assign metadata with tags that can be used to group and search for users.
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/", 
@@ -450,7 +450,7 @@ public struct Transfer: AWSService {
         sshPublicKeyBody: String? = nil,
         tags: [Tag]? = nil,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             homeDirectory: homeDirectory, 
@@ -470,7 +470,7 @@ public struct Transfer: AWSService {
     /// Creates a web app based on specified parameters, and returns the ID for the new web app. You can configure the web app to be publicly accessible or hosted within a VPC. For more information about using VPC endpoints with Transfer Family, see Create a Transfer Family web app in a VPC.
     @Sendable
     @inlinable
-    public func createWebApp(_ input: CreateWebAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWebAppResponse {
+    public func createWebApp(_ input: CreateWebAppRequest, logger: Logger = .current) async throws -> CreateWebAppResponse {
         try await self.client.execute(
             operation: "CreateWebApp", 
             path: "/createWebApp", 
@@ -498,7 +498,7 @@ public struct Transfer: AWSService {
         tags: [Tag]? = nil,
         webAppEndpointPolicy: WebAppEndpointPolicy? = nil,
         webAppUnits: WebAppUnits? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWebAppResponse {
         let input = CreateWebAppRequest(
             accessEndpoint: accessEndpoint, 
@@ -514,7 +514,7 @@ public struct Transfer: AWSService {
     ///  Allows you to create a workflow with specified steps and step details the workflow invokes after file transfer completes. After creating a workflow, you can associate the workflow created with any transfer servers by specifying the workflow-details field in CreateServer and UpdateServer operations.
     @Sendable
     @inlinable
-    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowResponse {
+    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = .current) async throws -> CreateWorkflowResponse {
         try await self.client.execute(
             operation: "CreateWorkflow", 
             path: "/", 
@@ -538,7 +538,7 @@ public struct Transfer: AWSService {
         onExceptionSteps: [WorkflowStep]? = nil,
         steps: [WorkflowStep],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowResponse {
         let input = CreateWorkflowRequest(
             description: description, 
@@ -552,7 +552,7 @@ public struct Transfer: AWSService {
     /// Allows you to delete the access specified in the ServerID and ExternalID parameters.
     @Sendable
     @inlinable
-    public func deleteAccess(_ input: DeleteAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAccess(_ input: DeleteAccessRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAccess", 
             path: "/", 
@@ -572,7 +572,7 @@ public struct Transfer: AWSService {
     public func deleteAccess(
         externalId: String,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAccessRequest(
             externalId: externalId, 
@@ -584,7 +584,7 @@ public struct Transfer: AWSService {
     /// Delete the agreement that's specified in the provided AgreementId.
     @Sendable
     @inlinable
-    public func deleteAgreement(_ input: DeleteAgreementRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAgreement(_ input: DeleteAgreementRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAgreement", 
             path: "/", 
@@ -604,7 +604,7 @@ public struct Transfer: AWSService {
     public func deleteAgreement(
         agreementId: String,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAgreementRequest(
             agreementId: agreementId, 
@@ -616,7 +616,7 @@ public struct Transfer: AWSService {
     /// Deletes the certificate that's specified in the CertificateId parameter.
     @Sendable
     @inlinable
-    public func deleteCertificate(_ input: DeleteCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteCertificate(_ input: DeleteCertificateRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteCertificate", 
             path: "/", 
@@ -634,7 +634,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func deleteCertificate(
         certificateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteCertificateRequest(
             certificateId: certificateId
@@ -645,7 +645,7 @@ public struct Transfer: AWSService {
     /// Deletes the connector that's specified in the provided ConnectorId.
     @Sendable
     @inlinable
-    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConnector(_ input: DeleteConnectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConnector", 
             path: "/", 
@@ -663,7 +663,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func deleteConnector(
         connectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConnectorRequest(
             connectorId: connectorId
@@ -674,7 +674,7 @@ public struct Transfer: AWSService {
     /// Deletes the host key that's specified in the HostKeyId parameter.
     @Sendable
     @inlinable
-    public func deleteHostKey(_ input: DeleteHostKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteHostKey(_ input: DeleteHostKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteHostKey", 
             path: "/", 
@@ -694,7 +694,7 @@ public struct Transfer: AWSService {
     public func deleteHostKey(
         hostKeyId: String,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteHostKeyRequest(
             hostKeyId: hostKeyId, 
@@ -706,7 +706,7 @@ public struct Transfer: AWSService {
     /// Deletes the profile that's specified in the ProfileId parameter.
     @Sendable
     @inlinable
-    public func deleteProfile(_ input: DeleteProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteProfile(_ input: DeleteProfileRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteProfile", 
             path: "/", 
@@ -724,7 +724,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func deleteProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteProfileRequest(
             profileId: profileId
@@ -735,7 +735,7 @@ public struct Transfer: AWSService {
     /// Deletes the file transfer protocol-enabled server that you specify. No response returns from this operation.
     @Sendable
     @inlinable
-    public func deleteServer(_ input: DeleteServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteServer(_ input: DeleteServerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteServer", 
             path: "/", 
@@ -753,7 +753,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func deleteServer(
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteServerRequest(
             serverId: serverId
@@ -764,7 +764,7 @@ public struct Transfer: AWSService {
     /// Deletes a user's Secure Shell (SSH) public key.
     @Sendable
     @inlinable
-    public func deleteSshPublicKey(_ input: DeleteSshPublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSshPublicKey(_ input: DeleteSshPublicKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSshPublicKey", 
             path: "/", 
@@ -786,7 +786,7 @@ public struct Transfer: AWSService {
         serverId: String,
         sshPublicKeyId: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSshPublicKeyRequest(
             serverId: serverId, 
@@ -799,7 +799,7 @@ public struct Transfer: AWSService {
     /// Deletes the user belonging to a file transfer protocol-enabled server you specify. No response returns from this operation.  When you delete a user from a server, the user's information is lost.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/", 
@@ -819,7 +819,7 @@ public struct Transfer: AWSService {
     public func deleteUser(
         serverId: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteUserRequest(
             serverId: serverId, 
@@ -831,7 +831,7 @@ public struct Transfer: AWSService {
     /// Deletes the specified web app.
     @Sendable
     @inlinable
-    public func deleteWebApp(_ input: DeleteWebAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWebApp(_ input: DeleteWebAppRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWebApp", 
             path: "/deleteWebApp", 
@@ -849,7 +849,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func deleteWebApp(
         webAppId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWebAppRequest(
             webAppId: webAppId
@@ -860,7 +860,7 @@ public struct Transfer: AWSService {
     /// Deletes the WebAppCustomization object that corresponds to the web app ID specified.
     @Sendable
     @inlinable
-    public func deleteWebAppCustomization(_ input: DeleteWebAppCustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWebAppCustomization(_ input: DeleteWebAppCustomizationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWebAppCustomization", 
             path: "/deleteWebAppCustomization", 
@@ -878,7 +878,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func deleteWebAppCustomization(
         webAppId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWebAppCustomizationRequest(
             webAppId: webAppId
@@ -889,7 +889,7 @@ public struct Transfer: AWSService {
     /// Deletes the specified workflow.
     @Sendable
     @inlinable
-    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteWorkflow", 
             path: "/", 
@@ -907,7 +907,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func deleteWorkflow(
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteWorkflowRequest(
             workflowId: workflowId
@@ -918,7 +918,7 @@ public struct Transfer: AWSService {
     /// Describes the access that is assigned to the specific file transfer protocol-enabled server, as identified by its ServerId property and its ExternalId. The response from this call returns the properties of the access that is associated with the ServerId value that was specified.
     @Sendable
     @inlinable
-    public func describeAccess(_ input: DescribeAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccessResponse {
+    public func describeAccess(_ input: DescribeAccessRequest, logger: Logger = .current) async throws -> DescribeAccessResponse {
         try await self.client.execute(
             operation: "DescribeAccess", 
             path: "/", 
@@ -938,7 +938,7 @@ public struct Transfer: AWSService {
     public func describeAccess(
         externalId: String,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccessResponse {
         let input = DescribeAccessRequest(
             externalId: externalId, 
@@ -950,7 +950,7 @@ public struct Transfer: AWSService {
     /// Describes the agreement that's identified by the AgreementId.
     @Sendable
     @inlinable
-    public func describeAgreement(_ input: DescribeAgreementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAgreementResponse {
+    public func describeAgreement(_ input: DescribeAgreementRequest, logger: Logger = .current) async throws -> DescribeAgreementResponse {
         try await self.client.execute(
             operation: "DescribeAgreement", 
             path: "/", 
@@ -970,7 +970,7 @@ public struct Transfer: AWSService {
     public func describeAgreement(
         agreementId: String,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAgreementResponse {
         let input = DescribeAgreementRequest(
             agreementId: agreementId, 
@@ -982,7 +982,7 @@ public struct Transfer: AWSService {
     /// Describes the certificate that's identified by the CertificateId.  Transfer Family automatically publishes a Amazon CloudWatch metric called DaysUntilExpiry for imported certificates. This metric tracks the number of days until the certificate expires based on the InactiveDate. The metric is available in the AWS/Transfer namespace and includes the CertificateId as a dimension.
     @Sendable
     @inlinable
-    public func describeCertificate(_ input: DescribeCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCertificateResponse {
+    public func describeCertificate(_ input: DescribeCertificateRequest, logger: Logger = .current) async throws -> DescribeCertificateResponse {
         try await self.client.execute(
             operation: "DescribeCertificate", 
             path: "/", 
@@ -1000,7 +1000,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func describeCertificate(
         certificateId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCertificateResponse {
         let input = DescribeCertificateRequest(
             certificateId: certificateId
@@ -1011,7 +1011,7 @@ public struct Transfer: AWSService {
     /// Describes the connector that's identified by the ConnectorId.
     @Sendable
     @inlinable
-    public func describeConnector(_ input: DescribeConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectorResponse {
+    public func describeConnector(_ input: DescribeConnectorRequest, logger: Logger = .current) async throws -> DescribeConnectorResponse {
         try await self.client.execute(
             operation: "DescribeConnector", 
             path: "/", 
@@ -1029,7 +1029,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func describeConnector(
         connectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectorResponse {
         let input = DescribeConnectorRequest(
             connectorId: connectorId
@@ -1040,7 +1040,7 @@ public struct Transfer: AWSService {
     /// You can use DescribeExecution to check the details of the execution of the specified workflow.  This API call only returns details for in-progress workflows.  If you provide an ID for an execution that is not in progress, or if the execution doesn't match the specified workflow ID, you receive a ResourceNotFound exception.
     @Sendable
     @inlinable
-    public func describeExecution(_ input: DescribeExecutionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExecutionResponse {
+    public func describeExecution(_ input: DescribeExecutionRequest, logger: Logger = .current) async throws -> DescribeExecutionResponse {
         try await self.client.execute(
             operation: "DescribeExecution", 
             path: "/", 
@@ -1060,7 +1060,7 @@ public struct Transfer: AWSService {
     public func describeExecution(
         executionId: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExecutionResponse {
         let input = DescribeExecutionRequest(
             executionId: executionId, 
@@ -1072,7 +1072,7 @@ public struct Transfer: AWSService {
     /// Returns the details of the host key that's specified by the HostKeyId and ServerId.
     @Sendable
     @inlinable
-    public func describeHostKey(_ input: DescribeHostKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHostKeyResponse {
+    public func describeHostKey(_ input: DescribeHostKeyRequest, logger: Logger = .current) async throws -> DescribeHostKeyResponse {
         try await self.client.execute(
             operation: "DescribeHostKey", 
             path: "/", 
@@ -1092,7 +1092,7 @@ public struct Transfer: AWSService {
     public func describeHostKey(
         hostKeyId: String,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHostKeyResponse {
         let input = DescribeHostKeyRequest(
             hostKeyId: hostKeyId, 
@@ -1104,7 +1104,7 @@ public struct Transfer: AWSService {
     /// Returns the details of the profile that's specified by the ProfileId.
     @Sendable
     @inlinable
-    public func describeProfile(_ input: DescribeProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeProfileResponse {
+    public func describeProfile(_ input: DescribeProfileRequest, logger: Logger = .current) async throws -> DescribeProfileResponse {
         try await self.client.execute(
             operation: "DescribeProfile", 
             path: "/", 
@@ -1122,7 +1122,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func describeProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeProfileResponse {
         let input = DescribeProfileRequest(
             profileId: profileId
@@ -1133,7 +1133,7 @@ public struct Transfer: AWSService {
     /// Describes the security policy that is attached to your server or SFTP connector. The response contains a description of the security policy's properties. For more information about security policies, see Working with security policies for servers or Working with security policies for SFTP connectors.
     @Sendable
     @inlinable
-    public func describeSecurityPolicy(_ input: DescribeSecurityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSecurityPolicyResponse {
+    public func describeSecurityPolicy(_ input: DescribeSecurityPolicyRequest, logger: Logger = .current) async throws -> DescribeSecurityPolicyResponse {
         try await self.client.execute(
             operation: "DescribeSecurityPolicy", 
             path: "/", 
@@ -1151,7 +1151,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func describeSecurityPolicy(
         securityPolicyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSecurityPolicyResponse {
         let input = DescribeSecurityPolicyRequest(
             securityPolicyName: securityPolicyName
@@ -1162,7 +1162,7 @@ public struct Transfer: AWSService {
     /// Describes a file transfer protocol-enabled server that you specify by passing the ServerId parameter. The response contains a description of a server's properties. When you set EndpointType to VPC, the response will contain the EndpointDetails.
     @Sendable
     @inlinable
-    public func describeServer(_ input: DescribeServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServerResponse {
+    public func describeServer(_ input: DescribeServerRequest, logger: Logger = .current) async throws -> DescribeServerResponse {
         try await self.client.execute(
             operation: "DescribeServer", 
             path: "/", 
@@ -1180,7 +1180,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func describeServer(
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServerResponse {
         let input = DescribeServerRequest(
             serverId: serverId
@@ -1191,7 +1191,7 @@ public struct Transfer: AWSService {
     /// Describes the user assigned to the specific file transfer protocol-enabled server, as identified by its ServerId property. The response from this call returns the properties of the user associated with the ServerId value that was specified.
     @Sendable
     @inlinable
-    public func describeUser(_ input: DescribeUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUserResponse {
+    public func describeUser(_ input: DescribeUserRequest, logger: Logger = .current) async throws -> DescribeUserResponse {
         try await self.client.execute(
             operation: "DescribeUser", 
             path: "/", 
@@ -1211,7 +1211,7 @@ public struct Transfer: AWSService {
     public func describeUser(
         serverId: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUserResponse {
         let input = DescribeUserRequest(
             serverId: serverId, 
@@ -1223,7 +1223,7 @@ public struct Transfer: AWSService {
     /// Describes the web app that's identified by WebAppId. The response includes endpoint configuration details such as whether the web app is publicly accessible or VPC hosted. For more information about using VPC endpoints with Transfer Family, see Create a Transfer Family web app in a VPC.
     @Sendable
     @inlinable
-    public func describeWebApp(_ input: DescribeWebAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWebAppResponse {
+    public func describeWebApp(_ input: DescribeWebAppRequest, logger: Logger = .current) async throws -> DescribeWebAppResponse {
         try await self.client.execute(
             operation: "DescribeWebApp", 
             path: "/describeWebApp", 
@@ -1241,7 +1241,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func describeWebApp(
         webAppId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWebAppResponse {
         let input = DescribeWebAppRequest(
             webAppId: webAppId
@@ -1252,7 +1252,7 @@ public struct Transfer: AWSService {
     /// Describes the web app customization object that's identified by WebAppId.
     @Sendable
     @inlinable
-    public func describeWebAppCustomization(_ input: DescribeWebAppCustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWebAppCustomizationResponse {
+    public func describeWebAppCustomization(_ input: DescribeWebAppCustomizationRequest, logger: Logger = .current) async throws -> DescribeWebAppCustomizationResponse {
         try await self.client.execute(
             operation: "DescribeWebAppCustomization", 
             path: "/describeWebAppCustomization", 
@@ -1270,7 +1270,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func describeWebAppCustomization(
         webAppId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWebAppCustomizationResponse {
         let input = DescribeWebAppCustomizationRequest(
             webAppId: webAppId
@@ -1281,7 +1281,7 @@ public struct Transfer: AWSService {
     /// Describes the specified workflow.
     @Sendable
     @inlinable
-    public func describeWorkflow(_ input: DescribeWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkflowResponse {
+    public func describeWorkflow(_ input: DescribeWorkflowRequest, logger: Logger = .current) async throws -> DescribeWorkflowResponse {
         try await self.client.execute(
             operation: "DescribeWorkflow", 
             path: "/", 
@@ -1299,7 +1299,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func describeWorkflow(
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkflowResponse {
         let input = DescribeWorkflowRequest(
             workflowId: workflowId
@@ -1310,7 +1310,7 @@ public struct Transfer: AWSService {
     /// Imports the signing and encryption certificates that you need to create local (AS2) profiles and partner profiles. You can import both the certificate and its chain in the Certificate parameter. After importing a certificate, Transfer Family automatically creates a Amazon CloudWatch metric called DaysUntilExpiry that tracks the number of days until the certificate expires. The metric is based on the InactiveDate parameter and is published daily in the AWS/Transfer namespace.  It can take up to a full day after importing a certificate for Transfer Family to emit the DaysUntilExpiry metric to your account.   If you use the Certificate parameter to upload both the certificate and its chain, don't use the CertificateChain parameter.   CloudWatch monitoring  The DaysUntilExpiry metric includes the following specifications:    Units: Count (days)    Dimensions: CertificateId (always present), Description (if provided during certificate import)    Statistics: Minimum, Maximum, Average    Frequency: Published daily
     @Sendable
     @inlinable
-    public func importCertificate(_ input: ImportCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportCertificateResponse {
+    public func importCertificate(_ input: ImportCertificateRequest, logger: Logger = .current) async throws -> ImportCertificateResponse {
         try await self.client.execute(
             operation: "ImportCertificate", 
             path: "/", 
@@ -1342,7 +1342,7 @@ public struct Transfer: AWSService {
         privateKey: String? = nil,
         tags: [Tag]? = nil,
         usage: CertificateUsageType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportCertificateResponse {
         let input = ImportCertificateRequest(
             activeDate: activeDate, 
@@ -1360,7 +1360,7 @@ public struct Transfer: AWSService {
     /// Adds a host key to the server that's specified by the ServerId parameter.
     @Sendable
     @inlinable
-    public func importHostKey(_ input: ImportHostKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportHostKeyResponse {
+    public func importHostKey(_ input: ImportHostKeyRequest, logger: Logger = .current) async throws -> ImportHostKeyResponse {
         try await self.client.execute(
             operation: "ImportHostKey", 
             path: "/", 
@@ -1384,7 +1384,7 @@ public struct Transfer: AWSService {
         hostKeyBody: String,
         serverId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportHostKeyResponse {
         let input = ImportHostKeyRequest(
             description: description, 
@@ -1398,7 +1398,7 @@ public struct Transfer: AWSService {
     /// Adds a Secure Shell (SSH) public key to a Transfer Family user identified by a UserName value assigned to the specific file transfer protocol-enabled server, identified by ServerId. The response returns the UserName value, the ServerId value, and the name of the SshPublicKeyId.
     @Sendable
     @inlinable
-    public func importSshPublicKey(_ input: ImportSshPublicKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportSshPublicKeyResponse {
+    public func importSshPublicKey(_ input: ImportSshPublicKeyRequest, logger: Logger = .current) async throws -> ImportSshPublicKeyResponse {
         try await self.client.execute(
             operation: "ImportSshPublicKey", 
             path: "/", 
@@ -1420,7 +1420,7 @@ public struct Transfer: AWSService {
         serverId: String,
         sshPublicKeyBody: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportSshPublicKeyResponse {
         let input = ImportSshPublicKeyRequest(
             serverId: serverId, 
@@ -1433,7 +1433,7 @@ public struct Transfer: AWSService {
     /// Lists the details for all the accesses you have on your server.
     @Sendable
     @inlinable
-    public func listAccesses(_ input: ListAccessesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessesResponse {
+    public func listAccesses(_ input: ListAccessesRequest, logger: Logger = .current) async throws -> ListAccessesResponse {
         try await self.client.execute(
             operation: "ListAccesses", 
             path: "/", 
@@ -1455,7 +1455,7 @@ public struct Transfer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccessesResponse {
         let input = ListAccessesRequest(
             maxResults: maxResults, 
@@ -1468,7 +1468,7 @@ public struct Transfer: AWSService {
     /// Returns a list of the agreements for the server that's identified by the ServerId that you supply. If you want to limit the results to a certain number, supply a value for the MaxResults parameter. If you ran the command previously and received a value for NextToken, you can supply that value to continue listing agreements from where you left off.
     @Sendable
     @inlinable
-    public func listAgreements(_ input: ListAgreementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgreementsResponse {
+    public func listAgreements(_ input: ListAgreementsRequest, logger: Logger = .current) async throws -> ListAgreementsResponse {
         try await self.client.execute(
             operation: "ListAgreements", 
             path: "/", 
@@ -1490,7 +1490,7 @@ public struct Transfer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgreementsResponse {
         let input = ListAgreementsRequest(
             maxResults: maxResults, 
@@ -1503,7 +1503,7 @@ public struct Transfer: AWSService {
     /// Returns a list of the current certificates that have been imported into Transfer Family. If you want to limit the results to a certain number, supply a value for the MaxResults parameter. If you ran the command previously and received a value for the NextToken parameter, you can supply that value to continue listing certificates from where you left off.
     @Sendable
     @inlinable
-    public func listCertificates(_ input: ListCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificatesResponse {
+    public func listCertificates(_ input: ListCertificatesRequest, logger: Logger = .current) async throws -> ListCertificatesResponse {
         try await self.client.execute(
             operation: "ListCertificates", 
             path: "/", 
@@ -1523,7 +1523,7 @@ public struct Transfer: AWSService {
     public func listCertificates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCertificatesResponse {
         let input = ListCertificatesRequest(
             maxResults: maxResults, 
@@ -1535,7 +1535,7 @@ public struct Transfer: AWSService {
     /// Lists the connectors for the specified Region.
     @Sendable
     @inlinable
-    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsResponse {
+    public func listConnectors(_ input: ListConnectorsRequest, logger: Logger = .current) async throws -> ListConnectorsResponse {
         try await self.client.execute(
             operation: "ListConnectors", 
             path: "/", 
@@ -1555,7 +1555,7 @@ public struct Transfer: AWSService {
     public func listConnectors(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectorsResponse {
         let input = ListConnectorsRequest(
             maxResults: maxResults, 
@@ -1567,7 +1567,7 @@ public struct Transfer: AWSService {
     /// Lists all in-progress executions for the specified workflow.  If the specified workflow ID cannot be found, ListExecutions returns a ResourceNotFound exception.
     @Sendable
     @inlinable
-    public func listExecutions(_ input: ListExecutionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExecutionsResponse {
+    public func listExecutions(_ input: ListExecutionsRequest, logger: Logger = .current) async throws -> ListExecutionsResponse {
         try await self.client.execute(
             operation: "ListExecutions", 
             path: "/", 
@@ -1589,7 +1589,7 @@ public struct Transfer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExecutionsResponse {
         let input = ListExecutionsRequest(
             maxResults: maxResults, 
@@ -1602,7 +1602,7 @@ public struct Transfer: AWSService {
     ///  Returns real-time updates and detailed information on the status of each individual file being transferred in a specific file transfer operation. You specify the file transfer by providing its ConnectorId and its TransferId.  File transfer results are available up to 7 days after an operation has been requested.
     @Sendable
     @inlinable
-    public func listFileTransferResults(_ input: ListFileTransferResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFileTransferResultsResponse {
+    public func listFileTransferResults(_ input: ListFileTransferResultsRequest, logger: Logger = .current) async throws -> ListFileTransferResultsResponse {
         try await self.client.execute(
             operation: "ListFileTransferResults", 
             path: "/listFileTransferResults", 
@@ -1626,7 +1626,7 @@ public struct Transfer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         transferId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFileTransferResultsResponse {
         let input = ListFileTransferResultsRequest(
             connectorId: connectorId, 
@@ -1640,7 +1640,7 @@ public struct Transfer: AWSService {
     /// Returns a list of host keys for the server that's specified by the ServerId parameter.
     @Sendable
     @inlinable
-    public func listHostKeys(_ input: ListHostKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHostKeysResponse {
+    public func listHostKeys(_ input: ListHostKeysRequest, logger: Logger = .current) async throws -> ListHostKeysResponse {
         try await self.client.execute(
             operation: "ListHostKeys", 
             path: "/", 
@@ -1662,7 +1662,7 @@ public struct Transfer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHostKeysResponse {
         let input = ListHostKeysRequest(
             maxResults: maxResults, 
@@ -1675,7 +1675,7 @@ public struct Transfer: AWSService {
     /// Returns a list of the profiles for your system. If you want to limit the results to a certain number, supply a value for the MaxResults parameter. If you ran the command previously and received a value for NextToken, you can supply that value to continue listing profiles from where you left off.
     @Sendable
     @inlinable
-    public func listProfiles(_ input: ListProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProfilesResponse {
+    public func listProfiles(_ input: ListProfilesRequest, logger: Logger = .current) async throws -> ListProfilesResponse {
         try await self.client.execute(
             operation: "ListProfiles", 
             path: "/", 
@@ -1697,7 +1697,7 @@ public struct Transfer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         profileType: ProfileType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProfilesResponse {
         let input = ListProfilesRequest(
             maxResults: maxResults, 
@@ -1710,7 +1710,7 @@ public struct Transfer: AWSService {
     /// Lists the security policies that are attached to your servers and SFTP connectors. For more information about security policies, see Working with security policies for servers or Working with security policies for SFTP connectors.
     @Sendable
     @inlinable
-    public func listSecurityPolicies(_ input: ListSecurityPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSecurityPoliciesResponse {
+    public func listSecurityPolicies(_ input: ListSecurityPoliciesRequest, logger: Logger = .current) async throws -> ListSecurityPoliciesResponse {
         try await self.client.execute(
             operation: "ListSecurityPolicies", 
             path: "/", 
@@ -1730,7 +1730,7 @@ public struct Transfer: AWSService {
     public func listSecurityPolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSecurityPoliciesResponse {
         let input = ListSecurityPoliciesRequest(
             maxResults: maxResults, 
@@ -1742,7 +1742,7 @@ public struct Transfer: AWSService {
     /// Lists the file transfer protocol-enabled servers that are associated with your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func listServers(_ input: ListServersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServersResponse {
+    public func listServers(_ input: ListServersRequest, logger: Logger = .current) async throws -> ListServersResponse {
         try await self.client.execute(
             operation: "ListServers", 
             path: "/", 
@@ -1762,7 +1762,7 @@ public struct Transfer: AWSService {
     public func listServers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServersResponse {
         let input = ListServersRequest(
             maxResults: maxResults, 
@@ -1774,7 +1774,7 @@ public struct Transfer: AWSService {
     /// Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a user, server, or role.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1796,7 +1796,7 @@ public struct Transfer: AWSService {
         arn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn, 
@@ -1809,7 +1809,7 @@ public struct Transfer: AWSService {
     /// Lists the users for a file transfer protocol-enabled server that you specify by passing the ServerId parameter.
     @Sendable
     @inlinable
-    public func listUsers(_ input: ListUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsersResponse {
+    public func listUsers(_ input: ListUsersRequest, logger: Logger = .current) async throws -> ListUsersResponse {
         try await self.client.execute(
             operation: "ListUsers", 
             path: "/", 
@@ -1831,7 +1831,7 @@ public struct Transfer: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsersResponse {
         let input = ListUsersRequest(
             maxResults: maxResults, 
@@ -1844,7 +1844,7 @@ public struct Transfer: AWSService {
     /// Lists all web apps associated with your Amazon Web Services account for your current region. The response includes the endpoint type for each web app, showing whether it is publicly accessible or VPC hosted. For more information about using VPC endpoints with Transfer Family, see Create a Transfer Family web app in a VPC.
     @Sendable
     @inlinable
-    public func listWebApps(_ input: ListWebAppsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWebAppsResponse {
+    public func listWebApps(_ input: ListWebAppsRequest, logger: Logger = .current) async throws -> ListWebAppsResponse {
         try await self.client.execute(
             operation: "ListWebApps", 
             path: "/listWebApps", 
@@ -1864,7 +1864,7 @@ public struct Transfer: AWSService {
     public func listWebApps(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWebAppsResponse {
         let input = ListWebAppsRequest(
             maxResults: maxResults, 
@@ -1876,7 +1876,7 @@ public struct Transfer: AWSService {
     /// Lists all workflows associated with your Amazon Web Services account for your current region.
     @Sendable
     @inlinable
-    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowsResponse {
+    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = .current) async throws -> ListWorkflowsResponse {
         try await self.client.execute(
             operation: "ListWorkflows", 
             path: "/", 
@@ -1896,7 +1896,7 @@ public struct Transfer: AWSService {
     public func listWorkflows(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowsResponse {
         let input = ListWorkflowsRequest(
             maxResults: maxResults, 
@@ -1908,7 +1908,7 @@ public struct Transfer: AWSService {
     /// Sends a callback for asynchronous custom steps.  The ExecutionId, WorkflowId, and Token are passed to the target resource during execution of a custom step of a workflow. You must include those with their callback as well as providing a status.
     @Sendable
     @inlinable
-    public func sendWorkflowStepState(_ input: SendWorkflowStepStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendWorkflowStepStateResponse {
+    public func sendWorkflowStepState(_ input: SendWorkflowStepStateRequest, logger: Logger = .current) async throws -> SendWorkflowStepStateResponse {
         try await self.client.execute(
             operation: "SendWorkflowStepState", 
             path: "/", 
@@ -1932,7 +1932,7 @@ public struct Transfer: AWSService {
         status: CustomStepStatus,
         token: String,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendWorkflowStepStateResponse {
         let input = SendWorkflowStepStateRequest(
             executionId: executionId, 
@@ -1946,7 +1946,7 @@ public struct Transfer: AWSService {
     /// Retrieves a list of the contents of a directory from a remote SFTP server. You specify the connector ID, the output path, and the remote directory path. You can also specify the optional MaxItems value to control the maximum number of items that are listed from the remote directory. This API returns a list of all files and directories in the remote directory (up to the maximum value), but does not return files or folders in sub-directories. That is, it only returns a list of files and directories one-level deep. After you receive the listing file, you can provide the files that you want to transfer to the RetrieveFilePaths parameter of the StartFileTransfer API call. The naming convention for the output file is  connector-ID-listing-ID.json. The output file contains the following information:    filePath: the complete path of a remote file, relative to the directory of the listing request for your SFTP connector on the remote server.    modifiedTimestamp: the last time the file was modified, in UTC time format. This field is optional. If the remote file attributes don't contain a timestamp, it is omitted from the file listing.    size: the size of the file, in bytes. This field is optional. If the remote file attributes don't contain a file size, it is omitted from the file listing.    path: the complete path of a remote directory, relative to the directory of the listing request for your SFTP connector on the remote server.    truncated: a flag indicating whether the list output contains all of the items contained in the remote directory or not. If your Truncated output value is true, you can increase the value provided in the optional max-items input attribute to be able to list more items (up to the maximum allowed list size of 200,000 items).
     @Sendable
     @inlinable
-    public func startDirectoryListing(_ input: StartDirectoryListingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDirectoryListingResponse {
+    public func startDirectoryListing(_ input: StartDirectoryListingRequest, logger: Logger = .current) async throws -> StartDirectoryListingResponse {
         try await self.client.execute(
             operation: "StartDirectoryListing", 
             path: "/", 
@@ -1970,7 +1970,7 @@ public struct Transfer: AWSService {
         maxItems: Int? = nil,
         outputDirectoryPath: String,
         remoteDirectoryPath: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDirectoryListingResponse {
         let input = StartDirectoryListingRequest(
             connectorId: connectorId, 
@@ -1984,7 +1984,7 @@ public struct Transfer: AWSService {
     /// Begins a file transfer between local Amazon Web Services storage and a remote AS2 or SFTP server.   For an AS2 connector, you specify the ConnectorId and one or more SendFilePaths to identify the files you want to transfer.   For an SFTP connector, the file transfer can be either outbound or inbound. In both cases, you specify the ConnectorId. Depending on the direction of the transfer, you also specify the following items:   If you are transferring file from a partner's SFTP server to Amazon Web Services storage, you specify one or more RetrieveFilePaths to identify the files you want to transfer, and a LocalDirectoryPath to specify the destination folder.   If you are transferring file to a partner's SFTP server from Amazon Web Services storage, you specify one or more SendFilePaths to identify the files you want to transfer, and a RemoteDirectoryPath to specify the destination folder.
     @Sendable
     @inlinable
-    public func startFileTransfer(_ input: StartFileTransferRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFileTransferResponse {
+    public func startFileTransfer(_ input: StartFileTransferRequest, logger: Logger = .current) async throws -> StartFileTransferResponse {
         try await self.client.execute(
             operation: "StartFileTransfer", 
             path: "/", 
@@ -2012,7 +2012,7 @@ public struct Transfer: AWSService {
         remoteDirectoryPath: String? = nil,
         retrieveFilePaths: [String]? = nil,
         sendFilePaths: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFileTransferResponse {
         let input = StartFileTransferRequest(
             connectorId: connectorId, 
@@ -2028,7 +2028,7 @@ public struct Transfer: AWSService {
     /// Deletes a file or directory on the remote SFTP server.
     @Sendable
     @inlinable
-    public func startRemoteDelete(_ input: StartRemoteDeleteRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRemoteDeleteResponse {
+    public func startRemoteDelete(_ input: StartRemoteDeleteRequest, logger: Logger = .current) async throws -> StartRemoteDeleteResponse {
         try await self.client.execute(
             operation: "StartRemoteDelete", 
             path: "/startRemoteDelete", 
@@ -2048,7 +2048,7 @@ public struct Transfer: AWSService {
     public func startRemoteDelete(
         connectorId: String,
         deletePath: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRemoteDeleteResponse {
         let input = StartRemoteDeleteRequest(
             connectorId: connectorId, 
@@ -2060,7 +2060,7 @@ public struct Transfer: AWSService {
     /// Moves or renames a file or directory on the remote SFTP server.
     @Sendable
     @inlinable
-    public func startRemoteMove(_ input: StartRemoteMoveRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRemoteMoveResponse {
+    public func startRemoteMove(_ input: StartRemoteMoveRequest, logger: Logger = .current) async throws -> StartRemoteMoveResponse {
         try await self.client.execute(
             operation: "StartRemoteMove", 
             path: "/startRemoteMove", 
@@ -2082,7 +2082,7 @@ public struct Transfer: AWSService {
         connectorId: String,
         sourcePath: String,
         targetPath: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRemoteMoveResponse {
         let input = StartRemoteMoveRequest(
             connectorId: connectorId, 
@@ -2095,7 +2095,7 @@ public struct Transfer: AWSService {
     /// Changes the state of a file transfer protocol-enabled server from OFFLINE to ONLINE. It has no impact on a server that is already ONLINE. An ONLINE server can accept and process file transfer jobs. The state of STARTING indicates that the server is in an intermediate state, either not fully able to respond, or not fully online. The values of START_FAILED can indicate an error condition. No response is returned from this call.
     @Sendable
     @inlinable
-    public func startServer(_ input: StartServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func startServer(_ input: StartServerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StartServer", 
             path: "/", 
@@ -2113,7 +2113,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func startServer(
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StartServerRequest(
             serverId: serverId
@@ -2124,7 +2124,7 @@ public struct Transfer: AWSService {
     /// Changes the state of a file transfer protocol-enabled server from ONLINE to OFFLINE. An OFFLINE server cannot accept and process file transfer jobs. Information tied to your server, such as server and user properties, are not affected by stopping your server.  Stopping the server does not reduce or impact your file transfer protocol endpoint billing; you must delete the server to stop being billed.  The state of STOPPING indicates that the server is in an intermediate state, either not fully able to respond, or not fully offline. The values of STOP_FAILED can indicate an error condition. No response is returned from this call.
     @Sendable
     @inlinable
-    public func stopServer(_ input: StopServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func stopServer(_ input: StopServerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "StopServer", 
             path: "/", 
@@ -2142,7 +2142,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func stopServer(
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = StopServerRequest(
             serverId: serverId
@@ -2153,7 +2153,7 @@ public struct Transfer: AWSService {
     /// Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Resources are users, servers, roles, and other entities. There is no response returned from this call.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2173,7 +2173,7 @@ public struct Transfer: AWSService {
     public func tagResource(
         arn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             arn: arn, 
@@ -2185,7 +2185,7 @@ public struct Transfer: AWSService {
     /// Tests whether your SFTP connector is set up successfully. We highly recommend that you call this operation to test your ability to transfer files between local Amazon Web Services storage and a trading partner's SFTP server.
     @Sendable
     @inlinable
-    public func testConnection(_ input: TestConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestConnectionResponse {
+    public func testConnection(_ input: TestConnectionRequest, logger: Logger = .current) async throws -> TestConnectionResponse {
         try await self.client.execute(
             operation: "TestConnection", 
             path: "/", 
@@ -2203,7 +2203,7 @@ public struct Transfer: AWSService {
     @inlinable
     public func testConnection(
         connectorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestConnectionResponse {
         let input = TestConnectionRequest(
             connectorId: connectorId
@@ -2214,7 +2214,7 @@ public struct Transfer: AWSService {
     /// If the IdentityProviderType of a file transfer protocol-enabled server is AWS_DIRECTORY_SERVICE or API_Gateway, tests whether your identity provider is set up successfully. We highly recommend that you call this operation to test your authentication method as soon as you create your server. By doing so, you can troubleshoot issues with the identity provider integration to ensure that your users can successfully use the service.  The ServerId and UserName parameters are required. The ServerProtocol, SourceIp, and UserPassword are all optional.  Note the following:    You cannot use TestIdentityProvider if the IdentityProviderType of your server is SERVICE_MANAGED.    TestIdentityProvider does not work with keys: it only accepts passwords.    TestIdentityProvider can test the password operation for a custom Identity Provider that handles keys and passwords.    If you provide any incorrect values for any parameters, the Response field is empty.     If you provide a server ID for a server that uses service-managed users, you get an error:    An error occurred (InvalidRequestException) when calling the TestIdentityProvider operation: s-server-ID not configured for external auth      If you enter a Server ID for the --server-id parameter that does not identify an actual Transfer server, you receive the following error:   An error occurred (ResourceNotFoundException) when calling the TestIdentityProvider operation: Unknown server.  It is possible your sever is in a different region. You can specify a region by adding the following: --region region-code, such as --region us-east-2 to specify a server in US East (Ohio).
     @Sendable
     @inlinable
-    public func testIdentityProvider(_ input: TestIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestIdentityProviderResponse {
+    public func testIdentityProvider(_ input: TestIdentityProviderRequest, logger: Logger = .current) async throws -> TestIdentityProviderResponse {
         try await self.client.execute(
             operation: "TestIdentityProvider", 
             path: "/", 
@@ -2240,7 +2240,7 @@ public struct Transfer: AWSService {
         sourceIp: String? = nil,
         userName: String,
         userPassword: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestIdentityProviderResponse {
         let input = TestIdentityProviderRequest(
             serverId: serverId, 
@@ -2255,7 +2255,7 @@ public struct Transfer: AWSService {
     /// Detaches a key-value pair from a resource, as identified by its Amazon Resource Name (ARN). Resources are users, servers, roles, and other entities. No response is returned from this call.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2275,7 +2275,7 @@ public struct Transfer: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -2287,7 +2287,7 @@ public struct Transfer: AWSService {
     /// Allows you to update parameters for the access specified in the ServerID and ExternalID parameters.
     @Sendable
     @inlinable
-    public func updateAccess(_ input: UpdateAccessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessResponse {
+    public func updateAccess(_ input: UpdateAccessRequest, logger: Logger = .current) async throws -> UpdateAccessResponse {
         try await self.client.execute(
             operation: "UpdateAccess", 
             path: "/", 
@@ -2319,7 +2319,7 @@ public struct Transfer: AWSService {
         posixProfile: PosixProfile? = nil,
         role: String? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccessResponse {
         let input = UpdateAccessRequest(
             externalId: externalId, 
@@ -2337,7 +2337,7 @@ public struct Transfer: AWSService {
     /// Updates some of the parameters for an existing agreement. Provide the AgreementId and the ServerId for the agreement that you want to update, along with the new values for the parameters to update.  Specify either BaseDirectory or CustomDirectories, but not both. Specifying both causes the command to fail. If you update an agreement from using base directory to custom directories, the base directory is no longer used. Similarly, if you change from custom directories to a base directory, the custom directories are no longer used.
     @Sendable
     @inlinable
-    public func updateAgreement(_ input: UpdateAgreementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgreementResponse {
+    public func updateAgreement(_ input: UpdateAgreementRequest, logger: Logger = .current) async throws -> UpdateAgreementResponse {
         try await self.client.execute(
             operation: "UpdateAgreement", 
             path: "/", 
@@ -2375,7 +2375,7 @@ public struct Transfer: AWSService {
         preserveFilename: PreserveFilenameType? = nil,
         serverId: String,
         status: AgreementStatusType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgreementResponse {
         let input = UpdateAgreementRequest(
             accessRole: accessRole, 
@@ -2396,7 +2396,7 @@ public struct Transfer: AWSService {
     /// Updates the active and inactive dates for a certificate.
     @Sendable
     @inlinable
-    public func updateCertificate(_ input: UpdateCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCertificateResponse {
+    public func updateCertificate(_ input: UpdateCertificateRequest, logger: Logger = .current) async throws -> UpdateCertificateResponse {
         try await self.client.execute(
             operation: "UpdateCertificate", 
             path: "/", 
@@ -2420,7 +2420,7 @@ public struct Transfer: AWSService {
         certificateId: String,
         description: String? = nil,
         inactiveDate: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCertificateResponse {
         let input = UpdateCertificateRequest(
             activeDate: activeDate, 
@@ -2434,7 +2434,7 @@ public struct Transfer: AWSService {
     /// Updates some of the parameters for an existing connector. Provide the ConnectorId for the connector that you want to update, along with the new values for the parameters to update.
     @Sendable
     @inlinable
-    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorResponse {
+    public func updateConnector(_ input: UpdateConnectorRequest, logger: Logger = .current) async throws -> UpdateConnectorResponse {
         try await self.client.execute(
             operation: "UpdateConnector", 
             path: "/", 
@@ -2468,7 +2468,7 @@ public struct Transfer: AWSService {
         securityPolicyName: String? = nil,
         sftpConfig: SftpConnectorConfig? = nil,
         url: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectorResponse {
         let input = UpdateConnectorRequest(
             accessRole: accessRole, 
@@ -2487,7 +2487,7 @@ public struct Transfer: AWSService {
     /// Updates the description for the host key that's specified by the ServerId and HostKeyId parameters.
     @Sendable
     @inlinable
-    public func updateHostKey(_ input: UpdateHostKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHostKeyResponse {
+    public func updateHostKey(_ input: UpdateHostKeyRequest, logger: Logger = .current) async throws -> UpdateHostKeyResponse {
         try await self.client.execute(
             operation: "UpdateHostKey", 
             path: "/", 
@@ -2509,7 +2509,7 @@ public struct Transfer: AWSService {
         description: String,
         hostKeyId: String,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHostKeyResponse {
         let input = UpdateHostKeyRequest(
             description: description, 
@@ -2522,7 +2522,7 @@ public struct Transfer: AWSService {
     /// Updates some of the parameters for an existing profile. Provide the ProfileId for the profile that you want to update, along with the new values for the parameters to update.
     @Sendable
     @inlinable
-    public func updateProfile(_ input: UpdateProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProfileResponse {
+    public func updateProfile(_ input: UpdateProfileRequest, logger: Logger = .current) async throws -> UpdateProfileResponse {
         try await self.client.execute(
             operation: "UpdateProfile", 
             path: "/", 
@@ -2542,7 +2542,7 @@ public struct Transfer: AWSService {
     public func updateProfile(
         certificateIds: [String]? = nil,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateProfileResponse {
         let input = UpdateProfileRequest(
             certificateIds: certificateIds, 
@@ -2554,7 +2554,7 @@ public struct Transfer: AWSService {
     /// Updates the file transfer protocol-enabled server's properties after that server has been created. The UpdateServer call returns the ServerId of the server you updated.
     @Sendable
     @inlinable
-    public func updateServer(_ input: UpdateServerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServerResponse {
+    public func updateServer(_ input: UpdateServerRequest, logger: Logger = .current) async throws -> UpdateServerResponse {
         try await self.client.execute(
             operation: "UpdateServer", 
             path: "/", 
@@ -2604,7 +2604,7 @@ public struct Transfer: AWSService {
         serverId: String,
         structuredLogDestinations: [String]? = nil,
         workflowDetails: WorkflowDetails? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServerResponse {
         let input = UpdateServerRequest(
             certificate: certificate, 
@@ -2631,7 +2631,7 @@ public struct Transfer: AWSService {
     /// Assigns new properties to a user. Parameters you pass modify any or all of the following: the home directory, role, and policy for the UserName and ServerId you specify. The response returns the ServerId and the UserName for the updated user. In the console, you can select Restricted when you create or update a user. This ensures that the user can't access anything outside of their home directory. The programmatic way to configure this behavior is to update the user. Set their HomeDirectoryType to LOGICAL, and specify HomeDirectoryMappings with Entry as root (/) and Target as their home directory. For example, if the user's home directory is /test/admin-user, the following command updates the user so that their configuration in the console shows the Restricted flag as selected.   aws transfer update-user --server-id &lt;server-id&gt; --user-name admin-user --home-directory-type LOGICAL --home-directory-mappings "[{\"Entry\":\"/\", \"Target\":\"/test/admin-user\"}]"
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/", 
@@ -2663,7 +2663,7 @@ public struct Transfer: AWSService {
         role: String? = nil,
         serverId: String,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             homeDirectory: homeDirectory, 
@@ -2681,7 +2681,7 @@ public struct Transfer: AWSService {
     /// Assigns new properties to a web app. You can modify the access point, identity provider details, endpoint configuration, and the web app units. For more information about using VPC endpoints with Transfer Family, see Create a Transfer Family web app in a VPC.
     @Sendable
     @inlinable
-    public func updateWebApp(_ input: UpdateWebAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWebAppResponse {
+    public func updateWebApp(_ input: UpdateWebAppRequest, logger: Logger = .current) async throws -> UpdateWebAppResponse {
         try await self.client.execute(
             operation: "UpdateWebApp", 
             path: "/updateWebApp", 
@@ -2707,7 +2707,7 @@ public struct Transfer: AWSService {
         identityProviderDetails: UpdateWebAppIdentityProviderDetails? = nil,
         webAppId: String,
         webAppUnits: WebAppUnits? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWebAppResponse {
         let input = UpdateWebAppRequest(
             accessEndpoint: accessEndpoint, 
@@ -2722,7 +2722,7 @@ public struct Transfer: AWSService {
     /// Assigns new customization properties to a web app. You can modify the icon file, logo file, and title.
     @Sendable
     @inlinable
-    public func updateWebAppCustomization(_ input: UpdateWebAppCustomizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWebAppCustomizationResponse {
+    public func updateWebAppCustomization(_ input: UpdateWebAppCustomizationRequest, logger: Logger = .current) async throws -> UpdateWebAppCustomizationResponse {
         try await self.client.execute(
             operation: "UpdateWebAppCustomization", 
             path: "/updateWebAppCustomization", 
@@ -2746,7 +2746,7 @@ public struct Transfer: AWSService {
         logoFile: AWSBase64Data? = nil,
         title: String? = nil,
         webAppId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWebAppCustomizationResponse {
         let input = UpdateWebAppCustomizationRequest(
             faviconFile: faviconFile, 
@@ -2779,7 +2779,7 @@ extension Transfer {
     @inlinable
     public func listAccessesPaginator(
         _ input: ListAccessesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccessesRequest, ListAccessesResponse> {
         return .init(
             input: input,
@@ -2799,7 +2799,7 @@ extension Transfer {
     public func listAccessesPaginator(
         maxResults: Int? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccessesRequest, ListAccessesResponse> {
         let input = ListAccessesRequest(
             maxResults: maxResults, 
@@ -2816,7 +2816,7 @@ extension Transfer {
     @inlinable
     public func listAgreementsPaginator(
         _ input: ListAgreementsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgreementsRequest, ListAgreementsResponse> {
         return .init(
             input: input,
@@ -2836,7 +2836,7 @@ extension Transfer {
     public func listAgreementsPaginator(
         maxResults: Int? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgreementsRequest, ListAgreementsResponse> {
         let input = ListAgreementsRequest(
             maxResults: maxResults, 
@@ -2853,7 +2853,7 @@ extension Transfer {
     @inlinable
     public func listCertificatesPaginator(
         _ input: ListCertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCertificatesRequest, ListCertificatesResponse> {
         return .init(
             input: input,
@@ -2871,7 +2871,7 @@ extension Transfer {
     @inlinable
     public func listCertificatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCertificatesRequest, ListCertificatesResponse> {
         let input = ListCertificatesRequest(
             maxResults: maxResults
@@ -2887,7 +2887,7 @@ extension Transfer {
     @inlinable
     public func listConnectorsPaginator(
         _ input: ListConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         return .init(
             input: input,
@@ -2905,7 +2905,7 @@ extension Transfer {
     @inlinable
     public func listConnectorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectorsRequest, ListConnectorsResponse> {
         let input = ListConnectorsRequest(
             maxResults: maxResults
@@ -2921,7 +2921,7 @@ extension Transfer {
     @inlinable
     public func listExecutionsPaginator(
         _ input: ListExecutionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExecutionsRequest, ListExecutionsResponse> {
         return .init(
             input: input,
@@ -2941,7 +2941,7 @@ extension Transfer {
     public func listExecutionsPaginator(
         maxResults: Int? = nil,
         workflowId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExecutionsRequest, ListExecutionsResponse> {
         let input = ListExecutionsRequest(
             maxResults: maxResults, 
@@ -2958,7 +2958,7 @@ extension Transfer {
     @inlinable
     public func listFileTransferResultsPaginator(
         _ input: ListFileTransferResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFileTransferResultsRequest, ListFileTransferResultsResponse> {
         return .init(
             input: input,
@@ -2980,7 +2980,7 @@ extension Transfer {
         connectorId: String,
         maxResults: Int? = nil,
         transferId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFileTransferResultsRequest, ListFileTransferResultsResponse> {
         let input = ListFileTransferResultsRequest(
             connectorId: connectorId, 
@@ -2998,7 +2998,7 @@ extension Transfer {
     @inlinable
     public func listProfilesPaginator(
         _ input: ListProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProfilesRequest, ListProfilesResponse> {
         return .init(
             input: input,
@@ -3018,7 +3018,7 @@ extension Transfer {
     public func listProfilesPaginator(
         maxResults: Int? = nil,
         profileType: ProfileType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProfilesRequest, ListProfilesResponse> {
         let input = ListProfilesRequest(
             maxResults: maxResults, 
@@ -3035,7 +3035,7 @@ extension Transfer {
     @inlinable
     public func listSecurityPoliciesPaginator(
         _ input: ListSecurityPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSecurityPoliciesRequest, ListSecurityPoliciesResponse> {
         return .init(
             input: input,
@@ -3053,7 +3053,7 @@ extension Transfer {
     @inlinable
     public func listSecurityPoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSecurityPoliciesRequest, ListSecurityPoliciesResponse> {
         let input = ListSecurityPoliciesRequest(
             maxResults: maxResults
@@ -3069,7 +3069,7 @@ extension Transfer {
     @inlinable
     public func listServersPaginator(
         _ input: ListServersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServersRequest, ListServersResponse> {
         return .init(
             input: input,
@@ -3087,7 +3087,7 @@ extension Transfer {
     @inlinable
     public func listServersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServersRequest, ListServersResponse> {
         let input = ListServersRequest(
             maxResults: maxResults
@@ -3103,7 +3103,7 @@ extension Transfer {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         return .init(
             input: input,
@@ -3123,7 +3123,7 @@ extension Transfer {
     public func listTagsForResourcePaginator(
         arn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceRequest, ListTagsForResourceResponse> {
         let input = ListTagsForResourceRequest(
             arn: arn, 
@@ -3140,7 +3140,7 @@ extension Transfer {
     @inlinable
     public func listUsersPaginator(
         _ input: ListUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         return .init(
             input: input,
@@ -3160,7 +3160,7 @@ extension Transfer {
     public func listUsersPaginator(
         maxResults: Int? = nil,
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsersRequest, ListUsersResponse> {
         let input = ListUsersRequest(
             maxResults: maxResults, 
@@ -3177,7 +3177,7 @@ extension Transfer {
     @inlinable
     public func listWebAppsPaginator(
         _ input: ListWebAppsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWebAppsRequest, ListWebAppsResponse> {
         return .init(
             input: input,
@@ -3195,7 +3195,7 @@ extension Transfer {
     @inlinable
     public func listWebAppsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWebAppsRequest, ListWebAppsResponse> {
         let input = ListWebAppsRequest(
             maxResults: maxResults
@@ -3211,7 +3211,7 @@ extension Transfer {
     @inlinable
     public func listWorkflowsPaginator(
         _ input: ListWorkflowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         return .init(
             input: input,
@@ -3229,7 +3229,7 @@ extension Transfer {
     @inlinable
     public func listWorkflowsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         let input = ListWorkflowsRequest(
             maxResults: maxResults
@@ -3389,7 +3389,7 @@ extension Transfer {
     public func waitUntilServerOffline(
         _ input: DescribeServerRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeServerRequest, _>(
             acceptors: [
@@ -3410,7 +3410,7 @@ extension Transfer {
     @inlinable
     public func waitUntilServerOffline(
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeServerRequest(
             serverId: serverId
@@ -3427,7 +3427,7 @@ extension Transfer {
     public func waitUntilServerOnline(
         _ input: DescribeServerRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeServerRequest, _>(
             acceptors: [
@@ -3448,7 +3448,7 @@ extension Transfer {
     @inlinable
     public func waitUntilServerOnline(
         serverId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeServerRequest(
             serverId: serverId

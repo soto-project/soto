@@ -129,7 +129,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Associates the user to an EC2 instance to utilize user-based subscriptions.  Your estimated bill for charges on the number of users and related costs will take 48 hours to appear for billing periods that haven't closed (marked as Pending billing status) in Amazon Web Services Billing. For more information, see Viewing your monthly charges in the Amazon Web Services Billing User Guide.
     @Sendable
     @inlinable
-    public func associateUser(_ input: AssociateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateUserResponse {
+    public func associateUser(_ input: AssociateUserRequest, logger: Logger = .current) async throws -> AssociateUserResponse {
         try await self.client.execute(
             operation: "AssociateUser", 
             path: "/user/AssociateUser", 
@@ -155,7 +155,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         instanceId: String,
         tags: [String: String]? = nil,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateUserResponse {
         let input = AssociateUserRequest(
             domain: domain, 
@@ -170,7 +170,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Creates a network endpoint for the Remote Desktop Services (RDS) license server.
     @Sendable
     @inlinable
-    public func createLicenseServerEndpoint(_ input: CreateLicenseServerEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLicenseServerEndpointResponse {
+    public func createLicenseServerEndpoint(_ input: CreateLicenseServerEndpointRequest, logger: Logger = .current) async throws -> CreateLicenseServerEndpointResponse {
         try await self.client.execute(
             operation: "CreateLicenseServerEndpoint", 
             path: "/license-server/CreateLicenseServerEndpoint", 
@@ -192,7 +192,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         identityProviderArn: String,
         licenseServerSettings: LicenseServerSettings,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLicenseServerEndpointResponse {
         let input = CreateLicenseServerEndpointRequest(
             identityProviderArn: identityProviderArn, 
@@ -205,7 +205,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Deletes a LicenseServerEndpoint resource.
     @Sendable
     @inlinable
-    public func deleteLicenseServerEndpoint(_ input: DeleteLicenseServerEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLicenseServerEndpointResponse {
+    public func deleteLicenseServerEndpoint(_ input: DeleteLicenseServerEndpointRequest, logger: Logger = .current) async throws -> DeleteLicenseServerEndpointResponse {
         try await self.client.execute(
             operation: "DeleteLicenseServerEndpoint", 
             path: "/license-server/DeleteLicenseServerEndpoint", 
@@ -225,7 +225,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     public func deleteLicenseServerEndpoint(
         licenseServerEndpointArn: String,
         serverType: ServerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteLicenseServerEndpointResponse {
         let input = DeleteLicenseServerEndpointRequest(
             licenseServerEndpointArn: licenseServerEndpointArn, 
@@ -237,7 +237,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Deregisters the Active Directory identity provider from License Manager user-based subscriptions.
     @Sendable
     @inlinable
-    public func deregisterIdentityProvider(_ input: DeregisterIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterIdentityProviderResponse {
+    public func deregisterIdentityProvider(_ input: DeregisterIdentityProviderRequest, logger: Logger = .current) async throws -> DeregisterIdentityProviderResponse {
         try await self.client.execute(
             operation: "DeregisterIdentityProvider", 
             path: "/identity-provider/DeregisterIdentityProvider", 
@@ -259,7 +259,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         identityProvider: IdentityProvider? = nil,
         identityProviderArn: String? = nil,
         product: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterIdentityProviderResponse {
         let input = DeregisterIdentityProviderRequest(
             identityProvider: identityProvider, 
@@ -272,7 +272,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Disassociates the user from an EC2 instance providing user-based subscriptions.
     @Sendable
     @inlinable
-    public func disassociateUser(_ input: DisassociateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateUserResponse {
+    public func disassociateUser(_ input: DisassociateUserRequest, logger: Logger = .current) async throws -> DisassociateUserResponse {
         try await self.client.execute(
             operation: "DisassociateUser", 
             path: "/user/DisassociateUser", 
@@ -298,7 +298,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         instanceId: String? = nil,
         instanceUserArn: String? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateUserResponse {
         let input = DisassociateUserRequest(
             domain: domain, 
@@ -313,7 +313,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Lists the Active Directory identity providers for user-based subscriptions.
     @Sendable
     @inlinable
-    public func listIdentityProviders(_ input: ListIdentityProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIdentityProvidersResponse {
+    public func listIdentityProviders(_ input: ListIdentityProvidersRequest, logger: Logger = .current) async throws -> ListIdentityProvidersResponse {
         try await self.client.execute(
             operation: "ListIdentityProviders", 
             path: "/identity-provider/ListIdentityProviders", 
@@ -335,7 +335,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIdentityProvidersResponse {
         let input = ListIdentityProvidersRequest(
             filters: filters, 
@@ -348,7 +348,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Lists the EC2 instances providing user-based subscriptions.
     @Sendable
     @inlinable
-    public func listInstances(_ input: ListInstancesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInstancesResponse {
+    public func listInstances(_ input: ListInstancesRequest, logger: Logger = .current) async throws -> ListInstancesResponse {
         try await self.client.execute(
             operation: "ListInstances", 
             path: "/instance/ListInstances", 
@@ -370,7 +370,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInstancesResponse {
         let input = ListInstancesRequest(
             filters: filters, 
@@ -383,7 +383,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// List the Remote Desktop Services (RDS) License Server endpoints
     @Sendable
     @inlinable
-    public func listLicenseServerEndpoints(_ input: ListLicenseServerEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLicenseServerEndpointsResponse {
+    public func listLicenseServerEndpoints(_ input: ListLicenseServerEndpointsRequest, logger: Logger = .current) async throws -> ListLicenseServerEndpointsResponse {
         try await self.client.execute(
             operation: "ListLicenseServerEndpoints", 
             path: "/license-server/ListLicenseServerEndpoints", 
@@ -405,7 +405,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLicenseServerEndpointsResponse {
         let input = ListLicenseServerEndpointsRequest(
             filters: filters, 
@@ -418,7 +418,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Lists the user-based subscription products available from an identity provider.
     @Sendable
     @inlinable
-    public func listProductSubscriptions(_ input: ListProductSubscriptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProductSubscriptionsResponse {
+    public func listProductSubscriptions(_ input: ListProductSubscriptionsRequest, logger: Logger = .current) async throws -> ListProductSubscriptionsResponse {
         try await self.client.execute(
             operation: "ListProductSubscriptions", 
             path: "/user/ListProductSubscriptions", 
@@ -444,7 +444,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         product: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListProductSubscriptionsResponse {
         let input = ListProductSubscriptionsRequest(
             filters: filters, 
@@ -459,7 +459,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Returns the list of tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -477,7 +477,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -488,7 +488,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Lists user associations for an identity provider.
     @Sendable
     @inlinable
-    public func listUserAssociations(_ input: ListUserAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserAssociationsResponse {
+    public func listUserAssociations(_ input: ListUserAssociationsRequest, logger: Logger = .current) async throws -> ListUserAssociationsResponse {
         try await self.client.execute(
             operation: "ListUserAssociations", 
             path: "/user/ListUserAssociations", 
@@ -514,7 +514,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         instanceId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserAssociationsResponse {
         let input = ListUserAssociationsRequest(
             filters: filters, 
@@ -529,7 +529,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Registers an identity provider for user-based subscriptions.
     @Sendable
     @inlinable
-    public func registerIdentityProvider(_ input: RegisterIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterIdentityProviderResponse {
+    public func registerIdentityProvider(_ input: RegisterIdentityProviderRequest, logger: Logger = .current) async throws -> RegisterIdentityProviderResponse {
         try await self.client.execute(
             operation: "RegisterIdentityProvider", 
             path: "/identity-provider/RegisterIdentityProvider", 
@@ -553,7 +553,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         product: String,
         settings: Settings? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterIdentityProviderResponse {
         let input = RegisterIdentityProviderRequest(
             identityProvider: identityProvider, 
@@ -567,7 +567,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Starts a product subscription for a user with the specified identity provider.  Your estimated bill for charges on the number of users and related costs will take 48 hours to appear for billing periods that haven't closed (marked as Pending billing status) in Amazon Web Services Billing. For more information, see Viewing your monthly charges in the Amazon Web Services Billing User Guide.
     @Sendable
     @inlinable
-    public func startProductSubscription(_ input: StartProductSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartProductSubscriptionResponse {
+    public func startProductSubscription(_ input: StartProductSubscriptionRequest, logger: Logger = .current) async throws -> StartProductSubscriptionResponse {
         try await self.client.execute(
             operation: "StartProductSubscription", 
             path: "/user/StartProductSubscription", 
@@ -593,7 +593,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         product: String,
         tags: [String: String]? = nil,
         username: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartProductSubscriptionResponse {
         let input = StartProductSubscriptionRequest(
             domain: domain, 
@@ -608,7 +608,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Stops a product subscription for a user with the specified identity provider.
     @Sendable
     @inlinable
-    public func stopProductSubscription(_ input: StopProductSubscriptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopProductSubscriptionResponse {
+    public func stopProductSubscription(_ input: StopProductSubscriptionRequest, logger: Logger = .current) async throws -> StopProductSubscriptionResponse {
         try await self.client.execute(
             operation: "StopProductSubscription", 
             path: "/user/StopProductSubscription", 
@@ -634,7 +634,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         product: String? = nil,
         productUserArn: String? = nil,
         username: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopProductSubscriptionResponse {
         let input = StopProductSubscriptionRequest(
             domain: domain, 
@@ -649,7 +649,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Adds tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -669,7 +669,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -681,7 +681,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -701,7 +701,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -713,7 +713,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
     /// Updates additional product configuration settings for the registered identity provider.
     @Sendable
     @inlinable
-    public func updateIdentityProviderSettings(_ input: UpdateIdentityProviderSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIdentityProviderSettingsResponse {
+    public func updateIdentityProviderSettings(_ input: UpdateIdentityProviderSettingsRequest, logger: Logger = .current) async throws -> UpdateIdentityProviderSettingsResponse {
         try await self.client.execute(
             operation: "UpdateIdentityProviderSettings", 
             path: "/identity-provider/UpdateIdentityProviderSettings", 
@@ -737,7 +737,7 @@ public struct LicenseManagerUserSubscriptions: AWSService {
         identityProviderArn: String? = nil,
         product: String? = nil,
         updateSettings: UpdateSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIdentityProviderSettingsResponse {
         let input = UpdateIdentityProviderSettingsRequest(
             identityProvider: identityProvider, 
@@ -770,7 +770,7 @@ extension LicenseManagerUserSubscriptions {
     @inlinable
     public func listIdentityProvidersPaginator(
         _ input: ListIdentityProvidersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIdentityProvidersRequest, ListIdentityProvidersResponse> {
         return .init(
             input: input,
@@ -790,7 +790,7 @@ extension LicenseManagerUserSubscriptions {
     public func listIdentityProvidersPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIdentityProvidersRequest, ListIdentityProvidersResponse> {
         let input = ListIdentityProvidersRequest(
             filters: filters, 
@@ -807,7 +807,7 @@ extension LicenseManagerUserSubscriptions {
     @inlinable
     public func listInstancesPaginator(
         _ input: ListInstancesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         return .init(
             input: input,
@@ -827,7 +827,7 @@ extension LicenseManagerUserSubscriptions {
     public func listInstancesPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInstancesRequest, ListInstancesResponse> {
         let input = ListInstancesRequest(
             filters: filters, 
@@ -844,7 +844,7 @@ extension LicenseManagerUserSubscriptions {
     @inlinable
     public func listLicenseServerEndpointsPaginator(
         _ input: ListLicenseServerEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLicenseServerEndpointsRequest, ListLicenseServerEndpointsResponse> {
         return .init(
             input: input,
@@ -864,7 +864,7 @@ extension LicenseManagerUserSubscriptions {
     public func listLicenseServerEndpointsPaginator(
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLicenseServerEndpointsRequest, ListLicenseServerEndpointsResponse> {
         let input = ListLicenseServerEndpointsRequest(
             filters: filters, 
@@ -881,7 +881,7 @@ extension LicenseManagerUserSubscriptions {
     @inlinable
     public func listProductSubscriptionsPaginator(
         _ input: ListProductSubscriptionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListProductSubscriptionsRequest, ListProductSubscriptionsResponse> {
         return .init(
             input: input,
@@ -905,7 +905,7 @@ extension LicenseManagerUserSubscriptions {
         identityProvider: IdentityProvider,
         maxResults: Int? = nil,
         product: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProductSubscriptionsRequest, ListProductSubscriptionsResponse> {
         let input = ListProductSubscriptionsRequest(
             filters: filters, 
@@ -924,7 +924,7 @@ extension LicenseManagerUserSubscriptions {
     @inlinable
     public func listUserAssociationsPaginator(
         _ input: ListUserAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserAssociationsRequest, ListUserAssociationsResponse> {
         return .init(
             input: input,
@@ -948,7 +948,7 @@ extension LicenseManagerUserSubscriptions {
         identityProvider: IdentityProvider,
         instanceId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserAssociationsRequest, ListUserAssociationsResponse> {
         let input = ListUserAssociationsRequest(
             filters: filters, 

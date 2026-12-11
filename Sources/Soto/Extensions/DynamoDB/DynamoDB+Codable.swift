@@ -28,7 +28,7 @@ extension DynamoDB {
     public func putItem(
         _ input: PutItemCodableInput<some Encodable>,
         encoder: DynamoDBEncoder = DynamoDBEncoder(),
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws -> PutItemOutput {
         do {
             let item = try encoder.encode(input.item)
@@ -53,7 +53,7 @@ extension DynamoDB {
         _ input: GetItemInput,
         type: T.Type,
         decoder: DynamoDBDecoder = DynamoDBDecoder(),
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws -> GetItemCodableOutput<T> {
         let response = try await self.getItem(input, logger: logger)
         let item = try response.item.map { try decoder.decode(T.self, from: $0) }
@@ -69,7 +69,7 @@ extension DynamoDB {
     public func updateItem(
         _ input: UpdateItemCodableInput<some Encodable & Sendable, some Encodable & Sendable>,
         encoder: DynamoDBEncoder = DynamoDBEncoder(),
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws -> UpdateItemOutput {
         try await self.updateItem(input.createUpdateItemInput(encoder: encoder), logger: logger)
     }
@@ -87,7 +87,7 @@ extension DynamoDB {
         _ input: QueryInput,
         type: T.Type,
         decoder: DynamoDBDecoder = DynamoDBDecoder(),
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws -> QueryCodableOutput<T> {
         let response = try await self.query(input, logger: logger)
         let items = try response.items.map { try $0.map { try decoder.decode(T.self, from: $0) } }
@@ -113,7 +113,7 @@ extension DynamoDB {
         _ input: ScanInput,
         type: T.Type,
         decoder: DynamoDBDecoder = DynamoDBDecoder(),
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws -> ScanCodableOutput<T> {
         let response = try await self.scan(input, logger: logger)
         let items = try response.items.map { try $0.map { try decoder.decode(T.self, from: $0) } }
@@ -141,7 +141,7 @@ extension DynamoDB {
         _ input: QueryInput,
         type: T.Type,
         decoder: DynamoDBDecoder = DynamoDBDecoder(),
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<QueryInput, QueryCodableOutput<T>> {
         .init(
             input: input,
@@ -165,7 +165,7 @@ extension DynamoDB {
         _ input: ScanInput,
         type: T.Type,
         decoder: DynamoDBDecoder = DynamoDBDecoder(),
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ScanInput, ScanCodableOutput<T>> {
         .init(
             input: input,

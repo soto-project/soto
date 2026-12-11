@@ -122,7 +122,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func acceptEnvironmentAccountConnection(_ input: AcceptEnvironmentAccountConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptEnvironmentAccountConnectionOutput {
+    public func acceptEnvironmentAccountConnection(_ input: AcceptEnvironmentAccountConnectionInput, logger: Logger = .current) async throws -> AcceptEnvironmentAccountConnectionOutput {
         try await self.client.execute(
             operation: "AcceptEnvironmentAccountConnection", 
             path: "/", 
@@ -141,7 +141,7 @@ public struct Proton: AWSService {
     @inlinable
     public func acceptEnvironmentAccountConnection(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptEnvironmentAccountConnectionOutput {
         let input = AcceptEnvironmentAccountConnectionInput(
             id: id
@@ -153,7 +153,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func cancelComponentDeployment(_ input: CancelComponentDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelComponentDeploymentOutput {
+    public func cancelComponentDeployment(_ input: CancelComponentDeploymentInput, logger: Logger = .current) async throws -> CancelComponentDeploymentOutput {
         try await self.client.execute(
             operation: "CancelComponentDeployment", 
             path: "/", 
@@ -172,7 +172,7 @@ public struct Proton: AWSService {
     @inlinable
     public func cancelComponentDeployment(
         componentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelComponentDeploymentOutput {
         let input = CancelComponentDeploymentInput(
             componentName: componentName
@@ -184,7 +184,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func cancelEnvironmentDeployment(_ input: CancelEnvironmentDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelEnvironmentDeploymentOutput {
+    public func cancelEnvironmentDeployment(_ input: CancelEnvironmentDeploymentInput, logger: Logger = .current) async throws -> CancelEnvironmentDeploymentOutput {
         try await self.client.execute(
             operation: "CancelEnvironmentDeployment", 
             path: "/", 
@@ -203,7 +203,7 @@ public struct Proton: AWSService {
     @inlinable
     public func cancelEnvironmentDeployment(
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelEnvironmentDeploymentOutput {
         let input = CancelEnvironmentDeploymentInput(
             environmentName: environmentName
@@ -215,7 +215,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func cancelServiceInstanceDeployment(_ input: CancelServiceInstanceDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelServiceInstanceDeploymentOutput {
+    public func cancelServiceInstanceDeployment(_ input: CancelServiceInstanceDeploymentInput, logger: Logger = .current) async throws -> CancelServiceInstanceDeploymentOutput {
         try await self.client.execute(
             operation: "CancelServiceInstanceDeployment", 
             path: "/", 
@@ -236,7 +236,7 @@ public struct Proton: AWSService {
     public func cancelServiceInstanceDeployment(
         serviceInstanceName: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelServiceInstanceDeploymentOutput {
         let input = CancelServiceInstanceDeploymentInput(
             serviceInstanceName: serviceInstanceName, 
@@ -249,7 +249,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func cancelServicePipelineDeployment(_ input: CancelServicePipelineDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelServicePipelineDeploymentOutput {
+    public func cancelServicePipelineDeployment(_ input: CancelServicePipelineDeploymentInput, logger: Logger = .current) async throws -> CancelServicePipelineDeploymentOutput {
         try await self.client.execute(
             operation: "CancelServicePipelineDeployment", 
             path: "/", 
@@ -268,7 +268,7 @@ public struct Proton: AWSService {
     @inlinable
     public func cancelServicePipelineDeployment(
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelServicePipelineDeploymentOutput {
         let input = CancelServicePipelineDeploymentInput(
             serviceName: serviceName
@@ -280,7 +280,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createComponent(_ input: CreateComponentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateComponentOutput {
+    public func createComponent(_ input: CreateComponentInput, logger: Logger = .current) async throws -> CreateComponentOutput {
         try await self.client.execute(
             operation: "CreateComponent", 
             path: "/", 
@@ -317,7 +317,7 @@ public struct Proton: AWSService {
         serviceSpec: String? = nil,
         tags: [Tag]? = nil,
         templateFile: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateComponentOutput {
         let input = CreateComponentInput(
             clientToken: clientToken, 
@@ -338,7 +338,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentOutput {
+    public func createEnvironment(_ input: CreateEnvironmentInput, logger: Logger = .current) async throws -> CreateEnvironmentOutput {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/", 
@@ -379,7 +379,7 @@ public struct Proton: AWSService {
         templateMajorVersion: String,
         templateMinorVersion: String? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentOutput {
         let input = CreateEnvironmentInput(
             codebuildRoleArn: codebuildRoleArn, 
@@ -402,7 +402,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createEnvironmentAccountConnection(_ input: CreateEnvironmentAccountConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentAccountConnectionOutput {
+    public func createEnvironmentAccountConnection(_ input: CreateEnvironmentAccountConnectionInput, logger: Logger = .current) async throws -> CreateEnvironmentAccountConnectionOutput {
         try await self.client.execute(
             operation: "CreateEnvironmentAccountConnection", 
             path: "/", 
@@ -433,7 +433,7 @@ public struct Proton: AWSService {
         managementAccountId: String,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentAccountConnectionOutput {
         let input = CreateEnvironmentAccountConnectionInput(
             clientToken: clientToken, 
@@ -451,7 +451,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createEnvironmentTemplate(_ input: CreateEnvironmentTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentTemplateOutput {
+    public func createEnvironmentTemplate(_ input: CreateEnvironmentTemplateInput, logger: Logger = .current) async throws -> CreateEnvironmentTemplateOutput {
         try await self.client.execute(
             operation: "CreateEnvironmentTemplate", 
             path: "/", 
@@ -480,7 +480,7 @@ public struct Proton: AWSService {
         name: String,
         provisioning: Provisioning? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentTemplateOutput {
         let input = CreateEnvironmentTemplateInput(
             description: description, 
@@ -497,7 +497,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createEnvironmentTemplateVersion(_ input: CreateEnvironmentTemplateVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEnvironmentTemplateVersionOutput {
+    public func createEnvironmentTemplateVersion(_ input: CreateEnvironmentTemplateVersionInput, logger: Logger = .current) async throws -> CreateEnvironmentTemplateVersionOutput {
         try await self.client.execute(
             operation: "CreateEnvironmentTemplateVersion", 
             path: "/", 
@@ -526,7 +526,7 @@ public struct Proton: AWSService {
         source: TemplateVersionSourceInput,
         tags: [Tag]? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEnvironmentTemplateVersionOutput {
         let input = CreateEnvironmentTemplateVersionInput(
             clientToken: clientToken, 
@@ -543,7 +543,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createRepository(_ input: CreateRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRepositoryOutput {
+    public func createRepository(_ input: CreateRepositoryInput, logger: Logger = .current) async throws -> CreateRepositoryOutput {
         try await self.client.execute(
             operation: "CreateRepository", 
             path: "/", 
@@ -570,7 +570,7 @@ public struct Proton: AWSService {
         name: String,
         provider: RepositoryProvider,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRepositoryOutput {
         let input = CreateRepositoryInput(
             connectionArn: connectionArn, 
@@ -586,7 +586,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createService(_ input: CreateServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceOutput {
+    public func createService(_ input: CreateServiceInput, logger: Logger = .current) async throws -> CreateServiceOutput {
         try await self.client.execute(
             operation: "CreateService", 
             path: "/", 
@@ -623,7 +623,7 @@ public struct Proton: AWSService {
         templateMajorVersion: String,
         templateMinorVersion: String? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceOutput {
         let input = CreateServiceInput(
             branchName: branchName, 
@@ -644,7 +644,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createServiceInstance(_ input: CreateServiceInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceInstanceOutput {
+    public func createServiceInstance(_ input: CreateServiceInstanceInput, logger: Logger = .current) async throws -> CreateServiceInstanceOutput {
         try await self.client.execute(
             operation: "CreateServiceInstance", 
             path: "/", 
@@ -675,7 +675,7 @@ public struct Proton: AWSService {
         tags: [Tag]? = nil,
         templateMajorVersion: String? = nil,
         templateMinorVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceInstanceOutput {
         let input = CreateServiceInstanceInput(
             clientToken: clientToken, 
@@ -693,7 +693,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createServiceSyncConfig(_ input: CreateServiceSyncConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceSyncConfigOutput {
+    public func createServiceSyncConfig(_ input: CreateServiceSyncConfigInput, logger: Logger = .current) async throws -> CreateServiceSyncConfigOutput {
         try await self.client.execute(
             operation: "CreateServiceSyncConfig", 
             path: "/", 
@@ -720,7 +720,7 @@ public struct Proton: AWSService {
         repositoryName: String,
         repositoryProvider: RepositoryProvider,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceSyncConfigOutput {
         let input = CreateServiceSyncConfigInput(
             branch: branch, 
@@ -736,7 +736,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createServiceTemplate(_ input: CreateServiceTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceTemplateOutput {
+    public func createServiceTemplate(_ input: CreateServiceTemplateInput, logger: Logger = .current) async throws -> CreateServiceTemplateOutput {
         try await self.client.execute(
             operation: "CreateServiceTemplate", 
             path: "/", 
@@ -765,7 +765,7 @@ public struct Proton: AWSService {
         name: String,
         pipelineProvisioning: Provisioning? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceTemplateOutput {
         let input = CreateServiceTemplateInput(
             description: description, 
@@ -782,7 +782,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createServiceTemplateVersion(_ input: CreateServiceTemplateVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceTemplateVersionOutput {
+    public func createServiceTemplateVersion(_ input: CreateServiceTemplateVersionInput, logger: Logger = .current) async throws -> CreateServiceTemplateVersionOutput {
         try await self.client.execute(
             operation: "CreateServiceTemplateVersion", 
             path: "/", 
@@ -815,7 +815,7 @@ public struct Proton: AWSService {
         supportedComponentSources: [ServiceTemplateSupportedComponentSourceType]? = nil,
         tags: [Tag]? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceTemplateVersionOutput {
         let input = CreateServiceTemplateVersionInput(
             clientToken: clientToken, 
@@ -834,7 +834,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func createTemplateSyncConfig(_ input: CreateTemplateSyncConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateSyncConfigOutput {
+    public func createTemplateSyncConfig(_ input: CreateTemplateSyncConfigInput, logger: Logger = .current) async throws -> CreateTemplateSyncConfigOutput {
         try await self.client.execute(
             operation: "CreateTemplateSyncConfig", 
             path: "/", 
@@ -863,7 +863,7 @@ public struct Proton: AWSService {
         subdirectory: String? = nil,
         templateName: String,
         templateType: TemplateType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateSyncConfigOutput {
         let input = CreateTemplateSyncConfigInput(
             branch: branch, 
@@ -880,7 +880,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteComponent(_ input: DeleteComponentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteComponentOutput {
+    public func deleteComponent(_ input: DeleteComponentInput, logger: Logger = .current) async throws -> DeleteComponentOutput {
         try await self.client.execute(
             operation: "DeleteComponent", 
             path: "/", 
@@ -899,7 +899,7 @@ public struct Proton: AWSService {
     @inlinable
     public func deleteComponent(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteComponentOutput {
         let input = DeleteComponentInput(
             name: name
@@ -911,7 +911,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteDeployment(_ input: DeleteDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDeploymentOutput {
+    public func deleteDeployment(_ input: DeleteDeploymentInput, logger: Logger = .current) async throws -> DeleteDeploymentOutput {
         try await self.client.execute(
             operation: "DeleteDeployment", 
             path: "/", 
@@ -930,7 +930,7 @@ public struct Proton: AWSService {
     @inlinable
     public func deleteDeployment(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDeploymentOutput {
         let input = DeleteDeploymentInput(
             id: id
@@ -942,7 +942,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteEnvironment(_ input: DeleteEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentOutput {
+    public func deleteEnvironment(_ input: DeleteEnvironmentInput, logger: Logger = .current) async throws -> DeleteEnvironmentOutput {
         try await self.client.execute(
             operation: "DeleteEnvironment", 
             path: "/", 
@@ -961,7 +961,7 @@ public struct Proton: AWSService {
     @inlinable
     public func deleteEnvironment(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentOutput {
         let input = DeleteEnvironmentInput(
             name: name
@@ -973,7 +973,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteEnvironmentAccountConnection(_ input: DeleteEnvironmentAccountConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentAccountConnectionOutput {
+    public func deleteEnvironmentAccountConnection(_ input: DeleteEnvironmentAccountConnectionInput, logger: Logger = .current) async throws -> DeleteEnvironmentAccountConnectionOutput {
         try await self.client.execute(
             operation: "DeleteEnvironmentAccountConnection", 
             path: "/", 
@@ -992,7 +992,7 @@ public struct Proton: AWSService {
     @inlinable
     public func deleteEnvironmentAccountConnection(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentAccountConnectionOutput {
         let input = DeleteEnvironmentAccountConnectionInput(
             id: id
@@ -1004,7 +1004,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteEnvironmentTemplate(_ input: DeleteEnvironmentTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentTemplateOutput {
+    public func deleteEnvironmentTemplate(_ input: DeleteEnvironmentTemplateInput, logger: Logger = .current) async throws -> DeleteEnvironmentTemplateOutput {
         try await self.client.execute(
             operation: "DeleteEnvironmentTemplate", 
             path: "/", 
@@ -1023,7 +1023,7 @@ public struct Proton: AWSService {
     @inlinable
     public func deleteEnvironmentTemplate(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentTemplateOutput {
         let input = DeleteEnvironmentTemplateInput(
             name: name
@@ -1035,7 +1035,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteEnvironmentTemplateVersion(_ input: DeleteEnvironmentTemplateVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEnvironmentTemplateVersionOutput {
+    public func deleteEnvironmentTemplateVersion(_ input: DeleteEnvironmentTemplateVersionInput, logger: Logger = .current) async throws -> DeleteEnvironmentTemplateVersionOutput {
         try await self.client.execute(
             operation: "DeleteEnvironmentTemplateVersion", 
             path: "/", 
@@ -1058,7 +1058,7 @@ public struct Proton: AWSService {
         majorVersion: String,
         minorVersion: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEnvironmentTemplateVersionOutput {
         let input = DeleteEnvironmentTemplateVersionInput(
             majorVersion: majorVersion, 
@@ -1072,7 +1072,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteRepository(_ input: DeleteRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRepositoryOutput {
+    public func deleteRepository(_ input: DeleteRepositoryInput, logger: Logger = .current) async throws -> DeleteRepositoryOutput {
         try await self.client.execute(
             operation: "DeleteRepository", 
             path: "/", 
@@ -1093,7 +1093,7 @@ public struct Proton: AWSService {
     public func deleteRepository(
         name: String,
         provider: RepositoryProvider,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRepositoryOutput {
         let input = DeleteRepositoryInput(
             name: name, 
@@ -1106,7 +1106,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteService(_ input: DeleteServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceOutput {
+    public func deleteService(_ input: DeleteServiceInput, logger: Logger = .current) async throws -> DeleteServiceOutput {
         try await self.client.execute(
             operation: "DeleteService", 
             path: "/", 
@@ -1125,7 +1125,7 @@ public struct Proton: AWSService {
     @inlinable
     public func deleteService(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceOutput {
         let input = DeleteServiceInput(
             name: name
@@ -1137,7 +1137,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteServiceSyncConfig(_ input: DeleteServiceSyncConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceSyncConfigOutput {
+    public func deleteServiceSyncConfig(_ input: DeleteServiceSyncConfigInput, logger: Logger = .current) async throws -> DeleteServiceSyncConfigOutput {
         try await self.client.execute(
             operation: "DeleteServiceSyncConfig", 
             path: "/", 
@@ -1156,7 +1156,7 @@ public struct Proton: AWSService {
     @inlinable
     public func deleteServiceSyncConfig(
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceSyncConfigOutput {
         let input = DeleteServiceSyncConfigInput(
             serviceName: serviceName
@@ -1168,7 +1168,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteServiceTemplate(_ input: DeleteServiceTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceTemplateOutput {
+    public func deleteServiceTemplate(_ input: DeleteServiceTemplateInput, logger: Logger = .current) async throws -> DeleteServiceTemplateOutput {
         try await self.client.execute(
             operation: "DeleteServiceTemplate", 
             path: "/", 
@@ -1187,7 +1187,7 @@ public struct Proton: AWSService {
     @inlinable
     public func deleteServiceTemplate(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceTemplateOutput {
         let input = DeleteServiceTemplateInput(
             name: name
@@ -1199,7 +1199,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteServiceTemplateVersion(_ input: DeleteServiceTemplateVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceTemplateVersionOutput {
+    public func deleteServiceTemplateVersion(_ input: DeleteServiceTemplateVersionInput, logger: Logger = .current) async throws -> DeleteServiceTemplateVersionOutput {
         try await self.client.execute(
             operation: "DeleteServiceTemplateVersion", 
             path: "/", 
@@ -1222,7 +1222,7 @@ public struct Proton: AWSService {
         majorVersion: String,
         minorVersion: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceTemplateVersionOutput {
         let input = DeleteServiceTemplateVersionInput(
             majorVersion: majorVersion, 
@@ -1236,7 +1236,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func deleteTemplateSyncConfig(_ input: DeleteTemplateSyncConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTemplateSyncConfigOutput {
+    public func deleteTemplateSyncConfig(_ input: DeleteTemplateSyncConfigInput, logger: Logger = .current) async throws -> DeleteTemplateSyncConfigOutput {
         try await self.client.execute(
             operation: "DeleteTemplateSyncConfig", 
             path: "/", 
@@ -1257,7 +1257,7 @@ public struct Proton: AWSService {
     public func deleteTemplateSyncConfig(
         templateName: String,
         templateType: TemplateType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTemplateSyncConfigOutput {
         let input = DeleteTemplateSyncConfigInput(
             templateName: templateName, 
@@ -1270,7 +1270,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getAccountSettings(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountSettingsOutput {
+    public func getAccountSettings(logger: Logger = .current) async throws -> GetAccountSettingsOutput {
         try await self.client.execute(
             operation: "GetAccountSettings", 
             path: "/", 
@@ -1284,7 +1284,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getComponent(_ input: GetComponentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetComponentOutput {
+    public func getComponent(_ input: GetComponentInput, logger: Logger = .current) async throws -> GetComponentOutput {
         try await self.client.execute(
             operation: "GetComponent", 
             path: "/", 
@@ -1303,7 +1303,7 @@ public struct Proton: AWSService {
     @inlinable
     public func getComponent(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetComponentOutput {
         let input = GetComponentInput(
             name: name
@@ -1315,7 +1315,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getDeployment(_ input: GetDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentOutput {
+    public func getDeployment(_ input: GetDeploymentInput, logger: Logger = .current) async throws -> GetDeploymentOutput {
         try await self.client.execute(
             operation: "GetDeployment", 
             path: "/", 
@@ -1342,7 +1342,7 @@ public struct Proton: AWSService {
         id: String,
         serviceInstanceName: String? = nil,
         serviceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentOutput {
         let input = GetDeploymentInput(
             componentName: componentName, 
@@ -1358,7 +1358,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getEnvironment(_ input: GetEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentOutput {
+    public func getEnvironment(_ input: GetEnvironmentInput, logger: Logger = .current) async throws -> GetEnvironmentOutput {
         try await self.client.execute(
             operation: "GetEnvironment", 
             path: "/", 
@@ -1377,7 +1377,7 @@ public struct Proton: AWSService {
     @inlinable
     public func getEnvironment(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentOutput {
         let input = GetEnvironmentInput(
             name: name
@@ -1389,7 +1389,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getEnvironmentAccountConnection(_ input: GetEnvironmentAccountConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentAccountConnectionOutput {
+    public func getEnvironmentAccountConnection(_ input: GetEnvironmentAccountConnectionInput, logger: Logger = .current) async throws -> GetEnvironmentAccountConnectionOutput {
         try await self.client.execute(
             operation: "GetEnvironmentAccountConnection", 
             path: "/", 
@@ -1408,7 +1408,7 @@ public struct Proton: AWSService {
     @inlinable
     public func getEnvironmentAccountConnection(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentAccountConnectionOutput {
         let input = GetEnvironmentAccountConnectionInput(
             id: id
@@ -1420,7 +1420,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getEnvironmentTemplate(_ input: GetEnvironmentTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentTemplateOutput {
+    public func getEnvironmentTemplate(_ input: GetEnvironmentTemplateInput, logger: Logger = .current) async throws -> GetEnvironmentTemplateOutput {
         try await self.client.execute(
             operation: "GetEnvironmentTemplate", 
             path: "/", 
@@ -1439,7 +1439,7 @@ public struct Proton: AWSService {
     @inlinable
     public func getEnvironmentTemplate(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentTemplateOutput {
         let input = GetEnvironmentTemplateInput(
             name: name
@@ -1451,7 +1451,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getEnvironmentTemplateVersion(_ input: GetEnvironmentTemplateVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEnvironmentTemplateVersionOutput {
+    public func getEnvironmentTemplateVersion(_ input: GetEnvironmentTemplateVersionInput, logger: Logger = .current) async throws -> GetEnvironmentTemplateVersionOutput {
         try await self.client.execute(
             operation: "GetEnvironmentTemplateVersion", 
             path: "/", 
@@ -1474,7 +1474,7 @@ public struct Proton: AWSService {
         majorVersion: String,
         minorVersion: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEnvironmentTemplateVersionOutput {
         let input = GetEnvironmentTemplateVersionInput(
             majorVersion: majorVersion, 
@@ -1488,7 +1488,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getRepository(_ input: GetRepositoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRepositoryOutput {
+    public func getRepository(_ input: GetRepositoryInput, logger: Logger = .current) async throws -> GetRepositoryOutput {
         try await self.client.execute(
             operation: "GetRepository", 
             path: "/", 
@@ -1509,7 +1509,7 @@ public struct Proton: AWSService {
     public func getRepository(
         name: String,
         provider: RepositoryProvider,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRepositoryOutput {
         let input = GetRepositoryInput(
             name: name, 
@@ -1522,7 +1522,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getRepositorySyncStatus(_ input: GetRepositorySyncStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRepositorySyncStatusOutput {
+    public func getRepositorySyncStatus(_ input: GetRepositorySyncStatusInput, logger: Logger = .current) async throws -> GetRepositorySyncStatusOutput {
         try await self.client.execute(
             operation: "GetRepositorySyncStatus", 
             path: "/", 
@@ -1547,7 +1547,7 @@ public struct Proton: AWSService {
         repositoryName: String,
         repositoryProvider: RepositoryProvider,
         syncType: SyncType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRepositorySyncStatusOutput {
         let input = GetRepositorySyncStatusInput(
             branch: branch, 
@@ -1562,7 +1562,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getResourcesSummary(logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcesSummaryOutput {
+    public func getResourcesSummary(logger: Logger = .current) async throws -> GetResourcesSummaryOutput {
         try await self.client.execute(
             operation: "GetResourcesSummary", 
             path: "/", 
@@ -1576,7 +1576,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getService(_ input: GetServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceOutput {
+    public func getService(_ input: GetServiceInput, logger: Logger = .current) async throws -> GetServiceOutput {
         try await self.client.execute(
             operation: "GetService", 
             path: "/", 
@@ -1595,7 +1595,7 @@ public struct Proton: AWSService {
     @inlinable
     public func getService(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceOutput {
         let input = GetServiceInput(
             name: name
@@ -1607,7 +1607,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getServiceInstance(_ input: GetServiceInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceInstanceOutput {
+    public func getServiceInstance(_ input: GetServiceInstanceInput, logger: Logger = .current) async throws -> GetServiceInstanceOutput {
         try await self.client.execute(
             operation: "GetServiceInstance", 
             path: "/", 
@@ -1628,7 +1628,7 @@ public struct Proton: AWSService {
     public func getServiceInstance(
         name: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceInstanceOutput {
         let input = GetServiceInstanceInput(
             name: name, 
@@ -1641,7 +1641,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getServiceInstanceSyncStatus(_ input: GetServiceInstanceSyncStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceInstanceSyncStatusOutput {
+    public func getServiceInstanceSyncStatus(_ input: GetServiceInstanceSyncStatusInput, logger: Logger = .current) async throws -> GetServiceInstanceSyncStatusOutput {
         try await self.client.execute(
             operation: "GetServiceInstanceSyncStatus", 
             path: "/", 
@@ -1662,7 +1662,7 @@ public struct Proton: AWSService {
     public func getServiceInstanceSyncStatus(
         serviceInstanceName: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceInstanceSyncStatusOutput {
         let input = GetServiceInstanceSyncStatusInput(
             serviceInstanceName: serviceInstanceName, 
@@ -1675,7 +1675,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getServiceSyncBlockerSummary(_ input: GetServiceSyncBlockerSummaryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceSyncBlockerSummaryOutput {
+    public func getServiceSyncBlockerSummary(_ input: GetServiceSyncBlockerSummaryInput, logger: Logger = .current) async throws -> GetServiceSyncBlockerSummaryOutput {
         try await self.client.execute(
             operation: "GetServiceSyncBlockerSummary", 
             path: "/", 
@@ -1696,7 +1696,7 @@ public struct Proton: AWSService {
     public func getServiceSyncBlockerSummary(
         serviceInstanceName: String? = nil,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceSyncBlockerSummaryOutput {
         let input = GetServiceSyncBlockerSummaryInput(
             serviceInstanceName: serviceInstanceName, 
@@ -1709,7 +1709,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getServiceSyncConfig(_ input: GetServiceSyncConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceSyncConfigOutput {
+    public func getServiceSyncConfig(_ input: GetServiceSyncConfigInput, logger: Logger = .current) async throws -> GetServiceSyncConfigOutput {
         try await self.client.execute(
             operation: "GetServiceSyncConfig", 
             path: "/", 
@@ -1728,7 +1728,7 @@ public struct Proton: AWSService {
     @inlinable
     public func getServiceSyncConfig(
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceSyncConfigOutput {
         let input = GetServiceSyncConfigInput(
             serviceName: serviceName
@@ -1740,7 +1740,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getServiceTemplate(_ input: GetServiceTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceTemplateOutput {
+    public func getServiceTemplate(_ input: GetServiceTemplateInput, logger: Logger = .current) async throws -> GetServiceTemplateOutput {
         try await self.client.execute(
             operation: "GetServiceTemplate", 
             path: "/", 
@@ -1759,7 +1759,7 @@ public struct Proton: AWSService {
     @inlinable
     public func getServiceTemplate(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceTemplateOutput {
         let input = GetServiceTemplateInput(
             name: name
@@ -1771,7 +1771,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getServiceTemplateVersion(_ input: GetServiceTemplateVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceTemplateVersionOutput {
+    public func getServiceTemplateVersion(_ input: GetServiceTemplateVersionInput, logger: Logger = .current) async throws -> GetServiceTemplateVersionOutput {
         try await self.client.execute(
             operation: "GetServiceTemplateVersion", 
             path: "/", 
@@ -1794,7 +1794,7 @@ public struct Proton: AWSService {
         majorVersion: String,
         minorVersion: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceTemplateVersionOutput {
         let input = GetServiceTemplateVersionInput(
             majorVersion: majorVersion, 
@@ -1808,7 +1808,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getTemplateSyncConfig(_ input: GetTemplateSyncConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateSyncConfigOutput {
+    public func getTemplateSyncConfig(_ input: GetTemplateSyncConfigInput, logger: Logger = .current) async throws -> GetTemplateSyncConfigOutput {
         try await self.client.execute(
             operation: "GetTemplateSyncConfig", 
             path: "/", 
@@ -1829,7 +1829,7 @@ public struct Proton: AWSService {
     public func getTemplateSyncConfig(
         templateName: String,
         templateType: TemplateType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateSyncConfigOutput {
         let input = GetTemplateSyncConfigInput(
             templateName: templateName, 
@@ -1842,7 +1842,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func getTemplateSyncStatus(_ input: GetTemplateSyncStatusInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateSyncStatusOutput {
+    public func getTemplateSyncStatus(_ input: GetTemplateSyncStatusInput, logger: Logger = .current) async throws -> GetTemplateSyncStatusOutput {
         try await self.client.execute(
             operation: "GetTemplateSyncStatus", 
             path: "/", 
@@ -1865,7 +1865,7 @@ public struct Proton: AWSService {
         templateName: String,
         templateType: TemplateType,
         templateVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateSyncStatusOutput {
         let input = GetTemplateSyncStatusInput(
             templateName: templateName, 
@@ -1879,7 +1879,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listComponentOutputs(_ input: ListComponentOutputsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentOutputsOutput {
+    public func listComponentOutputs(_ input: ListComponentOutputsInput, logger: Logger = .current) async throws -> ListComponentOutputsOutput {
         try await self.client.execute(
             operation: "ListComponentOutputs", 
             path: "/", 
@@ -1902,7 +1902,7 @@ public struct Proton: AWSService {
         componentName: String,
         deploymentId: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentOutputsOutput {
         let input = ListComponentOutputsInput(
             componentName: componentName, 
@@ -1916,7 +1916,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listComponentProvisionedResources(_ input: ListComponentProvisionedResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentProvisionedResourcesOutput {
+    public func listComponentProvisionedResources(_ input: ListComponentProvisionedResourcesInput, logger: Logger = .current) async throws -> ListComponentProvisionedResourcesOutput {
         try await self.client.execute(
             operation: "ListComponentProvisionedResources", 
             path: "/", 
@@ -1937,7 +1937,7 @@ public struct Proton: AWSService {
     public func listComponentProvisionedResources(
         componentName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentProvisionedResourcesOutput {
         let input = ListComponentProvisionedResourcesInput(
             componentName: componentName, 
@@ -1950,7 +1950,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listComponents(_ input: ListComponentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListComponentsOutput {
+    public func listComponents(_ input: ListComponentsInput, logger: Logger = .current) async throws -> ListComponentsOutput {
         try await self.client.execute(
             operation: "ListComponents", 
             path: "/", 
@@ -1977,7 +1977,7 @@ public struct Proton: AWSService {
         nextToken: String? = nil,
         serviceInstanceName: String? = nil,
         serviceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListComponentsOutput {
         let input = ListComponentsInput(
             environmentName: environmentName, 
@@ -1993,7 +1993,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listDeployments(_ input: ListDeploymentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentsOutput {
+    public func listDeployments(_ input: ListDeploymentsInput, logger: Logger = .current) async throws -> ListDeploymentsOutput {
         try await self.client.execute(
             operation: "ListDeployments", 
             path: "/", 
@@ -2022,7 +2022,7 @@ public struct Proton: AWSService {
         nextToken: String? = nil,
         serviceInstanceName: String? = nil,
         serviceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentsOutput {
         let input = ListDeploymentsInput(
             componentName: componentName, 
@@ -2039,7 +2039,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listEnvironmentAccountConnections(_ input: ListEnvironmentAccountConnectionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentAccountConnectionsOutput {
+    public func listEnvironmentAccountConnections(_ input: ListEnvironmentAccountConnectionsInput, logger: Logger = .current) async throws -> ListEnvironmentAccountConnectionsOutput {
         try await self.client.execute(
             operation: "ListEnvironmentAccountConnections", 
             path: "/", 
@@ -2066,7 +2066,7 @@ public struct Proton: AWSService {
         nextToken: String? = nil,
         requestedBy: EnvironmentAccountConnectionRequesterAccountType,
         statuses: [EnvironmentAccountConnectionStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentAccountConnectionsOutput {
         let input = ListEnvironmentAccountConnectionsInput(
             environmentName: environmentName, 
@@ -2082,7 +2082,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listEnvironmentOutputs(_ input: ListEnvironmentOutputsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentOutputsOutput {
+    public func listEnvironmentOutputs(_ input: ListEnvironmentOutputsInput, logger: Logger = .current) async throws -> ListEnvironmentOutputsOutput {
         try await self.client.execute(
             operation: "ListEnvironmentOutputs", 
             path: "/", 
@@ -2105,7 +2105,7 @@ public struct Proton: AWSService {
         deploymentId: String? = nil,
         environmentName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentOutputsOutput {
         let input = ListEnvironmentOutputsInput(
             deploymentId: deploymentId, 
@@ -2119,7 +2119,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listEnvironmentProvisionedResources(_ input: ListEnvironmentProvisionedResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentProvisionedResourcesOutput {
+    public func listEnvironmentProvisionedResources(_ input: ListEnvironmentProvisionedResourcesInput, logger: Logger = .current) async throws -> ListEnvironmentProvisionedResourcesOutput {
         try await self.client.execute(
             operation: "ListEnvironmentProvisionedResources", 
             path: "/", 
@@ -2140,7 +2140,7 @@ public struct Proton: AWSService {
     public func listEnvironmentProvisionedResources(
         environmentName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentProvisionedResourcesOutput {
         let input = ListEnvironmentProvisionedResourcesInput(
             environmentName: environmentName, 
@@ -2153,7 +2153,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listEnvironmentTemplateVersions(_ input: ListEnvironmentTemplateVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentTemplateVersionsOutput {
+    public func listEnvironmentTemplateVersions(_ input: ListEnvironmentTemplateVersionsInput, logger: Logger = .current) async throws -> ListEnvironmentTemplateVersionsOutput {
         try await self.client.execute(
             operation: "ListEnvironmentTemplateVersions", 
             path: "/", 
@@ -2178,7 +2178,7 @@ public struct Proton: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentTemplateVersionsOutput {
         let input = ListEnvironmentTemplateVersionsInput(
             majorVersion: majorVersion, 
@@ -2193,7 +2193,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listEnvironmentTemplates(_ input: ListEnvironmentTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentTemplatesOutput {
+    public func listEnvironmentTemplates(_ input: ListEnvironmentTemplatesInput, logger: Logger = .current) async throws -> ListEnvironmentTemplatesOutput {
         try await self.client.execute(
             operation: "ListEnvironmentTemplates", 
             path: "/", 
@@ -2214,7 +2214,7 @@ public struct Proton: AWSService {
     public func listEnvironmentTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentTemplatesOutput {
         let input = ListEnvironmentTemplatesInput(
             maxResults: maxResults, 
@@ -2227,7 +2227,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listEnvironments(_ input: ListEnvironmentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsOutput {
+    public func listEnvironments(_ input: ListEnvironmentsInput, logger: Logger = .current) async throws -> ListEnvironmentsOutput {
         try await self.client.execute(
             operation: "ListEnvironments", 
             path: "/", 
@@ -2250,7 +2250,7 @@ public struct Proton: AWSService {
         environmentTemplates: [EnvironmentTemplateFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEnvironmentsOutput {
         let input = ListEnvironmentsInput(
             environmentTemplates: environmentTemplates, 
@@ -2264,7 +2264,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listRepositories(_ input: ListRepositoriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRepositoriesOutput {
+    public func listRepositories(_ input: ListRepositoriesInput, logger: Logger = .current) async throws -> ListRepositoriesOutput {
         try await self.client.execute(
             operation: "ListRepositories", 
             path: "/", 
@@ -2285,7 +2285,7 @@ public struct Proton: AWSService {
     public func listRepositories(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRepositoriesOutput {
         let input = ListRepositoriesInput(
             maxResults: maxResults, 
@@ -2298,7 +2298,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listRepositorySyncDefinitions(_ input: ListRepositorySyncDefinitionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRepositorySyncDefinitionsOutput {
+    public func listRepositorySyncDefinitions(_ input: ListRepositorySyncDefinitionsInput, logger: Logger = .current) async throws -> ListRepositorySyncDefinitionsOutput {
         try await self.client.execute(
             operation: "ListRepositorySyncDefinitions", 
             path: "/", 
@@ -2323,7 +2323,7 @@ public struct Proton: AWSService {
         repositoryName: String,
         repositoryProvider: RepositoryProvider,
         syncType: SyncType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRepositorySyncDefinitionsOutput {
         let input = ListRepositorySyncDefinitionsInput(
             nextToken: nextToken, 
@@ -2338,7 +2338,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listServiceInstanceOutputs(_ input: ListServiceInstanceOutputsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceInstanceOutputsOutput {
+    public func listServiceInstanceOutputs(_ input: ListServiceInstanceOutputsInput, logger: Logger = .current) async throws -> ListServiceInstanceOutputsOutput {
         try await self.client.execute(
             operation: "ListServiceInstanceOutputs", 
             path: "/", 
@@ -2363,7 +2363,7 @@ public struct Proton: AWSService {
         nextToken: String? = nil,
         serviceInstanceName: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceInstanceOutputsOutput {
         let input = ListServiceInstanceOutputsInput(
             deploymentId: deploymentId, 
@@ -2378,7 +2378,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listServiceInstanceProvisionedResources(_ input: ListServiceInstanceProvisionedResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceInstanceProvisionedResourcesOutput {
+    public func listServiceInstanceProvisionedResources(_ input: ListServiceInstanceProvisionedResourcesInput, logger: Logger = .current) async throws -> ListServiceInstanceProvisionedResourcesOutput {
         try await self.client.execute(
             operation: "ListServiceInstanceProvisionedResources", 
             path: "/", 
@@ -2401,7 +2401,7 @@ public struct Proton: AWSService {
         nextToken: String? = nil,
         serviceInstanceName: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceInstanceProvisionedResourcesOutput {
         let input = ListServiceInstanceProvisionedResourcesInput(
             nextToken: nextToken, 
@@ -2415,7 +2415,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listServiceInstances(_ input: ListServiceInstancesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceInstancesOutput {
+    public func listServiceInstances(_ input: ListServiceInstancesInput, logger: Logger = .current) async throws -> ListServiceInstancesOutput {
         try await self.client.execute(
             operation: "ListServiceInstances", 
             path: "/", 
@@ -2444,7 +2444,7 @@ public struct Proton: AWSService {
         serviceName: String? = nil,
         sortBy: ListServiceInstancesSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceInstancesOutput {
         let input = ListServiceInstancesInput(
             filters: filters, 
@@ -2461,7 +2461,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listServicePipelineOutputs(_ input: ListServicePipelineOutputsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicePipelineOutputsOutput {
+    public func listServicePipelineOutputs(_ input: ListServicePipelineOutputsInput, logger: Logger = .current) async throws -> ListServicePipelineOutputsOutput {
         try await self.client.execute(
             operation: "ListServicePipelineOutputs", 
             path: "/", 
@@ -2484,7 +2484,7 @@ public struct Proton: AWSService {
         deploymentId: String? = nil,
         nextToken: String? = nil,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicePipelineOutputsOutput {
         let input = ListServicePipelineOutputsInput(
             deploymentId: deploymentId, 
@@ -2498,7 +2498,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listServicePipelineProvisionedResources(_ input: ListServicePipelineProvisionedResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicePipelineProvisionedResourcesOutput {
+    public func listServicePipelineProvisionedResources(_ input: ListServicePipelineProvisionedResourcesInput, logger: Logger = .current) async throws -> ListServicePipelineProvisionedResourcesOutput {
         try await self.client.execute(
             operation: "ListServicePipelineProvisionedResources", 
             path: "/", 
@@ -2519,7 +2519,7 @@ public struct Proton: AWSService {
     public func listServicePipelineProvisionedResources(
         nextToken: String? = nil,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicePipelineProvisionedResourcesOutput {
         let input = ListServicePipelineProvisionedResourcesInput(
             nextToken: nextToken, 
@@ -2532,7 +2532,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listServiceTemplateVersions(_ input: ListServiceTemplateVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceTemplateVersionsOutput {
+    public func listServiceTemplateVersions(_ input: ListServiceTemplateVersionsInput, logger: Logger = .current) async throws -> ListServiceTemplateVersionsOutput {
         try await self.client.execute(
             operation: "ListServiceTemplateVersions", 
             path: "/", 
@@ -2557,7 +2557,7 @@ public struct Proton: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceTemplateVersionsOutput {
         let input = ListServiceTemplateVersionsInput(
             majorVersion: majorVersion, 
@@ -2572,7 +2572,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listServiceTemplates(_ input: ListServiceTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceTemplatesOutput {
+    public func listServiceTemplates(_ input: ListServiceTemplatesInput, logger: Logger = .current) async throws -> ListServiceTemplatesOutput {
         try await self.client.execute(
             operation: "ListServiceTemplates", 
             path: "/", 
@@ -2593,7 +2593,7 @@ public struct Proton: AWSService {
     public func listServiceTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceTemplatesOutput {
         let input = ListServiceTemplatesInput(
             maxResults: maxResults, 
@@ -2606,7 +2606,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesOutput {
+    public func listServices(_ input: ListServicesInput, logger: Logger = .current) async throws -> ListServicesOutput {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/", 
@@ -2627,7 +2627,7 @@ public struct Proton: AWSService {
     public func listServices(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesOutput {
         let input = ListServicesInput(
             maxResults: maxResults, 
@@ -2640,7 +2640,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -2663,7 +2663,7 @@ public struct Proton: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             maxResults: maxResults, 
@@ -2677,7 +2677,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func notifyResourceDeploymentStatusChange(_ input: NotifyResourceDeploymentStatusChangeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> NotifyResourceDeploymentStatusChangeOutput {
+    public func notifyResourceDeploymentStatusChange(_ input: NotifyResourceDeploymentStatusChangeInput, logger: Logger = .current) async throws -> NotifyResourceDeploymentStatusChangeOutput {
         try await self.client.execute(
             operation: "NotifyResourceDeploymentStatusChange", 
             path: "/", 
@@ -2704,7 +2704,7 @@ public struct Proton: AWSService {
         resourceArn: String,
         status: ResourceDeploymentStatus? = nil,
         statusMessage: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> NotifyResourceDeploymentStatusChangeOutput {
         let input = NotifyResourceDeploymentStatusChangeInput(
             deploymentId: deploymentId, 
@@ -2720,7 +2720,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func rejectEnvironmentAccountConnection(_ input: RejectEnvironmentAccountConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectEnvironmentAccountConnectionOutput {
+    public func rejectEnvironmentAccountConnection(_ input: RejectEnvironmentAccountConnectionInput, logger: Logger = .current) async throws -> RejectEnvironmentAccountConnectionOutput {
         try await self.client.execute(
             operation: "RejectEnvironmentAccountConnection", 
             path: "/", 
@@ -2739,7 +2739,7 @@ public struct Proton: AWSService {
     @inlinable
     public func rejectEnvironmentAccountConnection(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectEnvironmentAccountConnectionOutput {
         let input = RejectEnvironmentAccountConnectionInput(
             id: id
@@ -2751,7 +2751,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -2772,7 +2772,7 @@ public struct Proton: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -2785,7 +2785,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -2806,7 +2806,7 @@ public struct Proton: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -2819,7 +2819,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateAccountSettings(_ input: UpdateAccountSettingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccountSettingsOutput {
+    public func updateAccountSettings(_ input: UpdateAccountSettingsInput, logger: Logger = .current) async throws -> UpdateAccountSettingsOutput {
         try await self.client.execute(
             operation: "UpdateAccountSettings", 
             path: "/", 
@@ -2844,7 +2844,7 @@ public struct Proton: AWSService {
         pipelineCodebuildRoleArn: String? = nil,
         pipelineProvisioningRepository: RepositoryBranchInput? = nil,
         pipelineServiceRoleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAccountSettingsOutput {
         let input = UpdateAccountSettingsInput(
             deletePipelineProvisioningRepository: deletePipelineProvisioningRepository, 
@@ -2859,7 +2859,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateComponent(_ input: UpdateComponentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateComponentOutput {
+    public func updateComponent(_ input: UpdateComponentInput, logger: Logger = .current) async throws -> UpdateComponentOutput {
         try await self.client.execute(
             operation: "UpdateComponent", 
             path: "/", 
@@ -2892,7 +2892,7 @@ public struct Proton: AWSService {
         serviceName: String? = nil,
         serviceSpec: String? = nil,
         templateFile: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateComponentOutput {
         let input = UpdateComponentInput(
             clientToken: clientToken, 
@@ -2911,7 +2911,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateEnvironment(_ input: UpdateEnvironmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentOutput {
+    public func updateEnvironment(_ input: UpdateEnvironmentInput, logger: Logger = .current) async throws -> UpdateEnvironmentOutput {
         try await self.client.execute(
             operation: "UpdateEnvironment", 
             path: "/", 
@@ -2950,7 +2950,7 @@ public struct Proton: AWSService {
         spec: String? = nil,
         templateMajorVersion: String? = nil,
         templateMinorVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentOutput {
         let input = UpdateEnvironmentInput(
             codebuildRoleArn: codebuildRoleArn, 
@@ -2972,7 +2972,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateEnvironmentAccountConnection(_ input: UpdateEnvironmentAccountConnectionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentAccountConnectionOutput {
+    public func updateEnvironmentAccountConnection(_ input: UpdateEnvironmentAccountConnectionInput, logger: Logger = .current) async throws -> UpdateEnvironmentAccountConnectionOutput {
         try await self.client.execute(
             operation: "UpdateEnvironmentAccountConnection", 
             path: "/", 
@@ -2997,7 +2997,7 @@ public struct Proton: AWSService {
         componentRoleArn: String? = nil,
         id: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentAccountConnectionOutput {
         let input = UpdateEnvironmentAccountConnectionInput(
             codebuildRoleArn: codebuildRoleArn, 
@@ -3012,7 +3012,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateEnvironmentTemplate(_ input: UpdateEnvironmentTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentTemplateOutput {
+    public func updateEnvironmentTemplate(_ input: UpdateEnvironmentTemplateInput, logger: Logger = .current) async throws -> UpdateEnvironmentTemplateOutput {
         try await self.client.execute(
             operation: "UpdateEnvironmentTemplate", 
             path: "/", 
@@ -3035,7 +3035,7 @@ public struct Proton: AWSService {
         description: String? = nil,
         displayName: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentTemplateOutput {
         let input = UpdateEnvironmentTemplateInput(
             description: description, 
@@ -3049,7 +3049,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateEnvironmentTemplateVersion(_ input: UpdateEnvironmentTemplateVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEnvironmentTemplateVersionOutput {
+    public func updateEnvironmentTemplateVersion(_ input: UpdateEnvironmentTemplateVersionInput, logger: Logger = .current) async throws -> UpdateEnvironmentTemplateVersionOutput {
         try await self.client.execute(
             operation: "UpdateEnvironmentTemplateVersion", 
             path: "/", 
@@ -3076,7 +3076,7 @@ public struct Proton: AWSService {
         minorVersion: String,
         status: TemplateVersionStatus? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEnvironmentTemplateVersionOutput {
         let input = UpdateEnvironmentTemplateVersionInput(
             description: description, 
@@ -3092,7 +3092,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateService(_ input: UpdateServiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceOutput {
+    public func updateService(_ input: UpdateServiceInput, logger: Logger = .current) async throws -> UpdateServiceOutput {
         try await self.client.execute(
             operation: "UpdateService", 
             path: "/", 
@@ -3115,7 +3115,7 @@ public struct Proton: AWSService {
         description: String? = nil,
         name: String,
         spec: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceOutput {
         let input = UpdateServiceInput(
             description: description, 
@@ -3129,7 +3129,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateServiceInstance(_ input: UpdateServiceInstanceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceInstanceOutput {
+    public func updateServiceInstance(_ input: UpdateServiceInstanceInput, logger: Logger = .current) async throws -> UpdateServiceInstanceOutput {
         try await self.client.execute(
             operation: "UpdateServiceInstance", 
             path: "/", 
@@ -3160,7 +3160,7 @@ public struct Proton: AWSService {
         spec: String? = nil,
         templateMajorVersion: String? = nil,
         templateMinorVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceInstanceOutput {
         let input = UpdateServiceInstanceInput(
             clientToken: clientToken, 
@@ -3178,7 +3178,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateServicePipeline(_ input: UpdateServicePipelineInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServicePipelineOutput {
+    public func updateServicePipeline(_ input: UpdateServicePipelineInput, logger: Logger = .current) async throws -> UpdateServicePipelineOutput {
         try await self.client.execute(
             operation: "UpdateServicePipeline", 
             path: "/", 
@@ -3205,7 +3205,7 @@ public struct Proton: AWSService {
         spec: String,
         templateMajorVersion: String? = nil,
         templateMinorVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServicePipelineOutput {
         let input = UpdateServicePipelineInput(
             deploymentType: deploymentType, 
@@ -3221,7 +3221,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateServiceSyncBlocker(_ input: UpdateServiceSyncBlockerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceSyncBlockerOutput {
+    public func updateServiceSyncBlocker(_ input: UpdateServiceSyncBlockerInput, logger: Logger = .current) async throws -> UpdateServiceSyncBlockerOutput {
         try await self.client.execute(
             operation: "UpdateServiceSyncBlocker", 
             path: "/", 
@@ -3242,7 +3242,7 @@ public struct Proton: AWSService {
     public func updateServiceSyncBlocker(
         id: String,
         resolvedReason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceSyncBlockerOutput {
         let input = UpdateServiceSyncBlockerInput(
             id: id, 
@@ -3255,7 +3255,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateServiceSyncConfig(_ input: UpdateServiceSyncConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceSyncConfigOutput {
+    public func updateServiceSyncConfig(_ input: UpdateServiceSyncConfigInput, logger: Logger = .current) async throws -> UpdateServiceSyncConfigOutput {
         try await self.client.execute(
             operation: "UpdateServiceSyncConfig", 
             path: "/", 
@@ -3282,7 +3282,7 @@ public struct Proton: AWSService {
         repositoryName: String,
         repositoryProvider: RepositoryProvider,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceSyncConfigOutput {
         let input = UpdateServiceSyncConfigInput(
             branch: branch, 
@@ -3298,7 +3298,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateServiceTemplate(_ input: UpdateServiceTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceTemplateOutput {
+    public func updateServiceTemplate(_ input: UpdateServiceTemplateInput, logger: Logger = .current) async throws -> UpdateServiceTemplateOutput {
         try await self.client.execute(
             operation: "UpdateServiceTemplate", 
             path: "/", 
@@ -3321,7 +3321,7 @@ public struct Proton: AWSService {
         description: String? = nil,
         displayName: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceTemplateOutput {
         let input = UpdateServiceTemplateInput(
             description: description, 
@@ -3335,7 +3335,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateServiceTemplateVersion(_ input: UpdateServiceTemplateVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceTemplateVersionOutput {
+    public func updateServiceTemplateVersion(_ input: UpdateServiceTemplateVersionInput, logger: Logger = .current) async throws -> UpdateServiceTemplateVersionOutput {
         try await self.client.execute(
             operation: "UpdateServiceTemplateVersion", 
             path: "/", 
@@ -3366,7 +3366,7 @@ public struct Proton: AWSService {
         status: TemplateVersionStatus? = nil,
         supportedComponentSources: [ServiceTemplateSupportedComponentSourceType]? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceTemplateVersionOutput {
         let input = UpdateServiceTemplateVersionInput(
             compatibleEnvironmentTemplates: compatibleEnvironmentTemplates, 
@@ -3384,7 +3384,7 @@ public struct Proton: AWSService {
     @available(*, deprecated, message: "AWS Proton is not accepting new customers.")
     @Sendable
     @inlinable
-    public func updateTemplateSyncConfig(_ input: UpdateTemplateSyncConfigInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTemplateSyncConfigOutput {
+    public func updateTemplateSyncConfig(_ input: UpdateTemplateSyncConfigInput, logger: Logger = .current) async throws -> UpdateTemplateSyncConfigOutput {
         try await self.client.execute(
             operation: "UpdateTemplateSyncConfig", 
             path: "/", 
@@ -3413,7 +3413,7 @@ public struct Proton: AWSService {
         subdirectory: String? = nil,
         templateName: String,
         templateType: TemplateType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTemplateSyncConfigOutput {
         let input = UpdateTemplateSyncConfigInput(
             branch: branch, 
@@ -3449,7 +3449,7 @@ extension Proton {
     @inlinable
     public func listComponentOutputsPaginator(
         _ input: ListComponentOutputsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentOutputsInput, ListComponentOutputsOutput> {
         return .init(
             input: input,
@@ -3470,7 +3470,7 @@ extension Proton {
     public func listComponentOutputsPaginator(
         componentName: String,
         deploymentId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentOutputsInput, ListComponentOutputsOutput> {
         let input = ListComponentOutputsInput(
             componentName: componentName, 
@@ -3488,7 +3488,7 @@ extension Proton {
     @inlinable
     public func listComponentProvisionedResourcesPaginator(
         _ input: ListComponentProvisionedResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentProvisionedResourcesInput, ListComponentProvisionedResourcesOutput> {
         return .init(
             input: input,
@@ -3507,7 +3507,7 @@ extension Proton {
     @inlinable
     public func listComponentProvisionedResourcesPaginator(
         componentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentProvisionedResourcesInput, ListComponentProvisionedResourcesOutput> {
         let input = ListComponentProvisionedResourcesInput(
             componentName: componentName
@@ -3524,7 +3524,7 @@ extension Proton {
     @inlinable
     public func listComponentsPaginator(
         _ input: ListComponentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListComponentsInput, ListComponentsOutput> {
         return .init(
             input: input,
@@ -3549,7 +3549,7 @@ extension Proton {
         maxResults: Int? = nil,
         serviceInstanceName: String? = nil,
         serviceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListComponentsInput, ListComponentsOutput> {
         let input = ListComponentsInput(
             environmentName: environmentName, 
@@ -3569,7 +3569,7 @@ extension Proton {
     @inlinable
     public func listDeploymentsPaginator(
         _ input: ListDeploymentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentsInput, ListDeploymentsOutput> {
         return .init(
             input: input,
@@ -3596,7 +3596,7 @@ extension Proton {
         maxResults: Int? = nil,
         serviceInstanceName: String? = nil,
         serviceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentsInput, ListDeploymentsOutput> {
         let input = ListDeploymentsInput(
             componentName: componentName, 
@@ -3617,7 +3617,7 @@ extension Proton {
     @inlinable
     public func listEnvironmentAccountConnectionsPaginator(
         _ input: ListEnvironmentAccountConnectionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentAccountConnectionsInput, ListEnvironmentAccountConnectionsOutput> {
         return .init(
             input: input,
@@ -3642,7 +3642,7 @@ extension Proton {
         maxResults: Int? = nil,
         requestedBy: EnvironmentAccountConnectionRequesterAccountType,
         statuses: [EnvironmentAccountConnectionStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentAccountConnectionsInput, ListEnvironmentAccountConnectionsOutput> {
         let input = ListEnvironmentAccountConnectionsInput(
             environmentName: environmentName, 
@@ -3662,7 +3662,7 @@ extension Proton {
     @inlinable
     public func listEnvironmentOutputsPaginator(
         _ input: ListEnvironmentOutputsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentOutputsInput, ListEnvironmentOutputsOutput> {
         return .init(
             input: input,
@@ -3683,7 +3683,7 @@ extension Proton {
     public func listEnvironmentOutputsPaginator(
         deploymentId: String? = nil,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentOutputsInput, ListEnvironmentOutputsOutput> {
         let input = ListEnvironmentOutputsInput(
             deploymentId: deploymentId, 
@@ -3701,7 +3701,7 @@ extension Proton {
     @inlinable
     public func listEnvironmentProvisionedResourcesPaginator(
         _ input: ListEnvironmentProvisionedResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentProvisionedResourcesInput, ListEnvironmentProvisionedResourcesOutput> {
         return .init(
             input: input,
@@ -3720,7 +3720,7 @@ extension Proton {
     @inlinable
     public func listEnvironmentProvisionedResourcesPaginator(
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentProvisionedResourcesInput, ListEnvironmentProvisionedResourcesOutput> {
         let input = ListEnvironmentProvisionedResourcesInput(
             environmentName: environmentName
@@ -3737,7 +3737,7 @@ extension Proton {
     @inlinable
     public func listEnvironmentTemplateVersionsPaginator(
         _ input: ListEnvironmentTemplateVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentTemplateVersionsInput, ListEnvironmentTemplateVersionsOutput> {
         return .init(
             input: input,
@@ -3760,7 +3760,7 @@ extension Proton {
         majorVersion: String? = nil,
         maxResults: Int? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentTemplateVersionsInput, ListEnvironmentTemplateVersionsOutput> {
         let input = ListEnvironmentTemplateVersionsInput(
             majorVersion: majorVersion, 
@@ -3779,7 +3779,7 @@ extension Proton {
     @inlinable
     public func listEnvironmentTemplatesPaginator(
         _ input: ListEnvironmentTemplatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentTemplatesInput, ListEnvironmentTemplatesOutput> {
         return .init(
             input: input,
@@ -3798,7 +3798,7 @@ extension Proton {
     @inlinable
     public func listEnvironmentTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentTemplatesInput, ListEnvironmentTemplatesOutput> {
         let input = ListEnvironmentTemplatesInput(
             maxResults: maxResults
@@ -3815,7 +3815,7 @@ extension Proton {
     @inlinable
     public func listEnvironmentsPaginator(
         _ input: ListEnvironmentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsInput, ListEnvironmentsOutput> {
         return .init(
             input: input,
@@ -3836,7 +3836,7 @@ extension Proton {
     public func listEnvironmentsPaginator(
         environmentTemplates: [EnvironmentTemplateFilter]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEnvironmentsInput, ListEnvironmentsOutput> {
         let input = ListEnvironmentsInput(
             environmentTemplates: environmentTemplates, 
@@ -3854,7 +3854,7 @@ extension Proton {
     @inlinable
     public func listRepositoriesPaginator(
         _ input: ListRepositoriesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRepositoriesInput, ListRepositoriesOutput> {
         return .init(
             input: input,
@@ -3873,7 +3873,7 @@ extension Proton {
     @inlinable
     public func listRepositoriesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRepositoriesInput, ListRepositoriesOutput> {
         let input = ListRepositoriesInput(
             maxResults: maxResults
@@ -3890,7 +3890,7 @@ extension Proton {
     @inlinable
     public func listRepositorySyncDefinitionsPaginator(
         _ input: ListRepositorySyncDefinitionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRepositorySyncDefinitionsInput, ListRepositorySyncDefinitionsOutput> {
         return .init(
             input: input,
@@ -3913,7 +3913,7 @@ extension Proton {
         repositoryName: String,
         repositoryProvider: RepositoryProvider,
         syncType: SyncType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRepositorySyncDefinitionsInput, ListRepositorySyncDefinitionsOutput> {
         let input = ListRepositorySyncDefinitionsInput(
             repositoryName: repositoryName, 
@@ -3932,7 +3932,7 @@ extension Proton {
     @inlinable
     public func listServiceInstanceOutputsPaginator(
         _ input: ListServiceInstanceOutputsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceInstanceOutputsInput, ListServiceInstanceOutputsOutput> {
         return .init(
             input: input,
@@ -3955,7 +3955,7 @@ extension Proton {
         deploymentId: String? = nil,
         serviceInstanceName: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceInstanceOutputsInput, ListServiceInstanceOutputsOutput> {
         let input = ListServiceInstanceOutputsInput(
             deploymentId: deploymentId, 
@@ -3974,7 +3974,7 @@ extension Proton {
     @inlinable
     public func listServiceInstanceProvisionedResourcesPaginator(
         _ input: ListServiceInstanceProvisionedResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceInstanceProvisionedResourcesInput, ListServiceInstanceProvisionedResourcesOutput> {
         return .init(
             input: input,
@@ -3995,7 +3995,7 @@ extension Proton {
     public func listServiceInstanceProvisionedResourcesPaginator(
         serviceInstanceName: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceInstanceProvisionedResourcesInput, ListServiceInstanceProvisionedResourcesOutput> {
         let input = ListServiceInstanceProvisionedResourcesInput(
             serviceInstanceName: serviceInstanceName, 
@@ -4013,7 +4013,7 @@ extension Proton {
     @inlinable
     public func listServiceInstancesPaginator(
         _ input: ListServiceInstancesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceInstancesInput, ListServiceInstancesOutput> {
         return .init(
             input: input,
@@ -4040,7 +4040,7 @@ extension Proton {
         serviceName: String? = nil,
         sortBy: ListServiceInstancesSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceInstancesInput, ListServiceInstancesOutput> {
         let input = ListServiceInstancesInput(
             filters: filters, 
@@ -4061,7 +4061,7 @@ extension Proton {
     @inlinable
     public func listServicePipelineOutputsPaginator(
         _ input: ListServicePipelineOutputsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicePipelineOutputsInput, ListServicePipelineOutputsOutput> {
         return .init(
             input: input,
@@ -4082,7 +4082,7 @@ extension Proton {
     public func listServicePipelineOutputsPaginator(
         deploymentId: String? = nil,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicePipelineOutputsInput, ListServicePipelineOutputsOutput> {
         let input = ListServicePipelineOutputsInput(
             deploymentId: deploymentId, 
@@ -4100,7 +4100,7 @@ extension Proton {
     @inlinable
     public func listServicePipelineProvisionedResourcesPaginator(
         _ input: ListServicePipelineProvisionedResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicePipelineProvisionedResourcesInput, ListServicePipelineProvisionedResourcesOutput> {
         return .init(
             input: input,
@@ -4119,7 +4119,7 @@ extension Proton {
     @inlinable
     public func listServicePipelineProvisionedResourcesPaginator(
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicePipelineProvisionedResourcesInput, ListServicePipelineProvisionedResourcesOutput> {
         let input = ListServicePipelineProvisionedResourcesInput(
             serviceName: serviceName
@@ -4136,7 +4136,7 @@ extension Proton {
     @inlinable
     public func listServiceTemplateVersionsPaginator(
         _ input: ListServiceTemplateVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceTemplateVersionsInput, ListServiceTemplateVersionsOutput> {
         return .init(
             input: input,
@@ -4159,7 +4159,7 @@ extension Proton {
         majorVersion: String? = nil,
         maxResults: Int? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceTemplateVersionsInput, ListServiceTemplateVersionsOutput> {
         let input = ListServiceTemplateVersionsInput(
             majorVersion: majorVersion, 
@@ -4178,7 +4178,7 @@ extension Proton {
     @inlinable
     public func listServiceTemplatesPaginator(
         _ input: ListServiceTemplatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceTemplatesInput, ListServiceTemplatesOutput> {
         return .init(
             input: input,
@@ -4197,7 +4197,7 @@ extension Proton {
     @inlinable
     public func listServiceTemplatesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceTemplatesInput, ListServiceTemplatesOutput> {
         let input = ListServiceTemplatesInput(
             maxResults: maxResults
@@ -4214,7 +4214,7 @@ extension Proton {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesInput, ListServicesOutput> {
         return .init(
             input: input,
@@ -4233,7 +4233,7 @@ extension Proton {
     @inlinable
     public func listServicesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesInput, ListServicesOutput> {
         let input = ListServicesInput(
             maxResults: maxResults
@@ -4250,7 +4250,7 @@ extension Proton {
     @inlinable
     public func listTagsForResourcePaginator(
         _ input: ListTagsForResourceInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         return .init(
             input: input,
@@ -4271,7 +4271,7 @@ extension Proton {
     public func listTagsForResourcePaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsForResourceInput, ListTagsForResourceOutput> {
         let input = ListTagsForResourceInput(
             maxResults: maxResults, 
@@ -4533,7 +4533,7 @@ extension Proton {
     public func waitUntilComponentDeleted(
         _ input: GetComponentInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetComponentInput, _>(
             acceptors: [
@@ -4555,7 +4555,7 @@ extension Proton {
     @inlinable
     public func waitUntilComponentDeleted(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetComponentInput(
             name: name
@@ -4573,7 +4573,7 @@ extension Proton {
     public func waitUntilComponentDeployed(
         _ input: GetComponentInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetComponentInput, _>(
             acceptors: [
@@ -4595,7 +4595,7 @@ extension Proton {
     @inlinable
     public func waitUntilComponentDeployed(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetComponentInput(
             name: name
@@ -4613,7 +4613,7 @@ extension Proton {
     public func waitUntilEnvironmentDeployed(
         _ input: GetEnvironmentInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetEnvironmentInput, _>(
             acceptors: [
@@ -4635,7 +4635,7 @@ extension Proton {
     @inlinable
     public func waitUntilEnvironmentDeployed(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetEnvironmentInput(
             name: name
@@ -4653,7 +4653,7 @@ extension Proton {
     public func waitUntilEnvironmentTemplateVersionRegistered(
         _ input: GetEnvironmentTemplateVersionInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetEnvironmentTemplateVersionInput, _>(
             acceptors: [
@@ -4680,7 +4680,7 @@ extension Proton {
         majorVersion: String,
         minorVersion: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetEnvironmentTemplateVersionInput(
             majorVersion: majorVersion, 
@@ -4700,7 +4700,7 @@ extension Proton {
     public func waitUntilServiceCreated(
         _ input: GetServiceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetServiceInput, _>(
             acceptors: [
@@ -4724,7 +4724,7 @@ extension Proton {
     @inlinable
     public func waitUntilServiceCreated(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetServiceInput(
             name: name
@@ -4742,7 +4742,7 @@ extension Proton {
     public func waitUntilServiceDeleted(
         _ input: GetServiceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetServiceInput, _>(
             acceptors: [
@@ -4764,7 +4764,7 @@ extension Proton {
     @inlinable
     public func waitUntilServiceDeleted(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetServiceInput(
             name: name
@@ -4782,7 +4782,7 @@ extension Proton {
     public func waitUntilServiceInstanceDeployed(
         _ input: GetServiceInstanceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetServiceInstanceInput, _>(
             acceptors: [
@@ -4806,7 +4806,7 @@ extension Proton {
     public func waitUntilServiceInstanceDeployed(
         name: String,
         serviceName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetServiceInstanceInput(
             name: name, 
@@ -4825,7 +4825,7 @@ extension Proton {
     public func waitUntilServicePipelineDeployed(
         _ input: GetServiceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetServiceInput, _>(
             acceptors: [
@@ -4847,7 +4847,7 @@ extension Proton {
     @inlinable
     public func waitUntilServicePipelineDeployed(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetServiceInput(
             name: name
@@ -4865,7 +4865,7 @@ extension Proton {
     public func waitUntilServiceTemplateVersionRegistered(
         _ input: GetServiceTemplateVersionInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetServiceTemplateVersionInput, _>(
             acceptors: [
@@ -4892,7 +4892,7 @@ extension Proton {
         majorVersion: String,
         minorVersion: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetServiceTemplateVersionInput(
             majorVersion: majorVersion, 
@@ -4912,7 +4912,7 @@ extension Proton {
     public func waitUntilServiceUpdated(
         _ input: GetServiceInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetServiceInput, _>(
             acceptors: [
@@ -4937,7 +4937,7 @@ extension Proton {
     @inlinable
     public func waitUntilServiceUpdated(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetServiceInput(
             name: name

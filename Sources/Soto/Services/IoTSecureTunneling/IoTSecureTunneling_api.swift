@@ -184,7 +184,7 @@ public struct IoTSecureTunneling: AWSService {
     /// 			server so no data can be transmitted. Requires permission to access the CloseTunnel action.
     @Sendable
     @inlinable
-    public func closeTunnel(_ input: CloseTunnelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CloseTunnelResponse {
+    public func closeTunnel(_ input: CloseTunnelRequest, logger: Logger = .current) async throws -> CloseTunnelResponse {
         try await self.client.execute(
             operation: "CloseTunnel", 
             path: "/tunnels/{tunnelId}", 
@@ -206,7 +206,7 @@ public struct IoTSecureTunneling: AWSService {
     public func closeTunnel(
         delete: Bool? = nil,
         tunnelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CloseTunnelResponse {
         let input = CloseTunnelRequest(
             delete: delete, 
@@ -218,7 +218,7 @@ public struct IoTSecureTunneling: AWSService {
     /// Gets information about a tunnel identified by the unique tunnel id. Requires permission to access the DescribeTunnel action.
     @Sendable
     @inlinable
-    public func describeTunnel(_ input: DescribeTunnelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTunnelResponse {
+    public func describeTunnel(_ input: DescribeTunnelRequest, logger: Logger = .current) async throws -> DescribeTunnelResponse {
         try await self.client.execute(
             operation: "DescribeTunnel", 
             path: "/tunnels/{tunnelId}", 
@@ -236,7 +236,7 @@ public struct IoTSecureTunneling: AWSService {
     @inlinable
     public func describeTunnel(
         tunnelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTunnelResponse {
         let input = DescribeTunnelRequest(
             tunnelId: tunnelId
@@ -247,7 +247,7 @@ public struct IoTSecureTunneling: AWSService {
     /// Lists the tags for the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags", 
@@ -265,7 +265,7 @@ public struct IoTSecureTunneling: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -277,7 +277,7 @@ public struct IoTSecureTunneling: AWSService {
     /// 			descending order, newer tunnels will be listed before older tunnels. Requires permission to access the ListTunnels action.
     @Sendable
     @inlinable
-    public func listTunnels(_ input: ListTunnelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTunnelsResponse {
+    public func listTunnels(_ input: ListTunnelsRequest, logger: Logger = .current) async throws -> ListTunnelsResponse {
         try await self.client.execute(
             operation: "ListTunnels", 
             path: "/tunnels", 
@@ -300,7 +300,7 @@ public struct IoTSecureTunneling: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         thingName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTunnelsResponse {
         let input = ListTunnelsRequest(
             maxResults: maxResults, 
@@ -314,7 +314,7 @@ public struct IoTSecureTunneling: AWSService {
     /// 			connect to the IoT Secure Tunneling proxy server. Requires permission to access the OpenTunnel action.
     @Sendable
     @inlinable
-    public func openTunnel(_ input: OpenTunnelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> OpenTunnelResponse {
+    public func openTunnel(_ input: OpenTunnelRequest, logger: Logger = .current) async throws -> OpenTunnelResponse {
         try await self.client.execute(
             operation: "OpenTunnel", 
             path: "/tunnels", 
@@ -339,7 +339,7 @@ public struct IoTSecureTunneling: AWSService {
         destinationConfig: DestinationConfig? = nil,
         tags: [Tag]? = nil,
         timeoutConfig: TimeoutConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> OpenTunnelResponse {
         let input = OpenTunnelRequest(
             description: description, 
@@ -357,7 +357,7 @@ public struct IoTSecureTunneling: AWSService {
     /// 				remaining 8 hours.
     @Sendable
     @inlinable
-    public func rotateTunnelAccessToken(_ input: RotateTunnelAccessTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RotateTunnelAccessTokenResponse {
+    public func rotateTunnelAccessToken(_ input: RotateTunnelAccessTokenRequest, logger: Logger = .current) async throws -> RotateTunnelAccessTokenResponse {
         try await self.client.execute(
             operation: "RotateTunnelAccessToken", 
             path: "/tunnel/{tunnelId}/rotate", 
@@ -383,7 +383,7 @@ public struct IoTSecureTunneling: AWSService {
         clientMode: ClientMode,
         destinationConfig: DestinationConfig? = nil,
         tunnelId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RotateTunnelAccessTokenResponse {
         let input = RotateTunnelAccessTokenRequest(
             clientMode: clientMode, 
@@ -396,7 +396,7 @@ public struct IoTSecureTunneling: AWSService {
     /// A resource tag.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags", 
@@ -416,7 +416,7 @@ public struct IoTSecureTunneling: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -428,7 +428,7 @@ public struct IoTSecureTunneling: AWSService {
     /// Removes a tag from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/untag", 
@@ -448,7 +448,7 @@ public struct IoTSecureTunneling: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -479,7 +479,7 @@ extension IoTSecureTunneling {
     @inlinable
     public func listTunnelsPaginator(
         _ input: ListTunnelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTunnelsRequest, ListTunnelsResponse> {
         return .init(
             input: input,
@@ -499,7 +499,7 @@ extension IoTSecureTunneling {
     public func listTunnelsPaginator(
         maxResults: Int? = nil,
         thingName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTunnelsRequest, ListTunnelsResponse> {
         let input = ListTunnelsRequest(
             maxResults: maxResults, 

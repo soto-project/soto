@@ -122,7 +122,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Creates a new marketplace revenue share resource in the specified catalog.
     @Sendable
     @inlinable
-    public func createMarketplaceRevenueShare(_ input: CreateMarketplaceRevenueShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMarketplaceRevenueShareOutput {
+    public func createMarketplaceRevenueShare(_ input: CreateMarketplaceRevenueShareInput, logger: Logger = .current) async throws -> CreateMarketplaceRevenueShareOutput {
         try await self.client.execute(
             operation: "CreateMarketplaceRevenueShare", 
             path: "/", 
@@ -146,7 +146,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         clientToken: String? = CreateMarketplaceRevenueShareInput.idempotencyToken(),
         productId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMarketplaceRevenueShareOutput {
         let input = CreateMarketplaceRevenueShareInput(
             catalog: catalog, 
@@ -160,7 +160,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Creates a new marketplace revenue share allocation for the specified product.
     @Sendable
     @inlinable
-    public func createMarketplaceRevenueShareAllocation(_ input: CreateMarketplaceRevenueShareAllocationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMarketplaceRevenueShareAllocationOutput {
+    public func createMarketplaceRevenueShareAllocation(_ input: CreateMarketplaceRevenueShareAllocationInput, logger: Logger = .current) async throws -> CreateMarketplaceRevenueShareAllocationOutput {
         try await self.client.execute(
             operation: "CreateMarketplaceRevenueShareAllocation", 
             path: "/", 
@@ -188,7 +188,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         effectiveUntil: String? = nil,
         productId: String,
         revenueSharePercent: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMarketplaceRevenueShareAllocationOutput {
         let input = CreateMarketplaceRevenueShareAllocationInput(
             catalog: catalog, 
@@ -204,7 +204,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Creates a new revenue attribution record in the specified catalog.
     @Sendable
     @inlinable
-    public func createRevenueAttribution(_ input: CreateRevenueAttributionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRevenueAttributionOutput {
+    public func createRevenueAttribution(_ input: CreateRevenueAttributionInput, logger: Logger = .current) async throws -> CreateRevenueAttributionOutput {
         try await self.client.execute(
             operation: "CreateRevenueAttribution", 
             path: "/", 
@@ -234,7 +234,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         productIdentifier: String? = nil,
         tags: [Tag]? = nil,
         tenancyModel: TenancyModel,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRevenueAttributionOutput {
         let input = CreateRevenueAttributionInput(
             catalog: catalog, 
@@ -251,7 +251,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Retrieves the details of a specific marketplace revenue share.
     @Sendable
     @inlinable
-    public func getMarketplaceRevenueShare(_ input: GetMarketplaceRevenueShareInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMarketplaceRevenueShareOutput {
+    public func getMarketplaceRevenueShare(_ input: GetMarketplaceRevenueShareInput, logger: Logger = .current) async throws -> GetMarketplaceRevenueShareOutput {
         try await self.client.execute(
             operation: "GetMarketplaceRevenueShare", 
             path: "/", 
@@ -273,7 +273,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         catalog: CatalogName,
         productId: String,
         revision: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMarketplaceRevenueShareOutput {
         let input = GetMarketplaceRevenueShareInput(
             catalog: catalog, 
@@ -286,7 +286,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Retrieves the details of a specific marketplace revenue share allocation.
     @Sendable
     @inlinable
-    public func getMarketplaceRevenueShareAllocation(_ input: GetMarketplaceRevenueShareAllocationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMarketplaceRevenueShareAllocationOutput {
+    public func getMarketplaceRevenueShareAllocation(_ input: GetMarketplaceRevenueShareAllocationInput, logger: Logger = .current) async throws -> GetMarketplaceRevenueShareAllocationOutput {
         try await self.client.execute(
             operation: "GetMarketplaceRevenueShareAllocation", 
             path: "/", 
@@ -310,7 +310,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         marketplaceRevenueShareAllocationId: String,
         marketplaceRevenueShareRevision: String? = nil,
         productId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMarketplaceRevenueShareAllocationOutput {
         let input = GetMarketplaceRevenueShareAllocationInput(
             catalog: catalog, 
@@ -324,7 +324,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Retrieves the details of a specific revenue attribution.
     @Sendable
     @inlinable
-    public func getRevenueAttribution(_ input: GetRevenueAttributionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevenueAttributionOutput {
+    public func getRevenueAttribution(_ input: GetRevenueAttributionInput, logger: Logger = .current) async throws -> GetRevenueAttributionOutput {
         try await self.client.execute(
             operation: "GetRevenueAttribution", 
             path: "/", 
@@ -346,7 +346,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         catalog: CatalogName,
         identifier: String,
         revision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRevenueAttributionOutput {
         let input = GetRevenueAttributionInput(
             catalog: catalog, 
@@ -359,7 +359,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Retrieves a single allocation by its RevenueAttributionAllocationId. Supports optional point-in-time version queries.
     @Sendable
     @inlinable
-    public func getRevenueAttributionAllocation(_ input: GetRevenueAttributionAllocationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevenueAttributionAllocationOutput {
+    public func getRevenueAttributionAllocation(_ input: GetRevenueAttributionAllocationInput, logger: Logger = .current) async throws -> GetRevenueAttributionAllocationOutput {
         try await self.client.execute(
             operation: "GetRevenueAttributionAllocation", 
             path: "/", 
@@ -383,7 +383,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         revenueAttributionAllocationId: String,
         revenueAttributionIdentifier: String,
         revenueAttributionRevision: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRevenueAttributionAllocationOutput {
         let input = GetRevenueAttributionAllocationInput(
             catalog: catalog, 
@@ -397,7 +397,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Retrieves the current status of a previously submitted allocations task. When COMPLETE, includes the latest revision. When FAILED, includes error details.
     @Sendable
     @inlinable
-    public func getRevenueAttributionAllocationsTask(_ input: GetRevenueAttributionAllocationsTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRevenueAttributionAllocationsTaskOutput {
+    public func getRevenueAttributionAllocationsTask(_ input: GetRevenueAttributionAllocationsTaskInput, logger: Logger = .current) async throws -> GetRevenueAttributionAllocationsTaskOutput {
         try await self.client.execute(
             operation: "GetRevenueAttributionAllocationsTask", 
             path: "/", 
@@ -417,7 +417,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     public func getRevenueAttributionAllocationsTask(
         catalog: CatalogName,
         revenueAttributionIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRevenueAttributionAllocationsTaskOutput {
         let input = GetRevenueAttributionAllocationsTaskInput(
             catalog: catalog, 
@@ -429,7 +429,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Returns a paginated list of allocations under a marketplace revenue share, with optional filtering by status and effective date range. Supports historical reads at a specific share revision.
     @Sendable
     @inlinable
-    public func listMarketplaceRevenueShareAllocations(_ input: ListMarketplaceRevenueShareAllocationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMarketplaceRevenueShareAllocationsOutput {
+    public func listMarketplaceRevenueShareAllocations(_ input: ListMarketplaceRevenueShareAllocationsInput, logger: Logger = .current) async throws -> ListMarketplaceRevenueShareAllocationsOutput {
         try await self.client.execute(
             operation: "ListMarketplaceRevenueShareAllocations", 
             path: "/", 
@@ -465,7 +465,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         sortBy: MarketplaceRevenueShareAllocationSortField? = nil,
         sortOrder: SortOrder? = nil,
         status: AllocationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMarketplaceRevenueShareAllocationsOutput {
         let input = ListMarketplaceRevenueShareAllocationsInput(
             afterEffectiveFrom: afterEffectiveFrom, 
@@ -485,7 +485,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Returns a paginated list of marketplace revenue shares with optional filters.
     @Sendable
     @inlinable
-    public func listMarketplaceRevenueShares(_ input: ListMarketplaceRevenueSharesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMarketplaceRevenueSharesOutput {
+    public func listMarketplaceRevenueShares(_ input: ListMarketplaceRevenueSharesInput, logger: Logger = .current) async throws -> ListMarketplaceRevenueSharesOutput {
         try await self.client.execute(
             operation: "ListMarketplaceRevenueShares", 
             path: "/", 
@@ -519,7 +519,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         productIds: [String]? = nil,
         sortBy: MarketplaceRevenueShareSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMarketplaceRevenueSharesOutput {
         let input = ListMarketplaceRevenueSharesInput(
             catalog: catalog, 
@@ -538,7 +538,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Returns a paginated list of committed allocations with support for filtering by entity, customer, status, or date range.
     @Sendable
     @inlinable
-    public func listRevenueAttributionAllocations(_ input: ListRevenueAttributionAllocationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRevenueAttributionAllocationsOutput {
+    public func listRevenueAttributionAllocations(_ input: ListRevenueAttributionAllocationsInput, logger: Logger = .current) async throws -> ListRevenueAttributionAllocationsOutput {
         try await self.client.execute(
             operation: "ListRevenueAttributionAllocations", 
             path: "/", 
@@ -584,7 +584,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         sortBy: RevenueAttributionAllocationSortField? = nil,
         sortOrder: SortOrder? = nil,
         statusFilter: AllocationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRevenueAttributionAllocationsOutput {
         let input = ListRevenueAttributionAllocationsInput(
             afterEffectiveFrom: afterEffectiveFrom, 
@@ -609,7 +609,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Returns a paginated list of revenue attributions with optional filters.
     @Sendable
     @inlinable
-    public func listRevenueAttributions(_ input: ListRevenueAttributionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRevenueAttributionsOutput {
+    public func listRevenueAttributions(_ input: ListRevenueAttributionsInput, logger: Logger = .current) async throws -> ListRevenueAttributionsOutput {
         try await self.client.execute(
             operation: "ListRevenueAttributions", 
             path: "/", 
@@ -641,7 +641,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         nextToken: String? = nil,
         sortBy: AttributionSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRevenueAttributionsOutput {
         let input = ListRevenueAttributionsInput(
             catalog: catalog, 
@@ -659,7 +659,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Returns the tags associated with the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -677,7 +677,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -688,7 +688,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Submits a batch of up to 250 allocation changes (CREATE and/or UPDATE) for asynchronous processing. Returns a TaskId for tracking.
     @Sendable
     @inlinable
-    public func startRevenueAttributionAllocationsTask(_ input: StartRevenueAttributionAllocationsTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRevenueAttributionAllocationsTaskOutput {
+    public func startRevenueAttributionAllocationsTask(_ input: StartRevenueAttributionAllocationsTaskInput, logger: Logger = .current) async throws -> StartRevenueAttributionAllocationsTaskOutput {
         try await self.client.execute(
             operation: "StartRevenueAttributionAllocationsTask", 
             path: "/", 
@@ -716,7 +716,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         revenueAttributionIdentifier: String,
         revenueAttributionRevision: String,
         revenueShareAllocations: [RevenueShareAllocation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartRevenueAttributionAllocationsTaskOutput {
         let input = StartRevenueAttributionAllocationsTaskInput(
             catalog: catalog, 
@@ -732,7 +732,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Adds or overwrites one or more tags for the specified resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -752,7 +752,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -764,7 +764,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -784,7 +784,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -796,7 +796,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Updates an existing marketplace revenue share allocation. Supports modifying effective dates, revenue share percentage, and status with time-based mutability rules.
     @Sendable
     @inlinable
-    public func updateMarketplaceRevenueShareAllocation(_ input: UpdateMarketplaceRevenueShareAllocationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMarketplaceRevenueShareAllocationOutput {
+    public func updateMarketplaceRevenueShareAllocation(_ input: UpdateMarketplaceRevenueShareAllocationInput, logger: Logger = .current) async throws -> UpdateMarketplaceRevenueShareAllocationOutput {
         try await self.client.execute(
             operation: "UpdateMarketplaceRevenueShareAllocation", 
             path: "/", 
@@ -830,7 +830,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         productId: String,
         revenueSharePercent: String? = nil,
         status: AllocationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMarketplaceRevenueShareAllocationOutput {
         let input = UpdateMarketplaceRevenueShareAllocationInput(
             catalog: catalog, 
@@ -849,7 +849,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
     /// Updates an existing revenue attribution record.
     @Sendable
     @inlinable
-    public func updateRevenueAttribution(_ input: UpdateRevenueAttributionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRevenueAttributionOutput {
+    public func updateRevenueAttribution(_ input: UpdateRevenueAttributionInput, logger: Logger = .current) async throws -> UpdateRevenueAttributionOutput {
         try await self.client.execute(
             operation: "UpdateRevenueAttribution", 
             path: "/", 
@@ -875,7 +875,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
         description: String? = nil,
         identifier: String,
         revision: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRevenueAttributionOutput {
         let input = UpdateRevenueAttributionInput(
             catalog: catalog, 
@@ -909,7 +909,7 @@ extension PartnerCentralRevenueMeasurement {
     @inlinable
     public func listMarketplaceRevenueShareAllocationsPaginator(
         _ input: ListMarketplaceRevenueShareAllocationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMarketplaceRevenueShareAllocationsInput, ListMarketplaceRevenueShareAllocationsOutput> {
         return .init(
             input: input,
@@ -943,7 +943,7 @@ extension PartnerCentralRevenueMeasurement {
         sortBy: MarketplaceRevenueShareAllocationSortField? = nil,
         sortOrder: SortOrder? = nil,
         status: AllocationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMarketplaceRevenueShareAllocationsInput, ListMarketplaceRevenueShareAllocationsOutput> {
         let input = ListMarketplaceRevenueShareAllocationsInput(
             afterEffectiveFrom: afterEffectiveFrom, 
@@ -967,7 +967,7 @@ extension PartnerCentralRevenueMeasurement {
     @inlinable
     public func listMarketplaceRevenueSharesPaginator(
         _ input: ListMarketplaceRevenueSharesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMarketplaceRevenueSharesInput, ListMarketplaceRevenueSharesOutput> {
         return .init(
             input: input,
@@ -999,7 +999,7 @@ extension PartnerCentralRevenueMeasurement {
         productIds: [String]? = nil,
         sortBy: MarketplaceRevenueShareSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMarketplaceRevenueSharesInput, ListMarketplaceRevenueSharesOutput> {
         let input = ListMarketplaceRevenueSharesInput(
             catalog: catalog, 
@@ -1022,7 +1022,7 @@ extension PartnerCentralRevenueMeasurement {
     @inlinable
     public func listRevenueAttributionAllocationsPaginator(
         _ input: ListRevenueAttributionAllocationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRevenueAttributionAllocationsInput, ListRevenueAttributionAllocationsOutput> {
         return .init(
             input: input,
@@ -1066,7 +1066,7 @@ extension PartnerCentralRevenueMeasurement {
         sortBy: RevenueAttributionAllocationSortField? = nil,
         sortOrder: SortOrder? = nil,
         statusFilter: AllocationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRevenueAttributionAllocationsInput, ListRevenueAttributionAllocationsOutput> {
         let input = ListRevenueAttributionAllocationsInput(
             afterEffectiveFrom: afterEffectiveFrom, 
@@ -1095,7 +1095,7 @@ extension PartnerCentralRevenueMeasurement {
     @inlinable
     public func listRevenueAttributionsPaginator(
         _ input: ListRevenueAttributionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRevenueAttributionsInput, ListRevenueAttributionsOutput> {
         return .init(
             input: input,
@@ -1125,7 +1125,7 @@ extension PartnerCentralRevenueMeasurement {
         maxResults: Int? = nil,
         sortBy: AttributionSortBy? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRevenueAttributionsInput, ListRevenueAttributionsOutput> {
         let input = ListRevenueAttributionsInput(
             catalog: catalog, 

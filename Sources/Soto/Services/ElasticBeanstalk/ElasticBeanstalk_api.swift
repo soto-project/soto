@@ -171,7 +171,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Cancels in-progress environment configuration update or application version deployment.
     @Sendable
     @inlinable
-    public func abortEnvironmentUpdate(_ input: AbortEnvironmentUpdateMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func abortEnvironmentUpdate(_ input: AbortEnvironmentUpdateMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AbortEnvironmentUpdate", 
             path: "/", 
@@ -191,7 +191,7 @@ public struct ElasticBeanstalk: AWSService {
     public func abortEnvironmentUpdate(
         environmentId: String? = nil,
         environmentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AbortEnvironmentUpdateMessage(
             environmentId: environmentId, 
@@ -203,7 +203,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Applies a scheduled managed action immediately. A managed action can be applied only if its status is Scheduled. Get the status and action ID of a managed action with DescribeEnvironmentManagedActions.
     @Sendable
     @inlinable
-    public func applyEnvironmentManagedAction(_ input: ApplyEnvironmentManagedActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplyEnvironmentManagedActionResult {
+    public func applyEnvironmentManagedAction(_ input: ApplyEnvironmentManagedActionRequest, logger: Logger = .current) async throws -> ApplyEnvironmentManagedActionResult {
         try await self.client.execute(
             operation: "ApplyEnvironmentManagedAction", 
             path: "/", 
@@ -225,7 +225,7 @@ public struct ElasticBeanstalk: AWSService {
         actionId: String,
         environmentId: String? = nil,
         environmentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplyEnvironmentManagedActionResult {
         let input = ApplyEnvironmentManagedActionRequest(
             actionId: actionId, 
@@ -238,7 +238,7 @@ public struct ElasticBeanstalk: AWSService {
     ///  The operations role feature of Elastic Beanstalk is in beta release and is subject to change.  Add or change the operations role used by an environment. After this call is made, Elastic Beanstalk uses the associated operations role for permissions to downstream services during subsequent calls acting on this environment.
     @Sendable
     @inlinable
-    public func associateEnvironmentOperationsRole(_ input: AssociateEnvironmentOperationsRoleMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateEnvironmentOperationsRole(_ input: AssociateEnvironmentOperationsRoleMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateEnvironmentOperationsRole", 
             path: "/", 
@@ -258,7 +258,7 @@ public struct ElasticBeanstalk: AWSService {
     public func associateEnvironmentOperationsRole(
         environmentName: String,
         operationsRole: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateEnvironmentOperationsRoleMessage(
             environmentName: environmentName, 
@@ -270,7 +270,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Checks if the specified CNAME is available.
     @Sendable
     @inlinable
-    public func checkDNSAvailability(_ input: CheckDNSAvailabilityMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckDNSAvailabilityResultMessage {
+    public func checkDNSAvailability(_ input: CheckDNSAvailabilityMessage, logger: Logger = .current) async throws -> CheckDNSAvailabilityResultMessage {
         try await self.client.execute(
             operation: "CheckDNSAvailability", 
             path: "/", 
@@ -288,7 +288,7 @@ public struct ElasticBeanstalk: AWSService {
     @inlinable
     public func checkDNSAvailability(
         cnamePrefix: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckDNSAvailabilityResultMessage {
         let input = CheckDNSAvailabilityMessage(
             cnamePrefix: cnamePrefix
@@ -299,7 +299,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Create or update a group of environments that each run a separate component of a single application. Takes a list of version labels that specify application source bundles for each of the environments to create or update. The name of each environment and other required information must be included in the source bundles in an environment manifest named env.yaml. See Compose Environments for details.
     @Sendable
     @inlinable
-    public func composeEnvironments(_ input: ComposeEnvironmentsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EnvironmentDescriptionsMessage {
+    public func composeEnvironments(_ input: ComposeEnvironmentsMessage, logger: Logger = .current) async throws -> EnvironmentDescriptionsMessage {
         try await self.client.execute(
             operation: "ComposeEnvironments", 
             path: "/", 
@@ -321,7 +321,7 @@ public struct ElasticBeanstalk: AWSService {
         applicationName: String? = nil,
         groupName: String? = nil,
         versionLabels: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnvironmentDescriptionsMessage {
         let input = ComposeEnvironmentsMessage(
             applicationName: applicationName, 
@@ -334,7 +334,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Creates an application that has one configuration template named default and no application versions.
     @Sendable
     @inlinable
-    public func createApplication(_ input: CreateApplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplicationDescriptionMessage {
+    public func createApplication(_ input: CreateApplicationMessage, logger: Logger = .current) async throws -> ApplicationDescriptionMessage {
         try await self.client.execute(
             operation: "CreateApplication", 
             path: "/", 
@@ -358,7 +358,7 @@ public struct ElasticBeanstalk: AWSService {
         description: String? = nil,
         resourceLifecycleConfig: ApplicationResourceLifecycleConfig? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplicationDescriptionMessage {
         let input = CreateApplicationMessage(
             applicationName: applicationName, 
@@ -372,7 +372,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Creates an application version for the specified application. You can create an application version from a source bundle in Amazon S3, a commit in CodeCommit, or the output of an CodeBuild build as follows: Specify a commit in an CodeCommit repository with SourceBuildInformation. Specify a build in an CodeBuild with SourceBuildInformation and BuildConfiguration. Specify a source bundle in Amazon S3 with SourceBundle  Omit both SourceBuildInformation and SourceBundle to use the default sample application.  After you create an application version with a specified Amazon S3 bucket and key location, you can't change that Amazon S3 location. If you change the Amazon S3 location, you receive an exception when you attempt to launch an environment from the application version.
     @Sendable
     @inlinable
-    public func createApplicationVersion(_ input: CreateApplicationVersionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplicationVersionDescriptionMessage {
+    public func createApplicationVersion(_ input: CreateApplicationVersionMessage, logger: Logger = .current) async throws -> ApplicationVersionDescriptionMessage {
         try await self.client.execute(
             operation: "CreateApplicationVersion", 
             path: "/", 
@@ -408,7 +408,7 @@ public struct ElasticBeanstalk: AWSService {
         sourceBundle: S3Location? = nil,
         tags: [Tag]? = nil,
         versionLabel: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplicationVersionDescriptionMessage {
         let input = CreateApplicationVersionMessage(
             applicationName: applicationName, 
@@ -428,7 +428,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Creates an Elastic Beanstalk configuration template, associated with a specific Elastic Beanstalk application. You define application configuration settings in a configuration template. You can then use the configuration template to deploy different versions of the application with the same configuration settings. Templates aren't associated with any environment. The EnvironmentName response element is always null. Related Topics    DescribeConfigurationOptions     DescribeConfigurationSettings     ListAvailableSolutionStacks
     @Sendable
     @inlinable
-    public func createConfigurationTemplate(_ input: CreateConfigurationTemplateMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigurationSettingsDescription {
+    public func createConfigurationTemplate(_ input: CreateConfigurationTemplateMessage, logger: Logger = .current) async throws -> ConfigurationSettingsDescription {
         try await self.client.execute(
             operation: "CreateConfigurationTemplate", 
             path: "/", 
@@ -462,7 +462,7 @@ public struct ElasticBeanstalk: AWSService {
         sourceConfiguration: SourceConfiguration? = nil,
         tags: [Tag]? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigurationSettingsDescription {
         let input = CreateConfigurationTemplateMessage(
             applicationName: applicationName, 
@@ -481,7 +481,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Launches an Elastic Beanstalk environment for the specified application using the specified configuration.
     @Sendable
     @inlinable
-    public func createEnvironment(_ input: CreateEnvironmentMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EnvironmentDescription {
+    public func createEnvironment(_ input: CreateEnvironmentMessage, logger: Logger = .current) async throws -> EnvironmentDescription {
         try await self.client.execute(
             operation: "CreateEnvironment", 
             path: "/", 
@@ -525,7 +525,7 @@ public struct ElasticBeanstalk: AWSService {
         templateName: String? = nil,
         tier: EnvironmentTier? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnvironmentDescription {
         let input = CreateEnvironmentMessage(
             applicationName: applicationName, 
@@ -549,7 +549,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Create a new version of your custom platform.
     @Sendable
     @inlinable
-    public func createPlatformVersion(_ input: CreatePlatformVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePlatformVersionResult {
+    public func createPlatformVersion(_ input: CreatePlatformVersionRequest, logger: Logger = .current) async throws -> CreatePlatformVersionResult {
         try await self.client.execute(
             operation: "CreatePlatformVersion", 
             path: "/", 
@@ -577,7 +577,7 @@ public struct ElasticBeanstalk: AWSService {
         platformName: String,
         platformVersion: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePlatformVersionResult {
         let input = CreatePlatformVersionRequest(
             environmentName: environmentName, 
@@ -593,7 +593,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Creates a bucket in Amazon S3 to store application versions, logs, and other files used by Elastic Beanstalk environments. The Elastic Beanstalk console and EB CLI call this API the first time you create an environment in a region. If the storage location already exists, CreateStorageLocation still returns the bucket name but does not create a new bucket.
     @Sendable
     @inlinable
-    public func createStorageLocation(logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStorageLocationResultMessage {
+    public func createStorageLocation(logger: Logger = .current) async throws -> CreateStorageLocationResultMessage {
         try await self.client.execute(
             operation: "CreateStorageLocation", 
             path: "/", 
@@ -606,7 +606,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Deletes the specified application along with all associated versions and configurations. The application versions will not be deleted from your Amazon S3 bucket.  You cannot delete an application that has a running environment.
     @Sendable
     @inlinable
-    public func deleteApplication(_ input: DeleteApplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApplication(_ input: DeleteApplicationMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApplication", 
             path: "/", 
@@ -626,7 +626,7 @@ public struct ElasticBeanstalk: AWSService {
     public func deleteApplication(
         applicationName: String,
         terminateEnvByForce: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApplicationMessage(
             applicationName: applicationName, 
@@ -638,7 +638,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Deletes the specified version from the specified application.  You cannot delete an application version that is associated with a running environment.
     @Sendable
     @inlinable
-    public func deleteApplicationVersion(_ input: DeleteApplicationVersionMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteApplicationVersion(_ input: DeleteApplicationVersionMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteApplicationVersion", 
             path: "/", 
@@ -660,7 +660,7 @@ public struct ElasticBeanstalk: AWSService {
         applicationName: String,
         deleteSourceBundle: Bool? = nil,
         versionLabel: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteApplicationVersionMessage(
             applicationName: applicationName, 
@@ -673,7 +673,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Deletes the specified configuration template.  When you launch an environment using a configuration template, the environment gets a copy of the template. You can delete or modify the environment's copy of the template without affecting the running environment.
     @Sendable
     @inlinable
-    public func deleteConfigurationTemplate(_ input: DeleteConfigurationTemplateMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteConfigurationTemplate(_ input: DeleteConfigurationTemplateMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteConfigurationTemplate", 
             path: "/", 
@@ -693,7 +693,7 @@ public struct ElasticBeanstalk: AWSService {
     public func deleteConfigurationTemplate(
         applicationName: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteConfigurationTemplateMessage(
             applicationName: applicationName, 
@@ -705,7 +705,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Deletes the draft configuration associated with the running environment. Updating a running environment with any configuration changes creates a draft configuration set. You can get the draft configuration using DescribeConfigurationSettings while the update is in progress or if the update fails. The DeploymentStatus for the draft configuration indicates whether the deployment is in process or has failed. The draft configuration remains in existence until it is deleted with this action.
     @Sendable
     @inlinable
-    public func deleteEnvironmentConfiguration(_ input: DeleteEnvironmentConfigurationMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEnvironmentConfiguration(_ input: DeleteEnvironmentConfigurationMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEnvironmentConfiguration", 
             path: "/", 
@@ -725,7 +725,7 @@ public struct ElasticBeanstalk: AWSService {
     public func deleteEnvironmentConfiguration(
         applicationName: String,
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEnvironmentConfigurationMessage(
             applicationName: applicationName, 
@@ -737,7 +737,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Deletes the specified version of a custom platform.
     @Sendable
     @inlinable
-    public func deletePlatformVersion(_ input: DeletePlatformVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePlatformVersionResult {
+    public func deletePlatformVersion(_ input: DeletePlatformVersionRequest, logger: Logger = .current) async throws -> DeletePlatformVersionResult {
         try await self.client.execute(
             operation: "DeletePlatformVersion", 
             path: "/", 
@@ -755,7 +755,7 @@ public struct ElasticBeanstalk: AWSService {
     @inlinable
     public func deletePlatformVersion(
         platformArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePlatformVersionResult {
         let input = DeletePlatformVersionRequest(
             platformArn: platformArn
@@ -766,7 +766,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Returns attributes related to Elastic Beanstalk that are associated with the calling Amazon Web Services account. The result currently has one set of attributes—resource quotas. This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describeAccountAttributes(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountAttributesResult {
+    public func describeAccountAttributes(logger: Logger = .current) async throws -> DescribeAccountAttributesResult {
         try await self.client.execute(
             operation: "DescribeAccountAttributes", 
             path: "/", 
@@ -779,7 +779,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Retrieve a list of application versions. This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describeApplicationVersions(_ input: DescribeApplicationVersionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplicationVersionDescriptionsMessage {
+    public func describeApplicationVersions(_ input: DescribeApplicationVersionsMessage, logger: Logger = .current) async throws -> ApplicationVersionDescriptionsMessage {
         try await self.client.execute(
             operation: "DescribeApplicationVersions", 
             path: "/", 
@@ -803,7 +803,7 @@ public struct ElasticBeanstalk: AWSService {
         maxRecords: Int? = nil,
         nextToken: String? = nil,
         versionLabels: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplicationVersionDescriptionsMessage {
         let input = DescribeApplicationVersionsMessage(
             applicationName: applicationName, 
@@ -817,7 +817,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Returns the descriptions of existing applications. This action only returns information about applications that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access two of three applications. When the user calls the DescribeApplications action, the response will only include the two applications that the user has permission to access instead of all three applications. If the user doesn’t have access to any of the applications an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk environments. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describeApplications(_ input: DescribeApplicationsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplicationDescriptionsMessage {
+    public func describeApplications(_ input: DescribeApplicationsMessage, logger: Logger = .current) async throws -> ApplicationDescriptionsMessage {
         try await self.client.execute(
             operation: "DescribeApplications", 
             path: "/", 
@@ -835,7 +835,7 @@ public struct ElasticBeanstalk: AWSService {
     @inlinable
     public func describeApplications(
         applicationNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplicationDescriptionsMessage {
         let input = DescribeApplicationsMessage(
             applicationNames: applicationNames
@@ -846,7 +846,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Describes the configuration options that are used in a particular configuration template or environment, or that a specified solution stack defines. The description includes the values the options, their default values, and an indication of the required action on a running environment if an option value is changed. This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describeConfigurationOptions(_ input: DescribeConfigurationOptionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigurationOptionsDescription {
+    public func describeConfigurationOptions(_ input: DescribeConfigurationOptionsMessage, logger: Logger = .current) async throws -> ConfigurationOptionsDescription {
         try await self.client.execute(
             operation: "DescribeConfigurationOptions", 
             path: "/", 
@@ -874,7 +874,7 @@ public struct ElasticBeanstalk: AWSService {
         platformArn: String? = nil,
         solutionStackName: String? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigurationOptionsDescription {
         let input = DescribeConfigurationOptionsMessage(
             applicationName: applicationName, 
@@ -890,7 +890,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Returns a description of the settings for the specified configuration set, that is, either a configuration template or the configuration set associated with a running environment. When describing the settings for the configuration set associated with a running environment, it is possible to receive two sets of setting descriptions. One is the deployed configuration set, and the other is a draft configuration of an environment that is either in the process of deployment or that failed to deploy. This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.  Related Topics    DeleteEnvironmentConfiguration
     @Sendable
     @inlinable
-    public func describeConfigurationSettings(_ input: DescribeConfigurationSettingsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigurationSettingsDescriptions {
+    public func describeConfigurationSettings(_ input: DescribeConfigurationSettingsMessage, logger: Logger = .current) async throws -> ConfigurationSettingsDescriptions {
         try await self.client.execute(
             operation: "DescribeConfigurationSettings", 
             path: "/", 
@@ -912,7 +912,7 @@ public struct ElasticBeanstalk: AWSService {
         applicationName: String,
         environmentName: String? = nil,
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigurationSettingsDescriptions {
         let input = DescribeConfigurationSettingsMessage(
             applicationName: applicationName, 
@@ -925,7 +925,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Returns information about the overall health of the specified environment. The DescribeEnvironmentHealth operation is only available with Elastic Beanstalk Enhanced Health. This action only returns information about environments that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three environments. When the user calls this action, the response will only include the one environment that the user has permission to access instead of all three environments. If the user doesn’t have access to any of the environments an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk environments. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describeEnvironmentHealth(_ input: DescribeEnvironmentHealthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEnvironmentHealthResult {
+    public func describeEnvironmentHealth(_ input: DescribeEnvironmentHealthRequest, logger: Logger = .current) async throws -> DescribeEnvironmentHealthResult {
         try await self.client.execute(
             operation: "DescribeEnvironmentHealth", 
             path: "/", 
@@ -947,7 +947,7 @@ public struct ElasticBeanstalk: AWSService {
         attributeNames: [EnvironmentHealthAttribute]? = nil,
         environmentId: String? = nil,
         environmentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEnvironmentHealthResult {
         let input = DescribeEnvironmentHealthRequest(
             attributeNames: attributeNames, 
@@ -960,7 +960,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Lists an environment's completed and failed managed actions.
     @Sendable
     @inlinable
-    public func describeEnvironmentManagedActionHistory(_ input: DescribeEnvironmentManagedActionHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEnvironmentManagedActionHistoryResult {
+    public func describeEnvironmentManagedActionHistory(_ input: DescribeEnvironmentManagedActionHistoryRequest, logger: Logger = .current) async throws -> DescribeEnvironmentManagedActionHistoryResult {
         try await self.client.execute(
             operation: "DescribeEnvironmentManagedActionHistory", 
             path: "/", 
@@ -984,7 +984,7 @@ public struct ElasticBeanstalk: AWSService {
         environmentName: String? = nil,
         maxItems: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEnvironmentManagedActionHistoryResult {
         let input = DescribeEnvironmentManagedActionHistoryRequest(
             environmentId: environmentId, 
@@ -998,7 +998,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Lists an environment's upcoming and in-progress managed actions. This action only returns information about environments that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three environments. When the user calls this action, the response will only include the one environment that the user has permission to access instead of all three environments. If the user doesn’t have access to any of the environments an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk environments. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describeEnvironmentManagedActions(_ input: DescribeEnvironmentManagedActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEnvironmentManagedActionsResult {
+    public func describeEnvironmentManagedActions(_ input: DescribeEnvironmentManagedActionsRequest, logger: Logger = .current) async throws -> DescribeEnvironmentManagedActionsResult {
         try await self.client.execute(
             operation: "DescribeEnvironmentManagedActions", 
             path: "/", 
@@ -1020,7 +1020,7 @@ public struct ElasticBeanstalk: AWSService {
         environmentId: String? = nil,
         environmentName: String? = nil,
         status: ActionStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEnvironmentManagedActionsResult {
         let input = DescribeEnvironmentManagedActionsRequest(
             environmentId: environmentId, 
@@ -1033,7 +1033,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Returns Amazon Web Services resources for this environment.
     @Sendable
     @inlinable
-    public func describeEnvironmentResources(_ input: DescribeEnvironmentResourcesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EnvironmentResourceDescriptionsMessage {
+    public func describeEnvironmentResources(_ input: DescribeEnvironmentResourcesMessage, logger: Logger = .current) async throws -> EnvironmentResourceDescriptionsMessage {
         try await self.client.execute(
             operation: "DescribeEnvironmentResources", 
             path: "/", 
@@ -1053,7 +1053,7 @@ public struct ElasticBeanstalk: AWSService {
     public func describeEnvironmentResources(
         environmentId: String? = nil,
         environmentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnvironmentResourceDescriptionsMessage {
         let input = DescribeEnvironmentResourcesMessage(
             environmentId: environmentId, 
@@ -1065,7 +1065,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Returns descriptions for existing environments. This action only returns information about environments that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three environments. When the user calls the DescribeEnvironments action, the response will only include the one environment that the user has permission to access instead of all three environments. If the user doesn’t have access to any of the environments an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk environments. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describeEnvironments(_ input: DescribeEnvironmentsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EnvironmentDescriptionsMessage {
+    public func describeEnvironments(_ input: DescribeEnvironmentsMessage, logger: Logger = .current) async throws -> EnvironmentDescriptionsMessage {
         try await self.client.execute(
             operation: "DescribeEnvironments", 
             path: "/", 
@@ -1097,7 +1097,7 @@ public struct ElasticBeanstalk: AWSService {
         maxRecords: Int? = nil,
         nextToken: String? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnvironmentDescriptionsMessage {
         let input = DescribeEnvironmentsMessage(
             applicationName: applicationName, 
@@ -1115,7 +1115,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Returns list of event descriptions matching criteria up to the last 6 weeks. This action returns the most recent 1,000 events from the specified NextToken. This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EventDescriptionsMessage {
+    public func describeEvents(_ input: DescribeEventsMessage, logger: Logger = .current) async throws -> EventDescriptionsMessage {
         try await self.client.execute(
             operation: "DescribeEvents", 
             path: "/", 
@@ -1155,7 +1155,7 @@ public struct ElasticBeanstalk: AWSService {
         startTime: Date? = nil,
         templateName: String? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EventDescriptionsMessage {
         let input = DescribeEventsMessage(
             applicationName: applicationName, 
@@ -1177,7 +1177,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Retrieves detailed information about the health of instances in your Elastic Beanstalk environments. This operation requires enhanced health reporting. This action only returns information about environments that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three environments. When the user calls this action, the response will only include the one environment that the user has permission to access instead of all three environments. If the user doesn’t have access to any of the environments an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk environments. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describeInstancesHealth(_ input: DescribeInstancesHealthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInstancesHealthResult {
+    public func describeInstancesHealth(_ input: DescribeInstancesHealthRequest, logger: Logger = .current) async throws -> DescribeInstancesHealthResult {
         try await self.client.execute(
             operation: "DescribeInstancesHealth", 
             path: "/", 
@@ -1201,7 +1201,7 @@ public struct ElasticBeanstalk: AWSService {
         environmentId: String? = nil,
         environmentName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInstancesHealthResult {
         let input = DescribeInstancesHealthRequest(
             attributeNames: attributeNames, 
@@ -1215,7 +1215,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Describes a platform version. Provides full details. Compare to ListPlatformVersions, which provides summary information about a list of platform versions. For definitions of platform version and other platform-related terms, see Elastic Beanstalk Platforms Glossary. This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func describePlatformVersion(_ input: DescribePlatformVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePlatformVersionResult {
+    public func describePlatformVersion(_ input: DescribePlatformVersionRequest, logger: Logger = .current) async throws -> DescribePlatformVersionResult {
         try await self.client.execute(
             operation: "DescribePlatformVersion", 
             path: "/", 
@@ -1233,7 +1233,7 @@ public struct ElasticBeanstalk: AWSService {
     @inlinable
     public func describePlatformVersion(
         platformArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribePlatformVersionResult {
         let input = DescribePlatformVersionRequest(
             platformArn: platformArn
@@ -1244,7 +1244,7 @@ public struct ElasticBeanstalk: AWSService {
     ///  The operations role feature of Elastic Beanstalk is in beta release and is subject to change.  Disassociate the operations role from an environment. After this call is made, Elastic Beanstalk uses the caller's permissions for permissions to downstream services during subsequent calls acting on this environment.
     @Sendable
     @inlinable
-    public func disassociateEnvironmentOperationsRole(_ input: DisassociateEnvironmentOperationsRoleMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateEnvironmentOperationsRole(_ input: DisassociateEnvironmentOperationsRoleMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateEnvironmentOperationsRole", 
             path: "/", 
@@ -1262,7 +1262,7 @@ public struct ElasticBeanstalk: AWSService {
     @inlinable
     public func disassociateEnvironmentOperationsRole(
         environmentName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateEnvironmentOperationsRoleMessage(
             environmentName: environmentName
@@ -1273,7 +1273,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Returns a list of the available solution stack names, with the public version first and then in reverse chronological order. This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func listAvailableSolutionStacks(logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableSolutionStacksResultMessage {
+    public func listAvailableSolutionStacks(logger: Logger = .current) async throws -> ListAvailableSolutionStacksResultMessage {
         try await self.client.execute(
             operation: "ListAvailableSolutionStacks", 
             path: "/", 
@@ -1286,7 +1286,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Lists the platform branches available for your account in an Amazon Web Services Region. Provides summary information about each platform branch. For definitions of platform branch and other platform-related terms, see Elastic Beanstalk Platforms Glossary. This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func listPlatformBranches(_ input: ListPlatformBranchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlatformBranchesResult {
+    public func listPlatformBranches(_ input: ListPlatformBranchesRequest, logger: Logger = .current) async throws -> ListPlatformBranchesResult {
         try await self.client.execute(
             operation: "ListPlatformBranches", 
             path: "/", 
@@ -1308,7 +1308,7 @@ public struct ElasticBeanstalk: AWSService {
         filters: [SearchFilter]? = nil,
         maxRecords: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlatformBranchesResult {
         let input = ListPlatformBranchesRequest(
             filters: filters, 
@@ -1321,7 +1321,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Lists the platform versions available for your account in an Amazon Web Services Region. Provides summary information about each platform version. Compare to DescribePlatformVersion, which provides full details about a single platform version. This action only returns information about platform versions that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of ten platform versions. When the user calls the ListPlatformVersions action, the response will only include the one platform version that the user has permission to access instead of all ten platform versions. If the user doesn’t have access to any of the platform versions an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk environments. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.  For definitions of platform version and other platform-related terms, see Elastic Beanstalk Platforms Glossary.
     @Sendable
     @inlinable
-    public func listPlatformVersions(_ input: ListPlatformVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPlatformVersionsResult {
+    public func listPlatformVersions(_ input: ListPlatformVersionsRequest, logger: Logger = .current) async throws -> ListPlatformVersionsResult {
         try await self.client.execute(
             operation: "ListPlatformVersions", 
             path: "/", 
@@ -1343,7 +1343,7 @@ public struct ElasticBeanstalk: AWSService {
         filters: [PlatformFilter]? = nil,
         maxRecords: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPlatformVersionsResult {
         let input = ListPlatformVersionsRequest(
             filters: filters, 
@@ -1356,7 +1356,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Return the tags applied to an Elastic Beanstalk resource. The response contains a list of tag key-value pairs. Elastic Beanstalk supports tagging of all of its resources. For details about resource tagging, see Tagging Application Resources. This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.  The AWSElasticBeanstalkReadOnly managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see  Managing Elastic Beanstalk user policies in the Elastic Beanstalk Developer Guide. For detailed instructions to attach a policy to a user or group, see the section  Controlling access with managed policies in the same topic.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ResourceTagsDescriptionMessage {
+    public func listTagsForResource(_ input: ListTagsForResourceMessage, logger: Logger = .current) async throws -> ResourceTagsDescriptionMessage {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -1374,7 +1374,7 @@ public struct ElasticBeanstalk: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResourceTagsDescriptionMessage {
         let input = ListTagsForResourceMessage(
             resourceArn: resourceArn
@@ -1385,7 +1385,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Deletes and recreates all of the Amazon Web Services resources (for example: the Auto Scaling group, load balancer, etc.) for a specified environment and forces a restart.
     @Sendable
     @inlinable
-    public func rebuildEnvironment(_ input: RebuildEnvironmentMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func rebuildEnvironment(_ input: RebuildEnvironmentMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RebuildEnvironment", 
             path: "/", 
@@ -1405,7 +1405,7 @@ public struct ElasticBeanstalk: AWSService {
     public func rebuildEnvironment(
         environmentId: String? = nil,
         environmentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RebuildEnvironmentMessage(
             environmentId: environmentId, 
@@ -1417,7 +1417,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Initiates a request to compile the specified type of information of the deployed environment. Setting the InfoType to tail compiles the last lines from the application server log files of every Amazon EC2 instance in your environment.  Setting the InfoType to bundle compresses the application server log files for every Amazon EC2 instance into a .zip file. Legacy and .NET containers do not support bundle logs.  Setting the InfoType to analyze collects recent events, instance health, and logs from your environment and sends them to Amazon Bedrock in your account to generate diagnostic insights and recommended next steps.  Use RetrieveEnvironmentInfo to obtain the set of logs.  Related Topics    RetrieveEnvironmentInfo
     @Sendable
     @inlinable
-    public func requestEnvironmentInfo(_ input: RequestEnvironmentInfoMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func requestEnvironmentInfo(_ input: RequestEnvironmentInfoMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RequestEnvironmentInfo", 
             path: "/", 
@@ -1439,7 +1439,7 @@ public struct ElasticBeanstalk: AWSService {
         environmentId: String? = nil,
         environmentName: String? = nil,
         infoType: EnvironmentInfoType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RequestEnvironmentInfoMessage(
             environmentId: environmentId, 
@@ -1452,7 +1452,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Causes the environment to restart the application container server running on each Amazon EC2 instance.
     @Sendable
     @inlinable
-    public func restartAppServer(_ input: RestartAppServerMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func restartAppServer(_ input: RestartAppServerMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "RestartAppServer", 
             path: "/", 
@@ -1472,7 +1472,7 @@ public struct ElasticBeanstalk: AWSService {
     public func restartAppServer(
         environmentId: String? = nil,
         environmentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = RestartAppServerMessage(
             environmentId: environmentId, 
@@ -1484,7 +1484,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Retrieves the compiled information from a RequestEnvironmentInfo request. Related Topics    RequestEnvironmentInfo
     @Sendable
     @inlinable
-    public func retrieveEnvironmentInfo(_ input: RetrieveEnvironmentInfoMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RetrieveEnvironmentInfoResultMessage {
+    public func retrieveEnvironmentInfo(_ input: RetrieveEnvironmentInfoMessage, logger: Logger = .current) async throws -> RetrieveEnvironmentInfoResultMessage {
         try await self.client.execute(
             operation: "RetrieveEnvironmentInfo", 
             path: "/", 
@@ -1506,7 +1506,7 @@ public struct ElasticBeanstalk: AWSService {
         environmentId: String? = nil,
         environmentName: String? = nil,
         infoType: EnvironmentInfoType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RetrieveEnvironmentInfoResultMessage {
         let input = RetrieveEnvironmentInfoMessage(
             environmentId: environmentId, 
@@ -1519,7 +1519,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Swaps the CNAMEs of two environments.
     @Sendable
     @inlinable
-    public func swapEnvironmentCNAMEs(_ input: SwapEnvironmentCNAMEsMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func swapEnvironmentCNAMEs(_ input: SwapEnvironmentCNAMEsMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SwapEnvironmentCNAMEs", 
             path: "/", 
@@ -1543,7 +1543,7 @@ public struct ElasticBeanstalk: AWSService {
         destinationEnvironmentName: String? = nil,
         sourceEnvironmentId: String? = nil,
         sourceEnvironmentName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SwapEnvironmentCNAMEsMessage(
             destinationEnvironmentId: destinationEnvironmentId, 
@@ -1557,7 +1557,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Terminates the specified environment.
     @Sendable
     @inlinable
-    public func terminateEnvironment(_ input: TerminateEnvironmentMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EnvironmentDescription {
+    public func terminateEnvironment(_ input: TerminateEnvironmentMessage, logger: Logger = .current) async throws -> EnvironmentDescription {
         try await self.client.execute(
             operation: "TerminateEnvironment", 
             path: "/", 
@@ -1581,7 +1581,7 @@ public struct ElasticBeanstalk: AWSService {
         environmentName: String? = nil,
         forceTerminate: Bool? = nil,
         terminateResources: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnvironmentDescription {
         let input = TerminateEnvironmentMessage(
             environmentId: environmentId, 
@@ -1595,7 +1595,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Updates the specified application to have the specified properties.  If a property (for example, description) is not provided, the value remains unchanged. To clear these properties, specify an empty string.
     @Sendable
     @inlinable
-    public func updateApplication(_ input: UpdateApplicationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplicationDescriptionMessage {
+    public func updateApplication(_ input: UpdateApplicationMessage, logger: Logger = .current) async throws -> ApplicationDescriptionMessage {
         try await self.client.execute(
             operation: "UpdateApplication", 
             path: "/", 
@@ -1615,7 +1615,7 @@ public struct ElasticBeanstalk: AWSService {
     public func updateApplication(
         applicationName: String,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplicationDescriptionMessage {
         let input = UpdateApplicationMessage(
             applicationName: applicationName, 
@@ -1627,7 +1627,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Modifies lifecycle settings for an application.
     @Sendable
     @inlinable
-    public func updateApplicationResourceLifecycle(_ input: UpdateApplicationResourceLifecycleMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplicationResourceLifecycleDescriptionMessage {
+    public func updateApplicationResourceLifecycle(_ input: UpdateApplicationResourceLifecycleMessage, logger: Logger = .current) async throws -> ApplicationResourceLifecycleDescriptionMessage {
         try await self.client.execute(
             operation: "UpdateApplicationResourceLifecycle", 
             path: "/", 
@@ -1647,7 +1647,7 @@ public struct ElasticBeanstalk: AWSService {
     public func updateApplicationResourceLifecycle(
         applicationName: String,
         resourceLifecycleConfig: ApplicationResourceLifecycleConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplicationResourceLifecycleDescriptionMessage {
         let input = UpdateApplicationResourceLifecycleMessage(
             applicationName: applicationName, 
@@ -1659,7 +1659,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Updates the specified application version to have the specified properties.  If a property (for example, description) is not provided, the value remains unchanged. To clear properties, specify an empty string.
     @Sendable
     @inlinable
-    public func updateApplicationVersion(_ input: UpdateApplicationVersionMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplicationVersionDescriptionMessage {
+    public func updateApplicationVersion(_ input: UpdateApplicationVersionMessage, logger: Logger = .current) async throws -> ApplicationVersionDescriptionMessage {
         try await self.client.execute(
             operation: "UpdateApplicationVersion", 
             path: "/", 
@@ -1681,7 +1681,7 @@ public struct ElasticBeanstalk: AWSService {
         applicationName: String,
         description: String? = nil,
         versionLabel: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplicationVersionDescriptionMessage {
         let input = UpdateApplicationVersionMessage(
             applicationName: applicationName, 
@@ -1694,7 +1694,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Updates the specified configuration template to have the specified properties or configuration option values.  If a property (for example, ApplicationName) is not provided, its value remains unchanged. To clear such properties, specify an empty string.  Related Topics    DescribeConfigurationOptions
     @Sendable
     @inlinable
-    public func updateConfigurationTemplate(_ input: UpdateConfigurationTemplateMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigurationSettingsDescription {
+    public func updateConfigurationTemplate(_ input: UpdateConfigurationTemplateMessage, logger: Logger = .current) async throws -> ConfigurationSettingsDescription {
         try await self.client.execute(
             operation: "UpdateConfigurationTemplate", 
             path: "/", 
@@ -1720,7 +1720,7 @@ public struct ElasticBeanstalk: AWSService {
         optionSettings: [ConfigurationOptionSetting]? = nil,
         optionsToRemove: [OptionSpecification]? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigurationSettingsDescription {
         let input = UpdateConfigurationTemplateMessage(
             applicationName: applicationName, 
@@ -1735,7 +1735,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Updates the environment description, deploys a new application version, updates the configuration settings to an entirely new configuration template, or updates select configuration option values in the running environment. Attempting to update both the release and configuration is not allowed and Elastic Beanstalk returns an InvalidParameterCombination error.  When updating the configuration settings to a new template or individual settings, a draft configuration is created and DescribeConfigurationSettings for this environment returns two setting descriptions with different DeploymentStatus values.
     @Sendable
     @inlinable
-    public func updateEnvironment(_ input: UpdateEnvironmentMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> EnvironmentDescription {
+    public func updateEnvironment(_ input: UpdateEnvironmentMessage, logger: Logger = .current) async throws -> EnvironmentDescription {
         try await self.client.execute(
             operation: "UpdateEnvironment", 
             path: "/", 
@@ -1775,7 +1775,7 @@ public struct ElasticBeanstalk: AWSService {
         templateName: String? = nil,
         tier: EnvironmentTier? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnvironmentDescription {
         let input = UpdateEnvironmentMessage(
             applicationName: applicationName, 
@@ -1797,7 +1797,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Update the list of tags applied to an Elastic Beanstalk resource. Two lists can be passed: TagsToAdd for tags to add or update, and TagsToRemove. Elastic Beanstalk supports tagging of all of its resources. For details about resource tagging, see Tagging Application Resources. If you create a custom policy to control permission to this operation, specify one of the following two virtual actions (or both) instead of the API operation name:  elasticbeanstalk:AddTags  Controls permission to call UpdateTagsForResource and pass a list of tags to add in the TagsToAdd parameter.  elasticbeanstalk:RemoveTags  Controls permission to call UpdateTagsForResource and pass a list of tag keys to remove in the TagsToRemove parameter.   For details about creating a custom user policy, see Creating a Custom User Policy.
     @Sendable
     @inlinable
-    public func updateTagsForResource(_ input: UpdateTagsForResourceMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateTagsForResource(_ input: UpdateTagsForResourceMessage, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateTagsForResource", 
             path: "/", 
@@ -1819,7 +1819,7 @@ public struct ElasticBeanstalk: AWSService {
         resourceArn: String,
         tagsToAdd: [Tag]? = nil,
         tagsToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateTagsForResourceMessage(
             resourceArn: resourceArn, 
@@ -1832,7 +1832,7 @@ public struct ElasticBeanstalk: AWSService {
     /// Takes a set of configuration settings and either a configuration template or environment, and determines whether those values are valid. This action returns a list of messages indicating any errors or warnings associated with the selection of option values.
     @Sendable
     @inlinable
-    public func validateConfigurationSettings(_ input: ValidateConfigurationSettingsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigurationSettingsValidationMessages {
+    public func validateConfigurationSettings(_ input: ValidateConfigurationSettingsMessage, logger: Logger = .current) async throws -> ConfigurationSettingsValidationMessages {
         try await self.client.execute(
             operation: "ValidateConfigurationSettings", 
             path: "/", 
@@ -1856,7 +1856,7 @@ public struct ElasticBeanstalk: AWSService {
         environmentName: String? = nil,
         optionSettings: [ConfigurationOptionSetting],
         templateName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ConfigurationSettingsValidationMessages {
         let input = ValidateConfigurationSettingsMessage(
             applicationName: applicationName, 
@@ -1889,7 +1889,7 @@ extension ElasticBeanstalk {
     @inlinable
     public func describeEnvironmentManagedActionHistoryPaginator(
         _ input: DescribeEnvironmentManagedActionHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEnvironmentManagedActionHistoryRequest, DescribeEnvironmentManagedActionHistoryResult> {
         return .init(
             input: input,
@@ -1911,7 +1911,7 @@ extension ElasticBeanstalk {
         environmentId: String? = nil,
         environmentName: String? = nil,
         maxItems: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEnvironmentManagedActionHistoryRequest, DescribeEnvironmentManagedActionHistoryResult> {
         let input = DescribeEnvironmentManagedActionHistoryRequest(
             environmentId: environmentId, 
@@ -1929,7 +1929,7 @@ extension ElasticBeanstalk {
     @inlinable
     public func describeEventsPaginator(
         _ input: DescribeEventsMessage,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, EventDescriptionsMessage> {
         return .init(
             input: input,
@@ -1967,7 +1967,7 @@ extension ElasticBeanstalk {
         startTime: Date? = nil,
         templateName: String? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventsMessage, EventDescriptionsMessage> {
         let input = DescribeEventsMessage(
             applicationName: applicationName, 
@@ -1993,7 +1993,7 @@ extension ElasticBeanstalk {
     @inlinable
     public func listPlatformBranchesPaginator(
         _ input: ListPlatformBranchesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlatformBranchesRequest, ListPlatformBranchesResult> {
         return .init(
             input: input,
@@ -2013,7 +2013,7 @@ extension ElasticBeanstalk {
     public func listPlatformBranchesPaginator(
         filters: [SearchFilter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlatformBranchesRequest, ListPlatformBranchesResult> {
         let input = ListPlatformBranchesRequest(
             filters: filters, 
@@ -2030,7 +2030,7 @@ extension ElasticBeanstalk {
     @inlinable
     public func listPlatformVersionsPaginator(
         _ input: ListPlatformVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPlatformVersionsRequest, ListPlatformVersionsResult> {
         return .init(
             input: input,
@@ -2050,7 +2050,7 @@ extension ElasticBeanstalk {
     public func listPlatformVersionsPaginator(
         filters: [PlatformFilter]? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPlatformVersionsRequest, ListPlatformVersionsResult> {
         let input = ListPlatformVersionsRequest(
             filters: filters, 
@@ -2127,7 +2127,7 @@ extension ElasticBeanstalk {
     public func waitUntilEnvironmentExists(
         _ input: DescribeEnvironmentsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeEnvironmentsMessage, _>(
             acceptors: [
@@ -2161,7 +2161,7 @@ extension ElasticBeanstalk {
         maxRecords: Int? = nil,
         nextToken: String? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeEnvironmentsMessage(
             applicationName: applicationName, 
@@ -2185,7 +2185,7 @@ extension ElasticBeanstalk {
     public func waitUntilEnvironmentTerminated(
         _ input: DescribeEnvironmentsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeEnvironmentsMessage, _>(
             acceptors: [
@@ -2219,7 +2219,7 @@ extension ElasticBeanstalk {
         maxRecords: Int? = nil,
         nextToken: String? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeEnvironmentsMessage(
             applicationName: applicationName, 
@@ -2243,7 +2243,7 @@ extension ElasticBeanstalk {
     public func waitUntilEnvironmentUpdated(
         _ input: DescribeEnvironmentsMessage,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeEnvironmentsMessage, _>(
             acceptors: [
@@ -2277,7 +2277,7 @@ extension ElasticBeanstalk {
         maxRecords: Int? = nil,
         nextToken: String? = nil,
         versionLabel: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DescribeEnvironmentsMessage(
             applicationName: applicationName, 

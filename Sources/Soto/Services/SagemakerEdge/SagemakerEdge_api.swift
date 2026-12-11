@@ -121,7 +121,7 @@ public struct SagemakerEdge: AWSService {
     /// Use to get the active deployments from a device.
     @Sendable
     @inlinable
-    public func getDeployments(_ input: GetDeploymentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentsResult {
+    public func getDeployments(_ input: GetDeploymentsRequest, logger: Logger = .current) async throws -> GetDeploymentsResult {
         try await self.client.execute(
             operation: "GetDeployments", 
             path: "/GetDeployments", 
@@ -141,7 +141,7 @@ public struct SagemakerEdge: AWSService {
     public func getDeployments(
         deviceFleetName: String? = nil,
         deviceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentsResult {
         let input = GetDeploymentsRequest(
             deviceFleetName: deviceFleetName, 
@@ -153,7 +153,7 @@ public struct SagemakerEdge: AWSService {
     /// Use to check if a device is registered with SageMaker Edge Manager.
     @Sendable
     @inlinable
-    public func getDeviceRegistration(_ input: GetDeviceRegistrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeviceRegistrationResult {
+    public func getDeviceRegistration(_ input: GetDeviceRegistrationRequest, logger: Logger = .current) async throws -> GetDeviceRegistrationResult {
         try await self.client.execute(
             operation: "GetDeviceRegistration", 
             path: "/GetDeviceRegistration", 
@@ -173,7 +173,7 @@ public struct SagemakerEdge: AWSService {
     public func getDeviceRegistration(
         deviceFleetName: String? = nil,
         deviceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeviceRegistrationResult {
         let input = GetDeviceRegistrationRequest(
             deviceFleetName: deviceFleetName, 
@@ -185,7 +185,7 @@ public struct SagemakerEdge: AWSService {
     /// Use to get the current status of devices registered on SageMaker Edge Manager.
     @Sendable
     @inlinable
-    public func sendHeartbeat(_ input: SendHeartbeatRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func sendHeartbeat(_ input: SendHeartbeatRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "SendHeartbeat", 
             path: "/SendHeartbeat", 
@@ -213,7 +213,7 @@ public struct SagemakerEdge: AWSService {
         deviceFleetName: String? = nil,
         deviceName: String? = nil,
         models: [Model]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = SendHeartbeatRequest(
             agentMetrics: agentMetrics, 

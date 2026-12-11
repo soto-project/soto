@@ -120,7 +120,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a deployment. A deployment applies one or more policies to the accounts and resources selected by a scope. Use isPublished to create the deployment in published (ACTIVE) or draft (DRAFT) state. The response includes coverage information and any warnings about the deployment.
     @Sendable
     @inlinable
-    public func createDeployment(_ input: CreateDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentOutput {
+    public func createDeployment(_ input: CreateDeploymentInput, logger: Logger = .current) async throws -> CreateDeploymentOutput {
         try await self.client.execute(
             operation: "CreateDeployment", 
             path: "/deployments", 
@@ -152,7 +152,7 @@ public struct NetworkSecurityManager: AWSService {
         deploymentName: String,
         isPublished: Bool? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeploymentOutput {
         let input = CreateDeploymentInput(
             associatedPolicyList: associatedPolicyList, 
@@ -170,7 +170,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a snapshot of the current published version of the specified deployment.
     @Sendable
     @inlinable
-    public func createDeploymentSnapshot(_ input: CreateDeploymentSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeploymentSnapshotOutput {
+    public func createDeploymentSnapshot(_ input: CreateDeploymentSnapshotInput, logger: Logger = .current) async throws -> CreateDeploymentSnapshotOutput {
         try await self.client.execute(
             operation: "CreateDeploymentSnapshot", 
             path: "/deployments/{deploymentIdentifier}/snapshots", 
@@ -192,7 +192,7 @@ public struct NetworkSecurityManager: AWSService {
         clientToken: String? = CreateDeploymentSnapshotInput.idempotencyToken(),
         deploymentIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeploymentSnapshotOutput {
         let input = CreateDeploymentSnapshotInput(
             clientToken: clientToken, 
@@ -205,7 +205,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced. Use isPublished to create the policy in published (ACTIVE) or draft (DRAFT) state.
     @Sendable
     @inlinable
-    public func createPolicy(_ input: CreatePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyOutput {
+    public func createPolicy(_ input: CreatePolicyInput, logger: Logger = .current) async throws -> CreatePolicyOutput {
         try await self.client.execute(
             operation: "CreatePolicy", 
             path: "/policies", 
@@ -239,7 +239,7 @@ public struct NetworkSecurityManager: AWSService {
         policyName: String,
         priority: Int,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyOutput {
         let input = CreatePolicyInput(
             associatedTemplateAndRuleList: associatedTemplateAndRuleList, 
@@ -258,7 +258,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a snapshot of the current published version of the specified policy.
     @Sendable
     @inlinable
-    public func createPolicySnapshot(_ input: CreatePolicySnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicySnapshotOutput {
+    public func createPolicySnapshot(_ input: CreatePolicySnapshotInput, logger: Logger = .current) async throws -> CreatePolicySnapshotOutput {
         try await self.client.execute(
             operation: "CreatePolicySnapshot", 
             path: "/policies/{policyIdentifier}/snapshots", 
@@ -280,7 +280,7 @@ public struct NetworkSecurityManager: AWSService {
         clientToken: String? = CreatePolicySnapshotInput.idempotencyToken(),
         policyIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicySnapshotOutput {
         let input = CreatePolicySnapshotInput(
             clientToken: clientToken, 
@@ -293,7 +293,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a rule. A rule defines a network security configuration to enforce, such as an AWS WAF rule group or configuration data. Use isPublished to create the rule in published (ACTIVE) or draft (DRAFT) state.
     @Sendable
     @inlinable
-    public func createRule(_ input: CreateRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleOutput {
+    public func createRule(_ input: CreateRuleInput, logger: Logger = .current) async throws -> CreateRuleOutput {
         try await self.client.execute(
             operation: "CreateRule", 
             path: "/rules", 
@@ -325,7 +325,7 @@ public struct NetworkSecurityManager: AWSService {
         ruleName: String,
         ruleType: RuleType,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleOutput {
         let input = CreateRuleInput(
             clientToken: clientToken, 
@@ -343,7 +343,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a snapshot of the current published version of the specified rule. A snapshot is an immutable, versioned copy that other resources can reference.
     @Sendable
     @inlinable
-    public func createRuleSnapshot(_ input: CreateRuleSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRuleSnapshotOutput {
+    public func createRuleSnapshot(_ input: CreateRuleSnapshotInput, logger: Logger = .current) async throws -> CreateRuleSnapshotOutput {
         try await self.client.execute(
             operation: "CreateRuleSnapshot", 
             path: "/rules/{ruleIdentifier}/snapshots", 
@@ -365,7 +365,7 @@ public struct NetworkSecurityManager: AWSService {
         clientToken: String? = CreateRuleSnapshotInput.idempotencyToken(),
         ruleIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRuleSnapshotOutput {
         let input = CreateRuleSnapshotInput(
             clientToken: clientToken, 
@@ -378,7 +378,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a scope. A scope selects the accounts and resources that a deployment applies to. Use isPublished to create the scope in published (ACTIVE) or draft (DRAFT) state.
     @Sendable
     @inlinable
-    public func createScope(_ input: CreateScopeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScopeOutput {
+    public func createScope(_ input: CreateScopeInput, logger: Logger = .current) async throws -> CreateScopeOutput {
         try await self.client.execute(
             operation: "CreateScope", 
             path: "/scopes", 
@@ -406,7 +406,7 @@ public struct NetworkSecurityManager: AWSService {
         scopeDescription: String? = nil,
         scopeName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScopeOutput {
         let input = CreateScopeInput(
             clientToken: clientToken, 
@@ -422,7 +422,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a snapshot of the current published version of the specified scope.
     @Sendable
     @inlinable
-    public func createScopeSnapshot(_ input: CreateScopeSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScopeSnapshotOutput {
+    public func createScopeSnapshot(_ input: CreateScopeSnapshotInput, logger: Logger = .current) async throws -> CreateScopeSnapshotOutput {
         try await self.client.execute(
             operation: "CreateScopeSnapshot", 
             path: "/scopes/{scopeIdentifier}/snapshots", 
@@ -444,7 +444,7 @@ public struct NetworkSecurityManager: AWSService {
         clientToken: String? = CreateScopeSnapshotInput.idempotencyToken(),
         scopeIdentifier: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScopeSnapshotOutput {
         let input = CreateScopeSnapshotInput(
             clientToken: clientToken, 
@@ -457,7 +457,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a template. A template groups one or more rules to simplify reuse across policies. You can also associate rules with a policy directly, without a template. Use isPublished to create the template in published (ACTIVE) or draft (DRAFT) state.
     @Sendable
     @inlinable
-    public func createTemplate(_ input: CreateTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateOutput {
+    public func createTemplate(_ input: CreateTemplateInput, logger: Logger = .current) async throws -> CreateTemplateOutput {
         try await self.client.execute(
             operation: "CreateTemplate", 
             path: "/templates", 
@@ -487,7 +487,7 @@ public struct NetworkSecurityManager: AWSService {
         tags: [String: String]? = nil,
         templateDescription: String? = nil,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateOutput {
         let input = CreateTemplateInput(
             associatedRuleList: associatedRuleList, 
@@ -504,7 +504,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Creates a snapshot of the current published version of the specified template.
     @Sendable
     @inlinable
-    public func createTemplateSnapshot(_ input: CreateTemplateSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTemplateSnapshotOutput {
+    public func createTemplateSnapshot(_ input: CreateTemplateSnapshotInput, logger: Logger = .current) async throws -> CreateTemplateSnapshotOutput {
         try await self.client.execute(
             operation: "CreateTemplateSnapshot", 
             path: "/templates/{templateIdentifier}/snapshots", 
@@ -526,7 +526,7 @@ public struct NetworkSecurityManager: AWSService {
         clientToken: String? = CreateTemplateSnapshotInput.idempotencyToken(),
         tags: [String: String]? = nil,
         templateIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTemplateSnapshotOutput {
         let input = CreateTemplateSnapshotInput(
             clientToken: clientToken, 
@@ -539,7 +539,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Removes the specified AWS Network Security Manager administrator account.
     @Sendable
     @inlinable
-    public func deleteAdminAccount(_ input: DeleteAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAdminAccount(_ input: DeleteAdminAccountRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAdminAccount", 
             path: "/admin-account/{accountId}", 
@@ -557,7 +557,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func deleteAdminAccount(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAdminAccountRequest(
             accountId: accountId
@@ -568,7 +568,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Deletes the specified deployment.
     @Sendable
     @inlinable
-    public func deleteDeployment(_ input: DeleteDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeployment(_ input: DeleteDeploymentInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeployment", 
             path: "/deployments/{deploymentIdentifier}", 
@@ -586,7 +586,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func deleteDeployment(
         deploymentIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeploymentInput(
             deploymentIdentifier: deploymentIdentifier
@@ -597,7 +597,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Deletes the specified policy.
     @Sendable
     @inlinable
-    public func deletePolicy(_ input: DeletePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deletePolicy(_ input: DeletePolicyInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeletePolicy", 
             path: "/policies/{policyIdentifier}", 
@@ -615,7 +615,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func deletePolicy(
         policyIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeletePolicyInput(
             policyIdentifier: policyIdentifier
@@ -626,7 +626,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Deletes the specified rule.
     @Sendable
     @inlinable
-    public func deleteRule(_ input: DeleteRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRule(_ input: DeleteRuleInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRule", 
             path: "/rules/{ruleIdentifier}", 
@@ -644,7 +644,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func deleteRule(
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRuleInput(
             ruleIdentifier: ruleIdentifier
@@ -655,7 +655,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Deletes the specified scope.
     @Sendable
     @inlinable
-    public func deleteScope(_ input: DeleteScopeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteScope(_ input: DeleteScopeInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteScope", 
             path: "/scopes/{scopeIdentifier}", 
@@ -673,7 +673,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func deleteScope(
         scopeIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteScopeInput(
             scopeIdentifier: scopeIdentifier
@@ -684,7 +684,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Deletes the specified template.
     @Sendable
     @inlinable
-    public func deleteTemplate(_ input: DeleteTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTemplate(_ input: DeleteTemplateInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTemplate", 
             path: "/templates/{templateIdentifier}", 
@@ -702,7 +702,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func deleteTemplate(
         templateIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTemplateInput(
             templateIdentifier: templateIdentifier
@@ -713,7 +713,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Generates a rule configuration from a natural-language description. Provide a prompt along with the rule's firewall type and rule type. The service returns a configuration that you can use when you create or update a rule. If you also provide an existing configuration, the service edits that configuration instead of generating a new one.
     @Sendable
     @inlinable
-    public func generateRuleConfiguration(_ input: GenerateRuleConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateRuleConfigurationResponse {
+    public func generateRuleConfiguration(_ input: GenerateRuleConfigurationRequest, logger: Logger = .current) async throws -> GenerateRuleConfigurationResponse {
         try await self.client.execute(
             operation: "GenerateRuleConfiguration", 
             path: "/GenerateRuleConfiguration", 
@@ -741,7 +741,7 @@ public struct NetworkSecurityManager: AWSService {
         ruleFirewallType: RuleFirewallType,
         ruleType: RuleType,
         wafConfigDataType: WAFConfigDataType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateRuleConfigurationResponse {
         let input = GenerateRuleConfigurationRequest(
             clientToken: clientToken, 
@@ -757,7 +757,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Retrieves the details of the specified AWS Network Security Manager administrator account.
     @Sendable
     @inlinable
-    public func getAdminAccount(_ input: GetAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAdminAccountResponse {
+    public func getAdminAccount(_ input: GetAdminAccountRequest, logger: Logger = .current) async throws -> GetAdminAccountResponse {
         try await self.client.execute(
             operation: "GetAdminAccount", 
             path: "/admin-account/{accountId}", 
@@ -775,7 +775,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func getAdminAccount(
         accountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAdminAccountResponse {
         let input = GetAdminAccountRequest(
             accountId: accountId
@@ -786,7 +786,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Retrieves the details of the specified deployment, including coverage information and any warnings.
     @Sendable
     @inlinable
-    public func getDeployment(_ input: GetDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentOutput {
+    public func getDeployment(_ input: GetDeploymentInput, logger: Logger = .current) async throws -> GetDeploymentOutput {
         try await self.client.execute(
             operation: "GetDeployment", 
             path: "/deployments/{deploymentIdentifier}", 
@@ -804,7 +804,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func getDeployment(
         deploymentIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeploymentOutput {
         let input = GetDeploymentInput(
             deploymentIdentifier: deploymentIdentifier
@@ -815,7 +815,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Retrieves the details of the specified policy.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyOutput {
+    public func getPolicy(_ input: GetPolicyInput, logger: Logger = .current) async throws -> GetPolicyOutput {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/policies/{policyIdentifier}", 
@@ -833,7 +833,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func getPolicy(
         policyIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyOutput {
         let input = GetPolicyInput(
             policyIdentifier: policyIdentifier
@@ -844,7 +844,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Retrieves the details of the specified rule.
     @Sendable
     @inlinable
-    public func getRule(_ input: GetRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRuleOutput {
+    public func getRule(_ input: GetRuleInput, logger: Logger = .current) async throws -> GetRuleOutput {
         try await self.client.execute(
             operation: "GetRule", 
             path: "/rules/{ruleIdentifier}", 
@@ -862,7 +862,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func getRule(
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRuleOutput {
         let input = GetRuleInput(
             ruleIdentifier: ruleIdentifier
@@ -873,7 +873,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Retrieves the details of the specified scope.
     @Sendable
     @inlinable
-    public func getScope(_ input: GetScopeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScopeOutput {
+    public func getScope(_ input: GetScopeInput, logger: Logger = .current) async throws -> GetScopeOutput {
         try await self.client.execute(
             operation: "GetScope", 
             path: "/scopes/{scopeIdentifier}", 
@@ -891,7 +891,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func getScope(
         scopeIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScopeOutput {
         let input = GetScopeInput(
             scopeIdentifier: scopeIdentifier
@@ -902,7 +902,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Retrieves the details of the specified template.
     @Sendable
     @inlinable
-    public func getTemplate(_ input: GetTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTemplateOutput {
+    public func getTemplate(_ input: GetTemplateInput, logger: Logger = .current) async throws -> GetTemplateOutput {
         try await self.client.execute(
             operation: "GetTemplate", 
             path: "/templates/{templateIdentifier}", 
@@ -920,7 +920,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func getTemplate(
         templateIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTemplateOutput {
         let input = GetTemplateInput(
             templateIdentifier: templateIdentifier
@@ -931,7 +931,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the AWS Network Security Manager administrator accounts in the organization.
     @Sendable
     @inlinable
-    public func listAdminAccounts(_ input: ListAdminAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAdminAccountsResponse {
+    public func listAdminAccounts(_ input: ListAdminAccountsRequest, logger: Logger = .current) async throws -> ListAdminAccountsResponse {
         try await self.client.execute(
             operation: "ListAdminAccounts", 
             path: "/admin-accounts", 
@@ -951,7 +951,7 @@ public struct NetworkSecurityManager: AWSService {
     public func listAdminAccounts(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAdminAccountsResponse {
         let input = ListAdminAccountsRequest(
             maxResults: maxResults, 
@@ -963,7 +963,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the aggregated synchronization statuses of resources across the deployments in your administrator account. You can filter the results by synchronization status and page through them.
     @Sendable
     @inlinable
-    public func listAggregateResourceSynchronizationStatuses(_ input: ListAggregateResourceSynchronizationStatusesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAggregateResourceSynchronizationStatusesOutput {
+    public func listAggregateResourceSynchronizationStatuses(_ input: ListAggregateResourceSynchronizationStatusesInput, logger: Logger = .current) async throws -> ListAggregateResourceSynchronizationStatusesOutput {
         try await self.client.execute(
             operation: "ListAggregateResourceSynchronizationStatuses", 
             path: "/aggregate-sync-statuses", 
@@ -985,7 +985,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         synchronizationStatus: SynchronizationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAggregateResourceSynchronizationStatusesOutput {
         let input = ListAggregateResourceSynchronizationStatusesInput(
             maxResults: maxResults, 
@@ -998,7 +998,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the snapshots of the specified deployment.
     @Sendable
     @inlinable
-    public func listDeploymentSnapshots(_ input: ListDeploymentSnapshotsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentSnapshotsOutput {
+    public func listDeploymentSnapshots(_ input: ListDeploymentSnapshotsInput, logger: Logger = .current) async throws -> ListDeploymentSnapshotsOutput {
         try await self.client.execute(
             operation: "ListDeploymentSnapshots", 
             path: "/deployments/{deploymentIdentifier}/snapshots", 
@@ -1020,7 +1020,7 @@ public struct NetworkSecurityManager: AWSService {
         deploymentIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentSnapshotsOutput {
         let input = ListDeploymentSnapshotsInput(
             deploymentIdentifier: deploymentIdentifier, 
@@ -1033,7 +1033,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the deployments in the account. You can filter the results by status and page through them using maxResults and nextToken.
     @Sendable
     @inlinable
-    public func listDeployments(_ input: ListDeploymentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentsOutput {
+    public func listDeployments(_ input: ListDeploymentsInput, logger: Logger = .current) async throws -> ListDeploymentsOutput {
         try await self.client.execute(
             operation: "ListDeployments", 
             path: "/deployments", 
@@ -1055,7 +1055,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeploymentsOutput {
         let input = ListDeploymentsInput(
             maxResults: maxResults, 
@@ -1068,7 +1068,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the policies in the account. You can filter the results by status and page through them using maxResults and nextToken.
     @Sendable
     @inlinable
-    public func listPolicies(_ input: ListPoliciesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoliciesOutput {
+    public func listPolicies(_ input: ListPoliciesInput, logger: Logger = .current) async throws -> ListPoliciesOutput {
         try await self.client.execute(
             operation: "ListPolicies", 
             path: "/policies", 
@@ -1090,7 +1090,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoliciesOutput {
         let input = ListPoliciesInput(
             maxResults: maxResults, 
@@ -1103,7 +1103,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the snapshots of the specified policy.
     @Sendable
     @inlinable
-    public func listPolicySnapshots(_ input: ListPolicySnapshotsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicySnapshotsOutput {
+    public func listPolicySnapshots(_ input: ListPolicySnapshotsInput, logger: Logger = .current) async throws -> ListPolicySnapshotsOutput {
         try await self.client.execute(
             operation: "ListPolicySnapshots", 
             path: "/policies/{policyIdentifier}/snapshots", 
@@ -1125,7 +1125,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicySnapshotsOutput {
         let input = ListPolicySnapshotsInput(
             maxResults: maxResults, 
@@ -1138,7 +1138,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the resources associated with the specified resource.
     @Sendable
     @inlinable
-    public func listResourceAssociations(_ input: ListResourceAssociationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceAssociationsOutput {
+    public func listResourceAssociations(_ input: ListResourceAssociationsInput, logger: Logger = .current) async throws -> ListResourceAssociationsOutput {
         try await self.client.execute(
             operation: "ListResourceAssociations", 
             path: "/resource-associations", 
@@ -1160,7 +1160,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceAssociationsOutput {
         let input = ListResourceAssociationsInput(
             maxResults: maxResults, 
@@ -1173,7 +1173,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the synchronization statuses of the resources covered by the specified deployment. You can filter the results by synchronization status and page through them.
     @Sendable
     @inlinable
-    public func listResourceSynchronizationStatuses(_ input: ListResourceSynchronizationStatusesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceSynchronizationStatusesOutput {
+    public func listResourceSynchronizationStatuses(_ input: ListResourceSynchronizationStatusesInput, logger: Logger = .current) async throws -> ListResourceSynchronizationStatusesOutput {
         try await self.client.execute(
             operation: "ListResourceSynchronizationStatuses", 
             path: "/resource-sync-statuses", 
@@ -1197,7 +1197,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         synchronizationStatus: SynchronizationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceSynchronizationStatusesOutput {
         let input = ListResourceSynchronizationStatusesInput(
             deploymentIdentifier: deploymentIdentifier, 
@@ -1211,7 +1211,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the snapshots of the specified rule.
     @Sendable
     @inlinable
-    public func listRuleSnapshots(_ input: ListRuleSnapshotsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRuleSnapshotsOutput {
+    public func listRuleSnapshots(_ input: ListRuleSnapshotsInput, logger: Logger = .current) async throws -> ListRuleSnapshotsOutput {
         try await self.client.execute(
             operation: "ListRuleSnapshots", 
             path: "/rules/{ruleIdentifier}/snapshots", 
@@ -1233,7 +1233,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRuleSnapshotsOutput {
         let input = ListRuleSnapshotsInput(
             maxResults: maxResults, 
@@ -1246,7 +1246,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the rules in the account. You can filter the results by status and page through them using maxResults and nextToken.
     @Sendable
     @inlinable
-    public func listRules(_ input: ListRulesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRulesOutput {
+    public func listRules(_ input: ListRulesInput, logger: Logger = .current) async throws -> ListRulesOutput {
         try await self.client.execute(
             operation: "ListRules", 
             path: "/rules", 
@@ -1268,7 +1268,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRulesOutput {
         let input = ListRulesInput(
             maxResults: maxResults, 
@@ -1281,7 +1281,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the snapshots of the specified scope.
     @Sendable
     @inlinable
-    public func listScopeSnapshots(_ input: ListScopeSnapshotsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScopeSnapshotsOutput {
+    public func listScopeSnapshots(_ input: ListScopeSnapshotsInput, logger: Logger = .current) async throws -> ListScopeSnapshotsOutput {
         try await self.client.execute(
             operation: "ListScopeSnapshots", 
             path: "/scopes/{scopeIdentifier}/snapshots", 
@@ -1303,7 +1303,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         scopeIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScopeSnapshotsOutput {
         let input = ListScopeSnapshotsInput(
             maxResults: maxResults, 
@@ -1316,7 +1316,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the scopes in the account. You can filter the results by status and page through them using maxResults and nextToken.
     @Sendable
     @inlinable
-    public func listScopes(_ input: ListScopesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScopesOutput {
+    public func listScopes(_ input: ListScopesInput, logger: Logger = .current) async throws -> ListScopesOutput {
         try await self.client.execute(
             operation: "ListScopes", 
             path: "/scopes", 
@@ -1338,7 +1338,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScopesOutput {
         let input = ListScopesInput(
             maxResults: maxResults, 
@@ -1351,7 +1351,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the tags associated with the specified resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -1369,7 +1369,7 @@ public struct NetworkSecurityManager: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -1380,7 +1380,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the snapshots of the specified template.
     @Sendable
     @inlinable
-    public func listTemplateSnapshots(_ input: ListTemplateSnapshotsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplateSnapshotsOutput {
+    public func listTemplateSnapshots(_ input: ListTemplateSnapshotsInput, logger: Logger = .current) async throws -> ListTemplateSnapshotsOutput {
         try await self.client.execute(
             operation: "ListTemplateSnapshots", 
             path: "/templates/{templateIdentifier}/snapshots", 
@@ -1402,7 +1402,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         templateIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplateSnapshotsOutput {
         let input = ListTemplateSnapshotsInput(
             maxResults: maxResults, 
@@ -1415,7 +1415,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Lists the templates in the account. You can filter the results by status and page through them using maxResults and nextToken.
     @Sendable
     @inlinable
-    public func listTemplates(_ input: ListTemplatesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTemplatesOutput {
+    public func listTemplates(_ input: ListTemplatesInput, logger: Logger = .current) async throws -> ListTemplatesOutput {
         try await self.client.execute(
             operation: "ListTemplates", 
             path: "/templates", 
@@ -1437,7 +1437,7 @@ public struct NetworkSecurityManager: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTemplatesOutput {
         let input = ListTemplatesInput(
             maxResults: maxResults, 
@@ -1450,7 +1450,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Sets the AWS account that serves as an AWS Network Security Manager administrator account, and optionally configures the scope of resources that the administrator can manage. You can't set an administrator account again immediately after you remove it, or while the service creates its service-linked role. Retry the request after a few minutes.
     @Sendable
     @inlinable
-    public func putAdminAccount(_ input: PutAdminAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAdminAccountResponse {
+    public func putAdminAccount(_ input: PutAdminAccountRequest, logger: Logger = .current) async throws -> PutAdminAccountResponse {
         try await self.client.execute(
             operation: "PutAdminAccount", 
             path: "/admin-account", 
@@ -1472,7 +1472,7 @@ public struct NetworkSecurityManager: AWSService {
         accountId: String,
         adminScope: AdminScopeInput? = nil,
         priority: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAdminAccountResponse {
         let input = PutAdminAccountRequest(
             accountId: accountId, 
@@ -1485,7 +1485,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Adds or overwrites the specified tags on the given resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws -> TagResourceOutput {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -1505,7 +1505,7 @@ public struct NetworkSecurityManager: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceOutput {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -1517,7 +1517,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Removes the specified tags from the given resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws -> UntagResourceOutput {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -1537,7 +1537,7 @@ public struct NetworkSecurityManager: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceOutput {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -1549,7 +1549,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Updates the specified deployment. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the deployment as a draft.
     @Sendable
     @inlinable
-    public func updateDeployment(_ input: UpdateDeploymentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeploymentOutput {
+    public func updateDeployment(_ input: UpdateDeploymentInput, logger: Logger = .current) async throws -> UpdateDeploymentOutput {
         try await self.client.execute(
             operation: "UpdateDeployment", 
             path: "/deployments/{deploymentIdentifier}", 
@@ -1581,7 +1581,7 @@ public struct NetworkSecurityManager: AWSService {
         deploymentIdentifier: String,
         isPublished: Bool,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDeploymentOutput {
         let input = UpdateDeploymentInput(
             associatedPolicyList: associatedPolicyList, 
@@ -1599,7 +1599,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Updates the specified policy. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the policy as a draft.
     @Sendable
     @inlinable
-    public func updatePolicy(_ input: UpdatePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePolicyOutput {
+    public func updatePolicy(_ input: UpdatePolicyInput, logger: Logger = .current) async throws -> UpdatePolicyOutput {
         try await self.client.execute(
             operation: "UpdatePolicy", 
             path: "/policies/{policyIdentifier}", 
@@ -1631,7 +1631,7 @@ public struct NetworkSecurityManager: AWSService {
         policyIdentifier: String,
         priority: Int? = nil,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePolicyOutput {
         let input = UpdatePolicyInput(
             associatedTemplateAndRuleList: associatedTemplateAndRuleList, 
@@ -1649,7 +1649,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Updates the specified rule. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the rule as a draft.
     @Sendable
     @inlinable
-    public func updateRule(_ input: UpdateRuleInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRuleOutput {
+    public func updateRule(_ input: UpdateRuleInput, logger: Logger = .current) async throws -> UpdateRuleOutput {
         try await self.client.execute(
             operation: "UpdateRule", 
             path: "/rules/{ruleIdentifier}", 
@@ -1679,7 +1679,7 @@ public struct NetworkSecurityManager: AWSService {
         ruleIdentifier: String,
         ruleType: RuleType? = nil,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRuleOutput {
         let input = UpdateRuleInput(
             clientToken: clientToken, 
@@ -1696,7 +1696,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Updates the specified scope. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the scope as a draft.
     @Sendable
     @inlinable
-    public func updateScope(_ input: UpdateScopeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScopeOutput {
+    public func updateScope(_ input: UpdateScopeInput, logger: Logger = .current) async throws -> UpdateScopeOutput {
         try await self.client.execute(
             operation: "UpdateScope", 
             path: "/scopes/{scopeIdentifier}", 
@@ -1724,7 +1724,7 @@ public struct NetworkSecurityManager: AWSService {
         scopeDescription: String? = nil,
         scopeIdentifier: String,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScopeOutput {
         let input = UpdateScopeInput(
             clientToken: clientToken, 
@@ -1740,7 +1740,7 @@ public struct NetworkSecurityManager: AWSService {
     /// Updates the specified template. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the template as a draft.
     @Sendable
     @inlinable
-    public func updateTemplate(_ input: UpdateTemplateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTemplateOutput {
+    public func updateTemplate(_ input: UpdateTemplateInput, logger: Logger = .current) async throws -> UpdateTemplateOutput {
         try await self.client.execute(
             operation: "UpdateTemplate", 
             path: "/templates/{templateIdentifier}", 
@@ -1768,7 +1768,7 @@ public struct NetworkSecurityManager: AWSService {
         templateDescription: String? = nil,
         templateIdentifier: String,
         updateToken: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTemplateOutput {
         let input = UpdateTemplateInput(
             associatedRuleList: associatedRuleList, 
@@ -1803,7 +1803,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listAdminAccountsPaginator(
         _ input: ListAdminAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAdminAccountsRequest, ListAdminAccountsResponse> {
         return .init(
             input: input,
@@ -1821,7 +1821,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listAdminAccountsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAdminAccountsRequest, ListAdminAccountsResponse> {
         let input = ListAdminAccountsRequest(
             maxResults: maxResults
@@ -1837,7 +1837,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listAggregateResourceSynchronizationStatusesPaginator(
         _ input: ListAggregateResourceSynchronizationStatusesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAggregateResourceSynchronizationStatusesInput, ListAggregateResourceSynchronizationStatusesOutput> {
         return .init(
             input: input,
@@ -1857,7 +1857,7 @@ extension NetworkSecurityManager {
     public func listAggregateResourceSynchronizationStatusesPaginator(
         maxResults: Int? = nil,
         synchronizationStatus: SynchronizationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAggregateResourceSynchronizationStatusesInput, ListAggregateResourceSynchronizationStatusesOutput> {
         let input = ListAggregateResourceSynchronizationStatusesInput(
             maxResults: maxResults, 
@@ -1874,7 +1874,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listDeploymentSnapshotsPaginator(
         _ input: ListDeploymentSnapshotsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentSnapshotsInput, ListDeploymentSnapshotsOutput> {
         return .init(
             input: input,
@@ -1894,7 +1894,7 @@ extension NetworkSecurityManager {
     public func listDeploymentSnapshotsPaginator(
         deploymentIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentSnapshotsInput, ListDeploymentSnapshotsOutput> {
         let input = ListDeploymentSnapshotsInput(
             deploymentIdentifier: deploymentIdentifier, 
@@ -1911,7 +1911,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listDeploymentsPaginator(
         _ input: ListDeploymentsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeploymentsInput, ListDeploymentsOutput> {
         return .init(
             input: input,
@@ -1931,7 +1931,7 @@ extension NetworkSecurityManager {
     public func listDeploymentsPaginator(
         maxResults: Int? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeploymentsInput, ListDeploymentsOutput> {
         let input = ListDeploymentsInput(
             maxResults: maxResults, 
@@ -1948,7 +1948,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listPoliciesPaginator(
         _ input: ListPoliciesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPoliciesInput, ListPoliciesOutput> {
         return .init(
             input: input,
@@ -1968,7 +1968,7 @@ extension NetworkSecurityManager {
     public func listPoliciesPaginator(
         maxResults: Int? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPoliciesInput, ListPoliciesOutput> {
         let input = ListPoliciesInput(
             maxResults: maxResults, 
@@ -1985,7 +1985,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listPolicySnapshotsPaginator(
         _ input: ListPolicySnapshotsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicySnapshotsInput, ListPolicySnapshotsOutput> {
         return .init(
             input: input,
@@ -2005,7 +2005,7 @@ extension NetworkSecurityManager {
     public func listPolicySnapshotsPaginator(
         maxResults: Int? = nil,
         policyIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicySnapshotsInput, ListPolicySnapshotsOutput> {
         let input = ListPolicySnapshotsInput(
             maxResults: maxResults, 
@@ -2022,7 +2022,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listResourceAssociationsPaginator(
         _ input: ListResourceAssociationsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceAssociationsInput, ListResourceAssociationsOutput> {
         return .init(
             input: input,
@@ -2042,7 +2042,7 @@ extension NetworkSecurityManager {
     public func listResourceAssociationsPaginator(
         maxResults: Int? = nil,
         resourceIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceAssociationsInput, ListResourceAssociationsOutput> {
         let input = ListResourceAssociationsInput(
             maxResults: maxResults, 
@@ -2059,7 +2059,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listResourceSynchronizationStatusesPaginator(
         _ input: ListResourceSynchronizationStatusesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceSynchronizationStatusesInput, ListResourceSynchronizationStatusesOutput> {
         return .init(
             input: input,
@@ -2081,7 +2081,7 @@ extension NetworkSecurityManager {
         deploymentIdentifier: String,
         maxResults: Int? = nil,
         synchronizationStatus: SynchronizationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceSynchronizationStatusesInput, ListResourceSynchronizationStatusesOutput> {
         let input = ListResourceSynchronizationStatusesInput(
             deploymentIdentifier: deploymentIdentifier, 
@@ -2099,7 +2099,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listRuleSnapshotsPaginator(
         _ input: ListRuleSnapshotsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRuleSnapshotsInput, ListRuleSnapshotsOutput> {
         return .init(
             input: input,
@@ -2119,7 +2119,7 @@ extension NetworkSecurityManager {
     public func listRuleSnapshotsPaginator(
         maxResults: Int? = nil,
         ruleIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRuleSnapshotsInput, ListRuleSnapshotsOutput> {
         let input = ListRuleSnapshotsInput(
             maxResults: maxResults, 
@@ -2136,7 +2136,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listRulesPaginator(
         _ input: ListRulesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRulesInput, ListRulesOutput> {
         return .init(
             input: input,
@@ -2156,7 +2156,7 @@ extension NetworkSecurityManager {
     public func listRulesPaginator(
         maxResults: Int? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRulesInput, ListRulesOutput> {
         let input = ListRulesInput(
             maxResults: maxResults, 
@@ -2173,7 +2173,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listScopeSnapshotsPaginator(
         _ input: ListScopeSnapshotsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScopeSnapshotsInput, ListScopeSnapshotsOutput> {
         return .init(
             input: input,
@@ -2193,7 +2193,7 @@ extension NetworkSecurityManager {
     public func listScopeSnapshotsPaginator(
         maxResults: Int? = nil,
         scopeIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScopeSnapshotsInput, ListScopeSnapshotsOutput> {
         let input = ListScopeSnapshotsInput(
             maxResults: maxResults, 
@@ -2210,7 +2210,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listScopesPaginator(
         _ input: ListScopesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScopesInput, ListScopesOutput> {
         return .init(
             input: input,
@@ -2230,7 +2230,7 @@ extension NetworkSecurityManager {
     public func listScopesPaginator(
         maxResults: Int? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScopesInput, ListScopesOutput> {
         let input = ListScopesInput(
             maxResults: maxResults, 
@@ -2247,7 +2247,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listTemplateSnapshotsPaginator(
         _ input: ListTemplateSnapshotsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplateSnapshotsInput, ListTemplateSnapshotsOutput> {
         return .init(
             input: input,
@@ -2267,7 +2267,7 @@ extension NetworkSecurityManager {
     public func listTemplateSnapshotsPaginator(
         maxResults: Int? = nil,
         templateIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplateSnapshotsInput, ListTemplateSnapshotsOutput> {
         let input = ListTemplateSnapshotsInput(
             maxResults: maxResults, 
@@ -2284,7 +2284,7 @@ extension NetworkSecurityManager {
     @inlinable
     public func listTemplatesPaginator(
         _ input: ListTemplatesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTemplatesInput, ListTemplatesOutput> {
         return .init(
             input: input,
@@ -2304,7 +2304,7 @@ extension NetworkSecurityManager {
     public func listTemplatesPaginator(
         maxResults: Int? = nil,
         status: EntityStatusFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplatesInput, ListTemplatesOutput> {
         let input = ListTemplatesInput(
             maxResults: maxResults, 

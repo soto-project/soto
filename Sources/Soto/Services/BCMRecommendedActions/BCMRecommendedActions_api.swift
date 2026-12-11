@@ -121,7 +121,7 @@ public struct BCMRecommendedActions: AWSService {
     /// Returns a list of recommended actions that match the filter criteria.
     @Sendable
     @inlinable
-    public func listRecommendedActions(_ input: ListRecommendedActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendedActionsResponse {
+    public func listRecommendedActions(_ input: ListRecommendedActionsRequest, logger: Logger = .current) async throws -> ListRecommendedActionsResponse {
         try await self.client.execute(
             operation: "ListRecommendedActions", 
             path: "/", 
@@ -143,7 +143,7 @@ public struct BCMRecommendedActions: AWSService {
         filter: RequestFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendedActionsResponse {
         let input = ListRecommendedActionsRequest(
             filter: filter, 
@@ -175,7 +175,7 @@ extension BCMRecommendedActions {
     @inlinable
     public func listRecommendedActionsPaginator(
         _ input: ListRecommendedActionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendedActionsRequest, ListRecommendedActionsResponse> {
         return .init(
             input: input,
@@ -195,7 +195,7 @@ extension BCMRecommendedActions {
     public func listRecommendedActionsPaginator(
         filter: RequestFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendedActionsRequest, ListRecommendedActionsResponse> {
         let input = ListRecommendedActionsRequest(
             filter: filter, 

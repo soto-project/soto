@@ -129,7 +129,7 @@ public struct AutoScalingPlans: AWSService {
     /// Creates a scaling plan.
     @Sendable
     @inlinable
-    public func createScalingPlan(_ input: CreateScalingPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScalingPlanResponse {
+    public func createScalingPlan(_ input: CreateScalingPlanRequest, logger: Logger = .current) async throws -> CreateScalingPlanResponse {
         try await self.client.execute(
             operation: "CreateScalingPlan", 
             path: "/", 
@@ -151,7 +151,7 @@ public struct AutoScalingPlans: AWSService {
         applicationSource: ApplicationSource,
         scalingInstructions: [ScalingInstruction],
         scalingPlanName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScalingPlanResponse {
         let input = CreateScalingPlanRequest(
             applicationSource: applicationSource, 
@@ -164,7 +164,7 @@ public struct AutoScalingPlans: AWSService {
     /// Deletes the specified scaling plan. Deleting a scaling plan deletes the underlying ScalingInstruction for all of the scalable resources that are covered by the plan. If the plan has launched resources or has scaling activities in progress, you must delete those resources separately.
     @Sendable
     @inlinable
-    public func deleteScalingPlan(_ input: DeleteScalingPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScalingPlanResponse {
+    public func deleteScalingPlan(_ input: DeleteScalingPlanRequest, logger: Logger = .current) async throws -> DeleteScalingPlanResponse {
         try await self.client.execute(
             operation: "DeleteScalingPlan", 
             path: "/", 
@@ -184,7 +184,7 @@ public struct AutoScalingPlans: AWSService {
     public func deleteScalingPlan(
         scalingPlanName: String,
         scalingPlanVersion: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScalingPlanResponse {
         let input = DeleteScalingPlanRequest(
             scalingPlanName: scalingPlanName, 
@@ -196,7 +196,7 @@ public struct AutoScalingPlans: AWSService {
     /// Describes the scalable resources in the specified scaling plan.
     @Sendable
     @inlinable
-    public func describeScalingPlanResources(_ input: DescribeScalingPlanResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScalingPlanResourcesResponse {
+    public func describeScalingPlanResources(_ input: DescribeScalingPlanResourcesRequest, logger: Logger = .current) async throws -> DescribeScalingPlanResourcesResponse {
         try await self.client.execute(
             operation: "DescribeScalingPlanResources", 
             path: "/", 
@@ -220,7 +220,7 @@ public struct AutoScalingPlans: AWSService {
         nextToken: String? = nil,
         scalingPlanName: String,
         scalingPlanVersion: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScalingPlanResourcesResponse {
         let input = DescribeScalingPlanResourcesRequest(
             maxResults: maxResults, 
@@ -234,7 +234,7 @@ public struct AutoScalingPlans: AWSService {
     /// Describes one or more of your scaling plans.
     @Sendable
     @inlinable
-    public func describeScalingPlans(_ input: DescribeScalingPlansRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeScalingPlansResponse {
+    public func describeScalingPlans(_ input: DescribeScalingPlansRequest, logger: Logger = .current) async throws -> DescribeScalingPlansResponse {
         try await self.client.execute(
             operation: "DescribeScalingPlans", 
             path: "/", 
@@ -260,7 +260,7 @@ public struct AutoScalingPlans: AWSService {
         nextToken: String? = nil,
         scalingPlanNames: [String]? = nil,
         scalingPlanVersion: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeScalingPlansResponse {
         let input = DescribeScalingPlansRequest(
             applicationSources: applicationSources, 
@@ -275,7 +275,7 @@ public struct AutoScalingPlans: AWSService {
     /// Retrieves the forecast data for a scalable resource. Capacity forecasts are represented as predicted values, or data points, that are calculated using historical data points from a specified CloudWatch load metric. Data points are available for up to 56 days.
     @Sendable
     @inlinable
-    public func getScalingPlanResourceForecastData(_ input: GetScalingPlanResourceForecastDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScalingPlanResourceForecastDataResponse {
+    public func getScalingPlanResourceForecastData(_ input: GetScalingPlanResourceForecastDataRequest, logger: Logger = .current) async throws -> GetScalingPlanResourceForecastDataResponse {
         try await self.client.execute(
             operation: "GetScalingPlanResourceForecastData", 
             path: "/", 
@@ -307,7 +307,7 @@ public struct AutoScalingPlans: AWSService {
         scalingPlanVersion: Int64,
         serviceNamespace: ServiceNamespace,
         startTime: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScalingPlanResourceForecastDataResponse {
         let input = GetScalingPlanResourceForecastDataRequest(
             endTime: endTime, 
@@ -325,7 +325,7 @@ public struct AutoScalingPlans: AWSService {
     /// Updates the specified scaling plan. You cannot update a scaling plan if it is in the process of being created, updated, or deleted.
     @Sendable
     @inlinable
-    public func updateScalingPlan(_ input: UpdateScalingPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScalingPlanResponse {
+    public func updateScalingPlan(_ input: UpdateScalingPlanRequest, logger: Logger = .current) async throws -> UpdateScalingPlanResponse {
         try await self.client.execute(
             operation: "UpdateScalingPlan", 
             path: "/", 
@@ -349,7 +349,7 @@ public struct AutoScalingPlans: AWSService {
         scalingInstructions: [ScalingInstruction]? = nil,
         scalingPlanName: String,
         scalingPlanVersion: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScalingPlanResponse {
         let input = UpdateScalingPlanRequest(
             applicationSource: applicationSource, 

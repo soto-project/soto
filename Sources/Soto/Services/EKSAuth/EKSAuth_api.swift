@@ -201,7 +201,7 @@ public struct EKSAuth: AWSService {
     /// The Amazon EKS Auth API and the AssumeRoleForPodIdentity action are only used by the EKS Pod Identity Agent. We recommend that applications use the Amazon Web Services SDKs to connect to Amazon Web Services services; if credentials from an EKS Pod Identity association are available in the pod, the latest versions of the SDKs use them automatically.
     @Sendable
     @inlinable
-    public func assumeRoleForPodIdentity(_ input: AssumeRoleForPodIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssumeRoleForPodIdentityResponse {
+    public func assumeRoleForPodIdentity(_ input: AssumeRoleForPodIdentityRequest, logger: Logger = .current) async throws -> AssumeRoleForPodIdentityResponse {
         try await self.client.execute(
             operation: "AssumeRoleForPodIdentity", 
             path: "/clusters/{clusterName}/assume-role-for-pod-identity", 
@@ -227,7 +227,7 @@ public struct EKSAuth: AWSService {
         instanceId: String? = nil,
         token: String,
         zone: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssumeRoleForPodIdentityResponse {
         let input = AssumeRoleForPodIdentityRequest(
             clusterName: clusterName, 

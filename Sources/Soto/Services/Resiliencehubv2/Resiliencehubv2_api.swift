@@ -155,7 +155,7 @@ public struct Resiliencehubv2: AWSService {
     /// Creates a resilience assertion for a service.
     @Sendable
     @inlinable
-    public func createAssertion(_ input: CreateAssertionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssertionResponse {
+    public func createAssertion(_ input: CreateAssertionRequest, logger: Logger = .current) async throws -> CreateAssertionResponse {
         try await self.client.execute(
             operation: "CreateAssertion", 
             path: "/v2/create-assertion", 
@@ -177,7 +177,7 @@ public struct Resiliencehubv2: AWSService {
         clientToken: String? = CreateAssertionRequest.idempotencyToken(),
         serviceArn: String,
         text: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAssertionResponse {
         let input = CreateAssertionRequest(
             clientToken: clientToken, 
@@ -190,7 +190,7 @@ public struct Resiliencehubv2: AWSService {
     /// Creates an input source for a service.
     @Sendable
     @inlinable
-    public func createInputSource(_ input: CreateInputSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInputSourceResponse {
+    public func createInputSource(_ input: CreateInputSourceRequest, logger: Logger = .current) async throws -> CreateInputSourceResponse {
         try await self.client.execute(
             operation: "CreateInputSource", 
             path: "/v2/create-input-source", 
@@ -212,7 +212,7 @@ public struct Resiliencehubv2: AWSService {
         clientToken: String? = CreateInputSourceRequest.idempotencyToken(),
         resourceConfiguration: ResourceConfiguration,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateInputSourceResponse {
         let input = CreateInputSourceRequest(
             clientToken: clientToken, 
@@ -225,7 +225,7 @@ public struct Resiliencehubv2: AWSService {
     /// Creates a resilience policy that defines availability and disaster recovery requirements.
     @Sendable
     @inlinable
-    public func createPolicy(_ input: CreatePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyResponse {
+    public func createPolicy(_ input: CreatePolicyRequest, logger: Logger = .current) async throws -> CreatePolicyResponse {
         try await self.client.execute(
             operation: "CreatePolicy", 
             path: "/v2/create-policy", 
@@ -261,7 +261,7 @@ public struct Resiliencehubv2: AWSService {
         name: String,
         sharingEnabled: Bool? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyResponse {
         let input = CreatePolicyRequest(
             availabilitySlo: availabilitySlo, 
@@ -281,7 +281,7 @@ public struct Resiliencehubv2: AWSService {
     /// On-demand report creation. Idempotent — duplicate requests with same clientToken return existing result.
     @Sendable
     @inlinable
-    public func createReport(_ input: CreateReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateReportResponse {
+    public func createReport(_ input: CreateReportRequest, logger: Logger = .current) async throws -> CreateReportResponse {
         try await self.client.execute(
             operation: "CreateReport", 
             path: "/v2/create-report", 
@@ -303,7 +303,7 @@ public struct Resiliencehubv2: AWSService {
         clientToken: String? = CreateReportRequest.idempotencyToken(),
         reportType: ReportType,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateReportResponse {
         let input = CreateReportRequest(
             clientToken: clientToken, 
@@ -316,7 +316,7 @@ public struct Resiliencehubv2: AWSService {
     /// Creates a service.
     @Sendable
     @inlinable
-    public func createService(_ input: CreateServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceResponse {
+    public func createService(_ input: CreateServiceRequest, logger: Logger = .current) async throws -> CreateServiceResponse {
         try await self.client.execute(
             operation: "CreateService", 
             path: "/v2/create-service", 
@@ -354,7 +354,7 @@ public struct Resiliencehubv2: AWSService {
         regions: [String],
         reportConfiguration: ServiceReportConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceResponse {
         let input = CreateServiceRequest(
             associatedSystems: associatedSystems, 
@@ -375,7 +375,7 @@ public struct Resiliencehubv2: AWSService {
     /// Creates a service function within a service.
     @Sendable
     @inlinable
-    public func createServiceFunction(_ input: CreateServiceFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceFunctionResponse {
+    public func createServiceFunction(_ input: CreateServiceFunctionRequest, logger: Logger = .current) async throws -> CreateServiceFunctionResponse {
         try await self.client.execute(
             operation: "CreateServiceFunction", 
             path: "/v2/create-service-function", 
@@ -401,7 +401,7 @@ public struct Resiliencehubv2: AWSService {
         description: String? = nil,
         name: String,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceFunctionResponse {
         let input = CreateServiceFunctionRequest(
             clientToken: clientToken, 
@@ -416,7 +416,7 @@ public struct Resiliencehubv2: AWSService {
     /// Associates resources with a service function.
     @Sendable
     @inlinable
-    public func createServiceFunctionResources(_ input: CreateServiceFunctionResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateServiceFunctionResourcesResponse {
+    public func createServiceFunctionResources(_ input: CreateServiceFunctionResourcesRequest, logger: Logger = .current) async throws -> CreateServiceFunctionResourcesResponse {
         try await self.client.execute(
             operation: "CreateServiceFunctionResources", 
             path: "/v2/create-service-function-resources", 
@@ -438,7 +438,7 @@ public struct Resiliencehubv2: AWSService {
         resources: [String],
         serviceArn: String,
         serviceFunctionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateServiceFunctionResourcesResponse {
         let input = CreateServiceFunctionResourcesRequest(
             resources: resources, 
@@ -451,7 +451,7 @@ public struct Resiliencehubv2: AWSService {
     /// Creates a system that represents a logical grouping of services.
     @Sendable
     @inlinable
-    public func createSystem(_ input: CreateSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSystemResponse {
+    public func createSystem(_ input: CreateSystemRequest, logger: Logger = .current) async throws -> CreateSystemResponse {
         try await self.client.execute(
             operation: "CreateSystem", 
             path: "/v2/create-system", 
@@ -479,7 +479,7 @@ public struct Resiliencehubv2: AWSService {
         name: String,
         sharingEnabled: Bool? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSystemResponse {
         let input = CreateSystemRequest(
             clientToken: clientToken, 
@@ -495,7 +495,7 @@ public struct Resiliencehubv2: AWSService {
     /// Creates a test for a service by configuring a test template. Each service has one test per template.
     @Sendable
     @inlinable
-    public func createTest(_ input: CreateTestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTestResponse {
+    public func createTest(_ input: CreateTestRequest, logger: Logger = .current) async throws -> CreateTestResponse {
         try await self.client.execute(
             operation: "CreateTest", 
             path: "/v2/create-test", 
@@ -523,7 +523,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         stopConditions: [StopCondition]? = nil,
         testTemplateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTestResponse {
         let input = CreateTestRequest(
             loggingConfiguration: loggingConfiguration, 
@@ -539,7 +539,7 @@ public struct Resiliencehubv2: AWSService {
     /// Creates a user journey within a system.
     @Sendable
     @inlinable
-    public func createUserJourney(_ input: CreateUserJourneyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserJourneyResponse {
+    public func createUserJourney(_ input: CreateUserJourneyRequest, logger: Logger = .current) async throws -> CreateUserJourneyResponse {
         try await self.client.execute(
             operation: "CreateUserJourney", 
             path: "/v2/create-user-journey", 
@@ -565,7 +565,7 @@ public struct Resiliencehubv2: AWSService {
         name: String,
         policyArn: String? = nil,
         systemArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserJourneyResponse {
         let input = CreateUserJourneyRequest(
             clientToken: clientToken, 
@@ -580,7 +580,7 @@ public struct Resiliencehubv2: AWSService {
     /// Deletes a resilience assertion from a service.
     @Sendable
     @inlinable
-    public func deleteAssertion(_ input: DeleteAssertionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssertionResponse {
+    public func deleteAssertion(_ input: DeleteAssertionRequest, logger: Logger = .current) async throws -> DeleteAssertionResponse {
         try await self.client.execute(
             operation: "DeleteAssertion", 
             path: "/v2/delete-assertion", 
@@ -600,7 +600,7 @@ public struct Resiliencehubv2: AWSService {
     public func deleteAssertion(
         assertionId: String,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssertionResponse {
         let input = DeleteAssertionRequest(
             assertionId: assertionId, 
@@ -612,7 +612,7 @@ public struct Resiliencehubv2: AWSService {
     /// Deletes an input source.
     @Sendable
     @inlinable
-    public func deleteInputSource(_ input: DeleteInputSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInputSourceResponse {
+    public func deleteInputSource(_ input: DeleteInputSourceRequest, logger: Logger = .current) async throws -> DeleteInputSourceResponse {
         try await self.client.execute(
             operation: "DeleteInputSource", 
             path: "/v2/delete-input-source", 
@@ -632,7 +632,7 @@ public struct Resiliencehubv2: AWSService {
     public func deleteInputSource(
         inputSourceId: String,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteInputSourceResponse {
         let input = DeleteInputSourceRequest(
             inputSourceId: inputSourceId, 
@@ -644,7 +644,7 @@ public struct Resiliencehubv2: AWSService {
     /// Deletes a resilience policy.
     @Sendable
     @inlinable
-    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyResponse {
+    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = .current) async throws -> DeletePolicyResponse {
         try await self.client.execute(
             operation: "DeletePolicy", 
             path: "/v2/delete-policy", 
@@ -662,7 +662,7 @@ public struct Resiliencehubv2: AWSService {
     @inlinable
     public func deletePolicy(
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePolicyResponse {
         let input = DeletePolicyRequest(
             policyArn: policyArn
@@ -673,7 +673,7 @@ public struct Resiliencehubv2: AWSService {
     /// Deletes a service.
     @Sendable
     @inlinable
-    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceResponse {
+    public func deleteService(_ input: DeleteServiceRequest, logger: Logger = .current) async throws -> DeleteServiceResponse {
         try await self.client.execute(
             operation: "DeleteService", 
             path: "/v2/delete-service", 
@@ -691,7 +691,7 @@ public struct Resiliencehubv2: AWSService {
     @inlinable
     public func deleteService(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceResponse {
         let input = DeleteServiceRequest(
             serviceArn: serviceArn
@@ -702,7 +702,7 @@ public struct Resiliencehubv2: AWSService {
     /// Deletes a service function.
     @Sendable
     @inlinable
-    public func deleteServiceFunction(_ input: DeleteServiceFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceFunctionResponse {
+    public func deleteServiceFunction(_ input: DeleteServiceFunctionRequest, logger: Logger = .current) async throws -> DeleteServiceFunctionResponse {
         try await self.client.execute(
             operation: "DeleteServiceFunction", 
             path: "/v2/delete-function", 
@@ -722,7 +722,7 @@ public struct Resiliencehubv2: AWSService {
     public func deleteServiceFunction(
         serviceArn: String,
         serviceFunctionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceFunctionResponse {
         let input = DeleteServiceFunctionRequest(
             serviceArn: serviceArn, 
@@ -734,7 +734,7 @@ public struct Resiliencehubv2: AWSService {
     /// Removes resources from a service function.
     @Sendable
     @inlinable
-    public func deleteServiceFunctionResources(_ input: DeleteServiceFunctionResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteServiceFunctionResourcesResponse {
+    public func deleteServiceFunctionResources(_ input: DeleteServiceFunctionResourcesRequest, logger: Logger = .current) async throws -> DeleteServiceFunctionResourcesResponse {
         try await self.client.execute(
             operation: "DeleteServiceFunctionResources", 
             path: "/v2/delete-service-function-resources", 
@@ -756,7 +756,7 @@ public struct Resiliencehubv2: AWSService {
         resources: [String],
         serviceArn: String,
         serviceFunctionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteServiceFunctionResourcesResponse {
         let input = DeleteServiceFunctionResourcesRequest(
             resources: resources, 
@@ -769,7 +769,7 @@ public struct Resiliencehubv2: AWSService {
     /// Deletes a system.
     @Sendable
     @inlinable
-    public func deleteSystem(_ input: DeleteSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSystemResponse {
+    public func deleteSystem(_ input: DeleteSystemRequest, logger: Logger = .current) async throws -> DeleteSystemResponse {
         try await self.client.execute(
             operation: "DeleteSystem", 
             path: "/v2/delete-system", 
@@ -787,7 +787,7 @@ public struct Resiliencehubv2: AWSService {
     @inlinable
     public func deleteSystem(
         systemArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSystemResponse {
         let input = DeleteSystemRequest(
             systemArn: systemArn
@@ -798,7 +798,7 @@ public struct Resiliencehubv2: AWSService {
     /// Deletes a test.
     @Sendable
     @inlinable
-    public func deleteTest(_ input: DeleteTestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTestResponse {
+    public func deleteTest(_ input: DeleteTestRequest, logger: Logger = .current) async throws -> DeleteTestResponse {
         try await self.client.execute(
             operation: "DeleteTest", 
             path: "/v2/delete-test", 
@@ -818,7 +818,7 @@ public struct Resiliencehubv2: AWSService {
     public func deleteTest(
         serviceArn: String,
         testId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTestResponse {
         let input = DeleteTestRequest(
             serviceArn: serviceArn, 
@@ -830,7 +830,7 @@ public struct Resiliencehubv2: AWSService {
     /// Removes monitoring sources from a test. The operation is transactional and idempotent — removing a source that is not attached is a no-op.
     @Sendable
     @inlinable
-    public func deleteTestSources(_ input: DeleteTestSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTestSourcesResponse {
+    public func deleteTestSources(_ input: DeleteTestSourcesRequest, logger: Logger = .current) async throws -> DeleteTestSourcesResponse {
         try await self.client.execute(
             operation: "DeleteTestSources", 
             path: "/v2/delete-test-sources", 
@@ -852,7 +852,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         testId: String,
         testSources: [TestSourceInput],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTestSourcesResponse {
         let input = DeleteTestSourcesRequest(
             serviceArn: serviceArn, 
@@ -865,7 +865,7 @@ public struct Resiliencehubv2: AWSService {
     /// Deletes a user journey.
     @Sendable
     @inlinable
-    public func deleteUserJourney(_ input: DeleteUserJourneyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserJourneyResponse {
+    public func deleteUserJourney(_ input: DeleteUserJourneyRequest, logger: Logger = .current) async throws -> DeleteUserJourneyResponse {
         try await self.client.execute(
             operation: "DeleteUserJourney", 
             path: "/v2/delete-user-journey", 
@@ -885,7 +885,7 @@ public struct Resiliencehubv2: AWSService {
     public func deleteUserJourney(
         systemArn: String,
         userJourneyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserJourneyResponse {
         let input = DeleteUserJourneyRequest(
             systemArn: systemArn, 
@@ -897,7 +897,7 @@ public struct Resiliencehubv2: AWSService {
     /// Retrieves the dependency insights generated for a service. The response reports the current generation status; insights are populated once generation has completed. If generation failed, the response includes an error code, whose possible values are listed under the response's errorCode field, and a message describing the cause. To use this operation, you must have the resiliencehub:GetDependencyInsights permission on the service.
     @Sendable
     @inlinable
-    public func getDependencyInsights(_ input: GetDependencyInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDependencyInsightsResponse {
+    public func getDependencyInsights(_ input: GetDependencyInsightsRequest, logger: Logger = .current) async throws -> GetDependencyInsightsResponse {
         try await self.client.execute(
             operation: "GetDependencyInsights", 
             path: "/v2/get-dependency-insights", 
@@ -915,7 +915,7 @@ public struct Resiliencehubv2: AWSService {
     @inlinable
     public func getDependencyInsights(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDependencyInsightsResponse {
         let input = GetDependencyInsightsRequest(
             serviceArn: serviceArn
@@ -926,7 +926,7 @@ public struct Resiliencehubv2: AWSService {
     /// Retrieves a finding by findingId.
     @Sendable
     @inlinable
-    public func getFailureModeFinding(_ input: GetFailureModeFindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFailureModeFindingResponse {
+    public func getFailureModeFinding(_ input: GetFailureModeFindingRequest, logger: Logger = .current) async throws -> GetFailureModeFindingResponse {
         try await self.client.execute(
             operation: "GetFailureModeFinding", 
             path: "/v2/get-failure-mode-finding", 
@@ -946,7 +946,7 @@ public struct Resiliencehubv2: AWSService {
     public func getFailureModeFinding(
         findingId: String,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFailureModeFindingResponse {
         let input = GetFailureModeFindingRequest(
             findingId: findingId, 
@@ -958,7 +958,7 @@ public struct Resiliencehubv2: AWSService {
     /// Retrieves a resilience policy by ARN.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyResponse {
+    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = .current) async throws -> GetPolicyResponse {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/v2/get-policy", 
@@ -976,7 +976,7 @@ public struct Resiliencehubv2: AWSService {
     @inlinable
     public func getPolicy(
         policyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyResponse {
         let input = GetPolicyRequest(
             policyArn: policyArn
@@ -987,7 +987,7 @@ public struct Resiliencehubv2: AWSService {
     /// Retrieves a service by ARN.
     @Sendable
     @inlinable
-    public func getService(_ input: GetServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServiceResponse {
+    public func getService(_ input: GetServiceRequest, logger: Logger = .current) async throws -> GetServiceResponse {
         try await self.client.execute(
             operation: "GetService", 
             path: "/v2/get-service", 
@@ -1005,7 +1005,7 @@ public struct Resiliencehubv2: AWSService {
     @inlinable
     public func getService(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetServiceResponse {
         let input = GetServiceRequest(
             serviceArn: serviceArn
@@ -1016,7 +1016,7 @@ public struct Resiliencehubv2: AWSService {
     /// Retrieves a system by ARN.
     @Sendable
     @inlinable
-    public func getSystem(_ input: GetSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSystemResponse {
+    public func getSystem(_ input: GetSystemRequest, logger: Logger = .current) async throws -> GetSystemResponse {
         try await self.client.execute(
             operation: "GetSystem", 
             path: "/v2/get-system", 
@@ -1034,7 +1034,7 @@ public struct Resiliencehubv2: AWSService {
     @inlinable
     public func getSystem(
         systemArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSystemResponse {
         let input = GetSystemRequest(
             systemArn: systemArn
@@ -1045,7 +1045,7 @@ public struct Resiliencehubv2: AWSService {
     /// Retrieves a test by ID.
     @Sendable
     @inlinable
-    public func getTest(_ input: GetTestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTestResponse {
+    public func getTest(_ input: GetTestRequest, logger: Logger = .current) async throws -> GetTestResponse {
         try await self.client.execute(
             operation: "GetTest", 
             path: "/v2/get-test", 
@@ -1065,7 +1065,7 @@ public struct Resiliencehubv2: AWSService {
     public func getTest(
         serviceArn: String,
         testId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTestResponse {
         let input = GetTestRequest(
             serviceArn: serviceArn, 
@@ -1077,7 +1077,7 @@ public struct Resiliencehubv2: AWSService {
     /// Retrieves a test run by ID, including its status, results, and the configuration snapshotted when the run started.
     @Sendable
     @inlinable
-    public func getTestRun(_ input: GetTestRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTestRunResponse {
+    public func getTestRun(_ input: GetTestRunRequest, logger: Logger = .current) async throws -> GetTestRunResponse {
         try await self.client.execute(
             operation: "GetTestRun", 
             path: "/v2/get-test-run", 
@@ -1097,7 +1097,7 @@ public struct Resiliencehubv2: AWSService {
     public func getTestRun(
         serviceArn: String,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTestRunResponse {
         let input = GetTestRunRequest(
             serviceArn: serviceArn, 
@@ -1109,7 +1109,7 @@ public struct Resiliencehubv2: AWSService {
     /// Retrieves a resilience test template by ARN, including the parameters it accepts and the fault actions it runs.
     @Sendable
     @inlinable
-    public func getTestTemplate(_ input: GetTestTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTestTemplateResponse {
+    public func getTestTemplate(_ input: GetTestTemplateRequest, logger: Logger = .current) async throws -> GetTestTemplateResponse {
         try await self.client.execute(
             operation: "GetTestTemplate", 
             path: "/v2/get-test-template", 
@@ -1127,7 +1127,7 @@ public struct Resiliencehubv2: AWSService {
     @inlinable
     public func getTestTemplate(
         testTemplateArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTestTemplateResponse {
         let input = GetTestTemplateRequest(
             testTemplateArn: testTemplateArn
@@ -1138,7 +1138,7 @@ public struct Resiliencehubv2: AWSService {
     /// Retrieves a user journey.
     @Sendable
     @inlinable
-    public func getUserJourney(_ input: GetUserJourneyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserJourneyResponse {
+    public func getUserJourney(_ input: GetUserJourneyRequest, logger: Logger = .current) async throws -> GetUserJourneyResponse {
         try await self.client.execute(
             operation: "GetUserJourney", 
             path: "/v2/get-user-journey", 
@@ -1158,7 +1158,7 @@ public struct Resiliencehubv2: AWSService {
     public func getUserJourney(
         systemArn: String,
         userJourneyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserJourneyResponse {
         let input = GetUserJourneyRequest(
             systemArn: systemArn, 
@@ -1170,7 +1170,7 @@ public struct Resiliencehubv2: AWSService {
     /// Imports a V1 app into the V2 resource model, creating a service with the same name.
     @Sendable
     @inlinable
-    public func importApp(_ input: ImportAppRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportAppResponse {
+    public func importApp(_ input: ImportAppRequest, logger: Logger = .current) async throws -> ImportAppResponse {
         try await self.client.execute(
             operation: "ImportApp", 
             path: "/v2/import-app", 
@@ -1200,7 +1200,7 @@ public struct Resiliencehubv2: AWSService {
         skipManuallyAddedResources: Bool? = nil,
         tags: [String: String]? = nil,
         v1AppArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportAppResponse {
         let input = ImportAppRequest(
             associatedSystems: associatedSystems, 
@@ -1217,7 +1217,7 @@ public struct Resiliencehubv2: AWSService {
     /// Imports a V1 policy into V2, mapping RTO/RPO values from V1 scenarios.
     @Sendable
     @inlinable
-    public func importPolicy(_ input: ImportPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportPolicyResponse {
+    public func importPolicy(_ input: ImportPolicyRequest, logger: Logger = .current) async throws -> ImportPolicyResponse {
         try await self.client.execute(
             operation: "ImportPolicy", 
             path: "/v2/import-policy", 
@@ -1247,7 +1247,7 @@ public struct Resiliencehubv2: AWSService {
         multiRegionDisasterRecoveryApproach: MultiRegionDisasterRecoveryApproach? = nil,
         tags: [String: String]? = nil,
         v1PolicyArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportPolicyResponse {
         let input = ImportPolicyRequest(
             availabilitySlo: availabilitySlo, 
@@ -1264,7 +1264,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists resilience assertions for a service.
     @Sendable
     @inlinable
-    public func listAssertions(_ input: ListAssertionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssertionsResponse {
+    public func listAssertions(_ input: ListAssertionsRequest, logger: Logger = .current) async throws -> ListAssertionsResponse {
         try await self.client.execute(
             operation: "ListAssertions", 
             path: "/v2/list-assertions", 
@@ -1288,7 +1288,7 @@ public struct Resiliencehubv2: AWSService {
         nextToken: String? = nil,
         serviceArn: String,
         source: AssertionSource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssertionsResponse {
         let input = ListAssertionsRequest(
             maxResults: maxResults, 
@@ -1302,7 +1302,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists dependencies discovered for services.
     @Sendable
     @inlinable
-    public func listDependencies(_ input: ListDependenciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDependenciesResponse {
+    public func listDependencies(_ input: ListDependenciesRequest, logger: Logger = .current) async throws -> ListDependenciesResponse {
         try await self.client.execute(
             operation: "ListDependencies", 
             path: "/v2/list-dependencies", 
@@ -1330,7 +1330,7 @@ public struct Resiliencehubv2: AWSService {
         queryRangeGranularity: QueryGranularity? = nil,
         queryRangeStartTime: Date? = nil,
         serviceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDependenciesResponse {
         let input = ListDependenciesRequest(
             maxResults: maxResults, 
@@ -1346,7 +1346,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists failure mode assessments.
     @Sendable
     @inlinable
-    public func listFailureModeAssessments(_ input: ListFailureModeAssessmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFailureModeAssessmentsResponse {
+    public func listFailureModeAssessments(_ input: ListFailureModeAssessmentsRequest, logger: Logger = .current) async throws -> ListFailureModeAssessmentsResponse {
         try await self.client.execute(
             operation: "ListFailureModeAssessments", 
             path: "/v2/list-failure-mode-assessments", 
@@ -1378,7 +1378,7 @@ public struct Resiliencehubv2: AWSService {
         sortBy: AssessmentSortField? = nil,
         sortOrder: SortOrder? = nil,
         startedAfter: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFailureModeAssessmentsResponse {
         let input = ListFailureModeAssessmentsRequest(
             assessmentStatuses: assessmentStatuses, 
@@ -1396,7 +1396,7 @@ public struct Resiliencehubv2: AWSService {
     /// List findings.
     @Sendable
     @inlinable
-    public func listFailureModeFindings(_ input: ListFailureModeFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFailureModeFindingsResponse {
+    public func listFailureModeFindings(_ input: ListFailureModeFindingsRequest, logger: Logger = .current) async throws -> ListFailureModeFindingsResponse {
         try await self.client.execute(
             operation: "ListFailureModeFindings", 
             path: "/v2/list-failure-mode-findings", 
@@ -1424,7 +1424,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         severity: FindingSeverity? = nil,
         status: FindingStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFailureModeFindingsResponse {
         let input = ListFailureModeFindingsRequest(
             failureCategory: failureCategory, 
@@ -1440,7 +1440,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists input sources for a service.
     @Sendable
     @inlinable
-    public func listInputSources(_ input: ListInputSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInputSourcesResponse {
+    public func listInputSources(_ input: ListInputSourcesRequest, logger: Logger = .current) async throws -> ListInputSourcesResponse {
         try await self.client.execute(
             operation: "ListInputSources", 
             path: "/v2/list-input-sources", 
@@ -1464,7 +1464,7 @@ public struct Resiliencehubv2: AWSService {
         nextToken: String? = nil,
         serviceArn: String,
         type: InputSourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInputSourcesResponse {
         let input = ListInputSourcesRequest(
             maxResults: maxResults, 
@@ -1478,7 +1478,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists resilience policies.
     @Sendable
     @inlinable
-    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoliciesResponse {
+    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = .current) async throws -> ListPoliciesResponse {
         try await self.client.execute(
             operation: "ListPolicies", 
             path: "/v2/list-policies", 
@@ -1500,7 +1500,7 @@ public struct Resiliencehubv2: AWSService {
         accountId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoliciesResponse {
         let input = ListPoliciesRequest(
             accountId: accountId, 
@@ -1513,7 +1513,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists events for a resilience policy, including services that started or stopped using it, changes to cross-account sharing, and deletion of the policy.
     @Sendable
     @inlinable
-    public func listPolicyEvents(_ input: ListPolicyEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyEventsResponse {
+    public func listPolicyEvents(_ input: ListPolicyEventsRequest, logger: Logger = .current) async throws -> ListPolicyEventsResponse {
         try await self.client.execute(
             operation: "ListPolicyEvents", 
             path: "/v2/list-policy-events", 
@@ -1541,7 +1541,7 @@ public struct Resiliencehubv2: AWSService {
         nextToken: String? = nil,
         policyArn: String,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyEventsResponse {
         let input = ListPolicyEventsRequest(
             endTime: endTime, 
@@ -1557,7 +1557,7 @@ public struct Resiliencehubv2: AWSService {
     /// List reports for a service, or all reports owned by the account if serviceArn is not provided.
     @Sendable
     @inlinable
-    public func listReports(_ input: ListReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReportsResponse {
+    public func listReports(_ input: ListReportsRequest, logger: Logger = .current) async throws -> ListReportsResponse {
         try await self.client.execute(
             operation: "ListReports", 
             path: "/v2/list-reports", 
@@ -1583,7 +1583,7 @@ public struct Resiliencehubv2: AWSService {
         reportType: ReportType? = nil,
         serviceArn: String? = nil,
         testRunId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReportsResponse {
         let input = ListReportsRequest(
             maxResults: maxResults, 
@@ -1598,7 +1598,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the AWS resources that AWS Fault Injection Service (AWS FIS) resolved as targets for a test run.
     @Sendable
     @inlinable
-    public func listResolvedTestRunTargetResources(_ input: ListResolvedTestRunTargetResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResolvedTestRunTargetResourcesResponse {
+    public func listResolvedTestRunTargetResources(_ input: ListResolvedTestRunTargetResourcesRequest, logger: Logger = .current) async throws -> ListResolvedTestRunTargetResourcesResponse {
         try await self.client.execute(
             operation: "ListResolvedTestRunTargetResources", 
             path: "/v2/test-runs/{testRunId}/resolved-target-resources", 
@@ -1622,7 +1622,7 @@ public struct Resiliencehubv2: AWSService {
         nextToken: String? = nil,
         serviceArn: String,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResolvedTestRunTargetResourcesResponse {
         let input = ListResolvedTestRunTargetResourcesRequest(
             maxResults: maxResults, 
@@ -1636,7 +1636,7 @@ public struct Resiliencehubv2: AWSService {
     /// List resources.
     @Sendable
     @inlinable
-    public func listResources(_ input: ListResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesResponse {
+    public func listResources(_ input: ListResourcesRequest, logger: Logger = .current) async throws -> ListResourcesResponse {
         try await self.client.execute(
             operation: "ListResources", 
             path: "/v2/list-resources", 
@@ -1666,7 +1666,7 @@ public struct Resiliencehubv2: AWSService {
         resourceTypes: [String]? = nil,
         serviceArn: String,
         serviceFunctionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourcesResponse {
         let input = ListResourcesRequest(
             awsRegion: awsRegion, 
@@ -1683,7 +1683,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists events for a service.
     @Sendable
     @inlinable
-    public func listServiceEvents(_ input: ListServiceEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceEventsResponse {
+    public func listServiceEvents(_ input: ListServiceEventsRequest, logger: Logger = .current) async throws -> ListServiceEventsResponse {
         try await self.client.execute(
             operation: "ListServiceEvents", 
             path: "/v2/list-service-events", 
@@ -1711,7 +1711,7 @@ public struct Resiliencehubv2: AWSService {
         nextToken: String? = nil,
         serviceArn: String,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceEventsResponse {
         let input = ListServiceEventsRequest(
             endTime: endTime, 
@@ -1727,7 +1727,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists service functions for a service.
     @Sendable
     @inlinable
-    public func listServiceFunctions(_ input: ListServiceFunctionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceFunctionsResponse {
+    public func listServiceFunctions(_ input: ListServiceFunctionsRequest, logger: Logger = .current) async throws -> ListServiceFunctionsResponse {
         try await self.client.execute(
             operation: "ListServiceFunctions", 
             path: "/v2/list-functions", 
@@ -1749,7 +1749,7 @@ public struct Resiliencehubv2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceFunctionsResponse {
         let input = ListServiceFunctionsRequest(
             maxResults: maxResults, 
@@ -1762,7 +1762,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists topology edges for a service.
     @Sendable
     @inlinable
-    public func listServiceTopologyEdges(_ input: ListServiceTopologyEdgesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceTopologyEdgesResponse {
+    public func listServiceTopologyEdges(_ input: ListServiceTopologyEdgesRequest, logger: Logger = .current) async throws -> ListServiceTopologyEdgesResponse {
         try await self.client.execute(
             operation: "ListServiceTopologyEdges", 
             path: "/v2/list-service-topology-edges", 
@@ -1784,7 +1784,7 @@ public struct Resiliencehubv2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServiceTopologyEdgesResponse {
         let input = ListServiceTopologyEdgesRequest(
             maxResults: maxResults, 
@@ -1797,7 +1797,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists services.
     @Sendable
     @inlinable
-    public func listServices(_ input: ListServicesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServicesResponse {
+    public func listServices(_ input: ListServicesRequest, logger: Logger = .current) async throws -> ListServicesResponse {
         try await self.client.execute(
             operation: "ListServices", 
             path: "/v2/list-services", 
@@ -1829,7 +1829,7 @@ public struct Resiliencehubv2: AWSService {
         policyArn: String? = nil,
         systemArn: String? = nil,
         userJourneyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListServicesResponse {
         let input = ListServicesRequest(
             accountId: accountId, 
@@ -1847,7 +1847,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists events for a system.
     @Sendable
     @inlinable
-    public func listSystemEvents(_ input: ListSystemEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSystemEventsResponse {
+    public func listSystemEvents(_ input: ListSystemEventsRequest, logger: Logger = .current) async throws -> ListSystemEventsResponse {
         try await self.client.execute(
             operation: "ListSystemEvents", 
             path: "/v2/list-system-events", 
@@ -1875,7 +1875,7 @@ public struct Resiliencehubv2: AWSService {
         nextToken: String? = nil,
         startTime: Date? = nil,
         systemArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSystemEventsResponse {
         let input = ListSystemEventsRequest(
             endTime: endTime, 
@@ -1891,7 +1891,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists systems.
     @Sendable
     @inlinable
-    public func listSystems(_ input: ListSystemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSystemsResponse {
+    public func listSystems(_ input: ListSystemsRequest, logger: Logger = .current) async throws -> ListSystemsResponse {
         try await self.client.execute(
             operation: "ListSystems", 
             path: "/v2/list-systems", 
@@ -1913,7 +1913,7 @@ public struct Resiliencehubv2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         ouId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSystemsResponse {
         let input = ListSystemsRequest(
             maxResults: maxResults, 
@@ -1926,7 +1926,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the tags for a resource.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v2/tags/{resourceArn}", 
@@ -1944,7 +1944,7 @@ public struct Resiliencehubv2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -1955,7 +1955,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the dependencies that a test run blocked. Each dependency reflects the discovered classification captured when the run started, so results do not change if a dependency is reclassified after the run.
     @Sendable
     @inlinable
-    public func listTestRunDependencies(_ input: ListTestRunDependenciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestRunDependenciesResponse {
+    public func listTestRunDependencies(_ input: ListTestRunDependenciesRequest, logger: Logger = .current) async throws -> ListTestRunDependenciesResponse {
         try await self.client.execute(
             operation: "ListTestRunDependencies", 
             path: "/v2/test-runs/{testRunId}/dependencies", 
@@ -1979,7 +1979,7 @@ public struct Resiliencehubv2: AWSService {
         nextToken: String? = nil,
         serviceArn: String,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestRunDependenciesResponse {
         let input = ListTestRunDependenciesRequest(
             maxResults: maxResults, 
@@ -1993,7 +1993,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the events in a test run's timeline.
     @Sendable
     @inlinable
-    public func listTestRunEvents(_ input: ListTestRunEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestRunEventsResponse {
+    public func listTestRunEvents(_ input: ListTestRunEventsRequest, logger: Logger = .current) async throws -> ListTestRunEventsResponse {
         try await self.client.execute(
             operation: "ListTestRunEvents", 
             path: "/v2/test-runs/{testRunId}/events", 
@@ -2021,7 +2021,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         startedAt: Date? = nil,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestRunEventsResponse {
         let input = ListTestRunEventsRequest(
             endedAt: endedAt, 
@@ -2037,7 +2037,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the state-change events observed for a test run monitoring source. Events are returned for one source per call, in chronological order.
     @Sendable
     @inlinable
-    public func listTestRunSourceEvents(_ input: ListTestRunSourceEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestRunSourceEventsResponse {
+    public func listTestRunSourceEvents(_ input: ListTestRunSourceEventsRequest, logger: Logger = .current) async throws -> ListTestRunSourceEventsResponse {
         try await self.client.execute(
             operation: "ListTestRunSourceEvents", 
             path: "/v2/test-runs/{testRunId}/source-events", 
@@ -2063,7 +2063,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         sourceArn: String,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestRunSourceEventsResponse {
         let input = ListTestRunSourceEventsRequest(
             maxResults: maxResults, 
@@ -2078,7 +2078,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the monitoring source snapshots captured for a test run, optionally filtered by type.
     @Sendable
     @inlinable
-    public func listTestRunSources(_ input: ListTestRunSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestRunSourcesResponse {
+    public func listTestRunSources(_ input: ListTestRunSourcesRequest, logger: Logger = .current) async throws -> ListTestRunSourcesResponse {
         try await self.client.execute(
             operation: "ListTestRunSources", 
             path: "/v2/test-runs/{testRunId}/sources", 
@@ -2104,7 +2104,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         testRunId: String,
         type: TestRunSourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestRunSourcesResponse {
         let input = ListTestRunSourcesRequest(
             maxResults: maxResults, 
@@ -2119,7 +2119,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the runs of a test, or all test runs for a service.
     @Sendable
     @inlinable
-    public func listTestRuns(_ input: ListTestRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestRunsResponse {
+    public func listTestRuns(_ input: ListTestRunsRequest, logger: Logger = .current) async throws -> ListTestRunsResponse {
         try await self.client.execute(
             operation: "ListTestRuns", 
             path: "/v2/list-test-runs", 
@@ -2143,7 +2143,7 @@ public struct Resiliencehubv2: AWSService {
         nextToken: String? = nil,
         serviceArn: String,
         testId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestRunsResponse {
         let input = ListTestRunsRequest(
             maxResults: maxResults, 
@@ -2157,7 +2157,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the monitoring sources attached to a test, optionally filtered by type.
     @Sendable
     @inlinable
-    public func listTestSources(_ input: ListTestSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestSourcesResponse {
+    public func listTestSources(_ input: ListTestSourcesRequest, logger: Logger = .current) async throws -> ListTestSourcesResponse {
         try await self.client.execute(
             operation: "ListTestSources", 
             path: "/v2/tests/{testId}/sources", 
@@ -2183,7 +2183,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         testId: String,
         type: TestSourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestSourcesResponse {
         let input = ListTestSourcesRequest(
             maxResults: maxResults, 
@@ -2198,7 +2198,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.
     @Sendable
     @inlinable
-    public func listTestTemplates(logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestTemplatesResponse {
+    public func listTestTemplates(logger: Logger = .current) async throws -> ListTestTemplatesResponse {
         try await self.client.execute(
             operation: "ListTestTemplates", 
             path: "/v2/list-test-templates", 
@@ -2211,7 +2211,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the tests configured for a service.
     @Sendable
     @inlinable
-    public func listTests(_ input: ListTestsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestsResponse {
+    public func listTests(_ input: ListTestsRequest, logger: Logger = .current) async throws -> ListTestsResponse {
         try await self.client.execute(
             operation: "ListTests", 
             path: "/v2/list-tests", 
@@ -2233,7 +2233,7 @@ public struct Resiliencehubv2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTestsResponse {
         let input = ListTestsRequest(
             maxResults: maxResults, 
@@ -2246,7 +2246,7 @@ public struct Resiliencehubv2: AWSService {
     /// Lists user journeys for a system.
     @Sendable
     @inlinable
-    public func listUserJourneys(_ input: ListUserJourneysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUserJourneysResponse {
+    public func listUserJourneys(_ input: ListUserJourneysRequest, logger: Logger = .current) async throws -> ListUserJourneysResponse {
         try await self.client.execute(
             operation: "ListUserJourneys", 
             path: "/v2/list-user-journeys", 
@@ -2268,7 +2268,7 @@ public struct Resiliencehubv2: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         systemArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUserJourneysResponse {
         let input = ListUserJourneysRequest(
             maxResults: maxResults, 
@@ -2281,7 +2281,7 @@ public struct Resiliencehubv2: AWSService {
     /// Adds or updates the monitoring sources on a test. The operation is transactional — either every source is written or the call fails and nothing is written.
     @Sendable
     @inlinable
-    public func putTestSources(_ input: PutTestSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTestSourcesResponse {
+    public func putTestSources(_ input: PutTestSourcesRequest, logger: Logger = .current) async throws -> PutTestSourcesResponse {
         try await self.client.execute(
             operation: "PutTestSources", 
             path: "/v2/put-test-sources", 
@@ -2303,7 +2303,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         testId: String,
         testSources: [TestSourceInput],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutTestSourcesResponse {
         let input = PutTestSourcesRequest(
             serviceArn: serviceArn, 
@@ -2316,7 +2316,7 @@ public struct Resiliencehubv2: AWSService {
     /// Starts generating dependency insights for a service. Generation runs asynchronously; the response returns the initial status, and you retrieve the results with GetDependencyInsights. To use this operation, you must have the resiliencehub:StartDependencyInsights permission on the service.
     @Sendable
     @inlinable
-    public func startDependencyInsights(_ input: StartDependencyInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDependencyInsightsResponse {
+    public func startDependencyInsights(_ input: StartDependencyInsightsRequest, logger: Logger = .current) async throws -> StartDependencyInsightsResponse {
         try await self.client.execute(
             operation: "StartDependencyInsights", 
             path: "/v2/start-dependency-insights", 
@@ -2336,7 +2336,7 @@ public struct Resiliencehubv2: AWSService {
     public func startDependencyInsights(
         clientToken: String? = StartDependencyInsightsRequest.idempotencyToken(),
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDependencyInsightsResponse {
         let input = StartDependencyInsightsRequest(
             clientToken: clientToken, 
@@ -2348,7 +2348,7 @@ public struct Resiliencehubv2: AWSService {
     /// Starts a failure mode assessment.
     @Sendable
     @inlinable
-    public func startFailureModeAssessment(_ input: StartFailureModeAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartFailureModeAssessmentResponse {
+    public func startFailureModeAssessment(_ input: StartFailureModeAssessmentRequest, logger: Logger = .current) async throws -> StartFailureModeAssessmentResponse {
         try await self.client.execute(
             operation: "StartFailureModeAssessment", 
             path: "/v2/start-failure-mode-assessment", 
@@ -2368,7 +2368,7 @@ public struct Resiliencehubv2: AWSService {
     public func startFailureModeAssessment(
         clientToken: String? = StartFailureModeAssessmentRequest.idempotencyToken(),
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartFailureModeAssessmentResponse {
         let input = StartFailureModeAssessmentRequest(
             clientToken: clientToken, 
@@ -2380,7 +2380,7 @@ public struct Resiliencehubv2: AWSService {
     /// Starts a run of a test. Each run scopes to the current resources in the service and produces a pass or fail outcome.
     @Sendable
     @inlinable
-    public func startTestRun(_ input: StartTestRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTestRunResponse {
+    public func startTestRun(_ input: StartTestRunRequest, logger: Logger = .current) async throws -> StartTestRunResponse {
         try await self.client.execute(
             operation: "StartTestRun", 
             path: "/v2/start-test-run", 
@@ -2400,7 +2400,7 @@ public struct Resiliencehubv2: AWSService {
     public func startTestRun(
         serviceArn: String,
         testId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTestRunResponse {
         let input = StartTestRunRequest(
             serviceArn: serviceArn, 
@@ -2412,7 +2412,7 @@ public struct Resiliencehubv2: AWSService {
     /// Stops an in-progress test run.
     @Sendable
     @inlinable
-    public func stopTestRun(_ input: StopTestRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTestRunResponse {
+    public func stopTestRun(_ input: StopTestRunRequest, logger: Logger = .current) async throws -> StopTestRunResponse {
         try await self.client.execute(
             operation: "StopTestRun", 
             path: "/v2/stop-test-run", 
@@ -2432,7 +2432,7 @@ public struct Resiliencehubv2: AWSService {
     public func stopTestRun(
         serviceArn: String,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopTestRunResponse {
         let input = StopTestRunRequest(
             serviceArn: serviceArn, 
@@ -2444,7 +2444,7 @@ public struct Resiliencehubv2: AWSService {
     /// Adds tags to a resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v2/tags/{resourceArn}", 
@@ -2464,7 +2464,7 @@ public struct Resiliencehubv2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -2476,7 +2476,7 @@ public struct Resiliencehubv2: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v2/tags/{resourceArn}", 
@@ -2496,7 +2496,7 @@ public struct Resiliencehubv2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -2508,7 +2508,7 @@ public struct Resiliencehubv2: AWSService {
     /// Updates a resilience assertion.
     @Sendable
     @inlinable
-    public func updateAssertion(_ input: UpdateAssertionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssertionResponse {
+    public func updateAssertion(_ input: UpdateAssertionRequest, logger: Logger = .current) async throws -> UpdateAssertionResponse {
         try await self.client.execute(
             operation: "UpdateAssertion", 
             path: "/v2/update-assertion", 
@@ -2530,7 +2530,7 @@ public struct Resiliencehubv2: AWSService {
         assertionId: String,
         serviceArn: String,
         text: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssertionResponse {
         let input = UpdateAssertionRequest(
             assertionId: assertionId, 
@@ -2543,7 +2543,7 @@ public struct Resiliencehubv2: AWSService {
     /// Updates a dependency classification.
     @Sendable
     @inlinable
-    public func updateDependency(_ input: UpdateDependencyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDependencyResponse {
+    public func updateDependency(_ input: UpdateDependencyRequest, logger: Logger = .current) async throws -> UpdateDependencyResponse {
         try await self.client.execute(
             operation: "UpdateDependency", 
             path: "/v2/update-dependency", 
@@ -2567,7 +2567,7 @@ public struct Resiliencehubv2: AWSService {
         criticality: DependencyCriticality? = nil,
         dependencyId: String,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDependencyResponse {
         let input = UpdateDependencyRequest(
             comment: comment, 
@@ -2581,7 +2581,7 @@ public struct Resiliencehubv2: AWSService {
     /// Updates an existing finding.
     @Sendable
     @inlinable
-    public func updateFailureModeFinding(_ input: UpdateFailureModeFindingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFailureModeFindingResponse {
+    public func updateFailureModeFinding(_ input: UpdateFailureModeFindingRequest, logger: Logger = .current) async throws -> UpdateFailureModeFindingResponse {
         try await self.client.execute(
             operation: "UpdateFailureModeFinding", 
             path: "/v2/update-failure-mode-finding", 
@@ -2605,7 +2605,7 @@ public struct Resiliencehubv2: AWSService {
         findingId: String,
         serviceArn: String,
         status: FindingStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateFailureModeFindingResponse {
         let input = UpdateFailureModeFindingRequest(
             comment: comment, 
@@ -2619,7 +2619,7 @@ public struct Resiliencehubv2: AWSService {
     /// Updates an existing resilience policy.
     @Sendable
     @inlinable
-    public func updatePolicy(_ input: UpdatePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePolicyResponse {
+    public func updatePolicy(_ input: UpdatePolicyRequest, logger: Logger = .current) async throws -> UpdatePolicyResponse {
         try await self.client.execute(
             operation: "UpdatePolicy", 
             path: "/v2/update-policy", 
@@ -2649,7 +2649,7 @@ public struct Resiliencehubv2: AWSService {
         multiRegion: MultiRegionTargets? = nil,
         policyArn: String,
         sharingEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePolicyResponse {
         let input = UpdatePolicyRequest(
             availabilitySlo: availabilitySlo, 
@@ -2666,7 +2666,7 @@ public struct Resiliencehubv2: AWSService {
     /// Updates an existing service.
     @Sendable
     @inlinable
-    public func updateService(_ input: UpdateServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceResponse {
+    public func updateService(_ input: UpdateServiceRequest, logger: Logger = .current) async throws -> UpdateServiceResponse {
         try await self.client.execute(
             operation: "UpdateService", 
             path: "/v2/update-service", 
@@ -2698,7 +2698,7 @@ public struct Resiliencehubv2: AWSService {
         regions: [String]? = nil,
         reportConfiguration: ServiceReportConfiguration? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceResponse {
         let input = UpdateServiceRequest(
             associatedSystems: associatedSystems, 
@@ -2716,7 +2716,7 @@ public struct Resiliencehubv2: AWSService {
     /// Updates a service function.
     @Sendable
     @inlinable
-    public func updateServiceFunction(_ input: UpdateServiceFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateServiceFunctionResponse {
+    public func updateServiceFunction(_ input: UpdateServiceFunctionRequest, logger: Logger = .current) async throws -> UpdateServiceFunctionResponse {
         try await self.client.execute(
             operation: "UpdateServiceFunction", 
             path: "/v2/update-function", 
@@ -2742,7 +2742,7 @@ public struct Resiliencehubv2: AWSService {
         name: String? = nil,
         serviceArn: String,
         serviceFunctionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateServiceFunctionResponse {
         let input = UpdateServiceFunctionRequest(
             criticality: criticality, 
@@ -2757,7 +2757,7 @@ public struct Resiliencehubv2: AWSService {
     /// Updates an existing system.
     @Sendable
     @inlinable
-    public func updateSystem(_ input: UpdateSystemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSystemResponse {
+    public func updateSystem(_ input: UpdateSystemRequest, logger: Logger = .current) async throws -> UpdateSystemResponse {
         try await self.client.execute(
             operation: "UpdateSystem", 
             path: "/v2/update-system", 
@@ -2779,7 +2779,7 @@ public struct Resiliencehubv2: AWSService {
         description: String? = nil,
         sharingEnabled: Bool? = nil,
         systemArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSystemResponse {
         let input = UpdateSystemRequest(
             description: description, 
@@ -2792,7 +2792,7 @@ public struct Resiliencehubv2: AWSService {
     /// Updates the configuration of an existing test.
     @Sendable
     @inlinable
-    public func updateTest(_ input: UpdateTestRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTestResponse {
+    public func updateTest(_ input: UpdateTestRequest, logger: Logger = .current) async throws -> UpdateTestResponse {
         try await self.client.execute(
             operation: "UpdateTest", 
             path: "/v2/update-test", 
@@ -2820,7 +2820,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         stopConditions: [StopCondition]? = nil,
         testId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTestResponse {
         let input = UpdateTestRequest(
             loggingConfiguration: loggingConfiguration, 
@@ -2836,7 +2836,7 @@ public struct Resiliencehubv2: AWSService {
     /// Updates an existing user journey.
     @Sendable
     @inlinable
-    public func updateUserJourney(_ input: UpdateUserJourneyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserJourneyResponse {
+    public func updateUserJourney(_ input: UpdateUserJourneyRequest, logger: Logger = .current) async throws -> UpdateUserJourneyResponse {
         try await self.client.execute(
             operation: "UpdateUserJourney", 
             path: "/v2/update-user-journey", 
@@ -2862,7 +2862,7 @@ public struct Resiliencehubv2: AWSService {
         policyArn: String? = nil,
         systemArn: String,
         userJourneyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserJourneyResponse {
         let input = UpdateUserJourneyRequest(
             description: description, 
@@ -2896,7 +2896,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listAssertionsPaginator(
         _ input: ListAssertionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssertionsRequest, ListAssertionsResponse> {
         return .init(
             input: input,
@@ -2918,7 +2918,7 @@ extension Resiliencehubv2 {
         maxResults: Int? = nil,
         serviceArn: String,
         source: AssertionSource? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssertionsRequest, ListAssertionsResponse> {
         let input = ListAssertionsRequest(
             maxResults: maxResults, 
@@ -2936,7 +2936,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listDependenciesPaginator(
         _ input: ListDependenciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDependenciesRequest, ListDependenciesResponse> {
         return .init(
             input: input,
@@ -2962,7 +2962,7 @@ extension Resiliencehubv2 {
         queryRangeGranularity: QueryGranularity? = nil,
         queryRangeStartTime: Date? = nil,
         serviceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDependenciesRequest, ListDependenciesResponse> {
         let input = ListDependenciesRequest(
             maxResults: maxResults, 
@@ -2982,7 +2982,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listFailureModeAssessmentsPaginator(
         _ input: ListFailureModeAssessmentsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFailureModeAssessmentsRequest, ListFailureModeAssessmentsResponse> {
         return .init(
             input: input,
@@ -3012,7 +3012,7 @@ extension Resiliencehubv2 {
         sortBy: AssessmentSortField? = nil,
         sortOrder: SortOrder? = nil,
         startedAfter: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFailureModeAssessmentsRequest, ListFailureModeAssessmentsResponse> {
         let input = ListFailureModeAssessmentsRequest(
             assessmentStatuses: assessmentStatuses, 
@@ -3034,7 +3034,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listFailureModeFindingsPaginator(
         _ input: ListFailureModeFindingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFailureModeFindingsRequest, ListFailureModeFindingsResponse> {
         return .init(
             input: input,
@@ -3060,7 +3060,7 @@ extension Resiliencehubv2 {
         serviceArn: String,
         severity: FindingSeverity? = nil,
         status: FindingStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFailureModeFindingsRequest, ListFailureModeFindingsResponse> {
         let input = ListFailureModeFindingsRequest(
             failureCategory: failureCategory, 
@@ -3080,7 +3080,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listInputSourcesPaginator(
         _ input: ListInputSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInputSourcesRequest, ListInputSourcesResponse> {
         return .init(
             input: input,
@@ -3102,7 +3102,7 @@ extension Resiliencehubv2 {
         maxResults: Int? = nil,
         serviceArn: String,
         type: InputSourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInputSourcesRequest, ListInputSourcesResponse> {
         let input = ListInputSourcesRequest(
             maxResults: maxResults, 
@@ -3120,7 +3120,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listPoliciesPaginator(
         _ input: ListPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         return .init(
             input: input,
@@ -3140,7 +3140,7 @@ extension Resiliencehubv2 {
     public func listPoliciesPaginator(
         accountId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         let input = ListPoliciesRequest(
             accountId: accountId, 
@@ -3157,7 +3157,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listPolicyEventsPaginator(
         _ input: ListPolicyEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyEventsRequest, ListPolicyEventsResponse> {
         return .init(
             input: input,
@@ -3183,7 +3183,7 @@ extension Resiliencehubv2 {
         maxResults: Int? = nil,
         policyArn: String,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyEventsRequest, ListPolicyEventsResponse> {
         let input = ListPolicyEventsRequest(
             endTime: endTime, 
@@ -3203,7 +3203,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listReportsPaginator(
         _ input: ListReportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReportsRequest, ListReportsResponse> {
         return .init(
             input: input,
@@ -3227,7 +3227,7 @@ extension Resiliencehubv2 {
         reportType: ReportType? = nil,
         serviceArn: String? = nil,
         testRunId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReportsRequest, ListReportsResponse> {
         let input = ListReportsRequest(
             maxResults: maxResults, 
@@ -3246,7 +3246,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listResolvedTestRunTargetResourcesPaginator(
         _ input: ListResolvedTestRunTargetResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResolvedTestRunTargetResourcesRequest, ListResolvedTestRunTargetResourcesResponse> {
         return .init(
             input: input,
@@ -3268,7 +3268,7 @@ extension Resiliencehubv2 {
         maxResults: Int? = nil,
         serviceArn: String,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResolvedTestRunTargetResourcesRequest, ListResolvedTestRunTargetResourcesResponse> {
         let input = ListResolvedTestRunTargetResourcesRequest(
             maxResults: maxResults, 
@@ -3286,7 +3286,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listResourcesPaginator(
         _ input: ListResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourcesRequest, ListResourcesResponse> {
         return .init(
             input: input,
@@ -3314,7 +3314,7 @@ extension Resiliencehubv2 {
         resourceTypes: [String]? = nil,
         serviceArn: String,
         serviceFunctionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourcesRequest, ListResourcesResponse> {
         let input = ListResourcesRequest(
             awsRegion: awsRegion, 
@@ -3335,7 +3335,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listServiceEventsPaginator(
         _ input: ListServiceEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceEventsRequest, ListServiceEventsResponse> {
         return .init(
             input: input,
@@ -3361,7 +3361,7 @@ extension Resiliencehubv2 {
         maxResults: Int? = nil,
         serviceArn: String,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceEventsRequest, ListServiceEventsResponse> {
         let input = ListServiceEventsRequest(
             endTime: endTime, 
@@ -3381,7 +3381,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listServiceFunctionsPaginator(
         _ input: ListServiceFunctionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceFunctionsRequest, ListServiceFunctionsResponse> {
         return .init(
             input: input,
@@ -3401,7 +3401,7 @@ extension Resiliencehubv2 {
     public func listServiceFunctionsPaginator(
         maxResults: Int? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceFunctionsRequest, ListServiceFunctionsResponse> {
         let input = ListServiceFunctionsRequest(
             maxResults: maxResults, 
@@ -3418,7 +3418,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listServiceTopologyEdgesPaginator(
         _ input: ListServiceTopologyEdgesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServiceTopologyEdgesRequest, ListServiceTopologyEdgesResponse> {
         return .init(
             input: input,
@@ -3438,7 +3438,7 @@ extension Resiliencehubv2 {
     public func listServiceTopologyEdgesPaginator(
         maxResults: Int? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServiceTopologyEdgesRequest, ListServiceTopologyEdgesResponse> {
         let input = ListServiceTopologyEdgesRequest(
             maxResults: maxResults, 
@@ -3455,7 +3455,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listServicesPaginator(
         _ input: ListServicesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         return .init(
             input: input,
@@ -3485,7 +3485,7 @@ extension Resiliencehubv2 {
         policyArn: String? = nil,
         systemArn: String? = nil,
         userJourneyId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListServicesRequest, ListServicesResponse> {
         let input = ListServicesRequest(
             accountId: accountId, 
@@ -3507,7 +3507,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listSystemEventsPaginator(
         _ input: ListSystemEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSystemEventsRequest, ListSystemEventsResponse> {
         return .init(
             input: input,
@@ -3533,7 +3533,7 @@ extension Resiliencehubv2 {
         maxResults: Int? = nil,
         startTime: Date? = nil,
         systemArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSystemEventsRequest, ListSystemEventsResponse> {
         let input = ListSystemEventsRequest(
             endTime: endTime, 
@@ -3553,7 +3553,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listSystemsPaginator(
         _ input: ListSystemsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSystemsRequest, ListSystemsResponse> {
         return .init(
             input: input,
@@ -3573,7 +3573,7 @@ extension Resiliencehubv2 {
     public func listSystemsPaginator(
         maxResults: Int? = nil,
         ouId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSystemsRequest, ListSystemsResponse> {
         let input = ListSystemsRequest(
             maxResults: maxResults, 
@@ -3590,7 +3590,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listTestRunDependenciesPaginator(
         _ input: ListTestRunDependenciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestRunDependenciesRequest, ListTestRunDependenciesResponse> {
         return .init(
             input: input,
@@ -3612,7 +3612,7 @@ extension Resiliencehubv2 {
         maxResults: Int? = nil,
         serviceArn: String,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestRunDependenciesRequest, ListTestRunDependenciesResponse> {
         let input = ListTestRunDependenciesRequest(
             maxResults: maxResults, 
@@ -3630,7 +3630,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listTestRunEventsPaginator(
         _ input: ListTestRunEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestRunEventsRequest, ListTestRunEventsResponse> {
         return .init(
             input: input,
@@ -3656,7 +3656,7 @@ extension Resiliencehubv2 {
         serviceArn: String,
         startedAt: Date? = nil,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestRunEventsRequest, ListTestRunEventsResponse> {
         let input = ListTestRunEventsRequest(
             endedAt: endedAt, 
@@ -3676,7 +3676,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listTestRunSourceEventsPaginator(
         _ input: ListTestRunSourceEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestRunSourceEventsRequest, ListTestRunSourceEventsResponse> {
         return .init(
             input: input,
@@ -3700,7 +3700,7 @@ extension Resiliencehubv2 {
         serviceArn: String,
         sourceArn: String,
         testRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestRunSourceEventsRequest, ListTestRunSourceEventsResponse> {
         let input = ListTestRunSourceEventsRequest(
             maxResults: maxResults, 
@@ -3719,7 +3719,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listTestRunSourcesPaginator(
         _ input: ListTestRunSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestRunSourcesRequest, ListTestRunSourcesResponse> {
         return .init(
             input: input,
@@ -3743,7 +3743,7 @@ extension Resiliencehubv2 {
         serviceArn: String,
         testRunId: String,
         type: TestRunSourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestRunSourcesRequest, ListTestRunSourcesResponse> {
         let input = ListTestRunSourcesRequest(
             maxResults: maxResults, 
@@ -3762,7 +3762,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listTestRunsPaginator(
         _ input: ListTestRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestRunsRequest, ListTestRunsResponse> {
         return .init(
             input: input,
@@ -3784,7 +3784,7 @@ extension Resiliencehubv2 {
         maxResults: Int? = nil,
         serviceArn: String,
         testId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestRunsRequest, ListTestRunsResponse> {
         let input = ListTestRunsRequest(
             maxResults: maxResults, 
@@ -3802,7 +3802,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listTestSourcesPaginator(
         _ input: ListTestSourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestSourcesRequest, ListTestSourcesResponse> {
         return .init(
             input: input,
@@ -3826,7 +3826,7 @@ extension Resiliencehubv2 {
         serviceArn: String,
         testId: String,
         type: TestSourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestSourcesRequest, ListTestSourcesResponse> {
         let input = ListTestSourcesRequest(
             maxResults: maxResults, 
@@ -3845,7 +3845,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listTestsPaginator(
         _ input: ListTestsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTestsRequest, ListTestsResponse> {
         return .init(
             input: input,
@@ -3865,7 +3865,7 @@ extension Resiliencehubv2 {
     public func listTestsPaginator(
         maxResults: Int? = nil,
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTestsRequest, ListTestsResponse> {
         let input = ListTestsRequest(
             maxResults: maxResults, 
@@ -3882,7 +3882,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func listUserJourneysPaginator(
         _ input: ListUserJourneysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUserJourneysRequest, ListUserJourneysResponse> {
         return .init(
             input: input,
@@ -3902,7 +3902,7 @@ extension Resiliencehubv2 {
     public func listUserJourneysPaginator(
         maxResults: Int? = nil,
         systemArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUserJourneysRequest, ListUserJourneysResponse> {
         let input = ListUserJourneysRequest(
             maxResults: maxResults, 
@@ -4234,7 +4234,7 @@ extension Resiliencehubv2 {
     public func waitUntilFailureModeAssessmentSuccess(
         _ input: ListFailureModeAssessmentsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<ListFailureModeAssessmentsRequest, _>(
             acceptors: [
@@ -4269,7 +4269,7 @@ extension Resiliencehubv2 {
         sortBy: AssessmentSortField? = nil,
         sortOrder: SortOrder? = nil,
         startedAfter: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ListFailureModeAssessmentsRequest(
             assessmentStatuses: assessmentStatuses, 
@@ -4293,7 +4293,7 @@ extension Resiliencehubv2 {
     public func waitUntilReportSucceeded(
         _ input: ListReportsRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<ListReportsRequest, _>(
             acceptors: [
@@ -4322,7 +4322,7 @@ extension Resiliencehubv2 {
         reportType: ReportType? = nil,
         serviceArn: String? = nil,
         testRunId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = ListReportsRequest(
             maxResults: maxResults, 
@@ -4343,7 +4343,7 @@ extension Resiliencehubv2 {
     public func waitUntilServiceAssessmentCompleted(
         _ input: GetServiceRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetServiceRequest, _>(
             acceptors: [
@@ -4363,7 +4363,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func waitUntilServiceAssessmentCompleted(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetServiceRequest(
             serviceArn: serviceArn
@@ -4380,7 +4380,7 @@ extension Resiliencehubv2 {
     public func waitUntilServiceResourceDiscoveryCompleted(
         _ input: GetServiceRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetServiceRequest, _>(
             acceptors: [
@@ -4401,7 +4401,7 @@ extension Resiliencehubv2 {
     @inlinable
     public func waitUntilServiceResourceDiscoveryCompleted(
         serviceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetServiceRequest(
             serviceArn: serviceArn

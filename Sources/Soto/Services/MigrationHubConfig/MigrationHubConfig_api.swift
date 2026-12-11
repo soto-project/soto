@@ -122,7 +122,7 @@ public struct MigrationHubConfig: AWSService {
     /// This API sets up the home region for the calling account only.
     @Sendable
     @inlinable
-    public func createHomeRegionControl(_ input: CreateHomeRegionControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHomeRegionControlResult {
+    public func createHomeRegionControl(_ input: CreateHomeRegionControlRequest, logger: Logger = .current) async throws -> CreateHomeRegionControlResult {
         try await self.client.execute(
             operation: "CreateHomeRegionControl", 
             path: "/", 
@@ -144,7 +144,7 @@ public struct MigrationHubConfig: AWSService {
         dryRun: Bool? = nil,
         homeRegion: String,
         target: Target,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHomeRegionControlResult {
         let input = CreateHomeRegionControlRequest(
             dryRun: dryRun, 
@@ -157,7 +157,7 @@ public struct MigrationHubConfig: AWSService {
     /// This operation deletes the home region configuration for the calling account. The operation does not delete discovery or migration tracking data in the home region.
     @Sendable
     @inlinable
-    public func deleteHomeRegionControl(_ input: DeleteHomeRegionControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHomeRegionControlResult {
+    public func deleteHomeRegionControl(_ input: DeleteHomeRegionControlRequest, logger: Logger = .current) async throws -> DeleteHomeRegionControlResult {
         try await self.client.execute(
             operation: "DeleteHomeRegionControl", 
             path: "/", 
@@ -175,7 +175,7 @@ public struct MigrationHubConfig: AWSService {
     @inlinable
     public func deleteHomeRegionControl(
         controlId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHomeRegionControlResult {
         let input = DeleteHomeRegionControlRequest(
             controlId: controlId
@@ -186,7 +186,7 @@ public struct MigrationHubConfig: AWSService {
     /// This API permits filtering on the ControlId and HomeRegion fields.
     @Sendable
     @inlinable
-    public func describeHomeRegionControls(_ input: DescribeHomeRegionControlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeHomeRegionControlsResult {
+    public func describeHomeRegionControls(_ input: DescribeHomeRegionControlsRequest, logger: Logger = .current) async throws -> DescribeHomeRegionControlsResult {
         try await self.client.execute(
             operation: "DescribeHomeRegionControls", 
             path: "/", 
@@ -212,7 +212,7 @@ public struct MigrationHubConfig: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         target: Target? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeHomeRegionControlsResult {
         let input = DescribeHomeRegionControlsRequest(
             controlId: controlId, 
@@ -227,7 +227,7 @@ public struct MigrationHubConfig: AWSService {
     /// Returns the calling account’s home region, if configured. This API is used by other AWS services to determine the regional endpoint for calling AWS Application Discovery Service and Migration Hub. You must call GetHomeRegion at least once before you call any other AWS Application Discovery Service and AWS Migration Hub APIs, to obtain the account's Migration Hub home region.
     @Sendable
     @inlinable
-    public func getHomeRegion(logger: Logger = AWSClient.loggingDisabled) async throws -> GetHomeRegionResult {
+    public func getHomeRegion(logger: Logger = .current) async throws -> GetHomeRegionResult {
         try await self.client.execute(
             operation: "GetHomeRegion", 
             path: "/", 
@@ -259,7 +259,7 @@ extension MigrationHubConfig {
     @inlinable
     public func describeHomeRegionControlsPaginator(
         _ input: DescribeHomeRegionControlsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeHomeRegionControlsRequest, DescribeHomeRegionControlsResult> {
         return .init(
             input: input,
@@ -283,7 +283,7 @@ extension MigrationHubConfig {
         homeRegion: String? = nil,
         maxResults: Int? = nil,
         target: Target? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeHomeRegionControlsRequest, DescribeHomeRegionControlsResult> {
         let input = DescribeHomeRegionControlsRequest(
             controlId: controlId, 

@@ -169,7 +169,7 @@ public struct LambdaMicrovms: AWSService {
     /// Creates an authentication token for accessing a running MicroVM. The token grants access to the specified ports on the MicroVM endpoint.
     @Sendable
     @inlinable
-    public func createMicrovmAuthToken(_ input: CreateMicrovmAuthTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMicrovmAuthTokenResponse {
+    public func createMicrovmAuthToken(_ input: CreateMicrovmAuthTokenRequest, logger: Logger = .current) async throws -> CreateMicrovmAuthTokenResponse {
         try await self.client.execute(
             operation: "CreateMicrovmAuthToken", 
             path: "/2025-09-09/microvms/{microvmIdentifier}/auth-token", 
@@ -191,7 +191,7 @@ public struct LambdaMicrovms: AWSService {
         allowedPorts: [PortSpecification],
         expirationInMinutes: Int,
         microvmIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMicrovmAuthTokenResponse {
         let input = CreateMicrovmAuthTokenRequest(
             allowedPorts: allowedPorts, 
@@ -204,7 +204,7 @@ public struct LambdaMicrovms: AWSService {
     /// Creates a MicroVM image from the specified code artifact and base image. The build is asynchronous — the image transitions from CREATING to CREATED on success, or CREATE_FAILED on failure. Use GetMicrovmImage to poll for completion.
     @Sendable
     @inlinable
-    public func createMicrovmImage(_ input: CreateMicrovmImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMicrovmImageResponse {
+    public func createMicrovmImage(_ input: CreateMicrovmImageRequest, logger: Logger = .current) async throws -> CreateMicrovmImageResponse {
         try await self.client.execute(
             operation: "CreateMicrovmImage", 
             path: "/2025-09-09/microvm-images", 
@@ -250,7 +250,7 @@ public struct LambdaMicrovms: AWSService {
         name: String,
         resources: [Resources]? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMicrovmImageResponse {
         let input = CreateMicrovmImageRequest(
             additionalOsCapabilities: additionalOsCapabilities, 
@@ -275,7 +275,7 @@ public struct LambdaMicrovms: AWSService {
     /// Creates a shell authentication token for interactive shell access to a running MicroVM. The MicroVM must have been run with the SHELL_INGRESS network connector attached.
     @Sendable
     @inlinable
-    public func createMicrovmShellAuthToken(_ input: CreateMicrovmShellAuthTokenRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMicrovmShellAuthTokenResponse {
+    public func createMicrovmShellAuthToken(_ input: CreateMicrovmShellAuthTokenRequest, logger: Logger = .current) async throws -> CreateMicrovmShellAuthTokenResponse {
         try await self.client.execute(
             operation: "CreateMicrovmShellAuthToken", 
             path: "/2025-09-09/microvms/{microvmIdentifier}/shell-auth-token", 
@@ -295,7 +295,7 @@ public struct LambdaMicrovms: AWSService {
     public func createMicrovmShellAuthToken(
         expirationInMinutes: Int,
         microvmIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMicrovmShellAuthTokenResponse {
         let input = CreateMicrovmShellAuthTokenRequest(
             expirationInMinutes: expirationInMinutes, 
@@ -307,7 +307,7 @@ public struct LambdaMicrovms: AWSService {
     /// Deletes a MicroVM image. This operation is idempotent; deleting an image that has already been deleted succeeds without error.
     @Sendable
     @inlinable
-    public func deleteMicrovmImage(_ input: DeleteMicrovmImageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMicrovmImageOutput {
+    public func deleteMicrovmImage(_ input: DeleteMicrovmImageInput, logger: Logger = .current) async throws -> DeleteMicrovmImageOutput {
         try await self.client.execute(
             operation: "DeleteMicrovmImage", 
             path: "/2025-09-09/microvm-images/{imageIdentifier}", 
@@ -325,7 +325,7 @@ public struct LambdaMicrovms: AWSService {
     @inlinable
     public func deleteMicrovmImage(
         imageIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMicrovmImageOutput {
         let input = DeleteMicrovmImageInput(
             imageIdentifier: imageIdentifier
@@ -336,7 +336,7 @@ public struct LambdaMicrovms: AWSService {
     /// Deletes a specific version of a MicroVM image. This operation is idempotent; deleting a version that has already been deleted succeeds without error.
     @Sendable
     @inlinable
-    public func deleteMicrovmImageVersion(_ input: DeleteMicrovmImageVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMicrovmImageVersionOutput {
+    public func deleteMicrovmImageVersion(_ input: DeleteMicrovmImageVersionInput, logger: Logger = .current) async throws -> DeleteMicrovmImageVersionOutput {
         try await self.client.execute(
             operation: "DeleteMicrovmImageVersion", 
             path: "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}", 
@@ -356,7 +356,7 @@ public struct LambdaMicrovms: AWSService {
     public func deleteMicrovmImageVersion(
         imageIdentifier: String,
         imageVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMicrovmImageVersionOutput {
         let input = DeleteMicrovmImageVersionInput(
             imageIdentifier: imageIdentifier, 
@@ -368,7 +368,7 @@ public struct LambdaMicrovms: AWSService {
     /// Retrieves the details of a specific MicroVM, including its state, endpoint, image information, and configuration. The state field is eventually consistent — determine readiness by connecting to the endpoint.
     @Sendable
     @inlinable
-    public func getMicrovm(_ input: GetMicrovmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMicrovmResponse {
+    public func getMicrovm(_ input: GetMicrovmRequest, logger: Logger = .current) async throws -> GetMicrovmResponse {
         try await self.client.execute(
             operation: "GetMicrovm", 
             path: "/2025-09-09/microvms/{microvmIdentifier}", 
@@ -386,7 +386,7 @@ public struct LambdaMicrovms: AWSService {
     @inlinable
     public func getMicrovm(
         microvmIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMicrovmResponse {
         let input = GetMicrovmRequest(
             microvmIdentifier: microvmIdentifier
@@ -397,7 +397,7 @@ public struct LambdaMicrovms: AWSService {
     /// Retrieves the details of a MicroVM image, including its state, versions, and configuration.
     @Sendable
     @inlinable
-    public func getMicrovmImage(_ input: GetMicrovmImageInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMicrovmImageOutput {
+    public func getMicrovmImage(_ input: GetMicrovmImageInput, logger: Logger = .current) async throws -> GetMicrovmImageOutput {
         try await self.client.execute(
             operation: "GetMicrovmImage", 
             path: "/2025-09-09/microvm-images/{imageIdentifier}", 
@@ -415,7 +415,7 @@ public struct LambdaMicrovms: AWSService {
     @inlinable
     public func getMicrovmImage(
         imageIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMicrovmImageOutput {
         let input = GetMicrovmImageInput(
             imageIdentifier: imageIdentifier
@@ -426,7 +426,7 @@ public struct LambdaMicrovms: AWSService {
     /// Retrieves the details of a specific MicroVM image build, including its state, target architecture, and snapshot information.
     @Sendable
     @inlinable
-    public func getMicrovmImageBuild(_ input: GetMicrovmImageBuildInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMicrovmImageBuildOutput {
+    public func getMicrovmImageBuild(_ input: GetMicrovmImageBuildInput, logger: Logger = .current) async throws -> GetMicrovmImageBuildOutput {
         try await self.client.execute(
             operation: "GetMicrovmImageBuild", 
             path: "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}/builds/{buildId}", 
@@ -448,7 +448,7 @@ public struct LambdaMicrovms: AWSService {
         buildId: String,
         imageIdentifier: String,
         imageVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMicrovmImageBuildOutput {
         let input = GetMicrovmImageBuildInput(
             buildId: buildId, 
@@ -461,7 +461,7 @@ public struct LambdaMicrovms: AWSService {
     /// Retrieves the details of a specific version of a MicroVM image, including its configuration, state, and build information.
     @Sendable
     @inlinable
-    public func getMicrovmImageVersion(_ input: GetMicrovmImageVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMicrovmImageVersionOutput {
+    public func getMicrovmImageVersion(_ input: GetMicrovmImageVersionInput, logger: Logger = .current) async throws -> GetMicrovmImageVersionOutput {
         try await self.client.execute(
             operation: "GetMicrovmImageVersion", 
             path: "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}", 
@@ -481,7 +481,7 @@ public struct LambdaMicrovms: AWSService {
     public func getMicrovmImageVersion(
         imageIdentifier: String,
         imageVersion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMicrovmImageVersionOutput {
         let input = GetMicrovmImageVersionInput(
             imageIdentifier: imageIdentifier, 
@@ -493,7 +493,7 @@ public struct LambdaMicrovms: AWSService {
     /// Lists versions of a managed MicroVM image. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listManagedMicrovmImageVersions(_ input: ListManagedMicrovmImageVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedMicrovmImageVersionsOutput {
+    public func listManagedMicrovmImageVersions(_ input: ListManagedMicrovmImageVersionsInput, logger: Logger = .current) async throws -> ListManagedMicrovmImageVersionsOutput {
         try await self.client.execute(
             operation: "ListManagedMicrovmImageVersions", 
             path: "/2025-09-09/managed-microvm-images/{imageIdentifier}/versions", 
@@ -515,7 +515,7 @@ public struct LambdaMicrovms: AWSService {
         imageIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedMicrovmImageVersionsOutput {
         let input = ListManagedMicrovmImageVersionsInput(
             imageIdentifier: imageIdentifier, 
@@ -528,7 +528,7 @@ public struct LambdaMicrovms: AWSService {
     /// Lists AWS managed MicroVM images available for use as base images. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listManagedMicrovmImages(_ input: ListManagedMicrovmImagesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedMicrovmImagesOutput {
+    public func listManagedMicrovmImages(_ input: ListManagedMicrovmImagesInput, logger: Logger = .current) async throws -> ListManagedMicrovmImagesOutput {
         try await self.client.execute(
             operation: "ListManagedMicrovmImages", 
             path: "/2025-09-09/managed-microvm-images", 
@@ -548,7 +548,7 @@ public struct LambdaMicrovms: AWSService {
     public func listManagedMicrovmImages(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedMicrovmImagesOutput {
         let input = ListManagedMicrovmImagesInput(
             maxResults: maxResults, 
@@ -560,7 +560,7 @@ public struct LambdaMicrovms: AWSService {
     /// Lists builds for a MicroVM image version with optional filtering by architecture and chipset. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listMicrovmImageBuilds(_ input: ListMicrovmImageBuildsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMicrovmImageBuildsOutput {
+    public func listMicrovmImageBuilds(_ input: ListMicrovmImageBuildsInput, logger: Logger = .current) async throws -> ListMicrovmImageBuildsOutput {
         try await self.client.execute(
             operation: "ListMicrovmImageBuilds", 
             path: "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}/builds", 
@@ -590,7 +590,7 @@ public struct LambdaMicrovms: AWSService {
         imageVersion: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMicrovmImageBuildsOutput {
         let input = ListMicrovmImageBuildsInput(
             architecture: architecture, 
@@ -607,7 +607,7 @@ public struct LambdaMicrovms: AWSService {
     /// Lists versions of a MicroVM image. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listMicrovmImageVersions(_ input: ListMicrovmImageVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMicrovmImageVersionsOutput {
+    public func listMicrovmImageVersions(_ input: ListMicrovmImageVersionsInput, logger: Logger = .current) async throws -> ListMicrovmImageVersionsOutput {
         try await self.client.execute(
             operation: "ListMicrovmImageVersions", 
             path: "/2025-09-09/microvm-images/{imageIdentifier}/versions", 
@@ -629,7 +629,7 @@ public struct LambdaMicrovms: AWSService {
         imageIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMicrovmImageVersionsOutput {
         let input = ListMicrovmImageVersionsInput(
             imageIdentifier: imageIdentifier, 
@@ -642,7 +642,7 @@ public struct LambdaMicrovms: AWSService {
     /// Lists MicroVM images in the account with optional name filtering. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listMicrovmImages(_ input: ListMicrovmImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMicrovmImagesResponse {
+    public func listMicrovmImages(_ input: ListMicrovmImagesRequest, logger: Logger = .current) async throws -> ListMicrovmImagesResponse {
         try await self.client.execute(
             operation: "ListMicrovmImages", 
             path: "/2025-09-09/microvm-images", 
@@ -664,7 +664,7 @@ public struct LambdaMicrovms: AWSService {
         maxResults: Int? = nil,
         nameFilter: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMicrovmImagesResponse {
         let input = ListMicrovmImagesRequest(
             maxResults: maxResults, 
@@ -677,7 +677,7 @@ public struct LambdaMicrovms: AWSService {
     /// Lists MicroVMs in the account with optional filtering by image and version. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
-    public func listMicrovms(_ input: ListMicrovmsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMicrovmsResponse {
+    public func listMicrovms(_ input: ListMicrovmsRequest, logger: Logger = .current) async throws -> ListMicrovmsResponse {
         try await self.client.execute(
             operation: "ListMicrovms", 
             path: "/2025-09-09/microvms", 
@@ -701,7 +701,7 @@ public struct LambdaMicrovms: AWSService {
         imageVersion: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMicrovmsResponse {
         let input = ListMicrovmsRequest(
             imageIdentifier: imageIdentifier, 
@@ -715,7 +715,7 @@ public struct LambdaMicrovms: AWSService {
     /// Lists the tags associated with a Lambda MicroVM resource.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/2017-03-31/tags/{Resource}", 
@@ -733,7 +733,7 @@ public struct LambdaMicrovms: AWSService {
     @inlinable
     public func listTags(
         resource: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             resource: resource
@@ -744,7 +744,7 @@ public struct LambdaMicrovms: AWSService {
     /// Resumes a suspended MicroVM, restoring it to RUNNING state with all state intact. The MicroVM must be in SUSPENDED state.
     @Sendable
     @inlinable
-    public func resumeMicrovm(_ input: ResumeMicrovmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResumeMicrovmResponse {
+    public func resumeMicrovm(_ input: ResumeMicrovmRequest, logger: Logger = .current) async throws -> ResumeMicrovmResponse {
         try await self.client.execute(
             operation: "ResumeMicrovm", 
             path: "/2025-09-09/microvms/{microvmIdentifier}/resume", 
@@ -762,7 +762,7 @@ public struct LambdaMicrovms: AWSService {
     @inlinable
     public func resumeMicrovm(
         microvmIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResumeMicrovmResponse {
         let input = ResumeMicrovmRequest(
             microvmIdentifier: microvmIdentifier
@@ -773,7 +773,7 @@ public struct LambdaMicrovms: AWSService {
     /// Runs a new MicroVM from the specified image. The MicroVM starts in PENDING state and transitions to RUNNING once provisioning completes. To connect, generate an authentication token using CreateMicrovmAuthToken.
     @Sendable
     @inlinable
-    public func runMicrovm(_ input: RunMicrovmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RunMicrovmResponse {
+    public func runMicrovm(_ input: RunMicrovmRequest, logger: Logger = .current) async throws -> RunMicrovmResponse {
         try await self.client.execute(
             operation: "RunMicrovm", 
             path: "/2025-09-09/microvms", 
@@ -809,7 +809,7 @@ public struct LambdaMicrovms: AWSService {
         logging: Logging? = nil,
         maximumDurationInSeconds: Int? = nil,
         runHookPayload: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RunMicrovmResponse {
         let input = RunMicrovmRequest(
             clientToken: clientToken, 
@@ -829,7 +829,7 @@ public struct LambdaMicrovms: AWSService {
     /// Suspends a running MicroVM, preserving its full memory and disk state. The MicroVM transitions through SUSPENDING to SUSPENDED. To restore, call ResumeMicrovm or send traffic to the endpoint if autoResumeEnabled is true.
     @Sendable
     @inlinable
-    public func suspendMicrovm(_ input: SuspendMicrovmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SuspendMicrovmResponse {
+    public func suspendMicrovm(_ input: SuspendMicrovmRequest, logger: Logger = .current) async throws -> SuspendMicrovmResponse {
         try await self.client.execute(
             operation: "SuspendMicrovm", 
             path: "/2025-09-09/microvms/{microvmIdentifier}/suspend", 
@@ -847,7 +847,7 @@ public struct LambdaMicrovms: AWSService {
     @inlinable
     public func suspendMicrovm(
         microvmIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SuspendMicrovmResponse {
         let input = SuspendMicrovmRequest(
             microvmIdentifier: microvmIdentifier
@@ -858,7 +858,7 @@ public struct LambdaMicrovms: AWSService {
     /// Adds tags to a Lambda MicroVM resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/2017-03-31/tags/{Resource}", 
@@ -878,7 +878,7 @@ public struct LambdaMicrovms: AWSService {
     public func tagResource(
         resource: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resource: resource, 
@@ -890,7 +890,7 @@ public struct LambdaMicrovms: AWSService {
     /// Terminates a MicroVM. This operation is idempotent; terminating a MicroVM that has already been terminated succeeds without error.
     @Sendable
     @inlinable
-    public func terminateMicrovm(_ input: TerminateMicrovmRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateMicrovmResponse {
+    public func terminateMicrovm(_ input: TerminateMicrovmRequest, logger: Logger = .current) async throws -> TerminateMicrovmResponse {
         try await self.client.execute(
             operation: "TerminateMicrovm", 
             path: "/2025-09-09/microvms/{microvmIdentifier}", 
@@ -908,7 +908,7 @@ public struct LambdaMicrovms: AWSService {
     @inlinable
     public func terminateMicrovm(
         microvmIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateMicrovmResponse {
         let input = TerminateMicrovmRequest(
             microvmIdentifier: microvmIdentifier
@@ -919,7 +919,7 @@ public struct LambdaMicrovms: AWSService {
     /// Removes tags from a Lambda MicroVM resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/2017-03-31/tags/{Resource}", 
@@ -939,7 +939,7 @@ public struct LambdaMicrovms: AWSService {
     public func untagResource(
         resource: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resource: resource, 
@@ -951,7 +951,7 @@ public struct LambdaMicrovms: AWSService {
     /// Updates the configuration of a MicroVM image and triggers a new version build. This operation uses PUT semantics — all required fields (codeArtifact, baseImageArn, buildRoleArn) must be provided with every request.
     @Sendable
     @inlinable
-    public func updateMicrovmImage(_ input: UpdateMicrovmImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMicrovmImageResponse {
+    public func updateMicrovmImage(_ input: UpdateMicrovmImageRequest, logger: Logger = .current) async throws -> UpdateMicrovmImageResponse {
         try await self.client.execute(
             operation: "UpdateMicrovmImage", 
             path: "/2025-09-09/microvm-images/{imageIdentifier}", 
@@ -995,7 +995,7 @@ public struct LambdaMicrovms: AWSService {
         imageIdentifier: String,
         logging: Logging? = nil,
         resources: [Resources]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMicrovmImageResponse {
         let input = UpdateMicrovmImageRequest(
             additionalOsCapabilities: additionalOsCapabilities, 
@@ -1019,7 +1019,7 @@ public struct LambdaMicrovms: AWSService {
     /// Updates the status of a specific MicroVM image version.
     @Sendable
     @inlinable
-    public func updateMicrovmImageVersion(_ input: UpdateMicrovmImageVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMicrovmImageVersionResponse {
+    public func updateMicrovmImageVersion(_ input: UpdateMicrovmImageVersionRequest, logger: Logger = .current) async throws -> UpdateMicrovmImageVersionResponse {
         try await self.client.execute(
             operation: "UpdateMicrovmImageVersion", 
             path: "/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}", 
@@ -1041,7 +1041,7 @@ public struct LambdaMicrovms: AWSService {
         imageIdentifier: String,
         imageVersion: String,
         status: MicrovmImageVersionStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMicrovmImageVersionResponse {
         let input = UpdateMicrovmImageVersionRequest(
             imageIdentifier: imageIdentifier, 
@@ -1073,7 +1073,7 @@ extension LambdaMicrovms {
     @inlinable
     public func listManagedMicrovmImageVersionsPaginator(
         _ input: ListManagedMicrovmImageVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedMicrovmImageVersionsInput, ListManagedMicrovmImageVersionsOutput> {
         return .init(
             input: input,
@@ -1093,7 +1093,7 @@ extension LambdaMicrovms {
     public func listManagedMicrovmImageVersionsPaginator(
         imageIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedMicrovmImageVersionsInput, ListManagedMicrovmImageVersionsOutput> {
         let input = ListManagedMicrovmImageVersionsInput(
             imageIdentifier: imageIdentifier, 
@@ -1110,7 +1110,7 @@ extension LambdaMicrovms {
     @inlinable
     public func listManagedMicrovmImagesPaginator(
         _ input: ListManagedMicrovmImagesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedMicrovmImagesInput, ListManagedMicrovmImagesOutput> {
         return .init(
             input: input,
@@ -1128,7 +1128,7 @@ extension LambdaMicrovms {
     @inlinable
     public func listManagedMicrovmImagesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedMicrovmImagesInput, ListManagedMicrovmImagesOutput> {
         let input = ListManagedMicrovmImagesInput(
             maxResults: maxResults
@@ -1144,7 +1144,7 @@ extension LambdaMicrovms {
     @inlinable
     public func listMicrovmImageBuildsPaginator(
         _ input: ListMicrovmImageBuildsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMicrovmImageBuildsInput, ListMicrovmImageBuildsOutput> {
         return .init(
             input: input,
@@ -1172,7 +1172,7 @@ extension LambdaMicrovms {
         imageIdentifier: String,
         imageVersion: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMicrovmImageBuildsInput, ListMicrovmImageBuildsOutput> {
         let input = ListMicrovmImageBuildsInput(
             architecture: architecture, 
@@ -1193,7 +1193,7 @@ extension LambdaMicrovms {
     @inlinable
     public func listMicrovmImageVersionsPaginator(
         _ input: ListMicrovmImageVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMicrovmImageVersionsInput, ListMicrovmImageVersionsOutput> {
         return .init(
             input: input,
@@ -1213,7 +1213,7 @@ extension LambdaMicrovms {
     public func listMicrovmImageVersionsPaginator(
         imageIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMicrovmImageVersionsInput, ListMicrovmImageVersionsOutput> {
         let input = ListMicrovmImageVersionsInput(
             imageIdentifier: imageIdentifier, 
@@ -1230,7 +1230,7 @@ extension LambdaMicrovms {
     @inlinable
     public func listMicrovmImagesPaginator(
         _ input: ListMicrovmImagesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMicrovmImagesRequest, ListMicrovmImagesResponse> {
         return .init(
             input: input,
@@ -1250,7 +1250,7 @@ extension LambdaMicrovms {
     public func listMicrovmImagesPaginator(
         maxResults: Int? = nil,
         nameFilter: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMicrovmImagesRequest, ListMicrovmImagesResponse> {
         let input = ListMicrovmImagesRequest(
             maxResults: maxResults, 
@@ -1267,7 +1267,7 @@ extension LambdaMicrovms {
     @inlinable
     public func listMicrovmsPaginator(
         _ input: ListMicrovmsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMicrovmsRequest, ListMicrovmsResponse> {
         return .init(
             input: input,
@@ -1289,7 +1289,7 @@ extension LambdaMicrovms {
         imageIdentifier: String? = nil,
         imageVersion: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMicrovmsRequest, ListMicrovmsResponse> {
         let input = ListMicrovmsRequest(
             imageIdentifier: imageIdentifier, 

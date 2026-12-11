@@ -127,7 +127,7 @@ public struct MemoryDB: AWSService {
     /// Apply the service update to a list of clusters supplied. For more information on service updates and applying them, see Applying the service updates.
     @Sendable
     @inlinable
-    public func batchUpdateCluster(_ input: BatchUpdateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateClusterResponse {
+    public func batchUpdateCluster(_ input: BatchUpdateClusterRequest, logger: Logger = .current) async throws -> BatchUpdateClusterResponse {
         try await self.client.execute(
             operation: "BatchUpdateCluster", 
             path: "/", 
@@ -147,7 +147,7 @@ public struct MemoryDB: AWSService {
     public func batchUpdateCluster(
         clusterNames: [String],
         serviceUpdate: ServiceUpdateRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdateClusterResponse {
         let input = BatchUpdateClusterRequest(
             clusterNames: clusterNames, 
@@ -159,7 +159,7 @@ public struct MemoryDB: AWSService {
     /// Makes a copy of an existing snapshot.
     @Sendable
     @inlinable
-    public func copySnapshot(_ input: CopySnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopySnapshotResponse {
+    public func copySnapshot(_ input: CopySnapshotRequest, logger: Logger = .current) async throws -> CopySnapshotResponse {
         try await self.client.execute(
             operation: "CopySnapshot", 
             path: "/", 
@@ -185,7 +185,7 @@ public struct MemoryDB: AWSService {
         tags: [Tag]? = nil,
         targetBucket: String? = nil,
         targetSnapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopySnapshotResponse {
         let input = CopySnapshotRequest(
             kmsKeyId: kmsKeyId, 
@@ -200,7 +200,7 @@ public struct MemoryDB: AWSService {
     /// Creates an Access Control List. For more information, see Authenticating users with Access Contol Lists (ACLs).
     @Sendable
     @inlinable
-    public func createACL(_ input: CreateACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateACLResponse {
+    public func createACL(_ input: CreateACLRequest, logger: Logger = .current) async throws -> CreateACLResponse {
         try await self.client.execute(
             operation: "CreateACL", 
             path: "/", 
@@ -222,7 +222,7 @@ public struct MemoryDB: AWSService {
         aclName: String,
         tags: [Tag]? = nil,
         userNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateACLResponse {
         let input = CreateACLRequest(
             aclName: aclName, 
@@ -235,7 +235,7 @@ public struct MemoryDB: AWSService {
     /// Creates a cluster. All nodes in the cluster run the same protocol-compliant engine software.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterResponse {
+    public func createCluster(_ input: CreateClusterRequest, logger: Logger = .current) async throws -> CreateClusterResponse {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/", 
@@ -303,7 +303,7 @@ public struct MemoryDB: AWSService {
         subnetGroupName: String? = nil,
         tags: [Tag]? = nil,
         tlsEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterResponse {
         let input = CreateClusterRequest(
             aclName: aclName, 
@@ -339,7 +339,7 @@ public struct MemoryDB: AWSService {
     /// Creates a new multi-Region cluster.
     @Sendable
     @inlinable
-    public func createMultiRegionCluster(_ input: CreateMultiRegionClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMultiRegionClusterResponse {
+    public func createMultiRegionCluster(_ input: CreateMultiRegionClusterRequest, logger: Logger = .current) async throws -> CreateMultiRegionClusterResponse {
         try await self.client.execute(
             operation: "CreateMultiRegionCluster", 
             path: "/", 
@@ -373,7 +373,7 @@ public struct MemoryDB: AWSService {
         numShards: Int? = nil,
         tags: [Tag]? = nil,
         tlsEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMultiRegionClusterResponse {
         let input = CreateMultiRegionClusterRequest(
             description: description, 
@@ -392,7 +392,7 @@ public struct MemoryDB: AWSService {
     /// Creates a new MemoryDB parameter group. A parameter group is a collection of parameters and their values that are applied to all of the nodes in any cluster. For  more information, see Configuring engine parameters using parameter groups.
     @Sendable
     @inlinable
-    public func createParameterGroup(_ input: CreateParameterGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateParameterGroupResponse {
+    public func createParameterGroup(_ input: CreateParameterGroupRequest, logger: Logger = .current) async throws -> CreateParameterGroupResponse {
         try await self.client.execute(
             operation: "CreateParameterGroup", 
             path: "/", 
@@ -416,7 +416,7 @@ public struct MemoryDB: AWSService {
         family: String,
         parameterGroupName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateParameterGroupResponse {
         let input = CreateParameterGroupRequest(
             description: description, 
@@ -430,7 +430,7 @@ public struct MemoryDB: AWSService {
     /// Creates a copy of an entire cluster at a specific moment in time.
     @Sendable
     @inlinable
-    public func createSnapshot(_ input: CreateSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotResponse {
+    public func createSnapshot(_ input: CreateSnapshotRequest, logger: Logger = .current) async throws -> CreateSnapshotResponse {
         try await self.client.execute(
             operation: "CreateSnapshot", 
             path: "/", 
@@ -454,7 +454,7 @@ public struct MemoryDB: AWSService {
         kmsKeyId: String? = nil,
         snapshotName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSnapshotResponse {
         let input = CreateSnapshotRequest(
             clusterName: clusterName, 
@@ -468,7 +468,7 @@ public struct MemoryDB: AWSService {
     /// Creates a subnet group. A subnet group is a collection of subnets (typically private) that you can designate for your clusters running in an Amazon Virtual Private Cloud (VPC) environment.  When you create a cluster in an Amazon VPC, you must specify a subnet group. MemoryDB uses that subnet group to choose a subnet and IP addresses within that subnet to associate with your nodes.  For more information, see Subnets and subnet groups.
     @Sendable
     @inlinable
-    public func createSubnetGroup(_ input: CreateSubnetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSubnetGroupResponse {
+    public func createSubnetGroup(_ input: CreateSubnetGroupRequest, logger: Logger = .current) async throws -> CreateSubnetGroupResponse {
         try await self.client.execute(
             operation: "CreateSubnetGroup", 
             path: "/", 
@@ -492,7 +492,7 @@ public struct MemoryDB: AWSService {
         subnetGroupName: String,
         subnetIds: [String],
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSubnetGroupResponse {
         let input = CreateSubnetGroupRequest(
             description: description, 
@@ -506,7 +506,7 @@ public struct MemoryDB: AWSService {
     /// Creates a MemoryDB user. For more information, see Authenticating users with Access Contol Lists (ACLs).
     @Sendable
     @inlinable
-    public func createUser(_ input: CreateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserResponse {
+    public func createUser(_ input: CreateUserRequest, logger: Logger = .current) async throws -> CreateUserResponse {
         try await self.client.execute(
             operation: "CreateUser", 
             path: "/", 
@@ -530,7 +530,7 @@ public struct MemoryDB: AWSService {
         authenticationMode: AuthenticationMode,
         tags: [Tag]? = nil,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserResponse {
         let input = CreateUserRequest(
             accessString: accessString, 
@@ -544,7 +544,7 @@ public struct MemoryDB: AWSService {
     /// Deletes an Access Control List. The ACL must first be disassociated from the cluster before it can be deleted. For more information, see Authenticating users with Access Contol Lists (ACLs).
     @Sendable
     @inlinable
-    public func deleteACL(_ input: DeleteACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteACLResponse {
+    public func deleteACL(_ input: DeleteACLRequest, logger: Logger = .current) async throws -> DeleteACLResponse {
         try await self.client.execute(
             operation: "DeleteACL", 
             path: "/", 
@@ -562,7 +562,7 @@ public struct MemoryDB: AWSService {
     @inlinable
     public func deleteACL(
         aclName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteACLResponse {
         let input = DeleteACLRequest(
             aclName: aclName
@@ -573,7 +573,7 @@ public struct MemoryDB: AWSService {
     /// Deletes a cluster. It also deletes all associated nodes and node endpoints.   CreateSnapshot permission is required to create a final snapshot.  Without this permission, the API call will fail with an Access Denied exception.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterResponse {
+    public func deleteCluster(_ input: DeleteClusterRequest, logger: Logger = .current) async throws -> DeleteClusterResponse {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/", 
@@ -595,7 +595,7 @@ public struct MemoryDB: AWSService {
         clusterName: String,
         finalSnapshotName: String? = nil,
         multiRegionClusterName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterResponse {
         let input = DeleteClusterRequest(
             clusterName: clusterName, 
@@ -608,7 +608,7 @@ public struct MemoryDB: AWSService {
     /// Deletes an existing multi-Region cluster.
     @Sendable
     @inlinable
-    public func deleteMultiRegionCluster(_ input: DeleteMultiRegionClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMultiRegionClusterResponse {
+    public func deleteMultiRegionCluster(_ input: DeleteMultiRegionClusterRequest, logger: Logger = .current) async throws -> DeleteMultiRegionClusterResponse {
         try await self.client.execute(
             operation: "DeleteMultiRegionCluster", 
             path: "/", 
@@ -626,7 +626,7 @@ public struct MemoryDB: AWSService {
     @inlinable
     public func deleteMultiRegionCluster(
         multiRegionClusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMultiRegionClusterResponse {
         let input = DeleteMultiRegionClusterRequest(
             multiRegionClusterName: multiRegionClusterName
@@ -637,7 +637,7 @@ public struct MemoryDB: AWSService {
     /// Deletes the specified parameter group. You cannot delete a parameter group if it is associated with any clusters.  You cannot delete the default parameter groups in your account.
     @Sendable
     @inlinable
-    public func deleteParameterGroup(_ input: DeleteParameterGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteParameterGroupResponse {
+    public func deleteParameterGroup(_ input: DeleteParameterGroupRequest, logger: Logger = .current) async throws -> DeleteParameterGroupResponse {
         try await self.client.execute(
             operation: "DeleteParameterGroup", 
             path: "/", 
@@ -655,7 +655,7 @@ public struct MemoryDB: AWSService {
     @inlinable
     public func deleteParameterGroup(
         parameterGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteParameterGroupResponse {
         let input = DeleteParameterGroupRequest(
             parameterGroupName: parameterGroupName
@@ -666,7 +666,7 @@ public struct MemoryDB: AWSService {
     /// Deletes an existing snapshot. When you receive a successful response from this operation, MemoryDB immediately begins deleting the snapshot; you cannot cancel or revert this operation.
     @Sendable
     @inlinable
-    public func deleteSnapshot(_ input: DeleteSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapshotResponse {
+    public func deleteSnapshot(_ input: DeleteSnapshotRequest, logger: Logger = .current) async throws -> DeleteSnapshotResponse {
         try await self.client.execute(
             operation: "DeleteSnapshot", 
             path: "/", 
@@ -684,7 +684,7 @@ public struct MemoryDB: AWSService {
     @inlinable
     public func deleteSnapshot(
         snapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSnapshotResponse {
         let input = DeleteSnapshotRequest(
             snapshotName: snapshotName
@@ -695,7 +695,7 @@ public struct MemoryDB: AWSService {
     /// Deletes a subnet group. You cannot delete a default subnet group or one that is associated with any clusters.
     @Sendable
     @inlinable
-    public func deleteSubnetGroup(_ input: DeleteSubnetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSubnetGroupResponse {
+    public func deleteSubnetGroup(_ input: DeleteSubnetGroupRequest, logger: Logger = .current) async throws -> DeleteSubnetGroupResponse {
         try await self.client.execute(
             operation: "DeleteSubnetGroup", 
             path: "/", 
@@ -713,7 +713,7 @@ public struct MemoryDB: AWSService {
     @inlinable
     public func deleteSubnetGroup(
         subnetGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSubnetGroupResponse {
         let input = DeleteSubnetGroupRequest(
             subnetGroupName: subnetGroupName
@@ -724,7 +724,7 @@ public struct MemoryDB: AWSService {
     /// Deletes a user. The user will be removed from all ACLs and in turn removed from all clusters.
     @Sendable
     @inlinable
-    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserResponse {
+    public func deleteUser(_ input: DeleteUserRequest, logger: Logger = .current) async throws -> DeleteUserResponse {
         try await self.client.execute(
             operation: "DeleteUser", 
             path: "/", 
@@ -742,7 +742,7 @@ public struct MemoryDB: AWSService {
     @inlinable
     public func deleteUser(
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserResponse {
         let input = DeleteUserRequest(
             userName: userName
@@ -753,7 +753,7 @@ public struct MemoryDB: AWSService {
     /// Returns a list of ACLs.
     @Sendable
     @inlinable
-    public func describeACLs(_ input: DescribeACLsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeACLsResponse {
+    public func describeACLs(_ input: DescribeACLsRequest, logger: Logger = .current) async throws -> DescribeACLsResponse {
         try await self.client.execute(
             operation: "DescribeACLs", 
             path: "/", 
@@ -775,7 +775,7 @@ public struct MemoryDB: AWSService {
         aclName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeACLsResponse {
         let input = DescribeACLsRequest(
             aclName: aclName, 
@@ -788,7 +788,7 @@ public struct MemoryDB: AWSService {
     /// Returns information about all provisioned clusters if no cluster identifier is specified, or about a specific cluster if a cluster name is supplied.
     @Sendable
     @inlinable
-    public func describeClusters(_ input: DescribeClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClustersResponse {
+    public func describeClusters(_ input: DescribeClustersRequest, logger: Logger = .current) async throws -> DescribeClustersResponse {
         try await self.client.execute(
             operation: "DescribeClusters", 
             path: "/", 
@@ -812,7 +812,7 @@ public struct MemoryDB: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         showShardDetails: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClustersResponse {
         let input = DescribeClustersRequest(
             clusterName: clusterName, 
@@ -826,7 +826,7 @@ public struct MemoryDB: AWSService {
     /// Returns a list of the available Redis OSS engine versions.
     @Sendable
     @inlinable
-    public func describeEngineVersions(_ input: DescribeEngineVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEngineVersionsResponse {
+    public func describeEngineVersions(_ input: DescribeEngineVersionsRequest, logger: Logger = .current) async throws -> DescribeEngineVersionsResponse {
         try await self.client.execute(
             operation: "DescribeEngineVersions", 
             path: "/", 
@@ -854,7 +854,7 @@ public struct MemoryDB: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         parameterGroupFamily: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEngineVersionsResponse {
         let input = DescribeEngineVersionsRequest(
             defaultOnly: defaultOnly, 
@@ -870,7 +870,7 @@ public struct MemoryDB: AWSService {
     /// Returns events related to clusters, security groups, and parameter groups. You can obtain events specific to a particular cluster, security group, or parameter group by providing the name as a parameter.  By default, only the events occurring within the last hour are returned; however, you can retrieve up to 14 days' worth of events if necessary.
     @Sendable
     @inlinable
-    public func describeEvents(_ input: DescribeEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEventsResponse {
+    public func describeEvents(_ input: DescribeEventsRequest, logger: Logger = .current) async throws -> DescribeEventsResponse {
         try await self.client.execute(
             operation: "DescribeEvents", 
             path: "/", 
@@ -900,7 +900,7 @@ public struct MemoryDB: AWSService {
         sourceName: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEventsResponse {
         let input = DescribeEventsRequest(
             duration: duration, 
@@ -917,7 +917,7 @@ public struct MemoryDB: AWSService {
     /// Returns details about one or more multi-Region clusters.
     @Sendable
     @inlinable
-    public func describeMultiRegionClusters(_ input: DescribeMultiRegionClustersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMultiRegionClustersResponse {
+    public func describeMultiRegionClusters(_ input: DescribeMultiRegionClustersRequest, logger: Logger = .current) async throws -> DescribeMultiRegionClustersResponse {
         try await self.client.execute(
             operation: "DescribeMultiRegionClusters", 
             path: "/", 
@@ -941,7 +941,7 @@ public struct MemoryDB: AWSService {
         multiRegionClusterName: String? = nil,
         nextToken: String? = nil,
         showClusterDetails: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMultiRegionClustersResponse {
         let input = DescribeMultiRegionClustersRequest(
             maxResults: maxResults, 
@@ -955,7 +955,7 @@ public struct MemoryDB: AWSService {
     /// Returns a list of multi-region parameter groups.
     @Sendable
     @inlinable
-    public func describeMultiRegionParameterGroups(_ input: DescribeMultiRegionParameterGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMultiRegionParameterGroupsResponse {
+    public func describeMultiRegionParameterGroups(_ input: DescribeMultiRegionParameterGroupsRequest, logger: Logger = .current) async throws -> DescribeMultiRegionParameterGroupsResponse {
         try await self.client.execute(
             operation: "DescribeMultiRegionParameterGroups", 
             path: "/", 
@@ -977,7 +977,7 @@ public struct MemoryDB: AWSService {
         maxResults: Int? = nil,
         multiRegionParameterGroupName: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMultiRegionParameterGroupsResponse {
         let input = DescribeMultiRegionParameterGroupsRequest(
             maxResults: maxResults, 
@@ -990,7 +990,7 @@ public struct MemoryDB: AWSService {
     /// Returns the detailed parameter list for a particular multi-region parameter group.
     @Sendable
     @inlinable
-    public func describeMultiRegionParameters(_ input: DescribeMultiRegionParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMultiRegionParametersResponse {
+    public func describeMultiRegionParameters(_ input: DescribeMultiRegionParametersRequest, logger: Logger = .current) async throws -> DescribeMultiRegionParametersResponse {
         try await self.client.execute(
             operation: "DescribeMultiRegionParameters", 
             path: "/", 
@@ -1014,7 +1014,7 @@ public struct MemoryDB: AWSService {
         multiRegionParameterGroupName: String,
         nextToken: String? = nil,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMultiRegionParametersResponse {
         let input = DescribeMultiRegionParametersRequest(
             maxResults: maxResults, 
@@ -1028,7 +1028,7 @@ public struct MemoryDB: AWSService {
     /// Returns a list of parameter group descriptions. If a parameter group name is specified, the list contains only the descriptions for that group.
     @Sendable
     @inlinable
-    public func describeParameterGroups(_ input: DescribeParameterGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeParameterGroupsResponse {
+    public func describeParameterGroups(_ input: DescribeParameterGroupsRequest, logger: Logger = .current) async throws -> DescribeParameterGroupsResponse {
         try await self.client.execute(
             operation: "DescribeParameterGroups", 
             path: "/", 
@@ -1050,7 +1050,7 @@ public struct MemoryDB: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         parameterGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeParameterGroupsResponse {
         let input = DescribeParameterGroupsRequest(
             maxResults: maxResults, 
@@ -1063,7 +1063,7 @@ public struct MemoryDB: AWSService {
     /// Returns the detailed parameter list for a particular parameter group.
     @Sendable
     @inlinable
-    public func describeParameters(_ input: DescribeParametersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeParametersResponse {
+    public func describeParameters(_ input: DescribeParametersRequest, logger: Logger = .current) async throws -> DescribeParametersResponse {
         try await self.client.execute(
             operation: "DescribeParameters", 
             path: "/", 
@@ -1085,7 +1085,7 @@ public struct MemoryDB: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         parameterGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeParametersResponse {
         let input = DescribeParametersRequest(
             maxResults: maxResults, 
@@ -1098,7 +1098,7 @@ public struct MemoryDB: AWSService {
     /// Returns information about reserved nodes for this account, or about a specified reserved node.
     @Sendable
     @inlinable
-    public func describeReservedNodes(_ input: DescribeReservedNodesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservedNodesResponse {
+    public func describeReservedNodes(_ input: DescribeReservedNodesRequest, logger: Logger = .current) async throws -> DescribeReservedNodesResponse {
         try await self.client.execute(
             operation: "DescribeReservedNodes", 
             path: "/", 
@@ -1128,7 +1128,7 @@ public struct MemoryDB: AWSService {
         offeringType: String? = nil,
         reservationId: String? = nil,
         reservedNodesOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservedNodesResponse {
         let input = DescribeReservedNodesRequest(
             duration: duration, 
@@ -1145,7 +1145,7 @@ public struct MemoryDB: AWSService {
     /// Lists available reserved node offerings.
     @Sendable
     @inlinable
-    public func describeReservedNodesOfferings(_ input: DescribeReservedNodesOfferingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeReservedNodesOfferingsResponse {
+    public func describeReservedNodesOfferings(_ input: DescribeReservedNodesOfferingsRequest, logger: Logger = .current) async throws -> DescribeReservedNodesOfferingsResponse {
         try await self.client.execute(
             operation: "DescribeReservedNodesOfferings", 
             path: "/", 
@@ -1173,7 +1173,7 @@ public struct MemoryDB: AWSService {
         nodeType: String? = nil,
         offeringType: String? = nil,
         reservedNodesOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeReservedNodesOfferingsResponse {
         let input = DescribeReservedNodesOfferingsRequest(
             duration: duration, 
@@ -1189,7 +1189,7 @@ public struct MemoryDB: AWSService {
     /// Returns details of the service updates.
     @Sendable
     @inlinable
-    public func describeServiceUpdates(_ input: DescribeServiceUpdatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServiceUpdatesResponse {
+    public func describeServiceUpdates(_ input: DescribeServiceUpdatesRequest, logger: Logger = .current) async throws -> DescribeServiceUpdatesResponse {
         try await self.client.execute(
             operation: "DescribeServiceUpdates", 
             path: "/", 
@@ -1215,7 +1215,7 @@ public struct MemoryDB: AWSService {
         nextToken: String? = nil,
         serviceUpdateName: String? = nil,
         status: [ServiceUpdateStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeServiceUpdatesResponse {
         let input = DescribeServiceUpdatesRequest(
             clusterNames: clusterNames, 
@@ -1230,7 +1230,7 @@ public struct MemoryDB: AWSService {
     /// Returns information about cluster snapshots. By default, DescribeSnapshots lists all of your snapshots; it can optionally describe a single snapshot,  or just the snapshots associated with a particular cluster.
     @Sendable
     @inlinable
-    public func describeSnapshots(_ input: DescribeSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapshotsResponse {
+    public func describeSnapshots(_ input: DescribeSnapshotsRequest, logger: Logger = .current) async throws -> DescribeSnapshotsResponse {
         try await self.client.execute(
             operation: "DescribeSnapshots", 
             path: "/", 
@@ -1258,7 +1258,7 @@ public struct MemoryDB: AWSService {
         showDetail: Bool? = nil,
         snapshotName: String? = nil,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSnapshotsResponse {
         let input = DescribeSnapshotsRequest(
             clusterName: clusterName, 
@@ -1274,7 +1274,7 @@ public struct MemoryDB: AWSService {
     /// Returns a list of subnet group descriptions. If a subnet group name is specified, the list contains only the description of that group.
     @Sendable
     @inlinable
-    public func describeSubnetGroups(_ input: DescribeSubnetGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSubnetGroupsResponse {
+    public func describeSubnetGroups(_ input: DescribeSubnetGroupsRequest, logger: Logger = .current) async throws -> DescribeSubnetGroupsResponse {
         try await self.client.execute(
             operation: "DescribeSubnetGroups", 
             path: "/", 
@@ -1296,7 +1296,7 @@ public struct MemoryDB: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         subnetGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSubnetGroupsResponse {
         let input = DescribeSubnetGroupsRequest(
             maxResults: maxResults, 
@@ -1309,7 +1309,7 @@ public struct MemoryDB: AWSService {
     /// Returns a list of users.
     @Sendable
     @inlinable
-    public func describeUsers(_ input: DescribeUsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeUsersResponse {
+    public func describeUsers(_ input: DescribeUsersRequest, logger: Logger = .current) async throws -> DescribeUsersResponse {
         try await self.client.execute(
             operation: "DescribeUsers", 
             path: "/", 
@@ -1333,7 +1333,7 @@ public struct MemoryDB: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeUsersResponse {
         let input = DescribeUsersRequest(
             filters: filters, 
@@ -1347,7 +1347,7 @@ public struct MemoryDB: AWSService {
     /// Used to failover a shard. This API is designed for testing the behavior of your application in case of MemoryDB failover. It is not designed to be used as a production-level tool for initiating a failover to overcome a problem you may have with the cluster. Moreover, in certain conditions such as large scale operational events, Amazon may block this API.
     @Sendable
     @inlinable
-    public func failoverShard(_ input: FailoverShardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FailoverShardResponse {
+    public func failoverShard(_ input: FailoverShardRequest, logger: Logger = .current) async throws -> FailoverShardResponse {
         try await self.client.execute(
             operation: "FailoverShard", 
             path: "/", 
@@ -1367,7 +1367,7 @@ public struct MemoryDB: AWSService {
     public func failoverShard(
         clusterName: String,
         shardName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FailoverShardResponse {
         let input = FailoverShardRequest(
             clusterName: clusterName, 
@@ -1379,7 +1379,7 @@ public struct MemoryDB: AWSService {
     /// Lists the allowed updates for a multi-Region cluster.
     @Sendable
     @inlinable
-    public func listAllowedMultiRegionClusterUpdates(_ input: ListAllowedMultiRegionClusterUpdatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAllowedMultiRegionClusterUpdatesResponse {
+    public func listAllowedMultiRegionClusterUpdates(_ input: ListAllowedMultiRegionClusterUpdatesRequest, logger: Logger = .current) async throws -> ListAllowedMultiRegionClusterUpdatesResponse {
         try await self.client.execute(
             operation: "ListAllowedMultiRegionClusterUpdates", 
             path: "/", 
@@ -1397,7 +1397,7 @@ public struct MemoryDB: AWSService {
     @inlinable
     public func listAllowedMultiRegionClusterUpdates(
         multiRegionClusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAllowedMultiRegionClusterUpdatesResponse {
         let input = ListAllowedMultiRegionClusterUpdatesRequest(
             multiRegionClusterName: multiRegionClusterName
@@ -1408,7 +1408,7 @@ public struct MemoryDB: AWSService {
     /// Lists all available node types that you can scale to from your cluster's current node type.  When you use the UpdateCluster operation to scale your cluster, the value of the NodeType parameter must be one of the node types returned by this operation.
     @Sendable
     @inlinable
-    public func listAllowedNodeTypeUpdates(_ input: ListAllowedNodeTypeUpdatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAllowedNodeTypeUpdatesResponse {
+    public func listAllowedNodeTypeUpdates(_ input: ListAllowedNodeTypeUpdatesRequest, logger: Logger = .current) async throws -> ListAllowedNodeTypeUpdatesResponse {
         try await self.client.execute(
             operation: "ListAllowedNodeTypeUpdates", 
             path: "/", 
@@ -1426,7 +1426,7 @@ public struct MemoryDB: AWSService {
     @inlinable
     public func listAllowedNodeTypeUpdates(
         clusterName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAllowedNodeTypeUpdatesResponse {
         let input = ListAllowedNodeTypeUpdatesRequest(
             clusterName: clusterName
@@ -1437,7 +1437,7 @@ public struct MemoryDB: AWSService {
     /// Lists all tags currently on a named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track your MemoryDB resources. For more information, see Tagging your MemoryDB resources. When you add or remove tags from multi region clusters, you might not immediately see the latest effective tags in the ListTags API response due to it being eventually consistent specifically for multi region clusters. For more information, see Tagging your MemoryDB resources.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/", 
@@ -1455,7 +1455,7 @@ public struct MemoryDB: AWSService {
     @inlinable
     public func listTags(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             resourceArn: resourceArn
@@ -1466,7 +1466,7 @@ public struct MemoryDB: AWSService {
     /// Allows you to purchase a reserved  node offering. Reserved nodes are not eligible for cancellation and are non-refundable.
     @Sendable
     @inlinable
-    public func purchaseReservedNodesOffering(_ input: PurchaseReservedNodesOfferingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PurchaseReservedNodesOfferingResponse {
+    public func purchaseReservedNodesOffering(_ input: PurchaseReservedNodesOfferingRequest, logger: Logger = .current) async throws -> PurchaseReservedNodesOfferingResponse {
         try await self.client.execute(
             operation: "PurchaseReservedNodesOffering", 
             path: "/", 
@@ -1490,7 +1490,7 @@ public struct MemoryDB: AWSService {
         reservationId: String? = nil,
         reservedNodesOfferingId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PurchaseReservedNodesOfferingResponse {
         let input = PurchaseReservedNodesOfferingRequest(
             nodeCount: nodeCount, 
@@ -1504,7 +1504,7 @@ public struct MemoryDB: AWSService {
     /// Modifies the parameters of a parameter group to the engine or system default value. You can reset specific parameters by submitting a list of parameter names. To reset the entire parameter group, specify the AllParameters and ParameterGroupName parameters.
     @Sendable
     @inlinable
-    public func resetParameterGroup(_ input: ResetParameterGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetParameterGroupResponse {
+    public func resetParameterGroup(_ input: ResetParameterGroupRequest, logger: Logger = .current) async throws -> ResetParameterGroupResponse {
         try await self.client.execute(
             operation: "ResetParameterGroup", 
             path: "/", 
@@ -1526,7 +1526,7 @@ public struct MemoryDB: AWSService {
         allParameters: Bool? = nil,
         parameterGroupName: String,
         parameterNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetParameterGroupResponse {
         let input = ResetParameterGroupRequest(
             allParameters: allParameters, 
@@ -1539,7 +1539,7 @@ public struct MemoryDB: AWSService {
     ///  Use this operation to add tags to a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see Tagging your MemoryDB resources. When you add tags to multi region clusters, you might not immediately see the latest effective tags in the ListTags API response due to it being eventually consistent specifically for multi region clusters. For more information, see Tagging your MemoryDB resources. You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost allocation report as a comma-separated value  (CSV) file with your usage and costs aggregated by your tags. You can apply tags that represent business categories  (such as cost centers, application names, or owners) to organize your costs across multiple services.  For more information, see Using Cost Allocation Tags.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -1559,7 +1559,7 @@ public struct MemoryDB: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -1571,7 +1571,7 @@ public struct MemoryDB: AWSService {
     /// Use this operation to remove tags on a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see Tagging your MemoryDB resources. When you remove tags from multi region clusters, you might not immediately see the latest effective tags in the ListTags API response due to it being eventually consistent specifically for multi region clusters. For more information, see Tagging your MemoryDB resources. You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost allocation report as a comma-separated value  (CSV) file with your usage and costs aggregated by your tags. You can apply tags that represent business categories  (such as cost centers, application names, or owners) to organize your costs across multiple services.  For more information, see Using Cost Allocation Tags.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -1591,7 +1591,7 @@ public struct MemoryDB: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -1603,7 +1603,7 @@ public struct MemoryDB: AWSService {
     /// Changes the list of users that belong to the Access Control List.
     @Sendable
     @inlinable
-    public func updateACL(_ input: UpdateACLRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateACLResponse {
+    public func updateACL(_ input: UpdateACLRequest, logger: Logger = .current) async throws -> UpdateACLResponse {
         try await self.client.execute(
             operation: "UpdateACL", 
             path: "/", 
@@ -1625,7 +1625,7 @@ public struct MemoryDB: AWSService {
         aclName: String,
         userNamesToAdd: [String]? = nil,
         userNamesToRemove: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateACLResponse {
         let input = UpdateACLRequest(
             aclName: aclName, 
@@ -1638,7 +1638,7 @@ public struct MemoryDB: AWSService {
     /// Modifies the settings for a cluster. You can use this operation to change one or more cluster configuration settings by specifying the settings and the new values.
     @Sendable
     @inlinable
-    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterResponse {
+    public func updateCluster(_ input: UpdateClusterRequest, logger: Logger = .current) async throws -> UpdateClusterResponse {
         try await self.client.execute(
             operation: "UpdateCluster", 
             path: "/", 
@@ -1686,7 +1686,7 @@ public struct MemoryDB: AWSService {
         snapshotWindow: String? = nil,
         snsTopicArn: String? = nil,
         snsTopicStatus: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterResponse {
         let input = UpdateClusterRequest(
             aclName: aclName, 
@@ -1712,7 +1712,7 @@ public struct MemoryDB: AWSService {
     /// Updates the configuration of an existing multi-Region cluster.
     @Sendable
     @inlinable
-    public func updateMultiRegionCluster(_ input: UpdateMultiRegionClusterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMultiRegionClusterResponse {
+    public func updateMultiRegionCluster(_ input: UpdateMultiRegionClusterRequest, logger: Logger = .current) async throws -> UpdateMultiRegionClusterResponse {
         try await self.client.execute(
             operation: "UpdateMultiRegionCluster", 
             path: "/", 
@@ -1742,7 +1742,7 @@ public struct MemoryDB: AWSService {
         nodeType: String? = nil,
         shardConfiguration: ShardConfigurationRequest? = nil,
         updateStrategy: UpdateStrategy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMultiRegionClusterResponse {
         let input = UpdateMultiRegionClusterRequest(
             description: description, 
@@ -1759,7 +1759,7 @@ public struct MemoryDB: AWSService {
     /// Updates the parameters of a parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs.
     @Sendable
     @inlinable
-    public func updateParameterGroup(_ input: UpdateParameterGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateParameterGroupResponse {
+    public func updateParameterGroup(_ input: UpdateParameterGroupRequest, logger: Logger = .current) async throws -> UpdateParameterGroupResponse {
         try await self.client.execute(
             operation: "UpdateParameterGroup", 
             path: "/", 
@@ -1779,7 +1779,7 @@ public struct MemoryDB: AWSService {
     public func updateParameterGroup(
         parameterGroupName: String,
         parameterNameValues: [ParameterNameValue],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateParameterGroupResponse {
         let input = UpdateParameterGroupRequest(
             parameterGroupName: parameterGroupName, 
@@ -1791,7 +1791,7 @@ public struct MemoryDB: AWSService {
     /// Updates a subnet group. For more information, see Updating a subnet group
     @Sendable
     @inlinable
-    public func updateSubnetGroup(_ input: UpdateSubnetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSubnetGroupResponse {
+    public func updateSubnetGroup(_ input: UpdateSubnetGroupRequest, logger: Logger = .current) async throws -> UpdateSubnetGroupResponse {
         try await self.client.execute(
             operation: "UpdateSubnetGroup", 
             path: "/", 
@@ -1813,7 +1813,7 @@ public struct MemoryDB: AWSService {
         description: String? = nil,
         subnetGroupName: String,
         subnetIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSubnetGroupResponse {
         let input = UpdateSubnetGroupRequest(
             description: description, 
@@ -1826,7 +1826,7 @@ public struct MemoryDB: AWSService {
     /// Changes user password(s) and/or access string.
     @Sendable
     @inlinable
-    public func updateUser(_ input: UpdateUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserResponse {
+    public func updateUser(_ input: UpdateUserRequest, logger: Logger = .current) async throws -> UpdateUserResponse {
         try await self.client.execute(
             operation: "UpdateUser", 
             path: "/", 
@@ -1848,7 +1848,7 @@ public struct MemoryDB: AWSService {
         accessString: String? = nil,
         authenticationMode: AuthenticationMode? = nil,
         userName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserResponse {
         let input = UpdateUserRequest(
             accessString: accessString, 
@@ -1880,7 +1880,7 @@ extension MemoryDB {
     @inlinable
     public func describeACLsPaginator(
         _ input: DescribeACLsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeACLsRequest, DescribeACLsResponse> {
         return .init(
             input: input,
@@ -1900,7 +1900,7 @@ extension MemoryDB {
     public func describeACLsPaginator(
         aclName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeACLsRequest, DescribeACLsResponse> {
         let input = DescribeACLsRequest(
             aclName: aclName, 
@@ -1917,7 +1917,7 @@ extension MemoryDB {
     @inlinable
     public func describeClustersPaginator(
         _ input: DescribeClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeClustersRequest, DescribeClustersResponse> {
         return .init(
             input: input,
@@ -1939,7 +1939,7 @@ extension MemoryDB {
         clusterName: String? = nil,
         maxResults: Int? = nil,
         showShardDetails: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeClustersRequest, DescribeClustersResponse> {
         let input = DescribeClustersRequest(
             clusterName: clusterName, 
@@ -1957,7 +1957,7 @@ extension MemoryDB {
     @inlinable
     public func describeEngineVersionsPaginator(
         _ input: DescribeEngineVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEngineVersionsRequest, DescribeEngineVersionsResponse> {
         return .init(
             input: input,
@@ -1983,7 +1983,7 @@ extension MemoryDB {
         engineVersion: String? = nil,
         maxResults: Int? = nil,
         parameterGroupFamily: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEngineVersionsRequest, DescribeEngineVersionsResponse> {
         let input = DescribeEngineVersionsRequest(
             defaultOnly: defaultOnly, 
@@ -2003,7 +2003,7 @@ extension MemoryDB {
     @inlinable
     public func describeEventsPaginator(
         _ input: DescribeEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEventsRequest, DescribeEventsResponse> {
         return .init(
             input: input,
@@ -2031,7 +2031,7 @@ extension MemoryDB {
         sourceName: String? = nil,
         sourceType: SourceType? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEventsRequest, DescribeEventsResponse> {
         let input = DescribeEventsRequest(
             duration: duration, 
@@ -2052,7 +2052,7 @@ extension MemoryDB {
     @inlinable
     public func describeMultiRegionClustersPaginator(
         _ input: DescribeMultiRegionClustersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMultiRegionClustersRequest, DescribeMultiRegionClustersResponse> {
         return .init(
             input: input,
@@ -2074,7 +2074,7 @@ extension MemoryDB {
         maxResults: Int? = nil,
         multiRegionClusterName: String? = nil,
         showClusterDetails: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMultiRegionClustersRequest, DescribeMultiRegionClustersResponse> {
         let input = DescribeMultiRegionClustersRequest(
             maxResults: maxResults, 
@@ -2092,7 +2092,7 @@ extension MemoryDB {
     @inlinable
     public func describeParameterGroupsPaginator(
         _ input: DescribeParameterGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeParameterGroupsRequest, DescribeParameterGroupsResponse> {
         return .init(
             input: input,
@@ -2112,7 +2112,7 @@ extension MemoryDB {
     public func describeParameterGroupsPaginator(
         maxResults: Int? = nil,
         parameterGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeParameterGroupsRequest, DescribeParameterGroupsResponse> {
         let input = DescribeParameterGroupsRequest(
             maxResults: maxResults, 
@@ -2129,7 +2129,7 @@ extension MemoryDB {
     @inlinable
     public func describeParametersPaginator(
         _ input: DescribeParametersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeParametersRequest, DescribeParametersResponse> {
         return .init(
             input: input,
@@ -2149,7 +2149,7 @@ extension MemoryDB {
     public func describeParametersPaginator(
         maxResults: Int? = nil,
         parameterGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeParametersRequest, DescribeParametersResponse> {
         let input = DescribeParametersRequest(
             maxResults: maxResults, 
@@ -2166,7 +2166,7 @@ extension MemoryDB {
     @inlinable
     public func describeReservedNodesPaginator(
         _ input: DescribeReservedNodesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodesRequest, DescribeReservedNodesResponse> {
         return .init(
             input: input,
@@ -2194,7 +2194,7 @@ extension MemoryDB {
         offeringType: String? = nil,
         reservationId: String? = nil,
         reservedNodesOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodesRequest, DescribeReservedNodesResponse> {
         let input = DescribeReservedNodesRequest(
             duration: duration, 
@@ -2215,7 +2215,7 @@ extension MemoryDB {
     @inlinable
     public func describeReservedNodesOfferingsPaginator(
         _ input: DescribeReservedNodesOfferingsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodesOfferingsRequest, DescribeReservedNodesOfferingsResponse> {
         return .init(
             input: input,
@@ -2241,7 +2241,7 @@ extension MemoryDB {
         nodeType: String? = nil,
         offeringType: String? = nil,
         reservedNodesOfferingId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeReservedNodesOfferingsRequest, DescribeReservedNodesOfferingsResponse> {
         let input = DescribeReservedNodesOfferingsRequest(
             duration: duration, 
@@ -2261,7 +2261,7 @@ extension MemoryDB {
     @inlinable
     public func describeServiceUpdatesPaginator(
         _ input: DescribeServiceUpdatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeServiceUpdatesRequest, DescribeServiceUpdatesResponse> {
         return .init(
             input: input,
@@ -2285,7 +2285,7 @@ extension MemoryDB {
         maxResults: Int? = nil,
         serviceUpdateName: String? = nil,
         status: [ServiceUpdateStatus]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeServiceUpdatesRequest, DescribeServiceUpdatesResponse> {
         let input = DescribeServiceUpdatesRequest(
             clusterNames: clusterNames, 
@@ -2304,7 +2304,7 @@ extension MemoryDB {
     @inlinable
     public func describeSnapshotsPaginator(
         _ input: DescribeSnapshotsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotsRequest, DescribeSnapshotsResponse> {
         return .init(
             input: input,
@@ -2330,7 +2330,7 @@ extension MemoryDB {
         showDetail: Bool? = nil,
         snapshotName: String? = nil,
         source: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSnapshotsRequest, DescribeSnapshotsResponse> {
         let input = DescribeSnapshotsRequest(
             clusterName: clusterName, 
@@ -2350,7 +2350,7 @@ extension MemoryDB {
     @inlinable
     public func describeSubnetGroupsPaginator(
         _ input: DescribeSubnetGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSubnetGroupsRequest, DescribeSubnetGroupsResponse> {
         return .init(
             input: input,
@@ -2370,7 +2370,7 @@ extension MemoryDB {
     public func describeSubnetGroupsPaginator(
         maxResults: Int? = nil,
         subnetGroupName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSubnetGroupsRequest, DescribeSubnetGroupsResponse> {
         let input = DescribeSubnetGroupsRequest(
             maxResults: maxResults, 
@@ -2387,7 +2387,7 @@ extension MemoryDB {
     @inlinable
     public func describeUsersPaginator(
         _ input: DescribeUsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeUsersRequest, DescribeUsersResponse> {
         return .init(
             input: input,
@@ -2409,7 +2409,7 @@ extension MemoryDB {
         filters: [Filter]? = nil,
         maxResults: Int? = nil,
         userName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeUsersRequest, DescribeUsersResponse> {
         let input = DescribeUsersRequest(
             filters: filters, 

@@ -120,7 +120,7 @@ public struct DocDBElastic: AWSService {
     /// The type of pending maintenance action to be applied to the resource.
     @Sendable
     @inlinable
-    public func applyPendingMaintenanceAction(_ input: ApplyPendingMaintenanceActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ApplyPendingMaintenanceActionOutput {
+    public func applyPendingMaintenanceAction(_ input: ApplyPendingMaintenanceActionInput, logger: Logger = .current) async throws -> ApplyPendingMaintenanceActionOutput {
         try await self.client.execute(
             operation: "ApplyPendingMaintenanceAction", 
             path: "/pending-action", 
@@ -144,7 +144,7 @@ public struct DocDBElastic: AWSService {
         applyOn: String? = nil,
         optInType: OptInType,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ApplyPendingMaintenanceActionOutput {
         let input = ApplyPendingMaintenanceActionInput(
             applyAction: applyAction, 
@@ -158,7 +158,7 @@ public struct DocDBElastic: AWSService {
     /// Copies a snapshot of an elastic cluster.
     @Sendable
     @inlinable
-    public func copyClusterSnapshot(_ input: CopyClusterSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyClusterSnapshotOutput {
+    public func copyClusterSnapshot(_ input: CopyClusterSnapshotInput, logger: Logger = .current) async throws -> CopyClusterSnapshotOutput {
         try await self.client.execute(
             operation: "CopyClusterSnapshot", 
             path: "/cluster-snapshot/{snapshotArn}/copy", 
@@ -184,7 +184,7 @@ public struct DocDBElastic: AWSService {
         snapshotArn: String,
         tags: [String: String]? = nil,
         targetSnapshotName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyClusterSnapshotOutput {
         let input = CopyClusterSnapshotInput(
             copyTags: copyTags, 
@@ -199,7 +199,7 @@ public struct DocDBElastic: AWSService {
     /// Creates a new Amazon DocumentDB elastic cluster and returns its cluster structure.
     @Sendable
     @inlinable
-    public func createCluster(_ input: CreateClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterOutput {
+    public func createCluster(_ input: CreateClusterInput, logger: Logger = .current) async throws -> CreateClusterOutput {
         try await self.client.execute(
             operation: "CreateCluster", 
             path: "/cluster", 
@@ -245,7 +245,7 @@ public struct DocDBElastic: AWSService {
         subnetIds: [String]? = nil,
         tags: [String: String]? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterOutput {
         let input = CreateClusterInput(
             adminUserName: adminUserName, 
@@ -270,7 +270,7 @@ public struct DocDBElastic: AWSService {
     /// Creates a snapshot of an elastic cluster.
     @Sendable
     @inlinable
-    public func createClusterSnapshot(_ input: CreateClusterSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterSnapshotOutput {
+    public func createClusterSnapshot(_ input: CreateClusterSnapshotInput, logger: Logger = .current) async throws -> CreateClusterSnapshotOutput {
         try await self.client.execute(
             operation: "CreateClusterSnapshot", 
             path: "/cluster-snapshot", 
@@ -292,7 +292,7 @@ public struct DocDBElastic: AWSService {
         clusterArn: String,
         snapshotName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClusterSnapshotOutput {
         let input = CreateClusterSnapshotInput(
             clusterArn: clusterArn, 
@@ -305,7 +305,7 @@ public struct DocDBElastic: AWSService {
     /// Delete an elastic cluster.
     @Sendable
     @inlinable
-    public func deleteCluster(_ input: DeleteClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterOutput {
+    public func deleteCluster(_ input: DeleteClusterInput, logger: Logger = .current) async throws -> DeleteClusterOutput {
         try await self.client.execute(
             operation: "DeleteCluster", 
             path: "/cluster/{clusterArn}", 
@@ -323,7 +323,7 @@ public struct DocDBElastic: AWSService {
     @inlinable
     public func deleteCluster(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterOutput {
         let input = DeleteClusterInput(
             clusterArn: clusterArn
@@ -334,7 +334,7 @@ public struct DocDBElastic: AWSService {
     /// Delete an elastic cluster snapshot.
     @Sendable
     @inlinable
-    public func deleteClusterSnapshot(_ input: DeleteClusterSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterSnapshotOutput {
+    public func deleteClusterSnapshot(_ input: DeleteClusterSnapshotInput, logger: Logger = .current) async throws -> DeleteClusterSnapshotOutput {
         try await self.client.execute(
             operation: "DeleteClusterSnapshot", 
             path: "/cluster-snapshot/{snapshotArn}", 
@@ -352,7 +352,7 @@ public struct DocDBElastic: AWSService {
     @inlinable
     public func deleteClusterSnapshot(
         snapshotArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClusterSnapshotOutput {
         let input = DeleteClusterSnapshotInput(
             snapshotArn: snapshotArn
@@ -363,7 +363,7 @@ public struct DocDBElastic: AWSService {
     /// Returns information about a specific elastic cluster.
     @Sendable
     @inlinable
-    public func getCluster(_ input: GetClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClusterOutput {
+    public func getCluster(_ input: GetClusterInput, logger: Logger = .current) async throws -> GetClusterOutput {
         try await self.client.execute(
             operation: "GetCluster", 
             path: "/cluster/{clusterArn}", 
@@ -381,7 +381,7 @@ public struct DocDBElastic: AWSService {
     @inlinable
     public func getCluster(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClusterOutput {
         let input = GetClusterInput(
             clusterArn: clusterArn
@@ -392,7 +392,7 @@ public struct DocDBElastic: AWSService {
     /// Returns information about a specific elastic cluster snapshot
     @Sendable
     @inlinable
-    public func getClusterSnapshot(_ input: GetClusterSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClusterSnapshotOutput {
+    public func getClusterSnapshot(_ input: GetClusterSnapshotInput, logger: Logger = .current) async throws -> GetClusterSnapshotOutput {
         try await self.client.execute(
             operation: "GetClusterSnapshot", 
             path: "/cluster-snapshot/{snapshotArn}", 
@@ -410,7 +410,7 @@ public struct DocDBElastic: AWSService {
     @inlinable
     public func getClusterSnapshot(
         snapshotArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClusterSnapshotOutput {
         let input = GetClusterSnapshotInput(
             snapshotArn: snapshotArn
@@ -421,7 +421,7 @@ public struct DocDBElastic: AWSService {
     /// Retrieves all maintenance actions that are pending.
     @Sendable
     @inlinable
-    public func getPendingMaintenanceAction(_ input: GetPendingMaintenanceActionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPendingMaintenanceActionOutput {
+    public func getPendingMaintenanceAction(_ input: GetPendingMaintenanceActionInput, logger: Logger = .current) async throws -> GetPendingMaintenanceActionOutput {
         try await self.client.execute(
             operation: "GetPendingMaintenanceAction", 
             path: "/pending-action/{resourceArn}", 
@@ -439,7 +439,7 @@ public struct DocDBElastic: AWSService {
     @inlinable
     public func getPendingMaintenanceAction(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPendingMaintenanceActionOutput {
         let input = GetPendingMaintenanceActionInput(
             resourceArn: resourceArn
@@ -450,7 +450,7 @@ public struct DocDBElastic: AWSService {
     /// Returns information about snapshots for a specified elastic cluster.
     @Sendable
     @inlinable
-    public func listClusterSnapshots(_ input: ListClusterSnapshotsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClusterSnapshotsOutput {
+    public func listClusterSnapshots(_ input: ListClusterSnapshotsInput, logger: Logger = .current) async throws -> ListClusterSnapshotsOutput {
         try await self.client.execute(
             operation: "ListClusterSnapshots", 
             path: "/cluster-snapshots", 
@@ -474,7 +474,7 @@ public struct DocDBElastic: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         snapshotType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClusterSnapshotsOutput {
         let input = ListClusterSnapshotsInput(
             clusterArn: clusterArn, 
@@ -488,7 +488,7 @@ public struct DocDBElastic: AWSService {
     /// Returns information about provisioned Amazon DocumentDB elastic clusters.
     @Sendable
     @inlinable
-    public func listClusters(_ input: ListClustersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListClustersOutput {
+    public func listClusters(_ input: ListClustersInput, logger: Logger = .current) async throws -> ListClustersOutput {
         try await self.client.execute(
             operation: "ListClusters", 
             path: "/clusters", 
@@ -508,7 +508,7 @@ public struct DocDBElastic: AWSService {
     public func listClusters(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListClustersOutput {
         let input = ListClustersInput(
             maxResults: maxResults, 
@@ -520,7 +520,7 @@ public struct DocDBElastic: AWSService {
     /// Retrieves a list of all maintenance actions that are pending.
     @Sendable
     @inlinable
-    public func listPendingMaintenanceActions(_ input: ListPendingMaintenanceActionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPendingMaintenanceActionsOutput {
+    public func listPendingMaintenanceActions(_ input: ListPendingMaintenanceActionsInput, logger: Logger = .current) async throws -> ListPendingMaintenanceActionsOutput {
         try await self.client.execute(
             operation: "ListPendingMaintenanceActions", 
             path: "/pending-actions", 
@@ -540,7 +540,7 @@ public struct DocDBElastic: AWSService {
     public func listPendingMaintenanceActions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPendingMaintenanceActionsOutput {
         let input = ListPendingMaintenanceActionsInput(
             maxResults: maxResults, 
@@ -552,7 +552,7 @@ public struct DocDBElastic: AWSService {
     /// Lists all tags on a elastic cluster resource
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -570,7 +570,7 @@ public struct DocDBElastic: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -581,7 +581,7 @@ public struct DocDBElastic: AWSService {
     /// Restores an elastic cluster from a snapshot.
     @Sendable
     @inlinable
-    public func restoreClusterFromSnapshot(_ input: RestoreClusterFromSnapshotInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreClusterFromSnapshotOutput {
+    public func restoreClusterFromSnapshot(_ input: RestoreClusterFromSnapshotInput, logger: Logger = .current) async throws -> RestoreClusterFromSnapshotOutput {
         try await self.client.execute(
             operation: "RestoreClusterFromSnapshot", 
             path: "/cluster-snapshot/{snapshotArn}/restore", 
@@ -613,7 +613,7 @@ public struct DocDBElastic: AWSService {
         subnetIds: [String]? = nil,
         tags: [String: String]? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreClusterFromSnapshotOutput {
         let input = RestoreClusterFromSnapshotInput(
             clusterName: clusterName, 
@@ -631,7 +631,7 @@ public struct DocDBElastic: AWSService {
     /// Restarts the stopped elastic cluster that is specified by clusterARN.
     @Sendable
     @inlinable
-    public func startCluster(_ input: StartClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartClusterOutput {
+    public func startCluster(_ input: StartClusterInput, logger: Logger = .current) async throws -> StartClusterOutput {
         try await self.client.execute(
             operation: "StartCluster", 
             path: "/cluster/{clusterArn}/start", 
@@ -649,7 +649,7 @@ public struct DocDBElastic: AWSService {
     @inlinable
     public func startCluster(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartClusterOutput {
         let input = StartClusterInput(
             clusterArn: clusterArn
@@ -660,7 +660,7 @@ public struct DocDBElastic: AWSService {
     /// Stops the running elastic cluster that is specified by clusterArn.  The elastic cluster must be in the available state.
     @Sendable
     @inlinable
-    public func stopCluster(_ input: StopClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopClusterOutput {
+    public func stopCluster(_ input: StopClusterInput, logger: Logger = .current) async throws -> StopClusterOutput {
         try await self.client.execute(
             operation: "StopCluster", 
             path: "/cluster/{clusterArn}/stop", 
@@ -678,7 +678,7 @@ public struct DocDBElastic: AWSService {
     @inlinable
     public func stopCluster(
         clusterArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopClusterOutput {
         let input = StopClusterInput(
             clusterArn: clusterArn
@@ -689,7 +689,7 @@ public struct DocDBElastic: AWSService {
     /// Adds metadata tags to an elastic cluster resource
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -709,7 +709,7 @@ public struct DocDBElastic: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -721,7 +721,7 @@ public struct DocDBElastic: AWSService {
     /// Removes metadata tags from an elastic cluster resource
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -741,7 +741,7 @@ public struct DocDBElastic: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -753,7 +753,7 @@ public struct DocDBElastic: AWSService {
     /// Modifies an elastic cluster. This includes updating admin-username/password,  upgrading the API version, and setting up a backup window and maintenance window
     @Sendable
     @inlinable
-    public func updateCluster(_ input: UpdateClusterInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterOutput {
+    public func updateCluster(_ input: UpdateClusterInput, logger: Logger = .current) async throws -> UpdateClusterOutput {
         try await self.client.execute(
             operation: "UpdateCluster", 
             path: "/cluster/{clusterArn}", 
@@ -793,7 +793,7 @@ public struct DocDBElastic: AWSService {
         shardInstanceCount: Int? = nil,
         subnetIds: [String]? = nil,
         vpcSecurityGroupIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClusterOutput {
         let input = UpdateClusterInput(
             adminUserPassword: adminUserPassword, 
@@ -834,7 +834,7 @@ extension DocDBElastic {
     @inlinable
     public func listClusterSnapshotsPaginator(
         _ input: ListClusterSnapshotsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClusterSnapshotsInput, ListClusterSnapshotsOutput> {
         return .init(
             input: input,
@@ -856,7 +856,7 @@ extension DocDBElastic {
         clusterArn: String? = nil,
         maxResults: Int? = nil,
         snapshotType: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClusterSnapshotsInput, ListClusterSnapshotsOutput> {
         let input = ListClusterSnapshotsInput(
             clusterArn: clusterArn, 
@@ -874,7 +874,7 @@ extension DocDBElastic {
     @inlinable
     public func listClustersPaginator(
         _ input: ListClustersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListClustersInput, ListClustersOutput> {
         return .init(
             input: input,
@@ -892,7 +892,7 @@ extension DocDBElastic {
     @inlinable
     public func listClustersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListClustersInput, ListClustersOutput> {
         let input = ListClustersInput(
             maxResults: maxResults
@@ -908,7 +908,7 @@ extension DocDBElastic {
     @inlinable
     public func listPendingMaintenanceActionsPaginator(
         _ input: ListPendingMaintenanceActionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPendingMaintenanceActionsInput, ListPendingMaintenanceActionsOutput> {
         return .init(
             input: input,
@@ -926,7 +926,7 @@ extension DocDBElastic {
     @inlinable
     public func listPendingMaintenanceActionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPendingMaintenanceActionsInput, ListPendingMaintenanceActionsOutput> {
         let input = ListPendingMaintenanceActionsInput(
             maxResults: maxResults

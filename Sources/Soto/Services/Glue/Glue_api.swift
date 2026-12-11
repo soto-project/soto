@@ -178,7 +178,7 @@ public struct Glue: AWSService {
     /// Associates one or more glossary terms with an asset in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func associateGlossaryTerms(_ input: AssociateGlossaryTermsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateGlossaryTermsResponse {
+    public func associateGlossaryTerms(_ input: AssociateGlossaryTermsRequest, logger: Logger = .current) async throws -> AssociateGlossaryTermsResponse {
         try await self.client.execute(
             operation: "AssociateGlossaryTerms", 
             path: "/assets/{AssetIdentifier}/associate-glossary-terms", 
@@ -204,7 +204,7 @@ public struct Glue: AWSService {
         glossaryTermIdentifiers: [String],
         itemIdentifier: String? = nil,
         iterableFormName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateGlossaryTermsResponse {
         let input = AssociateGlossaryTermsRequest(
             assetIdentifier: assetIdentifier, 
@@ -219,7 +219,7 @@ public struct Glue: AWSService {
     /// Creates one or more partitions in a batch operation.
     @Sendable
     @inlinable
-    public func batchCreatePartition(_ input: BatchCreatePartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreatePartitionResponse {
+    public func batchCreatePartition(_ input: BatchCreatePartitionRequest, logger: Logger = .current) async throws -> BatchCreatePartitionResponse {
         try await self.client.execute(
             operation: "BatchCreatePartition", 
             path: "/", 
@@ -243,7 +243,7 @@ public struct Glue: AWSService {
         databaseName: String,
         partitionInputList: [PartitionInput],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchCreatePartitionResponse {
         let input = BatchCreatePartitionRequest(
             catalogId: catalogId, 
@@ -257,7 +257,7 @@ public struct Glue: AWSService {
     /// Deletes a list of connection definitions from the Data Catalog.
     @Sendable
     @inlinable
-    public func batchDeleteConnection(_ input: BatchDeleteConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteConnectionResponse {
+    public func batchDeleteConnection(_ input: BatchDeleteConnectionRequest, logger: Logger = .current) async throws -> BatchDeleteConnectionResponse {
         try await self.client.execute(
             operation: "BatchDeleteConnection", 
             path: "/", 
@@ -277,7 +277,7 @@ public struct Glue: AWSService {
     public func batchDeleteConnection(
         catalogId: String? = nil,
         connectionNameList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteConnectionResponse {
         let input = BatchDeleteConnectionRequest(
             catalogId: catalogId, 
@@ -289,7 +289,7 @@ public struct Glue: AWSService {
     /// Deletes one or more partitions in a batch operation.
     @Sendable
     @inlinable
-    public func batchDeletePartition(_ input: BatchDeletePartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeletePartitionResponse {
+    public func batchDeletePartition(_ input: BatchDeletePartitionRequest, logger: Logger = .current) async throws -> BatchDeletePartitionResponse {
         try await self.client.execute(
             operation: "BatchDeletePartition", 
             path: "/", 
@@ -313,7 +313,7 @@ public struct Glue: AWSService {
         databaseName: String,
         partitionsToDelete: [PartitionValueList],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeletePartitionResponse {
         let input = BatchDeletePartitionRequest(
             catalogId: catalogId, 
@@ -327,7 +327,7 @@ public struct Glue: AWSService {
     /// Deletes multiple tables at once.  After completing this operation, you no longer have access to the table versions and partitions that belong to the deleted table. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service. To ensure the immediate deletion of all related resources, before calling BatchDeleteTable, use DeleteTableVersion or BatchDeleteTableVersion, and DeletePartition or BatchDeletePartition, to delete any resources that belong to the table.
     @Sendable
     @inlinable
-    public func batchDeleteTable(_ input: BatchDeleteTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteTableResponse {
+    public func batchDeleteTable(_ input: BatchDeleteTableRequest, logger: Logger = .current) async throws -> BatchDeleteTableResponse {
         try await self.client.execute(
             operation: "BatchDeleteTable", 
             path: "/", 
@@ -351,7 +351,7 @@ public struct Glue: AWSService {
         databaseName: String,
         tablesToDelete: [String],
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteTableResponse {
         let input = BatchDeleteTableRequest(
             catalogId: catalogId, 
@@ -365,7 +365,7 @@ public struct Glue: AWSService {
     /// Deletes a specified batch of versions of a table.
     @Sendable
     @inlinable
-    public func batchDeleteTableVersion(_ input: BatchDeleteTableVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteTableVersionResponse {
+    public func batchDeleteTableVersion(_ input: BatchDeleteTableVersionRequest, logger: Logger = .current) async throws -> BatchDeleteTableVersionResponse {
         try await self.client.execute(
             operation: "BatchDeleteTableVersion", 
             path: "/", 
@@ -389,7 +389,7 @@ public struct Glue: AWSService {
         databaseName: String,
         tableName: String,
         versionIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchDeleteTableVersionResponse {
         let input = BatchDeleteTableVersionRequest(
             catalogId: catalogId, 
@@ -403,7 +403,7 @@ public struct Glue: AWSService {
     /// Retrieves information about a list of blueprints.
     @Sendable
     @inlinable
-    public func batchGetBlueprints(_ input: BatchGetBlueprintsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetBlueprintsResponse {
+    public func batchGetBlueprints(_ input: BatchGetBlueprintsRequest, logger: Logger = .current) async throws -> BatchGetBlueprintsResponse {
         try await self.client.execute(
             operation: "BatchGetBlueprints", 
             path: "/", 
@@ -425,7 +425,7 @@ public struct Glue: AWSService {
         includeBlueprint: Bool? = nil,
         includeParameterSpec: Bool? = nil,
         names: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetBlueprintsResponse {
         let input = BatchGetBlueprintsRequest(
             includeBlueprint: includeBlueprint, 
@@ -438,7 +438,7 @@ public struct Glue: AWSService {
     /// Returns a list of resource metadata for a given list of crawler names. After calling the ListCrawlers operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.
     @Sendable
     @inlinable
-    public func batchGetCrawlers(_ input: BatchGetCrawlersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCrawlersResponse {
+    public func batchGetCrawlers(_ input: BatchGetCrawlersRequest, logger: Logger = .current) async throws -> BatchGetCrawlersResponse {
         try await self.client.execute(
             operation: "BatchGetCrawlers", 
             path: "/", 
@@ -456,7 +456,7 @@ public struct Glue: AWSService {
     @inlinable
     public func batchGetCrawlers(
         crawlerNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCrawlersResponse {
         let input = BatchGetCrawlersRequest(
             crawlerNames: crawlerNames
@@ -467,7 +467,7 @@ public struct Glue: AWSService {
     /// Retrieves the details for the custom patterns specified by a list of names.
     @Sendable
     @inlinable
-    public func batchGetCustomEntityTypes(_ input: BatchGetCustomEntityTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCustomEntityTypesResponse {
+    public func batchGetCustomEntityTypes(_ input: BatchGetCustomEntityTypesRequest, logger: Logger = .current) async throws -> BatchGetCustomEntityTypesResponse {
         try await self.client.execute(
             operation: "BatchGetCustomEntityTypes", 
             path: "/", 
@@ -485,7 +485,7 @@ public struct Glue: AWSService {
     @inlinable
     public func batchGetCustomEntityTypes(
         names: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetCustomEntityTypesResponse {
         let input = BatchGetCustomEntityTypesRequest(
             names: names
@@ -496,7 +496,7 @@ public struct Glue: AWSService {
     /// Retrieves a list of data quality results for the specified result IDs.
     @Sendable
     @inlinable
-    public func batchGetDataQualityResult(_ input: BatchGetDataQualityResultRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDataQualityResultResponse {
+    public func batchGetDataQualityResult(_ input: BatchGetDataQualityResultRequest, logger: Logger = .current) async throws -> BatchGetDataQualityResultResponse {
         try await self.client.execute(
             operation: "BatchGetDataQualityResult", 
             path: "/", 
@@ -514,7 +514,7 @@ public struct Glue: AWSService {
     @inlinable
     public func batchGetDataQualityResult(
         resultIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDataQualityResultResponse {
         let input = BatchGetDataQualityResultRequest(
             resultIds: resultIds
@@ -525,7 +525,7 @@ public struct Glue: AWSService {
     /// Retrieves the details of multiple evaluation runs in a single request.
     @Sendable
     @inlinable
-    public func batchGetDataQualityRulesetEvaluationRun(_ input: BatchGetDataQualityRulesetEvaluationRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDataQualityRulesetEvaluationRunResponse {
+    public func batchGetDataQualityRulesetEvaluationRun(_ input: BatchGetDataQualityRulesetEvaluationRunRequest, logger: Logger = .current) async throws -> BatchGetDataQualityRulesetEvaluationRunResponse {
         try await self.client.execute(
             operation: "BatchGetDataQualityRulesetEvaluationRun", 
             path: "/", 
@@ -543,7 +543,7 @@ public struct Glue: AWSService {
     @inlinable
     public func batchGetDataQualityRulesetEvaluationRun(
         runIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDataQualityRulesetEvaluationRunResponse {
         let input = BatchGetDataQualityRulesetEvaluationRunRequest(
             runIds: runIds
@@ -554,7 +554,7 @@ public struct Glue: AWSService {
     /// Returns a list of resource metadata for a given list of development endpoint names. After calling the ListDevEndpoints operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.
     @Sendable
     @inlinable
-    public func batchGetDevEndpoints(_ input: BatchGetDevEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetDevEndpointsResponse {
+    public func batchGetDevEndpoints(_ input: BatchGetDevEndpointsRequest, logger: Logger = .current) async throws -> BatchGetDevEndpointsResponse {
         try await self.client.execute(
             operation: "BatchGetDevEndpoints", 
             path: "/", 
@@ -572,7 +572,7 @@ public struct Glue: AWSService {
     @inlinable
     public func batchGetDevEndpoints(
         devEndpointNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetDevEndpointsResponse {
         let input = BatchGetDevEndpointsRequest(
             devEndpointNames: devEndpointNames
@@ -583,7 +583,7 @@ public struct Glue: AWSService {
     /// Retrieves multiple items from an iterable form on an asset in Glue Data Catalog in a single request.
     @Sendable
     @inlinable
-    public func batchGetIterableForms(_ input: BatchGetIterableFormsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetIterableFormsResponse {
+    public func batchGetIterableForms(_ input: BatchGetIterableFormsRequest, logger: Logger = .current) async throws -> BatchGetIterableFormsResponse {
         try await self.client.execute(
             operation: "BatchGetIterableForms", 
             path: "/assets/{AssetIdentifier}/iterable-forms/{IterableFormName}/batch-get", 
@@ -605,7 +605,7 @@ public struct Glue: AWSService {
         assetIdentifier: String,
         itemIdentifiers: [String],
         iterableFormName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetIterableFormsResponse {
         let input = BatchGetIterableFormsRequest(
             assetIdentifier: assetIdentifier, 
@@ -618,7 +618,7 @@ public struct Glue: AWSService {
     /// Returns a list of resource metadata for a given list of job names. After calling the ListJobs operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.
     @Sendable
     @inlinable
-    public func batchGetJobs(_ input: BatchGetJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetJobsResponse {
+    public func batchGetJobs(_ input: BatchGetJobsRequest, logger: Logger = .current) async throws -> BatchGetJobsResponse {
         try await self.client.execute(
             operation: "BatchGetJobs", 
             path: "/", 
@@ -636,7 +636,7 @@ public struct Glue: AWSService {
     @inlinable
     public func batchGetJobs(
         jobNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetJobsResponse {
         let input = BatchGetJobsRequest(
             jobNames: jobNames
@@ -647,7 +647,7 @@ public struct Glue: AWSService {
     /// Retrieves partitions in a batch request.
     @Sendable
     @inlinable
-    public func batchGetPartition(_ input: BatchGetPartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetPartitionResponse {
+    public func batchGetPartition(_ input: BatchGetPartitionRequest, logger: Logger = .current) async throws -> BatchGetPartitionResponse {
         try await self.client.execute(
             operation: "BatchGetPartition", 
             path: "/", 
@@ -675,7 +675,7 @@ public struct Glue: AWSService {
         partitionsToGet: [PartitionValueList],
         querySessionContext: QuerySessionContext? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetPartitionResponse {
         let input = BatchGetPartitionRequest(
             auditContext: auditContext, 
@@ -691,7 +691,7 @@ public struct Glue: AWSService {
     /// Returns the configuration for the specified table optimizers.
     @Sendable
     @inlinable
-    public func batchGetTableOptimizer(_ input: BatchGetTableOptimizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetTableOptimizerResponse {
+    public func batchGetTableOptimizer(_ input: BatchGetTableOptimizerRequest, logger: Logger = .current) async throws -> BatchGetTableOptimizerResponse {
         try await self.client.execute(
             operation: "BatchGetTableOptimizer", 
             path: "/", 
@@ -709,7 +709,7 @@ public struct Glue: AWSService {
     @inlinable
     public func batchGetTableOptimizer(
         entries: [BatchGetTableOptimizerEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetTableOptimizerResponse {
         let input = BatchGetTableOptimizerRequest(
             entries: entries
@@ -720,7 +720,7 @@ public struct Glue: AWSService {
     /// Returns a list of resource metadata for a given list of trigger names. After calling the ListTriggers operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.
     @Sendable
     @inlinable
-    public func batchGetTriggers(_ input: BatchGetTriggersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetTriggersResponse {
+    public func batchGetTriggers(_ input: BatchGetTriggersRequest, logger: Logger = .current) async throws -> BatchGetTriggersResponse {
         try await self.client.execute(
             operation: "BatchGetTriggers", 
             path: "/", 
@@ -738,7 +738,7 @@ public struct Glue: AWSService {
     @inlinable
     public func batchGetTriggers(
         triggerNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetTriggersResponse {
         let input = BatchGetTriggersRequest(
             triggerNames: triggerNames
@@ -749,7 +749,7 @@ public struct Glue: AWSService {
     /// Returns a list of resource metadata for a given list of workflow names. After calling the ListWorkflows operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.
     @Sendable
     @inlinable
-    public func batchGetWorkflows(_ input: BatchGetWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetWorkflowsResponse {
+    public func batchGetWorkflows(_ input: BatchGetWorkflowsRequest, logger: Logger = .current) async throws -> BatchGetWorkflowsResponse {
         try await self.client.execute(
             operation: "BatchGetWorkflows", 
             path: "/", 
@@ -769,7 +769,7 @@ public struct Glue: AWSService {
     public func batchGetWorkflows(
         includeGraph: Bool? = nil,
         names: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetWorkflowsResponse {
         let input = BatchGetWorkflowsRequest(
             includeGraph: includeGraph, 
@@ -781,7 +781,7 @@ public struct Glue: AWSService {
     /// Annotate datapoints over time for a specific data quality statistic. The API requires both profileID and statisticID as part of the InclusionAnnotation input. The API only works for a single statisticId across multiple profiles.
     @Sendable
     @inlinable
-    public func batchPutDataQualityStatisticAnnotation(_ input: BatchPutDataQualityStatisticAnnotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutDataQualityStatisticAnnotationResponse {
+    public func batchPutDataQualityStatisticAnnotation(_ input: BatchPutDataQualityStatisticAnnotationRequest, logger: Logger = .current) async throws -> BatchPutDataQualityStatisticAnnotationResponse {
         try await self.client.execute(
             operation: "BatchPutDataQualityStatisticAnnotation", 
             path: "/", 
@@ -801,7 +801,7 @@ public struct Glue: AWSService {
     public func batchPutDataQualityStatisticAnnotation(
         clientToken: String? = nil,
         inclusionAnnotations: [DatapointInclusionAnnotation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutDataQualityStatisticAnnotationResponse {
         let input = BatchPutDataQualityStatisticAnnotationRequest(
             clientToken: clientToken, 
@@ -813,7 +813,7 @@ public struct Glue: AWSService {
     /// Stops one or more job runs for a specified job definition.
     @Sendable
     @inlinable
-    public func batchStopJobRun(_ input: BatchStopJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchStopJobRunResponse {
+    public func batchStopJobRun(_ input: BatchStopJobRunRequest, logger: Logger = .current) async throws -> BatchStopJobRunResponse {
         try await self.client.execute(
             operation: "BatchStopJobRun", 
             path: "/", 
@@ -833,7 +833,7 @@ public struct Glue: AWSService {
     public func batchStopJobRun(
         jobName: String,
         jobRunIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchStopJobRunResponse {
         let input = BatchStopJobRunRequest(
             jobName: jobName, 
@@ -845,7 +845,7 @@ public struct Glue: AWSService {
     /// Updates one or more partitions in a batch operation.
     @Sendable
     @inlinable
-    public func batchUpdatePartition(_ input: BatchUpdatePartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdatePartitionResponse {
+    public func batchUpdatePartition(_ input: BatchUpdatePartitionRequest, logger: Logger = .current) async throws -> BatchUpdatePartitionResponse {
         try await self.client.execute(
             operation: "BatchUpdatePartition", 
             path: "/", 
@@ -869,7 +869,7 @@ public struct Glue: AWSService {
         databaseName: String,
         entries: [BatchUpdatePartitionRequestEntry],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchUpdatePartitionResponse {
         let input = BatchUpdatePartitionRequest(
             catalogId: catalogId, 
@@ -883,7 +883,7 @@ public struct Glue: AWSService {
     /// Cancels the specified recommendation run that was being used to generate rules.
     @Sendable
     @inlinable
-    public func cancelDataQualityRuleRecommendationRun(_ input: CancelDataQualityRuleRecommendationRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelDataQualityRuleRecommendationRunResponse {
+    public func cancelDataQualityRuleRecommendationRun(_ input: CancelDataQualityRuleRecommendationRunRequest, logger: Logger = .current) async throws -> CancelDataQualityRuleRecommendationRunResponse {
         try await self.client.execute(
             operation: "CancelDataQualityRuleRecommendationRun", 
             path: "/", 
@@ -901,7 +901,7 @@ public struct Glue: AWSService {
     @inlinable
     public func cancelDataQualityRuleRecommendationRun(
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelDataQualityRuleRecommendationRunResponse {
         let input = CancelDataQualityRuleRecommendationRunRequest(
             runId: runId
@@ -912,7 +912,7 @@ public struct Glue: AWSService {
     /// Cancels a run where a ruleset is being evaluated against a data source.
     @Sendable
     @inlinable
-    public func cancelDataQualityRulesetEvaluationRun(_ input: CancelDataQualityRulesetEvaluationRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelDataQualityRulesetEvaluationRunResponse {
+    public func cancelDataQualityRulesetEvaluationRun(_ input: CancelDataQualityRulesetEvaluationRunRequest, logger: Logger = .current) async throws -> CancelDataQualityRulesetEvaluationRunResponse {
         try await self.client.execute(
             operation: "CancelDataQualityRulesetEvaluationRun", 
             path: "/", 
@@ -930,7 +930,7 @@ public struct Glue: AWSService {
     @inlinable
     public func cancelDataQualityRulesetEvaluationRun(
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelDataQualityRulesetEvaluationRunResponse {
         let input = CancelDataQualityRulesetEvaluationRunRequest(
             runId: runId
@@ -941,7 +941,7 @@ public struct Glue: AWSService {
     /// Cancels (stops) a task run. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can cancel a machine learning task run at any time by calling CancelMLTaskRun with a task run's parent transform's TransformID and the task run's TaskRunId.
     @Sendable
     @inlinable
-    public func cancelMLTaskRun(_ input: CancelMLTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelMLTaskRunResponse {
+    public func cancelMLTaskRun(_ input: CancelMLTaskRunRequest, logger: Logger = .current) async throws -> CancelMLTaskRunResponse {
         try await self.client.execute(
             operation: "CancelMLTaskRun", 
             path: "/", 
@@ -961,7 +961,7 @@ public struct Glue: AWSService {
     public func cancelMLTaskRun(
         taskRunId: String,
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelMLTaskRunResponse {
         let input = CancelMLTaskRunRequest(
             taskRunId: taskRunId, 
@@ -973,7 +973,7 @@ public struct Glue: AWSService {
     /// Cancels the statement.
     @Sendable
     @inlinable
-    public func cancelStatement(_ input: CancelStatementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelStatementResponse {
+    public func cancelStatement(_ input: CancelStatementRequest, logger: Logger = .current) async throws -> CancelStatementResponse {
         try await self.client.execute(
             operation: "CancelStatement", 
             path: "/", 
@@ -995,7 +995,7 @@ public struct Glue: AWSService {
         id: Int = 0,
         requestOrigin: String? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelStatementResponse {
         let input = CancelStatementRequest(
             id: id, 
@@ -1008,7 +1008,7 @@ public struct Glue: AWSService {
     /// Validates the supplied schema. This call has no side effects, it simply validates using the supplied schema using DataFormat as the format. Since it does not take a schema set name, no compatibility checks are performed.
     @Sendable
     @inlinable
-    public func checkSchemaVersionValidity(_ input: CheckSchemaVersionValidityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CheckSchemaVersionValidityResponse {
+    public func checkSchemaVersionValidity(_ input: CheckSchemaVersionValidityInput, logger: Logger = .current) async throws -> CheckSchemaVersionValidityResponse {
         try await self.client.execute(
             operation: "CheckSchemaVersionValidity", 
             path: "/", 
@@ -1028,7 +1028,7 @@ public struct Glue: AWSService {
     public func checkSchemaVersionValidity(
         dataFormat: DataFormat,
         schemaDefinition: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CheckSchemaVersionValidityResponse {
         let input = CheckSchemaVersionValidityInput(
             dataFormat: dataFormat, 
@@ -1040,7 +1040,7 @@ public struct Glue: AWSService {
     /// Registers a blueprint with Glue.
     @Sendable
     @inlinable
-    public func createBlueprint(_ input: CreateBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBlueprintResponse {
+    public func createBlueprint(_ input: CreateBlueprintRequest, logger: Logger = .current) async throws -> CreateBlueprintResponse {
         try await self.client.execute(
             operation: "CreateBlueprint", 
             path: "/", 
@@ -1064,7 +1064,7 @@ public struct Glue: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBlueprintResponse {
         let input = CreateBlueprintRequest(
             blueprintLocation: blueprintLocation, 
@@ -1078,7 +1078,7 @@ public struct Glue: AWSService {
     /// Creates a new catalog in the Glue Data Catalog.
     @Sendable
     @inlinable
-    public func createCatalog(_ input: CreateCatalogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCatalogResponse {
+    public func createCatalog(_ input: CreateCatalogRequest, logger: Logger = .current) async throws -> CreateCatalogResponse {
         try await self.client.execute(
             operation: "CreateCatalog", 
             path: "/", 
@@ -1100,7 +1100,7 @@ public struct Glue: AWSService {
         catalogInput: CatalogInput,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCatalogResponse {
         let input = CreateCatalogRequest(
             catalogInput: catalogInput, 
@@ -1113,7 +1113,7 @@ public struct Glue: AWSService {
     /// Creates a classifier in the user's account. This can be a GrokClassifier, an XMLClassifier, a JsonClassifier, or a CsvClassifier, depending on which field of the request is present.
     @Sendable
     @inlinable
-    public func createClassifier(_ input: CreateClassifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClassifierResponse {
+    public func createClassifier(_ input: CreateClassifierRequest, logger: Logger = .current) async throws -> CreateClassifierResponse {
         try await self.client.execute(
             operation: "CreateClassifier", 
             path: "/", 
@@ -1137,7 +1137,7 @@ public struct Glue: AWSService {
         grokClassifier: CreateGrokClassifierRequest? = nil,
         jsonClassifier: CreateJsonClassifierRequest? = nil,
         xmlClassifier: CreateXMLClassifierRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateClassifierResponse {
         let input = CreateClassifierRequest(
             csvClassifier: csvClassifier, 
@@ -1151,7 +1151,7 @@ public struct Glue: AWSService {
     /// Creates settings for a column statistics task.
     @Sendable
     @inlinable
-    public func createColumnStatisticsTaskSettings(_ input: CreateColumnStatisticsTaskSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateColumnStatisticsTaskSettingsResponse {
+    public func createColumnStatisticsTaskSettings(_ input: CreateColumnStatisticsTaskSettingsRequest, logger: Logger = .current) async throws -> CreateColumnStatisticsTaskSettingsResponse {
         try await self.client.execute(
             operation: "CreateColumnStatisticsTaskSettings", 
             path: "/", 
@@ -1185,7 +1185,7 @@ public struct Glue: AWSService {
         securityConfiguration: String? = nil,
         tableName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateColumnStatisticsTaskSettingsResponse {
         let input = CreateColumnStatisticsTaskSettingsRequest(
             catalogID: catalogID, 
@@ -1204,7 +1204,7 @@ public struct Glue: AWSService {
     /// Creates a connection definition in the Data Catalog. Connections used for creating federated resources require the IAM glue:PassConnection permission.
     @Sendable
     @inlinable
-    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionResponse {
+    public func createConnection(_ input: CreateConnectionRequest, logger: Logger = .current) async throws -> CreateConnectionResponse {
         try await self.client.execute(
             operation: "CreateConnection", 
             path: "/", 
@@ -1226,7 +1226,7 @@ public struct Glue: AWSService {
         catalogId: String? = nil,
         connectionInput: ConnectionInput,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionResponse {
         let input = CreateConnectionRequest(
             catalogId: catalogId, 
@@ -1239,7 +1239,7 @@ public struct Glue: AWSService {
     /// Creates a new crawler with specified targets, role, configuration, and optional schedule. At least one crawl target must be specified, in the s3Targets field, the jdbcTargets field, or the DynamoDBTargets field.
     @Sendable
     @inlinable
-    public func createCrawler(_ input: CreateCrawlerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCrawlerResponse {
+    public func createCrawler(_ input: CreateCrawlerRequest, logger: Logger = .current) async throws -> CreateCrawlerResponse {
         try await self.client.execute(
             operation: "CreateCrawler", 
             path: "/", 
@@ -1285,7 +1285,7 @@ public struct Glue: AWSService {
         tablePrefix: String? = nil,
         tags: [String: String]? = nil,
         targets: CrawlerTargets,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCrawlerResponse {
         let input = CreateCrawlerRequest(
             classifiers: classifiers, 
@@ -1310,7 +1310,7 @@ public struct Glue: AWSService {
     /// Creates a custom pattern that is used to detect sensitive data across the columns and rows of your structured data. Each custom pattern you create specifies a regular expression and an optional list of context words. If no context words are passed only a regular expression is checked.
     @Sendable
     @inlinable
-    public func createCustomEntityType(_ input: CreateCustomEntityTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomEntityTypeResponse {
+    public func createCustomEntityType(_ input: CreateCustomEntityTypeRequest, logger: Logger = .current) async throws -> CreateCustomEntityTypeResponse {
         try await self.client.execute(
             operation: "CreateCustomEntityType", 
             path: "/", 
@@ -1334,7 +1334,7 @@ public struct Glue: AWSService {
         name: String,
         regexString: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomEntityTypeResponse {
         let input = CreateCustomEntityTypeRequest(
             contextWords: contextWords, 
@@ -1348,7 +1348,7 @@ public struct Glue: AWSService {
     /// Creates a data quality ruleset with DQDL rules applied to a specified Glue table. You create the ruleset using the Data Quality Definition Language (DQDL). For more information, see the Glue developer guide.
     @Sendable
     @inlinable
-    public func createDataQualityRuleset(_ input: CreateDataQualityRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataQualityRulesetResponse {
+    public func createDataQualityRuleset(_ input: CreateDataQualityRulesetRequest, logger: Logger = .current) async throws -> CreateDataQualityRulesetResponse {
         try await self.client.execute(
             operation: "CreateDataQualityRuleset", 
             path: "/", 
@@ -1378,7 +1378,7 @@ public struct Glue: AWSService {
         ruleset: String,
         tags: [String: String]? = nil,
         targetTable: DataQualityTargetTable? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDataQualityRulesetResponse {
         let input = CreateDataQualityRulesetRequest(
             clientToken: clientToken, 
@@ -1395,7 +1395,7 @@ public struct Glue: AWSService {
     /// Creates a new database in a Data Catalog.
     @Sendable
     @inlinable
-    public func createDatabase(_ input: CreateDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatabaseResponse {
+    public func createDatabase(_ input: CreateDatabaseRequest, logger: Logger = .current) async throws -> CreateDatabaseResponse {
         try await self.client.execute(
             operation: "CreateDatabase", 
             path: "/", 
@@ -1417,7 +1417,7 @@ public struct Glue: AWSService {
         catalogId: String? = nil,
         databaseInput: DatabaseInput,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatabaseResponse {
         let input = CreateDatabaseRequest(
             catalogId: catalogId, 
@@ -1430,7 +1430,7 @@ public struct Glue: AWSService {
     /// Creates a new development endpoint.
     @Sendable
     @inlinable
-    public func createDevEndpoint(_ input: CreateDevEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDevEndpointResponse {
+    public func createDevEndpoint(_ input: CreateDevEndpointRequest, logger: Logger = .current) async throws -> CreateDevEndpointResponse {
         try await self.client.execute(
             operation: "CreateDevEndpoint", 
             path: "/", 
@@ -1476,7 +1476,7 @@ public struct Glue: AWSService {
         subnetId: String? = nil,
         tags: [String: String]? = nil,
         workerType: WorkerType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDevEndpointResponse {
         let input = CreateDevEndpointRequest(
             arguments: arguments, 
@@ -1501,7 +1501,7 @@ public struct Glue: AWSService {
     /// Creates a business glossary in Glue Data Catalog. A glossary is a container for glossary terms that define business concepts.
     @Sendable
     @inlinable
-    public func createGlossary(_ input: CreateGlossaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGlossaryResponse {
+    public func createGlossary(_ input: CreateGlossaryRequest, logger: Logger = .current) async throws -> CreateGlossaryResponse {
         try await self.client.execute(
             operation: "CreateGlossary", 
             path: "/glossaries", 
@@ -1523,7 +1523,7 @@ public struct Glue: AWSService {
         clientToken: String? = CreateGlossaryRequest.idempotencyToken(),
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGlossaryResponse {
         let input = CreateGlossaryRequest(
             clientToken: clientToken, 
@@ -1536,7 +1536,7 @@ public struct Glue: AWSService {
     /// Creates a glossary term within a business glossary in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func createGlossaryTerm(_ input: CreateGlossaryTermRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGlossaryTermResponse {
+    public func createGlossaryTerm(_ input: CreateGlossaryTermRequest, logger: Logger = .current) async throws -> CreateGlossaryTermResponse {
         try await self.client.execute(
             operation: "CreateGlossaryTerm", 
             path: "/glossary-terms", 
@@ -1562,7 +1562,7 @@ public struct Glue: AWSService {
         longDescription: String? = nil,
         name: String,
         shortDescription: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGlossaryTermResponse {
         let input = CreateGlossaryTermRequest(
             clientToken: clientToken, 
@@ -1577,7 +1577,7 @@ public struct Glue: AWSService {
     /// Creates a new Glue Identity Center configuration to enable integration between Glue and Amazon Web Services IAM  Identity Center for authentication and authorization.
     @Sendable
     @inlinable
-    public func createGlueIdentityCenterConfiguration(_ input: CreateGlueIdentityCenterConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGlueIdentityCenterConfigurationResponse {
+    public func createGlueIdentityCenterConfiguration(_ input: CreateGlueIdentityCenterConfigurationRequest, logger: Logger = .current) async throws -> CreateGlueIdentityCenterConfigurationResponse {
         try await self.client.execute(
             operation: "CreateGlueIdentityCenterConfiguration", 
             path: "/", 
@@ -1599,7 +1599,7 @@ public struct Glue: AWSService {
         instanceArn: String,
         scopes: [String]? = nil,
         userBackgroundSessionsEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGlueIdentityCenterConfigurationResponse {
         let input = CreateGlueIdentityCenterConfigurationRequest(
             instanceArn: instanceArn, 
@@ -1612,7 +1612,7 @@ public struct Glue: AWSService {
     /// Creates a Zero-ETL integration in the caller's account between two resources with Amazon Resource Names (ARNs): the SourceArn and TargetArn.
     @Sendable
     @inlinable
-    public func createIntegration(_ input: CreateIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntegrationResponse {
+    public func createIntegration(_ input: CreateIntegrationRequest, logger: Logger = .current) async throws -> CreateIntegrationResponse {
         try await self.client.execute(
             operation: "CreateIntegration", 
             path: "/", 
@@ -1646,7 +1646,7 @@ public struct Glue: AWSService {
         sourceArn: String,
         tags: [Tag]? = nil,
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntegrationResponse {
         let input = CreateIntegrationRequest(
             additionalEncryptionContext: additionalEncryptionContext, 
@@ -1665,7 +1665,7 @@ public struct Glue: AWSService {
     /// This API can be used for setting up the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target). These properties can include the role to access the connection or database. To set both source and target properties the same API needs to be invoked with the Glue connection ARN as ResourceArn with SourceProcessingProperties and the Glue database ARN as ResourceArn with TargetProcessingProperties respectively.
     @Sendable
     @inlinable
-    public func createIntegrationResourceProperty(_ input: CreateIntegrationResourcePropertyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntegrationResourcePropertyResponse {
+    public func createIntegrationResourceProperty(_ input: CreateIntegrationResourcePropertyRequest, logger: Logger = .current) async throws -> CreateIntegrationResourcePropertyResponse {
         try await self.client.execute(
             operation: "CreateIntegrationResourceProperty", 
             path: "/", 
@@ -1689,7 +1689,7 @@ public struct Glue: AWSService {
         sourceProcessingProperties: SourceProcessingProperties? = nil,
         tags: [Tag]? = nil,
         targetProcessingProperties: TargetProcessingProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntegrationResourcePropertyResponse {
         let input = CreateIntegrationResourcePropertyRequest(
             resourceArn: resourceArn, 
@@ -1703,7 +1703,7 @@ public struct Glue: AWSService {
     /// This API is used to provide optional override properties for the the tables that need to be replicated. These properties can include properties for filtering and partitioning for the source and target tables. To set both source and target properties the same API need to be invoked with the Glue connection ARN as ResourceArn with SourceTableConfig, and the Glue database ARN as ResourceArn with TargetTableConfig respectively.
     @Sendable
     @inlinable
-    public func createIntegrationTableProperties(_ input: CreateIntegrationTablePropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIntegrationTablePropertiesResponse {
+    public func createIntegrationTableProperties(_ input: CreateIntegrationTablePropertiesRequest, logger: Logger = .current) async throws -> CreateIntegrationTablePropertiesResponse {
         try await self.client.execute(
             operation: "CreateIntegrationTableProperties", 
             path: "/", 
@@ -1727,7 +1727,7 @@ public struct Glue: AWSService {
         sourceTableConfig: SourceTableConfig? = nil,
         tableName: String,
         targetTableConfig: TargetTableConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIntegrationTablePropertiesResponse {
         let input = CreateIntegrationTablePropertiesRequest(
             resourceArn: resourceArn, 
@@ -1741,7 +1741,7 @@ public struct Glue: AWSService {
     /// Creates a new job definition.
     @Sendable
     @inlinable
-    public func createJob(_ input: CreateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateJobResponse {
+    public func createJob(_ input: CreateJobRequest, logger: Logger = .current) async throws -> CreateJobResponse {
         try await self.client.execute(
             operation: "CreateJob", 
             path: "/", 
@@ -1805,7 +1805,7 @@ public struct Glue: AWSService {
         tags: [String: String]? = nil,
         timeout: Int? = nil,
         workerType: WorkerType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateJobResponse {
         let input = CreateJobRequest(
             codeGenConfigurationNodes: codeGenConfigurationNodes, 
@@ -1839,7 +1839,7 @@ public struct Glue: AWSService {
     /// Creates an Glue machine learning transform. This operation creates the transform and all the necessary parameters to train it. Call this operation as the first step in the process of using a machine learning transform (such as the FindMatches transform) for deduplicating data. You can provide an optional Description, in addition to the parameters that you want to use for your algorithm. You must also specify certain parameters for the tasks that Glue runs on your behalf as part of learning from your data and creating a high-quality machine learning transform. These parameters include Role, and optionally, AllocatedCapacity, Timeout, and MaxRetries. For more information, see Jobs.
     @Sendable
     @inlinable
-    public func createMLTransform(_ input: CreateMLTransformRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMLTransformResponse {
+    public func createMLTransform(_ input: CreateMLTransformRequest, logger: Logger = .current) async throws -> CreateMLTransformResponse {
         try await self.client.execute(
             operation: "CreateMLTransform", 
             path: "/", 
@@ -1881,7 +1881,7 @@ public struct Glue: AWSService {
         timeout: Int? = nil,
         transformEncryption: TransformEncryption? = nil,
         workerType: WorkerType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMLTransformResponse {
         let input = CreateMLTransformRequest(
             description: description, 
@@ -1904,7 +1904,7 @@ public struct Glue: AWSService {
     /// Creates a new partition.
     @Sendable
     @inlinable
-    public func createPartition(_ input: CreatePartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePartitionResponse {
+    public func createPartition(_ input: CreatePartitionRequest, logger: Logger = .current) async throws -> CreatePartitionResponse {
         try await self.client.execute(
             operation: "CreatePartition", 
             path: "/", 
@@ -1928,7 +1928,7 @@ public struct Glue: AWSService {
         databaseName: String,
         partitionInput: PartitionInput,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePartitionResponse {
         let input = CreatePartitionRequest(
             catalogId: catalogId, 
@@ -1942,7 +1942,7 @@ public struct Glue: AWSService {
     /// Creates a specified partition index in an existing table.
     @Sendable
     @inlinable
-    public func createPartitionIndex(_ input: CreatePartitionIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePartitionIndexResponse {
+    public func createPartitionIndex(_ input: CreatePartitionIndexRequest, logger: Logger = .current) async throws -> CreatePartitionIndexResponse {
         try await self.client.execute(
             operation: "CreatePartitionIndex", 
             path: "/", 
@@ -1966,7 +1966,7 @@ public struct Glue: AWSService {
         databaseName: String,
         partitionIndex: PartitionIndex,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePartitionIndexResponse {
         let input = CreatePartitionIndexRequest(
             catalogId: catalogId, 
@@ -1980,7 +1980,7 @@ public struct Glue: AWSService {
     /// Creates a new registry which may be used to hold a collection of schemas.
     @Sendable
     @inlinable
-    public func createRegistry(_ input: CreateRegistryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistryResponse {
+    public func createRegistry(_ input: CreateRegistryInput, logger: Logger = .current) async throws -> CreateRegistryResponse {
         try await self.client.execute(
             operation: "CreateRegistry", 
             path: "/", 
@@ -2002,7 +2002,7 @@ public struct Glue: AWSService {
         description: String? = nil,
         registryName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistryResponse {
         let input = CreateRegistryInput(
             description: description, 
@@ -2015,7 +2015,7 @@ public struct Glue: AWSService {
     /// Creates a new schema set and registers the schema definition. Returns an error if the schema set already exists without actually registering the version. When the schema set is created, a version checkpoint will be set to the first version. Compatibility mode "DISABLED" restricts any additional schema versions from being added after the first schema version. For all other compatibility modes, validation of compatibility settings will be applied only from the second version onwards when the RegisterSchemaVersion API is used. When this API is called without a RegistryId, this will create an entry for a "default-registry" in the registry database tables, if it is not already present.
     @Sendable
     @inlinable
-    public func createSchema(_ input: CreateSchemaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSchemaResponse {
+    public func createSchema(_ input: CreateSchemaInput, logger: Logger = .current) async throws -> CreateSchemaResponse {
         try await self.client.execute(
             operation: "CreateSchema", 
             path: "/", 
@@ -2045,7 +2045,7 @@ public struct Glue: AWSService {
         schemaDefinition: String? = nil,
         schemaName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSchemaResponse {
         let input = CreateSchemaInput(
             compatibility: compatibility, 
@@ -2062,7 +2062,7 @@ public struct Glue: AWSService {
     /// Transforms a directed acyclic graph (DAG) into code.
     @Sendable
     @inlinable
-    public func createScript(_ input: CreateScriptRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScriptResponse {
+    public func createScript(_ input: CreateScriptRequest, logger: Logger = .current) async throws -> CreateScriptResponse {
         try await self.client.execute(
             operation: "CreateScript", 
             path: "/", 
@@ -2084,7 +2084,7 @@ public struct Glue: AWSService {
         dagEdges: [CodeGenEdge]? = nil,
         dagNodes: [CodeGenNode]? = nil,
         language: Language? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScriptResponse {
         let input = CreateScriptRequest(
             dagEdges: dagEdges, 
@@ -2097,7 +2097,7 @@ public struct Glue: AWSService {
     /// Creates a new security configuration. A security configuration is a set of security properties that can be used by Glue. You can use a security configuration to encrypt data at rest. For information about using security configurations in Glue, see Encrypting Data Written by Crawlers, Jobs, and Development Endpoints.
     @Sendable
     @inlinable
-    public func createSecurityConfiguration(_ input: CreateSecurityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecurityConfigurationResponse {
+    public func createSecurityConfiguration(_ input: CreateSecurityConfigurationRequest, logger: Logger = .current) async throws -> CreateSecurityConfigurationResponse {
         try await self.client.execute(
             operation: "CreateSecurityConfiguration", 
             path: "/", 
@@ -2117,7 +2117,7 @@ public struct Glue: AWSService {
     public func createSecurityConfiguration(
         encryptionConfiguration: EncryptionConfiguration,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSecurityConfigurationResponse {
         let input = CreateSecurityConfigurationRequest(
             encryptionConfiguration: encryptionConfiguration, 
@@ -2129,7 +2129,7 @@ public struct Glue: AWSService {
     /// Creates a new session.
     @Sendable
     @inlinable
-    public func createSession(_ input: CreateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSessionResponse {
+    public func createSession(_ input: CreateSessionRequest, logger: Logger = .current) async throws -> CreateSessionResponse {
         try await self.client.execute(
             operation: "CreateSession", 
             path: "/", 
@@ -2177,7 +2177,7 @@ public struct Glue: AWSService {
         tags: [String: String]? = nil,
         timeout: Int? = nil,
         workerType: WorkerType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSessionResponse {
         let input = CreateSessionRequest(
             command: command, 
@@ -2203,7 +2203,7 @@ public struct Glue: AWSService {
     /// Creates a new table definition in the Data Catalog.
     @Sendable
     @inlinable
-    public func createTable(_ input: CreateTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTableResponse {
+    public func createTable(_ input: CreateTableRequest, logger: Logger = .current) async throws -> CreateTableResponse {
         try await self.client.execute(
             operation: "CreateTable", 
             path: "/", 
@@ -2233,7 +2233,7 @@ public struct Glue: AWSService {
         partitionIndexes: [PartitionIndex]? = nil,
         tableInput: TableInput? = nil,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTableResponse {
         let input = CreateTableRequest(
             catalogId: catalogId, 
@@ -2250,7 +2250,7 @@ public struct Glue: AWSService {
     /// Creates a new table optimizer for a specific function.
     @Sendable
     @inlinable
-    public func createTableOptimizer(_ input: CreateTableOptimizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTableOptimizerResponse {
+    public func createTableOptimizer(_ input: CreateTableOptimizerRequest, logger: Logger = .current) async throws -> CreateTableOptimizerResponse {
         try await self.client.execute(
             operation: "CreateTableOptimizer", 
             path: "/", 
@@ -2276,7 +2276,7 @@ public struct Glue: AWSService {
         tableName: String,
         tableOptimizerConfiguration: TableOptimizerConfiguration,
         type: TableOptimizerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTableOptimizerResponse {
         let input = CreateTableOptimizerRequest(
             catalogId: catalogId, 
@@ -2291,7 +2291,7 @@ public struct Glue: AWSService {
     /// Creates a new trigger. Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to keep them within the Job.
     @Sendable
     @inlinable
-    public func createTrigger(_ input: CreateTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTriggerResponse {
+    public func createTrigger(_ input: CreateTriggerRequest, logger: Logger = .current) async throws -> CreateTriggerResponse {
         try await self.client.execute(
             operation: "CreateTrigger", 
             path: "/", 
@@ -2327,7 +2327,7 @@ public struct Glue: AWSService {
         tags: [String: String]? = nil,
         type: TriggerType,
         workflowName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTriggerResponse {
         let input = CreateTriggerRequest(
             actions: actions, 
@@ -2347,7 +2347,7 @@ public struct Glue: AWSService {
     /// Creates an Glue usage profile.
     @Sendable
     @inlinable
-    public func createUsageProfile(_ input: CreateUsageProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUsageProfileResponse {
+    public func createUsageProfile(_ input: CreateUsageProfileRequest, logger: Logger = .current) async throws -> CreateUsageProfileResponse {
         try await self.client.execute(
             operation: "CreateUsageProfile", 
             path: "/", 
@@ -2371,7 +2371,7 @@ public struct Glue: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUsageProfileResponse {
         let input = CreateUsageProfileRequest(
             configuration: configuration, 
@@ -2385,7 +2385,7 @@ public struct Glue: AWSService {
     /// Creates a new function definition in the Data Catalog.
     @Sendable
     @inlinable
-    public func createUserDefinedFunction(_ input: CreateUserDefinedFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUserDefinedFunctionResponse {
+    public func createUserDefinedFunction(_ input: CreateUserDefinedFunctionRequest, logger: Logger = .current) async throws -> CreateUserDefinedFunctionResponse {
         try await self.client.execute(
             operation: "CreateUserDefinedFunction", 
             path: "/", 
@@ -2407,7 +2407,7 @@ public struct Glue: AWSService {
         catalogId: String? = nil,
         databaseName: String,
         functionInput: UserDefinedFunctionInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUserDefinedFunctionResponse {
         let input = CreateUserDefinedFunctionRequest(
             catalogId: catalogId, 
@@ -2420,7 +2420,7 @@ public struct Glue: AWSService {
     /// Creates a new workflow.
     @Sendable
     @inlinable
-    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowResponse {
+    public func createWorkflow(_ input: CreateWorkflowRequest, logger: Logger = .current) async throws -> CreateWorkflowResponse {
         try await self.client.execute(
             operation: "CreateWorkflow", 
             path: "/", 
@@ -2446,7 +2446,7 @@ public struct Glue: AWSService {
         maxConcurrentRuns: Int? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowResponse {
         let input = CreateWorkflowRequest(
             defaultRunProperties: defaultRunProperties, 
@@ -2461,7 +2461,7 @@ public struct Glue: AWSService {
     /// Deletes an asset from Glue Data Catalog.
     @Sendable
     @inlinable
-    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetResponse {
+    public func deleteAsset(_ input: DeleteAssetRequest, logger: Logger = .current) async throws -> DeleteAssetResponse {
         try await self.client.execute(
             operation: "DeleteAsset", 
             path: "/assets/{Identifier}", 
@@ -2479,7 +2479,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteAsset(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetResponse {
         let input = DeleteAssetRequest(
             identifier: identifier
@@ -2490,7 +2490,7 @@ public struct Glue: AWSService {
     /// Deletes an asset type from Glue Data Catalog.
     @Sendable
     @inlinable
-    public func deleteAssetType(_ input: DeleteAssetTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssetTypeResponse {
+    public func deleteAssetType(_ input: DeleteAssetTypeRequest, logger: Logger = .current) async throws -> DeleteAssetTypeResponse {
         try await self.client.execute(
             operation: "DeleteAssetType", 
             path: "/asset-types/{Identifier}", 
@@ -2508,7 +2508,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteAssetType(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAssetTypeResponse {
         let input = DeleteAssetTypeRequest(
             identifier: identifier
@@ -2519,7 +2519,7 @@ public struct Glue: AWSService {
     /// Deletes a form attachment from an asset in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func deleteAttachment(_ input: DeleteAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAttachmentResponse {
+    public func deleteAttachment(_ input: DeleteAttachmentRequest, logger: Logger = .current) async throws -> DeleteAttachmentResponse {
         try await self.client.execute(
             operation: "DeleteAttachment", 
             path: "/assets/{AssetIdentifier}/attachments/{AttachmentName}", 
@@ -2543,7 +2543,7 @@ public struct Glue: AWSService {
         attachmentName: String,
         itemIdentifier: String? = nil,
         iterableFormName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAttachmentResponse {
         let input = DeleteAttachmentRequest(
             assetIdentifier: assetIdentifier, 
@@ -2557,7 +2557,7 @@ public struct Glue: AWSService {
     /// Deletes an existing blueprint.
     @Sendable
     @inlinable
-    public func deleteBlueprint(_ input: DeleteBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBlueprintResponse {
+    public func deleteBlueprint(_ input: DeleteBlueprintRequest, logger: Logger = .current) async throws -> DeleteBlueprintResponse {
         try await self.client.execute(
             operation: "DeleteBlueprint", 
             path: "/", 
@@ -2575,7 +2575,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteBlueprint(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBlueprintResponse {
         let input = DeleteBlueprintRequest(
             name: name
@@ -2586,7 +2586,7 @@ public struct Glue: AWSService {
     /// Removes the specified catalog from the Glue Data Catalog. After completing this operation, you no longer have access to the databases, tables (and all table versions and partitions that might belong to the tables) and the user-defined functions in the deleted catalog. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service. To ensure the immediate deletion of all related resources before calling the DeleteCatalog operation, use DeleteTableVersion (or BatchDeleteTableVersion), DeletePartition (or BatchDeletePartition), DeleteTable (or BatchDeleteTable), DeleteUserDefinedFunction and DeleteDatabase to delete any resources that belong to the catalog.
     @Sendable
     @inlinable
-    public func deleteCatalog(_ input: DeleteCatalogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCatalogResponse {
+    public func deleteCatalog(_ input: DeleteCatalogRequest, logger: Logger = .current) async throws -> DeleteCatalogResponse {
         try await self.client.execute(
             operation: "DeleteCatalog", 
             path: "/", 
@@ -2604,7 +2604,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteCatalog(
         catalogId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCatalogResponse {
         let input = DeleteCatalogRequest(
             catalogId: catalogId
@@ -2615,7 +2615,7 @@ public struct Glue: AWSService {
     /// Removes a classifier from the Data Catalog.
     @Sendable
     @inlinable
-    public func deleteClassifier(_ input: DeleteClassifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClassifierResponse {
+    public func deleteClassifier(_ input: DeleteClassifierRequest, logger: Logger = .current) async throws -> DeleteClassifierResponse {
         try await self.client.execute(
             operation: "DeleteClassifier", 
             path: "/", 
@@ -2633,7 +2633,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteClassifier(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClassifierResponse {
         let input = DeleteClassifierRequest(
             name: name
@@ -2644,7 +2644,7 @@ public struct Glue: AWSService {
     /// Delete the partition column statistics of a column. The Identity and Access Management (IAM) permission required for this operation is DeletePartition.
     @Sendable
     @inlinable
-    public func deleteColumnStatisticsForPartition(_ input: DeleteColumnStatisticsForPartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteColumnStatisticsForPartitionResponse {
+    public func deleteColumnStatisticsForPartition(_ input: DeleteColumnStatisticsForPartitionRequest, logger: Logger = .current) async throws -> DeleteColumnStatisticsForPartitionResponse {
         try await self.client.execute(
             operation: "DeleteColumnStatisticsForPartition", 
             path: "/", 
@@ -2670,7 +2670,7 @@ public struct Glue: AWSService {
         databaseName: String,
         partitionValues: [String],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteColumnStatisticsForPartitionResponse {
         let input = DeleteColumnStatisticsForPartitionRequest(
             catalogId: catalogId, 
@@ -2685,7 +2685,7 @@ public struct Glue: AWSService {
     /// Retrieves table statistics of columns. The Identity and Access Management (IAM) permission required for this operation is DeleteTable.
     @Sendable
     @inlinable
-    public func deleteColumnStatisticsForTable(_ input: DeleteColumnStatisticsForTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteColumnStatisticsForTableResponse {
+    public func deleteColumnStatisticsForTable(_ input: DeleteColumnStatisticsForTableRequest, logger: Logger = .current) async throws -> DeleteColumnStatisticsForTableResponse {
         try await self.client.execute(
             operation: "DeleteColumnStatisticsForTable", 
             path: "/", 
@@ -2709,7 +2709,7 @@ public struct Glue: AWSService {
         columnName: String,
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteColumnStatisticsForTableResponse {
         let input = DeleteColumnStatisticsForTableRequest(
             catalogId: catalogId, 
@@ -2723,7 +2723,7 @@ public struct Glue: AWSService {
     /// Deletes settings for a column statistics task.
     @Sendable
     @inlinable
-    public func deleteColumnStatisticsTaskSettings(_ input: DeleteColumnStatisticsTaskSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteColumnStatisticsTaskSettingsResponse {
+    public func deleteColumnStatisticsTaskSettings(_ input: DeleteColumnStatisticsTaskSettingsRequest, logger: Logger = .current) async throws -> DeleteColumnStatisticsTaskSettingsResponse {
         try await self.client.execute(
             operation: "DeleteColumnStatisticsTaskSettings", 
             path: "/", 
@@ -2743,7 +2743,7 @@ public struct Glue: AWSService {
     public func deleteColumnStatisticsTaskSettings(
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteColumnStatisticsTaskSettingsResponse {
         let input = DeleteColumnStatisticsTaskSettingsRequest(
             databaseName: databaseName, 
@@ -2755,7 +2755,7 @@ public struct Glue: AWSService {
     /// Deletes a connection from the Data Catalog.
     @Sendable
     @inlinable
-    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionResponse {
+    public func deleteConnection(_ input: DeleteConnectionRequest, logger: Logger = .current) async throws -> DeleteConnectionResponse {
         try await self.client.execute(
             operation: "DeleteConnection", 
             path: "/", 
@@ -2775,7 +2775,7 @@ public struct Glue: AWSService {
     public func deleteConnection(
         catalogId: String? = nil,
         connectionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionResponse {
         let input = DeleteConnectionRequest(
             catalogId: catalogId, 
@@ -2787,7 +2787,7 @@ public struct Glue: AWSService {
     /// Deletes a custom connection type in Glue. The connection type must exist and be registered before it can be deleted. This operation supports cleanup of connection type resources and helps maintain proper lifecycle management of custom connection types.
     @Sendable
     @inlinable
-    public func deleteConnectionType(_ input: DeleteConnectionTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionTypeResponse {
+    public func deleteConnectionType(_ input: DeleteConnectionTypeRequest, logger: Logger = .current) async throws -> DeleteConnectionTypeResponse {
         try await self.client.execute(
             operation: "DeleteConnectionType", 
             path: "/", 
@@ -2805,7 +2805,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteConnectionType(
         connectionType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionTypeResponse {
         let input = DeleteConnectionTypeRequest(
             connectionType: connectionType
@@ -2816,7 +2816,7 @@ public struct Glue: AWSService {
     /// Removes a specified crawler from the Glue Data Catalog, unless the crawler state is RUNNING.
     @Sendable
     @inlinable
-    public func deleteCrawler(_ input: DeleteCrawlerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCrawlerResponse {
+    public func deleteCrawler(_ input: DeleteCrawlerRequest, logger: Logger = .current) async throws -> DeleteCrawlerResponse {
         try await self.client.execute(
             operation: "DeleteCrawler", 
             path: "/", 
@@ -2834,7 +2834,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteCrawler(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCrawlerResponse {
         let input = DeleteCrawlerRequest(
             name: name
@@ -2845,7 +2845,7 @@ public struct Glue: AWSService {
     /// Deletes a custom pattern by specifying its name.
     @Sendable
     @inlinable
-    public func deleteCustomEntityType(_ input: DeleteCustomEntityTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomEntityTypeResponse {
+    public func deleteCustomEntityType(_ input: DeleteCustomEntityTypeRequest, logger: Logger = .current) async throws -> DeleteCustomEntityTypeResponse {
         try await self.client.execute(
             operation: "DeleteCustomEntityType", 
             path: "/", 
@@ -2863,7 +2863,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteCustomEntityType(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomEntityTypeResponse {
         let input = DeleteCustomEntityTypeRequest(
             name: name
@@ -2874,7 +2874,7 @@ public struct Glue: AWSService {
     /// Deletes a data quality ruleset.
     @Sendable
     @inlinable
-    public func deleteDataQualityRuleset(_ input: DeleteDataQualityRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataQualityRulesetResponse {
+    public func deleteDataQualityRuleset(_ input: DeleteDataQualityRulesetRequest, logger: Logger = .current) async throws -> DeleteDataQualityRulesetResponse {
         try await self.client.execute(
             operation: "DeleteDataQualityRuleset", 
             path: "/", 
@@ -2892,7 +2892,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteDataQualityRuleset(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDataQualityRulesetResponse {
         let input = DeleteDataQualityRulesetRequest(
             name: name
@@ -2903,7 +2903,7 @@ public struct Glue: AWSService {
     /// Removes a specified database from a Data Catalog.  After completing this operation, you no longer have access to the tables (and all table versions and partitions that might belong to the tables) and the user-defined functions in the deleted database. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service. To ensure the immediate deletion of all related resources, before calling DeleteDatabase, use DeleteTableVersion or BatchDeleteTableVersion, DeletePartition or BatchDeletePartition, DeleteUserDefinedFunction, and DeleteTable or BatchDeleteTable, to delete any resources that belong to the database.
     @Sendable
     @inlinable
-    public func deleteDatabase(_ input: DeleteDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatabaseResponse {
+    public func deleteDatabase(_ input: DeleteDatabaseRequest, logger: Logger = .current) async throws -> DeleteDatabaseResponse {
         try await self.client.execute(
             operation: "DeleteDatabase", 
             path: "/", 
@@ -2923,7 +2923,7 @@ public struct Glue: AWSService {
     public func deleteDatabase(
         catalogId: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDatabaseResponse {
         let input = DeleteDatabaseRequest(
             catalogId: catalogId, 
@@ -2935,7 +2935,7 @@ public struct Glue: AWSService {
     /// Deletes a specified development endpoint.
     @Sendable
     @inlinable
-    public func deleteDevEndpoint(_ input: DeleteDevEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDevEndpointResponse {
+    public func deleteDevEndpoint(_ input: DeleteDevEndpointRequest, logger: Logger = .current) async throws -> DeleteDevEndpointResponse {
         try await self.client.execute(
             operation: "DeleteDevEndpoint", 
             path: "/", 
@@ -2953,7 +2953,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteDevEndpoint(
         endpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDevEndpointResponse {
         let input = DeleteDevEndpointRequest(
             endpointName: endpointName
@@ -2964,7 +2964,7 @@ public struct Glue: AWSService {
     /// Deletes a form type from Glue Data Catalog. A form type cannot be deleted if it is still referenced by an asset type.
     @Sendable
     @inlinable
-    public func deleteFormType(_ input: DeleteFormTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFormTypeResponse {
+    public func deleteFormType(_ input: DeleteFormTypeRequest, logger: Logger = .current) async throws -> DeleteFormTypeResponse {
         try await self.client.execute(
             operation: "DeleteFormType", 
             path: "/form-types/{Identifier}", 
@@ -2982,7 +2982,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteFormType(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteFormTypeResponse {
         let input = DeleteFormTypeRequest(
             identifier: identifier
@@ -2993,7 +2993,7 @@ public struct Glue: AWSService {
     /// Deletes a business glossary from Glue Data Catalog. A glossary cannot be deleted if it still contains glossary terms.
     @Sendable
     @inlinable
-    public func deleteGlossary(_ input: DeleteGlossaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGlossaryResponse {
+    public func deleteGlossary(_ input: DeleteGlossaryRequest, logger: Logger = .current) async throws -> DeleteGlossaryResponse {
         try await self.client.execute(
             operation: "DeleteGlossary", 
             path: "/glossaries/{Identifier}", 
@@ -3011,7 +3011,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteGlossary(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGlossaryResponse {
         let input = DeleteGlossaryRequest(
             identifier: identifier
@@ -3022,7 +3022,7 @@ public struct Glue: AWSService {
     /// Deletes a glossary term from Glue Data Catalog.
     @Sendable
     @inlinable
-    public func deleteGlossaryTerm(_ input: DeleteGlossaryTermRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGlossaryTermResponse {
+    public func deleteGlossaryTerm(_ input: DeleteGlossaryTermRequest, logger: Logger = .current) async throws -> DeleteGlossaryTermResponse {
         try await self.client.execute(
             operation: "DeleteGlossaryTerm", 
             path: "/glossary-terms/{Identifier}", 
@@ -3040,7 +3040,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteGlossaryTerm(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGlossaryTermResponse {
         let input = DeleteGlossaryTermRequest(
             identifier: identifier
@@ -3051,7 +3051,7 @@ public struct Glue: AWSService {
     /// Deletes the existing Glue Identity Center configuration, removing the integration between Glue and  Amazon Web Services IAM Identity Center.
     @Sendable
     @inlinable
-    public func deleteGlueIdentityCenterConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGlueIdentityCenterConfigurationResponse {
+    public func deleteGlueIdentityCenterConfiguration(logger: Logger = .current) async throws -> DeleteGlueIdentityCenterConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteGlueIdentityCenterConfiguration", 
             path: "/", 
@@ -3064,7 +3064,7 @@ public struct Glue: AWSService {
     /// Deletes the specified Zero-ETL integration.
     @Sendable
     @inlinable
-    public func deleteIntegration(_ input: DeleteIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntegrationResponse {
+    public func deleteIntegration(_ input: DeleteIntegrationRequest, logger: Logger = .current) async throws -> DeleteIntegrationResponse {
         try await self.client.execute(
             operation: "DeleteIntegration", 
             path: "/", 
@@ -3082,7 +3082,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteIntegration(
         integrationIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIntegrationResponse {
         let input = DeleteIntegrationRequest(
             integrationIdentifier: integrationIdentifier
@@ -3093,7 +3093,7 @@ public struct Glue: AWSService {
     /// This API is used for deleting the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target).
     @Sendable
     @inlinable
-    public func deleteIntegrationResourceProperty(_ input: DeleteIntegrationResourcePropertyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntegrationResourcePropertyResponse {
+    public func deleteIntegrationResourceProperty(_ input: DeleteIntegrationResourcePropertyRequest, logger: Logger = .current) async throws -> DeleteIntegrationResourcePropertyResponse {
         try await self.client.execute(
             operation: "DeleteIntegrationResourceProperty", 
             path: "/", 
@@ -3111,7 +3111,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteIntegrationResourceProperty(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIntegrationResourcePropertyResponse {
         let input = DeleteIntegrationResourcePropertyRequest(
             resourceArn: resourceArn
@@ -3122,7 +3122,7 @@ public struct Glue: AWSService {
     /// Deletes the table properties that have been created for the tables that need to be replicated.
     @Sendable
     @inlinable
-    public func deleteIntegrationTableProperties(_ input: DeleteIntegrationTablePropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntegrationTablePropertiesResponse {
+    public func deleteIntegrationTableProperties(_ input: DeleteIntegrationTablePropertiesRequest, logger: Logger = .current) async throws -> DeleteIntegrationTablePropertiesResponse {
         try await self.client.execute(
             operation: "DeleteIntegrationTableProperties", 
             path: "/", 
@@ -3142,7 +3142,7 @@ public struct Glue: AWSService {
     public func deleteIntegrationTableProperties(
         resourceArn: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIntegrationTablePropertiesResponse {
         let input = DeleteIntegrationTablePropertiesRequest(
             resourceArn: resourceArn, 
@@ -3154,7 +3154,7 @@ public struct Glue: AWSService {
     /// Deletes a specified job definition. If the job definition is not found, no exception is thrown.
     @Sendable
     @inlinable
-    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteJobResponse {
+    public func deleteJob(_ input: DeleteJobRequest, logger: Logger = .current) async throws -> DeleteJobResponse {
         try await self.client.execute(
             operation: "DeleteJob", 
             path: "/", 
@@ -3172,7 +3172,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteJob(
         jobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteJobResponse {
         let input = DeleteJobRequest(
             jobName: jobName
@@ -3183,7 +3183,7 @@ public struct Glue: AWSService {
     /// Deletes an Glue machine learning transform. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. If you no longer need a transform, you can delete it by calling DeleteMLTransforms. However, any Glue jobs that still reference the deleted transform will no longer succeed.
     @Sendable
     @inlinable
-    public func deleteMLTransform(_ input: DeleteMLTransformRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMLTransformResponse {
+    public func deleteMLTransform(_ input: DeleteMLTransformRequest, logger: Logger = .current) async throws -> DeleteMLTransformResponse {
         try await self.client.execute(
             operation: "DeleteMLTransform", 
             path: "/", 
@@ -3201,7 +3201,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteMLTransform(
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMLTransformResponse {
         let input = DeleteMLTransformRequest(
             transformId: transformId
@@ -3212,7 +3212,7 @@ public struct Glue: AWSService {
     /// Deletes a specified partition.
     @Sendable
     @inlinable
-    public func deletePartition(_ input: DeletePartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePartitionResponse {
+    public func deletePartition(_ input: DeletePartitionRequest, logger: Logger = .current) async throws -> DeletePartitionResponse {
         try await self.client.execute(
             operation: "DeletePartition", 
             path: "/", 
@@ -3236,7 +3236,7 @@ public struct Glue: AWSService {
         databaseName: String,
         partitionValues: [String],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePartitionResponse {
         let input = DeletePartitionRequest(
             catalogId: catalogId, 
@@ -3250,7 +3250,7 @@ public struct Glue: AWSService {
     /// Deletes a specified partition index from an existing table.
     @Sendable
     @inlinable
-    public func deletePartitionIndex(_ input: DeletePartitionIndexRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePartitionIndexResponse {
+    public func deletePartitionIndex(_ input: DeletePartitionIndexRequest, logger: Logger = .current) async throws -> DeletePartitionIndexResponse {
         try await self.client.execute(
             operation: "DeletePartitionIndex", 
             path: "/", 
@@ -3274,7 +3274,7 @@ public struct Glue: AWSService {
         databaseName: String,
         indexName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePartitionIndexResponse {
         let input = DeletePartitionIndexRequest(
             catalogId: catalogId, 
@@ -3288,7 +3288,7 @@ public struct Glue: AWSService {
     /// Delete the entire registry including schema and all of its versions. To get the status of the delete operation, you can call the GetRegistry API after the asynchronous call. Deleting a registry will deactivate all online operations for the registry such as the UpdateRegistry, CreateSchema, UpdateSchema, and RegisterSchemaVersion APIs.
     @Sendable
     @inlinable
-    public func deleteRegistry(_ input: DeleteRegistryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistryResponse {
+    public func deleteRegistry(_ input: DeleteRegistryInput, logger: Logger = .current) async throws -> DeleteRegistryResponse {
         try await self.client.execute(
             operation: "DeleteRegistry", 
             path: "/", 
@@ -3306,7 +3306,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteRegistry(
         registryId: RegistryId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegistryResponse {
         let input = DeleteRegistryInput(
             registryId: registryId
@@ -3317,7 +3317,7 @@ public struct Glue: AWSService {
     /// Deletes a specified policy.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -3337,7 +3337,7 @@ public struct Glue: AWSService {
     public func deleteResourcePolicy(
         policyHashCondition: String? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             policyHashCondition: policyHashCondition, 
@@ -3349,7 +3349,7 @@ public struct Glue: AWSService {
     /// Deletes the entire schema set, including the schema set and all of its versions. To get the status of the delete operation, you can call GetSchema API after the asynchronous call. Deleting a registry will deactivate all online operations for the schema, such as the GetSchemaByDefinition, and RegisterSchemaVersion APIs.
     @Sendable
     @inlinable
-    public func deleteSchema(_ input: DeleteSchemaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSchemaResponse {
+    public func deleteSchema(_ input: DeleteSchemaInput, logger: Logger = .current) async throws -> DeleteSchemaResponse {
         try await self.client.execute(
             operation: "DeleteSchema", 
             path: "/", 
@@ -3367,7 +3367,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteSchema(
         schemaId: SchemaId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSchemaResponse {
         let input = DeleteSchemaInput(
             schemaId: schemaId
@@ -3378,7 +3378,7 @@ public struct Glue: AWSService {
     /// Remove versions from the specified schema. A version number or range may be supplied. If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned.  Calling the GetSchemaVersions API after this call will list the status of the deleted versions. When the range of version numbers contain check pointed version, the API will return a 409 conflict and will not proceed with the deletion. You have to remove the checkpoint first using the DeleteSchemaCheckpoint API before using this API. You cannot use the DeleteSchemaVersions API to delete the first schema version in the schema set. The first schema version can only be deleted by the DeleteSchema API. This operation will also delete the attached SchemaVersionMetadata under the schema versions. Hard deletes will be enforced on the database. If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned.
     @Sendable
     @inlinable
-    public func deleteSchemaVersions(_ input: DeleteSchemaVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSchemaVersionsResponse {
+    public func deleteSchemaVersions(_ input: DeleteSchemaVersionsInput, logger: Logger = .current) async throws -> DeleteSchemaVersionsResponse {
         try await self.client.execute(
             operation: "DeleteSchemaVersions", 
             path: "/", 
@@ -3398,7 +3398,7 @@ public struct Glue: AWSService {
     public func deleteSchemaVersions(
         schemaId: SchemaId,
         versions: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSchemaVersionsResponse {
         let input = DeleteSchemaVersionsInput(
             schemaId: schemaId, 
@@ -3410,7 +3410,7 @@ public struct Glue: AWSService {
     /// Deletes a specified security configuration.
     @Sendable
     @inlinable
-    public func deleteSecurityConfiguration(_ input: DeleteSecurityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecurityConfigurationResponse {
+    public func deleteSecurityConfiguration(_ input: DeleteSecurityConfigurationRequest, logger: Logger = .current) async throws -> DeleteSecurityConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteSecurityConfiguration", 
             path: "/", 
@@ -3428,7 +3428,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteSecurityConfiguration(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSecurityConfigurationResponse {
         let input = DeleteSecurityConfigurationRequest(
             name: name
@@ -3439,7 +3439,7 @@ public struct Glue: AWSService {
     /// Deletes the session.
     @Sendable
     @inlinable
-    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSessionResponse {
+    public func deleteSession(_ input: DeleteSessionRequest, logger: Logger = .current) async throws -> DeleteSessionResponse {
         try await self.client.execute(
             operation: "DeleteSession", 
             path: "/", 
@@ -3459,7 +3459,7 @@ public struct Glue: AWSService {
     public func deleteSession(
         id: String,
         requestOrigin: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSessionResponse {
         let input = DeleteSessionRequest(
             id: id, 
@@ -3471,7 +3471,7 @@ public struct Glue: AWSService {
     /// Removes a table definition from the Data Catalog.  After completing this operation, you no longer have access to the table versions and partitions that belong to the deleted table. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service. To ensure the immediate deletion of all related resources, before calling DeleteTable, use DeleteTableVersion or BatchDeleteTableVersion, and DeletePartition or BatchDeletePartition, to delete any resources that belong to the table.
     @Sendable
     @inlinable
-    public func deleteTable(_ input: DeleteTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTableResponse {
+    public func deleteTable(_ input: DeleteTableRequest, logger: Logger = .current) async throws -> DeleteTableResponse {
         try await self.client.execute(
             operation: "DeleteTable", 
             path: "/", 
@@ -3495,7 +3495,7 @@ public struct Glue: AWSService {
         databaseName: String,
         name: String,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTableResponse {
         let input = DeleteTableRequest(
             catalogId: catalogId, 
@@ -3509,7 +3509,7 @@ public struct Glue: AWSService {
     /// Deletes an optimizer and all associated metadata for a table. The optimization will no longer be performed on the table.
     @Sendable
     @inlinable
-    public func deleteTableOptimizer(_ input: DeleteTableOptimizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTableOptimizerResponse {
+    public func deleteTableOptimizer(_ input: DeleteTableOptimizerRequest, logger: Logger = .current) async throws -> DeleteTableOptimizerResponse {
         try await self.client.execute(
             operation: "DeleteTableOptimizer", 
             path: "/", 
@@ -3533,7 +3533,7 @@ public struct Glue: AWSService {
         databaseName: String,
         tableName: String,
         type: TableOptimizerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTableOptimizerResponse {
         let input = DeleteTableOptimizerRequest(
             catalogId: catalogId, 
@@ -3547,7 +3547,7 @@ public struct Glue: AWSService {
     /// Deletes a specified version of a table.
     @Sendable
     @inlinable
-    public func deleteTableVersion(_ input: DeleteTableVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTableVersionResponse {
+    public func deleteTableVersion(_ input: DeleteTableVersionRequest, logger: Logger = .current) async throws -> DeleteTableVersionResponse {
         try await self.client.execute(
             operation: "DeleteTableVersion", 
             path: "/", 
@@ -3571,7 +3571,7 @@ public struct Glue: AWSService {
         databaseName: String,
         tableName: String,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTableVersionResponse {
         let input = DeleteTableVersionRequest(
             catalogId: catalogId, 
@@ -3585,7 +3585,7 @@ public struct Glue: AWSService {
     /// Deletes a specified trigger. If the trigger is not found, no exception is thrown.
     @Sendable
     @inlinable
-    public func deleteTrigger(_ input: DeleteTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTriggerResponse {
+    public func deleteTrigger(_ input: DeleteTriggerRequest, logger: Logger = .current) async throws -> DeleteTriggerResponse {
         try await self.client.execute(
             operation: "DeleteTrigger", 
             path: "/", 
@@ -3603,7 +3603,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteTrigger(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTriggerResponse {
         let input = DeleteTriggerRequest(
             name: name
@@ -3614,7 +3614,7 @@ public struct Glue: AWSService {
     /// Deletes the Glue specified usage profile.
     @Sendable
     @inlinable
-    public func deleteUsageProfile(_ input: DeleteUsageProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUsageProfileResponse {
+    public func deleteUsageProfile(_ input: DeleteUsageProfileRequest, logger: Logger = .current) async throws -> DeleteUsageProfileResponse {
         try await self.client.execute(
             operation: "DeleteUsageProfile", 
             path: "/", 
@@ -3632,7 +3632,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteUsageProfile(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUsageProfileResponse {
         let input = DeleteUsageProfileRequest(
             name: name
@@ -3643,7 +3643,7 @@ public struct Glue: AWSService {
     /// Deletes an existing function definition from the Data Catalog.
     @Sendable
     @inlinable
-    public func deleteUserDefinedFunction(_ input: DeleteUserDefinedFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteUserDefinedFunctionResponse {
+    public func deleteUserDefinedFunction(_ input: DeleteUserDefinedFunctionRequest, logger: Logger = .current) async throws -> DeleteUserDefinedFunctionResponse {
         try await self.client.execute(
             operation: "DeleteUserDefinedFunction", 
             path: "/", 
@@ -3665,7 +3665,7 @@ public struct Glue: AWSService {
         catalogId: String? = nil,
         databaseName: String,
         functionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteUserDefinedFunctionResponse {
         let input = DeleteUserDefinedFunctionRequest(
             catalogId: catalogId, 
@@ -3678,7 +3678,7 @@ public struct Glue: AWSService {
     /// Deletes a workflow.
     @Sendable
     @inlinable
-    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkflowResponse {
+    public func deleteWorkflow(_ input: DeleteWorkflowRequest, logger: Logger = .current) async throws -> DeleteWorkflowResponse {
         try await self.client.execute(
             operation: "DeleteWorkflow", 
             path: "/", 
@@ -3696,7 +3696,7 @@ public struct Glue: AWSService {
     @inlinable
     public func deleteWorkflow(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkflowResponse {
         let input = DeleteWorkflowRequest(
             name: name
@@ -3707,7 +3707,7 @@ public struct Glue: AWSService {
     /// The DescribeConnectionType API provides full details of the supported options for a given connection type in Glue. The response includes authentication configuration details that show supported authentication types and properties, and RestConfiguration for custom REST-based connection types registered via RegisterConnectionType. See also: ListConnectionTypes, RegisterConnectionType, DeleteConnectionType
     @Sendable
     @inlinable
-    public func describeConnectionType(_ input: DescribeConnectionTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectionTypeResponse {
+    public func describeConnectionType(_ input: DescribeConnectionTypeRequest, logger: Logger = .current) async throws -> DescribeConnectionTypeResponse {
         try await self.client.execute(
             operation: "DescribeConnectionType", 
             path: "/", 
@@ -3725,7 +3725,7 @@ public struct Glue: AWSService {
     @inlinable
     public func describeConnectionType(
         connectionType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectionTypeResponse {
         let input = DescribeConnectionTypeRequest(
             connectionType: connectionType
@@ -3736,7 +3736,7 @@ public struct Glue: AWSService {
     /// Provides details regarding the entity used with the connection type, with a description of the data model for each field in the selected entity. The response includes all the fields which make up the entity.
     @Sendable
     @inlinable
-    public func describeEntity(_ input: DescribeEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntityResponse {
+    public func describeEntity(_ input: DescribeEntityRequest, logger: Logger = .current) async throws -> DescribeEntityResponse {
         try await self.client.execute(
             operation: "DescribeEntity", 
             path: "/", 
@@ -3762,7 +3762,7 @@ public struct Glue: AWSService {
         dataStoreApiVersion: String? = nil,
         entityName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeEntityResponse {
         let input = DescribeEntityRequest(
             catalogId: catalogId, 
@@ -3777,7 +3777,7 @@ public struct Glue: AWSService {
     /// Returns a list of inbound integrations for the specified integration.
     @Sendable
     @inlinable
-    public func describeInboundIntegrations(_ input: DescribeInboundIntegrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInboundIntegrationsResponse {
+    public func describeInboundIntegrations(_ input: DescribeInboundIntegrationsRequest, logger: Logger = .current) async throws -> DescribeInboundIntegrationsResponse {
         try await self.client.execute(
             operation: "DescribeInboundIntegrations", 
             path: "/", 
@@ -3801,7 +3801,7 @@ public struct Glue: AWSService {
         marker: String? = nil,
         maxRecords: Int? = nil,
         targetArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeInboundIntegrationsResponse {
         let input = DescribeInboundIntegrationsRequest(
             integrationArn: integrationArn, 
@@ -3815,7 +3815,7 @@ public struct Glue: AWSService {
     /// The API is used to retrieve a list of integrations.
     @Sendable
     @inlinable
-    public func describeIntegrations(_ input: DescribeIntegrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIntegrationsResponse {
+    public func describeIntegrations(_ input: DescribeIntegrationsRequest, logger: Logger = .current) async throws -> DescribeIntegrationsResponse {
         try await self.client.execute(
             operation: "DescribeIntegrations", 
             path: "/", 
@@ -3839,7 +3839,7 @@ public struct Glue: AWSService {
         integrationIdentifier: String? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIntegrationsResponse {
         let input = DescribeIntegrationsRequest(
             filters: filters, 
@@ -3853,7 +3853,7 @@ public struct Glue: AWSService {
     /// Removes the association of one or more glossary terms from an asset in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func disassociateGlossaryTerms(_ input: DisassociateGlossaryTermsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateGlossaryTermsResponse {
+    public func disassociateGlossaryTerms(_ input: DisassociateGlossaryTermsRequest, logger: Logger = .current) async throws -> DisassociateGlossaryTermsResponse {
         try await self.client.execute(
             operation: "DisassociateGlossaryTerms", 
             path: "/assets/{AssetIdentifier}/disassociate-glossary-terms", 
@@ -3879,7 +3879,7 @@ public struct Glue: AWSService {
         glossaryTermIdentifiers: [String],
         itemIdentifier: String? = nil,
         iterableFormName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateGlossaryTermsResponse {
         let input = DisassociateGlossaryTermsRequest(
             assetIdentifier: assetIdentifier, 
@@ -3894,7 +3894,7 @@ public struct Glue: AWSService {
     /// Retrieves the metadata for an asset in Glue Data Catalog, including its forms, additional attachments, and associated glossary terms.
     @Sendable
     @inlinable
-    public func getAsset(_ input: GetAssetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetOutput {
+    public func getAsset(_ input: GetAssetInput, logger: Logger = .current) async throws -> GetAssetOutput {
         try await self.client.execute(
             operation: "GetAsset", 
             path: "/assets/{Identifier}", 
@@ -3912,7 +3912,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getAsset(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetOutput {
         let input = GetAssetInput(
             identifier: identifier
@@ -3923,7 +3923,7 @@ public struct Glue: AWSService {
     /// Retrieves an asset type in Glue Data Catalog by its identifier.
     @Sendable
     @inlinable
-    public func getAssetType(_ input: GetAssetTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAssetTypeResponse {
+    public func getAssetType(_ input: GetAssetTypeRequest, logger: Logger = .current) async throws -> GetAssetTypeResponse {
         try await self.client.execute(
             operation: "GetAssetType", 
             path: "/asset-types/{Identifier}", 
@@ -3941,7 +3941,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getAssetType(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAssetTypeResponse {
         let input = GetAssetTypeRequest(
             identifier: identifier
@@ -3952,7 +3952,7 @@ public struct Glue: AWSService {
     /// Retrieves the details of a blueprint.
     @Sendable
     @inlinable
-    public func getBlueprint(_ input: GetBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlueprintResponse {
+    public func getBlueprint(_ input: GetBlueprintRequest, logger: Logger = .current) async throws -> GetBlueprintResponse {
         try await self.client.execute(
             operation: "GetBlueprint", 
             path: "/", 
@@ -3974,7 +3974,7 @@ public struct Glue: AWSService {
         includeBlueprint: Bool? = nil,
         includeParameterSpec: Bool? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBlueprintResponse {
         let input = GetBlueprintRequest(
             includeBlueprint: includeBlueprint, 
@@ -3987,7 +3987,7 @@ public struct Glue: AWSService {
     /// Retrieves the details of a blueprint run.
     @Sendable
     @inlinable
-    public func getBlueprintRun(_ input: GetBlueprintRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlueprintRunResponse {
+    public func getBlueprintRun(_ input: GetBlueprintRunRequest, logger: Logger = .current) async throws -> GetBlueprintRunResponse {
         try await self.client.execute(
             operation: "GetBlueprintRun", 
             path: "/", 
@@ -4007,7 +4007,7 @@ public struct Glue: AWSService {
     public func getBlueprintRun(
         blueprintName: String,
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBlueprintRunResponse {
         let input = GetBlueprintRunRequest(
             blueprintName: blueprintName, 
@@ -4019,7 +4019,7 @@ public struct Glue: AWSService {
     /// Retrieves the details of blueprint runs for a specified blueprint.
     @Sendable
     @inlinable
-    public func getBlueprintRuns(_ input: GetBlueprintRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlueprintRunsResponse {
+    public func getBlueprintRuns(_ input: GetBlueprintRunsRequest, logger: Logger = .current) async throws -> GetBlueprintRunsResponse {
         try await self.client.execute(
             operation: "GetBlueprintRuns", 
             path: "/", 
@@ -4041,7 +4041,7 @@ public struct Glue: AWSService {
         blueprintName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBlueprintRunsResponse {
         let input = GetBlueprintRunsRequest(
             blueprintName: blueprintName, 
@@ -4054,7 +4054,7 @@ public struct Glue: AWSService {
     /// The name of the Catalog to retrieve. This should be all lowercase.
     @Sendable
     @inlinable
-    public func getCatalog(_ input: GetCatalogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCatalogResponse {
+    public func getCatalog(_ input: GetCatalogRequest, logger: Logger = .current) async throws -> GetCatalogResponse {
         try await self.client.execute(
             operation: "GetCatalog", 
             path: "/", 
@@ -4072,7 +4072,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getCatalog(
         catalogId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCatalogResponse {
         let input = GetCatalogRequest(
             catalogId: catalogId
@@ -4083,7 +4083,7 @@ public struct Glue: AWSService {
     /// Retrieves the status of a migration operation.
     @Sendable
     @inlinable
-    public func getCatalogImportStatus(_ input: GetCatalogImportStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCatalogImportStatusResponse {
+    public func getCatalogImportStatus(_ input: GetCatalogImportStatusRequest, logger: Logger = .current) async throws -> GetCatalogImportStatusResponse {
         try await self.client.execute(
             operation: "GetCatalogImportStatus", 
             path: "/", 
@@ -4101,7 +4101,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getCatalogImportStatus(
         catalogId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCatalogImportStatusResponse {
         let input = GetCatalogImportStatusRequest(
             catalogId: catalogId
@@ -4112,7 +4112,7 @@ public struct Glue: AWSService {
     /// Retrieves all catalogs defined in a catalog in the Glue Data Catalog. For a Redshift-federated catalog use case, this operation returns the list of catalogs mapped to Redshift databases in the Redshift namespace catalog.
     @Sendable
     @inlinable
-    public func getCatalogs(_ input: GetCatalogsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCatalogsResponse {
+    public func getCatalogs(_ input: GetCatalogsRequest, logger: Logger = .current) async throws -> GetCatalogsResponse {
         try await self.client.execute(
             operation: "GetCatalogs", 
             path: "/", 
@@ -4140,7 +4140,7 @@ public struct Glue: AWSService {
         nextToken: String? = nil,
         parentCatalogId: String? = nil,
         recursive: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCatalogsResponse {
         let input = GetCatalogsRequest(
             hasDatabases: hasDatabases, 
@@ -4156,7 +4156,7 @@ public struct Glue: AWSService {
     /// Retrieve a classifier by name.
     @Sendable
     @inlinable
-    public func getClassifier(_ input: GetClassifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClassifierResponse {
+    public func getClassifier(_ input: GetClassifierRequest, logger: Logger = .current) async throws -> GetClassifierResponse {
         try await self.client.execute(
             operation: "GetClassifier", 
             path: "/", 
@@ -4174,7 +4174,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getClassifier(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClassifierResponse {
         let input = GetClassifierRequest(
             name: name
@@ -4185,7 +4185,7 @@ public struct Glue: AWSService {
     /// Lists all classifier objects in the Data Catalog.
     @Sendable
     @inlinable
-    public func getClassifiers(_ input: GetClassifiersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetClassifiersResponse {
+    public func getClassifiers(_ input: GetClassifiersRequest, logger: Logger = .current) async throws -> GetClassifiersResponse {
         try await self.client.execute(
             operation: "GetClassifiers", 
             path: "/", 
@@ -4205,7 +4205,7 @@ public struct Glue: AWSService {
     public func getClassifiers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetClassifiersResponse {
         let input = GetClassifiersRequest(
             maxResults: maxResults, 
@@ -4217,7 +4217,7 @@ public struct Glue: AWSService {
     /// Retrieves partition statistics of columns. The Identity and Access Management (IAM) permission required for this operation is GetPartition.
     @Sendable
     @inlinable
-    public func getColumnStatisticsForPartition(_ input: GetColumnStatisticsForPartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetColumnStatisticsForPartitionResponse {
+    public func getColumnStatisticsForPartition(_ input: GetColumnStatisticsForPartitionRequest, logger: Logger = .current) async throws -> GetColumnStatisticsForPartitionResponse {
         try await self.client.execute(
             operation: "GetColumnStatisticsForPartition", 
             path: "/", 
@@ -4243,7 +4243,7 @@ public struct Glue: AWSService {
         databaseName: String,
         partitionValues: [String],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetColumnStatisticsForPartitionResponse {
         let input = GetColumnStatisticsForPartitionRequest(
             catalogId: catalogId, 
@@ -4258,7 +4258,7 @@ public struct Glue: AWSService {
     /// Retrieves table statistics of columns. The Identity and Access Management (IAM) permission required for this operation is GetTable.
     @Sendable
     @inlinable
-    public func getColumnStatisticsForTable(_ input: GetColumnStatisticsForTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetColumnStatisticsForTableResponse {
+    public func getColumnStatisticsForTable(_ input: GetColumnStatisticsForTableRequest, logger: Logger = .current) async throws -> GetColumnStatisticsForTableResponse {
         try await self.client.execute(
             operation: "GetColumnStatisticsForTable", 
             path: "/", 
@@ -4282,7 +4282,7 @@ public struct Glue: AWSService {
         columnNames: [String],
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetColumnStatisticsForTableResponse {
         let input = GetColumnStatisticsForTableRequest(
             catalogId: catalogId, 
@@ -4296,7 +4296,7 @@ public struct Glue: AWSService {
     /// Get the associated metadata/information for a task run, given a task run ID.
     @Sendable
     @inlinable
-    public func getColumnStatisticsTaskRun(_ input: GetColumnStatisticsTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetColumnStatisticsTaskRunResponse {
+    public func getColumnStatisticsTaskRun(_ input: GetColumnStatisticsTaskRunRequest, logger: Logger = .current) async throws -> GetColumnStatisticsTaskRunResponse {
         try await self.client.execute(
             operation: "GetColumnStatisticsTaskRun", 
             path: "/", 
@@ -4314,7 +4314,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getColumnStatisticsTaskRun(
         columnStatisticsTaskRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetColumnStatisticsTaskRunResponse {
         let input = GetColumnStatisticsTaskRunRequest(
             columnStatisticsTaskRunId: columnStatisticsTaskRunId
@@ -4325,7 +4325,7 @@ public struct Glue: AWSService {
     /// Retrieves information about all runs associated with the specified table.
     @Sendable
     @inlinable
-    public func getColumnStatisticsTaskRuns(_ input: GetColumnStatisticsTaskRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetColumnStatisticsTaskRunsResponse {
+    public func getColumnStatisticsTaskRuns(_ input: GetColumnStatisticsTaskRunsRequest, logger: Logger = .current) async throws -> GetColumnStatisticsTaskRunsResponse {
         try await self.client.execute(
             operation: "GetColumnStatisticsTaskRuns", 
             path: "/", 
@@ -4349,7 +4349,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetColumnStatisticsTaskRunsResponse {
         let input = GetColumnStatisticsTaskRunsRequest(
             databaseName: databaseName, 
@@ -4363,7 +4363,7 @@ public struct Glue: AWSService {
     /// Gets settings for a column statistics task.
     @Sendable
     @inlinable
-    public func getColumnStatisticsTaskSettings(_ input: GetColumnStatisticsTaskSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetColumnStatisticsTaskSettingsResponse {
+    public func getColumnStatisticsTaskSettings(_ input: GetColumnStatisticsTaskSettingsRequest, logger: Logger = .current) async throws -> GetColumnStatisticsTaskSettingsResponse {
         try await self.client.execute(
             operation: "GetColumnStatisticsTaskSettings", 
             path: "/", 
@@ -4383,7 +4383,7 @@ public struct Glue: AWSService {
     public func getColumnStatisticsTaskSettings(
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetColumnStatisticsTaskSettingsResponse {
         let input = GetColumnStatisticsTaskSettingsRequest(
             databaseName: databaseName, 
@@ -4395,7 +4395,7 @@ public struct Glue: AWSService {
     /// Retrieves a connection definition from the Data Catalog.
     @Sendable
     @inlinable
-    public func getConnection(_ input: GetConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionResponse {
+    public func getConnection(_ input: GetConnectionRequest, logger: Logger = .current) async throws -> GetConnectionResponse {
         try await self.client.execute(
             operation: "GetConnection", 
             path: "/", 
@@ -4419,7 +4419,7 @@ public struct Glue: AWSService {
         catalogId: String? = nil,
         hidePassword: Bool? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionResponse {
         let input = GetConnectionRequest(
             applyOverrideForComputeEnvironment: applyOverrideForComputeEnvironment, 
@@ -4433,7 +4433,7 @@ public struct Glue: AWSService {
     /// Retrieves a list of connection definitions from the Data Catalog.
     @Sendable
     @inlinable
-    public func getConnections(_ input: GetConnectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectionsResponse {
+    public func getConnections(_ input: GetConnectionsRequest, logger: Logger = .current) async throws -> GetConnectionsResponse {
         try await self.client.execute(
             operation: "GetConnections", 
             path: "/", 
@@ -4459,7 +4459,7 @@ public struct Glue: AWSService {
         hidePassword: Bool? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConnectionsResponse {
         let input = GetConnectionsRequest(
             catalogId: catalogId, 
@@ -4474,7 +4474,7 @@ public struct Glue: AWSService {
     /// Retrieves metadata for a specified crawler.
     @Sendable
     @inlinable
-    public func getCrawler(_ input: GetCrawlerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCrawlerResponse {
+    public func getCrawler(_ input: GetCrawlerRequest, logger: Logger = .current) async throws -> GetCrawlerResponse {
         try await self.client.execute(
             operation: "GetCrawler", 
             path: "/", 
@@ -4492,7 +4492,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getCrawler(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCrawlerResponse {
         let input = GetCrawlerRequest(
             name: name
@@ -4503,7 +4503,7 @@ public struct Glue: AWSService {
     /// Retrieves metrics about specified crawlers.
     @Sendable
     @inlinable
-    public func getCrawlerMetrics(_ input: GetCrawlerMetricsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCrawlerMetricsResponse {
+    public func getCrawlerMetrics(_ input: GetCrawlerMetricsRequest, logger: Logger = .current) async throws -> GetCrawlerMetricsResponse {
         try await self.client.execute(
             operation: "GetCrawlerMetrics", 
             path: "/", 
@@ -4525,7 +4525,7 @@ public struct Glue: AWSService {
         crawlerNameList: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCrawlerMetricsResponse {
         let input = GetCrawlerMetricsRequest(
             crawlerNameList: crawlerNameList, 
@@ -4538,7 +4538,7 @@ public struct Glue: AWSService {
     /// Retrieves metadata for all crawlers defined in the customer account.
     @Sendable
     @inlinable
-    public func getCrawlers(_ input: GetCrawlersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCrawlersResponse {
+    public func getCrawlers(_ input: GetCrawlersRequest, logger: Logger = .current) async throws -> GetCrawlersResponse {
         try await self.client.execute(
             operation: "GetCrawlers", 
             path: "/", 
@@ -4558,7 +4558,7 @@ public struct Glue: AWSService {
     public func getCrawlers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCrawlersResponse {
         let input = GetCrawlersRequest(
             maxResults: maxResults, 
@@ -4570,7 +4570,7 @@ public struct Glue: AWSService {
     /// Retrieves the details of a custom pattern by specifying its name.
     @Sendable
     @inlinable
-    public func getCustomEntityType(_ input: GetCustomEntityTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomEntityTypeResponse {
+    public func getCustomEntityType(_ input: GetCustomEntityTypeRequest, logger: Logger = .current) async throws -> GetCustomEntityTypeResponse {
         try await self.client.execute(
             operation: "GetCustomEntityType", 
             path: "/", 
@@ -4588,7 +4588,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getCustomEntityType(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomEntityTypeResponse {
         let input = GetCustomEntityTypeRequest(
             name: name
@@ -4599,7 +4599,7 @@ public struct Glue: AWSService {
     /// Retrieves the URL for the Spark monitoring dashboard for a Glue resource.
     @Sendable
     @inlinable
-    public func getDashboardUrl(_ input: GetDashboardUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDashboardUrlResponse {
+    public func getDashboardUrl(_ input: GetDashboardUrlRequest, logger: Logger = .current) async throws -> GetDashboardUrlResponse {
         try await self.client.execute(
             operation: "GetDashboardUrl", 
             path: "/", 
@@ -4621,7 +4621,7 @@ public struct Glue: AWSService {
         requestOrigin: String? = nil,
         resourceId: String,
         resourceType: GlueResourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDashboardUrlResponse {
         let input = GetDashboardUrlRequest(
             requestOrigin: requestOrigin, 
@@ -4634,7 +4634,7 @@ public struct Glue: AWSService {
     /// Retrieves the security configuration for a specified catalog.
     @Sendable
     @inlinable
-    public func getDataCatalogEncryptionSettings(_ input: GetDataCatalogEncryptionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataCatalogEncryptionSettingsResponse {
+    public func getDataCatalogEncryptionSettings(_ input: GetDataCatalogEncryptionSettingsRequest, logger: Logger = .current) async throws -> GetDataCatalogEncryptionSettingsResponse {
         try await self.client.execute(
             operation: "GetDataCatalogEncryptionSettings", 
             path: "/", 
@@ -4652,7 +4652,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getDataCatalogEncryptionSettings(
         catalogId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataCatalogEncryptionSettingsResponse {
         let input = GetDataCatalogEncryptionSettingsRequest(
             catalogId: catalogId
@@ -4663,7 +4663,7 @@ public struct Glue: AWSService {
     /// Retrieves the current export configuration for the Glue Data Catalog. The export configuration controls whether catalog metadata is exported to S3 Tables.
     @Sendable
     @inlinable
-    public func getDataCatalogExportConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataCatalogExportConfigurationOutput {
+    public func getDataCatalogExportConfiguration(logger: Logger = .current) async throws -> GetDataCatalogExportConfigurationOutput {
         try await self.client.execute(
             operation: "GetDataCatalogExportConfiguration", 
             path: "/get-data-catalog-export-configuration", 
@@ -4676,7 +4676,7 @@ public struct Glue: AWSService {
     /// Retrieve the training status of the model along with more information (CompletedOn, StartedOn, FailureReason).
     @Sendable
     @inlinable
-    public func getDataQualityModel(_ input: GetDataQualityModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataQualityModelResponse {
+    public func getDataQualityModel(_ input: GetDataQualityModelRequest, logger: Logger = .current) async throws -> GetDataQualityModelResponse {
         try await self.client.execute(
             operation: "GetDataQualityModel", 
             path: "/", 
@@ -4696,7 +4696,7 @@ public struct Glue: AWSService {
     public func getDataQualityModel(
         profileId: String,
         statisticId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataQualityModelResponse {
         let input = GetDataQualityModelRequest(
             profileId: profileId, 
@@ -4708,7 +4708,7 @@ public struct Glue: AWSService {
     /// Retrieve a statistic's predictions for a given Profile ID.
     @Sendable
     @inlinable
-    public func getDataQualityModelResult(_ input: GetDataQualityModelResultRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataQualityModelResultResponse {
+    public func getDataQualityModelResult(_ input: GetDataQualityModelResultRequest, logger: Logger = .current) async throws -> GetDataQualityModelResultResponse {
         try await self.client.execute(
             operation: "GetDataQualityModelResult", 
             path: "/", 
@@ -4728,7 +4728,7 @@ public struct Glue: AWSService {
     public func getDataQualityModelResult(
         profileId: String,
         statisticId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataQualityModelResultResponse {
         let input = GetDataQualityModelResultRequest(
             profileId: profileId, 
@@ -4740,7 +4740,7 @@ public struct Glue: AWSService {
     /// Retrieves the result of a data quality rule evaluation.
     @Sendable
     @inlinable
-    public func getDataQualityResult(_ input: GetDataQualityResultRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataQualityResultResponse {
+    public func getDataQualityResult(_ input: GetDataQualityResultRequest, logger: Logger = .current) async throws -> GetDataQualityResultResponse {
         try await self.client.execute(
             operation: "GetDataQualityResult", 
             path: "/", 
@@ -4758,7 +4758,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getDataQualityResult(
         resultId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataQualityResultResponse {
         let input = GetDataQualityResultRequest(
             resultId: resultId
@@ -4769,7 +4769,7 @@ public struct Glue: AWSService {
     /// Gets the specified recommendation run that was used to generate rules.
     @Sendable
     @inlinable
-    public func getDataQualityRuleRecommendationRun(_ input: GetDataQualityRuleRecommendationRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataQualityRuleRecommendationRunResponse {
+    public func getDataQualityRuleRecommendationRun(_ input: GetDataQualityRuleRecommendationRunRequest, logger: Logger = .current) async throws -> GetDataQualityRuleRecommendationRunResponse {
         try await self.client.execute(
             operation: "GetDataQualityRuleRecommendationRun", 
             path: "/", 
@@ -4787,7 +4787,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getDataQualityRuleRecommendationRun(
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataQualityRuleRecommendationRunResponse {
         let input = GetDataQualityRuleRecommendationRunRequest(
             runId: runId
@@ -4798,7 +4798,7 @@ public struct Glue: AWSService {
     /// Returns an existing ruleset by identifier or name.
     @Sendable
     @inlinable
-    public func getDataQualityRuleset(_ input: GetDataQualityRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataQualityRulesetResponse {
+    public func getDataQualityRuleset(_ input: GetDataQualityRulesetRequest, logger: Logger = .current) async throws -> GetDataQualityRulesetResponse {
         try await self.client.execute(
             operation: "GetDataQualityRuleset", 
             path: "/", 
@@ -4816,7 +4816,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getDataQualityRuleset(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataQualityRulesetResponse {
         let input = GetDataQualityRulesetRequest(
             name: name
@@ -4827,7 +4827,7 @@ public struct Glue: AWSService {
     /// Retrieves a specific run where a ruleset is evaluated against a data source.
     @Sendable
     @inlinable
-    public func getDataQualityRulesetEvaluationRun(_ input: GetDataQualityRulesetEvaluationRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataQualityRulesetEvaluationRunResponse {
+    public func getDataQualityRulesetEvaluationRun(_ input: GetDataQualityRulesetEvaluationRunRequest, logger: Logger = .current) async throws -> GetDataQualityRulesetEvaluationRunResponse {
         try await self.client.execute(
             operation: "GetDataQualityRulesetEvaluationRun", 
             path: "/", 
@@ -4845,7 +4845,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getDataQualityRulesetEvaluationRun(
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataQualityRulesetEvaluationRunResponse {
         let input = GetDataQualityRulesetEvaluationRunRequest(
             runId: runId
@@ -4856,7 +4856,7 @@ public struct Glue: AWSService {
     /// Retrieves the definition of a specified database.
     @Sendable
     @inlinable
-    public func getDatabase(_ input: GetDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatabaseResponse {
+    public func getDatabase(_ input: GetDatabaseRequest, logger: Logger = .current) async throws -> GetDatabaseResponse {
         try await self.client.execute(
             operation: "GetDatabase", 
             path: "/", 
@@ -4876,7 +4876,7 @@ public struct Glue: AWSService {
     public func getDatabase(
         catalogId: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDatabaseResponse {
         let input = GetDatabaseRequest(
             catalogId: catalogId, 
@@ -4888,7 +4888,7 @@ public struct Glue: AWSService {
     /// Retrieves all databases defined in a given Data Catalog.
     @Sendable
     @inlinable
-    public func getDatabases(_ input: GetDatabasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatabasesResponse {
+    public func getDatabases(_ input: GetDatabasesRequest, logger: Logger = .current) async throws -> GetDatabasesResponse {
         try await self.client.execute(
             operation: "GetDatabases", 
             path: "/", 
@@ -4914,7 +4914,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceShareType: ResourceShareType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDatabasesResponse {
         let input = GetDatabasesRequest(
             attributesToGet: attributesToGet, 
@@ -4929,7 +4929,7 @@ public struct Glue: AWSService {
     /// Transforms a Python script into a directed acyclic graph (DAG).
     @Sendable
     @inlinable
-    public func getDataflowGraph(_ input: GetDataflowGraphRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataflowGraphResponse {
+    public func getDataflowGraph(_ input: GetDataflowGraphRequest, logger: Logger = .current) async throws -> GetDataflowGraphResponse {
         try await self.client.execute(
             operation: "GetDataflowGraph", 
             path: "/", 
@@ -4947,7 +4947,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getDataflowGraph(
         pythonScript: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataflowGraphResponse {
         let input = GetDataflowGraphRequest(
             pythonScript: pythonScript
@@ -4958,7 +4958,7 @@ public struct Glue: AWSService {
     /// Retrieves information about a specified development endpoint.  When you create a development endpoint in a virtual private cloud (VPC), Glue returns only a private IP address, and the public IP address field is not populated. When you create a non-VPC development endpoint, Glue returns only a public IP address.
     @Sendable
     @inlinable
-    public func getDevEndpoint(_ input: GetDevEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDevEndpointResponse {
+    public func getDevEndpoint(_ input: GetDevEndpointRequest, logger: Logger = .current) async throws -> GetDevEndpointResponse {
         try await self.client.execute(
             operation: "GetDevEndpoint", 
             path: "/", 
@@ -4976,7 +4976,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getDevEndpoint(
         endpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDevEndpointResponse {
         let input = GetDevEndpointRequest(
             endpointName: endpointName
@@ -4987,7 +4987,7 @@ public struct Glue: AWSService {
     /// Retrieves all the development endpoints in this Amazon Web Services account.  When you create a development endpoint in a virtual private cloud (VPC), Glue returns only a private IP address and the public IP address field is not populated. When you create a non-VPC development endpoint, Glue returns only a public IP address.
     @Sendable
     @inlinable
-    public func getDevEndpoints(_ input: GetDevEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDevEndpointsResponse {
+    public func getDevEndpoints(_ input: GetDevEndpointsRequest, logger: Logger = .current) async throws -> GetDevEndpointsResponse {
         try await self.client.execute(
             operation: "GetDevEndpoints", 
             path: "/", 
@@ -5007,7 +5007,7 @@ public struct Glue: AWSService {
     public func getDevEndpoints(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDevEndpointsResponse {
         let input = GetDevEndpointsRequest(
             maxResults: maxResults, 
@@ -5019,7 +5019,7 @@ public struct Glue: AWSService {
     /// This API is used to query preview data from a given connection type or from a native Amazon S3 based Glue Data Catalog. Returns records as an array of JSON blobs. Each record is formatted using Jackson JsonNode based on the field type defined by the DescribeEntity API. Spark connectors generate schemas according to the same data type mapping as in the DescribeEntity API. Spark connectors convert data to the appropriate data types matching the schema when returning rows.
     @Sendable
     @inlinable
-    public func getEntityRecords(_ input: GetEntityRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEntityRecordsResponse {
+    public func getEntityRecords(_ input: GetEntityRecordsRequest, logger: Logger = .current) async throws -> GetEntityRecordsResponse {
         try await self.client.execute(
             operation: "GetEntityRecords", 
             path: "/", 
@@ -5055,7 +5055,7 @@ public struct Glue: AWSService {
         nextToken: String? = nil,
         orderBy: String? = nil,
         selectedFields: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEntityRecordsResponse {
         let input = GetEntityRecordsRequest(
             catalogId: catalogId, 
@@ -5075,7 +5075,7 @@ public struct Glue: AWSService {
     /// Retrieves a form type in Glue Data Catalog by its identifier.
     @Sendable
     @inlinable
-    public func getFormType(_ input: GetFormTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFormTypeResponse {
+    public func getFormType(_ input: GetFormTypeRequest, logger: Logger = .current) async throws -> GetFormTypeResponse {
         try await self.client.execute(
             operation: "GetFormType", 
             path: "/form-types/{Identifier}", 
@@ -5093,7 +5093,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getFormType(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetFormTypeResponse {
         let input = GetFormTypeRequest(
             identifier: identifier
@@ -5104,7 +5104,7 @@ public struct Glue: AWSService {
     /// Retrieves a business glossary in Glue Data Catalog by its identifier.
     @Sendable
     @inlinable
-    public func getGlossary(_ input: GetGlossaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlossaryResponse {
+    public func getGlossary(_ input: GetGlossaryRequest, logger: Logger = .current) async throws -> GetGlossaryResponse {
         try await self.client.execute(
             operation: "GetGlossary", 
             path: "/glossaries/{Identifier}", 
@@ -5122,7 +5122,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getGlossary(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGlossaryResponse {
         let input = GetGlossaryRequest(
             identifier: identifier
@@ -5133,7 +5133,7 @@ public struct Glue: AWSService {
     /// Retrieves a glossary term in Glue Data Catalog by its identifier.
     @Sendable
     @inlinable
-    public func getGlossaryTerm(_ input: GetGlossaryTermRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlossaryTermResponse {
+    public func getGlossaryTerm(_ input: GetGlossaryTermRequest, logger: Logger = .current) async throws -> GetGlossaryTermResponse {
         try await self.client.execute(
             operation: "GetGlossaryTerm", 
             path: "/glossary-terms/{Identifier}", 
@@ -5151,7 +5151,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getGlossaryTerm(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGlossaryTermResponse {
         let input = GetGlossaryTermRequest(
             identifier: identifier
@@ -5162,7 +5162,7 @@ public struct Glue: AWSService {
     /// Retrieves the current Glue Identity Center configuration details, including the associated Identity Center instance and  application information.
     @Sendable
     @inlinable
-    public func getGlueIdentityCenterConfiguration(logger: Logger = AWSClient.loggingDisabled) async throws -> GetGlueIdentityCenterConfigurationResponse {
+    public func getGlueIdentityCenterConfiguration(logger: Logger = .current) async throws -> GetGlueIdentityCenterConfigurationResponse {
         try await self.client.execute(
             operation: "GetGlueIdentityCenterConfiguration", 
             path: "/", 
@@ -5175,7 +5175,7 @@ public struct Glue: AWSService {
     /// This API is used for fetching the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target)
     @Sendable
     @inlinable
-    public func getIntegrationResourceProperty(_ input: GetIntegrationResourcePropertyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntegrationResourcePropertyResponse {
+    public func getIntegrationResourceProperty(_ input: GetIntegrationResourcePropertyRequest, logger: Logger = .current) async throws -> GetIntegrationResourcePropertyResponse {
         try await self.client.execute(
             operation: "GetIntegrationResourceProperty", 
             path: "/", 
@@ -5193,7 +5193,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getIntegrationResourceProperty(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntegrationResourcePropertyResponse {
         let input = GetIntegrationResourcePropertyRequest(
             resourceArn: resourceArn
@@ -5204,7 +5204,7 @@ public struct Glue: AWSService {
     /// This API is used to retrieve optional override properties for the tables that need to be replicated. These properties can include properties for filtering and partition for source and target tables.
     @Sendable
     @inlinable
-    public func getIntegrationTableProperties(_ input: GetIntegrationTablePropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntegrationTablePropertiesResponse {
+    public func getIntegrationTableProperties(_ input: GetIntegrationTablePropertiesRequest, logger: Logger = .current) async throws -> GetIntegrationTablePropertiesResponse {
         try await self.client.execute(
             operation: "GetIntegrationTableProperties", 
             path: "/", 
@@ -5224,7 +5224,7 @@ public struct Glue: AWSService {
     public func getIntegrationTableProperties(
         resourceArn: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntegrationTablePropertiesResponse {
         let input = GetIntegrationTablePropertiesRequest(
             resourceArn: resourceArn, 
@@ -5236,7 +5236,7 @@ public struct Glue: AWSService {
     /// Retrieves an existing job definition.
     @Sendable
     @inlinable
-    public func getJob(_ input: GetJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobResponse {
+    public func getJob(_ input: GetJobRequest, logger: Logger = .current) async throws -> GetJobResponse {
         try await self.client.execute(
             operation: "GetJob", 
             path: "/", 
@@ -5254,7 +5254,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getJob(
         jobName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobResponse {
         let input = GetJobRequest(
             jobName: jobName
@@ -5265,7 +5265,7 @@ public struct Glue: AWSService {
     /// Returns information on a job bookmark entry. For more information about enabling and using job bookmarks, see:    Tracking processed data using job bookmarks     Job parameters used by Glue     Job structure
     @Sendable
     @inlinable
-    public func getJobBookmark(_ input: GetJobBookmarkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobBookmarkResponse {
+    public func getJobBookmark(_ input: GetJobBookmarkRequest, logger: Logger = .current) async throws -> GetJobBookmarkResponse {
         try await self.client.execute(
             operation: "GetJobBookmark", 
             path: "/", 
@@ -5285,7 +5285,7 @@ public struct Glue: AWSService {
     public func getJobBookmark(
         jobName: String,
         runId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobBookmarkResponse {
         let input = GetJobBookmarkRequest(
             jobName: jobName, 
@@ -5297,7 +5297,7 @@ public struct Glue: AWSService {
     /// Retrieves the metadata for a given job run. Job run history is accessible for 365 days for your workflow and job run.
     @Sendable
     @inlinable
-    public func getJobRun(_ input: GetJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobRunResponse {
+    public func getJobRun(_ input: GetJobRunRequest, logger: Logger = .current) async throws -> GetJobRunResponse {
         try await self.client.execute(
             operation: "GetJobRun", 
             path: "/", 
@@ -5319,7 +5319,7 @@ public struct Glue: AWSService {
         jobName: String,
         predecessorsIncluded: Bool? = nil,
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobRunResponse {
         let input = GetJobRunRequest(
             jobName: jobName, 
@@ -5332,7 +5332,7 @@ public struct Glue: AWSService {
     /// Retrieves metadata for all runs of a given job definition.  GetJobRuns returns the job runs in chronological order, with the newest jobs returned first.
     @Sendable
     @inlinable
-    public func getJobRuns(_ input: GetJobRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobRunsResponse {
+    public func getJobRuns(_ input: GetJobRunsRequest, logger: Logger = .current) async throws -> GetJobRunsResponse {
         try await self.client.execute(
             operation: "GetJobRuns", 
             path: "/", 
@@ -5354,7 +5354,7 @@ public struct Glue: AWSService {
         jobName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobRunsResponse {
         let input = GetJobRunsRequest(
             jobName: jobName, 
@@ -5367,7 +5367,7 @@ public struct Glue: AWSService {
     /// Retrieves all current job definitions.
     @Sendable
     @inlinable
-    public func getJobs(_ input: GetJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetJobsResponse {
+    public func getJobs(_ input: GetJobsRequest, logger: Logger = .current) async throws -> GetJobsResponse {
         try await self.client.execute(
             operation: "GetJobs", 
             path: "/", 
@@ -5387,7 +5387,7 @@ public struct Glue: AWSService {
     public func getJobs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetJobsResponse {
         let input = GetJobsRequest(
             maxResults: maxResults, 
@@ -5399,7 +5399,7 @@ public struct Glue: AWSService {
     /// Gets details for a specific task run on a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can check the stats of any task run by calling GetMLTaskRun with the TaskRunID and its parent transform's TransformID.
     @Sendable
     @inlinable
-    public func getMLTaskRun(_ input: GetMLTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLTaskRunResponse {
+    public func getMLTaskRun(_ input: GetMLTaskRunRequest, logger: Logger = .current) async throws -> GetMLTaskRunResponse {
         try await self.client.execute(
             operation: "GetMLTaskRun", 
             path: "/", 
@@ -5419,7 +5419,7 @@ public struct Glue: AWSService {
     public func getMLTaskRun(
         taskRunId: String,
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLTaskRunResponse {
         let input = GetMLTaskRunRequest(
             taskRunId: taskRunId, 
@@ -5431,7 +5431,7 @@ public struct Glue: AWSService {
     /// Gets a list of runs for a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can get a sortable, filterable list of machine learning task runs by calling GetMLTaskRuns with their parent transform's TransformID and other optional parameters as documented in this section. This operation returns a list of historic runs and must be paginated.
     @Sendable
     @inlinable
-    public func getMLTaskRuns(_ input: GetMLTaskRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLTaskRunsResponse {
+    public func getMLTaskRuns(_ input: GetMLTaskRunsRequest, logger: Logger = .current) async throws -> GetMLTaskRunsResponse {
         try await self.client.execute(
             operation: "GetMLTaskRuns", 
             path: "/", 
@@ -5457,7 +5457,7 @@ public struct Glue: AWSService {
         nextToken: String? = nil,
         sort: TaskRunSortCriteria? = nil,
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLTaskRunsResponse {
         let input = GetMLTaskRunsRequest(
             filter: filter, 
@@ -5472,7 +5472,7 @@ public struct Glue: AWSService {
     /// Gets an Glue machine learning transform artifact and all its corresponding metadata. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. You can retrieve their metadata by calling GetMLTransform.
     @Sendable
     @inlinable
-    public func getMLTransform(_ input: GetMLTransformRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLTransformResponse {
+    public func getMLTransform(_ input: GetMLTransformRequest, logger: Logger = .current) async throws -> GetMLTransformResponse {
         try await self.client.execute(
             operation: "GetMLTransform", 
             path: "/", 
@@ -5490,7 +5490,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getMLTransform(
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLTransformResponse {
         let input = GetMLTransformRequest(
             transformId: transformId
@@ -5501,7 +5501,7 @@ public struct Glue: AWSService {
     /// Gets a sortable, filterable list of existing Glue machine learning transforms. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue, and you can retrieve their metadata by calling GetMLTransforms.
     @Sendable
     @inlinable
-    public func getMLTransforms(_ input: GetMLTransformsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMLTransformsResponse {
+    public func getMLTransforms(_ input: GetMLTransformsRequest, logger: Logger = .current) async throws -> GetMLTransformsResponse {
         try await self.client.execute(
             operation: "GetMLTransforms", 
             path: "/", 
@@ -5525,7 +5525,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sort: TransformSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMLTransformsResponse {
         let input = GetMLTransformsRequest(
             filter: filter, 
@@ -5539,7 +5539,7 @@ public struct Glue: AWSService {
     /// Creates mappings.
     @Sendable
     @inlinable
-    public func getMapping(_ input: GetMappingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMappingResponse {
+    public func getMapping(_ input: GetMappingRequest, logger: Logger = .current) async throws -> GetMappingResponse {
         try await self.client.execute(
             operation: "GetMapping", 
             path: "/", 
@@ -5561,7 +5561,7 @@ public struct Glue: AWSService {
         location: Location? = nil,
         sinks: [CatalogEntry]? = nil,
         source: CatalogEntry,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMappingResponse {
         let input = GetMappingRequest(
             location: location, 
@@ -5574,7 +5574,7 @@ public struct Glue: AWSService {
     /// Get the associated metadata/information for a task run, given a task run ID.
     @Sendable
     @inlinable
-    public func getMaterializedViewRefreshTaskRun(_ input: GetMaterializedViewRefreshTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMaterializedViewRefreshTaskRunResponse {
+    public func getMaterializedViewRefreshTaskRun(_ input: GetMaterializedViewRefreshTaskRunRequest, logger: Logger = .current) async throws -> GetMaterializedViewRefreshTaskRunResponse {
         try await self.client.execute(
             operation: "GetMaterializedViewRefreshTaskRun", 
             path: "/", 
@@ -5594,7 +5594,7 @@ public struct Glue: AWSService {
     public func getMaterializedViewRefreshTaskRun(
         catalogId: String,
         materializedViewRefreshTaskRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMaterializedViewRefreshTaskRunResponse {
         let input = GetMaterializedViewRefreshTaskRunRequest(
             catalogId: catalogId, 
@@ -5606,7 +5606,7 @@ public struct Glue: AWSService {
     /// Retrieves information about a specified partition.
     @Sendable
     @inlinable
-    public func getPartition(_ input: GetPartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPartitionResponse {
+    public func getPartition(_ input: GetPartitionRequest, logger: Logger = .current) async throws -> GetPartitionResponse {
         try await self.client.execute(
             operation: "GetPartition", 
             path: "/", 
@@ -5632,7 +5632,7 @@ public struct Glue: AWSService {
         databaseName: String,
         partitionValues: [String],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPartitionResponse {
         let input = GetPartitionRequest(
             auditContext: auditContext, 
@@ -5647,7 +5647,7 @@ public struct Glue: AWSService {
     /// Retrieves the partition indexes associated with a table.
     @Sendable
     @inlinable
-    public func getPartitionIndexes(_ input: GetPartitionIndexesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPartitionIndexesResponse {
+    public func getPartitionIndexes(_ input: GetPartitionIndexesRequest, logger: Logger = .current) async throws -> GetPartitionIndexesResponse {
         try await self.client.execute(
             operation: "GetPartitionIndexes", 
             path: "/", 
@@ -5671,7 +5671,7 @@ public struct Glue: AWSService {
         databaseName: String,
         nextToken: String? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPartitionIndexesResponse {
         let input = GetPartitionIndexesRequest(
             catalogId: catalogId, 
@@ -5685,7 +5685,7 @@ public struct Glue: AWSService {
     /// Retrieves information about the partitions in a table.
     @Sendable
     @inlinable
-    public func getPartitions(_ input: GetPartitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPartitionsResponse {
+    public func getPartitions(_ input: GetPartitionsRequest, logger: Logger = .current) async throws -> GetPartitionsResponse {
         try await self.client.execute(
             operation: "GetPartitions", 
             path: "/", 
@@ -5723,7 +5723,7 @@ public struct Glue: AWSService {
         segment: Segment? = nil,
         tableName: String,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPartitionsResponse {
         let input = GetPartitionsRequest(
             auditContext: auditContext, 
@@ -5744,7 +5744,7 @@ public struct Glue: AWSService {
     /// Gets code to perform a specified mapping.
     @Sendable
     @inlinable
-    public func getPlan(_ input: GetPlanRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPlanResponse {
+    public func getPlan(_ input: GetPlanRequest, logger: Logger = .current) async throws -> GetPlanResponse {
         try await self.client.execute(
             operation: "GetPlan", 
             path: "/", 
@@ -5772,7 +5772,7 @@ public struct Glue: AWSService {
         mapping: [MappingEntry],
         sinks: [CatalogEntry]? = nil,
         source: CatalogEntry,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPlanResponse {
         let input = GetPlanRequest(
             additionalPlanOptionsMap: additionalPlanOptionsMap, 
@@ -5788,7 +5788,7 @@ public struct Glue: AWSService {
     /// Describes the specified registry in detail.
     @Sendable
     @inlinable
-    public func getRegistry(_ input: GetRegistryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegistryResponse {
+    public func getRegistry(_ input: GetRegistryInput, logger: Logger = .current) async throws -> GetRegistryResponse {
         try await self.client.execute(
             operation: "GetRegistry", 
             path: "/", 
@@ -5806,7 +5806,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getRegistry(
         registryId: RegistryId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegistryResponse {
         let input = GetRegistryInput(
             registryId: registryId
@@ -5817,7 +5817,7 @@ public struct Glue: AWSService {
     /// Retrieves the resource policies set on individual resources by Resource Access Manager during cross-account permission grants. Also retrieves the Data Catalog resource policy. If you enabled metadata encryption in Data Catalog settings, and you do not have permission on the KMS key, the operation can't return the Data Catalog resource policy.
     @Sendable
     @inlinable
-    public func getResourcePolicies(_ input: GetResourcePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePoliciesResponse {
+    public func getResourcePolicies(_ input: GetResourcePoliciesRequest, logger: Logger = .current) async throws -> GetResourcePoliciesResponse {
         try await self.client.execute(
             operation: "GetResourcePolicies", 
             path: "/", 
@@ -5837,7 +5837,7 @@ public struct Glue: AWSService {
     public func getResourcePolicies(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePoliciesResponse {
         let input = GetResourcePoliciesRequest(
             maxResults: maxResults, 
@@ -5849,7 +5849,7 @@ public struct Glue: AWSService {
     /// Retrieves a specified resource policy.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -5867,7 +5867,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -5878,7 +5878,7 @@ public struct Glue: AWSService {
     /// Describes the specified schema in detail.
     @Sendable
     @inlinable
-    public func getSchema(_ input: GetSchemaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaResponse {
+    public func getSchema(_ input: GetSchemaInput, logger: Logger = .current) async throws -> GetSchemaResponse {
         try await self.client.execute(
             operation: "GetSchema", 
             path: "/", 
@@ -5896,7 +5896,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getSchema(
         schemaId: SchemaId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaResponse {
         let input = GetSchemaInput(
             schemaId: schemaId
@@ -5907,7 +5907,7 @@ public struct Glue: AWSService {
     /// Retrieves a schema by the SchemaDefinition. The schema definition is sent to the Schema Registry, canonicalized, and hashed. If the hash is matched within the scope of the SchemaName or ARN (or the default registry, if none is supplied), that schema’s metadata is returned. Otherwise, a 404 or NotFound error is returned. Schema versions in Deleted statuses will not be included in the results.
     @Sendable
     @inlinable
-    public func getSchemaByDefinition(_ input: GetSchemaByDefinitionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaByDefinitionResponse {
+    public func getSchemaByDefinition(_ input: GetSchemaByDefinitionInput, logger: Logger = .current) async throws -> GetSchemaByDefinitionResponse {
         try await self.client.execute(
             operation: "GetSchemaByDefinition", 
             path: "/", 
@@ -5927,7 +5927,7 @@ public struct Glue: AWSService {
     public func getSchemaByDefinition(
         schemaDefinition: String,
         schemaId: SchemaId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaByDefinitionResponse {
         let input = GetSchemaByDefinitionInput(
             schemaDefinition: schemaDefinition, 
@@ -5939,7 +5939,7 @@ public struct Glue: AWSService {
     /// Get the specified schema by its unique ID assigned when a version of the schema is created or registered. Schema versions in Deleted status will not be included in the results.
     @Sendable
     @inlinable
-    public func getSchemaVersion(_ input: GetSchemaVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaVersionResponse {
+    public func getSchemaVersion(_ input: GetSchemaVersionInput, logger: Logger = .current) async throws -> GetSchemaVersionResponse {
         try await self.client.execute(
             operation: "GetSchemaVersion", 
             path: "/", 
@@ -5961,7 +5961,7 @@ public struct Glue: AWSService {
         schemaId: SchemaId? = nil,
         schemaVersionId: String? = nil,
         schemaVersionNumber: SchemaVersionNumber? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaVersionResponse {
         let input = GetSchemaVersionInput(
             schemaId: schemaId, 
@@ -5974,7 +5974,7 @@ public struct Glue: AWSService {
     /// Fetches the schema version difference in the specified difference type between two stored schema versions in the Schema Registry. This API allows you to compare two schema versions between two schema definitions under the same schema.
     @Sendable
     @inlinable
-    public func getSchemaVersionsDiff(_ input: GetSchemaVersionsDiffInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSchemaVersionsDiffResponse {
+    public func getSchemaVersionsDiff(_ input: GetSchemaVersionsDiffInput, logger: Logger = .current) async throws -> GetSchemaVersionsDiffResponse {
         try await self.client.execute(
             operation: "GetSchemaVersionsDiff", 
             path: "/", 
@@ -5998,7 +5998,7 @@ public struct Glue: AWSService {
         schemaDiffType: SchemaDiffType,
         schemaId: SchemaId,
         secondSchemaVersionNumber: SchemaVersionNumber,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSchemaVersionsDiffResponse {
         let input = GetSchemaVersionsDiffInput(
             firstSchemaVersionNumber: firstSchemaVersionNumber, 
@@ -6012,7 +6012,7 @@ public struct Glue: AWSService {
     /// Retrieves a specified security configuration.
     @Sendable
     @inlinable
-    public func getSecurityConfiguration(_ input: GetSecurityConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSecurityConfigurationResponse {
+    public func getSecurityConfiguration(_ input: GetSecurityConfigurationRequest, logger: Logger = .current) async throws -> GetSecurityConfigurationResponse {
         try await self.client.execute(
             operation: "GetSecurityConfiguration", 
             path: "/", 
@@ -6030,7 +6030,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getSecurityConfiguration(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSecurityConfigurationResponse {
         let input = GetSecurityConfigurationRequest(
             name: name
@@ -6041,7 +6041,7 @@ public struct Glue: AWSService {
     /// Retrieves a list of all security configurations.
     @Sendable
     @inlinable
-    public func getSecurityConfigurations(_ input: GetSecurityConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSecurityConfigurationsResponse {
+    public func getSecurityConfigurations(_ input: GetSecurityConfigurationsRequest, logger: Logger = .current) async throws -> GetSecurityConfigurationsResponse {
         try await self.client.execute(
             operation: "GetSecurityConfigurations", 
             path: "/", 
@@ -6061,7 +6061,7 @@ public struct Glue: AWSService {
     public func getSecurityConfigurations(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSecurityConfigurationsResponse {
         let input = GetSecurityConfigurationsRequest(
             maxResults: maxResults, 
@@ -6073,7 +6073,7 @@ public struct Glue: AWSService {
     /// Retrieves the session.
     @Sendable
     @inlinable
-    public func getSession(_ input: GetSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionResponse {
+    public func getSession(_ input: GetSessionRequest, logger: Logger = .current) async throws -> GetSessionResponse {
         try await self.client.execute(
             operation: "GetSession", 
             path: "/", 
@@ -6093,7 +6093,7 @@ public struct Glue: AWSService {
     public func getSession(
         id: String,
         requestOrigin: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionResponse {
         let input = GetSessionRequest(
             id: id, 
@@ -6105,7 +6105,7 @@ public struct Glue: AWSService {
     /// Returns the Spark Connect endpoint URL and authentication token for an interactive session.
     @Sendable
     @inlinable
-    public func getSessionEndpoint(_ input: GetSessionEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionEndpointResponse {
+    public func getSessionEndpoint(_ input: GetSessionEndpointRequest, logger: Logger = .current) async throws -> GetSessionEndpointResponse {
         try await self.client.execute(
             operation: "GetSessionEndpoint", 
             path: "/", 
@@ -6123,7 +6123,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getSessionEndpoint(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSessionEndpointResponse {
         let input = GetSessionEndpointRequest(
             sessionId: sessionId
@@ -6134,7 +6134,7 @@ public struct Glue: AWSService {
     /// Retrieves the statement.
     @Sendable
     @inlinable
-    public func getStatement(_ input: GetStatementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStatementResponse {
+    public func getStatement(_ input: GetStatementRequest, logger: Logger = .current) async throws -> GetStatementResponse {
         try await self.client.execute(
             operation: "GetStatement", 
             path: "/", 
@@ -6156,7 +6156,7 @@ public struct Glue: AWSService {
         id: Int = 0,
         requestOrigin: String? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetStatementResponse {
         let input = GetStatementRequest(
             id: id, 
@@ -6169,7 +6169,7 @@ public struct Glue: AWSService {
     /// Retrieves the Table definition in a Data Catalog for a specified table.
     @Sendable
     @inlinable
-    public func getTable(_ input: GetTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableResponse {
+    public func getTable(_ input: GetTableRequest, logger: Logger = .current) async throws -> GetTableResponse {
         try await self.client.execute(
             operation: "GetTable", 
             path: "/", 
@@ -6201,7 +6201,7 @@ public struct Glue: AWSService {
         name: String,
         queryAsOfTime: Date? = nil,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableResponse {
         let input = GetTableRequest(
             attributesToGet: attributesToGet, 
@@ -6219,7 +6219,7 @@ public struct Glue: AWSService {
     /// Returns the configuration of all optimizers associated with a specified table.
     @Sendable
     @inlinable
-    public func getTableOptimizer(_ input: GetTableOptimizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableOptimizerResponse {
+    public func getTableOptimizer(_ input: GetTableOptimizerRequest, logger: Logger = .current) async throws -> GetTableOptimizerResponse {
         try await self.client.execute(
             operation: "GetTableOptimizer", 
             path: "/", 
@@ -6243,7 +6243,7 @@ public struct Glue: AWSService {
         databaseName: String,
         tableName: String,
         type: TableOptimizerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableOptimizerResponse {
         let input = GetTableOptimizerRequest(
             catalogId: catalogId, 
@@ -6257,7 +6257,7 @@ public struct Glue: AWSService {
     /// Retrieves a specified version of a table.
     @Sendable
     @inlinable
-    public func getTableVersion(_ input: GetTableVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableVersionResponse {
+    public func getTableVersion(_ input: GetTableVersionRequest, logger: Logger = .current) async throws -> GetTableVersionResponse {
         try await self.client.execute(
             operation: "GetTableVersion", 
             path: "/", 
@@ -6283,7 +6283,7 @@ public struct Glue: AWSService {
         databaseName: String,
         tableName: String,
         versionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableVersionResponse {
         let input = GetTableVersionRequest(
             auditContext: auditContext, 
@@ -6298,7 +6298,7 @@ public struct Glue: AWSService {
     /// Retrieves a list of strings that identify available versions of a specified table.
     @Sendable
     @inlinable
-    public func getTableVersions(_ input: GetTableVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableVersionsResponse {
+    public func getTableVersions(_ input: GetTableVersionsRequest, logger: Logger = .current) async throws -> GetTableVersionsResponse {
         try await self.client.execute(
             operation: "GetTableVersions", 
             path: "/", 
@@ -6326,7 +6326,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTableVersionsResponse {
         let input = GetTableVersionsRequest(
             auditContext: auditContext, 
@@ -6342,7 +6342,7 @@ public struct Glue: AWSService {
     /// Retrieves the definitions of some or all of the tables in a given Database.
     @Sendable
     @inlinable
-    public func getTables(_ input: GetTablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTablesResponse {
+    public func getTables(_ input: GetTablesRequest, logger: Logger = .current) async throws -> GetTablesResponse {
         try await self.client.execute(
             operation: "GetTables", 
             path: "/", 
@@ -6380,7 +6380,7 @@ public struct Glue: AWSService {
         queryAsOfTime: Date? = nil,
         resourceShareType: TableResourceShareType? = nil,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTablesResponse {
         let input = GetTablesRequest(
             attributesToGet: attributesToGet, 
@@ -6401,7 +6401,7 @@ public struct Glue: AWSService {
     /// Retrieves a list of tags associated with a resource.
     @Sendable
     @inlinable
-    public func getTags(_ input: GetTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTagsResponse {
+    public func getTags(_ input: GetTagsRequest, logger: Logger = .current) async throws -> GetTagsResponse {
         try await self.client.execute(
             operation: "GetTags", 
             path: "/", 
@@ -6419,7 +6419,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getTags(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTagsResponse {
         let input = GetTagsRequest(
             resourceArn: resourceArn
@@ -6430,7 +6430,7 @@ public struct Glue: AWSService {
     /// Retrieves the definition of a trigger.
     @Sendable
     @inlinable
-    public func getTrigger(_ input: GetTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTriggerResponse {
+    public func getTrigger(_ input: GetTriggerRequest, logger: Logger = .current) async throws -> GetTriggerResponse {
         try await self.client.execute(
             operation: "GetTrigger", 
             path: "/", 
@@ -6448,7 +6448,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getTrigger(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTriggerResponse {
         let input = GetTriggerRequest(
             name: name
@@ -6459,7 +6459,7 @@ public struct Glue: AWSService {
     /// Gets all the triggers associated with a job.
     @Sendable
     @inlinable
-    public func getTriggers(_ input: GetTriggersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTriggersResponse {
+    public func getTriggers(_ input: GetTriggersRequest, logger: Logger = .current) async throws -> GetTriggersResponse {
         try await self.client.execute(
             operation: "GetTriggers", 
             path: "/", 
@@ -6481,7 +6481,7 @@ public struct Glue: AWSService {
         dependentJobName: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTriggersResponse {
         let input = GetTriggersRequest(
             dependentJobName: dependentJobName, 
@@ -6494,7 +6494,7 @@ public struct Glue: AWSService {
     /// Retrieves partition metadata from the Data Catalog that contains unfiltered  metadata. For IAM authorization, the public IAM action associated with this API is glue:GetPartition.
     @Sendable
     @inlinable
-    public func getUnfilteredPartitionMetadata(_ input: GetUnfilteredPartitionMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUnfilteredPartitionMetadataResponse {
+    public func getUnfilteredPartitionMetadata(_ input: GetUnfilteredPartitionMetadataRequest, logger: Logger = .current) async throws -> GetUnfilteredPartitionMetadataResponse {
         try await self.client.execute(
             operation: "GetUnfilteredPartitionMetadata", 
             path: "/", 
@@ -6526,7 +6526,7 @@ public struct Glue: AWSService {
         region: String? = nil,
         supportedPermissionTypes: [PermissionType],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUnfilteredPartitionMetadataResponse {
         let input = GetUnfilteredPartitionMetadataRequest(
             auditContext: auditContext, 
@@ -6544,7 +6544,7 @@ public struct Glue: AWSService {
     /// Retrieves partition metadata from the Data Catalog that contains unfiltered  metadata. For IAM authorization, the public IAM action associated with this API is glue:GetPartitions.
     @Sendable
     @inlinable
-    public func getUnfilteredPartitionsMetadata(_ input: GetUnfilteredPartitionsMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUnfilteredPartitionsMetadataResponse {
+    public func getUnfilteredPartitionsMetadata(_ input: GetUnfilteredPartitionsMetadataRequest, logger: Logger = .current) async throws -> GetUnfilteredPartitionsMetadataResponse {
         try await self.client.execute(
             operation: "GetUnfilteredPartitionsMetadata", 
             path: "/", 
@@ -6582,7 +6582,7 @@ public struct Glue: AWSService {
         segment: Segment? = nil,
         supportedPermissionTypes: [PermissionType],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUnfilteredPartitionsMetadataResponse {
         let input = GetUnfilteredPartitionsMetadataRequest(
             auditContext: auditContext, 
@@ -6603,7 +6603,7 @@ public struct Glue: AWSService {
     /// Allows a third-party analytical engine to retrieve unfiltered table metadata from the Data Catalog. For IAM authorization, the public IAM action associated with this API is glue:GetTable.
     @Sendable
     @inlinable
-    public func getUnfilteredTableMetadata(_ input: GetUnfilteredTableMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUnfilteredTableMetadataResponse {
+    public func getUnfilteredTableMetadata(_ input: GetUnfilteredTableMetadataRequest, logger: Logger = .current) async throws -> GetUnfilteredTableMetadataResponse {
         try await self.client.execute(
             operation: "GetUnfilteredTableMetadata", 
             path: "/", 
@@ -6641,7 +6641,7 @@ public struct Glue: AWSService {
         rootResourceArn: String? = nil,
         supportedDialect: SupportedDialect? = nil,
         supportedPermissionTypes: [PermissionType],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUnfilteredTableMetadataResponse {
         let input = GetUnfilteredTableMetadataRequest(
             auditContext: auditContext, 
@@ -6662,7 +6662,7 @@ public struct Glue: AWSService {
     /// Retrieves information about the specified Glue usage profile.
     @Sendable
     @inlinable
-    public func getUsageProfile(_ input: GetUsageProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUsageProfileResponse {
+    public func getUsageProfile(_ input: GetUsageProfileRequest, logger: Logger = .current) async throws -> GetUsageProfileResponse {
         try await self.client.execute(
             operation: "GetUsageProfile", 
             path: "/", 
@@ -6680,7 +6680,7 @@ public struct Glue: AWSService {
     @inlinable
     public func getUsageProfile(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUsageProfileResponse {
         let input = GetUsageProfileRequest(
             name: name
@@ -6691,7 +6691,7 @@ public struct Glue: AWSService {
     /// Retrieves a specified function definition from the Data Catalog.
     @Sendable
     @inlinable
-    public func getUserDefinedFunction(_ input: GetUserDefinedFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserDefinedFunctionResponse {
+    public func getUserDefinedFunction(_ input: GetUserDefinedFunctionRequest, logger: Logger = .current) async throws -> GetUserDefinedFunctionResponse {
         try await self.client.execute(
             operation: "GetUserDefinedFunction", 
             path: "/", 
@@ -6713,7 +6713,7 @@ public struct Glue: AWSService {
         catalogId: String? = nil,
         databaseName: String,
         functionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserDefinedFunctionResponse {
         let input = GetUserDefinedFunctionRequest(
             catalogId: catalogId, 
@@ -6726,7 +6726,7 @@ public struct Glue: AWSService {
     /// Retrieves multiple function definitions from the Data Catalog.
     @Sendable
     @inlinable
-    public func getUserDefinedFunctions(_ input: GetUserDefinedFunctionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUserDefinedFunctionsResponse {
+    public func getUserDefinedFunctions(_ input: GetUserDefinedFunctionsRequest, logger: Logger = .current) async throws -> GetUserDefinedFunctionsResponse {
         try await self.client.execute(
             operation: "GetUserDefinedFunctions", 
             path: "/", 
@@ -6754,7 +6754,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pattern: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetUserDefinedFunctionsResponse {
         let input = GetUserDefinedFunctionsRequest(
             catalogId: catalogId, 
@@ -6770,7 +6770,7 @@ public struct Glue: AWSService {
     /// Retrieves resource metadata for a workflow.
     @Sendable
     @inlinable
-    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowResponse {
+    public func getWorkflow(_ input: GetWorkflowRequest, logger: Logger = .current) async throws -> GetWorkflowResponse {
         try await self.client.execute(
             operation: "GetWorkflow", 
             path: "/", 
@@ -6790,7 +6790,7 @@ public struct Glue: AWSService {
     public func getWorkflow(
         includeGraph: Bool? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowResponse {
         let input = GetWorkflowRequest(
             includeGraph: includeGraph, 
@@ -6802,7 +6802,7 @@ public struct Glue: AWSService {
     /// Retrieves the metadata for a given workflow run. Job run history is accessible for 90 days for your workflow and job run.
     @Sendable
     @inlinable
-    public func getWorkflowRun(_ input: GetWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowRunResponse {
+    public func getWorkflowRun(_ input: GetWorkflowRunRequest, logger: Logger = .current) async throws -> GetWorkflowRunResponse {
         try await self.client.execute(
             operation: "GetWorkflowRun", 
             path: "/", 
@@ -6824,7 +6824,7 @@ public struct Glue: AWSService {
         includeGraph: Bool? = nil,
         name: String,
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowRunResponse {
         let input = GetWorkflowRunRequest(
             includeGraph: includeGraph, 
@@ -6837,7 +6837,7 @@ public struct Glue: AWSService {
     /// Retrieves the workflow run properties which were set during the run.
     @Sendable
     @inlinable
-    public func getWorkflowRunProperties(_ input: GetWorkflowRunPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowRunPropertiesResponse {
+    public func getWorkflowRunProperties(_ input: GetWorkflowRunPropertiesRequest, logger: Logger = .current) async throws -> GetWorkflowRunPropertiesResponse {
         try await self.client.execute(
             operation: "GetWorkflowRunProperties", 
             path: "/", 
@@ -6857,7 +6857,7 @@ public struct Glue: AWSService {
     public func getWorkflowRunProperties(
         name: String,
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowRunPropertiesResponse {
         let input = GetWorkflowRunPropertiesRequest(
             name: name, 
@@ -6869,7 +6869,7 @@ public struct Glue: AWSService {
     /// Retrieves metadata for all runs of a given workflow.
     @Sendable
     @inlinable
-    public func getWorkflowRuns(_ input: GetWorkflowRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowRunsResponse {
+    public func getWorkflowRuns(_ input: GetWorkflowRunsRequest, logger: Logger = .current) async throws -> GetWorkflowRunsResponse {
         try await self.client.execute(
             operation: "GetWorkflowRuns", 
             path: "/", 
@@ -6893,7 +6893,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         name: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowRunsResponse {
         let input = GetWorkflowRunsRequest(
             includeGraph: includeGraph, 
@@ -6907,7 +6907,7 @@ public struct Glue: AWSService {
     /// Imports an existing Amazon Athena Data Catalog to Glue.
     @Sendable
     @inlinable
-    public func importCatalogToGlue(_ input: ImportCatalogToGlueRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportCatalogToGlueResponse {
+    public func importCatalogToGlue(_ input: ImportCatalogToGlueRequest, logger: Logger = .current) async throws -> ImportCatalogToGlueResponse {
         try await self.client.execute(
             operation: "ImportCatalogToGlue", 
             path: "/", 
@@ -6925,7 +6925,7 @@ public struct Glue: AWSService {
     @inlinable
     public func importCatalogToGlue(
         catalogId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportCatalogToGlueResponse {
         let input = ImportCatalogToGlueRequest(
             catalogId: catalogId
@@ -6936,7 +6936,7 @@ public struct Glue: AWSService {
     /// Lists the asset types defined in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func listAssetTypes(_ input: ListAssetTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssetTypesResponse {
+    public func listAssetTypes(_ input: ListAssetTypesRequest, logger: Logger = .current) async throws -> ListAssetTypesResponse {
         try await self.client.execute(
             operation: "ListAssetTypes", 
             path: "/asset-types", 
@@ -6956,7 +6956,7 @@ public struct Glue: AWSService {
     public func listAssetTypes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssetTypesResponse {
         let input = ListAssetTypesRequest(
             maxResults: maxResults, 
@@ -6968,7 +6968,7 @@ public struct Glue: AWSService {
     /// Lists all the blueprint names in an account.
     @Sendable
     @inlinable
-    public func listBlueprints(_ input: ListBlueprintsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBlueprintsResponse {
+    public func listBlueprints(_ input: ListBlueprintsRequest, logger: Logger = .current) async throws -> ListBlueprintsResponse {
         try await self.client.execute(
             operation: "ListBlueprints", 
             path: "/", 
@@ -6990,7 +6990,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBlueprintsResponse {
         let input = ListBlueprintsRequest(
             maxResults: maxResults, 
@@ -7003,7 +7003,7 @@ public struct Glue: AWSService {
     /// List all task runs for a particular account.
     @Sendable
     @inlinable
-    public func listColumnStatisticsTaskRuns(_ input: ListColumnStatisticsTaskRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListColumnStatisticsTaskRunsResponse {
+    public func listColumnStatisticsTaskRuns(_ input: ListColumnStatisticsTaskRunsRequest, logger: Logger = .current) async throws -> ListColumnStatisticsTaskRunsResponse {
         try await self.client.execute(
             operation: "ListColumnStatisticsTaskRuns", 
             path: "/", 
@@ -7023,7 +7023,7 @@ public struct Glue: AWSService {
     public func listColumnStatisticsTaskRuns(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListColumnStatisticsTaskRunsResponse {
         let input = ListColumnStatisticsTaskRunsRequest(
             maxResults: maxResults, 
@@ -7035,7 +7035,7 @@ public struct Glue: AWSService {
     /// The ListConnectionTypes API provides a discovery mechanism to learn available connection types in Glue. The response contains a list of connection types with high-level details of what is supported for each connection type, including both built-in connection types and custom connection types registered via RegisterConnectionType. The connection types listed are the set of supported options for the ConnectionType value in the CreateConnection API. See also: DescribeConnectionType, RegisterConnectionType, DeleteConnectionType
     @Sendable
     @inlinable
-    public func listConnectionTypes(_ input: ListConnectionTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectionTypesResponse {
+    public func listConnectionTypes(_ input: ListConnectionTypesRequest, logger: Logger = .current) async throws -> ListConnectionTypesResponse {
         try await self.client.execute(
             operation: "ListConnectionTypes", 
             path: "/", 
@@ -7055,7 +7055,7 @@ public struct Glue: AWSService {
     public func listConnectionTypes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConnectionTypesResponse {
         let input = ListConnectionTypesRequest(
             maxResults: maxResults, 
@@ -7067,7 +7067,7 @@ public struct Glue: AWSService {
     /// Retrieves the names of all crawler resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This operation takes the optional Tags field, which you can use as a filter on the response so that tagged resources can be retrieved as a group. If you choose to use tags filtering, only resources with the tag are retrieved.
     @Sendable
     @inlinable
-    public func listCrawlers(_ input: ListCrawlersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCrawlersResponse {
+    public func listCrawlers(_ input: ListCrawlersRequest, logger: Logger = .current) async throws -> ListCrawlersResponse {
         try await self.client.execute(
             operation: "ListCrawlers", 
             path: "/", 
@@ -7089,7 +7089,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCrawlersResponse {
         let input = ListCrawlersRequest(
             maxResults: maxResults, 
@@ -7102,7 +7102,7 @@ public struct Glue: AWSService {
     /// Returns all the crawls of a specified crawler. Returns only the crawls that have occurred since the launch date of the crawler history feature, and only retains up to 12 months of crawls. Older crawls will not be returned. You may use this API to:   Retrive all the crawls of a specified crawler.   Retrieve all the crawls of a specified crawler within a limited count.   Retrieve all the crawls of a specified crawler in a specific time range.   Retrieve all the crawls of a specified crawler with a particular state, crawl ID, or DPU hour value.
     @Sendable
     @inlinable
-    public func listCrawls(_ input: ListCrawlsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCrawlsResponse {
+    public func listCrawls(_ input: ListCrawlsRequest, logger: Logger = .current) async throws -> ListCrawlsResponse {
         try await self.client.execute(
             operation: "ListCrawls", 
             path: "/", 
@@ -7126,7 +7126,7 @@ public struct Glue: AWSService {
         filters: [CrawlsFilter]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCrawlsResponse {
         let input = ListCrawlsRequest(
             crawlerName: crawlerName, 
@@ -7140,7 +7140,7 @@ public struct Glue: AWSService {
     /// Lists all the custom patterns that have been created.
     @Sendable
     @inlinable
-    public func listCustomEntityTypes(_ input: ListCustomEntityTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomEntityTypesResponse {
+    public func listCustomEntityTypes(_ input: ListCustomEntityTypesRequest, logger: Logger = .current) async throws -> ListCustomEntityTypesResponse {
         try await self.client.execute(
             operation: "ListCustomEntityTypes", 
             path: "/", 
@@ -7162,7 +7162,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomEntityTypesResponse {
         let input = ListCustomEntityTypesRequest(
             maxResults: maxResults, 
@@ -7175,7 +7175,7 @@ public struct Glue: AWSService {
     /// Returns all data quality execution results for your account.
     @Sendable
     @inlinable
-    public func listDataQualityResults(_ input: ListDataQualityResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataQualityResultsResponse {
+    public func listDataQualityResults(_ input: ListDataQualityResultsRequest, logger: Logger = .current) async throws -> ListDataQualityResultsResponse {
         try await self.client.execute(
             operation: "ListDataQualityResults", 
             path: "/", 
@@ -7197,7 +7197,7 @@ public struct Glue: AWSService {
         filter: DataQualityResultFilterCriteria? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataQualityResultsResponse {
         let input = ListDataQualityResultsRequest(
             filter: filter, 
@@ -7210,7 +7210,7 @@ public struct Glue: AWSService {
     /// Lists the recommendation runs meeting the filter criteria.
     @Sendable
     @inlinable
-    public func listDataQualityRuleRecommendationRuns(_ input: ListDataQualityRuleRecommendationRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataQualityRuleRecommendationRunsResponse {
+    public func listDataQualityRuleRecommendationRuns(_ input: ListDataQualityRuleRecommendationRunsRequest, logger: Logger = .current) async throws -> ListDataQualityRuleRecommendationRunsResponse {
         try await self.client.execute(
             operation: "ListDataQualityRuleRecommendationRuns", 
             path: "/", 
@@ -7234,7 +7234,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataQualityRuleRecommendationRunsResponse {
         let input = ListDataQualityRuleRecommendationRunsRequest(
             filter: filter, 
@@ -7248,7 +7248,7 @@ public struct Glue: AWSService {
     /// Lists all the runs meeting the filter criteria, where a ruleset is evaluated against a data source.
     @Sendable
     @inlinable
-    public func listDataQualityRulesetEvaluationRuns(_ input: ListDataQualityRulesetEvaluationRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataQualityRulesetEvaluationRunsResponse {
+    public func listDataQualityRulesetEvaluationRuns(_ input: ListDataQualityRulesetEvaluationRunsRequest, logger: Logger = .current) async throws -> ListDataQualityRulesetEvaluationRunsResponse {
         try await self.client.execute(
             operation: "ListDataQualityRulesetEvaluationRuns", 
             path: "/", 
@@ -7270,7 +7270,7 @@ public struct Glue: AWSService {
         filter: DataQualityRulesetEvaluationRunFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataQualityRulesetEvaluationRunsResponse {
         let input = ListDataQualityRulesetEvaluationRunsRequest(
             filter: filter, 
@@ -7283,7 +7283,7 @@ public struct Glue: AWSService {
     /// Returns a paginated list of rulesets for the specified list of Glue tables.
     @Sendable
     @inlinable
-    public func listDataQualityRulesets(_ input: ListDataQualityRulesetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataQualityRulesetsResponse {
+    public func listDataQualityRulesets(_ input: ListDataQualityRulesetsRequest, logger: Logger = .current) async throws -> ListDataQualityRulesetsResponse {
         try await self.client.execute(
             operation: "ListDataQualityRulesets", 
             path: "/", 
@@ -7307,7 +7307,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataQualityRulesetsResponse {
         let input = ListDataQualityRulesetsRequest(
             filter: filter, 
@@ -7321,7 +7321,7 @@ public struct Glue: AWSService {
     /// Retrieve annotations for a data quality statistic.
     @Sendable
     @inlinable
-    public func listDataQualityStatisticAnnotations(_ input: ListDataQualityStatisticAnnotationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataQualityStatisticAnnotationsResponse {
+    public func listDataQualityStatisticAnnotations(_ input: ListDataQualityStatisticAnnotationsRequest, logger: Logger = .current) async throws -> ListDataQualityStatisticAnnotationsResponse {
         try await self.client.execute(
             operation: "ListDataQualityStatisticAnnotations", 
             path: "/", 
@@ -7347,7 +7347,7 @@ public struct Glue: AWSService {
         profileId: String? = nil,
         statisticId: String? = nil,
         timestampFilter: TimestampFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataQualityStatisticAnnotationsResponse {
         let input = ListDataQualityStatisticAnnotationsRequest(
             maxResults: maxResults, 
@@ -7362,7 +7362,7 @@ public struct Glue: AWSService {
     /// Retrieves a list of data quality statistics.
     @Sendable
     @inlinable
-    public func listDataQualityStatistics(_ input: ListDataQualityStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataQualityStatisticsResponse {
+    public func listDataQualityStatistics(_ input: ListDataQualityStatisticsRequest, logger: Logger = .current) async throws -> ListDataQualityStatisticsResponse {
         try await self.client.execute(
             operation: "ListDataQualityStatistics", 
             path: "/", 
@@ -7388,7 +7388,7 @@ public struct Glue: AWSService {
         profileId: String? = nil,
         statisticId: String? = nil,
         timestampFilter: TimestampFilter? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDataQualityStatisticsResponse {
         let input = ListDataQualityStatisticsRequest(
             maxResults: maxResults, 
@@ -7403,7 +7403,7 @@ public struct Glue: AWSService {
     /// Retrieves the names of all DevEndpoint resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This operation takes the optional Tags field, which you can use as a filter on the response so that tagged resources can be retrieved as a group. If you choose to use tags filtering, only resources with the tag are retrieved.
     @Sendable
     @inlinable
-    public func listDevEndpoints(_ input: ListDevEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevEndpointsResponse {
+    public func listDevEndpoints(_ input: ListDevEndpointsRequest, logger: Logger = .current) async throws -> ListDevEndpointsResponse {
         try await self.client.execute(
             operation: "ListDevEndpoints", 
             path: "/", 
@@ -7425,7 +7425,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevEndpointsResponse {
         let input = ListDevEndpointsRequest(
             maxResults: maxResults, 
@@ -7438,7 +7438,7 @@ public struct Glue: AWSService {
     /// Returns the available entities supported by the connection type.
     @Sendable
     @inlinable
-    public func listEntities(_ input: ListEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEntitiesResponse {
+    public func listEntities(_ input: ListEntitiesRequest, logger: Logger = .current) async throws -> ListEntitiesResponse {
         try await self.client.execute(
             operation: "ListEntities", 
             path: "/", 
@@ -7464,7 +7464,7 @@ public struct Glue: AWSService {
         dataStoreApiVersion: String? = nil,
         nextToken: String? = nil,
         parentEntityName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEntitiesResponse {
         let input = ListEntitiesRequest(
             catalogId: catalogId, 
@@ -7479,7 +7479,7 @@ public struct Glue: AWSService {
     /// Lists the form types defined in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func listFormTypes(_ input: ListFormTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFormTypesResponse {
+    public func listFormTypes(_ input: ListFormTypesRequest, logger: Logger = .current) async throws -> ListFormTypesResponse {
         try await self.client.execute(
             operation: "ListFormTypes", 
             path: "/form-types", 
@@ -7499,7 +7499,7 @@ public struct Glue: AWSService {
     public func listFormTypes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListFormTypesResponse {
         let input = ListFormTypesRequest(
             maxResults: maxResults, 
@@ -7511,7 +7511,7 @@ public struct Glue: AWSService {
     /// Lists business glossaries in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func listGlossaries(_ input: ListGlossariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGlossariesResponse {
+    public func listGlossaries(_ input: ListGlossariesRequest, logger: Logger = .current) async throws -> ListGlossariesResponse {
         try await self.client.execute(
             operation: "ListGlossaries", 
             path: "/glossaries", 
@@ -7531,7 +7531,7 @@ public struct Glue: AWSService {
     public func listGlossaries(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGlossariesResponse {
         let input = ListGlossariesRequest(
             maxResults: maxResults, 
@@ -7543,7 +7543,7 @@ public struct Glue: AWSService {
     /// Lists glossary terms within a business glossary in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func listGlossaryTerms(_ input: ListGlossaryTermsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGlossaryTermsResponse {
+    public func listGlossaryTerms(_ input: ListGlossaryTermsRequest, logger: Logger = .current) async throws -> ListGlossaryTermsResponse {
         try await self.client.execute(
             operation: "ListGlossaryTerms", 
             path: "/glossary-terms", 
@@ -7565,7 +7565,7 @@ public struct Glue: AWSService {
         glossaryIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGlossaryTermsResponse {
         let input = ListGlossaryTermsRequest(
             glossaryIdentifier: glossaryIdentifier, 
@@ -7578,7 +7578,7 @@ public struct Glue: AWSService {
     /// List integration resource properties for a single customer. It supports the filters, maxRecords and markers.
     @Sendable
     @inlinable
-    public func listIntegrationResourceProperties(_ input: ListIntegrationResourcePropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntegrationResourcePropertiesResponse {
+    public func listIntegrationResourceProperties(_ input: ListIntegrationResourcePropertiesRequest, logger: Logger = .current) async throws -> ListIntegrationResourcePropertiesResponse {
         try await self.client.execute(
             operation: "ListIntegrationResourceProperties", 
             path: "/", 
@@ -7600,7 +7600,7 @@ public struct Glue: AWSService {
         filters: [IntegrationResourcePropertyFilter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntegrationResourcePropertiesResponse {
         let input = ListIntegrationResourcePropertiesRequest(
             filters: filters, 
@@ -7613,7 +7613,7 @@ public struct Glue: AWSService {
     /// Lists the integration table properties in your account. This operation supports filtering and pagination.
     @Sendable
     @inlinable
-    public func listIntegrationTableProperties(_ input: ListIntegrationTablePropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntegrationTablePropertiesResponse {
+    public func listIntegrationTableProperties(_ input: ListIntegrationTablePropertiesRequest, logger: Logger = .current) async throws -> ListIntegrationTablePropertiesResponse {
         try await self.client.execute(
             operation: "ListIntegrationTableProperties", 
             path: "/", 
@@ -7635,7 +7635,7 @@ public struct Glue: AWSService {
         filters: [IntegrationTablePropertiesFilter]? = nil,
         marker: String? = nil,
         maxRecords: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntegrationTablePropertiesResponse {
         let input = ListIntegrationTablePropertiesRequest(
             filters: filters, 
@@ -7648,7 +7648,7 @@ public struct Glue: AWSService {
     /// Lists the items in an iterable form on an asset in Glue Data Catalog. For example, lists the columns of a table asset.
     @Sendable
     @inlinable
-    public func listIterableForms(_ input: ListIterableFormsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIterableFormsResponse {
+    public func listIterableForms(_ input: ListIterableFormsRequest, logger: Logger = .current) async throws -> ListIterableFormsResponse {
         try await self.client.execute(
             operation: "ListIterableForms", 
             path: "/assets/{AssetIdentifier}/iterable-forms/{IterableFormName}", 
@@ -7672,7 +7672,7 @@ public struct Glue: AWSService {
         iterableFormName: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIterableFormsResponse {
         let input = ListIterableFormsRequest(
             assetIdentifier: assetIdentifier, 
@@ -7686,7 +7686,7 @@ public struct Glue: AWSService {
     /// Retrieves the names of all job resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This operation takes the optional Tags field, which you can use as a filter on the response so that tagged resources can be retrieved as a group. If you choose to use tags filtering, only resources with the tag are retrieved.
     @Sendable
     @inlinable
-    public func listJobs(_ input: ListJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListJobsResponse {
+    public func listJobs(_ input: ListJobsRequest, logger: Logger = .current) async throws -> ListJobsResponse {
         try await self.client.execute(
             operation: "ListJobs", 
             path: "/", 
@@ -7708,7 +7708,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListJobsResponse {
         let input = ListJobsRequest(
             maxResults: maxResults, 
@@ -7721,7 +7721,7 @@ public struct Glue: AWSService {
     ///  Retrieves a sortable, filterable list of existing Glue machine learning transforms in this Amazon Web Services account, or the resources with the specified tag. This operation takes the optional Tags field, which you can use as a filter of the responses so that tagged resources can be retrieved as a group. If you choose to use tag filtering, only resources with the tags are retrieved.
     @Sendable
     @inlinable
-    public func listMLTransforms(_ input: ListMLTransformsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMLTransformsResponse {
+    public func listMLTransforms(_ input: ListMLTransformsRequest, logger: Logger = .current) async throws -> ListMLTransformsResponse {
         try await self.client.execute(
             operation: "ListMLTransforms", 
             path: "/", 
@@ -7747,7 +7747,7 @@ public struct Glue: AWSService {
         nextToken: String? = nil,
         sort: TransformSortCriteria? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMLTransformsResponse {
         let input = ListMLTransformsRequest(
             filter: filter, 
@@ -7762,7 +7762,7 @@ public struct Glue: AWSService {
     /// List all task runs for a particular account.
     @Sendable
     @inlinable
-    public func listMaterializedViewRefreshTaskRuns(_ input: ListMaterializedViewRefreshTaskRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMaterializedViewRefreshTaskRunsResponse {
+    public func listMaterializedViewRefreshTaskRuns(_ input: ListMaterializedViewRefreshTaskRunsRequest, logger: Logger = .current) async throws -> ListMaterializedViewRefreshTaskRunsResponse {
         try await self.client.execute(
             operation: "ListMaterializedViewRefreshTaskRuns", 
             path: "/", 
@@ -7788,7 +7788,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tableName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMaterializedViewRefreshTaskRunsResponse {
         let input = ListMaterializedViewRefreshTaskRunsRequest(
             catalogId: catalogId, 
@@ -7803,7 +7803,7 @@ public struct Glue: AWSService {
     /// Returns a list of registries that you have created, with minimal registry information. Registries in the Deleting status will not be included in the results. Empty results will be returned if there are no registries available.
     @Sendable
     @inlinable
-    public func listRegistries(_ input: ListRegistriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegistriesResponse {
+    public func listRegistries(_ input: ListRegistriesInput, logger: Logger = .current) async throws -> ListRegistriesResponse {
         try await self.client.execute(
             operation: "ListRegistries", 
             path: "/", 
@@ -7823,7 +7823,7 @@ public struct Glue: AWSService {
     public func listRegistries(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegistriesResponse {
         let input = ListRegistriesInput(
             maxResults: maxResults, 
@@ -7835,7 +7835,7 @@ public struct Glue: AWSService {
     /// Returns a list of schema versions that you have created, with minimal information. Schema versions in Deleted status will not be included in the results. Empty results will be returned if there are no schema versions available.
     @Sendable
     @inlinable
-    public func listSchemaVersions(_ input: ListSchemaVersionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchemaVersionsResponse {
+    public func listSchemaVersions(_ input: ListSchemaVersionsInput, logger: Logger = .current) async throws -> ListSchemaVersionsResponse {
         try await self.client.execute(
             operation: "ListSchemaVersions", 
             path: "/", 
@@ -7857,7 +7857,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         schemaId: SchemaId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchemaVersionsResponse {
         let input = ListSchemaVersionsInput(
             maxResults: maxResults, 
@@ -7870,7 +7870,7 @@ public struct Glue: AWSService {
     /// Returns a list of schemas with minimal details. Schemas in Deleting status will not be included in the results. Empty results will be returned if there are no schemas available. When the RegistryId is not provided, all the schemas across registries will be part of the API response.
     @Sendable
     @inlinable
-    public func listSchemas(_ input: ListSchemasInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSchemasResponse {
+    public func listSchemas(_ input: ListSchemasInput, logger: Logger = .current) async throws -> ListSchemasResponse {
         try await self.client.execute(
             operation: "ListSchemas", 
             path: "/", 
@@ -7892,7 +7892,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         registryId: RegistryId? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSchemasResponse {
         let input = ListSchemasInput(
             maxResults: maxResults, 
@@ -7905,7 +7905,7 @@ public struct Glue: AWSService {
     /// Retrieve a list of sessions.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsResponse {
+    public func listSessions(_ input: ListSessionsRequest, logger: Logger = .current) async throws -> ListSessionsResponse {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/", 
@@ -7929,7 +7929,7 @@ public struct Glue: AWSService {
         nextToken: String? = nil,
         requestOrigin: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsResponse {
         let input = ListSessionsRequest(
             maxResults: maxResults, 
@@ -7943,7 +7943,7 @@ public struct Glue: AWSService {
     /// Lists statements for the session.
     @Sendable
     @inlinable
-    public func listStatements(_ input: ListStatementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStatementsResponse {
+    public func listStatements(_ input: ListStatementsRequest, logger: Logger = .current) async throws -> ListStatementsResponse {
         try await self.client.execute(
             operation: "ListStatements", 
             path: "/", 
@@ -7965,7 +7965,7 @@ public struct Glue: AWSService {
         nextToken: String? = nil,
         requestOrigin: String? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListStatementsResponse {
         let input = ListStatementsRequest(
             nextToken: nextToken, 
@@ -7978,7 +7978,7 @@ public struct Glue: AWSService {
     /// Lists the history of previous optimizer runs for a specific table.
     @Sendable
     @inlinable
-    public func listTableOptimizerRuns(_ input: ListTableOptimizerRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTableOptimizerRunsResponse {
+    public func listTableOptimizerRuns(_ input: ListTableOptimizerRunsRequest, logger: Logger = .current) async throws -> ListTableOptimizerRunsResponse {
         try await self.client.execute(
             operation: "ListTableOptimizerRuns", 
             path: "/", 
@@ -8006,7 +8006,7 @@ public struct Glue: AWSService {
         nextToken: String? = nil,
         tableName: String,
         type: TableOptimizerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTableOptimizerRunsResponse {
         let input = ListTableOptimizerRunsRequest(
             catalogId: catalogId, 
@@ -8022,7 +8022,7 @@ public struct Glue: AWSService {
     /// Retrieves the names of all trigger resources in this Amazon Web Services account, or the resources with the specified tag. This operation allows you to see which resources are available in your account, and their names. This operation takes the optional Tags field, which you can use as a filter on the response so that tagged resources can be retrieved as a group. If you choose to use tags filtering, only resources with the tag are retrieved.
     @Sendable
     @inlinable
-    public func listTriggers(_ input: ListTriggersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTriggersResponse {
+    public func listTriggers(_ input: ListTriggersRequest, logger: Logger = .current) async throws -> ListTriggersResponse {
         try await self.client.execute(
             operation: "ListTriggers", 
             path: "/", 
@@ -8046,7 +8046,7 @@ public struct Glue: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTriggersResponse {
         let input = ListTriggersRequest(
             dependentJobName: dependentJobName, 
@@ -8060,7 +8060,7 @@ public struct Glue: AWSService {
     /// List all the Glue usage profiles.
     @Sendable
     @inlinable
-    public func listUsageProfiles(_ input: ListUsageProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUsageProfilesResponse {
+    public func listUsageProfiles(_ input: ListUsageProfilesRequest, logger: Logger = .current) async throws -> ListUsageProfilesResponse {
         try await self.client.execute(
             operation: "ListUsageProfiles", 
             path: "/", 
@@ -8080,7 +8080,7 @@ public struct Glue: AWSService {
     public func listUsageProfiles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListUsageProfilesResponse {
         let input = ListUsageProfilesRequest(
             maxResults: maxResults, 
@@ -8092,7 +8092,7 @@ public struct Glue: AWSService {
     /// Lists names of workflows created in the account.
     @Sendable
     @inlinable
-    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowsResponse {
+    public func listWorkflows(_ input: ListWorkflowsRequest, logger: Logger = .current) async throws -> ListWorkflowsResponse {
         try await self.client.execute(
             operation: "ListWorkflows", 
             path: "/", 
@@ -8112,7 +8112,7 @@ public struct Glue: AWSService {
     public func listWorkflows(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowsResponse {
         let input = ListWorkflowsRequest(
             maxResults: maxResults, 
@@ -8124,7 +8124,7 @@ public struct Glue: AWSService {
     /// Modifies a Zero-ETL integration in the caller's account.
     @Sendable
     @inlinable
-    public func modifyIntegration(_ input: ModifyIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyIntegrationResponse {
+    public func modifyIntegration(_ input: ModifyIntegrationRequest, logger: Logger = .current) async throws -> ModifyIntegrationResponse {
         try await self.client.execute(
             operation: "ModifyIntegration", 
             path: "/", 
@@ -8150,7 +8150,7 @@ public struct Glue: AWSService {
         integrationConfig: IntegrationConfig? = nil,
         integrationIdentifier: String,
         integrationName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyIntegrationResponse {
         let input = ModifyIntegrationRequest(
             dataFilter: dataFilter, 
@@ -8165,7 +8165,7 @@ public struct Glue: AWSService {
     /// Creates or updates an asset in Glue Data Catalog. If the asset already exists, this operation updates it; otherwise, a new asset is created.
     @Sendable
     @inlinable
-    public func putAsset(_ input: PutAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAssetResponse {
+    public func putAsset(_ input: PutAssetRequest, logger: Logger = .current) async throws -> PutAssetResponse {
         try await self.client.execute(
             operation: "PutAsset", 
             path: "/assets", 
@@ -8193,7 +8193,7 @@ public struct Glue: AWSService {
         forms: [String: AssetFormEntry],
         identifier: String,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAssetResponse {
         let input = PutAssetRequest(
             assetTypeId: assetTypeId, 
@@ -8209,7 +8209,7 @@ public struct Glue: AWSService {
     /// Creates or updates an asset type in Glue Data Catalog. An asset type defines the structure of assets by specifying which forms they include. If an asset type with the given name already exists, it is updated.
     @Sendable
     @inlinable
-    public func putAssetType(_ input: PutAssetTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAssetTypeResponse {
+    public func putAssetType(_ input: PutAssetTypeRequest, logger: Logger = .current) async throws -> PutAssetTypeResponse {
         try await self.client.execute(
             operation: "PutAssetType", 
             path: "/asset-types", 
@@ -8231,7 +8231,7 @@ public struct Glue: AWSService {
         clientToken: String? = PutAssetTypeRequest.idempotencyToken(),
         forms: [String: AssetTypeFormReference],
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAssetTypeResponse {
         let input = PutAssetTypeRequest(
             clientToken: clientToken, 
@@ -8244,7 +8244,7 @@ public struct Glue: AWSService {
     /// Attaches a form to an asset or an iterable form item in Glue Data Catalog. If an attachment with the same name already exists, it is overwritten.
     @Sendable
     @inlinable
-    public func putAttachment(_ input: PutAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAttachmentResponse {
+    public func putAttachment(_ input: PutAttachmentRequest, logger: Logger = .current) async throws -> PutAttachmentResponse {
         try await self.client.execute(
             operation: "PutAttachment", 
             path: "/assets/{AssetIdentifier}/attachment", 
@@ -8274,7 +8274,7 @@ public struct Glue: AWSService {
         formTypeId: String,
         itemIdentifier: String? = nil,
         iterableFormName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAttachmentResponse {
         let input = PutAttachmentRequest(
             assetIdentifier: assetIdentifier, 
@@ -8291,7 +8291,7 @@ public struct Glue: AWSService {
     /// Sets the security configuration for a specified catalog. After the configuration has been set, the specified encryption is applied to every catalog write thereafter.
     @Sendable
     @inlinable
-    public func putDataCatalogEncryptionSettings(_ input: PutDataCatalogEncryptionSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDataCatalogEncryptionSettingsResponse {
+    public func putDataCatalogEncryptionSettings(_ input: PutDataCatalogEncryptionSettingsRequest, logger: Logger = .current) async throws -> PutDataCatalogEncryptionSettingsResponse {
         try await self.client.execute(
             operation: "PutDataCatalogEncryptionSettings", 
             path: "/", 
@@ -8311,7 +8311,7 @@ public struct Glue: AWSService {
     public func putDataCatalogEncryptionSettings(
         catalogId: String? = nil,
         dataCatalogEncryptionSettings: DataCatalogEncryptionSettings,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDataCatalogEncryptionSettingsResponse {
         let input = PutDataCatalogEncryptionSettingsRequest(
             catalogId: catalogId, 
@@ -8323,7 +8323,7 @@ public struct Glue: AWSService {
     /// Creates or updates the export configuration for the Glue Data Catalog. Use this operation to enable or disable the export of catalog metadata to S3 Tables.
     @Sendable
     @inlinable
-    public func putDataCatalogExportConfiguration(_ input: PutDataCatalogExportConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDataCatalogExportConfigurationOutput {
+    public func putDataCatalogExportConfiguration(_ input: PutDataCatalogExportConfigurationInput, logger: Logger = .current) async throws -> PutDataCatalogExportConfigurationOutput {
         try await self.client.execute(
             operation: "PutDataCatalogExportConfiguration", 
             path: "/put-data-catalog-export-configuration", 
@@ -8345,7 +8345,7 @@ public struct Glue: AWSService {
         clientToken: String? = PutDataCatalogExportConfigurationInput.idempotencyToken(),
         encryptionConfiguration: ExportEncryptionConfiguration? = nil,
         exportSetting: ExportSetting,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDataCatalogExportConfigurationOutput {
         let input = PutDataCatalogExportConfigurationInput(
             clientToken: clientToken, 
@@ -8358,7 +8358,7 @@ public struct Glue: AWSService {
     /// Annotate all datapoints for a Profile.
     @Sendable
     @inlinable
-    public func putDataQualityProfileAnnotation(_ input: PutDataQualityProfileAnnotationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDataQualityProfileAnnotationResponse {
+    public func putDataQualityProfileAnnotation(_ input: PutDataQualityProfileAnnotationRequest, logger: Logger = .current) async throws -> PutDataQualityProfileAnnotationResponse {
         try await self.client.execute(
             operation: "PutDataQualityProfileAnnotation", 
             path: "/", 
@@ -8378,7 +8378,7 @@ public struct Glue: AWSService {
     public func putDataQualityProfileAnnotation(
         inclusionAnnotation: InclusionAnnotationValue,
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDataQualityProfileAnnotationResponse {
         let input = PutDataQualityProfileAnnotationRequest(
             inclusionAnnotation: inclusionAnnotation, 
@@ -8390,7 +8390,7 @@ public struct Glue: AWSService {
     /// Creates or updates a form type in Glue Data Catalog. A form type defines the schema for structured metadata that can be attached to assets.
     @Sendable
     @inlinable
-    public func putFormType(_ input: PutFormTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutFormTypeResponse {
+    public func putFormType(_ input: PutFormTypeRequest, logger: Logger = .current) async throws -> PutFormTypeResponse {
         try await self.client.execute(
             operation: "PutFormType", 
             path: "/form-types", 
@@ -8412,7 +8412,7 @@ public struct Glue: AWSService {
         clientToken: String? = PutFormTypeRequest.idempotencyToken(),
         name: String,
         schema: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutFormTypeResponse {
         let input = PutFormTypeRequest(
             clientToken: clientToken, 
@@ -8425,7 +8425,7 @@ public struct Glue: AWSService {
     /// Sets the Data Catalog resource policy for access control.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -8451,7 +8451,7 @@ public struct Glue: AWSService {
         policyHashCondition: String? = nil,
         policyInJson: String,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             enableHybrid: enableHybrid, 
@@ -8466,7 +8466,7 @@ public struct Glue: AWSService {
     /// Puts the metadata key value pair for a specified schema version ID. A maximum of 10 key value pairs will be allowed per schema version. They can be added over one or more calls.
     @Sendable
     @inlinable
-    public func putSchemaVersionMetadata(_ input: PutSchemaVersionMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSchemaVersionMetadataResponse {
+    public func putSchemaVersionMetadata(_ input: PutSchemaVersionMetadataInput, logger: Logger = .current) async throws -> PutSchemaVersionMetadataResponse {
         try await self.client.execute(
             operation: "PutSchemaVersionMetadata", 
             path: "/", 
@@ -8490,7 +8490,7 @@ public struct Glue: AWSService {
         schemaId: SchemaId? = nil,
         schemaVersionId: String? = nil,
         schemaVersionNumber: SchemaVersionNumber? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSchemaVersionMetadataResponse {
         let input = PutSchemaVersionMetadataInput(
             metadataKeyValue: metadataKeyValue, 
@@ -8504,7 +8504,7 @@ public struct Glue: AWSService {
     /// Puts the specified workflow run properties for the given workflow run. If a property already exists for the specified run, then it overrides the value otherwise adds the property to existing properties.
     @Sendable
     @inlinable
-    public func putWorkflowRunProperties(_ input: PutWorkflowRunPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutWorkflowRunPropertiesResponse {
+    public func putWorkflowRunProperties(_ input: PutWorkflowRunPropertiesRequest, logger: Logger = .current) async throws -> PutWorkflowRunPropertiesResponse {
         try await self.client.execute(
             operation: "PutWorkflowRunProperties", 
             path: "/", 
@@ -8526,7 +8526,7 @@ public struct Glue: AWSService {
         name: String,
         runId: String,
         runProperties: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutWorkflowRunPropertiesResponse {
         let input = PutWorkflowRunPropertiesRequest(
             name: name, 
@@ -8539,7 +8539,7 @@ public struct Glue: AWSService {
     /// Queries for the schema version metadata information.
     @Sendable
     @inlinable
-    public func querySchemaVersionMetadata(_ input: QuerySchemaVersionMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> QuerySchemaVersionMetadataResponse {
+    public func querySchemaVersionMetadata(_ input: QuerySchemaVersionMetadataInput, logger: Logger = .current) async throws -> QuerySchemaVersionMetadataResponse {
         try await self.client.execute(
             operation: "QuerySchemaVersionMetadata", 
             path: "/", 
@@ -8567,7 +8567,7 @@ public struct Glue: AWSService {
         schemaId: SchemaId? = nil,
         schemaVersionId: String? = nil,
         schemaVersionNumber: SchemaVersionNumber? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> QuerySchemaVersionMetadataResponse {
         let input = QuerySchemaVersionMetadataInput(
             maxResults: maxResults, 
@@ -8583,7 +8583,7 @@ public struct Glue: AWSService {
     /// Registers a custom connection type in Glue based on the configuration provided. This operation enables customers to configure custom connectors for any data source with REST-based APIs, eliminating the need for building custom Lambda connectors. The registered connection type stores details about how requests and responses are interpreted by REST sources, including connection properties, authentication configuration, and REST configuration with entity definitions. Once registered, customers can create connections using this connection type and work with them the same way as natively supported Glue connectors. Supports multiple authentication types including Basic, OAuth2 (Client Credentials, JWT Bearer, Authorization Code), and Custom Auth configurations.
     @Sendable
     @inlinable
-    public func registerConnectionType(_ input: RegisterConnectionTypeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterConnectionTypeResponse {
+    public func registerConnectionType(_ input: RegisterConnectionTypeRequest, logger: Logger = .current) async throws -> RegisterConnectionTypeResponse {
         try await self.client.execute(
             operation: "RegisterConnectionType", 
             path: "/", 
@@ -8613,7 +8613,7 @@ public struct Glue: AWSService {
         integrationType: IntegrationType,
         restConfiguration: RestConfiguration,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterConnectionTypeResponse {
         let input = RegisterConnectionTypeRequest(
             connectionProperties: connectionProperties, 
@@ -8630,7 +8630,7 @@ public struct Glue: AWSService {
     /// Adds a new version to the existing schema. Returns an error if new version of schema does not meet the compatibility requirements of the schema set. This API will not create a new schema set and will return a 404 error if the schema set is not already present in the Schema Registry. If this is the first schema definition to be registered in the Schema Registry, this API will store the schema version and return immediately. Otherwise, this call has the potential to run longer than other operations due to compatibility modes. You can call the GetSchemaVersion API with the SchemaVersionId to check compatibility modes. If the same schema definition is already stored in Schema Registry as a version, the schema ID of the existing schema is returned to the caller.
     @Sendable
     @inlinable
-    public func registerSchemaVersion(_ input: RegisterSchemaVersionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterSchemaVersionResponse {
+    public func registerSchemaVersion(_ input: RegisterSchemaVersionInput, logger: Logger = .current) async throws -> RegisterSchemaVersionResponse {
         try await self.client.execute(
             operation: "RegisterSchemaVersion", 
             path: "/", 
@@ -8650,7 +8650,7 @@ public struct Glue: AWSService {
     public func registerSchemaVersion(
         schemaDefinition: String,
         schemaId: SchemaId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterSchemaVersionResponse {
         let input = RegisterSchemaVersionInput(
             schemaDefinition: schemaDefinition, 
@@ -8662,7 +8662,7 @@ public struct Glue: AWSService {
     /// Removes a key value pair from the schema version metadata for the specified schema version ID.
     @Sendable
     @inlinable
-    public func removeSchemaVersionMetadata(_ input: RemoveSchemaVersionMetadataInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveSchemaVersionMetadataResponse {
+    public func removeSchemaVersionMetadata(_ input: RemoveSchemaVersionMetadataInput, logger: Logger = .current) async throws -> RemoveSchemaVersionMetadataResponse {
         try await self.client.execute(
             operation: "RemoveSchemaVersionMetadata", 
             path: "/", 
@@ -8686,7 +8686,7 @@ public struct Glue: AWSService {
         schemaId: SchemaId? = nil,
         schemaVersionId: String? = nil,
         schemaVersionNumber: SchemaVersionNumber? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveSchemaVersionMetadataResponse {
         let input = RemoveSchemaVersionMetadataInput(
             metadataKeyValue: metadataKeyValue, 
@@ -8700,7 +8700,7 @@ public struct Glue: AWSService {
     /// Resets a bookmark entry. For more information about enabling and using job bookmarks, see:    Tracking processed data using job bookmarks     Job parameters used by Glue     Job structure
     @Sendable
     @inlinable
-    public func resetJobBookmark(_ input: ResetJobBookmarkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResetJobBookmarkResponse {
+    public func resetJobBookmark(_ input: ResetJobBookmarkRequest, logger: Logger = .current) async throws -> ResetJobBookmarkResponse {
         try await self.client.execute(
             operation: "ResetJobBookmark", 
             path: "/", 
@@ -8720,7 +8720,7 @@ public struct Glue: AWSService {
     public func resetJobBookmark(
         jobName: String,
         runId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResetJobBookmarkResponse {
         let input = ResetJobBookmarkRequest(
             jobName: jobName, 
@@ -8732,7 +8732,7 @@ public struct Glue: AWSService {
     /// Restarts selected nodes of a previous partially completed workflow run and resumes the workflow run. The selected nodes and all nodes that are downstream from the selected nodes are run.
     @Sendable
     @inlinable
-    public func resumeWorkflowRun(_ input: ResumeWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResumeWorkflowRunResponse {
+    public func resumeWorkflowRun(_ input: ResumeWorkflowRunRequest, logger: Logger = .current) async throws -> ResumeWorkflowRunResponse {
         try await self.client.execute(
             operation: "ResumeWorkflowRun", 
             path: "/", 
@@ -8754,7 +8754,7 @@ public struct Glue: AWSService {
         name: String,
         nodeIds: [String],
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ResumeWorkflowRunResponse {
         let input = ResumeWorkflowRunRequest(
             name: name, 
@@ -8767,7 +8767,7 @@ public struct Glue: AWSService {
     /// Executes the statement.
     @Sendable
     @inlinable
-    public func runStatement(_ input: RunStatementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RunStatementResponse {
+    public func runStatement(_ input: RunStatementRequest, logger: Logger = .current) async throws -> RunStatementResponse {
         try await self.client.execute(
             operation: "RunStatement", 
             path: "/", 
@@ -8789,7 +8789,7 @@ public struct Glue: AWSService {
         code: String,
         requestOrigin: String? = nil,
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RunStatementResponse {
         let input = RunStatementRequest(
             code: code, 
@@ -8802,7 +8802,7 @@ public struct Glue: AWSService {
     /// Searches for assets in Glue Data Catalog using full-text search, filters, sorting, and aggregations. Returns matching assets with relevance-ranked results.
     @Sendable
     @inlinable
-    public func searchAssets(_ input: SearchAssetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAssetsOutput {
+    public func searchAssets(_ input: SearchAssetsInput, logger: Logger = .current) async throws -> SearchAssetsOutput {
         try await self.client.execute(
             operation: "SearchAssets", 
             path: "/search-assets", 
@@ -8828,7 +8828,7 @@ public struct Glue: AWSService {
         nextToken: String? = nil,
         searchText: String? = nil,
         sort: SearchSort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchAssetsOutput {
         let input = SearchAssetsInput(
             filterClause: filterClause, 
@@ -8843,7 +8843,7 @@ public struct Glue: AWSService {
     /// Searches a set of tables based on properties in the table metadata as well as on the parent database. You can search against text or filter conditions.  You can only get tables that you have access to based on the security policies defined in Lake Formation. You need at least a read-only access to the table for it to be returned. If you do not have access to all the columns in the table, these columns will not be searched against when returning the list of tables back to you. If you have access to the columns but not the data in the columns, those columns and the associated metadata for those columns will be included in the search.
     @Sendable
     @inlinable
-    public func searchTables(_ input: SearchTablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchTablesResponse {
+    public func searchTables(_ input: SearchTablesRequest, logger: Logger = .current) async throws -> SearchTablesResponse {
         try await self.client.execute(
             operation: "SearchTables", 
             path: "/", 
@@ -8875,7 +8875,7 @@ public struct Glue: AWSService {
         resourceShareType: ResourceShareType? = nil,
         searchText: String? = nil,
         sortCriteria: [SortCriterion]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchTablesResponse {
         let input = SearchTablesRequest(
             catalogId: catalogId, 
@@ -8893,7 +8893,7 @@ public struct Glue: AWSService {
     /// Starts a new run of the specified blueprint.
     @Sendable
     @inlinable
-    public func startBlueprintRun(_ input: StartBlueprintRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartBlueprintRunResponse {
+    public func startBlueprintRun(_ input: StartBlueprintRunRequest, logger: Logger = .current) async throws -> StartBlueprintRunResponse {
         try await self.client.execute(
             operation: "StartBlueprintRun", 
             path: "/", 
@@ -8915,7 +8915,7 @@ public struct Glue: AWSService {
         blueprintName: String,
         parameters: String? = nil,
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartBlueprintRunResponse {
         let input = StartBlueprintRunRequest(
             blueprintName: blueprintName, 
@@ -8928,7 +8928,7 @@ public struct Glue: AWSService {
     /// Starts a column statistics task run, for a specified table and columns.
     @Sendable
     @inlinable
-    public func startColumnStatisticsTaskRun(_ input: StartColumnStatisticsTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartColumnStatisticsTaskRunResponse {
+    public func startColumnStatisticsTaskRun(_ input: StartColumnStatisticsTaskRunRequest, logger: Logger = .current) async throws -> StartColumnStatisticsTaskRunResponse {
         try await self.client.execute(
             operation: "StartColumnStatisticsTaskRun", 
             path: "/", 
@@ -8958,7 +8958,7 @@ public struct Glue: AWSService {
         sampleSize: Double? = nil,
         securityConfiguration: String? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartColumnStatisticsTaskRunResponse {
         let input = StartColumnStatisticsTaskRunRequest(
             catalogID: catalogID, 
@@ -8975,7 +8975,7 @@ public struct Glue: AWSService {
     /// Starts a column statistics task run schedule.
     @Sendable
     @inlinable
-    public func startColumnStatisticsTaskRunSchedule(_ input: StartColumnStatisticsTaskRunScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartColumnStatisticsTaskRunScheduleResponse {
+    public func startColumnStatisticsTaskRunSchedule(_ input: StartColumnStatisticsTaskRunScheduleRequest, logger: Logger = .current) async throws -> StartColumnStatisticsTaskRunScheduleResponse {
         try await self.client.execute(
             operation: "StartColumnStatisticsTaskRunSchedule", 
             path: "/", 
@@ -8995,7 +8995,7 @@ public struct Glue: AWSService {
     public func startColumnStatisticsTaskRunSchedule(
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartColumnStatisticsTaskRunScheduleResponse {
         let input = StartColumnStatisticsTaskRunScheduleRequest(
             databaseName: databaseName, 
@@ -9007,7 +9007,7 @@ public struct Glue: AWSService {
     /// Starts a crawl using the specified crawler, regardless of what is scheduled. If the crawler is already running, returns a CrawlerRunningException.
     @Sendable
     @inlinable
-    public func startCrawler(_ input: StartCrawlerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCrawlerResponse {
+    public func startCrawler(_ input: StartCrawlerRequest, logger: Logger = .current) async throws -> StartCrawlerResponse {
         try await self.client.execute(
             operation: "StartCrawler", 
             path: "/", 
@@ -9025,7 +9025,7 @@ public struct Glue: AWSService {
     @inlinable
     public func startCrawler(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCrawlerResponse {
         let input = StartCrawlerRequest(
             name: name
@@ -9036,7 +9036,7 @@ public struct Glue: AWSService {
     /// Changes the schedule state of the specified crawler to SCHEDULED, unless the crawler is already running or the schedule state is already SCHEDULED.
     @Sendable
     @inlinable
-    public func startCrawlerSchedule(_ input: StartCrawlerScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCrawlerScheduleResponse {
+    public func startCrawlerSchedule(_ input: StartCrawlerScheduleRequest, logger: Logger = .current) async throws -> StartCrawlerScheduleResponse {
         try await self.client.execute(
             operation: "StartCrawlerSchedule", 
             path: "/", 
@@ -9054,7 +9054,7 @@ public struct Glue: AWSService {
     @inlinable
     public func startCrawlerSchedule(
         crawlerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCrawlerScheduleResponse {
         let input = StartCrawlerScheduleRequest(
             crawlerName: crawlerName
@@ -9065,7 +9065,7 @@ public struct Glue: AWSService {
     /// Starts a recommendation run that is used to generate rules when you don't know what rules to write. Glue Data Quality analyzes the data and comes up with recommendations for a potential ruleset. You can then triage the ruleset and modify the generated ruleset to your liking. Recommendation runs are automatically deleted after 90 days.
     @Sendable
     @inlinable
-    public func startDataQualityRuleRecommendationRun(_ input: StartDataQualityRuleRecommendationRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataQualityRuleRecommendationRunResponse {
+    public func startDataQualityRuleRecommendationRun(_ input: StartDataQualityRuleRecommendationRunRequest, logger: Logger = .current) async throws -> StartDataQualityRuleRecommendationRunResponse {
         try await self.client.execute(
             operation: "StartDataQualityRuleRecommendationRun", 
             path: "/", 
@@ -9099,7 +9099,7 @@ public struct Glue: AWSService {
         recommendationMode: RecommendationMode? = nil,
         role: String,
         timeout: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataQualityRuleRecommendationRunResponse {
         let input = StartDataQualityRuleRecommendationRunRequest(
             additionalRunOptions: additionalRunOptions, 
@@ -9118,7 +9118,7 @@ public struct Glue: AWSService {
     /// Once you have a ruleset definition (either recommended or your own), you call this operation to evaluate the ruleset against a data source (Glue table). The evaluation computes results which you can retrieve with the GetDataQualityResult API.
     @Sendable
     @inlinable
-    public func startDataQualityRulesetEvaluationRun(_ input: StartDataQualityRulesetEvaluationRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDataQualityRulesetEvaluationRunResponse {
+    public func startDataQualityRulesetEvaluationRun(_ input: StartDataQualityRulesetEvaluationRunRequest, logger: Logger = .current) async throws -> StartDataQualityRulesetEvaluationRunResponse {
         try await self.client.execute(
             operation: "StartDataQualityRulesetEvaluationRun", 
             path: "/", 
@@ -9150,7 +9150,7 @@ public struct Glue: AWSService {
         role: String,
         rulesetNames: [String],
         timeout: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDataQualityRulesetEvaluationRunResponse {
         let input = StartDataQualityRulesetEvaluationRunRequest(
             additionalDataSources: additionalDataSources, 
@@ -9168,7 +9168,7 @@ public struct Glue: AWSService {
     /// Begins an asynchronous task to export all labeled data for a particular transform. This task is the only label-related API call that is not part of the typical active learning workflow. You typically use StartExportLabelsTaskRun when you want to work with all of your existing labels at the same time, such as when you want to remove or change labels that were previously submitted as truth. This API operation accepts the TransformId whose labels you want to export and an Amazon Simple Storage Service (Amazon S3) path to export the labels to. The operation returns a TaskRunId. You can check on the status of your task run by calling the GetMLTaskRun API.
     @Sendable
     @inlinable
-    public func startExportLabelsTaskRun(_ input: StartExportLabelsTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartExportLabelsTaskRunResponse {
+    public func startExportLabelsTaskRun(_ input: StartExportLabelsTaskRunRequest, logger: Logger = .current) async throws -> StartExportLabelsTaskRunResponse {
         try await self.client.execute(
             operation: "StartExportLabelsTaskRun", 
             path: "/", 
@@ -9188,7 +9188,7 @@ public struct Glue: AWSService {
     public func startExportLabelsTaskRun(
         outputS3Path: String,
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartExportLabelsTaskRunResponse {
         let input = StartExportLabelsTaskRunRequest(
             outputS3Path: outputS3Path, 
@@ -9200,7 +9200,7 @@ public struct Glue: AWSService {
     /// Enables you to provide additional labels (examples of truth) to be used to teach the machine learning transform and improve its quality. This API operation is generally used as part of the active learning workflow that starts with the StartMLLabelingSetGenerationTaskRun call and that ultimately results in improving the quality of your machine learning transform.  After the StartMLLabelingSetGenerationTaskRun finishes, Glue machine learning will have generated a series of questions for humans to answer. (Answering these questions is often called 'labeling' in the machine learning workflows). In the case of the FindMatches transform, these questions are of the form, “What is the correct way to group these rows together into groups composed entirely of matching records?” After the labeling process is finished, users upload their answers/labels with a call to StartImportLabelsTaskRun. After StartImportLabelsTaskRun finishes, all future runs of the machine learning transform use the new and improved labels and perform a higher-quality transformation. By default, StartMLLabelingSetGenerationTaskRun continually learns from and combines all labels that you upload unless you set Replace to true. If you set Replace to true, StartImportLabelsTaskRun deletes and forgets all previously uploaded labels and learns only from the exact set that you upload. Replacing labels can be helpful if you realize that you previously uploaded incorrect labels, and you believe that they are having a negative effect on your transform quality. You can check on the status of your task run by calling the GetMLTaskRun operation.
     @Sendable
     @inlinable
-    public func startImportLabelsTaskRun(_ input: StartImportLabelsTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportLabelsTaskRunResponse {
+    public func startImportLabelsTaskRun(_ input: StartImportLabelsTaskRunRequest, logger: Logger = .current) async throws -> StartImportLabelsTaskRunResponse {
         try await self.client.execute(
             operation: "StartImportLabelsTaskRun", 
             path: "/", 
@@ -9222,7 +9222,7 @@ public struct Glue: AWSService {
         inputS3Path: String,
         replaceAllLabels: Bool? = nil,
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportLabelsTaskRunResponse {
         let input = StartImportLabelsTaskRunRequest(
             inputS3Path: inputS3Path, 
@@ -9235,7 +9235,7 @@ public struct Glue: AWSService {
     /// Starts a job run using a job definition.
     @Sendable
     @inlinable
-    public func startJobRun(_ input: StartJobRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartJobRunResponse {
+    public func startJobRun(_ input: StartJobRunRequest, logger: Logger = .current) async throws -> StartJobRunResponse {
         try await self.client.execute(
             operation: "StartJobRun", 
             path: "/", 
@@ -9275,7 +9275,7 @@ public struct Glue: AWSService {
         securityConfiguration: String? = nil,
         timeout: Int? = nil,
         workerType: WorkerType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartJobRunResponse {
         let input = StartJobRunRequest(
             arguments: arguments, 
@@ -9297,7 +9297,7 @@ public struct Glue: AWSService {
     /// Starts a task to estimate the quality of the transform.  When you provide label sets as examples of truth, Glue machine learning uses some of those examples to learn from them. The rest of the labels are used as a test to estimate quality. Returns a unique identifier for the run. You can call GetMLTaskRun to get more information about the stats of the EvaluationTaskRun.
     @Sendable
     @inlinable
-    public func startMLEvaluationTaskRun(_ input: StartMLEvaluationTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMLEvaluationTaskRunResponse {
+    public func startMLEvaluationTaskRun(_ input: StartMLEvaluationTaskRunRequest, logger: Logger = .current) async throws -> StartMLEvaluationTaskRunResponse {
         try await self.client.execute(
             operation: "StartMLEvaluationTaskRun", 
             path: "/", 
@@ -9315,7 +9315,7 @@ public struct Glue: AWSService {
     @inlinable
     public func startMLEvaluationTaskRun(
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMLEvaluationTaskRunResponse {
         let input = StartMLEvaluationTaskRunRequest(
             transformId: transformId
@@ -9326,7 +9326,7 @@ public struct Glue: AWSService {
     /// Starts the active learning workflow for your machine learning transform to improve the transform's quality by generating label sets and adding labels. When the StartMLLabelingSetGenerationTaskRun finishes, Glue will have generated a "labeling set" or a set of questions for humans to answer. In the case of the FindMatches transform, these questions are of the form, “What is the correct way to group these rows together into groups composed entirely of matching records?”  After the labeling process is finished, you can upload your labels with a call to StartImportLabelsTaskRun. After StartImportLabelsTaskRun finishes, all future runs of the machine learning transform will use the new and improved labels and perform a higher-quality transformation. Note: The role used to write the generated labeling set to the OutputS3Path is the role associated with the Machine Learning Transform, specified in the CreateMLTransform API.
     @Sendable
     @inlinable
-    public func startMLLabelingSetGenerationTaskRun(_ input: StartMLLabelingSetGenerationTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMLLabelingSetGenerationTaskRunResponse {
+    public func startMLLabelingSetGenerationTaskRun(_ input: StartMLLabelingSetGenerationTaskRunRequest, logger: Logger = .current) async throws -> StartMLLabelingSetGenerationTaskRunResponse {
         try await self.client.execute(
             operation: "StartMLLabelingSetGenerationTaskRun", 
             path: "/", 
@@ -9346,7 +9346,7 @@ public struct Glue: AWSService {
     public func startMLLabelingSetGenerationTaskRun(
         outputS3Path: String,
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMLLabelingSetGenerationTaskRunResponse {
         let input = StartMLLabelingSetGenerationTaskRunRequest(
             outputS3Path: outputS3Path, 
@@ -9358,7 +9358,7 @@ public struct Glue: AWSService {
     /// Starts a materialized view refresh task run for a specified materialized view.
     @Sendable
     @inlinable
-    public func startMaterializedViewRefreshTaskRun(_ input: StartMaterializedViewRefreshTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMaterializedViewRefreshTaskRunResponse {
+    public func startMaterializedViewRefreshTaskRun(_ input: StartMaterializedViewRefreshTaskRunRequest, logger: Logger = .current) async throws -> StartMaterializedViewRefreshTaskRunResponse {
         try await self.client.execute(
             operation: "StartMaterializedViewRefreshTaskRun", 
             path: "/", 
@@ -9382,7 +9382,7 @@ public struct Glue: AWSService {
         databaseName: String,
         fullRefresh: Bool? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartMaterializedViewRefreshTaskRunResponse {
         let input = StartMaterializedViewRefreshTaskRunRequest(
             catalogId: catalogId, 
@@ -9396,7 +9396,7 @@ public struct Glue: AWSService {
     /// Starts an existing trigger. See Triggering Jobs for information about how different types of trigger are started.
     @Sendable
     @inlinable
-    public func startTrigger(_ input: StartTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTriggerResponse {
+    public func startTrigger(_ input: StartTriggerRequest, logger: Logger = .current) async throws -> StartTriggerResponse {
         try await self.client.execute(
             operation: "StartTrigger", 
             path: "/", 
@@ -9414,7 +9414,7 @@ public struct Glue: AWSService {
     @inlinable
     public func startTrigger(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartTriggerResponse {
         let input = StartTriggerRequest(
             name: name
@@ -9425,7 +9425,7 @@ public struct Glue: AWSService {
     /// Starts a new run of the specified workflow.
     @Sendable
     @inlinable
-    public func startWorkflowRun(_ input: StartWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartWorkflowRunResponse {
+    public func startWorkflowRun(_ input: StartWorkflowRunRequest, logger: Logger = .current) async throws -> StartWorkflowRunResponse {
         try await self.client.execute(
             operation: "StartWorkflowRun", 
             path: "/", 
@@ -9445,7 +9445,7 @@ public struct Glue: AWSService {
     public func startWorkflowRun(
         name: String,
         runProperties: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartWorkflowRunResponse {
         let input = StartWorkflowRunRequest(
             name: name, 
@@ -9457,7 +9457,7 @@ public struct Glue: AWSService {
     /// Stops a task run for the specified table.
     @Sendable
     @inlinable
-    public func stopColumnStatisticsTaskRun(_ input: StopColumnStatisticsTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopColumnStatisticsTaskRunResponse {
+    public func stopColumnStatisticsTaskRun(_ input: StopColumnStatisticsTaskRunRequest, logger: Logger = .current) async throws -> StopColumnStatisticsTaskRunResponse {
         try await self.client.execute(
             operation: "StopColumnStatisticsTaskRun", 
             path: "/", 
@@ -9477,7 +9477,7 @@ public struct Glue: AWSService {
     public func stopColumnStatisticsTaskRun(
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopColumnStatisticsTaskRunResponse {
         let input = StopColumnStatisticsTaskRunRequest(
             databaseName: databaseName, 
@@ -9489,7 +9489,7 @@ public struct Glue: AWSService {
     /// Stops a column statistics task run schedule.
     @Sendable
     @inlinable
-    public func stopColumnStatisticsTaskRunSchedule(_ input: StopColumnStatisticsTaskRunScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopColumnStatisticsTaskRunScheduleResponse {
+    public func stopColumnStatisticsTaskRunSchedule(_ input: StopColumnStatisticsTaskRunScheduleRequest, logger: Logger = .current) async throws -> StopColumnStatisticsTaskRunScheduleResponse {
         try await self.client.execute(
             operation: "StopColumnStatisticsTaskRunSchedule", 
             path: "/", 
@@ -9509,7 +9509,7 @@ public struct Glue: AWSService {
     public func stopColumnStatisticsTaskRunSchedule(
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopColumnStatisticsTaskRunScheduleResponse {
         let input = StopColumnStatisticsTaskRunScheduleRequest(
             databaseName: databaseName, 
@@ -9521,7 +9521,7 @@ public struct Glue: AWSService {
     /// If the specified crawler is running, stops the crawl.
     @Sendable
     @inlinable
-    public func stopCrawler(_ input: StopCrawlerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopCrawlerResponse {
+    public func stopCrawler(_ input: StopCrawlerRequest, logger: Logger = .current) async throws -> StopCrawlerResponse {
         try await self.client.execute(
             operation: "StopCrawler", 
             path: "/", 
@@ -9539,7 +9539,7 @@ public struct Glue: AWSService {
     @inlinable
     public func stopCrawler(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopCrawlerResponse {
         let input = StopCrawlerRequest(
             name: name
@@ -9550,7 +9550,7 @@ public struct Glue: AWSService {
     /// Sets the schedule state of the specified crawler to NOT_SCHEDULED, but does not stop the crawler if it is already running.
     @Sendable
     @inlinable
-    public func stopCrawlerSchedule(_ input: StopCrawlerScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopCrawlerScheduleResponse {
+    public func stopCrawlerSchedule(_ input: StopCrawlerScheduleRequest, logger: Logger = .current) async throws -> StopCrawlerScheduleResponse {
         try await self.client.execute(
             operation: "StopCrawlerSchedule", 
             path: "/", 
@@ -9568,7 +9568,7 @@ public struct Glue: AWSService {
     @inlinable
     public func stopCrawlerSchedule(
         crawlerName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopCrawlerScheduleResponse {
         let input = StopCrawlerScheduleRequest(
             crawlerName: crawlerName
@@ -9579,7 +9579,7 @@ public struct Glue: AWSService {
     /// Stops a materialized view refresh task run for a specified materialized view.
     @Sendable
     @inlinable
-    public func stopMaterializedViewRefreshTaskRun(_ input: StopMaterializedViewRefreshTaskRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopMaterializedViewRefreshTaskRunResponse {
+    public func stopMaterializedViewRefreshTaskRun(_ input: StopMaterializedViewRefreshTaskRunRequest, logger: Logger = .current) async throws -> StopMaterializedViewRefreshTaskRunResponse {
         try await self.client.execute(
             operation: "StopMaterializedViewRefreshTaskRun", 
             path: "/", 
@@ -9601,7 +9601,7 @@ public struct Glue: AWSService {
         catalogId: String,
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopMaterializedViewRefreshTaskRunResponse {
         let input = StopMaterializedViewRefreshTaskRunRequest(
             catalogId: catalogId, 
@@ -9614,7 +9614,7 @@ public struct Glue: AWSService {
     /// Stops the session.
     @Sendable
     @inlinable
-    public func stopSession(_ input: StopSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopSessionResponse {
+    public func stopSession(_ input: StopSessionRequest, logger: Logger = .current) async throws -> StopSessionResponse {
         try await self.client.execute(
             operation: "StopSession", 
             path: "/", 
@@ -9634,7 +9634,7 @@ public struct Glue: AWSService {
     public func stopSession(
         id: String,
         requestOrigin: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopSessionResponse {
         let input = StopSessionRequest(
             id: id, 
@@ -9646,7 +9646,7 @@ public struct Glue: AWSService {
     /// Stops a specified trigger.
     @Sendable
     @inlinable
-    public func stopTrigger(_ input: StopTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTriggerResponse {
+    public func stopTrigger(_ input: StopTriggerRequest, logger: Logger = .current) async throws -> StopTriggerResponse {
         try await self.client.execute(
             operation: "StopTrigger", 
             path: "/", 
@@ -9664,7 +9664,7 @@ public struct Glue: AWSService {
     @inlinable
     public func stopTrigger(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopTriggerResponse {
         let input = StopTriggerRequest(
             name: name
@@ -9675,7 +9675,7 @@ public struct Glue: AWSService {
     /// Stops the execution of the specified workflow run.
     @Sendable
     @inlinable
-    public func stopWorkflowRun(_ input: StopWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopWorkflowRunResponse {
+    public func stopWorkflowRun(_ input: StopWorkflowRunRequest, logger: Logger = .current) async throws -> StopWorkflowRunResponse {
         try await self.client.execute(
             operation: "StopWorkflowRun", 
             path: "/", 
@@ -9695,7 +9695,7 @@ public struct Glue: AWSService {
     public func stopWorkflowRun(
         name: String,
         runId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopWorkflowRunResponse {
         let input = StopWorkflowRunRequest(
             name: name, 
@@ -9707,7 +9707,7 @@ public struct Glue: AWSService {
     /// Adds tags to a resource. A tag is a label you can assign to an Amazon Web Services resource. In Glue, you can tag only certain resources. For information about what resources you can tag, see Amazon Web Services Tags in Glue.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -9727,7 +9727,7 @@ public struct Glue: AWSService {
     public func tagResource(
         resourceArn: String,
         tagsToAdd: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -9739,7 +9739,7 @@ public struct Glue: AWSService {
     /// Tests a connection to a service to validate the service credentials that you provide. You can either provide an existing connection name or a TestConnectionInput for testing a non-existing connection input. Providing both at the same time will cause an error. If the action is successful, the service sends back an HTTP 200 response.
     @Sendable
     @inlinable
-    public func testConnection(_ input: TestConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestConnectionResponse {
+    public func testConnection(_ input: TestConnectionRequest, logger: Logger = .current) async throws -> TestConnectionResponse {
         try await self.client.execute(
             operation: "TestConnection", 
             path: "/", 
@@ -9761,7 +9761,7 @@ public struct Glue: AWSService {
         catalogId: String? = nil,
         connectionName: String? = nil,
         testConnectionInput: TestConnectionInput? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestConnectionResponse {
         let input = TestConnectionRequest(
             catalogId: catalogId, 
@@ -9774,7 +9774,7 @@ public struct Glue: AWSService {
     /// Removes tags from a resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -9794,7 +9794,7 @@ public struct Glue: AWSService {
     public func untagResource(
         resourceArn: String,
         tagsToRemove: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -9806,7 +9806,7 @@ public struct Glue: AWSService {
     /// Updates the name and description of an existing asset in Glue Data Catalog. Only the fields that you provide are updated.
     @Sendable
     @inlinable
-    public func updateAsset(_ input: UpdateAssetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAssetResponse {
+    public func updateAsset(_ input: UpdateAssetRequest, logger: Logger = .current) async throws -> UpdateAssetResponse {
         try await self.client.execute(
             operation: "UpdateAsset", 
             path: "/assets/{Identifier}", 
@@ -9830,7 +9830,7 @@ public struct Glue: AWSService {
         description: String? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAssetResponse {
         let input = UpdateAssetRequest(
             clientToken: clientToken, 
@@ -9844,7 +9844,7 @@ public struct Glue: AWSService {
     /// Updates a registered blueprint.
     @Sendable
     @inlinable
-    public func updateBlueprint(_ input: UpdateBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBlueprintResponse {
+    public func updateBlueprint(_ input: UpdateBlueprintRequest, logger: Logger = .current) async throws -> UpdateBlueprintResponse {
         try await self.client.execute(
             operation: "UpdateBlueprint", 
             path: "/", 
@@ -9866,7 +9866,7 @@ public struct Glue: AWSService {
         blueprintLocation: String,
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateBlueprintResponse {
         let input = UpdateBlueprintRequest(
             blueprintLocation: blueprintLocation, 
@@ -9879,7 +9879,7 @@ public struct Glue: AWSService {
     /// Updates an existing catalog's properties in the Glue Data Catalog.
     @Sendable
     @inlinable
-    public func updateCatalog(_ input: UpdateCatalogRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCatalogResponse {
+    public func updateCatalog(_ input: UpdateCatalogRequest, logger: Logger = .current) async throws -> UpdateCatalogResponse {
         try await self.client.execute(
             operation: "UpdateCatalog", 
             path: "/", 
@@ -9899,7 +9899,7 @@ public struct Glue: AWSService {
     public func updateCatalog(
         catalogId: String,
         catalogInput: CatalogInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCatalogResponse {
         let input = UpdateCatalogRequest(
             catalogId: catalogId, 
@@ -9911,7 +9911,7 @@ public struct Glue: AWSService {
     /// Modifies an existing classifier (a GrokClassifier, an XMLClassifier, a JsonClassifier, or a CsvClassifier, depending on which field is present).
     @Sendable
     @inlinable
-    public func updateClassifier(_ input: UpdateClassifierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClassifierResponse {
+    public func updateClassifier(_ input: UpdateClassifierRequest, logger: Logger = .current) async throws -> UpdateClassifierResponse {
         try await self.client.execute(
             operation: "UpdateClassifier", 
             path: "/", 
@@ -9935,7 +9935,7 @@ public struct Glue: AWSService {
         grokClassifier: UpdateGrokClassifierRequest? = nil,
         jsonClassifier: UpdateJsonClassifierRequest? = nil,
         xmlClassifier: UpdateXMLClassifierRequest? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateClassifierResponse {
         let input = UpdateClassifierRequest(
             csvClassifier: csvClassifier, 
@@ -9949,7 +9949,7 @@ public struct Glue: AWSService {
     /// Creates or updates partition statistics of columns. The Identity and Access Management (IAM) permission required for this operation is UpdatePartition.
     @Sendable
     @inlinable
-    public func updateColumnStatisticsForPartition(_ input: UpdateColumnStatisticsForPartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateColumnStatisticsForPartitionResponse {
+    public func updateColumnStatisticsForPartition(_ input: UpdateColumnStatisticsForPartitionRequest, logger: Logger = .current) async throws -> UpdateColumnStatisticsForPartitionResponse {
         try await self.client.execute(
             operation: "UpdateColumnStatisticsForPartition", 
             path: "/", 
@@ -9975,7 +9975,7 @@ public struct Glue: AWSService {
         databaseName: String,
         partitionValues: [String],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateColumnStatisticsForPartitionResponse {
         let input = UpdateColumnStatisticsForPartitionRequest(
             catalogId: catalogId, 
@@ -9990,7 +9990,7 @@ public struct Glue: AWSService {
     /// Creates or updates table statistics of columns. The Identity and Access Management (IAM) permission required for this operation is UpdateTable.
     @Sendable
     @inlinable
-    public func updateColumnStatisticsForTable(_ input: UpdateColumnStatisticsForTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateColumnStatisticsForTableResponse {
+    public func updateColumnStatisticsForTable(_ input: UpdateColumnStatisticsForTableRequest, logger: Logger = .current) async throws -> UpdateColumnStatisticsForTableResponse {
         try await self.client.execute(
             operation: "UpdateColumnStatisticsForTable", 
             path: "/", 
@@ -10014,7 +10014,7 @@ public struct Glue: AWSService {
         columnStatisticsList: [ColumnStatistics],
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateColumnStatisticsForTableResponse {
         let input = UpdateColumnStatisticsForTableRequest(
             catalogId: catalogId, 
@@ -10028,7 +10028,7 @@ public struct Glue: AWSService {
     /// Updates settings for a column statistics task.
     @Sendable
     @inlinable
-    public func updateColumnStatisticsTaskSettings(_ input: UpdateColumnStatisticsTaskSettingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateColumnStatisticsTaskSettingsResponse {
+    public func updateColumnStatisticsTaskSettings(_ input: UpdateColumnStatisticsTaskSettingsRequest, logger: Logger = .current) async throws -> UpdateColumnStatisticsTaskSettingsResponse {
         try await self.client.execute(
             operation: "UpdateColumnStatisticsTaskSettings", 
             path: "/", 
@@ -10060,7 +10060,7 @@ public struct Glue: AWSService {
         schedule: String? = nil,
         securityConfiguration: String? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateColumnStatisticsTaskSettingsResponse {
         let input = UpdateColumnStatisticsTaskSettingsRequest(
             catalogID: catalogID, 
@@ -10078,7 +10078,7 @@ public struct Glue: AWSService {
     /// Updates a connection definition in the Data Catalog.
     @Sendable
     @inlinable
-    public func updateConnection(_ input: UpdateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionResponse {
+    public func updateConnection(_ input: UpdateConnectionRequest, logger: Logger = .current) async throws -> UpdateConnectionResponse {
         try await self.client.execute(
             operation: "UpdateConnection", 
             path: "/", 
@@ -10100,7 +10100,7 @@ public struct Glue: AWSService {
         catalogId: String? = nil,
         connectionInput: ConnectionInput,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionResponse {
         let input = UpdateConnectionRequest(
             catalogId: catalogId, 
@@ -10113,7 +10113,7 @@ public struct Glue: AWSService {
     /// Updates a crawler. If a crawler is running, you must stop it using StopCrawler before updating it.
     @Sendable
     @inlinable
-    public func updateCrawler(_ input: UpdateCrawlerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCrawlerResponse {
+    public func updateCrawler(_ input: UpdateCrawlerRequest, logger: Logger = .current) async throws -> UpdateCrawlerResponse {
         try await self.client.execute(
             operation: "UpdateCrawler", 
             path: "/", 
@@ -10157,7 +10157,7 @@ public struct Glue: AWSService {
         schemaChangePolicy: SchemaChangePolicy? = nil,
         tablePrefix: String? = nil,
         targets: CrawlerTargets? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCrawlerResponse {
         let input = UpdateCrawlerRequest(
             classifiers: classifiers, 
@@ -10181,7 +10181,7 @@ public struct Glue: AWSService {
     /// Updates the schedule of a crawler using a cron expression.
     @Sendable
     @inlinable
-    public func updateCrawlerSchedule(_ input: UpdateCrawlerScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCrawlerScheduleResponse {
+    public func updateCrawlerSchedule(_ input: UpdateCrawlerScheduleRequest, logger: Logger = .current) async throws -> UpdateCrawlerScheduleResponse {
         try await self.client.execute(
             operation: "UpdateCrawlerSchedule", 
             path: "/", 
@@ -10201,7 +10201,7 @@ public struct Glue: AWSService {
     public func updateCrawlerSchedule(
         crawlerName: String,
         schedule: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCrawlerScheduleResponse {
         let input = UpdateCrawlerScheduleRequest(
             crawlerName: crawlerName, 
@@ -10213,7 +10213,7 @@ public struct Glue: AWSService {
     /// Updates the specified data quality ruleset.
     @Sendable
     @inlinable
-    public func updateDataQualityRuleset(_ input: UpdateDataQualityRulesetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDataQualityRulesetResponse {
+    public func updateDataQualityRuleset(_ input: UpdateDataQualityRulesetRequest, logger: Logger = .current) async throws -> UpdateDataQualityRulesetResponse {
         try await self.client.execute(
             operation: "UpdateDataQualityRuleset", 
             path: "/", 
@@ -10235,7 +10235,7 @@ public struct Glue: AWSService {
         description: String? = nil,
         name: String,
         ruleset: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDataQualityRulesetResponse {
         let input = UpdateDataQualityRulesetRequest(
             description: description, 
@@ -10248,7 +10248,7 @@ public struct Glue: AWSService {
     /// Updates an existing database definition in a Data Catalog.
     @Sendable
     @inlinable
-    public func updateDatabase(_ input: UpdateDatabaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDatabaseResponse {
+    public func updateDatabase(_ input: UpdateDatabaseRequest, logger: Logger = .current) async throws -> UpdateDatabaseResponse {
         try await self.client.execute(
             operation: "UpdateDatabase", 
             path: "/", 
@@ -10270,7 +10270,7 @@ public struct Glue: AWSService {
         catalogId: String? = nil,
         databaseInput: DatabaseInput,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDatabaseResponse {
         let input = UpdateDatabaseRequest(
             catalogId: catalogId, 
@@ -10283,7 +10283,7 @@ public struct Glue: AWSService {
     /// Updates a specified development endpoint.
     @Sendable
     @inlinable
-    public func updateDevEndpoint(_ input: UpdateDevEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDevEndpointResponse {
+    public func updateDevEndpoint(_ input: UpdateDevEndpointRequest, logger: Logger = .current) async throws -> UpdateDevEndpointResponse {
         try await self.client.execute(
             operation: "UpdateDevEndpoint", 
             path: "/", 
@@ -10315,7 +10315,7 @@ public struct Glue: AWSService {
         endpointName: String,
         publicKey: String? = nil,
         updateEtlLibraries: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDevEndpointResponse {
         let input = UpdateDevEndpointRequest(
             addArguments: addArguments, 
@@ -10333,7 +10333,7 @@ public struct Glue: AWSService {
     /// Updates a business glossary in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func updateGlossary(_ input: UpdateGlossaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGlossaryResponse {
+    public func updateGlossary(_ input: UpdateGlossaryRequest, logger: Logger = .current) async throws -> UpdateGlossaryResponse {
         try await self.client.execute(
             operation: "UpdateGlossary", 
             path: "/glossaries/{Identifier}", 
@@ -10357,7 +10357,7 @@ public struct Glue: AWSService {
         description: String? = nil,
         identifier: String,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGlossaryResponse {
         let input = UpdateGlossaryRequest(
             clientToken: clientToken, 
@@ -10371,7 +10371,7 @@ public struct Glue: AWSService {
     /// Updates a glossary term in Glue Data Catalog.
     @Sendable
     @inlinable
-    public func updateGlossaryTerm(_ input: UpdateGlossaryTermRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGlossaryTermResponse {
+    public func updateGlossaryTerm(_ input: UpdateGlossaryTermRequest, logger: Logger = .current) async throws -> UpdateGlossaryTermResponse {
         try await self.client.execute(
             operation: "UpdateGlossaryTerm", 
             path: "/glossary-terms/{Identifier}", 
@@ -10397,7 +10397,7 @@ public struct Glue: AWSService {
         longDescription: String? = nil,
         name: String? = nil,
         shortDescription: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGlossaryTermResponse {
         let input = UpdateGlossaryTermRequest(
             clientToken: clientToken, 
@@ -10412,7 +10412,7 @@ public struct Glue: AWSService {
     /// Updates the existing Glue Identity Center configuration, allowing modification of scopes and permissions for the integration.
     @Sendable
     @inlinable
-    public func updateGlueIdentityCenterConfiguration(_ input: UpdateGlueIdentityCenterConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGlueIdentityCenterConfigurationResponse {
+    public func updateGlueIdentityCenterConfiguration(_ input: UpdateGlueIdentityCenterConfigurationRequest, logger: Logger = .current) async throws -> UpdateGlueIdentityCenterConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateGlueIdentityCenterConfiguration", 
             path: "/", 
@@ -10432,7 +10432,7 @@ public struct Glue: AWSService {
     public func updateGlueIdentityCenterConfiguration(
         scopes: [String]? = nil,
         userBackgroundSessionsEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGlueIdentityCenterConfigurationResponse {
         let input = UpdateGlueIdentityCenterConfigurationRequest(
             scopes: scopes, 
@@ -10444,7 +10444,7 @@ public struct Glue: AWSService {
     /// This API can be used for updating the ResourceProperty of the Glue connection (for the source) or Glue database ARN (for the target). These properties can include the role to access the connection or database. Since the same resource can be used across multiple integrations, updating resource properties will impact all the integrations using it.
     @Sendable
     @inlinable
-    public func updateIntegrationResourceProperty(_ input: UpdateIntegrationResourcePropertyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIntegrationResourcePropertyResponse {
+    public func updateIntegrationResourceProperty(_ input: UpdateIntegrationResourcePropertyRequest, logger: Logger = .current) async throws -> UpdateIntegrationResourcePropertyResponse {
         try await self.client.execute(
             operation: "UpdateIntegrationResourceProperty", 
             path: "/", 
@@ -10466,7 +10466,7 @@ public struct Glue: AWSService {
         resourceArn: String,
         sourceProcessingProperties: SourceProcessingProperties? = nil,
         targetProcessingProperties: TargetProcessingProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIntegrationResourcePropertyResponse {
         let input = UpdateIntegrationResourcePropertyRequest(
             resourceArn: resourceArn, 
@@ -10479,7 +10479,7 @@ public struct Glue: AWSService {
     /// This API is used to provide optional override properties for the tables that need to be replicated. These properties can include properties for filtering and partitioning for the source and target tables. To set both source and target properties the same API need to be invoked with the Glue connection ARN as ResourceArn with SourceTableConfig, and the Glue database ARN as ResourceArn with TargetTableConfig respectively. The override will be reflected across all the integrations using same ResourceArn and source table.
     @Sendable
     @inlinable
-    public func updateIntegrationTableProperties(_ input: UpdateIntegrationTablePropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIntegrationTablePropertiesResponse {
+    public func updateIntegrationTableProperties(_ input: UpdateIntegrationTablePropertiesRequest, logger: Logger = .current) async throws -> UpdateIntegrationTablePropertiesResponse {
         try await self.client.execute(
             operation: "UpdateIntegrationTableProperties", 
             path: "/", 
@@ -10503,7 +10503,7 @@ public struct Glue: AWSService {
         sourceTableConfig: SourceTableConfig? = nil,
         tableName: String,
         targetTableConfig: TargetTableConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateIntegrationTablePropertiesResponse {
         let input = UpdateIntegrationTablePropertiesRequest(
             resourceArn: resourceArn, 
@@ -10517,7 +10517,7 @@ public struct Glue: AWSService {
     /// Updates an existing job definition. The previous job definition is completely overwritten by this information.
     @Sendable
     @inlinable
-    public func updateJob(_ input: UpdateJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJobResponse {
+    public func updateJob(_ input: UpdateJobRequest, logger: Logger = .current) async throws -> UpdateJobResponse {
         try await self.client.execute(
             operation: "UpdateJob", 
             path: "/", 
@@ -10537,7 +10537,7 @@ public struct Glue: AWSService {
     public func updateJob(
         jobName: String,
         jobUpdate: JobUpdate,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJobResponse {
         let input = UpdateJobRequest(
             jobName: jobName, 
@@ -10549,7 +10549,7 @@ public struct Glue: AWSService {
     /// Synchronizes a job from the source control repository. This operation takes the job artifacts that are located in the remote repository and updates the Glue internal stores with these artifacts. This API supports optional parameters which take in the repository information.
     @Sendable
     @inlinable
-    public func updateJobFromSourceControl(_ input: UpdateJobFromSourceControlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateJobFromSourceControlResponse {
+    public func updateJobFromSourceControl(_ input: UpdateJobFromSourceControlRequest, logger: Logger = .current) async throws -> UpdateJobFromSourceControlResponse {
         try await self.client.execute(
             operation: "UpdateJobFromSourceControl", 
             path: "/", 
@@ -10583,7 +10583,7 @@ public struct Glue: AWSService {
         provider: SourceControlProvider? = nil,
         repositoryName: String? = nil,
         repositoryOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateJobFromSourceControlResponse {
         let input = UpdateJobFromSourceControlRequest(
             authStrategy: authStrategy, 
@@ -10602,7 +10602,7 @@ public struct Glue: AWSService {
     /// Updates an existing machine learning transform. Call this operation to tune the algorithm parameters to achieve better results. After calling this operation, you can call the StartMLEvaluationTaskRun operation to assess how well your new parameters achieved your goals (such as improving the quality of your machine learning transform, or making it more cost-effective).
     @Sendable
     @inlinable
-    public func updateMLTransform(_ input: UpdateMLTransformRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMLTransformResponse {
+    public func updateMLTransform(_ input: UpdateMLTransformRequest, logger: Logger = .current) async throws -> UpdateMLTransformResponse {
         try await self.client.execute(
             operation: "UpdateMLTransform", 
             path: "/", 
@@ -10640,7 +10640,7 @@ public struct Glue: AWSService {
         timeout: Int? = nil,
         transformId: String,
         workerType: WorkerType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMLTransformResponse {
         let input = UpdateMLTransformRequest(
             description: description, 
@@ -10661,7 +10661,7 @@ public struct Glue: AWSService {
     /// Updates a partition.
     @Sendable
     @inlinable
-    public func updatePartition(_ input: UpdatePartitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePartitionResponse {
+    public func updatePartition(_ input: UpdatePartitionRequest, logger: Logger = .current) async throws -> UpdatePartitionResponse {
         try await self.client.execute(
             operation: "UpdatePartition", 
             path: "/", 
@@ -10687,7 +10687,7 @@ public struct Glue: AWSService {
         partitionInput: PartitionInput,
         partitionValueList: [String],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePartitionResponse {
         let input = UpdatePartitionRequest(
             catalogId: catalogId, 
@@ -10702,7 +10702,7 @@ public struct Glue: AWSService {
     /// Updates an existing registry which is used to hold a collection of schemas. The updated properties relate to the registry, and do not modify any of the schemas within the registry.
     @Sendable
     @inlinable
-    public func updateRegistry(_ input: UpdateRegistryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegistryResponse {
+    public func updateRegistry(_ input: UpdateRegistryInput, logger: Logger = .current) async throws -> UpdateRegistryResponse {
         try await self.client.execute(
             operation: "UpdateRegistry", 
             path: "/", 
@@ -10722,7 +10722,7 @@ public struct Glue: AWSService {
     public func updateRegistry(
         description: String,
         registryId: RegistryId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegistryResponse {
         let input = UpdateRegistryInput(
             description: description, 
@@ -10734,7 +10734,7 @@ public struct Glue: AWSService {
     /// Updates the description, compatibility setting, or version checkpoint for a schema set. For updating the compatibility setting, the call will not validate compatibility for the entire set of schema versions with the new compatibility setting. If the value for Compatibility is provided, the VersionNumber (a checkpoint) is also required. The API will validate the checkpoint version number for consistency. If the value for the VersionNumber (checkpoint) is provided, Compatibility is optional and this can be used to set/reset a checkpoint for the schema. This update will happen only if the schema is in the AVAILABLE state.
     @Sendable
     @inlinable
-    public func updateSchema(_ input: UpdateSchemaInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSchemaResponse {
+    public func updateSchema(_ input: UpdateSchemaInput, logger: Logger = .current) async throws -> UpdateSchemaResponse {
         try await self.client.execute(
             operation: "UpdateSchema", 
             path: "/", 
@@ -10758,7 +10758,7 @@ public struct Glue: AWSService {
         description: String? = nil,
         schemaId: SchemaId,
         schemaVersionNumber: SchemaVersionNumber? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSchemaResponse {
         let input = UpdateSchemaInput(
             compatibility: compatibility, 
@@ -10772,7 +10772,7 @@ public struct Glue: AWSService {
     /// Synchronizes a job to the source control repository. This operation takes the job artifacts from the Glue internal stores and makes a commit to the remote repository that is configured on the job. This API supports optional parameters which take in the repository information.
     @Sendable
     @inlinable
-    public func updateSourceControlFromJob(_ input: UpdateSourceControlFromJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSourceControlFromJobResponse {
+    public func updateSourceControlFromJob(_ input: UpdateSourceControlFromJobRequest, logger: Logger = .current) async throws -> UpdateSourceControlFromJobResponse {
         try await self.client.execute(
             operation: "UpdateSourceControlFromJob", 
             path: "/", 
@@ -10806,7 +10806,7 @@ public struct Glue: AWSService {
         provider: SourceControlProvider? = nil,
         repositoryName: String? = nil,
         repositoryOwner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateSourceControlFromJobResponse {
         let input = UpdateSourceControlFromJobRequest(
             authStrategy: authStrategy, 
@@ -10825,7 +10825,7 @@ public struct Glue: AWSService {
     /// Updates a metadata table in the Data Catalog.
     @Sendable
     @inlinable
-    public func updateTable(_ input: UpdateTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTableResponse {
+    public func updateTable(_ input: UpdateTableRequest, logger: Logger = .current) async throws -> UpdateTableResponse {
         try await self.client.execute(
             operation: "UpdateTable", 
             path: "/", 
@@ -10861,7 +10861,7 @@ public struct Glue: AWSService {
         updateOpenTableFormatInput: UpdateOpenTableFormatInput? = nil,
         versionId: String? = nil,
         viewUpdateAction: ViewUpdateAction? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTableResponse {
         let input = UpdateTableRequest(
             catalogId: catalogId, 
@@ -10881,7 +10881,7 @@ public struct Glue: AWSService {
     /// Updates the configuration for an existing table optimizer.
     @Sendable
     @inlinable
-    public func updateTableOptimizer(_ input: UpdateTableOptimizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTableOptimizerResponse {
+    public func updateTableOptimizer(_ input: UpdateTableOptimizerRequest, logger: Logger = .current) async throws -> UpdateTableOptimizerResponse {
         try await self.client.execute(
             operation: "UpdateTableOptimizer", 
             path: "/", 
@@ -10907,7 +10907,7 @@ public struct Glue: AWSService {
         tableName: String,
         tableOptimizerConfiguration: TableOptimizerConfiguration,
         type: TableOptimizerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTableOptimizerResponse {
         let input = UpdateTableOptimizerRequest(
             catalogId: catalogId, 
@@ -10922,7 +10922,7 @@ public struct Glue: AWSService {
     /// Updates a trigger definition. Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to keep them within the Job.
     @Sendable
     @inlinable
-    public func updateTrigger(_ input: UpdateTriggerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTriggerResponse {
+    public func updateTrigger(_ input: UpdateTriggerRequest, logger: Logger = .current) async throws -> UpdateTriggerResponse {
         try await self.client.execute(
             operation: "UpdateTrigger", 
             path: "/", 
@@ -10942,7 +10942,7 @@ public struct Glue: AWSService {
     public func updateTrigger(
         name: String,
         triggerUpdate: TriggerUpdate,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTriggerResponse {
         let input = UpdateTriggerRequest(
             name: name, 
@@ -10954,7 +10954,7 @@ public struct Glue: AWSService {
     /// Update an Glue usage profile.
     @Sendable
     @inlinable
-    public func updateUsageProfile(_ input: UpdateUsageProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUsageProfileResponse {
+    public func updateUsageProfile(_ input: UpdateUsageProfileRequest, logger: Logger = .current) async throws -> UpdateUsageProfileResponse {
         try await self.client.execute(
             operation: "UpdateUsageProfile", 
             path: "/", 
@@ -10976,7 +10976,7 @@ public struct Glue: AWSService {
         configuration: ProfileConfiguration,
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUsageProfileResponse {
         let input = UpdateUsageProfileRequest(
             configuration: configuration, 
@@ -10989,7 +10989,7 @@ public struct Glue: AWSService {
     /// Updates an existing function definition in the Data Catalog.
     @Sendable
     @inlinable
-    public func updateUserDefinedFunction(_ input: UpdateUserDefinedFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateUserDefinedFunctionResponse {
+    public func updateUserDefinedFunction(_ input: UpdateUserDefinedFunctionRequest, logger: Logger = .current) async throws -> UpdateUserDefinedFunctionResponse {
         try await self.client.execute(
             operation: "UpdateUserDefinedFunction", 
             path: "/", 
@@ -11013,7 +11013,7 @@ public struct Glue: AWSService {
         databaseName: String,
         functionInput: UserDefinedFunctionInput,
         functionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateUserDefinedFunctionResponse {
         let input = UpdateUserDefinedFunctionRequest(
             catalogId: catalogId, 
@@ -11027,7 +11027,7 @@ public struct Glue: AWSService {
     /// Updates an existing workflow.
     @Sendable
     @inlinable
-    public func updateWorkflow(_ input: UpdateWorkflowRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkflowResponse {
+    public func updateWorkflow(_ input: UpdateWorkflowRequest, logger: Logger = .current) async throws -> UpdateWorkflowResponse {
         try await self.client.execute(
             operation: "UpdateWorkflow", 
             path: "/", 
@@ -11051,7 +11051,7 @@ public struct Glue: AWSService {
         description: String? = nil,
         maxConcurrentRuns: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkflowResponse {
         let input = UpdateWorkflowRequest(
             defaultRunProperties: defaultRunProperties, 
@@ -11084,7 +11084,7 @@ extension Glue {
     @inlinable
     public func describeEntityPaginator(
         _ input: DescribeEntityRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeEntityRequest, DescribeEntityResponse> {
         return .init(
             input: input,
@@ -11108,7 +11108,7 @@ extension Glue {
         connectionName: String,
         dataStoreApiVersion: String? = nil,
         entityName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeEntityRequest, DescribeEntityResponse> {
         let input = DescribeEntityRequest(
             catalogId: catalogId, 
@@ -11127,7 +11127,7 @@ extension Glue {
     @inlinable
     public func getBlueprintRunsPaginator(
         _ input: GetBlueprintRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetBlueprintRunsRequest, GetBlueprintRunsResponse> {
         return .init(
             input: input,
@@ -11147,7 +11147,7 @@ extension Glue {
     public func getBlueprintRunsPaginator(
         blueprintName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetBlueprintRunsRequest, GetBlueprintRunsResponse> {
         let input = GetBlueprintRunsRequest(
             blueprintName: blueprintName, 
@@ -11164,7 +11164,7 @@ extension Glue {
     @inlinable
     public func getClassifiersPaginator(
         _ input: GetClassifiersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetClassifiersRequest, GetClassifiersResponse> {
         return .init(
             input: input,
@@ -11182,7 +11182,7 @@ extension Glue {
     @inlinable
     public func getClassifiersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetClassifiersRequest, GetClassifiersResponse> {
         let input = GetClassifiersRequest(
             maxResults: maxResults
@@ -11198,7 +11198,7 @@ extension Glue {
     @inlinable
     public func getColumnStatisticsTaskRunsPaginator(
         _ input: GetColumnStatisticsTaskRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetColumnStatisticsTaskRunsRequest, GetColumnStatisticsTaskRunsResponse> {
         return .init(
             input: input,
@@ -11220,7 +11220,7 @@ extension Glue {
         databaseName: String,
         maxResults: Int? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetColumnStatisticsTaskRunsRequest, GetColumnStatisticsTaskRunsResponse> {
         let input = GetColumnStatisticsTaskRunsRequest(
             databaseName: databaseName, 
@@ -11238,7 +11238,7 @@ extension Glue {
     @inlinable
     public func getConnectionsPaginator(
         _ input: GetConnectionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetConnectionsRequest, GetConnectionsResponse> {
         return .init(
             input: input,
@@ -11262,7 +11262,7 @@ extension Glue {
         filter: GetConnectionsFilter? = nil,
         hidePassword: Bool? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetConnectionsRequest, GetConnectionsResponse> {
         let input = GetConnectionsRequest(
             catalogId: catalogId, 
@@ -11281,7 +11281,7 @@ extension Glue {
     @inlinable
     public func getCrawlerMetricsPaginator(
         _ input: GetCrawlerMetricsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCrawlerMetricsRequest, GetCrawlerMetricsResponse> {
         return .init(
             input: input,
@@ -11301,7 +11301,7 @@ extension Glue {
     public func getCrawlerMetricsPaginator(
         crawlerNameList: [String]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCrawlerMetricsRequest, GetCrawlerMetricsResponse> {
         let input = GetCrawlerMetricsRequest(
             crawlerNameList: crawlerNameList, 
@@ -11318,7 +11318,7 @@ extension Glue {
     @inlinable
     public func getCrawlersPaginator(
         _ input: GetCrawlersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCrawlersRequest, GetCrawlersResponse> {
         return .init(
             input: input,
@@ -11336,7 +11336,7 @@ extension Glue {
     @inlinable
     public func getCrawlersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCrawlersRequest, GetCrawlersResponse> {
         let input = GetCrawlersRequest(
             maxResults: maxResults
@@ -11352,7 +11352,7 @@ extension Glue {
     @inlinable
     public func getDatabasesPaginator(
         _ input: GetDatabasesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDatabasesRequest, GetDatabasesResponse> {
         return .init(
             input: input,
@@ -11376,7 +11376,7 @@ extension Glue {
         catalogId: String? = nil,
         maxResults: Int? = nil,
         resourceShareType: ResourceShareType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDatabasesRequest, GetDatabasesResponse> {
         let input = GetDatabasesRequest(
             attributesToGet: attributesToGet, 
@@ -11395,7 +11395,7 @@ extension Glue {
     @inlinable
     public func getDevEndpointsPaginator(
         _ input: GetDevEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDevEndpointsRequest, GetDevEndpointsResponse> {
         return .init(
             input: input,
@@ -11413,7 +11413,7 @@ extension Glue {
     @inlinable
     public func getDevEndpointsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDevEndpointsRequest, GetDevEndpointsResponse> {
         let input = GetDevEndpointsRequest(
             maxResults: maxResults
@@ -11429,7 +11429,7 @@ extension Glue {
     @inlinable
     public func getJobRunsPaginator(
         _ input: GetJobRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetJobRunsRequest, GetJobRunsResponse> {
         return .init(
             input: input,
@@ -11449,7 +11449,7 @@ extension Glue {
     public func getJobRunsPaginator(
         jobName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetJobRunsRequest, GetJobRunsResponse> {
         let input = GetJobRunsRequest(
             jobName: jobName, 
@@ -11466,7 +11466,7 @@ extension Glue {
     @inlinable
     public func getJobsPaginator(
         _ input: GetJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetJobsRequest, GetJobsResponse> {
         return .init(
             input: input,
@@ -11484,7 +11484,7 @@ extension Glue {
     @inlinable
     public func getJobsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetJobsRequest, GetJobsResponse> {
         let input = GetJobsRequest(
             maxResults: maxResults
@@ -11500,7 +11500,7 @@ extension Glue {
     @inlinable
     public func getMLTaskRunsPaginator(
         _ input: GetMLTaskRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetMLTaskRunsRequest, GetMLTaskRunsResponse> {
         return .init(
             input: input,
@@ -11524,7 +11524,7 @@ extension Glue {
         maxResults: Int? = nil,
         sort: TaskRunSortCriteria? = nil,
         transformId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetMLTaskRunsRequest, GetMLTaskRunsResponse> {
         let input = GetMLTaskRunsRequest(
             filter: filter, 
@@ -11543,7 +11543,7 @@ extension Glue {
     @inlinable
     public func getMLTransformsPaginator(
         _ input: GetMLTransformsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetMLTransformsRequest, GetMLTransformsResponse> {
         return .init(
             input: input,
@@ -11565,7 +11565,7 @@ extension Glue {
         filter: TransformFilterCriteria? = nil,
         maxResults: Int? = nil,
         sort: TransformSortCriteria? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetMLTransformsRequest, GetMLTransformsResponse> {
         let input = GetMLTransformsRequest(
             filter: filter, 
@@ -11583,7 +11583,7 @@ extension Glue {
     @inlinable
     public func getPartitionIndexesPaginator(
         _ input: GetPartitionIndexesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetPartitionIndexesRequest, GetPartitionIndexesResponse> {
         return .init(
             input: input,
@@ -11605,7 +11605,7 @@ extension Glue {
         catalogId: String? = nil,
         databaseName: String,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetPartitionIndexesRequest, GetPartitionIndexesResponse> {
         let input = GetPartitionIndexesRequest(
             catalogId: catalogId, 
@@ -11623,7 +11623,7 @@ extension Glue {
     @inlinable
     public func getPartitionsPaginator(
         _ input: GetPartitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetPartitionsRequest, GetPartitionsResponse> {
         return .init(
             input: input,
@@ -11659,7 +11659,7 @@ extension Glue {
         segment: Segment? = nil,
         tableName: String,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetPartitionsRequest, GetPartitionsResponse> {
         let input = GetPartitionsRequest(
             auditContext: auditContext, 
@@ -11684,7 +11684,7 @@ extension Glue {
     @inlinable
     public func getResourcePoliciesPaginator(
         _ input: GetResourcePoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetResourcePoliciesRequest, GetResourcePoliciesResponse> {
         return .init(
             input: input,
@@ -11702,7 +11702,7 @@ extension Glue {
     @inlinable
     public func getResourcePoliciesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetResourcePoliciesRequest, GetResourcePoliciesResponse> {
         let input = GetResourcePoliciesRequest(
             maxResults: maxResults
@@ -11718,7 +11718,7 @@ extension Glue {
     @inlinable
     public func getSecurityConfigurationsPaginator(
         _ input: GetSecurityConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetSecurityConfigurationsRequest, GetSecurityConfigurationsResponse> {
         return .init(
             input: input,
@@ -11736,7 +11736,7 @@ extension Glue {
     @inlinable
     public func getSecurityConfigurationsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetSecurityConfigurationsRequest, GetSecurityConfigurationsResponse> {
         let input = GetSecurityConfigurationsRequest(
             maxResults: maxResults
@@ -11752,7 +11752,7 @@ extension Glue {
     @inlinable
     public func getTableVersionsPaginator(
         _ input: GetTableVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTableVersionsRequest, GetTableVersionsResponse> {
         return .init(
             input: input,
@@ -11778,7 +11778,7 @@ extension Glue {
         databaseName: String,
         maxResults: Int? = nil,
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTableVersionsRequest, GetTableVersionsResponse> {
         let input = GetTableVersionsRequest(
             auditContext: auditContext, 
@@ -11798,7 +11798,7 @@ extension Glue {
     @inlinable
     public func getTablesPaginator(
         _ input: GetTablesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTablesRequest, GetTablesResponse> {
         return .init(
             input: input,
@@ -11834,7 +11834,7 @@ extension Glue {
         queryAsOfTime: Date? = nil,
         resourceShareType: TableResourceShareType? = nil,
         transactionId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTablesRequest, GetTablesResponse> {
         let input = GetTablesRequest(
             attributesToGet: attributesToGet, 
@@ -11859,7 +11859,7 @@ extension Glue {
     @inlinable
     public func getTriggersPaginator(
         _ input: GetTriggersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetTriggersRequest, GetTriggersResponse> {
         return .init(
             input: input,
@@ -11879,7 +11879,7 @@ extension Glue {
     public func getTriggersPaginator(
         dependentJobName: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetTriggersRequest, GetTriggersResponse> {
         let input = GetTriggersRequest(
             dependentJobName: dependentJobName, 
@@ -11896,7 +11896,7 @@ extension Glue {
     @inlinable
     public func getUnfilteredPartitionsMetadataPaginator(
         _ input: GetUnfilteredPartitionsMetadataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetUnfilteredPartitionsMetadataRequest, GetUnfilteredPartitionsMetadataResponse> {
         return .init(
             input: input,
@@ -11932,7 +11932,7 @@ extension Glue {
         segment: Segment? = nil,
         supportedPermissionTypes: [PermissionType],
         tableName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetUnfilteredPartitionsMetadataRequest, GetUnfilteredPartitionsMetadataResponse> {
         let input = GetUnfilteredPartitionsMetadataRequest(
             auditContext: auditContext, 
@@ -11957,7 +11957,7 @@ extension Glue {
     @inlinable
     public func getUserDefinedFunctionsPaginator(
         _ input: GetUserDefinedFunctionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetUserDefinedFunctionsRequest, GetUserDefinedFunctionsResponse> {
         return .init(
             input: input,
@@ -11983,7 +11983,7 @@ extension Glue {
         functionType: FunctionType? = nil,
         maxResults: Int? = nil,
         pattern: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetUserDefinedFunctionsRequest, GetUserDefinedFunctionsResponse> {
         let input = GetUserDefinedFunctionsRequest(
             catalogId: catalogId, 
@@ -12003,7 +12003,7 @@ extension Glue {
     @inlinable
     public func getWorkflowRunsPaginator(
         _ input: GetWorkflowRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetWorkflowRunsRequest, GetWorkflowRunsResponse> {
         return .init(
             input: input,
@@ -12025,7 +12025,7 @@ extension Glue {
         includeGraph: Bool? = nil,
         maxResults: Int? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetWorkflowRunsRequest, GetWorkflowRunsResponse> {
         let input = GetWorkflowRunsRequest(
             includeGraph: includeGraph, 
@@ -12043,7 +12043,7 @@ extension Glue {
     @inlinable
     public func listAssetTypesPaginator(
         _ input: ListAssetTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssetTypesRequest, ListAssetTypesResponse> {
         return .init(
             input: input,
@@ -12061,7 +12061,7 @@ extension Glue {
     @inlinable
     public func listAssetTypesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssetTypesRequest, ListAssetTypesResponse> {
         let input = ListAssetTypesRequest(
             maxResults: maxResults
@@ -12077,7 +12077,7 @@ extension Glue {
     @inlinable
     public func listBlueprintsPaginator(
         _ input: ListBlueprintsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBlueprintsRequest, ListBlueprintsResponse> {
         return .init(
             input: input,
@@ -12097,7 +12097,7 @@ extension Glue {
     public func listBlueprintsPaginator(
         maxResults: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBlueprintsRequest, ListBlueprintsResponse> {
         let input = ListBlueprintsRequest(
             maxResults: maxResults, 
@@ -12114,7 +12114,7 @@ extension Glue {
     @inlinable
     public func listColumnStatisticsTaskRunsPaginator(
         _ input: ListColumnStatisticsTaskRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListColumnStatisticsTaskRunsRequest, ListColumnStatisticsTaskRunsResponse> {
         return .init(
             input: input,
@@ -12132,7 +12132,7 @@ extension Glue {
     @inlinable
     public func listColumnStatisticsTaskRunsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListColumnStatisticsTaskRunsRequest, ListColumnStatisticsTaskRunsResponse> {
         let input = ListColumnStatisticsTaskRunsRequest(
             maxResults: maxResults
@@ -12148,7 +12148,7 @@ extension Glue {
     @inlinable
     public func listConnectionTypesPaginator(
         _ input: ListConnectionTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConnectionTypesRequest, ListConnectionTypesResponse> {
         return .init(
             input: input,
@@ -12166,7 +12166,7 @@ extension Glue {
     @inlinable
     public func listConnectionTypesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConnectionTypesRequest, ListConnectionTypesResponse> {
         let input = ListConnectionTypesRequest(
             maxResults: maxResults
@@ -12182,7 +12182,7 @@ extension Glue {
     @inlinable
     public func listCrawlersPaginator(
         _ input: ListCrawlersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCrawlersRequest, ListCrawlersResponse> {
         return .init(
             input: input,
@@ -12202,7 +12202,7 @@ extension Glue {
     public func listCrawlersPaginator(
         maxResults: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCrawlersRequest, ListCrawlersResponse> {
         let input = ListCrawlersRequest(
             maxResults: maxResults, 
@@ -12219,7 +12219,7 @@ extension Glue {
     @inlinable
     public func listCustomEntityTypesPaginator(
         _ input: ListCustomEntityTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomEntityTypesRequest, ListCustomEntityTypesResponse> {
         return .init(
             input: input,
@@ -12239,7 +12239,7 @@ extension Glue {
     public func listCustomEntityTypesPaginator(
         maxResults: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomEntityTypesRequest, ListCustomEntityTypesResponse> {
         let input = ListCustomEntityTypesRequest(
             maxResults: maxResults, 
@@ -12256,7 +12256,7 @@ extension Glue {
     @inlinable
     public func listDataQualityResultsPaginator(
         _ input: ListDataQualityResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataQualityResultsRequest, ListDataQualityResultsResponse> {
         return .init(
             input: input,
@@ -12276,7 +12276,7 @@ extension Glue {
     public func listDataQualityResultsPaginator(
         filter: DataQualityResultFilterCriteria? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataQualityResultsRequest, ListDataQualityResultsResponse> {
         let input = ListDataQualityResultsRequest(
             filter: filter, 
@@ -12293,7 +12293,7 @@ extension Glue {
     @inlinable
     public func listDataQualityRuleRecommendationRunsPaginator(
         _ input: ListDataQualityRuleRecommendationRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataQualityRuleRecommendationRunsRequest, ListDataQualityRuleRecommendationRunsResponse> {
         return .init(
             input: input,
@@ -12315,7 +12315,7 @@ extension Glue {
         filter: DataQualityRuleRecommendationRunFilter? = nil,
         maxResults: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataQualityRuleRecommendationRunsRequest, ListDataQualityRuleRecommendationRunsResponse> {
         let input = ListDataQualityRuleRecommendationRunsRequest(
             filter: filter, 
@@ -12333,7 +12333,7 @@ extension Glue {
     @inlinable
     public func listDataQualityRulesetEvaluationRunsPaginator(
         _ input: ListDataQualityRulesetEvaluationRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataQualityRulesetEvaluationRunsRequest, ListDataQualityRulesetEvaluationRunsResponse> {
         return .init(
             input: input,
@@ -12353,7 +12353,7 @@ extension Glue {
     public func listDataQualityRulesetEvaluationRunsPaginator(
         filter: DataQualityRulesetEvaluationRunFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataQualityRulesetEvaluationRunsRequest, ListDataQualityRulesetEvaluationRunsResponse> {
         let input = ListDataQualityRulesetEvaluationRunsRequest(
             filter: filter, 
@@ -12370,7 +12370,7 @@ extension Glue {
     @inlinable
     public func listDataQualityRulesetsPaginator(
         _ input: ListDataQualityRulesetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDataQualityRulesetsRequest, ListDataQualityRulesetsResponse> {
         return .init(
             input: input,
@@ -12392,7 +12392,7 @@ extension Glue {
         filter: DataQualityRulesetFilterCriteria? = nil,
         maxResults: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDataQualityRulesetsRequest, ListDataQualityRulesetsResponse> {
         let input = ListDataQualityRulesetsRequest(
             filter: filter, 
@@ -12410,7 +12410,7 @@ extension Glue {
     @inlinable
     public func listDevEndpointsPaginator(
         _ input: ListDevEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevEndpointsRequest, ListDevEndpointsResponse> {
         return .init(
             input: input,
@@ -12430,7 +12430,7 @@ extension Glue {
     public func listDevEndpointsPaginator(
         maxResults: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevEndpointsRequest, ListDevEndpointsResponse> {
         let input = ListDevEndpointsRequest(
             maxResults: maxResults, 
@@ -12447,7 +12447,7 @@ extension Glue {
     @inlinable
     public func listEntitiesPaginator(
         _ input: ListEntitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEntitiesRequest, ListEntitiesResponse> {
         return .init(
             input: input,
@@ -12471,7 +12471,7 @@ extension Glue {
         connectionName: String? = nil,
         dataStoreApiVersion: String? = nil,
         parentEntityName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEntitiesRequest, ListEntitiesResponse> {
         let input = ListEntitiesRequest(
             catalogId: catalogId, 
@@ -12490,7 +12490,7 @@ extension Glue {
     @inlinable
     public func listFormTypesPaginator(
         _ input: ListFormTypesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListFormTypesRequest, ListFormTypesResponse> {
         return .init(
             input: input,
@@ -12508,7 +12508,7 @@ extension Glue {
     @inlinable
     public func listFormTypesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListFormTypesRequest, ListFormTypesResponse> {
         let input = ListFormTypesRequest(
             maxResults: maxResults
@@ -12524,7 +12524,7 @@ extension Glue {
     @inlinable
     public func listGlossariesPaginator(
         _ input: ListGlossariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGlossariesRequest, ListGlossariesResponse> {
         return .init(
             input: input,
@@ -12542,7 +12542,7 @@ extension Glue {
     @inlinable
     public func listGlossariesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGlossariesRequest, ListGlossariesResponse> {
         let input = ListGlossariesRequest(
             maxResults: maxResults
@@ -12558,7 +12558,7 @@ extension Glue {
     @inlinable
     public func listGlossaryTermsPaginator(
         _ input: ListGlossaryTermsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGlossaryTermsRequest, ListGlossaryTermsResponse> {
         return .init(
             input: input,
@@ -12578,7 +12578,7 @@ extension Glue {
     public func listGlossaryTermsPaginator(
         glossaryIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGlossaryTermsRequest, ListGlossaryTermsResponse> {
         let input = ListGlossaryTermsRequest(
             glossaryIdentifier: glossaryIdentifier, 
@@ -12595,7 +12595,7 @@ extension Glue {
     @inlinable
     public func listIterableFormsPaginator(
         _ input: ListIterableFormsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListIterableFormsRequest, ListIterableFormsResponse> {
         return .init(
             input: input,
@@ -12617,7 +12617,7 @@ extension Glue {
         assetIdentifier: String,
         iterableFormName: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListIterableFormsRequest, ListIterableFormsResponse> {
         let input = ListIterableFormsRequest(
             assetIdentifier: assetIdentifier, 
@@ -12635,7 +12635,7 @@ extension Glue {
     @inlinable
     public func listJobsPaginator(
         _ input: ListJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         return .init(
             input: input,
@@ -12655,7 +12655,7 @@ extension Glue {
     public func listJobsPaginator(
         maxResults: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListJobsRequest, ListJobsResponse> {
         let input = ListJobsRequest(
             maxResults: maxResults, 
@@ -12672,7 +12672,7 @@ extension Glue {
     @inlinable
     public func listMLTransformsPaginator(
         _ input: ListMLTransformsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMLTransformsRequest, ListMLTransformsResponse> {
         return .init(
             input: input,
@@ -12696,7 +12696,7 @@ extension Glue {
         maxResults: Int? = nil,
         sort: TransformSortCriteria? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMLTransformsRequest, ListMLTransformsResponse> {
         let input = ListMLTransformsRequest(
             filter: filter, 
@@ -12715,7 +12715,7 @@ extension Glue {
     @inlinable
     public func listMaterializedViewRefreshTaskRunsPaginator(
         _ input: ListMaterializedViewRefreshTaskRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMaterializedViewRefreshTaskRunsRequest, ListMaterializedViewRefreshTaskRunsResponse> {
         return .init(
             input: input,
@@ -12739,7 +12739,7 @@ extension Glue {
         databaseName: String? = nil,
         maxResults: Int? = nil,
         tableName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMaterializedViewRefreshTaskRunsRequest, ListMaterializedViewRefreshTaskRunsResponse> {
         let input = ListMaterializedViewRefreshTaskRunsRequest(
             catalogId: catalogId, 
@@ -12758,7 +12758,7 @@ extension Glue {
     @inlinable
     public func listRegistriesPaginator(
         _ input: ListRegistriesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegistriesInput, ListRegistriesResponse> {
         return .init(
             input: input,
@@ -12776,7 +12776,7 @@ extension Glue {
     @inlinable
     public func listRegistriesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegistriesInput, ListRegistriesResponse> {
         let input = ListRegistriesInput(
             maxResults: maxResults
@@ -12792,7 +12792,7 @@ extension Glue {
     @inlinable
     public func listSchemaVersionsPaginator(
         _ input: ListSchemaVersionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchemaVersionsInput, ListSchemaVersionsResponse> {
         return .init(
             input: input,
@@ -12812,7 +12812,7 @@ extension Glue {
     public func listSchemaVersionsPaginator(
         maxResults: Int? = nil,
         schemaId: SchemaId,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchemaVersionsInput, ListSchemaVersionsResponse> {
         let input = ListSchemaVersionsInput(
             maxResults: maxResults, 
@@ -12829,7 +12829,7 @@ extension Glue {
     @inlinable
     public func listSchemasPaginator(
         _ input: ListSchemasInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSchemasInput, ListSchemasResponse> {
         return .init(
             input: input,
@@ -12849,7 +12849,7 @@ extension Glue {
     public func listSchemasPaginator(
         maxResults: Int? = nil,
         registryId: RegistryId? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSchemasInput, ListSchemasResponse> {
         let input = ListSchemasInput(
             maxResults: maxResults, 
@@ -12866,7 +12866,7 @@ extension Glue {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         return .init(
             input: input,
@@ -12888,7 +12888,7 @@ extension Glue {
         maxResults: Int? = nil,
         requestOrigin: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         let input = ListSessionsRequest(
             maxResults: maxResults, 
@@ -12906,7 +12906,7 @@ extension Glue {
     @inlinable
     public func listTableOptimizerRunsPaginator(
         _ input: ListTableOptimizerRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTableOptimizerRunsRequest, ListTableOptimizerRunsResponse> {
         return .init(
             input: input,
@@ -12932,7 +12932,7 @@ extension Glue {
         maxResults: Int? = nil,
         tableName: String,
         type: TableOptimizerType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTableOptimizerRunsRequest, ListTableOptimizerRunsResponse> {
         let input = ListTableOptimizerRunsRequest(
             catalogId: catalogId, 
@@ -12952,7 +12952,7 @@ extension Glue {
     @inlinable
     public func listTriggersPaginator(
         _ input: ListTriggersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTriggersRequest, ListTriggersResponse> {
         return .init(
             input: input,
@@ -12974,7 +12974,7 @@ extension Glue {
         dependentJobName: String? = nil,
         maxResults: Int? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTriggersRequest, ListTriggersResponse> {
         let input = ListTriggersRequest(
             dependentJobName: dependentJobName, 
@@ -12992,7 +12992,7 @@ extension Glue {
     @inlinable
     public func listUsageProfilesPaginator(
         _ input: ListUsageProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListUsageProfilesRequest, ListUsageProfilesResponse> {
         return .init(
             input: input,
@@ -13010,7 +13010,7 @@ extension Glue {
     @inlinable
     public func listUsageProfilesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListUsageProfilesRequest, ListUsageProfilesResponse> {
         let input = ListUsageProfilesRequest(
             maxResults: maxResults
@@ -13026,7 +13026,7 @@ extension Glue {
     @inlinable
     public func listWorkflowsPaginator(
         _ input: ListWorkflowsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         return .init(
             input: input,
@@ -13044,7 +13044,7 @@ extension Glue {
     @inlinable
     public func listWorkflowsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowsRequest, ListWorkflowsResponse> {
         let input = ListWorkflowsRequest(
             maxResults: maxResults
@@ -13060,7 +13060,7 @@ extension Glue {
     @inlinable
     public func searchAssetsPaginator(
         _ input: SearchAssetsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchAssetsInput, SearchAssetsOutput> {
         return .init(
             input: input,
@@ -13084,7 +13084,7 @@ extension Glue {
         maxResults: Int? = nil,
         searchText: String? = nil,
         sort: SearchSort? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchAssetsInput, SearchAssetsOutput> {
         let input = SearchAssetsInput(
             filterClause: filterClause, 
@@ -13103,7 +13103,7 @@ extension Glue {
     @inlinable
     public func searchTablesPaginator(
         _ input: SearchTablesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<SearchTablesRequest, SearchTablesResponse> {
         return .init(
             input: input,
@@ -13133,7 +13133,7 @@ extension Glue {
         resourceShareType: ResourceShareType? = nil,
         searchText: String? = nil,
         sortCriteria: [SortCriterion]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<SearchTablesRequest, SearchTablesResponse> {
         let input = SearchTablesRequest(
             catalogId: catalogId, 

@@ -170,7 +170,7 @@ public struct S3Outposts: AWSService {
     /// Creates an endpoint and associates it with the specified Outpost.  It can take up to 5 minutes for this action to finish.   Related actions include:    DeleteEndpoint     ListEndpoints
     @Sendable
     @inlinable
-    public func createEndpoint(_ input: CreateEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEndpointResult {
+    public func createEndpoint(_ input: CreateEndpointRequest, logger: Logger = .current) async throws -> CreateEndpointResult {
         try await self.client.execute(
             operation: "CreateEndpoint", 
             path: "/S3Outposts/CreateEndpoint", 
@@ -196,7 +196,7 @@ public struct S3Outposts: AWSService {
         outpostId: String,
         securityGroupId: String,
         subnetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEndpointResult {
         let input = CreateEndpointRequest(
             accessType: accessType, 
@@ -211,7 +211,7 @@ public struct S3Outposts: AWSService {
     /// Deletes an endpoint.  It can take up to 5 minutes for this action to finish.   Related actions include:    CreateEndpoint     ListEndpoints
     @Sendable
     @inlinable
-    public func deleteEndpoint(_ input: DeleteEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteEndpoint(_ input: DeleteEndpointRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteEndpoint", 
             path: "/S3Outposts/DeleteEndpoint", 
@@ -231,7 +231,7 @@ public struct S3Outposts: AWSService {
     public func deleteEndpoint(
         endpointId: String,
         outpostId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteEndpointRequest(
             endpointId: endpointId, 
@@ -243,7 +243,7 @@ public struct S3Outposts: AWSService {
     /// Lists endpoints associated with the specified Outpost.  Related actions include:    CreateEndpoint     DeleteEndpoint
     @Sendable
     @inlinable
-    public func listEndpoints(_ input: ListEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEndpointsResult {
+    public func listEndpoints(_ input: ListEndpointsRequest, logger: Logger = .current) async throws -> ListEndpointsResult {
         try await self.client.execute(
             operation: "ListEndpoints", 
             path: "/S3Outposts/ListEndpoints", 
@@ -263,7 +263,7 @@ public struct S3Outposts: AWSService {
     public func listEndpoints(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEndpointsResult {
         let input = ListEndpointsRequest(
             maxResults: maxResults, 
@@ -275,7 +275,7 @@ public struct S3Outposts: AWSService {
     /// Lists the Outposts with S3 on Outposts capacity for your Amazon Web Services account. Includes S3 on Outposts that you have access to as the Outposts owner, or as a shared user from Resource Access Manager (RAM).
     @Sendable
     @inlinable
-    public func listOutpostsWithS3(_ input: ListOutpostsWithS3Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOutpostsWithS3Result {
+    public func listOutpostsWithS3(_ input: ListOutpostsWithS3Request, logger: Logger = .current) async throws -> ListOutpostsWithS3Result {
         try await self.client.execute(
             operation: "ListOutpostsWithS3", 
             path: "/S3Outposts/ListOutpostsWithS3", 
@@ -295,7 +295,7 @@ public struct S3Outposts: AWSService {
     public func listOutpostsWithS3(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOutpostsWithS3Result {
         let input = ListOutpostsWithS3Request(
             maxResults: maxResults, 
@@ -307,7 +307,7 @@ public struct S3Outposts: AWSService {
     /// Lists all endpoints associated with an Outpost that has been shared by Amazon Web Services Resource Access Manager (RAM). Related actions include:    CreateEndpoint     DeleteEndpoint
     @Sendable
     @inlinable
-    public func listSharedEndpoints(_ input: ListSharedEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSharedEndpointsResult {
+    public func listSharedEndpoints(_ input: ListSharedEndpointsRequest, logger: Logger = .current) async throws -> ListSharedEndpointsResult {
         try await self.client.execute(
             operation: "ListSharedEndpoints", 
             path: "/S3Outposts/ListSharedEndpoints", 
@@ -329,7 +329,7 @@ public struct S3Outposts: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         outpostId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSharedEndpointsResult {
         let input = ListSharedEndpointsRequest(
             maxResults: maxResults, 
@@ -361,7 +361,7 @@ extension S3Outposts {
     @inlinable
     public func listEndpointsPaginator(
         _ input: ListEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEndpointsRequest, ListEndpointsResult> {
         return .init(
             input: input,
@@ -379,7 +379,7 @@ extension S3Outposts {
     @inlinable
     public func listEndpointsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEndpointsRequest, ListEndpointsResult> {
         let input = ListEndpointsRequest(
             maxResults: maxResults
@@ -395,7 +395,7 @@ extension S3Outposts {
     @inlinable
     public func listOutpostsWithS3Paginator(
         _ input: ListOutpostsWithS3Request,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOutpostsWithS3Request, ListOutpostsWithS3Result> {
         return .init(
             input: input,
@@ -413,7 +413,7 @@ extension S3Outposts {
     @inlinable
     public func listOutpostsWithS3Paginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOutpostsWithS3Request, ListOutpostsWithS3Result> {
         let input = ListOutpostsWithS3Request(
             maxResults: maxResults
@@ -429,7 +429,7 @@ extension S3Outposts {
     @inlinable
     public func listSharedEndpointsPaginator(
         _ input: ListSharedEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSharedEndpointsRequest, ListSharedEndpointsResult> {
         return .init(
             input: input,
@@ -449,7 +449,7 @@ extension S3Outposts {
     public func listSharedEndpointsPaginator(
         maxResults: Int? = nil,
         outpostId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSharedEndpointsRequest, ListSharedEndpointsResult> {
         let input = ListSharedEndpointsRequest(
             maxResults: maxResults, 

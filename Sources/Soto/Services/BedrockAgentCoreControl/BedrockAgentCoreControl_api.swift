@@ -121,7 +121,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Adds examples to the dataset's DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics).
     @Sendable
     @inlinable
-    public func addDatasetExamples(_ input: AddDatasetExamplesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddDatasetExamplesResponse {
+    public func addDatasetExamples(_ input: AddDatasetExamplesRequest, logger: Logger = .current) async throws -> AddDatasetExamplesResponse {
         try await self.client.execute(
             operation: "AddDatasetExamples", 
             path: "/datasets/{datasetId}/examples/add", 
@@ -143,7 +143,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = AddDatasetExamplesRequest.idempotencyToken(),
         datasetId: String,
         source: DataSourceType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddDatasetExamplesResponse {
         let input = AddDatasetExamplesRequest(
             clientToken: clientToken, 
@@ -156,7 +156,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Atomically creates or updates multiple rate limits for a gateway. The operation updates existing limits with matching keys and creates new limits for new keys. If the operation fails, the service applies no changes. Retry the request after resolving the issue.
     @Sendable
     @inlinable
-    public func batchPutGatewayRateLimits(_ input: BatchPutGatewayRateLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutGatewayRateLimitsResponse {
+    public func batchPutGatewayRateLimits(_ input: BatchPutGatewayRateLimitsRequest, logger: Logger = .current) async throws -> BatchPutGatewayRateLimitsResponse {
         try await self.client.execute(
             operation: "BatchPutGatewayRateLimits", 
             path: "/gateways/{gatewayIdentifier}/rate-limits/batch", 
@@ -178,7 +178,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = BatchPutGatewayRateLimitsRequest.idempotencyToken(),
         gatewayIdentifier: String,
         rateLimits: [BatchPutLimitEntry],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchPutGatewayRateLimitsResponse {
         let input = BatchPutGatewayRateLimitsRequest(
             clientToken: clientToken, 
@@ -191,7 +191,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates an Amazon Bedrock AgentCore Runtime.
     @Sendable
     @inlinable
-    public func createAgentRuntime(_ input: CreateAgentRuntimeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentRuntimeResponse {
+    public func createAgentRuntime(_ input: CreateAgentRuntimeRequest, logger: Logger = .current) async throws -> CreateAgentRuntimeResponse {
         try await self.client.execute(
             operation: "CreateAgentRuntime", 
             path: "/runtimes/", 
@@ -237,7 +237,7 @@ public struct BedrockAgentCoreControl: AWSService {
         requestHeaderConfiguration: RequestHeaderConfiguration? = nil,
         roleArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentRuntimeResponse {
         let input = CreateAgentRuntimeRequest(
             agentRuntimeArtifact: agentRuntimeArtifact, 
@@ -262,7 +262,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates an AgentCore Runtime endpoint.
     @Sendable
     @inlinable
-    public func createAgentRuntimeEndpoint(_ input: CreateAgentRuntimeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentRuntimeEndpointResponse {
+    public func createAgentRuntimeEndpoint(_ input: CreateAgentRuntimeEndpointRequest, logger: Logger = .current) async throws -> CreateAgentRuntimeEndpointResponse {
         try await self.client.execute(
             operation: "CreateAgentRuntimeEndpoint", 
             path: "/runtimes/{agentRuntimeId}/runtime-endpoints/", 
@@ -290,7 +290,7 @@ public struct BedrockAgentCoreControl: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAgentRuntimeEndpointResponse {
         let input = CreateAgentRuntimeEndpointRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -306,7 +306,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new API key credential provider.
     @Sendable
     @inlinable
-    public func createApiKeyCredentialProvider(_ input: CreateApiKeyCredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateApiKeyCredentialProviderResponse {
+    public func createApiKeyCredentialProvider(_ input: CreateApiKeyCredentialProviderRequest, logger: Logger = .current) async throws -> CreateApiKeyCredentialProviderResponse {
         try await self.client.execute(
             operation: "CreateApiKeyCredentialProvider", 
             path: "/identities/CreateApiKeyCredentialProvider", 
@@ -332,7 +332,7 @@ public struct BedrockAgentCoreControl: AWSService {
         apiKeySecretSource: SecretSourceType? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateApiKeyCredentialProviderResponse {
         let input = CreateApiKeyCredentialProviderRequest(
             apiKey: apiKey, 
@@ -347,7 +347,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a custom browser.
     @Sendable
     @inlinable
-    public func createBrowser(_ input: CreateBrowserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBrowserResponse {
+    public func createBrowser(_ input: CreateBrowserRequest, logger: Logger = .current) async throws -> CreateBrowserResponse {
         try await self.client.execute(
             operation: "CreateBrowser", 
             path: "/browsers", 
@@ -385,7 +385,7 @@ public struct BedrockAgentCoreControl: AWSService {
         networkConfiguration: BrowserNetworkConfiguration,
         recording: RecordingConfig? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBrowserResponse {
         let input = CreateBrowserRequest(
             browserSigning: browserSigning, 
@@ -406,7 +406,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a browser profile in Amazon Bedrock AgentCore. A browser profile stores persistent browser data such as cookies, local storage, session storage, and browsing history that can be saved from browser sessions and reused in subsequent sessions.
     @Sendable
     @inlinable
-    public func createBrowserProfile(_ input: CreateBrowserProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBrowserProfileResponse {
+    public func createBrowserProfile(_ input: CreateBrowserProfileRequest, logger: Logger = .current) async throws -> CreateBrowserProfileResponse {
         try await self.client.execute(
             operation: "CreateBrowserProfile", 
             path: "/browser-profiles", 
@@ -430,7 +430,7 @@ public struct BedrockAgentCoreControl: AWSService {
         description: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateBrowserProfileResponse {
         let input = CreateBrowserProfileRequest(
             clientToken: clientToken, 
@@ -444,7 +444,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a capacity provider. A capacity provider defines the Amazon EC2 infrastructure for AgentCore Runtime, including the operating system, allowed instance types, networking, and storage. It also specifies the IAM permissions that AgentCore uses to manage those instances. The capacity provider name must be unique within your account. After you create the capacity provider, it enters a CREATING state and transitions to READY when it is available for use.
     @Sendable
     @inlinable
-    public func createCapacityProvider(_ input: CreateCapacityProviderInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCapacityProviderOutput {
+    public func createCapacityProvider(_ input: CreateCapacityProviderInput, logger: Logger = .current) async throws -> CreateCapacityProviderOutput {
         try await self.client.execute(
             operation: "CreateCapacityProvider", 
             path: "/capacity-providers", 
@@ -472,7 +472,7 @@ public struct BedrockAgentCoreControl: AWSService {
         name: String,
         permissionsConfiguration: PermissionsConfiguration,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCapacityProviderOutput {
         let input = CreateCapacityProviderInput(
             clientToken: clientToken, 
@@ -488,7 +488,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a custom code interpreter.
     @Sendable
     @inlinable
-    public func createCodeInterpreter(_ input: CreateCodeInterpreterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCodeInterpreterResponse {
+    public func createCodeInterpreter(_ input: CreateCodeInterpreterRequest, logger: Logger = .current) async throws -> CreateCodeInterpreterResponse {
         try await self.client.execute(
             operation: "CreateCodeInterpreter", 
             path: "/code-interpreters", 
@@ -520,7 +520,7 @@ public struct BedrockAgentCoreControl: AWSService {
         name: String,
         networkConfiguration: CodeInterpreterNetworkConfiguration,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCodeInterpreterResponse {
         let input = CreateCodeInterpreterRequest(
             certificates: certificates, 
@@ -538,7 +538,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new configuration bundle resource. A configuration bundle stores versioned component configurations for agent evaluation workflows.
     @Sendable
     @inlinable
-    public func createConfigurationBundle(_ input: CreateConfigurationBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationBundleResponse {
+    public func createConfigurationBundle(_ input: CreateConfigurationBundleRequest, logger: Logger = .current) async throws -> CreateConfigurationBundleResponse {
         try await self.client.execute(
             operation: "CreateConfigurationBundle", 
             path: "/configuration-bundles/create", 
@@ -572,7 +572,7 @@ public struct BedrockAgentCoreControl: AWSService {
         description: String? = nil,
         kmsKeyArn: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationBundleResponse {
         let input = CreateConfigurationBundleRequest(
             branchName: branchName, 
@@ -591,7 +591,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new consent portal.
     @Sendable
     @inlinable
-    public func createConsentPortal(_ input: CreateConsentPortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConsentPortalResponse {
+    public func createConsentPortal(_ input: CreateConsentPortalRequest, logger: Logger = .current) async throws -> CreateConsentPortalResponse {
         try await self.client.execute(
             operation: "CreateConsentPortal", 
             path: "/identities/CreateConsentPortal", 
@@ -619,7 +619,7 @@ public struct BedrockAgentCoreControl: AWSService {
         name: String,
         sources: [ConsentPortalSource],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConsentPortalResponse {
         let input = CreateConsentPortalRequest(
             description: description, 
@@ -635,7 +635,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Creates a new dataset resource asynchronously. Returns immediately with status CREATING. Poll GetDataset until status transitions to ACTIVE or CREATE_FAILED.
     @Sendable
     @inlinable
-    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetResponse {
+    public func createDataset(_ input: CreateDatasetRequest, logger: Logger = .current) async throws -> CreateDatasetResponse {
         try await self.client.execute(
             operation: "CreateDataset", 
             path: "/datasets", 
@@ -665,7 +665,7 @@ public struct BedrockAgentCoreControl: AWSService {
         schemaType: DatasetSchemaType,
         source: DataSourceType,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetResponse {
         let input = CreateDatasetRequest(
             clientToken: clientToken, 
@@ -682,7 +682,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Publishes the current DRAFT as a new numbered version. The DRAFT is preserved and remains editable after publishing. Returns immediately with status UPDATING. Poll GetDataset until status transitions to ACTIVE or UPDATE_FAILED.
     @Sendable
     @inlinable
-    public func createDatasetVersion(_ input: CreateDatasetVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetVersionResponse {
+    public func createDatasetVersion(_ input: CreateDatasetVersionRequest, logger: Logger = .current) async throws -> CreateDatasetVersionResponse {
         try await self.client.execute(
             operation: "CreateDatasetVersion", 
             path: "/datasets/{datasetId}/versions", 
@@ -702,7 +702,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func createDatasetVersion(
         clientToken: String? = CreateDatasetVersionRequest.idempotencyToken(),
         datasetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDatasetVersionResponse {
         let input = CreateDatasetVersionRequest(
             clientToken: clientToken, 
@@ -714,7 +714,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Creates a custom evaluator for agent quality assessment. Custom evaluators can use either LLM-as-a-Judge configurations with user-defined prompts, rating scales, and model settings, or code-based configurations with customer-managed Lambda functions to evaluate agent performance at tool call, trace, or session levels.
     @Sendable
     @inlinable
-    public func createEvaluator(_ input: CreateEvaluatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEvaluatorResponse {
+    public func createEvaluator(_ input: CreateEvaluatorRequest, logger: Logger = .current) async throws -> CreateEvaluatorResponse {
         try await self.client.execute(
             operation: "CreateEvaluator", 
             path: "/evaluators/create", 
@@ -744,7 +744,7 @@ public struct BedrockAgentCoreControl: AWSService {
         kmsKeyArn: String? = nil,
         level: EvaluatorLevel,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEvaluatorResponse {
         let input = CreateEvaluatorRequest(
             clientToken: clientToken, 
@@ -761,7 +761,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a gateway for Amazon Bedrock Agent. A gateway serves as an integration point between your agent and external services. If you specify CUSTOM_JWT as the authorizerType, you must provide an authorizerConfiguration.
     @Sendable
     @inlinable
-    public func createGateway(_ input: CreateGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGatewayResponse {
+    public func createGateway(_ input: CreateGatewayRequest, logger: Logger = .current) async throws -> CreateGatewayResponse {
         try await self.client.execute(
             operation: "CreateGateway", 
             path: "/gateways/", 
@@ -803,7 +803,7 @@ public struct BedrockAgentCoreControl: AWSService {
         protocolType: GatewayProtocolType? = nil,
         roleArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGatewayResponse {
         let input = CreateGatewayRequest(
             authorizerConfiguration: authorizerConfiguration, 
@@ -826,7 +826,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a rate limit for a gateway. Rate limits define throttling rules for each dimension that control request rates, token consumption rates, and concurrent connections through the gateway.
     @Sendable
     @inlinable
-    public func createGatewayRateLimit(_ input: CreateGatewayRateLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGatewayRateLimitResponse {
+    public func createGatewayRateLimit(_ input: CreateGatewayRateLimitRequest, logger: Logger = .current) async throws -> CreateGatewayRateLimitResponse {
         try await self.client.execute(
             operation: "CreateGatewayRateLimit", 
             path: "/gateways/{gatewayIdentifier}/rate-limits", 
@@ -854,7 +854,7 @@ public struct BedrockAgentCoreControl: AWSService {
         entries: [LimitEntry],
         gatewayIdentifier: String,
         rateLimitId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGatewayRateLimitResponse {
         let input = CreateGatewayRateLimitRequest(
             clientToken: clientToken, 
@@ -870,7 +870,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a rule for a gateway. Rules define conditions and actions that control how requests are routed and processed through the gateway, including principal-based access control and path-based routing.
     @Sendable
     @inlinable
-    public func createGatewayRule(_ input: CreateGatewayRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGatewayRuleResponse {
+    public func createGatewayRule(_ input: CreateGatewayRuleRequest, logger: Logger = .current) async throws -> CreateGatewayRuleResponse {
         try await self.client.execute(
             operation: "CreateGatewayRule", 
             path: "/gateways/{gatewayIdentifier}/rules", 
@@ -898,7 +898,7 @@ public struct BedrockAgentCoreControl: AWSService {
         description: String? = nil,
         gatewayIdentifier: String,
         priority: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGatewayRuleResponse {
         let input = CreateGatewayRuleRequest(
             actions: actions, 
@@ -914,7 +914,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a target for a gateway. A target defines an endpoint that the gateway can connect to.
     @Sendable
     @inlinable
-    public func createGatewayTarget(_ input: CreateGatewayTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGatewayTargetResponse {
+    public func createGatewayTarget(_ input: CreateGatewayTargetRequest, logger: Logger = .current) async throws -> CreateGatewayTargetResponse {
         try await self.client.execute(
             operation: "CreateGatewayTarget", 
             path: "/gateways/{gatewayIdentifier}/targets/", 
@@ -946,7 +946,7 @@ public struct BedrockAgentCoreControl: AWSService {
         name: String? = nil,
         privateEndpoint: PrivateEndpoint? = nil,
         targetConfiguration: TargetConfiguration,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGatewayTargetResponse {
         let input = CreateGatewayTargetRequest(
             clientToken: clientToken, 
@@ -964,7 +964,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to create a harness.
     @Sendable
     @inlinable
-    public func createHarness(_ input: CreateHarnessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHarnessResponse {
+    public func createHarness(_ input: CreateHarnessRequest, logger: Logger = .current) async throws -> CreateHarnessResponse {
         try await self.client.execute(
             operation: "CreateHarness", 
             path: "/harnesses", 
@@ -1018,7 +1018,7 @@ public struct BedrockAgentCoreControl: AWSService {
         timeoutSeconds: Int? = nil,
         tools: [HarnessTool]? = nil,
         truncation: HarnessTruncationConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHarnessResponse {
         let input = CreateHarnessRequest(
             allowedTools: allowedTools, 
@@ -1047,7 +1047,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to create a harness endpoint.
     @Sendable
     @inlinable
-    public func createHarnessEndpoint(_ input: CreateHarnessEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHarnessEndpointResponse {
+    public func createHarnessEndpoint(_ input: CreateHarnessEndpointRequest, logger: Logger = .current) async throws -> CreateHarnessEndpointResponse {
         try await self.client.execute(
             operation: "CreateHarnessEndpoint", 
             path: "/harnesses/{harnessId}/endpoints", 
@@ -1075,7 +1075,7 @@ public struct BedrockAgentCoreControl: AWSService {
         harnessId: String,
         tags: [String: String]? = nil,
         targetVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateHarnessEndpointResponse {
         let input = CreateHarnessEndpointRequest(
             clientToken: clientToken, 
@@ -1091,7 +1091,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new Amazon Bedrock AgentCore Memory resource.
     @Sendable
     @inlinable
-    public func createMemory(_ input: CreateMemoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMemoryOutput {
+    public func createMemory(_ input: CreateMemoryInput, logger: Logger = .current) async throws -> CreateMemoryOutput {
         try await self.client.execute(
             operation: "CreateMemory", 
             path: "/memories/create", 
@@ -1129,7 +1129,7 @@ public struct BedrockAgentCoreControl: AWSService {
         namespaceKeys: [NamespaceKeyEntry]? = nil,
         streamDeliveryResources: StreamDeliveryResources? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMemoryOutput {
         let input = CreateMemoryInput(
             clientToken: clientToken, 
@@ -1150,7 +1150,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new OAuth2 credential provider.
     @Sendable
     @inlinable
-    public func createOauth2CredentialProvider(_ input: CreateOauth2CredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOauth2CredentialProviderResponse {
+    public func createOauth2CredentialProvider(_ input: CreateOauth2CredentialProviderRequest, logger: Logger = .current) async throws -> CreateOauth2CredentialProviderResponse {
         try await self.client.execute(
             operation: "CreateOauth2CredentialProvider", 
             path: "/identities/CreateOauth2CredentialProvider", 
@@ -1174,7 +1174,7 @@ public struct BedrockAgentCoreControl: AWSService {
         name: String,
         oauth2ProviderConfigInput: Oauth2ProviderConfigInput,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOauth2CredentialProviderResponse {
         let input = CreateOauth2CredentialProviderRequest(
             credentialProviderVendor: credentialProviderVendor, 
@@ -1188,7 +1188,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Creates an online evaluation configuration for continuous monitoring of agent performance. Online evaluation automatically samples live traffic from CloudWatch logs at specified rates and applies evaluators to assess agent quality in production.
     @Sendable
     @inlinable
-    public func createOnlineEvaluationConfig(_ input: CreateOnlineEvaluationConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOnlineEvaluationConfigResponse {
+    public func createOnlineEvaluationConfig(_ input: CreateOnlineEvaluationConfigRequest, logger: Logger = .current) async throws -> CreateOnlineEvaluationConfigResponse {
         try await self.client.execute(
             operation: "CreateOnlineEvaluationConfig", 
             path: "/online-evaluation-configs/create", 
@@ -1228,7 +1228,7 @@ public struct BedrockAgentCoreControl: AWSService {
         outputConfig: OutputConfig? = nil,
         rule: Rule,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateOnlineEvaluationConfigResponse {
         let input = CreateOnlineEvaluationConfigRequest(
             clientToken: clientToken, 
@@ -1250,7 +1250,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new payment connector for a payment manager. A payment connector integrates with a supported payment provider to enable payment processing capabilities.
     @Sendable
     @inlinable
-    public func createPaymentConnector(_ input: CreatePaymentConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePaymentConnectorResponse {
+    public func createPaymentConnector(_ input: CreatePaymentConnectorRequest, logger: Logger = .current) async throws -> CreatePaymentConnectorResponse {
         try await self.client.execute(
             operation: "CreatePaymentConnector", 
             path: "/payments/managers/{paymentManagerId}/connectors", 
@@ -1280,7 +1280,7 @@ public struct BedrockAgentCoreControl: AWSService {
         paymentManagerId: String,
         provisionMode: PaymentConnectorProvisionMode? = nil,
         type: PaymentConnectorType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePaymentConnectorResponse {
         let input = CreatePaymentConnectorRequest(
             clientToken: clientToken, 
@@ -1297,7 +1297,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new payment credential provider for storing authentication credentials used by payment connectors to communicate with external payment providers.
     @Sendable
     @inlinable
-    public func createPaymentCredentialProvider(_ input: CreatePaymentCredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePaymentCredentialProviderResponse {
+    public func createPaymentCredentialProvider(_ input: CreatePaymentCredentialProviderRequest, logger: Logger = .current) async throws -> CreatePaymentCredentialProviderResponse {
         try await self.client.execute(
             operation: "CreatePaymentCredentialProvider", 
             path: "/identities/CreatePaymentCredentialProvider", 
@@ -1321,7 +1321,7 @@ public struct BedrockAgentCoreControl: AWSService {
         name: String,
         providerConfigurationInput: PaymentProviderConfigurationInput,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePaymentCredentialProviderResponse {
         let input = CreatePaymentCredentialProviderRequest(
             credentialProviderVendor: credentialProviderVendor, 
@@ -1335,7 +1335,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new payment manager in your Amazon Web Services account. A payment manager serves as the top-level resource for managing payment processing capabilities, including payment connectors that integrate with supported payment providers. If you specify CUSTOM_JWT as the authorizerType, you must provide an authorizerConfiguration.
     @Sendable
     @inlinable
-    public func createPaymentManager(_ input: CreatePaymentManagerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePaymentManagerResponse {
+    public func createPaymentManager(_ input: CreatePaymentManagerRequest, logger: Logger = .current) async throws -> CreatePaymentManagerResponse {
         try await self.client.execute(
             operation: "CreatePaymentManager", 
             path: "/payments/managers", 
@@ -1367,7 +1367,7 @@ public struct BedrockAgentCoreControl: AWSService {
         name: String,
         roleArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePaymentManagerResponse {
         let input = CreatePaymentManagerRequest(
             authorizerConfiguration: authorizerConfiguration, 
@@ -1385,7 +1385,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a policy within the AgentCore Policy system. Policies provide real-time, deterministic control over agentic interactions with AgentCore Gateway. Using Cedar or Dogwood, you can define fine-grained policies that specify which interactions with Gateway tools are permitted based on input parameters and OAuth claims, ensuring agents operate within defined boundaries and business rules. The policy is validated during creation against the Cedar schema generated from the Gateway's tools' input schemas, which defines the available tools, their parameters, and expected data types. This is an asynchronous operation. Use the GetPolicy operation to poll the status field to track completion. If the new policy is a temporal policy, creating it invalidates the policy engine's active temporal sessions. For more information about temporal policy sessions, see session-based temporal policies. The policy engine returns an HTTP 409 ConflictException to in-flight sessions. To resume, you must start a new session with a new session ID.
     @Sendable
     @inlinable
-    public func createPolicy(_ input: CreatePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyResponse {
+    public func createPolicy(_ input: CreatePolicyRequest, logger: Logger = .current) async throws -> CreatePolicyResponse {
         try await self.client.execute(
             operation: "CreatePolicy", 
             path: "/policy-engines/{policyEngineId}/policies", 
@@ -1415,7 +1415,7 @@ public struct BedrockAgentCoreControl: AWSService {
         name: String,
         policyEngineId: String,
         validationMode: PolicyValidationMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyResponse {
         let input = CreatePolicyRequest(
             clientToken: clientToken, 
@@ -1432,7 +1432,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new policy engine within the AgentCore Policy system. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with Gateways (each Gateway can be associated with at most one policy engine, but multiple Gateways can be associated with the same engine), the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies. This is an asynchronous operation. Use the GetPolicyEngine operation to poll the status field to track completion.
     @Sendable
     @inlinable
-    public func createPolicyEngine(_ input: CreatePolicyEngineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePolicyEngineResponse {
+    public func createPolicyEngine(_ input: CreatePolicyEngineRequest, logger: Logger = .current) async throws -> CreatePolicyEngineResponse {
         try await self.client.execute(
             operation: "CreatePolicyEngine", 
             path: "/policy-engines", 
@@ -1458,7 +1458,7 @@ public struct BedrockAgentCoreControl: AWSService {
         encryptionKeyArn: String? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreatePolicyEngineResponse {
         let input = CreatePolicyEngineRequest(
             clientToken: clientToken, 
@@ -1473,7 +1473,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new registry in your Amazon Web Services account. A registry serves as a centralized catalog for organizing and managing registry records, including MCP servers, A2A agents, agent skills, and custom resource types. If you specify CUSTOM_JWT as the authorizerType, you must provide an authorizerConfiguration.
     @Sendable
     @inlinable
-    public func createRegistry(_ input: CreateRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistryResponse {
+    public func createRegistry(_ input: CreateRegistryRequest, logger: Logger = .current) async throws -> CreateRegistryResponse {
         try await self.client.execute(
             operation: "CreateRegistry", 
             path: "/registries", 
@@ -1501,7 +1501,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = CreateRegistryRequest.idempotencyToken(),
         description: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistryResponse {
         let input = CreateRegistryRequest(
             approvalConfiguration: approvalConfiguration, 
@@ -1517,7 +1517,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new registry record within the specified registry. A registry record represents an individual AI resource's metadata in the registry. This could be an MCP server (and associated tools), A2A agent, agent skill, or a custom resource with a custom schema. The record is processed asynchronously and returns HTTP 202 Accepted.
     @Sendable
     @inlinable
-    public func createRegistryRecord(_ input: CreateRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistryRecordResponse {
+    public func createRegistryRecord(_ input: CreateRegistryRecordRequest, logger: Logger = .current) async throws -> CreateRegistryRecordResponse {
         try await self.client.execute(
             operation: "CreateRegistryRecord", 
             path: "/registries/{registryId}/records", 
@@ -1551,7 +1551,7 @@ public struct BedrockAgentCoreControl: AWSService {
         registryId: String,
         synchronizationConfiguration: SynchronizationConfiguration? = nil,
         synchronizationType: SynchronizationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateRegistryRecordResponse {
         let input = CreateRegistryRecordRequest(
             clientToken: clientToken, 
@@ -1570,7 +1570,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates a new workload identity.
     @Sendable
     @inlinable
-    public func createWorkloadIdentity(_ input: CreateWorkloadIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkloadIdentityResponse {
+    public func createWorkloadIdentity(_ input: CreateWorkloadIdentityRequest, logger: Logger = .current) async throws -> CreateWorkloadIdentityResponse {
         try await self.client.execute(
             operation: "CreateWorkloadIdentity", 
             path: "/identities/CreateWorkloadIdentity", 
@@ -1592,7 +1592,7 @@ public struct BedrockAgentCoreControl: AWSService {
         allowedResourceOauth2ReturnUrls: [String]? = nil,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkloadIdentityResponse {
         let input = CreateWorkloadIdentityRequest(
             allowedResourceOauth2ReturnUrls: allowedResourceOauth2ReturnUrls, 
@@ -1605,7 +1605,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes an Amazon Bedrock AgentCore Runtime, or a single version of an AgentCore Runtime when you provide the version qualifier.
     @Sendable
     @inlinable
-    public func deleteAgentRuntime(_ input: DeleteAgentRuntimeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentRuntimeResponse {
+    public func deleteAgentRuntime(_ input: DeleteAgentRuntimeRequest, logger: Logger = .current) async throws -> DeleteAgentRuntimeResponse {
         try await self.client.execute(
             operation: "DeleteAgentRuntime", 
             path: "/runtimes/{agentRuntimeId}/", 
@@ -1627,7 +1627,7 @@ public struct BedrockAgentCoreControl: AWSService {
         agentRuntimeId: String,
         agentRuntimeVersion: String? = nil,
         clientToken: String? = DeleteAgentRuntimeRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentRuntimeResponse {
         let input = DeleteAgentRuntimeRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -1640,7 +1640,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes an AgentCore Runtime endpoint.
     @Sendable
     @inlinable
-    public func deleteAgentRuntimeEndpoint(_ input: DeleteAgentRuntimeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentRuntimeEndpointResponse {
+    public func deleteAgentRuntimeEndpoint(_ input: DeleteAgentRuntimeEndpointRequest, logger: Logger = .current) async throws -> DeleteAgentRuntimeEndpointResponse {
         try await self.client.execute(
             operation: "DeleteAgentRuntimeEndpoint", 
             path: "/runtimes/{agentRuntimeId}/runtime-endpoints/{endpointName}/", 
@@ -1662,7 +1662,7 @@ public struct BedrockAgentCoreControl: AWSService {
         agentRuntimeId: String,
         clientToken: String? = DeleteAgentRuntimeEndpointRequest.idempotencyToken(),
         endpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAgentRuntimeEndpointResponse {
         let input = DeleteAgentRuntimeEndpointRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -1675,7 +1675,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes an API key credential provider.
     @Sendable
     @inlinable
-    public func deleteApiKeyCredentialProvider(_ input: DeleteApiKeyCredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteApiKeyCredentialProviderResponse {
+    public func deleteApiKeyCredentialProvider(_ input: DeleteApiKeyCredentialProviderRequest, logger: Logger = .current) async throws -> DeleteApiKeyCredentialProviderResponse {
         try await self.client.execute(
             operation: "DeleteApiKeyCredentialProvider", 
             path: "/identities/DeleteApiKeyCredentialProvider", 
@@ -1693,7 +1693,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteApiKeyCredentialProvider(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteApiKeyCredentialProviderResponse {
         let input = DeleteApiKeyCredentialProviderRequest(
             name: name
@@ -1704,7 +1704,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a custom browser.
     @Sendable
     @inlinable
-    public func deleteBrowser(_ input: DeleteBrowserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBrowserResponse {
+    public func deleteBrowser(_ input: DeleteBrowserRequest, logger: Logger = .current) async throws -> DeleteBrowserResponse {
         try await self.client.execute(
             operation: "DeleteBrowser", 
             path: "/browsers/{browserId}", 
@@ -1724,7 +1724,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteBrowser(
         browserId: String,
         clientToken: String? = DeleteBrowserRequest.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBrowserResponse {
         let input = DeleteBrowserRequest(
             browserId: browserId, 
@@ -1736,7 +1736,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a browser profile.
     @Sendable
     @inlinable
-    public func deleteBrowserProfile(_ input: DeleteBrowserProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBrowserProfileResponse {
+    public func deleteBrowserProfile(_ input: DeleteBrowserProfileRequest, logger: Logger = .current) async throws -> DeleteBrowserProfileResponse {
         try await self.client.execute(
             operation: "DeleteBrowserProfile", 
             path: "/browser-profiles/{profileId}", 
@@ -1756,7 +1756,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteBrowserProfile(
         clientToken: String? = DeleteBrowserProfileRequest.idempotencyToken(),
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteBrowserProfileResponse {
         let input = DeleteBrowserProfileRequest(
             clientToken: clientToken, 
@@ -1768,7 +1768,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a capacity provider. Before you delete a capacity provider, disassociate all agent runtimes and runtime versions that reference it. If any references remain, the operation fails.
     @Sendable
     @inlinable
-    public func deleteCapacityProvider(_ input: DeleteCapacityProviderInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCapacityProviderOutput {
+    public func deleteCapacityProvider(_ input: DeleteCapacityProviderInput, logger: Logger = .current) async throws -> DeleteCapacityProviderOutput {
         try await self.client.execute(
             operation: "DeleteCapacityProvider", 
             path: "/capacity-providers/{capacityProviderId}", 
@@ -1788,7 +1788,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteCapacityProvider(
         capacityProviderId: String,
         clientToken: String? = DeleteCapacityProviderInput.idempotencyToken(),
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCapacityProviderOutput {
         let input = DeleteCapacityProviderInput(
             capacityProviderId: capacityProviderId, 
@@ -1800,7 +1800,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a custom code interpreter.
     @Sendable
     @inlinable
-    public func deleteCodeInterpreter(_ input: DeleteCodeInterpreterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCodeInterpreterResponse {
+    public func deleteCodeInterpreter(_ input: DeleteCodeInterpreterRequest, logger: Logger = .current) async throws -> DeleteCodeInterpreterResponse {
         try await self.client.execute(
             operation: "DeleteCodeInterpreter", 
             path: "/code-interpreters/{codeInterpreterId}", 
@@ -1820,7 +1820,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteCodeInterpreter(
         clientToken: String? = DeleteCodeInterpreterRequest.idempotencyToken(),
         codeInterpreterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCodeInterpreterResponse {
         let input = DeleteCodeInterpreterRequest(
             clientToken: clientToken, 
@@ -1832,7 +1832,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a configuration bundle and all of its versions.
     @Sendable
     @inlinable
-    public func deleteConfigurationBundle(_ input: DeleteConfigurationBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationBundleResponse {
+    public func deleteConfigurationBundle(_ input: DeleteConfigurationBundleRequest, logger: Logger = .current) async throws -> DeleteConfigurationBundleResponse {
         try await self.client.execute(
             operation: "DeleteConfigurationBundle", 
             path: "/configuration-bundles/{bundleId}", 
@@ -1850,7 +1850,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteConfigurationBundle(
         bundleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationBundleResponse {
         let input = DeleteConfigurationBundleRequest(
             bundleId: bundleId
@@ -1861,7 +1861,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a consent portal.
     @Sendable
     @inlinable
-    public func deleteConsentPortal(_ input: DeleteConsentPortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConsentPortalResponse {
+    public func deleteConsentPortal(_ input: DeleteConsentPortalRequest, logger: Logger = .current) async throws -> DeleteConsentPortalResponse {
         try await self.client.execute(
             operation: "DeleteConsentPortal", 
             path: "/identities/DeleteConsentPortal", 
@@ -1879,7 +1879,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteConsentPortal(
         consentPortalIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConsentPortalResponse {
         let input = DeleteConsentPortalRequest(
             consentPortalIdentifier: consentPortalIdentifier
@@ -1890,7 +1890,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Deletes a dataset version or an entire dataset asynchronously. If datasetVersion is absent, deletes all versions and the dataset record itself. If provided, deletes only that specific version.
     @Sendable
     @inlinable
-    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatasetResponse {
+    public func deleteDataset(_ input: DeleteDatasetRequest, logger: Logger = .current) async throws -> DeleteDatasetResponse {
         try await self.client.execute(
             operation: "DeleteDataset", 
             path: "/datasets/{datasetId}", 
@@ -1910,7 +1910,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteDataset(
         datasetId: String,
         datasetVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDatasetResponse {
         let input = DeleteDatasetRequest(
             datasetId: datasetId, 
@@ -1922,7 +1922,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Deletes specific examples by ID from DRAFT. All example IDs are validated before any deletes occur. If any ID does not exist in DRAFT, the entire batch is rejected (all-or-nothing semantics).
     @Sendable
     @inlinable
-    public func deleteDatasetExamples(_ input: DeleteDatasetExamplesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatasetExamplesResponse {
+    public func deleteDatasetExamples(_ input: DeleteDatasetExamplesRequest, logger: Logger = .current) async throws -> DeleteDatasetExamplesResponse {
         try await self.client.execute(
             operation: "DeleteDatasetExamples", 
             path: "/datasets/{datasetId}/examples/delete", 
@@ -1944,7 +1944,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = DeleteDatasetExamplesRequest.idempotencyToken(),
         datasetId: String,
         exampleIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDatasetExamplesResponse {
         let input = DeleteDatasetExamplesRequest(
             clientToken: clientToken, 
@@ -1957,7 +1957,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Deletes a custom evaluator. Builtin evaluators cannot be deleted. The evaluator must not be referenced by any active online evaluation configurations.
     @Sendable
     @inlinable
-    public func deleteEvaluator(_ input: DeleteEvaluatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEvaluatorResponse {
+    public func deleteEvaluator(_ input: DeleteEvaluatorRequest, logger: Logger = .current) async throws -> DeleteEvaluatorResponse {
         try await self.client.execute(
             operation: "DeleteEvaluator", 
             path: "/evaluators/{evaluatorId}", 
@@ -1975,7 +1975,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteEvaluator(
         evaluatorId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEvaluatorResponse {
         let input = DeleteEvaluatorRequest(
             evaluatorId: evaluatorId
@@ -1986,7 +1986,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a gateway.
     @Sendable
     @inlinable
-    public func deleteGateway(_ input: DeleteGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGatewayResponse {
+    public func deleteGateway(_ input: DeleteGatewayRequest, logger: Logger = .current) async throws -> DeleteGatewayResponse {
         try await self.client.execute(
             operation: "DeleteGateway", 
             path: "/gateways/{gatewayIdentifier}/", 
@@ -2004,7 +2004,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteGateway(
         gatewayIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGatewayResponse {
         let input = DeleteGatewayRequest(
             gatewayIdentifier: gatewayIdentifier
@@ -2015,7 +2015,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a gateway rate limit.
     @Sendable
     @inlinable
-    public func deleteGatewayRateLimit(_ input: DeleteGatewayRateLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGatewayRateLimitResponse {
+    public func deleteGatewayRateLimit(_ input: DeleteGatewayRateLimitRequest, logger: Logger = .current) async throws -> DeleteGatewayRateLimitResponse {
         try await self.client.execute(
             operation: "DeleteGatewayRateLimit", 
             path: "/gateways/{gatewayIdentifier}/rate-limits/{rateLimitId}", 
@@ -2035,7 +2035,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteGatewayRateLimit(
         gatewayIdentifier: String,
         rateLimitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGatewayRateLimitResponse {
         let input = DeleteGatewayRateLimitRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -2047,7 +2047,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a gateway rule.
     @Sendable
     @inlinable
-    public func deleteGatewayRule(_ input: DeleteGatewayRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGatewayRuleResponse {
+    public func deleteGatewayRule(_ input: DeleteGatewayRuleRequest, logger: Logger = .current) async throws -> DeleteGatewayRuleResponse {
         try await self.client.execute(
             operation: "DeleteGatewayRule", 
             path: "/gateways/{gatewayIdentifier}/rules/{ruleId}", 
@@ -2067,7 +2067,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteGatewayRule(
         gatewayIdentifier: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGatewayRuleResponse {
         let input = DeleteGatewayRuleRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -2079,7 +2079,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a gateway target. You cannot delete a target that is in a pending authorization state (CREATE_PENDING_AUTH, UPDATE_PENDING_AUTH, or SYNCHRONIZE_PENDING_AUTH). Wait for the authorization to complete or fail before deleting the target.
     @Sendable
     @inlinable
-    public func deleteGatewayTarget(_ input: DeleteGatewayTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGatewayTargetResponse {
+    public func deleteGatewayTarget(_ input: DeleteGatewayTargetRequest, logger: Logger = .current) async throws -> DeleteGatewayTargetResponse {
         try await self.client.execute(
             operation: "DeleteGatewayTarget", 
             path: "/gateways/{gatewayIdentifier}/targets/{targetId}/", 
@@ -2099,7 +2099,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteGatewayTarget(
         gatewayIdentifier: String,
         targetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGatewayTargetResponse {
         let input = DeleteGatewayTargetRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -2111,7 +2111,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to delete a Harness.
     @Sendable
     @inlinable
-    public func deleteHarness(_ input: DeleteHarnessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHarnessResponse {
+    public func deleteHarness(_ input: DeleteHarnessRequest, logger: Logger = .current) async throws -> DeleteHarnessResponse {
         try await self.client.execute(
             operation: "DeleteHarness", 
             path: "/harnesses/{harnessId}", 
@@ -2133,7 +2133,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = DeleteHarnessRequest.idempotencyToken(),
         deleteManagedMemory: Bool? = nil,
         harnessId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHarnessResponse {
         let input = DeleteHarnessRequest(
             clientToken: clientToken, 
@@ -2146,7 +2146,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to delete a harness endpoint.
     @Sendable
     @inlinable
-    public func deleteHarnessEndpoint(_ input: DeleteHarnessEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHarnessEndpointResponse {
+    public func deleteHarnessEndpoint(_ input: DeleteHarnessEndpointRequest, logger: Logger = .current) async throws -> DeleteHarnessEndpointResponse {
         try await self.client.execute(
             operation: "DeleteHarnessEndpoint", 
             path: "/harnesses/{harnessId}/endpoints/{endpointName}", 
@@ -2168,7 +2168,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = DeleteHarnessEndpointRequest.idempotencyToken(),
         endpointName: String,
         harnessId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteHarnessEndpointResponse {
         let input = DeleteHarnessEndpointRequest(
             clientToken: clientToken, 
@@ -2181,7 +2181,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes an Amazon Bedrock AgentCore Memory resource. When you delete a memory resource, it is permanently removed.
     @Sendable
     @inlinable
-    public func deleteMemory(_ input: DeleteMemoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMemoryOutput {
+    public func deleteMemory(_ input: DeleteMemoryInput, logger: Logger = .current) async throws -> DeleteMemoryOutput {
         try await self.client.execute(
             operation: "DeleteMemory", 
             path: "/memories/{memoryId}/delete", 
@@ -2201,7 +2201,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteMemory(
         clientToken: String? = DeleteMemoryInput.idempotencyToken(),
         memoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMemoryOutput {
         let input = DeleteMemoryInput(
             clientToken: clientToken, 
@@ -2213,7 +2213,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes an OAuth2 credential provider.
     @Sendable
     @inlinable
-    public func deleteOauth2CredentialProvider(_ input: DeleteOauth2CredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOauth2CredentialProviderResponse {
+    public func deleteOauth2CredentialProvider(_ input: DeleteOauth2CredentialProviderRequest, logger: Logger = .current) async throws -> DeleteOauth2CredentialProviderResponse {
         try await self.client.execute(
             operation: "DeleteOauth2CredentialProvider", 
             path: "/identities/DeleteOauth2CredentialProvider", 
@@ -2231,7 +2231,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteOauth2CredentialProvider(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOauth2CredentialProviderResponse {
         let input = DeleteOauth2CredentialProviderRequest(
             name: name
@@ -2242,7 +2242,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Deletes an online evaluation configuration and stops any ongoing evaluation processes associated with it.
     @Sendable
     @inlinable
-    public func deleteOnlineEvaluationConfig(_ input: DeleteOnlineEvaluationConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOnlineEvaluationConfigResponse {
+    public func deleteOnlineEvaluationConfig(_ input: DeleteOnlineEvaluationConfigRequest, logger: Logger = .current) async throws -> DeleteOnlineEvaluationConfigResponse {
         try await self.client.execute(
             operation: "DeleteOnlineEvaluationConfig", 
             path: "/online-evaluation-configs/{onlineEvaluationConfigId}", 
@@ -2260,7 +2260,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteOnlineEvaluationConfig(
         onlineEvaluationConfigId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteOnlineEvaluationConfigResponse {
         let input = DeleteOnlineEvaluationConfigRequest(
             onlineEvaluationConfigId: onlineEvaluationConfigId
@@ -2271,7 +2271,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a payment connector.
     @Sendable
     @inlinable
-    public func deletePaymentConnector(_ input: DeletePaymentConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePaymentConnectorResponse {
+    public func deletePaymentConnector(_ input: DeletePaymentConnectorRequest, logger: Logger = .current) async throws -> DeletePaymentConnectorResponse {
         try await self.client.execute(
             operation: "DeletePaymentConnector", 
             path: "/payments/managers/{paymentManagerId}/connectors/{paymentConnectorId}", 
@@ -2293,7 +2293,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = DeletePaymentConnectorRequest.idempotencyToken(),
         paymentConnectorId: String,
         paymentManagerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePaymentConnectorResponse {
         let input = DeletePaymentConnectorRequest(
             clientToken: clientToken, 
@@ -2306,7 +2306,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a payment credential provider and its associated stored credentials.
     @Sendable
     @inlinable
-    public func deletePaymentCredentialProvider(_ input: DeletePaymentCredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePaymentCredentialProviderResponse {
+    public func deletePaymentCredentialProvider(_ input: DeletePaymentCredentialProviderRequest, logger: Logger = .current) async throws -> DeletePaymentCredentialProviderResponse {
         try await self.client.execute(
             operation: "DeletePaymentCredentialProvider", 
             path: "/identities/DeletePaymentCredentialProvider", 
@@ -2324,7 +2324,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deletePaymentCredentialProvider(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePaymentCredentialProviderResponse {
         let input = DeletePaymentCredentialProviderRequest(
             name: name
@@ -2335,7 +2335,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a payment manager. All payment connectors associated with the payment manager must be deleted before the payment manager can be deleted. This operation initiates the deletion process asynchronously.
     @Sendable
     @inlinable
-    public func deletePaymentManager(_ input: DeletePaymentManagerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePaymentManagerResponse {
+    public func deletePaymentManager(_ input: DeletePaymentManagerRequest, logger: Logger = .current) async throws -> DeletePaymentManagerResponse {
         try await self.client.execute(
             operation: "DeletePaymentManager", 
             path: "/payments/managers/{paymentManagerId}", 
@@ -2355,7 +2355,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deletePaymentManager(
         clientToken: String? = DeletePaymentManagerRequest.idempotencyToken(),
         paymentManagerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePaymentManagerResponse {
         let input = DeletePaymentManagerRequest(
             clientToken: clientToken, 
@@ -2367,7 +2367,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes an existing policy from the AgentCore Policy system. Once deleted, the policy can no longer be used for agent behavior control and all references to it become invalid. This is an asynchronous operation. Use the GetPolicy operation to poll the status field to track completion.
     @Sendable
     @inlinable
-    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyResponse {
+    public func deletePolicy(_ input: DeletePolicyRequest, logger: Logger = .current) async throws -> DeletePolicyResponse {
         try await self.client.execute(
             operation: "DeletePolicy", 
             path: "/policy-engines/{policyEngineId}/policies/{policyId}", 
@@ -2387,7 +2387,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deletePolicy(
         policyEngineId: String,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePolicyResponse {
         let input = DeletePolicyRequest(
             policyEngineId: policyEngineId, 
@@ -2399,7 +2399,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes an existing policy engine from the AgentCore Policy system. The policy engine must not have any associated policies before deletion. Once deleted, the policy engine and all its configurations become unavailable for policy management and evaluation. This is an asynchronous operation. Use the GetPolicyEngine operation to poll the status field to track completion.
     @Sendable
     @inlinable
-    public func deletePolicyEngine(_ input: DeletePolicyEngineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyEngineResponse {
+    public func deletePolicyEngine(_ input: DeletePolicyEngineRequest, logger: Logger = .current) async throws -> DeletePolicyEngineResponse {
         try await self.client.execute(
             operation: "DeletePolicyEngine", 
             path: "/policy-engines/{policyEngineId}", 
@@ -2417,7 +2417,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deletePolicyEngine(
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeletePolicyEngineResponse {
         let input = DeletePolicyEngineRequest(
             policyEngineId: policyEngineId
@@ -2428,7 +2428,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a registry. The registry must contain zero records before it can be deleted. This operation initiates the deletion process asynchronously.
     @Sendable
     @inlinable
-    public func deleteRegistry(_ input: DeleteRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistryResponse {
+    public func deleteRegistry(_ input: DeleteRegistryRequest, logger: Logger = .current) async throws -> DeleteRegistryResponse {
         try await self.client.execute(
             operation: "DeleteRegistry", 
             path: "/registries/{registryId}", 
@@ -2446,7 +2446,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteRegistry(
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegistryResponse {
         let input = DeleteRegistryRequest(
             registryId: registryId
@@ -2457,7 +2457,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a registry record. The record's status transitions to DELETING and the record is removed asynchronously.
     @Sendable
     @inlinable
-    public func deleteRegistryRecord(_ input: DeleteRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRegistryRecordResponse {
+    public func deleteRegistryRecord(_ input: DeleteRegistryRecordRequest, logger: Logger = .current) async throws -> DeleteRegistryRecordResponse {
         try await self.client.execute(
             operation: "DeleteRegistryRecord", 
             path: "/registries/{registryId}/records/{recordId}", 
@@ -2477,7 +2477,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func deleteRegistryRecord(
         recordId: String,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteRegistryRecordResponse {
         let input = DeleteRegistryRecordRequest(
             recordId: recordId, 
@@ -2489,7 +2489,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes the resource-based policy for a specified resource.  This feature is currently available only for AgentCore Runtime and Gateway.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/resourcepolicy/{resourceArn}", 
@@ -2507,7 +2507,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -2518,7 +2518,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Deletes a workload identity.
     @Sendable
     @inlinable
-    public func deleteWorkloadIdentity(_ input: DeleteWorkloadIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkloadIdentityResponse {
+    public func deleteWorkloadIdentity(_ input: DeleteWorkloadIdentityRequest, logger: Logger = .current) async throws -> DeleteWorkloadIdentityResponse {
         try await self.client.execute(
             operation: "DeleteWorkloadIdentity", 
             path: "/identities/DeleteWorkloadIdentity", 
@@ -2536,7 +2536,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func deleteWorkloadIdentity(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkloadIdentityResponse {
         let input = DeleteWorkloadIdentityRequest(
             name: name
@@ -2547,7 +2547,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Gets an Amazon Bedrock AgentCore Runtime.
     @Sendable
     @inlinable
-    public func getAgentRuntime(_ input: GetAgentRuntimeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentRuntimeResponse {
+    public func getAgentRuntime(_ input: GetAgentRuntimeRequest, logger: Logger = .current) async throws -> GetAgentRuntimeResponse {
         try await self.client.execute(
             operation: "GetAgentRuntime", 
             path: "/runtimes/{agentRuntimeId}/", 
@@ -2567,7 +2567,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getAgentRuntime(
         agentRuntimeId: String,
         agentRuntimeVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentRuntimeResponse {
         let input = GetAgentRuntimeRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -2579,7 +2579,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Gets information about an Amazon Secure AgentEndpoint.
     @Sendable
     @inlinable
-    public func getAgentRuntimeEndpoint(_ input: GetAgentRuntimeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentRuntimeEndpointResponse {
+    public func getAgentRuntimeEndpoint(_ input: GetAgentRuntimeEndpointRequest, logger: Logger = .current) async throws -> GetAgentRuntimeEndpointResponse {
         try await self.client.execute(
             operation: "GetAgentRuntimeEndpoint", 
             path: "/runtimes/{agentRuntimeId}/runtime-endpoints/{endpointName}/", 
@@ -2599,7 +2599,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getAgentRuntimeEndpoint(
         agentRuntimeId: String,
         endpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAgentRuntimeEndpointResponse {
         let input = GetAgentRuntimeEndpointRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -2611,7 +2611,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about an API key credential provider.
     @Sendable
     @inlinable
-    public func getApiKeyCredentialProvider(_ input: GetApiKeyCredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetApiKeyCredentialProviderResponse {
+    public func getApiKeyCredentialProvider(_ input: GetApiKeyCredentialProviderRequest, logger: Logger = .current) async throws -> GetApiKeyCredentialProviderResponse {
         try await self.client.execute(
             operation: "GetApiKeyCredentialProvider", 
             path: "/identities/GetApiKeyCredentialProvider", 
@@ -2629,7 +2629,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getApiKeyCredentialProvider(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetApiKeyCredentialProviderResponse {
         let input = GetApiKeyCredentialProviderRequest(
             name: name
@@ -2640,7 +2640,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Gets information about a custom browser.
     @Sendable
     @inlinable
-    public func getBrowser(_ input: GetBrowserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBrowserResponse {
+    public func getBrowser(_ input: GetBrowserRequest, logger: Logger = .current) async throws -> GetBrowserResponse {
         try await self.client.execute(
             operation: "GetBrowser", 
             path: "/browsers/{browserId}", 
@@ -2658,7 +2658,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getBrowser(
         browserId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBrowserResponse {
         let input = GetBrowserRequest(
             browserId: browserId
@@ -2669,7 +2669,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Gets information about a browser profile.
     @Sendable
     @inlinable
-    public func getBrowserProfile(_ input: GetBrowserProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBrowserProfileResponse {
+    public func getBrowserProfile(_ input: GetBrowserProfileRequest, logger: Logger = .current) async throws -> GetBrowserProfileResponse {
         try await self.client.execute(
             operation: "GetBrowserProfile", 
             path: "/browser-profiles/{profileId}", 
@@ -2687,7 +2687,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getBrowserProfile(
         profileId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBrowserProfileResponse {
         let input = GetBrowserProfileRequest(
             profileId: profileId
@@ -2698,7 +2698,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a capacity provider, including its status, permissions configuration, and compute configuration.
     @Sendable
     @inlinable
-    public func getCapacityProvider(_ input: GetCapacityProviderInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCapacityProviderOutput {
+    public func getCapacityProvider(_ input: GetCapacityProviderInput, logger: Logger = .current) async throws -> GetCapacityProviderOutput {
         try await self.client.execute(
             operation: "GetCapacityProvider", 
             path: "/capacity-providers/{capacityProviderId}", 
@@ -2716,7 +2716,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getCapacityProvider(
         capacityProviderId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCapacityProviderOutput {
         let input = GetCapacityProviderInput(
             capacityProviderId: capacityProviderId
@@ -2727,7 +2727,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Gets information about a custom code interpreter.
     @Sendable
     @inlinable
-    public func getCodeInterpreter(_ input: GetCodeInterpreterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCodeInterpreterResponse {
+    public func getCodeInterpreter(_ input: GetCodeInterpreterRequest, logger: Logger = .current) async throws -> GetCodeInterpreterResponse {
         try await self.client.execute(
             operation: "GetCodeInterpreter", 
             path: "/code-interpreters/{codeInterpreterId}", 
@@ -2745,7 +2745,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getCodeInterpreter(
         codeInterpreterId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCodeInterpreterResponse {
         let input = GetCodeInterpreterRequest(
             codeInterpreterId: codeInterpreterId
@@ -2756,7 +2756,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Gets the latest version of a configuration bundle. By default, returns the latest version on the mainline branch. Use GetConfigurationBundleVersion to retrieve a specific historical version.
     @Sendable
     @inlinable
-    public func getConfigurationBundle(_ input: GetConfigurationBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationBundleResponse {
+    public func getConfigurationBundle(_ input: GetConfigurationBundleRequest, logger: Logger = .current) async throws -> GetConfigurationBundleResponse {
         try await self.client.execute(
             operation: "GetConfigurationBundle", 
             path: "/configuration-bundles/{bundleId}", 
@@ -2776,7 +2776,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getConfigurationBundle(
         branchName: String? = nil,
         bundleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationBundleResponse {
         let input = GetConfigurationBundleRequest(
             branchName: branchName, 
@@ -2788,7 +2788,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Gets a specific version of a configuration bundle by its version identifier.
     @Sendable
     @inlinable
-    public func getConfigurationBundleVersion(_ input: GetConfigurationBundleVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationBundleVersionResponse {
+    public func getConfigurationBundleVersion(_ input: GetConfigurationBundleVersionRequest, logger: Logger = .current) async throws -> GetConfigurationBundleVersionResponse {
         try await self.client.execute(
             operation: "GetConfigurationBundleVersion", 
             path: "/configuration-bundles/{bundleId}/versions/{versionId}", 
@@ -2808,7 +2808,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getConfigurationBundleVersion(
         bundleId: String,
         versionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationBundleVersionResponse {
         let input = GetConfigurationBundleVersionRequest(
             bundleId: bundleId, 
@@ -2820,7 +2820,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a consent portal.
     @Sendable
     @inlinable
-    public func getConsentPortal(_ input: GetConsentPortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConsentPortalResponse {
+    public func getConsentPortal(_ input: GetConsentPortalRequest, logger: Logger = .current) async throws -> GetConsentPortalResponse {
         try await self.client.execute(
             operation: "GetConsentPortal", 
             path: "/identities/GetConsentPortal", 
@@ -2838,7 +2838,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getConsentPortal(
         consentPortalIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConsentPortalResponse {
         let input = GetConsentPortalRequest(
             consentPortalIdentifier: consentPortalIdentifier
@@ -2849,7 +2849,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Retrieves dataset metadata. Use the datasetVersion query parameter to retrieve a specific version's metadata. If absent, defaults to DRAFT. For paginated example content, use ListDatasetExamples.
     @Sendable
     @inlinable
-    public func getDataset(_ input: GetDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatasetResponse {
+    public func getDataset(_ input: GetDatasetRequest, logger: Logger = .current) async throws -> GetDatasetResponse {
         try await self.client.execute(
             operation: "GetDataset", 
             path: "/datasets/{datasetId}", 
@@ -2869,7 +2869,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getDataset(
         datasetId: String,
         datasetVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDatasetResponse {
         let input = GetDatasetRequest(
             datasetId: datasetId, 
@@ -2881,7 +2881,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Retrieves detailed information about an evaluator, including its configuration, status, and metadata. Works with both built-in and custom evaluators.
     @Sendable
     @inlinable
-    public func getEvaluator(_ input: GetEvaluatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEvaluatorResponse {
+    public func getEvaluator(_ input: GetEvaluatorRequest, logger: Logger = .current) async throws -> GetEvaluatorResponse {
         try await self.client.execute(
             operation: "GetEvaluator", 
             path: "/evaluators/{evaluatorId}", 
@@ -2901,7 +2901,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getEvaluator(
         evaluatorId: String,
         includedData: IncludedData? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEvaluatorResponse {
         let input = GetEvaluatorRequest(
             evaluatorId: evaluatorId, 
@@ -2913,7 +2913,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a specific Gateway.
     @Sendable
     @inlinable
-    public func getGateway(_ input: GetGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGatewayResponse {
+    public func getGateway(_ input: GetGatewayRequest, logger: Logger = .current) async throws -> GetGatewayResponse {
         try await self.client.execute(
             operation: "GetGateway", 
             path: "/gateways/{gatewayIdentifier}/", 
@@ -2931,7 +2931,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getGateway(
         gatewayIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGatewayResponse {
         let input = GetGatewayRequest(
             gatewayIdentifier: gatewayIdentifier
@@ -2942,7 +2942,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a gateway rate limit.
     @Sendable
     @inlinable
-    public func getGatewayRateLimit(_ input: GetGatewayRateLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGatewayRateLimitResponse {
+    public func getGatewayRateLimit(_ input: GetGatewayRateLimitRequest, logger: Logger = .current) async throws -> GetGatewayRateLimitResponse {
         try await self.client.execute(
             operation: "GetGatewayRateLimit", 
             path: "/gateways/{gatewayIdentifier}/rate-limits/{rateLimitId}", 
@@ -2962,7 +2962,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getGatewayRateLimit(
         gatewayIdentifier: String,
         rateLimitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGatewayRateLimitResponse {
         let input = GetGatewayRateLimitRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -2974,7 +2974,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves detailed information about a specific gateway rule.
     @Sendable
     @inlinable
-    public func getGatewayRule(_ input: GetGatewayRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGatewayRuleResponse {
+    public func getGatewayRule(_ input: GetGatewayRuleRequest, logger: Logger = .current) async throws -> GetGatewayRuleResponse {
         try await self.client.execute(
             operation: "GetGatewayRule", 
             path: "/gateways/{gatewayIdentifier}/rules/{ruleId}", 
@@ -2994,7 +2994,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getGatewayRule(
         gatewayIdentifier: String,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGatewayRuleResponse {
         let input = GetGatewayRuleRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -3006,7 +3006,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a specific gateway target.
     @Sendable
     @inlinable
-    public func getGatewayTarget(_ input: GetGatewayTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGatewayTargetResponse {
+    public func getGatewayTarget(_ input: GetGatewayTargetRequest, logger: Logger = .current) async throws -> GetGatewayTargetResponse {
         try await self.client.execute(
             operation: "GetGatewayTarget", 
             path: "/gateways/{gatewayIdentifier}/targets/{targetId}/", 
@@ -3026,7 +3026,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getGatewayTarget(
         gatewayIdentifier: String,
         targetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGatewayTargetResponse {
         let input = GetGatewayTargetRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -3038,7 +3038,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to get a single harness.
     @Sendable
     @inlinable
-    public func getHarness(_ input: GetHarnessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHarnessResponse {
+    public func getHarness(_ input: GetHarnessRequest, logger: Logger = .current) async throws -> GetHarnessResponse {
         try await self.client.execute(
             operation: "GetHarness", 
             path: "/harnesses/{harnessId}", 
@@ -3058,7 +3058,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getHarness(
         harnessId: String,
         harnessVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHarnessResponse {
         let input = GetHarnessRequest(
             harnessId: harnessId, 
@@ -3070,7 +3070,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to get a single harness endpoint.
     @Sendable
     @inlinable
-    public func getHarnessEndpoint(_ input: GetHarnessEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHarnessEndpointResponse {
+    public func getHarnessEndpoint(_ input: GetHarnessEndpointRequest, logger: Logger = .current) async throws -> GetHarnessEndpointResponse {
         try await self.client.execute(
             operation: "GetHarnessEndpoint", 
             path: "/harnesses/{harnessId}/endpoints/{endpointName}", 
@@ -3090,7 +3090,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getHarnessEndpoint(
         endpointName: String,
         harnessId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetHarnessEndpointResponse {
         let input = GetHarnessEndpointRequest(
             endpointName: endpointName, 
@@ -3102,7 +3102,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieve an existing Amazon Bedrock AgentCore Memory resource.
     @Sendable
     @inlinable
-    public func getMemory(_ input: GetMemoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMemoryOutput {
+    public func getMemory(_ input: GetMemoryInput, logger: Logger = .current) async throws -> GetMemoryOutput {
         try await self.client.execute(
             operation: "GetMemory", 
             path: "/memories/{memoryId}/details", 
@@ -3122,7 +3122,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getMemory(
         memoryId: String,
         view: MemoryView? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMemoryOutput {
         let input = GetMemoryInput(
             memoryId: memoryId, 
@@ -3134,7 +3134,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about an OAuth2 credential provider.
     @Sendable
     @inlinable
-    public func getOauth2CredentialProvider(_ input: GetOauth2CredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOauth2CredentialProviderResponse {
+    public func getOauth2CredentialProvider(_ input: GetOauth2CredentialProviderRequest, logger: Logger = .current) async throws -> GetOauth2CredentialProviderResponse {
         try await self.client.execute(
             operation: "GetOauth2CredentialProvider", 
             path: "/identities/GetOauth2CredentialProvider", 
@@ -3152,7 +3152,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getOauth2CredentialProvider(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOauth2CredentialProviderResponse {
         let input = GetOauth2CredentialProviderRequest(
             name: name
@@ -3163,7 +3163,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Retrieves detailed information about an online evaluation configuration, including its rules, data sources, evaluators, and execution status.
     @Sendable
     @inlinable
-    public func getOnlineEvaluationConfig(_ input: GetOnlineEvaluationConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOnlineEvaluationConfigResponse {
+    public func getOnlineEvaluationConfig(_ input: GetOnlineEvaluationConfigRequest, logger: Logger = .current) async throws -> GetOnlineEvaluationConfigResponse {
         try await self.client.execute(
             operation: "GetOnlineEvaluationConfig", 
             path: "/online-evaluation-configs/{onlineEvaluationConfigId}", 
@@ -3181,7 +3181,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getOnlineEvaluationConfig(
         onlineEvaluationConfigId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetOnlineEvaluationConfigResponse {
         let input = GetOnlineEvaluationConfigRequest(
             onlineEvaluationConfigId: onlineEvaluationConfigId
@@ -3192,7 +3192,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a specific payment connector.
     @Sendable
     @inlinable
-    public func getPaymentConnector(_ input: GetPaymentConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPaymentConnectorResponse {
+    public func getPaymentConnector(_ input: GetPaymentConnectorRequest, logger: Logger = .current) async throws -> GetPaymentConnectorResponse {
         try await self.client.execute(
             operation: "GetPaymentConnector", 
             path: "/payments/managers/{paymentManagerId}/connectors/{paymentConnectorId}", 
@@ -3212,7 +3212,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getPaymentConnector(
         paymentConnectorId: String,
         paymentManagerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPaymentConnectorResponse {
         let input = GetPaymentConnectorRequest(
             paymentConnectorId: paymentConnectorId, 
@@ -3224,7 +3224,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a specific payment credential provider.
     @Sendable
     @inlinable
-    public func getPaymentCredentialProvider(_ input: GetPaymentCredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPaymentCredentialProviderResponse {
+    public func getPaymentCredentialProvider(_ input: GetPaymentCredentialProviderRequest, logger: Logger = .current) async throws -> GetPaymentCredentialProviderResponse {
         try await self.client.execute(
             operation: "GetPaymentCredentialProvider", 
             path: "/identities/GetPaymentCredentialProvider", 
@@ -3242,7 +3242,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getPaymentCredentialProvider(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPaymentCredentialProviderResponse {
         let input = GetPaymentCredentialProviderRequest(
             name: name
@@ -3253,7 +3253,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a specific payment manager.
     @Sendable
     @inlinable
-    public func getPaymentManager(_ input: GetPaymentManagerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPaymentManagerResponse {
+    public func getPaymentManager(_ input: GetPaymentManagerRequest, logger: Logger = .current) async throws -> GetPaymentManagerResponse {
         try await self.client.execute(
             operation: "GetPaymentManager", 
             path: "/payments/managers/{paymentManagerId}", 
@@ -3271,7 +3271,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getPaymentManager(
         paymentManagerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPaymentManagerResponse {
         let input = GetPaymentManagerRequest(
             paymentManagerId: paymentManagerId
@@ -3282,7 +3282,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves detailed information about a specific policy within the AgentCore Policy system. This operation returns the complete policy definition, metadata, and current status, allowing administrators to review and manage policy configurations.
     @Sendable
     @inlinable
-    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyResponse {
+    public func getPolicy(_ input: GetPolicyRequest, logger: Logger = .current) async throws -> GetPolicyResponse {
         try await self.client.execute(
             operation: "GetPolicy", 
             path: "/policy-engines/{policyEngineId}/policies/{policyId}", 
@@ -3302,7 +3302,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getPolicy(
         policyEngineId: String,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyResponse {
         let input = GetPolicyRequest(
             policyEngineId: policyEngineId, 
@@ -3314,7 +3314,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves detailed information about a specific policy engine within the AgentCore Policy system. This operation returns the complete policy engine configuration, metadata, and current status, allowing administrators to review and manage policy engine settings.
     @Sendable
     @inlinable
-    public func getPolicyEngine(_ input: GetPolicyEngineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyEngineResponse {
+    public func getPolicyEngine(_ input: GetPolicyEngineRequest, logger: Logger = .current) async throws -> GetPolicyEngineResponse {
         try await self.client.execute(
             operation: "GetPolicyEngine", 
             path: "/policy-engines/{policyEngineId}", 
@@ -3332,7 +3332,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getPolicyEngine(
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyEngineResponse {
         let input = GetPolicyEngineRequest(
             policyEngineId: policyEngineId
@@ -3343,7 +3343,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a metadata-only summary of a specific policy engine without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and the encryption key ARN, but does not include the description or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.
     @Sendable
     @inlinable
-    public func getPolicyEngineSummary(_ input: GetPolicyEngineSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyEngineSummaryResponse {
+    public func getPolicyEngineSummary(_ input: GetPolicyEngineSummaryRequest, logger: Logger = .current) async throws -> GetPolicyEngineSummaryResponse {
         try await self.client.execute(
             operation: "GetPolicyEngineSummary", 
             path: "/policy-engine-summaries/{policyEngineId}", 
@@ -3361,7 +3361,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getPolicyEngineSummary(
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyEngineSummaryResponse {
         let input = GetPolicyEngineSummaryRequest(
             policyEngineId: policyEngineId
@@ -3372,7 +3372,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a policy generation request within the AgentCore Policy system. Policy generation converts natural language descriptions into Dogwood policy statements using AI-powered translation, enabling non-technical users to create policies.
     @Sendable
     @inlinable
-    public func getPolicyGeneration(_ input: GetPolicyGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyGenerationResponse {
+    public func getPolicyGeneration(_ input: GetPolicyGenerationRequest, logger: Logger = .current) async throws -> GetPolicyGenerationResponse {
         try await self.client.execute(
             operation: "GetPolicyGeneration", 
             path: "/policy-engines/{policyEngineId}/policy-generations/{policyGenerationId}", 
@@ -3392,7 +3392,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getPolicyGeneration(
         policyEngineId: String,
         policyGenerationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyGenerationResponse {
         let input = GetPolicyGenerationRequest(
             policyEngineId: policyEngineId, 
@@ -3404,7 +3404,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a metadata-only summary of a specific policy generation request without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and findings, but does not include status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.
     @Sendable
     @inlinable
-    public func getPolicyGenerationSummary(_ input: GetPolicyGenerationSummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyGenerationSummaryResponse {
+    public func getPolicyGenerationSummary(_ input: GetPolicyGenerationSummaryRequest, logger: Logger = .current) async throws -> GetPolicyGenerationSummaryResponse {
         try await self.client.execute(
             operation: "GetPolicyGenerationSummary", 
             path: "/policy-engines/{policyEngineId}/policy-generation-summaries/{policyGenerationId}", 
@@ -3424,7 +3424,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getPolicyGenerationSummary(
         policyEngineId: String,
         policyGenerationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicyGenerationSummaryResponse {
         let input = GetPolicyGenerationSummaryRequest(
             policyEngineId: policyEngineId, 
@@ -3436,7 +3436,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a metadata-only summary of a specific policy without decrypting customer content. This lightweight read operation returns resource identifiers, status, and timestamps, but does not include the policy definition, description, or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.
     @Sendable
     @inlinable
-    public func getPolicySummary(_ input: GetPolicySummaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicySummaryResponse {
+    public func getPolicySummary(_ input: GetPolicySummaryRequest, logger: Logger = .current) async throws -> GetPolicySummaryResponse {
         try await self.client.execute(
             operation: "GetPolicySummary", 
             path: "/policy-engines/{policyEngineId}/policy-summaries/{policyId}", 
@@ -3456,7 +3456,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getPolicySummary(
         policyEngineId: String,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetPolicySummaryResponse {
         let input = GetPolicySummaryRequest(
             policyEngineId: policyEngineId, 
@@ -3468,7 +3468,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a specific registry.
     @Sendable
     @inlinable
-    public func getRegistry(_ input: GetRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegistryResponse {
+    public func getRegistry(_ input: GetRegistryRequest, logger: Logger = .current) async throws -> GetRegistryResponse {
         try await self.client.execute(
             operation: "GetRegistry", 
             path: "/registries/{registryId}", 
@@ -3486,7 +3486,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getRegistry(
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegistryResponse {
         let input = GetRegistryRequest(
             registryId: registryId
@@ -3497,7 +3497,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a specific registry record.
     @Sendable
     @inlinable
-    public func getRegistryRecord(_ input: GetRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegistryRecordResponse {
+    public func getRegistryRecord(_ input: GetRegistryRecordRequest, logger: Logger = .current) async throws -> GetRegistryRecordResponse {
         try await self.client.execute(
             operation: "GetRegistryRecord", 
             path: "/registries/{registryId}/records/{recordId}", 
@@ -3517,7 +3517,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func getRegistryRecord(
         recordId: String,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetRegistryRecordResponse {
         let input = GetRegistryRecordRequest(
             recordId: recordId, 
@@ -3529,7 +3529,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves the resource-based policy for a specified resource.  This feature is currently available only for AgentCore Runtime and Gateway.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/resourcepolicy/{resourceArn}", 
@@ -3547,7 +3547,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -3558,7 +3558,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a token vault.
     @Sendable
     @inlinable
-    public func getTokenVault(_ input: GetTokenVaultRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTokenVaultResponse {
+    public func getTokenVault(_ input: GetTokenVaultRequest, logger: Logger = .current) async throws -> GetTokenVaultResponse {
         try await self.client.execute(
             operation: "GetTokenVault", 
             path: "/identities/get-token-vault", 
@@ -3576,7 +3576,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getTokenVault(
         tokenVaultId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTokenVaultResponse {
         let input = GetTokenVaultRequest(
             tokenVaultId: tokenVaultId
@@ -3587,7 +3587,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves information about a workload identity.
     @Sendable
     @inlinable
-    public func getWorkloadIdentity(_ input: GetWorkloadIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadIdentityResponse {
+    public func getWorkloadIdentity(_ input: GetWorkloadIdentityRequest, logger: Logger = .current) async throws -> GetWorkloadIdentityResponse {
         try await self.client.execute(
             operation: "GetWorkloadIdentity", 
             path: "/identities/GetWorkloadIdentity", 
@@ -3605,7 +3605,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func getWorkloadIdentity(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkloadIdentityResponse {
         let input = GetWorkloadIdentityRequest(
             name: name
@@ -3616,7 +3616,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all endpoints for a specific Amazon Secure Agent.
     @Sendable
     @inlinable
-    public func listAgentRuntimeEndpoints(_ input: ListAgentRuntimeEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRuntimeEndpointsResponse {
+    public func listAgentRuntimeEndpoints(_ input: ListAgentRuntimeEndpointsRequest, logger: Logger = .current) async throws -> ListAgentRuntimeEndpointsResponse {
         try await self.client.execute(
             operation: "ListAgentRuntimeEndpoints", 
             path: "/runtimes/{agentRuntimeId}/runtime-endpoints/", 
@@ -3638,7 +3638,7 @@ public struct BedrockAgentCoreControl: AWSService {
         agentRuntimeId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentRuntimeEndpointsResponse {
         let input = ListAgentRuntimeEndpointsRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -3651,7 +3651,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all versions of a specific Amazon Secure Agent.
     @Sendable
     @inlinable
-    public func listAgentRuntimeVersions(_ input: ListAgentRuntimeVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRuntimeVersionsResponse {
+    public func listAgentRuntimeVersions(_ input: ListAgentRuntimeVersionsRequest, logger: Logger = .current) async throws -> ListAgentRuntimeVersionsResponse {
         try await self.client.execute(
             operation: "ListAgentRuntimeVersions", 
             path: "/runtimes/{agentRuntimeId}/versions/", 
@@ -3673,7 +3673,7 @@ public struct BedrockAgentCoreControl: AWSService {
         agentRuntimeId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentRuntimeVersionsResponse {
         let input = ListAgentRuntimeVersionsRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -3686,7 +3686,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists the agent runtime versions that are associated with a capacity provider. Use this operation to identify the runtimes you must disassociate before you can delete the capacity provider. Results are paginated; use the nextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listAgentRuntimeVersionsByCapacityProvider(_ input: ListAgentRuntimeVersionsByCapacityProviderInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRuntimeVersionsByCapacityProviderOutput {
+    public func listAgentRuntimeVersionsByCapacityProvider(_ input: ListAgentRuntimeVersionsByCapacityProviderInput, logger: Logger = .current) async throws -> ListAgentRuntimeVersionsByCapacityProviderOutput {
         try await self.client.execute(
             operation: "ListAgentRuntimeVersionsByCapacityProvider", 
             path: "/capacity-providers/{capacityProviderId}/runtime-versions", 
@@ -3708,7 +3708,7 @@ public struct BedrockAgentCoreControl: AWSService {
         capacityProviderId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentRuntimeVersionsByCapacityProviderOutput {
         let input = ListAgentRuntimeVersionsByCapacityProviderInput(
             capacityProviderId: capacityProviderId, 
@@ -3721,7 +3721,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all Amazon Secure Agents in your account.
     @Sendable
     @inlinable
-    public func listAgentRuntimes(_ input: ListAgentRuntimesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRuntimesResponse {
+    public func listAgentRuntimes(_ input: ListAgentRuntimesRequest, logger: Logger = .current) async throws -> ListAgentRuntimesResponse {
         try await self.client.execute(
             operation: "ListAgentRuntimes", 
             path: "/runtimes/", 
@@ -3741,7 +3741,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listAgentRuntimes(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAgentRuntimesResponse {
         let input = ListAgentRuntimesRequest(
             maxResults: maxResults, 
@@ -3753,7 +3753,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all API key credential providers in your account.
     @Sendable
     @inlinable
-    public func listApiKeyCredentialProviders(_ input: ListApiKeyCredentialProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListApiKeyCredentialProvidersResponse {
+    public func listApiKeyCredentialProviders(_ input: ListApiKeyCredentialProvidersRequest, logger: Logger = .current) async throws -> ListApiKeyCredentialProvidersResponse {
         try await self.client.execute(
             operation: "ListApiKeyCredentialProviders", 
             path: "/identities/ListApiKeyCredentialProviders", 
@@ -3773,7 +3773,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listApiKeyCredentialProviders(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListApiKeyCredentialProvidersResponse {
         let input = ListApiKeyCredentialProvidersRequest(
             maxResults: maxResults, 
@@ -3785,7 +3785,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all browser profiles in your account.
     @Sendable
     @inlinable
-    public func listBrowserProfiles(_ input: ListBrowserProfilesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBrowserProfilesResponse {
+    public func listBrowserProfiles(_ input: ListBrowserProfilesRequest, logger: Logger = .current) async throws -> ListBrowserProfilesResponse {
         try await self.client.execute(
             operation: "ListBrowserProfiles", 
             path: "/browser-profiles", 
@@ -3807,7 +3807,7 @@ public struct BedrockAgentCoreControl: AWSService {
         maxResults: Int? = nil,
         name: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBrowserProfilesResponse {
         let input = ListBrowserProfilesRequest(
             maxResults: maxResults, 
@@ -3820,7 +3820,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all custom browsers in your account.
     @Sendable
     @inlinable
-    public func listBrowsers(_ input: ListBrowsersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBrowsersResponse {
+    public func listBrowsers(_ input: ListBrowsersRequest, logger: Logger = .current) async throws -> ListBrowsersResponse {
         try await self.client.execute(
             operation: "ListBrowsers", 
             path: "/browsers", 
@@ -3842,7 +3842,7 @@ public struct BedrockAgentCoreControl: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListBrowsersResponse {
         let input = ListBrowsersRequest(
             maxResults: maxResults, 
@@ -3855,7 +3855,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists the capacity providers in your account and returns summary information for each one. To retrieve the full configuration for a specific capacity provider, use GetCapacityProvider. Results are paginated; use the nextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listCapacityProviders(_ input: ListCapacityProvidersInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCapacityProvidersOutput {
+    public func listCapacityProviders(_ input: ListCapacityProvidersInput, logger: Logger = .current) async throws -> ListCapacityProvidersOutput {
         try await self.client.execute(
             operation: "ListCapacityProviders", 
             path: "/capacity-providers", 
@@ -3875,7 +3875,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listCapacityProviders(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCapacityProvidersOutput {
         let input = ListCapacityProvidersInput(
             maxResults: maxResults, 
@@ -3887,7 +3887,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all custom code interpreters in your account.
     @Sendable
     @inlinable
-    public func listCodeInterpreters(_ input: ListCodeInterpretersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCodeInterpretersResponse {
+    public func listCodeInterpreters(_ input: ListCodeInterpretersRequest, logger: Logger = .current) async throws -> ListCodeInterpretersResponse {
         try await self.client.execute(
             operation: "ListCodeInterpreters", 
             path: "/code-interpreters", 
@@ -3909,7 +3909,7 @@ public struct BedrockAgentCoreControl: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCodeInterpretersResponse {
         let input = ListCodeInterpretersRequest(
             maxResults: maxResults, 
@@ -3922,7 +3922,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all versions of a configuration bundle, with optional filtering by branch name or creation source.
     @Sendable
     @inlinable
-    public func listConfigurationBundleVersions(_ input: ListConfigurationBundleVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationBundleVersionsResponse {
+    public func listConfigurationBundleVersions(_ input: ListConfigurationBundleVersionsRequest, logger: Logger = .current) async throws -> ListConfigurationBundleVersionsResponse {
         try await self.client.execute(
             operation: "ListConfigurationBundleVersions", 
             path: "/configuration-bundles/{bundleId}/versions", 
@@ -3946,7 +3946,7 @@ public struct BedrockAgentCoreControl: AWSService {
         filter: VersionFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationBundleVersionsResponse {
         let input = ListConfigurationBundleVersionsRequest(
             bundleId: bundleId, 
@@ -3960,7 +3960,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all configuration bundles in the account.
     @Sendable
     @inlinable
-    public func listConfigurationBundles(_ input: ListConfigurationBundlesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationBundlesResponse {
+    public func listConfigurationBundles(_ input: ListConfigurationBundlesRequest, logger: Logger = .current) async throws -> ListConfigurationBundlesResponse {
         try await self.client.execute(
             operation: "ListConfigurationBundles", 
             path: "/configuration-bundles", 
@@ -3980,7 +3980,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listConfigurationBundles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationBundlesResponse {
         let input = ListConfigurationBundlesRequest(
             maxResults: maxResults, 
@@ -3992,7 +3992,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all of the consent portals in your account.
     @Sendable
     @inlinable
-    public func listConsentPortals(_ input: ListConsentPortalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConsentPortalsResponse {
+    public func listConsentPortals(_ input: ListConsentPortalsRequest, logger: Logger = .current) async throws -> ListConsentPortalsResponse {
         try await self.client.execute(
             operation: "ListConsentPortals", 
             path: "/identities/ListConsentPortals", 
@@ -4012,7 +4012,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listConsentPortals(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConsentPortalsResponse {
         let input = ListConsentPortalsRequest(
             maxResults: maxResults, 
@@ -4024,7 +4024,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Returns paginated examples from the dataset. The server embeds the resolved version in the pagination token. Once pagination begins, all subsequent pages are pinned to that version regardless of concurrent mutations.
     @Sendable
     @inlinable
-    public func listDatasetExamples(_ input: ListDatasetExamplesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetExamplesResponse {
+    public func listDatasetExamples(_ input: ListDatasetExamplesRequest, logger: Logger = .current) async throws -> ListDatasetExamplesResponse {
         try await self.client.execute(
             operation: "ListDatasetExamples", 
             path: "/datasets/{datasetId}/examples", 
@@ -4048,7 +4048,7 @@ public struct BedrockAgentCoreControl: AWSService {
         datasetVersion: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetExamplesResponse {
         let input = ListDatasetExamplesRequest(
             datasetId: datasetId, 
@@ -4062,7 +4062,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Lists all published versions of a dataset, sorted by version number descending (newest first). Does not include the DRAFT working copy.
     @Sendable
     @inlinable
-    public func listDatasetVersions(_ input: ListDatasetVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetVersionsResponse {
+    public func listDatasetVersions(_ input: ListDatasetVersionsRequest, logger: Logger = .current) async throws -> ListDatasetVersionsResponse {
         try await self.client.execute(
             operation: "ListDatasetVersions", 
             path: "/datasets/{datasetId}/versions", 
@@ -4084,7 +4084,7 @@ public struct BedrockAgentCoreControl: AWSService {
         datasetId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetVersionsResponse {
         let input = ListDatasetVersionsRequest(
             datasetId: datasetId, 
@@ -4097,7 +4097,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Lists all datasets in the caller's account, paginated.
     @Sendable
     @inlinable
-    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetsResponse {
+    public func listDatasets(_ input: ListDatasetsRequest, logger: Logger = .current) async throws -> ListDatasetsResponse {
         try await self.client.execute(
             operation: "ListDatasets", 
             path: "/datasets", 
@@ -4117,7 +4117,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listDatasets(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDatasetsResponse {
         let input = ListDatasetsRequest(
             maxResults: maxResults, 
@@ -4129,7 +4129,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Lists all available evaluators, including both builtin evaluators provided by the service and custom evaluators created by the user.
     @Sendable
     @inlinable
-    public func listEvaluators(_ input: ListEvaluatorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEvaluatorsResponse {
+    public func listEvaluators(_ input: ListEvaluatorsRequest, logger: Logger = .current) async throws -> ListEvaluatorsResponse {
         try await self.client.execute(
             operation: "ListEvaluators", 
             path: "/evaluators", 
@@ -4149,7 +4149,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listEvaluators(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEvaluatorsResponse {
         let input = ListEvaluatorsRequest(
             maxResults: maxResults, 
@@ -4161,7 +4161,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all rate limits for a gateway. Results are paginated. Use the nextToken parameter to retrieve additional results.
     @Sendable
     @inlinable
-    public func listGatewayRateLimits(_ input: ListGatewayRateLimitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewayRateLimitsResponse {
+    public func listGatewayRateLimits(_ input: ListGatewayRateLimitsRequest, logger: Logger = .current) async throws -> ListGatewayRateLimitsResponse {
         try await self.client.execute(
             operation: "ListGatewayRateLimits", 
             path: "/gateways/{gatewayIdentifier}/rate-limits", 
@@ -4183,7 +4183,7 @@ public struct BedrockAgentCoreControl: AWSService {
         gatewayIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewayRateLimitsResponse {
         let input = ListGatewayRateLimitsRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -4196,7 +4196,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all rules for a gateway.
     @Sendable
     @inlinable
-    public func listGatewayRules(_ input: ListGatewayRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewayRulesResponse {
+    public func listGatewayRules(_ input: ListGatewayRulesRequest, logger: Logger = .current) async throws -> ListGatewayRulesResponse {
         try await self.client.execute(
             operation: "ListGatewayRules", 
             path: "/gateways/{gatewayIdentifier}/rules", 
@@ -4218,7 +4218,7 @@ public struct BedrockAgentCoreControl: AWSService {
         gatewayIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewayRulesResponse {
         let input = ListGatewayRulesRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -4231,7 +4231,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all targets for a specific gateway.
     @Sendable
     @inlinable
-    public func listGatewayTargets(_ input: ListGatewayTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewayTargetsResponse {
+    public func listGatewayTargets(_ input: ListGatewayTargetsRequest, logger: Logger = .current) async throws -> ListGatewayTargetsResponse {
         try await self.client.execute(
             operation: "ListGatewayTargets", 
             path: "/gateways/{gatewayIdentifier}/targets/", 
@@ -4253,7 +4253,7 @@ public struct BedrockAgentCoreControl: AWSService {
         gatewayIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewayTargetsResponse {
         let input = ListGatewayTargetsRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -4266,7 +4266,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all gateways in the account.
     @Sendable
     @inlinable
-    public func listGateways(_ input: ListGatewaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGatewaysResponse {
+    public func listGateways(_ input: ListGatewaysRequest, logger: Logger = .current) async throws -> ListGatewaysResponse {
         try await self.client.execute(
             operation: "ListGateways", 
             path: "/gateways/", 
@@ -4286,7 +4286,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listGateways(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGatewaysResponse {
         let input = ListGatewaysRequest(
             maxResults: maxResults, 
@@ -4298,7 +4298,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to list the endpoints of a harness.
     @Sendable
     @inlinable
-    public func listHarnessEndpoints(_ input: ListHarnessEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHarnessEndpointsResponse {
+    public func listHarnessEndpoints(_ input: ListHarnessEndpointsRequest, logger: Logger = .current) async throws -> ListHarnessEndpointsResponse {
         try await self.client.execute(
             operation: "ListHarnessEndpoints", 
             path: "/harnesses/{harnessId}/endpoints", 
@@ -4320,7 +4320,7 @@ public struct BedrockAgentCoreControl: AWSService {
         harnessId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHarnessEndpointsResponse {
         let input = ListHarnessEndpointsRequest(
             harnessId: harnessId, 
@@ -4333,7 +4333,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to list the versions of a Harness.
     @Sendable
     @inlinable
-    public func listHarnessVersions(_ input: ListHarnessVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHarnessVersionsResponse {
+    public func listHarnessVersions(_ input: ListHarnessVersionsRequest, logger: Logger = .current) async throws -> ListHarnessVersionsResponse {
         try await self.client.execute(
             operation: "ListHarnessVersions", 
             path: "/harnesses/{harnessId}/versions", 
@@ -4355,7 +4355,7 @@ public struct BedrockAgentCoreControl: AWSService {
         harnessId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHarnessVersionsResponse {
         let input = ListHarnessVersionsRequest(
             harnessId: harnessId, 
@@ -4368,7 +4368,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to list harnesses.
     @Sendable
     @inlinable
-    public func listHarnesses(_ input: ListHarnessesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHarnessesResponse {
+    public func listHarnesses(_ input: ListHarnessesRequest, logger: Logger = .current) async throws -> ListHarnessesResponse {
         try await self.client.execute(
             operation: "ListHarnesses", 
             path: "/harnesses", 
@@ -4388,7 +4388,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listHarnesses(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListHarnessesResponse {
         let input = ListHarnessesRequest(
             maxResults: maxResults, 
@@ -4400,7 +4400,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists the available Amazon Bedrock AgentCore Memory resources in the current Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func listMemories(_ input: ListMemoriesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMemoriesOutput {
+    public func listMemories(_ input: ListMemoriesInput, logger: Logger = .current) async throws -> ListMemoriesOutput {
         try await self.client.execute(
             operation: "ListMemories", 
             path: "/memories/", 
@@ -4420,7 +4420,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listMemories(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMemoriesOutput {
         let input = ListMemoriesInput(
             maxResults: maxResults, 
@@ -4432,7 +4432,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all OAuth2 credential providers in your account.
     @Sendable
     @inlinable
-    public func listOauth2CredentialProviders(_ input: ListOauth2CredentialProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOauth2CredentialProvidersResponse {
+    public func listOauth2CredentialProviders(_ input: ListOauth2CredentialProvidersRequest, logger: Logger = .current) async throws -> ListOauth2CredentialProvidersResponse {
         try await self.client.execute(
             operation: "ListOauth2CredentialProviders", 
             path: "/identities/ListOauth2CredentialProviders", 
@@ -4452,7 +4452,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listOauth2CredentialProviders(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOauth2CredentialProvidersResponse {
         let input = ListOauth2CredentialProvidersRequest(
             maxResults: maxResults, 
@@ -4464,7 +4464,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Lists all online evaluation configurations in the account, providing summary information about each configuration's status and settings.
     @Sendable
     @inlinable
-    public func listOnlineEvaluationConfigs(_ input: ListOnlineEvaluationConfigsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOnlineEvaluationConfigsResponse {
+    public func listOnlineEvaluationConfigs(_ input: ListOnlineEvaluationConfigsRequest, logger: Logger = .current) async throws -> ListOnlineEvaluationConfigsResponse {
         try await self.client.execute(
             operation: "ListOnlineEvaluationConfigs", 
             path: "/online-evaluation-configs", 
@@ -4484,7 +4484,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listOnlineEvaluationConfigs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOnlineEvaluationConfigsResponse {
         let input = ListOnlineEvaluationConfigsRequest(
             maxResults: maxResults, 
@@ -4496,7 +4496,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all payment connectors for a specified payment manager.
     @Sendable
     @inlinable
-    public func listPaymentConnectors(_ input: ListPaymentConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPaymentConnectorsResponse {
+    public func listPaymentConnectors(_ input: ListPaymentConnectorsRequest, logger: Logger = .current) async throws -> ListPaymentConnectorsResponse {
         try await self.client.execute(
             operation: "ListPaymentConnectors", 
             path: "/payments/managers/{paymentManagerId}/connectors-list", 
@@ -4518,7 +4518,7 @@ public struct BedrockAgentCoreControl: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         paymentManagerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPaymentConnectorsResponse {
         let input = ListPaymentConnectorsRequest(
             maxResults: maxResults, 
@@ -4531,7 +4531,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all payment credential providers in the account.
     @Sendable
     @inlinable
-    public func listPaymentCredentialProviders(_ input: ListPaymentCredentialProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPaymentCredentialProvidersResponse {
+    public func listPaymentCredentialProviders(_ input: ListPaymentCredentialProvidersRequest, logger: Logger = .current) async throws -> ListPaymentCredentialProvidersResponse {
         try await self.client.execute(
             operation: "ListPaymentCredentialProviders", 
             path: "/identities/ListPaymentCredentialProviders", 
@@ -4551,7 +4551,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listPaymentCredentialProviders(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPaymentCredentialProvidersResponse {
         let input = ListPaymentCredentialProvidersRequest(
             maxResults: maxResults, 
@@ -4563,7 +4563,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all payment managers in the account.
     @Sendable
     @inlinable
-    public func listPaymentManagers(_ input: ListPaymentManagersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPaymentManagersResponse {
+    public func listPaymentManagers(_ input: ListPaymentManagersRequest, logger: Logger = .current) async throws -> ListPaymentManagersResponse {
         try await self.client.execute(
             operation: "ListPaymentManagers", 
             path: "/payments/managers-list", 
@@ -4583,7 +4583,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listPaymentManagers(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPaymentManagersResponse {
         let input = ListPaymentManagersRequest(
             maxResults: maxResults, 
@@ -4595,7 +4595,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a list of policies within the AgentCore Policy engine. This operation supports pagination and filtering to help administrators manage and discover policies across policy engines. Results can be filtered by policy engine or resource associations.
     @Sendable
     @inlinable
-    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPoliciesResponse {
+    public func listPolicies(_ input: ListPoliciesRequest, logger: Logger = .current) async throws -> ListPoliciesResponse {
         try await self.client.execute(
             operation: "ListPolicies", 
             path: "/policy-engines/{policyEngineId}/policies", 
@@ -4619,7 +4619,7 @@ public struct BedrockAgentCoreControl: AWSService {
         nextToken: String? = nil,
         policyEngineId: String,
         targetResourceScope: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPoliciesResponse {
         let input = ListPoliciesRequest(
             maxResults: maxResults, 
@@ -4633,7 +4633,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a paginated list of metadata-only policy engine summaries without decrypting customer content. This lightweight read operation returns resource identifiers, status, and timestamps for each policy engine, but does not include descriptions or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.
     @Sendable
     @inlinable
-    public func listPolicyEngineSummaries(_ input: ListPolicyEngineSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyEngineSummariesResponse {
+    public func listPolicyEngineSummaries(_ input: ListPolicyEngineSummariesRequest, logger: Logger = .current) async throws -> ListPolicyEngineSummariesResponse {
         try await self.client.execute(
             operation: "ListPolicyEngineSummaries", 
             path: "/policy-engine-summaries", 
@@ -4653,7 +4653,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listPolicyEngineSummaries(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyEngineSummariesResponse {
         let input = ListPolicyEngineSummariesRequest(
             maxResults: maxResults, 
@@ -4665,7 +4665,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a list of policy engines within the AgentCore Policy system. This operation supports pagination to help administrators discover and manage policy engines across their account. Each policy engine serves as a container for related policies.
     @Sendable
     @inlinable
-    public func listPolicyEngines(_ input: ListPolicyEnginesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyEnginesResponse {
+    public func listPolicyEngines(_ input: ListPolicyEnginesRequest, logger: Logger = .current) async throws -> ListPolicyEnginesResponse {
         try await self.client.execute(
             operation: "ListPolicyEngines", 
             path: "/policy-engines", 
@@ -4685,7 +4685,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listPolicyEngines(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyEnginesResponse {
         let input = ListPolicyEnginesRequest(
             maxResults: maxResults, 
@@ -4697,7 +4697,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a list of generated policy assets from a policy generation request within the AgentCore Policy system. This operation returns the actual Dogwood policies and related artifacts produced by the AI-powered policy generation process, allowing users to review and select from multiple generated policy options.
     @Sendable
     @inlinable
-    public func listPolicyGenerationAssets(_ input: ListPolicyGenerationAssetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyGenerationAssetsResponse {
+    public func listPolicyGenerationAssets(_ input: ListPolicyGenerationAssetsRequest, logger: Logger = .current) async throws -> ListPolicyGenerationAssetsResponse {
         try await self.client.execute(
             operation: "ListPolicyGenerationAssets", 
             path: "/policy-engines/{policyEngineId}/policy-generations/{policyGenerationId}/assets", 
@@ -4721,7 +4721,7 @@ public struct BedrockAgentCoreControl: AWSService {
         nextToken: String? = nil,
         policyEngineId: String,
         policyGenerationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyGenerationAssetsResponse {
         let input = ListPolicyGenerationAssetsRequest(
             maxResults: maxResults, 
@@ -4735,7 +4735,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a paginated list of metadata-only policy generation summaries within a policy engine without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and findings for each policy generation, but does not include status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.
     @Sendable
     @inlinable
-    public func listPolicyGenerationSummaries(_ input: ListPolicyGenerationSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyGenerationSummariesResponse {
+    public func listPolicyGenerationSummaries(_ input: ListPolicyGenerationSummariesRequest, logger: Logger = .current) async throws -> ListPolicyGenerationSummariesResponse {
         try await self.client.execute(
             operation: "ListPolicyGenerationSummaries", 
             path: "/policy-engines/{policyEngineId}/policy-generation-summaries", 
@@ -4757,7 +4757,7 @@ public struct BedrockAgentCoreControl: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyGenerationSummariesResponse {
         let input = ListPolicyGenerationSummariesRequest(
             maxResults: maxResults, 
@@ -4770,7 +4770,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a list of policy generation requests within the AgentCore Policy system. This operation supports pagination and filtering to help track and manage AI-powered policy generation operations.
     @Sendable
     @inlinable
-    public func listPolicyGenerations(_ input: ListPolicyGenerationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicyGenerationsResponse {
+    public func listPolicyGenerations(_ input: ListPolicyGenerationsRequest, logger: Logger = .current) async throws -> ListPolicyGenerationsResponse {
         try await self.client.execute(
             operation: "ListPolicyGenerations", 
             path: "/policy-engines/{policyEngineId}/policy-generations", 
@@ -4792,7 +4792,7 @@ public struct BedrockAgentCoreControl: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicyGenerationsResponse {
         let input = ListPolicyGenerationsRequest(
             maxResults: maxResults, 
@@ -4805,7 +4805,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Retrieves a paginated list of metadata-only policy summaries within a policy engine without decrypting customer content. This lightweight read operation returns resource identifiers, status, and timestamps for each policy, but does not include policy definitions, descriptions, or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.
     @Sendable
     @inlinable
-    public func listPolicySummaries(_ input: ListPolicySummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPolicySummariesResponse {
+    public func listPolicySummaries(_ input: ListPolicySummariesRequest, logger: Logger = .current) async throws -> ListPolicySummariesResponse {
         try await self.client.execute(
             operation: "ListPolicySummaries", 
             path: "/policy-engines/{policyEngineId}/policy-summaries", 
@@ -4829,7 +4829,7 @@ public struct BedrockAgentCoreControl: AWSService {
         nextToken: String? = nil,
         policyEngineId: String,
         targetResourceScope: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPolicySummariesResponse {
         let input = ListPolicySummariesRequest(
             maxResults: maxResults, 
@@ -4843,7 +4843,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all registries in the account. You can optionally filter results by status using the status parameter, or by authorizer type using the authorizerType parameter.
     @Sendable
     @inlinable
-    public func listRegistries(_ input: ListRegistriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegistriesResponse {
+    public func listRegistries(_ input: ListRegistriesRequest, logger: Logger = .current) async throws -> ListRegistriesResponse {
         try await self.client.execute(
             operation: "ListRegistries", 
             path: "/registries", 
@@ -4867,7 +4867,7 @@ public struct BedrockAgentCoreControl: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: RegistryStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegistriesResponse {
         let input = ListRegistriesRequest(
             authorizerType: authorizerType, 
@@ -4881,7 +4881,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists registry records within a registry. You can optionally filter results using the name, status, and descriptorType parameters. When multiple filters are specified, they are combined using AND logic.
     @Sendable
     @inlinable
-    public func listRegistryRecords(_ input: ListRegistryRecordsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRegistryRecordsResponse {
+    public func listRegistryRecords(_ input: ListRegistryRecordsRequest, logger: Logger = .current) async throws -> ListRegistryRecordsResponse {
         try await self.client.execute(
             operation: "ListRegistryRecords", 
             path: "/registries/{registryId}/records", 
@@ -4909,7 +4909,7 @@ public struct BedrockAgentCoreControl: AWSService {
         nextToken: String? = nil,
         registryId: String,
         status: RegistryRecordStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRegistryRecordsResponse {
         let input = ListRegistryRecordsRequest(
             descriptorType: descriptorType, 
@@ -4925,7 +4925,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists the tags associated with the specified resource.  This feature is currently available only for AgentCore Runtime, Browser, Browser Profile, Code Interpreter tool, and Gateway.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -4943,7 +4943,7 @@ public struct BedrockAgentCoreControl: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -4954,7 +4954,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Lists all workload identities in your account.
     @Sendable
     @inlinable
-    public func listWorkloadIdentities(_ input: ListWorkloadIdentitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadIdentitiesResponse {
+    public func listWorkloadIdentities(_ input: ListWorkloadIdentitiesRequest, logger: Logger = .current) async throws -> ListWorkloadIdentitiesResponse {
         try await self.client.execute(
             operation: "ListWorkloadIdentities", 
             path: "/identities/ListWorkloadIdentities", 
@@ -4974,7 +4974,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func listWorkloadIdentities(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkloadIdentitiesResponse {
         let input = ListWorkloadIdentitiesRequest(
             maxResults: maxResults, 
@@ -4986,7 +4986,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Creates or updates a resource-based policy for a resource with the specified resourceArn.  This feature is currently available only for AgentCore Runtime and Gateway.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/resourcepolicy/{resourceArn}", 
@@ -5006,7 +5006,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func putResourcePolicy(
         policy: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             policy: policy, 
@@ -5018,7 +5018,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Replaces the service-managed credentials of a payment connector with newly issued credentials. Use this operation only for payment connectors with a provisionMode of QUICK_CREATE. For payment connectors with a provisionMode of MANUAL, call UpdatePaymentCredentialProvider instead after rotating credentials with the payment provider directly. The rotation finishes before the response is returned, and only one rotation runs at a time for a given payment connector. When it succeeds, the new credential is in effect and the payment connector stays in the READY state. When it fails, an error is returned, the payment connector and its existing credential are left unchanged, and you can retry the request. Rotation replaces the credential on the connector's credential provider, so every payment connector that uses that provider is affected. Replace any copy of the previous credential that you use outside AgentCore.
     @Sendable
     @inlinable
-    public func rotatePaymentConnectorCredentials(_ input: RotatePaymentConnectorCredentialsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RotatePaymentConnectorCredentialsResponse {
+    public func rotatePaymentConnectorCredentials(_ input: RotatePaymentConnectorCredentialsRequest, logger: Logger = .current) async throws -> RotatePaymentConnectorCredentialsResponse {
         try await self.client.execute(
             operation: "RotatePaymentConnectorCredentials", 
             path: "/payments/managers/{paymentManagerId}/connectors/{paymentConnectorId}/rotate-credentials", 
@@ -5042,7 +5042,7 @@ public struct BedrockAgentCoreControl: AWSService {
         credentialsToRotate: CredentialRotationConfig,
         paymentConnectorId: String,
         paymentManagerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RotatePaymentConnectorCredentialsResponse {
         let input = RotatePaymentConnectorCredentialsRequest(
             clientToken: clientToken, 
@@ -5056,7 +5056,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Sets the customer master key (CMK) for a token vault.
     @Sendable
     @inlinable
-    public func setTokenVaultCMK(_ input: SetTokenVaultCMKRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetTokenVaultCMKResponse {
+    public func setTokenVaultCMK(_ input: SetTokenVaultCMKRequest, logger: Logger = .current) async throws -> SetTokenVaultCMKResponse {
         try await self.client.execute(
             operation: "SetTokenVaultCMK", 
             path: "/identities/set-token-vault-cmk", 
@@ -5076,7 +5076,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func setTokenVaultCMK(
         kmsConfiguration: KmsConfiguration,
         tokenVaultId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SetTokenVaultCMKResponse {
         let input = SetTokenVaultCMKRequest(
             kmsConfiguration: kmsConfiguration, 
@@ -5088,7 +5088,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Initiates the AI-powered generation of Dogwood policies from natural language descriptions within the AgentCore Policy system. This feature enables both technical and non-technical users to create policies by describing their authorization requirements in plain English, which is then automatically translated into formal Dogwood policy statements. The generation process analyzes the natural language input along with the Gateway's tool context to produce validated policy options. Generated policy assets are automatically deleted after 7 days, so you should review and create policies from the generated assets within this timeframe. Once created, policies are permanent and not subject to this expiration. Generated policies should be reviewed and tested in log-only mode before deploying to production. Use this when you want to describe policy intent naturally rather than learning Dogwood syntax, though generated policies may require refinement for complex scenarios.
     @Sendable
     @inlinable
-    public func startPolicyGeneration(_ input: StartPolicyGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPolicyGenerationResponse {
+    public func startPolicyGeneration(_ input: StartPolicyGenerationRequest, logger: Logger = .current) async throws -> StartPolicyGenerationResponse {
         try await self.client.execute(
             operation: "StartPolicyGeneration", 
             path: "/policy-engines/{policyEngineId}/policy-generations", 
@@ -5114,7 +5114,7 @@ public struct BedrockAgentCoreControl: AWSService {
         name: String,
         policyEngineId: String,
         resource: Resource,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartPolicyGenerationResponse {
         let input = StartPolicyGenerationRequest(
             clientToken: clientToken, 
@@ -5129,7 +5129,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Submits a registry record for approval. This transitions the record from DRAFT status to PENDING_APPROVAL status. If the registry has auto-approval enabled, the record is automatically approved.
     @Sendable
     @inlinable
-    public func submitRegistryRecordForApproval(_ input: SubmitRegistryRecordForApprovalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubmitRegistryRecordForApprovalResponse {
+    public func submitRegistryRecordForApproval(_ input: SubmitRegistryRecordForApprovalRequest, logger: Logger = .current) async throws -> SubmitRegistryRecordForApprovalResponse {
         try await self.client.execute(
             operation: "SubmitRegistryRecordForApproval", 
             path: "/registries/{registryId}/records/{recordId}/submit-for-approval", 
@@ -5149,7 +5149,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func submitRegistryRecordForApproval(
         recordId: String,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SubmitRegistryRecordForApprovalResponse {
         let input = SubmitRegistryRecordForApprovalRequest(
             recordId: recordId, 
@@ -5161,7 +5161,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints. You cannot synchronize a target that is in a pending authorization state (CREATE_PENDING_AUTH, UPDATE_PENDING_AUTH, or SYNCHRONIZE_PENDING_AUTH). Wait for the authorization to complete or fail before synchronizing. You cannot synchronize a target that has a static tool schema (mcpToolSchema) configured. Remove the static schema through an UpdateGatewayTarget call to enable dynamic tool synchronization.
     @Sendable
     @inlinable
-    public func synchronizeGatewayTargets(_ input: SynchronizeGatewayTargetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SynchronizeGatewayTargetsResponse {
+    public func synchronizeGatewayTargets(_ input: SynchronizeGatewayTargetsRequest, logger: Logger = .current) async throws -> SynchronizeGatewayTargetsResponse {
         try await self.client.execute(
             operation: "SynchronizeGatewayTargets", 
             path: "/gateways/{gatewayIdentifier}/synchronizeTargets", 
@@ -5181,7 +5181,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func synchronizeGatewayTargets(
         gatewayIdentifier: String,
         targetIdList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SynchronizeGatewayTargetsResponse {
         let input = SynchronizeGatewayTargetsRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -5193,7 +5193,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted.  This feature is currently available only for AgentCore Runtime, Browser, Browser Profile, Code Interpreter tool, and Gateway.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -5213,7 +5213,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -5225,7 +5225,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Removes the specified tags from the specified resource.  This feature is currently available only for AgentCore Runtime, Browser, Browser Profile, Code Interpreter tool, and Gateway.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -5245,7 +5245,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -5257,7 +5257,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing Amazon Secure Agent.
     @Sendable
     @inlinable
-    public func updateAgentRuntime(_ input: UpdateAgentRuntimeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentRuntimeResponse {
+    public func updateAgentRuntime(_ input: UpdateAgentRuntimeRequest, logger: Logger = .current) async throws -> UpdateAgentRuntimeResponse {
         try await self.client.execute(
             operation: "UpdateAgentRuntime", 
             path: "/runtimes/{agentRuntimeId}/", 
@@ -5303,7 +5303,7 @@ public struct BedrockAgentCoreControl: AWSService {
         protocolConfiguration: ProtocolConfiguration? = nil,
         requestHeaderConfiguration: RequestHeaderConfiguration? = nil,
         roleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentRuntimeResponse {
         let input = UpdateAgentRuntimeRequest(
             agentRuntimeArtifact: agentRuntimeArtifact, 
@@ -5328,7 +5328,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing Amazon Bedrock AgentCore Runtime endpoint.
     @Sendable
     @inlinable
-    public func updateAgentRuntimeEndpoint(_ input: UpdateAgentRuntimeEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentRuntimeEndpointResponse {
+    public func updateAgentRuntimeEndpoint(_ input: UpdateAgentRuntimeEndpointRequest, logger: Logger = .current) async throws -> UpdateAgentRuntimeEndpointResponse {
         try await self.client.execute(
             operation: "UpdateAgentRuntimeEndpoint", 
             path: "/runtimes/{agentRuntimeId}/runtime-endpoints/{endpointName}/", 
@@ -5354,7 +5354,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = UpdateAgentRuntimeEndpointRequest.idempotencyToken(),
         description: String? = nil,
         endpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateAgentRuntimeEndpointResponse {
         let input = UpdateAgentRuntimeEndpointRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -5369,7 +5369,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing API key credential provider.
     @Sendable
     @inlinable
-    public func updateApiKeyCredentialProvider(_ input: UpdateApiKeyCredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateApiKeyCredentialProviderResponse {
+    public func updateApiKeyCredentialProvider(_ input: UpdateApiKeyCredentialProviderRequest, logger: Logger = .current) async throws -> UpdateApiKeyCredentialProviderResponse {
         try await self.client.execute(
             operation: "UpdateApiKeyCredentialProvider", 
             path: "/identities/UpdateApiKeyCredentialProvider", 
@@ -5393,7 +5393,7 @@ public struct BedrockAgentCoreControl: AWSService {
         apiKeySecretConfig: SecretReference? = nil,
         apiKeySecretSource: SecretSourceType? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateApiKeyCredentialProviderResponse {
         let input = UpdateApiKeyCredentialProviderRequest(
             apiKey: apiKey, 
@@ -5407,7 +5407,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates a capacity provider. Only the description can be changed. To change other configuration, such as instance types, networking, or storage, create a new capacity provider.
     @Sendable
     @inlinable
-    public func updateCapacityProvider(_ input: UpdateCapacityProviderInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCapacityProviderOutput {
+    public func updateCapacityProvider(_ input: UpdateCapacityProviderInput, logger: Logger = .current) async throws -> UpdateCapacityProviderOutput {
         try await self.client.execute(
             operation: "UpdateCapacityProvider", 
             path: "/capacity-providers/{capacityProviderId}", 
@@ -5429,7 +5429,7 @@ public struct BedrockAgentCoreControl: AWSService {
         capacityProviderId: String,
         clientToken: String? = UpdateCapacityProviderInput.idempotencyToken(),
         description: UpdatedDescription? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCapacityProviderOutput {
         let input = UpdateCapacityProviderInput(
             capacityProviderId: capacityProviderId, 
@@ -5442,7 +5442,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates a configuration bundle by creating a new version with the specified changes. Each update creates a new version in the version history.
     @Sendable
     @inlinable
-    public func updateConfigurationBundle(_ input: UpdateConfigurationBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationBundleResponse {
+    public func updateConfigurationBundle(_ input: UpdateConfigurationBundleRequest, logger: Logger = .current) async throws -> UpdateConfigurationBundleResponse {
         try await self.client.execute(
             operation: "UpdateConfigurationBundle", 
             path: "/configuration-bundles/{bundleId}", 
@@ -5478,7 +5478,7 @@ public struct BedrockAgentCoreControl: AWSService {
         description: String? = nil,
         kmsKeyArn: String? = nil,
         parentVersionIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationBundleResponse {
         let input = UpdateConfigurationBundleRequest(
             branchName: branchName, 
@@ -5498,7 +5498,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing consent portal.
     @Sendable
     @inlinable
-    public func updateConsentPortal(_ input: UpdateConsentPortalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConsentPortalResponse {
+    public func updateConsentPortal(_ input: UpdateConsentPortalRequest, logger: Logger = .current) async throws -> UpdateConsentPortalResponse {
         try await self.client.execute(
             operation: "UpdateConsentPortal", 
             path: "/identities/UpdateConsentPortal", 
@@ -5522,7 +5522,7 @@ public struct BedrockAgentCoreControl: AWSService {
         description: String? = nil,
         executionRoleArn: String? = nil,
         idpConfig: ConsentPortalIdpConfig? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConsentPortalResponse {
         let input = UpdateConsentPortalRequest(
             consentPortalIdentifier: consentPortalIdentifier, 
@@ -5536,7 +5536,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Updates a dataset's metadata. Synchronous operation. Only provided fields are updated; omitted fields remain unchanged. To modify dataset content, use AddDatasetExamples, UpdateDatasetExamples, or DeleteDatasetExamples.
     @Sendable
     @inlinable
-    public func updateDataset(_ input: UpdateDatasetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDatasetResponse {
+    public func updateDataset(_ input: UpdateDatasetRequest, logger: Logger = .current) async throws -> UpdateDatasetResponse {
         try await self.client.execute(
             operation: "UpdateDataset", 
             path: "/datasets/{datasetId}", 
@@ -5558,7 +5558,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = UpdateDatasetRequest.idempotencyToken(),
         datasetId: String,
         description: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDatasetResponse {
         let input = UpdateDatasetRequest(
             clientToken: clientToken, 
@@ -5571,7 +5571,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Updates multiple existing examples in-place on DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics).
     @Sendable
     @inlinable
-    public func updateDatasetExamples(_ input: UpdateDatasetExamplesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDatasetExamplesResponse {
+    public func updateDatasetExamples(_ input: UpdateDatasetExamplesRequest, logger: Logger = .current) async throws -> UpdateDatasetExamplesResponse {
         try await self.client.execute(
             operation: "UpdateDatasetExamples", 
             path: "/datasets/{datasetId}/examples/update", 
@@ -5593,7 +5593,7 @@ public struct BedrockAgentCoreControl: AWSService {
         clientToken: String? = UpdateDatasetExamplesRequest.idempotencyToken(),
         datasetId: String,
         examples: [AWSDocument],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDatasetExamplesResponse {
         let input = UpdateDatasetExamplesRequest(
             clientToken: clientToken, 
@@ -5606,7 +5606,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Updates a custom evaluator's configuration, description, or evaluation level. Built-in evaluators cannot be updated. The evaluator must not be locked for modification.
     @Sendable
     @inlinable
-    public func updateEvaluator(_ input: UpdateEvaluatorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEvaluatorResponse {
+    public func updateEvaluator(_ input: UpdateEvaluatorRequest, logger: Logger = .current) async throws -> UpdateEvaluatorResponse {
         try await self.client.execute(
             operation: "UpdateEvaluator", 
             path: "/evaluators/{evaluatorId}", 
@@ -5634,7 +5634,7 @@ public struct BedrockAgentCoreControl: AWSService {
         evaluatorId: String,
         kmsKeyArn: String? = nil,
         level: EvaluatorLevel? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEvaluatorResponse {
         let input = UpdateEvaluatorRequest(
             clientToken: clientToken, 
@@ -5650,7 +5650,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing gateway.
     @Sendable
     @inlinable
-    public func updateGateway(_ input: UpdateGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewayResponse {
+    public func updateGateway(_ input: UpdateGatewayRequest, logger: Logger = .current) async throws -> UpdateGatewayResponse {
         try await self.client.execute(
             operation: "UpdateGateway", 
             path: "/gateways/{gatewayIdentifier}/", 
@@ -5694,7 +5694,7 @@ public struct BedrockAgentCoreControl: AWSService {
         protocolType: GatewayProtocolType? = nil,
         roleArn: String,
         wafConfiguration: WafConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewayResponse {
         let input = UpdateGatewayRequest(
             authorizerConfiguration: authorizerConfiguration, 
@@ -5718,7 +5718,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates the entries of a gateway rate limit. The dimension keys are immutable after creation.
     @Sendable
     @inlinable
-    public func updateGatewayRateLimit(_ input: UpdateGatewayRateLimitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewayRateLimitResponse {
+    public func updateGatewayRateLimit(_ input: UpdateGatewayRateLimitRequest, logger: Logger = .current) async throws -> UpdateGatewayRateLimitResponse {
         try await self.client.execute(
             operation: "UpdateGatewayRateLimit", 
             path: "/gateways/{gatewayIdentifier}/rate-limits/{rateLimitId}", 
@@ -5742,7 +5742,7 @@ public struct BedrockAgentCoreControl: AWSService {
         entries: [LimitEntry],
         gatewayIdentifier: String,
         rateLimitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewayRateLimitResponse {
         let input = UpdateGatewayRateLimitRequest(
             description: description, 
@@ -5756,7 +5756,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates a gateway rule's priority, conditions, actions, or description.
     @Sendable
     @inlinable
-    public func updateGatewayRule(_ input: UpdateGatewayRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewayRuleResponse {
+    public func updateGatewayRule(_ input: UpdateGatewayRuleRequest, logger: Logger = .current) async throws -> UpdateGatewayRuleResponse {
         try await self.client.execute(
             operation: "UpdateGatewayRule", 
             path: "/gateways/{gatewayIdentifier}/rules/{ruleId}", 
@@ -5784,7 +5784,7 @@ public struct BedrockAgentCoreControl: AWSService {
         gatewayIdentifier: String,
         priority: Int? = nil,
         ruleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewayRuleResponse {
         let input = UpdateGatewayRuleRequest(
             actions: actions, 
@@ -5800,7 +5800,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing gateway target. You cannot update a target that is in a pending authorization state (CREATE_PENDING_AUTH, UPDATE_PENDING_AUTH, or SYNCHRONIZE_PENDING_AUTH). Wait for the authorization to complete or fail before updating the target.
     @Sendable
     @inlinable
-    public func updateGatewayTarget(_ input: UpdateGatewayTargetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateGatewayTargetResponse {
+    public func updateGatewayTarget(_ input: UpdateGatewayTargetRequest, logger: Logger = .current) async throws -> UpdateGatewayTargetResponse {
         try await self.client.execute(
             operation: "UpdateGatewayTarget", 
             path: "/gateways/{gatewayIdentifier}/targets/{targetId}/", 
@@ -5832,7 +5832,7 @@ public struct BedrockAgentCoreControl: AWSService {
         privateEndpoint: PrivateEndpoint? = nil,
         targetConfiguration: TargetConfiguration,
         targetId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateGatewayTargetResponse {
         let input = UpdateGatewayTargetRequest(
             credentialProviderConfigurations: credentialProviderConfigurations, 
@@ -5850,7 +5850,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to update a harness.
     @Sendable
     @inlinable
-    public func updateHarness(_ input: UpdateHarnessRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHarnessResponse {
+    public func updateHarness(_ input: UpdateHarnessRequest, logger: Logger = .current) async throws -> UpdateHarnessResponse {
         try await self.client.execute(
             operation: "UpdateHarness", 
             path: "/harnesses/{harnessId}", 
@@ -5902,7 +5902,7 @@ public struct BedrockAgentCoreControl: AWSService {
         timeoutSeconds: Int? = nil,
         tools: [HarnessTool]? = nil,
         truncation: HarnessTruncationConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHarnessResponse {
         let input = UpdateHarnessRequest(
             allowedTools: allowedTools, 
@@ -5930,7 +5930,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Operation to update a harness endpoint.
     @Sendable
     @inlinable
-    public func updateHarnessEndpoint(_ input: UpdateHarnessEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHarnessEndpointResponse {
+    public func updateHarnessEndpoint(_ input: UpdateHarnessEndpointRequest, logger: Logger = .current) async throws -> UpdateHarnessEndpointResponse {
         try await self.client.execute(
             operation: "UpdateHarnessEndpoint", 
             path: "/harnesses/{harnessId}/endpoints/{endpointName}", 
@@ -5956,7 +5956,7 @@ public struct BedrockAgentCoreControl: AWSService {
         endpointName: String,
         harnessId: String,
         targetVersion: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateHarnessEndpointResponse {
         let input = UpdateHarnessEndpointRequest(
             clientToken: clientToken, 
@@ -5971,7 +5971,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Update an Amazon Bedrock AgentCore Memory resource memory.
     @Sendable
     @inlinable
-    public func updateMemory(_ input: UpdateMemoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMemoryOutput {
+    public func updateMemory(_ input: UpdateMemoryInput, logger: Logger = .current) async throws -> UpdateMemoryOutput {
         try await self.client.execute(
             operation: "UpdateMemory", 
             path: "/memories/{memoryId}/update", 
@@ -6005,7 +6005,7 @@ public struct BedrockAgentCoreControl: AWSService {
         memoryStrategies: ModifyMemoryStrategies? = nil,
         namespaceKeys: [NamespaceKeyEntry]? = nil,
         streamDeliveryResources: StreamDeliveryResources? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateMemoryOutput {
         let input = UpdateMemoryInput(
             addIndexedKeys: addIndexedKeys, 
@@ -6024,7 +6024,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing OAuth2 credential provider.
     @Sendable
     @inlinable
-    public func updateOauth2CredentialProvider(_ input: UpdateOauth2CredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOauth2CredentialProviderResponse {
+    public func updateOauth2CredentialProvider(_ input: UpdateOauth2CredentialProviderRequest, logger: Logger = .current) async throws -> UpdateOauth2CredentialProviderResponse {
         try await self.client.execute(
             operation: "UpdateOauth2CredentialProvider", 
             path: "/identities/UpdateOauth2CredentialProvider", 
@@ -6046,7 +6046,7 @@ public struct BedrockAgentCoreControl: AWSService {
         credentialProviderVendor: CredentialProviderVendorType,
         name: String,
         oauth2ProviderConfigInput: Oauth2ProviderConfigInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOauth2CredentialProviderResponse {
         let input = UpdateOauth2CredentialProviderRequest(
             credentialProviderVendor: credentialProviderVendor, 
@@ -6059,7 +6059,7 @@ public struct BedrockAgentCoreControl: AWSService {
     ///  Updates an online evaluation configuration's settings, including rules, data sources, evaluators, and execution status. Changes take effect immediately for ongoing evaluations.
     @Sendable
     @inlinable
-    public func updateOnlineEvaluationConfig(_ input: UpdateOnlineEvaluationConfigRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateOnlineEvaluationConfigResponse {
+    public func updateOnlineEvaluationConfig(_ input: UpdateOnlineEvaluationConfigRequest, logger: Logger = .current) async throws -> UpdateOnlineEvaluationConfigResponse {
         try await self.client.execute(
             operation: "UpdateOnlineEvaluationConfig", 
             path: "/online-evaluation-configs/{onlineEvaluationConfigId}", 
@@ -6097,7 +6097,7 @@ public struct BedrockAgentCoreControl: AWSService {
         onlineEvaluationConfigId: String,
         outputConfig: OutputConfig? = nil,
         rule: Rule? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateOnlineEvaluationConfigResponse {
         let input = UpdateOnlineEvaluationConfigRequest(
             clientToken: clientToken, 
@@ -6118,7 +6118,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing payment connector. This operation uses PATCH semantics, so you only need to specify the fields you want to change.
     @Sendable
     @inlinable
-    public func updatePaymentConnector(_ input: UpdatePaymentConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePaymentConnectorResponse {
+    public func updatePaymentConnector(_ input: UpdatePaymentConnectorRequest, logger: Logger = .current) async throws -> UpdatePaymentConnectorResponse {
         try await self.client.execute(
             operation: "UpdatePaymentConnector", 
             path: "/payments/managers/{paymentManagerId}/connectors/{paymentConnectorId}", 
@@ -6146,7 +6146,7 @@ public struct BedrockAgentCoreControl: AWSService {
         paymentConnectorId: String,
         paymentManagerId: String,
         type: PaymentConnectorType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePaymentConnectorResponse {
         let input = UpdatePaymentConnectorRequest(
             clientToken: clientToken, 
@@ -6162,7 +6162,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing payment credential provider with new authentication credentials.
     @Sendable
     @inlinable
-    public func updatePaymentCredentialProvider(_ input: UpdatePaymentCredentialProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePaymentCredentialProviderResponse {
+    public func updatePaymentCredentialProvider(_ input: UpdatePaymentCredentialProviderRequest, logger: Logger = .current) async throws -> UpdatePaymentCredentialProviderResponse {
         try await self.client.execute(
             operation: "UpdatePaymentCredentialProvider", 
             path: "/identities/UpdatePaymentCredentialProvider", 
@@ -6184,7 +6184,7 @@ public struct BedrockAgentCoreControl: AWSService {
         credentialProviderVendor: PaymentCredentialProviderVendorType,
         name: String,
         providerConfigurationInput: PaymentProviderConfigurationInput,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePaymentCredentialProviderResponse {
         let input = UpdatePaymentCredentialProviderRequest(
             credentialProviderVendor: credentialProviderVendor, 
@@ -6197,7 +6197,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing payment manager. This operation uses PATCH semantics, so you only need to specify the fields you want to change.
     @Sendable
     @inlinable
-    public func updatePaymentManager(_ input: UpdatePaymentManagerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePaymentManagerResponse {
+    public func updatePaymentManager(_ input: UpdatePaymentManagerRequest, logger: Logger = .current) async throws -> UpdatePaymentManagerResponse {
         try await self.client.execute(
             operation: "UpdatePaymentManager", 
             path: "/payments/managers/{paymentManagerId}", 
@@ -6227,7 +6227,7 @@ public struct BedrockAgentCoreControl: AWSService {
         kmsKeyArn: String? = nil,
         paymentManagerId: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePaymentManagerResponse {
         let input = UpdatePaymentManagerRequest(
             authorizerConfiguration: authorizerConfiguration, 
@@ -6244,7 +6244,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing policy within the AgentCore Policy system. This operation allows modification of the policy description and definition while maintaining the policy's identity. The updated policy is validated against the Cedar schema before being applied. This is an asynchronous operation. Use the GetPolicy operation to poll the status field to track completion. If the updated policy is a temporal policy, the policy engine invalidates all active temporal sessions. If the update adds or removes temporal operators, the policy engine also invalidates active temporal sessions. For more information about temporal policy sessions, see session-based temporal policies. The policy engine returns an HTTP 409 ConflictException to in-flight sessions. To resume, you must start a new session with a new session ID.
     @Sendable
     @inlinable
-    public func updatePolicy(_ input: UpdatePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePolicyResponse {
+    public func updatePolicy(_ input: UpdatePolicyRequest, logger: Logger = .current) async throws -> UpdatePolicyResponse {
         try await self.client.execute(
             operation: "UpdatePolicy", 
             path: "/policy-engines/{policyEngineId}/policies/{policyId}", 
@@ -6272,7 +6272,7 @@ public struct BedrockAgentCoreControl: AWSService {
         policyEngineId: String,
         policyId: String,
         validationMode: PolicyValidationMode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePolicyResponse {
         let input = UpdatePolicyRequest(
             definition: definition, 
@@ -6288,7 +6288,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing policy engine within the AgentCore Policy system. This operation allows modification of the policy engine description while maintaining its identity. This is an asynchronous operation. Use the GetPolicyEngine operation to poll the status field to track completion.
     @Sendable
     @inlinable
-    public func updatePolicyEngine(_ input: UpdatePolicyEngineRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePolicyEngineResponse {
+    public func updatePolicyEngine(_ input: UpdatePolicyEngineRequest, logger: Logger = .current) async throws -> UpdatePolicyEngineResponse {
         try await self.client.execute(
             operation: "UpdatePolicyEngine", 
             path: "/policy-engines/{policyEngineId}", 
@@ -6308,7 +6308,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func updatePolicyEngine(
         description: UpdatedDescription? = nil,
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdatePolicyEngineResponse {
         let input = UpdatePolicyEngineRequest(
             description: description, 
@@ -6320,7 +6320,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing registry. This operation uses PATCH semantics, so you only need to specify the fields you want to change.
     @Sendable
     @inlinable
-    public func updateRegistry(_ input: UpdateRegistryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegistryResponse {
+    public func updateRegistry(_ input: UpdateRegistryRequest, logger: Logger = .current) async throws -> UpdateRegistryResponse {
         try await self.client.execute(
             operation: "UpdateRegistry", 
             path: "/registries/{registryId}", 
@@ -6346,7 +6346,7 @@ public struct BedrockAgentCoreControl: AWSService {
         description: UpdatedDescription? = nil,
         name: String? = nil,
         registryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegistryResponse {
         let input = UpdateRegistryRequest(
             approvalConfiguration: approvalConfiguration, 
@@ -6361,7 +6361,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing registry record. This operation uses PATCH semantics, so you only need to specify the fields you want to change. The update is processed asynchronously and returns HTTP 202 Accepted.
     @Sendable
     @inlinable
-    public func updateRegistryRecord(_ input: UpdateRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegistryRecordResponse {
+    public func updateRegistryRecord(_ input: UpdateRegistryRecordRequest, logger: Logger = .current) async throws -> UpdateRegistryRecordResponse {
         try await self.client.execute(
             operation: "UpdateRegistryRecord", 
             path: "/registries/{registryId}/records/{recordId}", 
@@ -6397,7 +6397,7 @@ public struct BedrockAgentCoreControl: AWSService {
         synchronizationConfiguration: UpdatedSynchronizationConfiguration? = nil,
         synchronizationType: UpdatedSynchronizationType? = nil,
         triggerSynchronization: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegistryRecordResponse {
         let input = UpdateRegistryRecordRequest(
             description: description, 
@@ -6417,7 +6417,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates the status of a registry record. Use this operation to approve, reject, or deprecate a registry record.
     @Sendable
     @inlinable
-    public func updateRegistryRecordStatus(_ input: UpdateRegistryRecordStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegistryRecordStatusResponse {
+    public func updateRegistryRecordStatus(_ input: UpdateRegistryRecordStatusRequest, logger: Logger = .current) async throws -> UpdateRegistryRecordStatusResponse {
         try await self.client.execute(
             operation: "UpdateRegistryRecordStatus", 
             path: "/registries/{registryId}/records/{recordId}/status", 
@@ -6441,7 +6441,7 @@ public struct BedrockAgentCoreControl: AWSService {
         registryId: String,
         status: RegistryRecordStatus,
         statusReason: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRegistryRecordStatusResponse {
         let input = UpdateRegistryRecordStatusRequest(
             recordId: recordId, 
@@ -6455,7 +6455,7 @@ public struct BedrockAgentCoreControl: AWSService {
     /// Updates an existing workload identity.
     @Sendable
     @inlinable
-    public func updateWorkloadIdentity(_ input: UpdateWorkloadIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkloadIdentityResponse {
+    public func updateWorkloadIdentity(_ input: UpdateWorkloadIdentityRequest, logger: Logger = .current) async throws -> UpdateWorkloadIdentityResponse {
         try await self.client.execute(
             operation: "UpdateWorkloadIdentity", 
             path: "/identities/UpdateWorkloadIdentity", 
@@ -6475,7 +6475,7 @@ public struct BedrockAgentCoreControl: AWSService {
     public func updateWorkloadIdentity(
         allowedResourceOauth2ReturnUrls: [String]? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkloadIdentityResponse {
         let input = UpdateWorkloadIdentityRequest(
             allowedResourceOauth2ReturnUrls: allowedResourceOauth2ReturnUrls, 
@@ -6506,7 +6506,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listAgentRuntimeEndpointsPaginator(
         _ input: ListAgentRuntimeEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentRuntimeEndpointsRequest, ListAgentRuntimeEndpointsResponse> {
         return .init(
             input: input,
@@ -6526,7 +6526,7 @@ extension BedrockAgentCoreControl {
     public func listAgentRuntimeEndpointsPaginator(
         agentRuntimeId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentRuntimeEndpointsRequest, ListAgentRuntimeEndpointsResponse> {
         let input = ListAgentRuntimeEndpointsRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -6543,7 +6543,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listAgentRuntimeVersionsPaginator(
         _ input: ListAgentRuntimeVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentRuntimeVersionsRequest, ListAgentRuntimeVersionsResponse> {
         return .init(
             input: input,
@@ -6563,7 +6563,7 @@ extension BedrockAgentCoreControl {
     public func listAgentRuntimeVersionsPaginator(
         agentRuntimeId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentRuntimeVersionsRequest, ListAgentRuntimeVersionsResponse> {
         let input = ListAgentRuntimeVersionsRequest(
             agentRuntimeId: agentRuntimeId, 
@@ -6580,7 +6580,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listAgentRuntimeVersionsByCapacityProviderPaginator(
         _ input: ListAgentRuntimeVersionsByCapacityProviderInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentRuntimeVersionsByCapacityProviderInput, ListAgentRuntimeVersionsByCapacityProviderOutput> {
         return .init(
             input: input,
@@ -6600,7 +6600,7 @@ extension BedrockAgentCoreControl {
     public func listAgentRuntimeVersionsByCapacityProviderPaginator(
         capacityProviderId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentRuntimeVersionsByCapacityProviderInput, ListAgentRuntimeVersionsByCapacityProviderOutput> {
         let input = ListAgentRuntimeVersionsByCapacityProviderInput(
             capacityProviderId: capacityProviderId, 
@@ -6617,7 +6617,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listAgentRuntimesPaginator(
         _ input: ListAgentRuntimesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAgentRuntimesRequest, ListAgentRuntimesResponse> {
         return .init(
             input: input,
@@ -6635,7 +6635,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listAgentRuntimesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAgentRuntimesRequest, ListAgentRuntimesResponse> {
         let input = ListAgentRuntimesRequest(
             maxResults: maxResults
@@ -6651,7 +6651,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listApiKeyCredentialProvidersPaginator(
         _ input: ListApiKeyCredentialProvidersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListApiKeyCredentialProvidersRequest, ListApiKeyCredentialProvidersResponse> {
         return .init(
             input: input,
@@ -6669,7 +6669,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listApiKeyCredentialProvidersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListApiKeyCredentialProvidersRequest, ListApiKeyCredentialProvidersResponse> {
         let input = ListApiKeyCredentialProvidersRequest(
             maxResults: maxResults
@@ -6685,7 +6685,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listBrowserProfilesPaginator(
         _ input: ListBrowserProfilesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBrowserProfilesRequest, ListBrowserProfilesResponse> {
         return .init(
             input: input,
@@ -6705,7 +6705,7 @@ extension BedrockAgentCoreControl {
     public func listBrowserProfilesPaginator(
         maxResults: Int? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBrowserProfilesRequest, ListBrowserProfilesResponse> {
         let input = ListBrowserProfilesRequest(
             maxResults: maxResults, 
@@ -6722,7 +6722,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listBrowsersPaginator(
         _ input: ListBrowsersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListBrowsersRequest, ListBrowsersResponse> {
         return .init(
             input: input,
@@ -6742,7 +6742,7 @@ extension BedrockAgentCoreControl {
     public func listBrowsersPaginator(
         maxResults: Int? = nil,
         type: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListBrowsersRequest, ListBrowsersResponse> {
         let input = ListBrowsersRequest(
             maxResults: maxResults, 
@@ -6759,7 +6759,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listCapacityProvidersPaginator(
         _ input: ListCapacityProvidersInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCapacityProvidersInput, ListCapacityProvidersOutput> {
         return .init(
             input: input,
@@ -6777,7 +6777,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listCapacityProvidersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCapacityProvidersInput, ListCapacityProvidersOutput> {
         let input = ListCapacityProvidersInput(
             maxResults: maxResults
@@ -6793,7 +6793,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listCodeInterpretersPaginator(
         _ input: ListCodeInterpretersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCodeInterpretersRequest, ListCodeInterpretersResponse> {
         return .init(
             input: input,
@@ -6813,7 +6813,7 @@ extension BedrockAgentCoreControl {
     public func listCodeInterpretersPaginator(
         maxResults: Int? = nil,
         type: ResourceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCodeInterpretersRequest, ListCodeInterpretersResponse> {
         let input = ListCodeInterpretersRequest(
             maxResults: maxResults, 
@@ -6830,7 +6830,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listConfigurationBundleVersionsPaginator(
         _ input: ListConfigurationBundleVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationBundleVersionsRequest, ListConfigurationBundleVersionsResponse> {
         return .init(
             input: input,
@@ -6852,7 +6852,7 @@ extension BedrockAgentCoreControl {
         bundleId: String,
         filter: VersionFilter? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationBundleVersionsRequest, ListConfigurationBundleVersionsResponse> {
         let input = ListConfigurationBundleVersionsRequest(
             bundleId: bundleId, 
@@ -6870,7 +6870,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listConfigurationBundlesPaginator(
         _ input: ListConfigurationBundlesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationBundlesRequest, ListConfigurationBundlesResponse> {
         return .init(
             input: input,
@@ -6888,7 +6888,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listConfigurationBundlesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationBundlesRequest, ListConfigurationBundlesResponse> {
         let input = ListConfigurationBundlesRequest(
             maxResults: maxResults
@@ -6904,7 +6904,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listConsentPortalsPaginator(
         _ input: ListConsentPortalsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConsentPortalsRequest, ListConsentPortalsResponse> {
         return .init(
             input: input,
@@ -6922,7 +6922,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listConsentPortalsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConsentPortalsRequest, ListConsentPortalsResponse> {
         let input = ListConsentPortalsRequest(
             maxResults: maxResults
@@ -6938,7 +6938,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listDatasetExamplesPaginator(
         _ input: ListDatasetExamplesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetExamplesRequest, ListDatasetExamplesResponse> {
         return .init(
             input: input,
@@ -6960,7 +6960,7 @@ extension BedrockAgentCoreControl {
         datasetId: String,
         datasetVersion: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetExamplesRequest, ListDatasetExamplesResponse> {
         let input = ListDatasetExamplesRequest(
             datasetId: datasetId, 
@@ -6978,7 +6978,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listDatasetVersionsPaginator(
         _ input: ListDatasetVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetVersionsRequest, ListDatasetVersionsResponse> {
         return .init(
             input: input,
@@ -6998,7 +6998,7 @@ extension BedrockAgentCoreControl {
     public func listDatasetVersionsPaginator(
         datasetId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetVersionsRequest, ListDatasetVersionsResponse> {
         let input = ListDatasetVersionsRequest(
             datasetId: datasetId, 
@@ -7015,7 +7015,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listDatasetsPaginator(
         _ input: ListDatasetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         return .init(
             input: input,
@@ -7033,7 +7033,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listDatasetsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDatasetsRequest, ListDatasetsResponse> {
         let input = ListDatasetsRequest(
             maxResults: maxResults
@@ -7049,7 +7049,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listEvaluatorsPaginator(
         _ input: ListEvaluatorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEvaluatorsRequest, ListEvaluatorsResponse> {
         return .init(
             input: input,
@@ -7067,7 +7067,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listEvaluatorsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEvaluatorsRequest, ListEvaluatorsResponse> {
         let input = ListEvaluatorsRequest(
             maxResults: maxResults
@@ -7083,7 +7083,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listGatewayRateLimitsPaginator(
         _ input: ListGatewayRateLimitsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGatewayRateLimitsRequest, ListGatewayRateLimitsResponse> {
         return .init(
             input: input,
@@ -7103,7 +7103,7 @@ extension BedrockAgentCoreControl {
     public func listGatewayRateLimitsPaginator(
         gatewayIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGatewayRateLimitsRequest, ListGatewayRateLimitsResponse> {
         let input = ListGatewayRateLimitsRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -7120,7 +7120,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listGatewayRulesPaginator(
         _ input: ListGatewayRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGatewayRulesRequest, ListGatewayRulesResponse> {
         return .init(
             input: input,
@@ -7140,7 +7140,7 @@ extension BedrockAgentCoreControl {
     public func listGatewayRulesPaginator(
         gatewayIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGatewayRulesRequest, ListGatewayRulesResponse> {
         let input = ListGatewayRulesRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -7157,7 +7157,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listGatewayTargetsPaginator(
         _ input: ListGatewayTargetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGatewayTargetsRequest, ListGatewayTargetsResponse> {
         return .init(
             input: input,
@@ -7177,7 +7177,7 @@ extension BedrockAgentCoreControl {
     public func listGatewayTargetsPaginator(
         gatewayIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGatewayTargetsRequest, ListGatewayTargetsResponse> {
         let input = ListGatewayTargetsRequest(
             gatewayIdentifier: gatewayIdentifier, 
@@ -7194,7 +7194,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listGatewaysPaginator(
         _ input: ListGatewaysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGatewaysRequest, ListGatewaysResponse> {
         return .init(
             input: input,
@@ -7212,7 +7212,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listGatewaysPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGatewaysRequest, ListGatewaysResponse> {
         let input = ListGatewaysRequest(
             maxResults: maxResults
@@ -7228,7 +7228,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listHarnessEndpointsPaginator(
         _ input: ListHarnessEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHarnessEndpointsRequest, ListHarnessEndpointsResponse> {
         return .init(
             input: input,
@@ -7248,7 +7248,7 @@ extension BedrockAgentCoreControl {
     public func listHarnessEndpointsPaginator(
         harnessId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHarnessEndpointsRequest, ListHarnessEndpointsResponse> {
         let input = ListHarnessEndpointsRequest(
             harnessId: harnessId, 
@@ -7265,7 +7265,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listHarnessVersionsPaginator(
         _ input: ListHarnessVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHarnessVersionsRequest, ListHarnessVersionsResponse> {
         return .init(
             input: input,
@@ -7285,7 +7285,7 @@ extension BedrockAgentCoreControl {
     public func listHarnessVersionsPaginator(
         harnessId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHarnessVersionsRequest, ListHarnessVersionsResponse> {
         let input = ListHarnessVersionsRequest(
             harnessId: harnessId, 
@@ -7302,7 +7302,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listHarnessesPaginator(
         _ input: ListHarnessesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListHarnessesRequest, ListHarnessesResponse> {
         return .init(
             input: input,
@@ -7320,7 +7320,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listHarnessesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListHarnessesRequest, ListHarnessesResponse> {
         let input = ListHarnessesRequest(
             maxResults: maxResults
@@ -7336,7 +7336,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listMemoriesPaginator(
         _ input: ListMemoriesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMemoriesInput, ListMemoriesOutput> {
         return .init(
             input: input,
@@ -7354,7 +7354,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listMemoriesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMemoriesInput, ListMemoriesOutput> {
         let input = ListMemoriesInput(
             maxResults: maxResults
@@ -7370,7 +7370,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listOauth2CredentialProvidersPaginator(
         _ input: ListOauth2CredentialProvidersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOauth2CredentialProvidersRequest, ListOauth2CredentialProvidersResponse> {
         return .init(
             input: input,
@@ -7388,7 +7388,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listOauth2CredentialProvidersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOauth2CredentialProvidersRequest, ListOauth2CredentialProvidersResponse> {
         let input = ListOauth2CredentialProvidersRequest(
             maxResults: maxResults
@@ -7404,7 +7404,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listOnlineEvaluationConfigsPaginator(
         _ input: ListOnlineEvaluationConfigsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOnlineEvaluationConfigsRequest, ListOnlineEvaluationConfigsResponse> {
         return .init(
             input: input,
@@ -7422,7 +7422,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listOnlineEvaluationConfigsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOnlineEvaluationConfigsRequest, ListOnlineEvaluationConfigsResponse> {
         let input = ListOnlineEvaluationConfigsRequest(
             maxResults: maxResults
@@ -7438,7 +7438,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPaymentConnectorsPaginator(
         _ input: ListPaymentConnectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPaymentConnectorsRequest, ListPaymentConnectorsResponse> {
         return .init(
             input: input,
@@ -7458,7 +7458,7 @@ extension BedrockAgentCoreControl {
     public func listPaymentConnectorsPaginator(
         maxResults: Int? = nil,
         paymentManagerId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPaymentConnectorsRequest, ListPaymentConnectorsResponse> {
         let input = ListPaymentConnectorsRequest(
             maxResults: maxResults, 
@@ -7475,7 +7475,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPaymentCredentialProvidersPaginator(
         _ input: ListPaymentCredentialProvidersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPaymentCredentialProvidersRequest, ListPaymentCredentialProvidersResponse> {
         return .init(
             input: input,
@@ -7493,7 +7493,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPaymentCredentialProvidersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPaymentCredentialProvidersRequest, ListPaymentCredentialProvidersResponse> {
         let input = ListPaymentCredentialProvidersRequest(
             maxResults: maxResults
@@ -7509,7 +7509,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPaymentManagersPaginator(
         _ input: ListPaymentManagersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPaymentManagersRequest, ListPaymentManagersResponse> {
         return .init(
             input: input,
@@ -7527,7 +7527,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPaymentManagersPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPaymentManagersRequest, ListPaymentManagersResponse> {
         let input = ListPaymentManagersRequest(
             maxResults: maxResults
@@ -7543,7 +7543,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPoliciesPaginator(
         _ input: ListPoliciesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         return .init(
             input: input,
@@ -7565,7 +7565,7 @@ extension BedrockAgentCoreControl {
         maxResults: Int? = nil,
         policyEngineId: String,
         targetResourceScope: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPoliciesRequest, ListPoliciesResponse> {
         let input = ListPoliciesRequest(
             maxResults: maxResults, 
@@ -7583,7 +7583,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPolicyEngineSummariesPaginator(
         _ input: ListPolicyEngineSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyEngineSummariesRequest, ListPolicyEngineSummariesResponse> {
         return .init(
             input: input,
@@ -7601,7 +7601,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPolicyEngineSummariesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyEngineSummariesRequest, ListPolicyEngineSummariesResponse> {
         let input = ListPolicyEngineSummariesRequest(
             maxResults: maxResults
@@ -7617,7 +7617,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPolicyEnginesPaginator(
         _ input: ListPolicyEnginesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyEnginesRequest, ListPolicyEnginesResponse> {
         return .init(
             input: input,
@@ -7635,7 +7635,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPolicyEnginesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyEnginesRequest, ListPolicyEnginesResponse> {
         let input = ListPolicyEnginesRequest(
             maxResults: maxResults
@@ -7651,7 +7651,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPolicyGenerationAssetsPaginator(
         _ input: ListPolicyGenerationAssetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyGenerationAssetsRequest, ListPolicyGenerationAssetsResponse> {
         return .init(
             input: input,
@@ -7673,7 +7673,7 @@ extension BedrockAgentCoreControl {
         maxResults: Int? = nil,
         policyEngineId: String,
         policyGenerationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyGenerationAssetsRequest, ListPolicyGenerationAssetsResponse> {
         let input = ListPolicyGenerationAssetsRequest(
             maxResults: maxResults, 
@@ -7691,7 +7691,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPolicyGenerationSummariesPaginator(
         _ input: ListPolicyGenerationSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyGenerationSummariesRequest, ListPolicyGenerationSummariesResponse> {
         return .init(
             input: input,
@@ -7711,7 +7711,7 @@ extension BedrockAgentCoreControl {
     public func listPolicyGenerationSummariesPaginator(
         maxResults: Int? = nil,
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyGenerationSummariesRequest, ListPolicyGenerationSummariesResponse> {
         let input = ListPolicyGenerationSummariesRequest(
             maxResults: maxResults, 
@@ -7728,7 +7728,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPolicyGenerationsPaginator(
         _ input: ListPolicyGenerationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicyGenerationsRequest, ListPolicyGenerationsResponse> {
         return .init(
             input: input,
@@ -7748,7 +7748,7 @@ extension BedrockAgentCoreControl {
     public func listPolicyGenerationsPaginator(
         maxResults: Int? = nil,
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicyGenerationsRequest, ListPolicyGenerationsResponse> {
         let input = ListPolicyGenerationsRequest(
             maxResults: maxResults, 
@@ -7765,7 +7765,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listPolicySummariesPaginator(
         _ input: ListPolicySummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPolicySummariesRequest, ListPolicySummariesResponse> {
         return .init(
             input: input,
@@ -7787,7 +7787,7 @@ extension BedrockAgentCoreControl {
         maxResults: Int? = nil,
         policyEngineId: String,
         targetResourceScope: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPolicySummariesRequest, ListPolicySummariesResponse> {
         let input = ListPolicySummariesRequest(
             maxResults: maxResults, 
@@ -7805,7 +7805,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listRegistriesPaginator(
         _ input: ListRegistriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegistriesRequest, ListRegistriesResponse> {
         return .init(
             input: input,
@@ -7827,7 +7827,7 @@ extension BedrockAgentCoreControl {
         authorizerType: RegistryAuthorizerType? = nil,
         maxResults: Int? = nil,
         status: RegistryStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegistriesRequest, ListRegistriesResponse> {
         let input = ListRegistriesRequest(
             authorizerType: authorizerType, 
@@ -7845,7 +7845,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listRegistryRecordsPaginator(
         _ input: ListRegistryRecordsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRegistryRecordsRequest, ListRegistryRecordsResponse> {
         return .init(
             input: input,
@@ -7871,7 +7871,7 @@ extension BedrockAgentCoreControl {
         name: String? = nil,
         registryId: String,
         status: RegistryRecordStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRegistryRecordsRequest, ListRegistryRecordsResponse> {
         let input = ListRegistryRecordsRequest(
             descriptorType: descriptorType, 
@@ -7891,7 +7891,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listWorkloadIdentitiesPaginator(
         _ input: ListWorkloadIdentitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkloadIdentitiesRequest, ListWorkloadIdentitiesResponse> {
         return .init(
             input: input,
@@ -7909,7 +7909,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func listWorkloadIdentitiesPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkloadIdentitiesRequest, ListWorkloadIdentitiesResponse> {
         let input = ListWorkloadIdentitiesRequest(
             maxResults: maxResults
@@ -8352,7 +8352,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilMemoryCreated(
         _ input: GetMemoryInput,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetMemoryInput, _>(
             acceptors: [
@@ -8374,7 +8374,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilMemoryCreated(
         memoryId: String,
         view: MemoryView? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetMemoryInput(
             memoryId: memoryId, 
@@ -8392,7 +8392,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilPolicyActive(
         _ input: GetPolicyRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetPolicyRequest, _>(
             acceptors: [
@@ -8417,7 +8417,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilPolicyActive(
         policyEngineId: String,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetPolicyRequest(
             policyEngineId: policyEngineId, 
@@ -8435,7 +8435,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilPolicyDeleted(
         _ input: GetPolicyRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetPolicyRequest, _>(
             acceptors: [
@@ -8459,7 +8459,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilPolicyDeleted(
         policyEngineId: String,
         policyId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetPolicyRequest(
             policyEngineId: policyEngineId, 
@@ -8477,7 +8477,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilPolicyEngineActive(
         _ input: GetPolicyEngineRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetPolicyEngineRequest, _>(
             acceptors: [
@@ -8500,7 +8500,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func waitUntilPolicyEngineActive(
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetPolicyEngineRequest(
             policyEngineId: policyEngineId
@@ -8517,7 +8517,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilPolicyEngineDeleted(
         _ input: GetPolicyEngineRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetPolicyEngineRequest, _>(
             acceptors: [
@@ -8539,7 +8539,7 @@ extension BedrockAgentCoreControl {
     @inlinable
     public func waitUntilPolicyEngineDeleted(
         policyEngineId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetPolicyEngineRequest(
             policyEngineId: policyEngineId
@@ -8556,7 +8556,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilPolicyGenerationCompleted(
         _ input: GetPolicyGenerationRequest,
         maxWaitTime: Swift.Duration? = nil,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) async throws {
         let waiter = AWSClient.Waiter<GetPolicyGenerationRequest, _>(
             acceptors: [
@@ -8581,7 +8581,7 @@ extension BedrockAgentCoreControl {
     public func waitUntilPolicyGenerationCompleted(
         policyEngineId: String,
         policyGenerationId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = GetPolicyGenerationRequest(
             policyEngineId: policyEngineId, 

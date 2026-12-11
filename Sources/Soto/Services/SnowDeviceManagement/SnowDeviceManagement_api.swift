@@ -120,7 +120,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Sends a cancel request for a specified task. You can cancel a task only if it's still in a QUEUED state. Tasks that are already running can't be cancelled.  A task might still run if it's processed from the queue before the CancelTask operation changes the task's state.
     @Sendable
     @inlinable
-    public func cancelTask(_ input: CancelTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelTaskOutput {
+    public func cancelTask(_ input: CancelTaskInput, logger: Logger = .current) async throws -> CancelTaskOutput {
         try await self.client.execute(
             operation: "CancelTask", 
             path: "/task/{taskId}/cancel", 
@@ -138,7 +138,7 @@ public struct SnowDeviceManagement: AWSService {
     @inlinable
     public func cancelTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelTaskOutput {
         let input = CancelTaskInput(
             taskId: taskId
@@ -149,7 +149,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Instructs one or more devices to start a task, such as unlocking or rebooting.
     @Sendable
     @inlinable
-    public func createTask(_ input: CreateTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTaskOutput {
+    public func createTask(_ input: CreateTaskInput, logger: Logger = .current) async throws -> CreateTaskOutput {
         try await self.client.execute(
             operation: "CreateTask", 
             path: "/task", 
@@ -175,7 +175,7 @@ public struct SnowDeviceManagement: AWSService {
         description: String? = nil,
         tags: [String: String]? = nil,
         targets: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTaskOutput {
         let input = CreateTaskInput(
             clientToken: clientToken, 
@@ -190,7 +190,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Checks device-specific information, such as the device type, software version, IP addresses, and lock status.
     @Sendable
     @inlinable
-    public func describeDevice(_ input: DescribeDeviceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDeviceOutput {
+    public func describeDevice(_ input: DescribeDeviceInput, logger: Logger = .current) async throws -> DescribeDeviceOutput {
         try await self.client.execute(
             operation: "DescribeDevice", 
             path: "/managed-device/{managedDeviceId}/describe", 
@@ -208,7 +208,7 @@ public struct SnowDeviceManagement: AWSService {
     @inlinable
     public func describeDevice(
         managedDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDeviceOutput {
         let input = DescribeDeviceInput(
             managedDeviceId: managedDeviceId
@@ -219,7 +219,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Checks the current state of the Amazon EC2 instances. The output is similar to describeDevice, but the results are sourced from the device cache in the Amazon Web Services Cloud and include a subset of the available fields.
     @Sendable
     @inlinable
-    public func describeDeviceEc2Instances(_ input: DescribeDeviceEc2Input, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDeviceEc2Output {
+    public func describeDeviceEc2Instances(_ input: DescribeDeviceEc2Input, logger: Logger = .current) async throws -> DescribeDeviceEc2Output {
         try await self.client.execute(
             operation: "DescribeDeviceEc2Instances", 
             path: "/managed-device/{managedDeviceId}/resources/ec2/describe", 
@@ -239,7 +239,7 @@ public struct SnowDeviceManagement: AWSService {
     public func describeDeviceEc2Instances(
         instanceIds: [String],
         managedDeviceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDeviceEc2Output {
         let input = DescribeDeviceEc2Input(
             instanceIds: instanceIds, 
@@ -251,7 +251,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Checks the status of a remote task running on one or more target devices.
     @Sendable
     @inlinable
-    public func describeExecution(_ input: DescribeExecutionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExecutionOutput {
+    public func describeExecution(_ input: DescribeExecutionInput, logger: Logger = .current) async throws -> DescribeExecutionOutput {
         try await self.client.execute(
             operation: "DescribeExecution", 
             path: "/task/{taskId}/execution/{managedDeviceId}", 
@@ -271,7 +271,7 @@ public struct SnowDeviceManagement: AWSService {
     public func describeExecution(
         managedDeviceId: String,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExecutionOutput {
         let input = DescribeExecutionInput(
             managedDeviceId: managedDeviceId, 
@@ -283,7 +283,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Checks the metadata for a given task on a device.
     @Sendable
     @inlinable
-    public func describeTask(_ input: DescribeTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTaskOutput {
+    public func describeTask(_ input: DescribeTaskInput, logger: Logger = .current) async throws -> DescribeTaskOutput {
         try await self.client.execute(
             operation: "DescribeTask", 
             path: "/task/{taskId}", 
@@ -301,7 +301,7 @@ public struct SnowDeviceManagement: AWSService {
     @inlinable
     public func describeTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTaskOutput {
         let input = DescribeTaskInput(
             taskId: taskId
@@ -312,7 +312,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Returns a list of the Amazon Web Services resources available for a device. Currently, Amazon EC2 instances are the only supported resource type.
     @Sendable
     @inlinable
-    public func listDeviceResources(_ input: ListDeviceResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeviceResourcesOutput {
+    public func listDeviceResources(_ input: ListDeviceResourcesInput, logger: Logger = .current) async throws -> ListDeviceResourcesOutput {
         try await self.client.execute(
             operation: "ListDeviceResources", 
             path: "/managed-device/{managedDeviceId}/resources", 
@@ -336,7 +336,7 @@ public struct SnowDeviceManagement: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeviceResourcesOutput {
         let input = ListDeviceResourcesInput(
             managedDeviceId: managedDeviceId, 
@@ -350,7 +350,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Returns a list of all devices on your Amazon Web Services account that have Amazon Web Services Snow Device Management enabled in the Amazon Web Services Region where the command is run.
     @Sendable
     @inlinable
-    public func listDevices(_ input: ListDevicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDevicesOutput {
+    public func listDevices(_ input: ListDevicesInput, logger: Logger = .current) async throws -> ListDevicesOutput {
         try await self.client.execute(
             operation: "ListDevices", 
             path: "/managed-devices", 
@@ -372,7 +372,7 @@ public struct SnowDeviceManagement: AWSService {
         jobId: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDevicesOutput {
         let input = ListDevicesInput(
             jobId: jobId, 
@@ -385,7 +385,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Returns the status of tasks for one or more target devices.
     @Sendable
     @inlinable
-    public func listExecutions(_ input: ListExecutionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExecutionsOutput {
+    public func listExecutions(_ input: ListExecutionsInput, logger: Logger = .current) async throws -> ListExecutionsOutput {
         try await self.client.execute(
             operation: "ListExecutions", 
             path: "/executions", 
@@ -409,7 +409,7 @@ public struct SnowDeviceManagement: AWSService {
         nextToken: String? = nil,
         state: ExecutionState? = nil,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExecutionsOutput {
         let input = ListExecutionsInput(
             maxResults: maxResults, 
@@ -423,7 +423,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Returns a list of tags for a managed device or task.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = .current) async throws -> ListTagsForResourceOutput {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{resourceArn}", 
@@ -441,7 +441,7 @@ public struct SnowDeviceManagement: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceOutput {
         let input = ListTagsForResourceInput(
             resourceArn: resourceArn
@@ -452,7 +452,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Returns a list of tasks that can be filtered by state.
     @Sendable
     @inlinable
-    public func listTasks(_ input: ListTasksInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTasksOutput {
+    public func listTasks(_ input: ListTasksInput, logger: Logger = .current) async throws -> ListTasksOutput {
         try await self.client.execute(
             operation: "ListTasks", 
             path: "/tasks", 
@@ -474,7 +474,7 @@ public struct SnowDeviceManagement: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         state: TaskState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTasksOutput {
         let input = ListTasksInput(
             maxResults: maxResults, 
@@ -487,7 +487,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Adds or replaces tags on a device or task.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{resourceArn}", 
@@ -507,7 +507,7 @@ public struct SnowDeviceManagement: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceInput(
             resourceArn: resourceArn, 
@@ -519,7 +519,7 @@ public struct SnowDeviceManagement: AWSService {
     /// Removes a tag from a device or task.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{resourceArn}", 
@@ -539,7 +539,7 @@ public struct SnowDeviceManagement: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceInput(
             resourceArn: resourceArn, 
@@ -570,7 +570,7 @@ extension SnowDeviceManagement {
     @inlinable
     public func listDeviceResourcesPaginator(
         _ input: ListDeviceResourcesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeviceResourcesInput, ListDeviceResourcesOutput> {
         return .init(
             input: input,
@@ -592,7 +592,7 @@ extension SnowDeviceManagement {
         managedDeviceId: String,
         maxResults: Int? = nil,
         type: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeviceResourcesInput, ListDeviceResourcesOutput> {
         let input = ListDeviceResourcesInput(
             managedDeviceId: managedDeviceId, 
@@ -610,7 +610,7 @@ extension SnowDeviceManagement {
     @inlinable
     public func listDevicesPaginator(
         _ input: ListDevicesInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDevicesInput, ListDevicesOutput> {
         return .init(
             input: input,
@@ -630,7 +630,7 @@ extension SnowDeviceManagement {
     public func listDevicesPaginator(
         jobId: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDevicesInput, ListDevicesOutput> {
         let input = ListDevicesInput(
             jobId: jobId, 
@@ -647,7 +647,7 @@ extension SnowDeviceManagement {
     @inlinable
     public func listExecutionsPaginator(
         _ input: ListExecutionsInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExecutionsInput, ListExecutionsOutput> {
         return .init(
             input: input,
@@ -669,7 +669,7 @@ extension SnowDeviceManagement {
         maxResults: Int? = nil,
         state: ExecutionState? = nil,
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExecutionsInput, ListExecutionsOutput> {
         let input = ListExecutionsInput(
             maxResults: maxResults, 
@@ -687,7 +687,7 @@ extension SnowDeviceManagement {
     @inlinable
     public func listTasksPaginator(
         _ input: ListTasksInput,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTasksInput, ListTasksOutput> {
         return .init(
             input: input,
@@ -707,7 +707,7 @@ extension SnowDeviceManagement {
     public func listTasksPaginator(
         maxResults: Int? = nil,
         state: TaskState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTasksInput, ListTasksOutput> {
         let input = ListTasksInput(
             maxResults: maxResults, 

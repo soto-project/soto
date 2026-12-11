@@ -181,7 +181,7 @@ public struct Synthetics: AWSService {
     /// Associates a canary with a group. Using groups can help you with managing and automating your canaries, and you can also view aggregated run results and statistics for all canaries in a group.  You must run this operation in the Region where the canary exists.
     @Sendable
     @inlinable
-    public func associateResource(_ input: AssociateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateResourceResponse {
+    public func associateResource(_ input: AssociateResourceRequest, logger: Logger = .current) async throws -> AssociateResourceResponse {
         try await self.client.execute(
             operation: "AssociateResource", 
             path: "/group/{GroupIdentifier}/associate", 
@@ -201,7 +201,7 @@ public struct Synthetics: AWSService {
     public func associateResource(
         groupIdentifier: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateResourceResponse {
         let input = AssociateResourceRequest(
             groupIdentifier: groupIdentifier, 
@@ -213,7 +213,7 @@ public struct Synthetics: AWSService {
     /// Creates a canary. Canaries are scripts that monitor your endpoints and APIs from the outside-in. Canaries help you check the availability and latency of your web services and troubleshoot anomalies by investigating load time data, screenshots of the UI, logs, and metrics. You can set up a canary to run continuously or just once.  Do not use CreateCanary to modify an existing canary. Use UpdateCanary instead. To create canaries, you must have the CloudWatchSyntheticsFullAccess policy. If you are creating a new IAM role for the canary, you also need the iam:CreateRole, iam:CreatePolicy and iam:AttachRolePolicy permissions. For more information, see Necessary Roles and Permissions. Do not include secrets or proprietary information in your canary names. The canary name makes up part of the Amazon Resource Name (ARN) for the canary, and the ARN is included in outbound calls over the internet. For more information, see Security Considerations for Synthetics Canaries.
     @Sendable
     @inlinable
-    public func createCanary(_ input: CreateCanaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCanaryResponse {
+    public func createCanary(_ input: CreateCanaryRequest, logger: Logger = .current) async throws -> CreateCanaryResponse {
         try await self.client.execute(
             operation: "CreateCanary", 
             path: "/canary", 
@@ -263,7 +263,7 @@ public struct Synthetics: AWSService {
         successRetentionPeriodInDays: Int? = nil,
         tags: [String: String]? = nil,
         vpcConfig: VpcConfigInput? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCanaryResponse {
         let input = CreateCanaryRequest(
             addReplicaLocations: addReplicaLocations, 
@@ -290,7 +290,7 @@ public struct Synthetics: AWSService {
     /// Creates a group which you can use to associate canaries with each other, including cross-Region canaries. Using groups can help you with managing and automating your canaries, and you can also view aggregated run results and statistics for all canaries in a group.  Groups are global resources. When you create a group, it is replicated across Amazon Web Services Regions, and  you can view it and add canaries to it from any Region. Although the group ARN format reflects the Region name where it was created, a group is not constrained to any Region.  This means that you can put canaries from multiple Regions into the same group, and then use that group to view and manage all of those canaries in a single view. Groups are supported in all Regions except the Regions that are disabled by default. For more information about these Regions, see Enabling a Region. Each group can contain as many as 10 canaries. You can have as many as 20 groups in your account. Any single canary can be a member of up to 10 groups.
     @Sendable
     @inlinable
-    public func createGroup(_ input: CreateGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGroupResponse {
+    public func createGroup(_ input: CreateGroupRequest, logger: Logger = .current) async throws -> CreateGroupResponse {
         try await self.client.execute(
             operation: "CreateGroup", 
             path: "/group", 
@@ -310,7 +310,7 @@ public struct Synthetics: AWSService {
     public func createGroup(
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateGroupResponse {
         let input = CreateGroupRequest(
             name: name, 
@@ -322,7 +322,7 @@ public struct Synthetics: AWSService {
     /// Permanently deletes the specified canary. If the canary's ProvisionedResourceCleanup field is set to AUTOMATIC  or you specify DeleteLambda in this operation as true, CloudWatch Synthetics also deletes the Lambda functions and layers that are used by the canary. Other resources used and created by the canary are not automatically deleted.  After you delete a canary, you should also delete the following:   The CloudWatch alarms created for this canary. These alarms have a name of Synthetics-Alarm-first-198-characters-of-canary-name-canaryId-alarm number     Amazon S3 objects and buckets, such as the canary's artifact location.   IAM roles created for the canary. If they were created in the console, these roles have the name  role/service-role/CloudWatchSyntheticsRole-First-21-Characters-of-CanaryName     CloudWatch Logs log groups created for the canary. These logs groups have the name /aws/lambda/cwsyn-First-21-Characters-of-CanaryName     Before you delete a canary, you might want to use GetCanary to display the information about this canary. Make note of the information returned by this operation so that you can delete these resources after you delete the canary.
     @Sendable
     @inlinable
-    public func deleteCanary(_ input: DeleteCanaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCanaryResponse {
+    public func deleteCanary(_ input: DeleteCanaryRequest, logger: Logger = .current) async throws -> DeleteCanaryResponse {
         try await self.client.execute(
             operation: "DeleteCanary", 
             path: "/canary/{Name}", 
@@ -342,7 +342,7 @@ public struct Synthetics: AWSService {
     public func deleteCanary(
         deleteLambda: Bool? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCanaryResponse {
         let input = DeleteCanaryRequest(
             deleteLambda: deleteLambda, 
@@ -354,7 +354,7 @@ public struct Synthetics: AWSService {
     /// Deletes a group. The group doesn't need to be empty to be deleted. If there are canaries in the group, they are not deleted when you delete the group.  Groups are a global resource that appear in all Regions, but the request to delete a group must be made from its home Region. You can find the home Region of a group within its ARN.
     @Sendable
     @inlinable
-    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteGroupResponse {
+    public func deleteGroup(_ input: DeleteGroupRequest, logger: Logger = .current) async throws -> DeleteGroupResponse {
         try await self.client.execute(
             operation: "DeleteGroup", 
             path: "/group/{GroupIdentifier}", 
@@ -372,7 +372,7 @@ public struct Synthetics: AWSService {
     @inlinable
     public func deleteGroup(
         groupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteGroupResponse {
         let input = DeleteGroupRequest(
             groupIdentifier: groupIdentifier
@@ -383,7 +383,7 @@ public struct Synthetics: AWSService {
     /// This operation returns a list of the canaries in your account, along with full details about each canary. This operation supports resource-level authorization using an IAM policy and  the Names parameter. If you specify the Names parameter, the operation is successful only if you have authorization to view all the canaries that you specify in your request. If you do not have permission to view any of  the canaries, the request fails with a 403 response. You are required to use the Names parameter if you are logged on to a user or role that has an  IAM policy that restricts which canaries that you are allowed to view. For more information,  see  Limiting a user to viewing specific canaries.
     @Sendable
     @inlinable
-    public func describeCanaries(_ input: DescribeCanariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCanariesResponse {
+    public func describeCanaries(_ input: DescribeCanariesRequest, logger: Logger = .current) async throws -> DescribeCanariesResponse {
         try await self.client.execute(
             operation: "DescribeCanaries", 
             path: "/canaries", 
@@ -405,7 +405,7 @@ public struct Synthetics: AWSService {
         maxResults: Int? = nil,
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCanariesResponse {
         let input = DescribeCanariesRequest(
             maxResults: maxResults, 
@@ -418,7 +418,7 @@ public struct Synthetics: AWSService {
     /// Use this operation to see information from the most recent run of each canary that you have created. This operation supports resource-level authorization using an IAM policy and  the Names parameter. If you specify the Names parameter, the operation is successful only if you have authorization to view all the canaries that you specify in your request. If you do not have permission to view any of  the canaries, the request fails with a 403 response. You are required to use the Names parameter if you are logged on to a user or role that has an  IAM policy that restricts which canaries that you are allowed to view. For more information,  see  Limiting a user to viewing specific canaries.
     @Sendable
     @inlinable
-    public func describeCanariesLastRun(_ input: DescribeCanariesLastRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCanariesLastRunResponse {
+    public func describeCanariesLastRun(_ input: DescribeCanariesLastRunRequest, logger: Logger = .current) async throws -> DescribeCanariesLastRunResponse {
         try await self.client.execute(
             operation: "DescribeCanariesLastRun", 
             path: "/canaries/last-run", 
@@ -442,7 +442,7 @@ public struct Synthetics: AWSService {
         maxResults: Int? = nil,
         names: [String]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCanariesLastRunResponse {
         let input = DescribeCanariesLastRunRequest(
             browserType: browserType, 
@@ -456,7 +456,7 @@ public struct Synthetics: AWSService {
     /// Returns a list of Synthetics canary runtime versions. For more information,  see  Canary Runtime Versions.
     @Sendable
     @inlinable
-    public func describeRuntimeVersions(_ input: DescribeRuntimeVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeRuntimeVersionsResponse {
+    public func describeRuntimeVersions(_ input: DescribeRuntimeVersionsRequest, logger: Logger = .current) async throws -> DescribeRuntimeVersionsResponse {
         try await self.client.execute(
             operation: "DescribeRuntimeVersions", 
             path: "/runtime-versions", 
@@ -476,7 +476,7 @@ public struct Synthetics: AWSService {
     public func describeRuntimeVersions(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeRuntimeVersionsResponse {
         let input = DescribeRuntimeVersionsRequest(
             maxResults: maxResults, 
@@ -488,7 +488,7 @@ public struct Synthetics: AWSService {
     /// Removes a canary from a group. You must run this operation in the Region where the canary exists.
     @Sendable
     @inlinable
-    public func disassociateResource(_ input: DisassociateResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateResourceResponse {
+    public func disassociateResource(_ input: DisassociateResourceRequest, logger: Logger = .current) async throws -> DisassociateResourceResponse {
         try await self.client.execute(
             operation: "DisassociateResource", 
             path: "/group/{GroupIdentifier}/disassociate", 
@@ -508,7 +508,7 @@ public struct Synthetics: AWSService {
     public func disassociateResource(
         groupIdentifier: String,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateResourceResponse {
         let input = DisassociateResourceRequest(
             groupIdentifier: groupIdentifier, 
@@ -520,7 +520,7 @@ public struct Synthetics: AWSService {
     /// Retrieves complete information about one canary. You must specify the name of the canary that you want. To get a list of canaries and their names, use DescribeCanaries.
     @Sendable
     @inlinable
-    public func getCanary(_ input: GetCanaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCanaryResponse {
+    public func getCanary(_ input: GetCanaryRequest, logger: Logger = .current) async throws -> GetCanaryResponse {
         try await self.client.execute(
             operation: "GetCanary", 
             path: "/canary/{Name}", 
@@ -540,7 +540,7 @@ public struct Synthetics: AWSService {
     public func getCanary(
         dryRunId: String? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCanaryResponse {
         let input = GetCanaryRequest(
             dryRunId: dryRunId, 
@@ -552,7 +552,7 @@ public struct Synthetics: AWSService {
     /// Retrieves a list of runs for a specified canary.
     @Sendable
     @inlinable
-    public func getCanaryRuns(_ input: GetCanaryRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCanaryRunsResponse {
+    public func getCanaryRuns(_ input: GetCanaryRunsRequest, logger: Logger = .current) async throws -> GetCanaryRunsResponse {
         try await self.client.execute(
             operation: "GetCanaryRuns", 
             path: "/canary/{Name}/runs", 
@@ -578,7 +578,7 @@ public struct Synthetics: AWSService {
         name: String,
         nextToken: String? = nil,
         runType: RunType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCanaryRunsResponse {
         let input = GetCanaryRunsRequest(
             dryRunId: dryRunId, 
@@ -593,7 +593,7 @@ public struct Synthetics: AWSService {
     /// Returns information about one group. Groups are a global resource, so you can use this operation from any Region.
     @Sendable
     @inlinable
-    public func getGroup(_ input: GetGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetGroupResponse {
+    public func getGroup(_ input: GetGroupRequest, logger: Logger = .current) async throws -> GetGroupResponse {
         try await self.client.execute(
             operation: "GetGroup", 
             path: "/group/{GroupIdentifier}", 
@@ -611,7 +611,7 @@ public struct Synthetics: AWSService {
     @inlinable
     public func getGroup(
         groupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetGroupResponse {
         let input = GetGroupRequest(
             groupIdentifier: groupIdentifier
@@ -622,7 +622,7 @@ public struct Synthetics: AWSService {
     /// Returns a list of the groups that the specified canary is associated with. The canary that you specify must be in the current Region.
     @Sendable
     @inlinable
-    public func listAssociatedGroups(_ input: ListAssociatedGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssociatedGroupsResponse {
+    public func listAssociatedGroups(_ input: ListAssociatedGroupsRequest, logger: Logger = .current) async throws -> ListAssociatedGroupsResponse {
         try await self.client.execute(
             operation: "ListAssociatedGroups", 
             path: "/resource/{ResourceArn}/groups", 
@@ -644,7 +644,7 @@ public struct Synthetics: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAssociatedGroupsResponse {
         let input = ListAssociatedGroupsRequest(
             maxResults: maxResults, 
@@ -657,7 +657,7 @@ public struct Synthetics: AWSService {
     /// This operation returns a list of the ARNs of the canaries that are associated with the specified group.
     @Sendable
     @inlinable
-    public func listGroupResources(_ input: ListGroupResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupResourcesResponse {
+    public func listGroupResources(_ input: ListGroupResourcesRequest, logger: Logger = .current) async throws -> ListGroupResourcesResponse {
         try await self.client.execute(
             operation: "ListGroupResources", 
             path: "/group/{GroupIdentifier}/resources", 
@@ -679,7 +679,7 @@ public struct Synthetics: AWSService {
         groupIdentifier: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupResourcesResponse {
         let input = ListGroupResourcesRequest(
             groupIdentifier: groupIdentifier, 
@@ -692,7 +692,7 @@ public struct Synthetics: AWSService {
     /// Returns a list of all groups in the account, displaying their names, unique IDs, and ARNs. The groups from all Regions are returned.
     @Sendable
     @inlinable
-    public func listGroups(_ input: ListGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListGroupsResponse {
+    public func listGroups(_ input: ListGroupsRequest, logger: Logger = .current) async throws -> ListGroupsResponse {
         try await self.client.execute(
             operation: "ListGroups", 
             path: "/groups", 
@@ -712,7 +712,7 @@ public struct Synthetics: AWSService {
     public func listGroups(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListGroupsResponse {
         let input = ListGroupsRequest(
             maxResults: maxResults, 
@@ -724,7 +724,7 @@ public struct Synthetics: AWSService {
     /// Displays the tags associated with a canary or group.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{ResourceArn}", 
@@ -742,7 +742,7 @@ public struct Synthetics: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -753,7 +753,7 @@ public struct Synthetics: AWSService {
     /// Use this operation to run a canary that has already been created.   The frequency of the canary runs is determined by the value of the canary's Schedule. To see a canary's schedule,  use GetCanary.
     @Sendable
     @inlinable
-    public func startCanary(_ input: StartCanaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCanaryResponse {
+    public func startCanary(_ input: StartCanaryRequest, logger: Logger = .current) async throws -> StartCanaryResponse {
         try await self.client.execute(
             operation: "StartCanary", 
             path: "/canary/{Name}/start", 
@@ -771,7 +771,7 @@ public struct Synthetics: AWSService {
     @inlinable
     public func startCanary(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCanaryResponse {
         let input = StartCanaryRequest(
             name: name
@@ -782,7 +782,7 @@ public struct Synthetics: AWSService {
     /// Use this operation to start a dry run for a canary that has already been created
     @Sendable
     @inlinable
-    public func startCanaryDryRun(_ input: StartCanaryDryRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCanaryDryRunResponse {
+    public func startCanaryDryRun(_ input: StartCanaryDryRunRequest, logger: Logger = .current) async throws -> StartCanaryDryRunResponse {
         try await self.client.execute(
             operation: "StartCanaryDryRun", 
             path: "/canary/{Name}/dry-run/start", 
@@ -826,7 +826,7 @@ public struct Synthetics: AWSService {
         visualReference: VisualReferenceInput? = nil,
         visualReferences: [VisualReferenceInput]? = nil,
         vpcConfig: VpcConfigInput? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartCanaryDryRunResponse {
         let input = StartCanaryDryRunRequest(
             artifactConfig: artifactConfig, 
@@ -850,7 +850,7 @@ public struct Synthetics: AWSService {
     /// Stops the canary to prevent all future runs. If the canary is currently running,the run that is in progress completes on its own, publishes metrics, and uploads artifacts, but it is not recorded in Synthetics as a completed run. You can use StartCanary to start it running again  with the canary’s current schedule at any point in the future.
     @Sendable
     @inlinable
-    public func stopCanary(_ input: StopCanaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopCanaryResponse {
+    public func stopCanary(_ input: StopCanaryRequest, logger: Logger = .current) async throws -> StopCanaryResponse {
         try await self.client.execute(
             operation: "StopCanary", 
             path: "/canary/{Name}/stop", 
@@ -868,7 +868,7 @@ public struct Synthetics: AWSService {
     @inlinable
     public func stopCanary(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopCanaryResponse {
         let input = StopCanaryRequest(
             name: name
@@ -879,7 +879,7 @@ public struct Synthetics: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified canary or group.  Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the TagResource action with a resource that already has tags. If you specify a new  tag key for the resource,  this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag  value that you specify replaces the previous value for that tag. You can associate as many as 50 tags with a canary or group.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{ResourceArn}", 
@@ -899,7 +899,7 @@ public struct Synthetics: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -911,7 +911,7 @@ public struct Synthetics: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{ResourceArn}", 
@@ -931,7 +931,7 @@ public struct Synthetics: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -943,7 +943,7 @@ public struct Synthetics: AWSService {
     /// Updates the configuration of a canary that has already been created. For multibrowser canaries, you can add or remove browsers by updating the browserConfig list in the update call. For example:   To add Firefox to a canary that currently uses Chrome, specify browserConfigs as [CHROME, FIREFOX]   To remove Firefox and keep only Chrome, specify browserConfigs as [CHROME]   You can't use this operation to update the tags of an existing canary. To change the tags of an existing canary, use TagResource.  When you use the dryRunId field when updating a canary, the only other field you can provide is the Schedule. Adding any other field will thrown an exception.
     @Sendable
     @inlinable
-    public func updateCanary(_ input: UpdateCanaryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCanaryResponse {
+    public func updateCanary(_ input: UpdateCanaryRequest, logger: Logger = .current) async throws -> UpdateCanaryResponse {
         try await self.client.execute(
             operation: "UpdateCanary", 
             path: "/canary/{Name}", 
@@ -997,7 +997,7 @@ public struct Synthetics: AWSService {
         visualReference: VisualReferenceInput? = nil,
         visualReferences: [VisualReferenceInput]? = nil,
         vpcConfig: VpcConfigInput? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCanaryResponse {
         let input = UpdateCanaryRequest(
             addReplicaLocations: addReplicaLocations, 
@@ -1045,7 +1045,7 @@ extension Synthetics {
     @inlinable
     public func describeCanariesPaginator(
         _ input: DescribeCanariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCanariesRequest, DescribeCanariesResponse> {
         return .init(
             input: input,
@@ -1065,7 +1065,7 @@ extension Synthetics {
     public func describeCanariesPaginator(
         maxResults: Int? = nil,
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCanariesRequest, DescribeCanariesResponse> {
         let input = DescribeCanariesRequest(
             maxResults: maxResults, 
@@ -1082,7 +1082,7 @@ extension Synthetics {
     @inlinable
     public func describeCanariesLastRunPaginator(
         _ input: DescribeCanariesLastRunRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeCanariesLastRunRequest, DescribeCanariesLastRunResponse> {
         return .init(
             input: input,
@@ -1104,7 +1104,7 @@ extension Synthetics {
         browserType: BrowserType? = nil,
         maxResults: Int? = nil,
         names: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeCanariesLastRunRequest, DescribeCanariesLastRunResponse> {
         let input = DescribeCanariesLastRunRequest(
             browserType: browserType, 
@@ -1122,7 +1122,7 @@ extension Synthetics {
     @inlinable
     public func describeRuntimeVersionsPaginator(
         _ input: DescribeRuntimeVersionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeRuntimeVersionsRequest, DescribeRuntimeVersionsResponse> {
         return .init(
             input: input,
@@ -1140,7 +1140,7 @@ extension Synthetics {
     @inlinable
     public func describeRuntimeVersionsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeRuntimeVersionsRequest, DescribeRuntimeVersionsResponse> {
         let input = DescribeRuntimeVersionsRequest(
             maxResults: maxResults
@@ -1156,7 +1156,7 @@ extension Synthetics {
     @inlinable
     public func getCanaryRunsPaginator(
         _ input: GetCanaryRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetCanaryRunsRequest, GetCanaryRunsResponse> {
         return .init(
             input: input,
@@ -1180,7 +1180,7 @@ extension Synthetics {
         maxResults: Int? = nil,
         name: String,
         runType: RunType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetCanaryRunsRequest, GetCanaryRunsResponse> {
         let input = GetCanaryRunsRequest(
             dryRunId: dryRunId, 
@@ -1199,7 +1199,7 @@ extension Synthetics {
     @inlinable
     public func listAssociatedGroupsPaginator(
         _ input: ListAssociatedGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAssociatedGroupsRequest, ListAssociatedGroupsResponse> {
         return .init(
             input: input,
@@ -1219,7 +1219,7 @@ extension Synthetics {
     public func listAssociatedGroupsPaginator(
         maxResults: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAssociatedGroupsRequest, ListAssociatedGroupsResponse> {
         let input = ListAssociatedGroupsRequest(
             maxResults: maxResults, 
@@ -1236,7 +1236,7 @@ extension Synthetics {
     @inlinable
     public func listGroupResourcesPaginator(
         _ input: ListGroupResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupResourcesRequest, ListGroupResourcesResponse> {
         return .init(
             input: input,
@@ -1256,7 +1256,7 @@ extension Synthetics {
     public func listGroupResourcesPaginator(
         groupIdentifier: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupResourcesRequest, ListGroupResourcesResponse> {
         let input = ListGroupResourcesRequest(
             groupIdentifier: groupIdentifier, 
@@ -1273,7 +1273,7 @@ extension Synthetics {
     @inlinable
     public func listGroupsPaginator(
         _ input: ListGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         return .init(
             input: input,
@@ -1291,7 +1291,7 @@ extension Synthetics {
     @inlinable
     public func listGroupsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListGroupsRequest, ListGroupsResponse> {
         let input = ListGroupsRequest(
             maxResults: maxResults

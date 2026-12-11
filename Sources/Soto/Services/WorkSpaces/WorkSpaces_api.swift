@@ -134,7 +134,7 @@ public struct WorkSpaces: AWSService {
     /// Accepts the account link invitation.  There's currently no unlinking capability after you accept the account linking invitation.
     @Sendable
     @inlinable
-    public func acceptAccountLinkInvitation(_ input: AcceptAccountLinkInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptAccountLinkInvitationResult {
+    public func acceptAccountLinkInvitation(_ input: AcceptAccountLinkInvitationRequest, logger: Logger = .current) async throws -> AcceptAccountLinkInvitationResult {
         try await self.client.execute(
             operation: "AcceptAccountLinkInvitation", 
             path: "/", 
@@ -154,7 +154,7 @@ public struct WorkSpaces: AWSService {
     public func acceptAccountLinkInvitation(
         clientToken: String? = nil,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AcceptAccountLinkInvitationResult {
         let input = AcceptAccountLinkInvitationRequest(
             clientToken: clientToken, 
@@ -166,7 +166,7 @@ public struct WorkSpaces: AWSService {
     /// Associates the specified connection alias with the specified directory to enable cross-Region redirection. For more information, see  Cross-Region Redirection for Amazon WorkSpaces.  Before performing this operation, call  DescribeConnectionAliases to make sure that the current state of the connection alias is CREATED.
     @Sendable
     @inlinable
-    public func associateConnectionAlias(_ input: AssociateConnectionAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateConnectionAliasResult {
+    public func associateConnectionAlias(_ input: AssociateConnectionAliasRequest, logger: Logger = .current) async throws -> AssociateConnectionAliasResult {
         try await self.client.execute(
             operation: "AssociateConnectionAlias", 
             path: "/", 
@@ -186,7 +186,7 @@ public struct WorkSpaces: AWSService {
     public func associateConnectionAlias(
         aliasId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateConnectionAliasResult {
         let input = AssociateConnectionAliasRequest(
             aliasId: aliasId, 
@@ -198,7 +198,7 @@ public struct WorkSpaces: AWSService {
     /// Associates the specified IP access control group with the specified directory.
     @Sendable
     @inlinable
-    public func associateIpGroups(_ input: AssociateIpGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateIpGroupsResult {
+    public func associateIpGroups(_ input: AssociateIpGroupsRequest, logger: Logger = .current) async throws -> AssociateIpGroupsResult {
         try await self.client.execute(
             operation: "AssociateIpGroups", 
             path: "/", 
@@ -218,7 +218,7 @@ public struct WorkSpaces: AWSService {
     public func associateIpGroups(
         directoryId: String,
         groupIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateIpGroupsResult {
         let input = AssociateIpGroupsRequest(
             directoryId: directoryId, 
@@ -230,7 +230,7 @@ public struct WorkSpaces: AWSService {
     /// Associates the specified application to the specified WorkSpace.
     @Sendable
     @inlinable
-    public func associateWorkspaceApplication(_ input: AssociateWorkspaceApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWorkspaceApplicationResult {
+    public func associateWorkspaceApplication(_ input: AssociateWorkspaceApplicationRequest, logger: Logger = .current) async throws -> AssociateWorkspaceApplicationResult {
         try await self.client.execute(
             operation: "AssociateWorkspaceApplication", 
             path: "/", 
@@ -250,7 +250,7 @@ public struct WorkSpaces: AWSService {
     public func associateWorkspaceApplication(
         applicationId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateWorkspaceApplicationResult {
         let input = AssociateWorkspaceApplicationRequest(
             applicationId: applicationId, 
@@ -262,7 +262,7 @@ public struct WorkSpaces: AWSService {
     /// Adds one or more rules to the specified IP access control group. This action gives users permission to access their WorkSpaces from the CIDR address ranges specified in the rules.
     @Sendable
     @inlinable
-    public func authorizeIpRules(_ input: AuthorizeIpRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AuthorizeIpRulesResult {
+    public func authorizeIpRules(_ input: AuthorizeIpRulesRequest, logger: Logger = .current) async throws -> AuthorizeIpRulesResult {
         try await self.client.execute(
             operation: "AuthorizeIpRules", 
             path: "/", 
@@ -282,7 +282,7 @@ public struct WorkSpaces: AWSService {
     public func authorizeIpRules(
         groupId: String,
         userRules: [IpRuleItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AuthorizeIpRulesResult {
         let input = AuthorizeIpRulesRequest(
             groupId: groupId, 
@@ -294,7 +294,7 @@ public struct WorkSpaces: AWSService {
     /// Copies the specified image from the specified Region to the current Region. For more information about copying images, see  Copy a Custom WorkSpaces Image. In the China (Ningxia) Region, you can copy images only within the same Region. In Amazon Web Services GovCloud (US), to copy images to and from other Regions, contact Amazon Web Services Support.  Before copying a shared image, be sure to verify that it has been shared from the correct Amazon Web Services account. To determine if an image has been shared and to see the ID of the Amazon Web Services account that owns an image, use the DescribeWorkSpaceImages and DescribeWorkspaceImagePermissions API operations.
     @Sendable
     @inlinable
-    public func copyWorkspaceImage(_ input: CopyWorkspaceImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CopyWorkspaceImageResult {
+    public func copyWorkspaceImage(_ input: CopyWorkspaceImageRequest, logger: Logger = .current) async throws -> CopyWorkspaceImageResult {
         try await self.client.execute(
             operation: "CopyWorkspaceImage", 
             path: "/", 
@@ -320,7 +320,7 @@ public struct WorkSpaces: AWSService {
         sourceImageId: String,
         sourceRegion: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CopyWorkspaceImageResult {
         let input = CopyWorkspaceImageRequest(
             description: description, 
@@ -335,7 +335,7 @@ public struct WorkSpaces: AWSService {
     /// Creates the account link invitation.
     @Sendable
     @inlinable
-    public func createAccountLinkInvitation(_ input: CreateAccountLinkInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccountLinkInvitationResult {
+    public func createAccountLinkInvitation(_ input: CreateAccountLinkInvitationRequest, logger: Logger = .current) async throws -> CreateAccountLinkInvitationResult {
         try await self.client.execute(
             operation: "CreateAccountLinkInvitation", 
             path: "/", 
@@ -355,7 +355,7 @@ public struct WorkSpaces: AWSService {
     public func createAccountLinkInvitation(
         clientToken: String? = nil,
         targetAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateAccountLinkInvitationResult {
         let input = CreateAccountLinkInvitationRequest(
             clientToken: clientToken, 
@@ -367,7 +367,7 @@ public struct WorkSpaces: AWSService {
     /// Creates a client-add-in for Connect Customer within a directory. You can create only one Connect Customer client add-in within a directory. This client add-in allows WorkSpaces users to seamlessly connect to Connect Customer.
     @Sendable
     @inlinable
-    public func createConnectClientAddIn(_ input: CreateConnectClientAddInRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectClientAddInResult {
+    public func createConnectClientAddIn(_ input: CreateConnectClientAddInRequest, logger: Logger = .current) async throws -> CreateConnectClientAddInResult {
         try await self.client.execute(
             operation: "CreateConnectClientAddIn", 
             path: "/", 
@@ -389,7 +389,7 @@ public struct WorkSpaces: AWSService {
         name: String,
         resourceId: String,
         url: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectClientAddInResult {
         let input = CreateConnectClientAddInRequest(
             name: name, 
@@ -402,7 +402,7 @@ public struct WorkSpaces: AWSService {
     /// Creates the specified connection alias for use with cross-Region redirection. For more information, see  Cross-Region Redirection for Amazon WorkSpaces.
     @Sendable
     @inlinable
-    public func createConnectionAlias(_ input: CreateConnectionAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionAliasResult {
+    public func createConnectionAlias(_ input: CreateConnectionAliasRequest, logger: Logger = .current) async throws -> CreateConnectionAliasResult {
         try await self.client.execute(
             operation: "CreateConnectionAlias", 
             path: "/", 
@@ -422,7 +422,7 @@ public struct WorkSpaces: AWSService {
     public func createConnectionAlias(
         connectionString: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConnectionAliasResult {
         let input = CreateConnectionAliasRequest(
             connectionString: connectionString, 
@@ -434,7 +434,7 @@ public struct WorkSpaces: AWSService {
     /// Creates an IP access control group. An IP access control group provides you with the ability to control the IP addresses from which users are allowed to access their WorkSpaces. To specify the CIDR address ranges, add rules to your IP access control group and then associate the group with your directory. You can add rules when you create the group or at any time using AuthorizeIpRules. There is a default IP access control group associated with your directory. If you don't associate an IP access control group with your directory, the default group is used. The default group includes a default rule that allows users to access their WorkSpaces from anywhere. You cannot modify the default IP access control group for your directory.
     @Sendable
     @inlinable
-    public func createIpGroup(_ input: CreateIpGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateIpGroupResult {
+    public func createIpGroup(_ input: CreateIpGroupRequest, logger: Logger = .current) async throws -> CreateIpGroupResult {
         try await self.client.execute(
             operation: "CreateIpGroup", 
             path: "/", 
@@ -458,7 +458,7 @@ public struct WorkSpaces: AWSService {
         groupName: String,
         tags: [Tag]? = nil,
         userRules: [IpRuleItem]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateIpGroupResult {
         let input = CreateIpGroupRequest(
             groupDesc: groupDesc, 
@@ -472,7 +472,7 @@ public struct WorkSpaces: AWSService {
     /// Creates a standby WorkSpace in a secondary Region.
     @Sendable
     @inlinable
-    public func createStandbyWorkspaces(_ input: CreateStandbyWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStandbyWorkspacesResult {
+    public func createStandbyWorkspaces(_ input: CreateStandbyWorkspacesRequest, logger: Logger = .current) async throws -> CreateStandbyWorkspacesResult {
         try await self.client.execute(
             operation: "CreateStandbyWorkspaces", 
             path: "/", 
@@ -492,7 +492,7 @@ public struct WorkSpaces: AWSService {
     public func createStandbyWorkspaces(
         primaryRegion: String,
         standbyWorkspaces: [StandbyWorkspace],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateStandbyWorkspacesResult {
         let input = CreateStandbyWorkspacesRequest(
             primaryRegion: primaryRegion, 
@@ -504,7 +504,7 @@ public struct WorkSpaces: AWSService {
     /// Creates the specified tags for the specified WorkSpaces resource.
     @Sendable
     @inlinable
-    public func createTags(_ input: CreateTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTagsResult {
+    public func createTags(_ input: CreateTagsRequest, logger: Logger = .current) async throws -> CreateTagsResult {
         try await self.client.execute(
             operation: "CreateTags", 
             path: "/", 
@@ -524,7 +524,7 @@ public struct WorkSpaces: AWSService {
     public func createTags(
         resourceId: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTagsResult {
         let input = CreateTagsRequest(
             resourceId: resourceId, 
@@ -536,7 +536,7 @@ public struct WorkSpaces: AWSService {
     /// Creates a new updated WorkSpace image based on the specified source image. The new updated WorkSpace image has the latest drivers and other updates required by the  Amazon WorkSpaces components. To determine which WorkSpace images need to be updated with the latest Amazon WorkSpaces requirements, use  DescribeWorkspaceImages.    Only Windows 10, Windows Server 2016, and Windows Server 2019 WorkSpace images can be programmatically updated at this time.   Microsoft Windows updates and other application updates are not included in the update process.   The source WorkSpace image is not deleted. You can delete the source image after you've verified your new updated image and created a new bundle.
     @Sendable
     @inlinable
-    public func createUpdatedWorkspaceImage(_ input: CreateUpdatedWorkspaceImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateUpdatedWorkspaceImageResult {
+    public func createUpdatedWorkspaceImage(_ input: CreateUpdatedWorkspaceImageRequest, logger: Logger = .current) async throws -> CreateUpdatedWorkspaceImageResult {
         try await self.client.execute(
             operation: "CreateUpdatedWorkspaceImage", 
             path: "/", 
@@ -560,7 +560,7 @@ public struct WorkSpaces: AWSService {
         name: String,
         sourceImageId: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateUpdatedWorkspaceImageResult {
         let input = CreateUpdatedWorkspaceImageRequest(
             description: description, 
@@ -574,7 +574,7 @@ public struct WorkSpaces: AWSService {
     /// Creates the specified WorkSpace bundle. For more information about creating WorkSpace bundles, see   Create a Custom WorkSpaces Image and Bundle.
     @Sendable
     @inlinable
-    public func createWorkspaceBundle(_ input: CreateWorkspaceBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceBundleResult {
+    public func createWorkspaceBundle(_ input: CreateWorkspaceBundleRequest, logger: Logger = .current) async throws -> CreateWorkspaceBundleResult {
         try await self.client.execute(
             operation: "CreateWorkspaceBundle", 
             path: "/", 
@@ -604,7 +604,7 @@ public struct WorkSpaces: AWSService {
         rootStorage: RootStorage? = nil,
         tags: [Tag]? = nil,
         userStorage: UserStorage,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceBundleResult {
         let input = CreateWorkspaceBundleRequest(
             bundleDescription: bundleDescription, 
@@ -621,7 +621,7 @@ public struct WorkSpaces: AWSService {
     /// Creates a new WorkSpace image from an existing WorkSpace.
     @Sendable
     @inlinable
-    public func createWorkspaceImage(_ input: CreateWorkspaceImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceImageResult {
+    public func createWorkspaceImage(_ input: CreateWorkspaceImageRequest, logger: Logger = .current) async throws -> CreateWorkspaceImageResult {
         try await self.client.execute(
             operation: "CreateWorkspaceImage", 
             path: "/", 
@@ -645,7 +645,7 @@ public struct WorkSpaces: AWSService {
         name: String,
         tags: [Tag]? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspaceImageResult {
         let input = CreateWorkspaceImageRequest(
             description: description, 
@@ -659,7 +659,7 @@ public struct WorkSpaces: AWSService {
     /// Creates one or more WorkSpaces. This operation is asynchronous and returns before the WorkSpaces are created.    The MANUAL running mode value is only supported by Amazon WorkSpaces Core. Contact your account team to be allow-listed to use this value. For more information, see Amazon WorkSpaces Core.   You don't need to specify the PCOIP protocol for Linux bundles because DCV (formerly WSP) is the default protocol for those bundles.   User-decoupled WorkSpaces are only supported by Amazon WorkSpaces Core.   Review your running mode to ensure you are using one that is optimal for your needs and budget. For more information on switching running modes, see   Can I switch between hourly and monthly billing?
     @Sendable
     @inlinable
-    public func createWorkspaces(_ input: CreateWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspacesResult {
+    public func createWorkspaces(_ input: CreateWorkspacesRequest, logger: Logger = .current) async throws -> CreateWorkspacesResult {
         try await self.client.execute(
             operation: "CreateWorkspaces", 
             path: "/", 
@@ -677,7 +677,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func createWorkspaces(
         workspaces: [WorkspaceRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspacesResult {
         let input = CreateWorkspacesRequest(
             workspaces: workspaces
@@ -690,7 +690,7 @@ public struct WorkSpaces: AWSService {
     /// Amazon WorkSpaces Pools end of support.   Creates a pool of WorkSpaces.
     @Sendable
     @inlinable
-    public func createWorkspacesPool(_ input: CreateWorkspacesPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspacesPoolResult {
+    public func createWorkspacesPool(_ input: CreateWorkspacesPoolRequest, logger: Logger = .current) async throws -> CreateWorkspacesPoolResult {
         try await self.client.execute(
             operation: "CreateWorkspacesPool", 
             path: "/", 
@@ -726,7 +726,7 @@ public struct WorkSpaces: AWSService {
         runningMode: PoolsRunningMode? = nil,
         tags: [Tag]? = nil,
         timeoutSettings: TimeoutSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkspacesPoolResult {
         let input = CreateWorkspacesPoolRequest(
             applicationSettings: applicationSettings, 
@@ -745,7 +745,7 @@ public struct WorkSpaces: AWSService {
     /// Deletes the account link invitation.
     @Sendable
     @inlinable
-    public func deleteAccountLinkInvitation(_ input: DeleteAccountLinkInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountLinkInvitationResult {
+    public func deleteAccountLinkInvitation(_ input: DeleteAccountLinkInvitationRequest, logger: Logger = .current) async throws -> DeleteAccountLinkInvitationResult {
         try await self.client.execute(
             operation: "DeleteAccountLinkInvitation", 
             path: "/", 
@@ -765,7 +765,7 @@ public struct WorkSpaces: AWSService {
     public func deleteAccountLinkInvitation(
         clientToken: String? = nil,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteAccountLinkInvitationResult {
         let input = DeleteAccountLinkInvitationRequest(
             clientToken: clientToken, 
@@ -777,7 +777,7 @@ public struct WorkSpaces: AWSService {
     /// Deletes customized client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. After you delete your customized client branding, your login portal reverts to the default client branding.
     @Sendable
     @inlinable
-    public func deleteClientBranding(_ input: DeleteClientBrandingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClientBrandingResult {
+    public func deleteClientBranding(_ input: DeleteClientBrandingRequest, logger: Logger = .current) async throws -> DeleteClientBrandingResult {
         try await self.client.execute(
             operation: "DeleteClientBranding", 
             path: "/", 
@@ -797,7 +797,7 @@ public struct WorkSpaces: AWSService {
     public func deleteClientBranding(
         platforms: [ClientDeviceType],
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteClientBrandingResult {
         let input = DeleteClientBrandingRequest(
             platforms: platforms, 
@@ -809,7 +809,7 @@ public struct WorkSpaces: AWSService {
     /// Deletes a client-add-in for Connect Customer that is configured within a directory.
     @Sendable
     @inlinable
-    public func deleteConnectClientAddIn(_ input: DeleteConnectClientAddInRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectClientAddInResult {
+    public func deleteConnectClientAddIn(_ input: DeleteConnectClientAddInRequest, logger: Logger = .current) async throws -> DeleteConnectClientAddInResult {
         try await self.client.execute(
             operation: "DeleteConnectClientAddIn", 
             path: "/", 
@@ -829,7 +829,7 @@ public struct WorkSpaces: AWSService {
     public func deleteConnectClientAddIn(
         addInId: String,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectClientAddInResult {
         let input = DeleteConnectClientAddInRequest(
             addInId: addInId, 
@@ -841,7 +841,7 @@ public struct WorkSpaces: AWSService {
     /// Deletes the specified connection alias. For more information, see  Cross-Region Redirection for Amazon WorkSpaces.   If you will no longer be using a fully qualified domain name (FQDN) as the registration code for your WorkSpaces users, you must take certain precautions to prevent potential security issues. For more information, see  Security Considerations if You Stop Using Cross-Region Redirection.   To delete a connection alias that has been shared, the shared account must first disassociate the connection alias from any directories it has been associated with. Then you must unshare the connection alias from the account it has been shared with. You can delete a connection alias only after it is no longer shared with any accounts or associated with any directories.
     @Sendable
     @inlinable
-    public func deleteConnectionAlias(_ input: DeleteConnectionAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectionAliasResult {
+    public func deleteConnectionAlias(_ input: DeleteConnectionAliasRequest, logger: Logger = .current) async throws -> DeleteConnectionAliasResult {
         try await self.client.execute(
             operation: "DeleteConnectionAlias", 
             path: "/", 
@@ -859,7 +859,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func deleteConnectionAlias(
         aliasId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConnectionAliasResult {
         let input = DeleteConnectionAliasRequest(
             aliasId: aliasId
@@ -870,7 +870,7 @@ public struct WorkSpaces: AWSService {
     /// Deletes the specified IP access control group. You cannot delete an IP access control group that is associated with a directory.
     @Sendable
     @inlinable
-    public func deleteIpGroup(_ input: DeleteIpGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIpGroupResult {
+    public func deleteIpGroup(_ input: DeleteIpGroupRequest, logger: Logger = .current) async throws -> DeleteIpGroupResult {
         try await self.client.execute(
             operation: "DeleteIpGroup", 
             path: "/", 
@@ -888,7 +888,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func deleteIpGroup(
         groupId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIpGroupResult {
         let input = DeleteIpGroupRequest(
             groupId: groupId
@@ -899,7 +899,7 @@ public struct WorkSpaces: AWSService {
     /// Deletes the specified tags from the specified WorkSpaces resource.
     @Sendable
     @inlinable
-    public func deleteTags(_ input: DeleteTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTagsResult {
+    public func deleteTags(_ input: DeleteTagsRequest, logger: Logger = .current) async throws -> DeleteTagsResult {
         try await self.client.execute(
             operation: "DeleteTags", 
             path: "/", 
@@ -919,7 +919,7 @@ public struct WorkSpaces: AWSService {
     public func deleteTags(
         resourceId: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTagsResult {
         let input = DeleteTagsRequest(
             resourceId: resourceId, 
@@ -931,7 +931,7 @@ public struct WorkSpaces: AWSService {
     /// Deletes the specified WorkSpace bundle. For more information about deleting WorkSpace bundles, see   Delete a Custom WorkSpaces Bundle or Image.
     @Sendable
     @inlinable
-    public func deleteWorkspaceBundle(_ input: DeleteWorkspaceBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceBundleResult {
+    public func deleteWorkspaceBundle(_ input: DeleteWorkspaceBundleRequest, logger: Logger = .current) async throws -> DeleteWorkspaceBundleResult {
         try await self.client.execute(
             operation: "DeleteWorkspaceBundle", 
             path: "/", 
@@ -949,7 +949,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func deleteWorkspaceBundle(
         bundleId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceBundleResult {
         let input = DeleteWorkspaceBundleRequest(
             bundleId: bundleId
@@ -960,7 +960,7 @@ public struct WorkSpaces: AWSService {
     /// Deletes the specified image from your account. To delete an image, you must first delete any bundles that are associated with the image and unshare the image if it is shared with other accounts.
     @Sendable
     @inlinable
-    public func deleteWorkspaceImage(_ input: DeleteWorkspaceImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceImageResult {
+    public func deleteWorkspaceImage(_ input: DeleteWorkspaceImageRequest, logger: Logger = .current) async throws -> DeleteWorkspaceImageResult {
         try await self.client.execute(
             operation: "DeleteWorkspaceImage", 
             path: "/", 
@@ -978,7 +978,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func deleteWorkspaceImage(
         imageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkspaceImageResult {
         let input = DeleteWorkspaceImageRequest(
             imageId: imageId
@@ -989,7 +989,7 @@ public struct WorkSpaces: AWSService {
     /// Deploys associated applications to the specified WorkSpace
     @Sendable
     @inlinable
-    public func deployWorkspaceApplications(_ input: DeployWorkspaceApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeployWorkspaceApplicationsResult {
+    public func deployWorkspaceApplications(_ input: DeployWorkspaceApplicationsRequest, logger: Logger = .current) async throws -> DeployWorkspaceApplicationsResult {
         try await self.client.execute(
             operation: "DeployWorkspaceApplications", 
             path: "/", 
@@ -1009,7 +1009,7 @@ public struct WorkSpaces: AWSService {
     public func deployWorkspaceApplications(
         force: Bool? = nil,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeployWorkspaceApplicationsResult {
         let input = DeployWorkspaceApplicationsRequest(
             force: force, 
@@ -1021,7 +1021,7 @@ public struct WorkSpaces: AWSService {
     /// Deregisters the specified directory. This operation is asynchronous and returns before the WorkSpace directory is deregistered. If any WorkSpaces are registered to this directory, you must remove them before you can deregister the directory.  Simple AD and AD Connector are made available to you free of charge to use with WorkSpaces. If there are no WorkSpaces being used with your Simple AD or AD Connector directory for 30 consecutive days, this directory will be automatically deregistered for use with Amazon WorkSpaces, and you will be charged for this directory as per the Directory Service pricing terms. To delete empty directories, see  Delete the Directory for Your WorkSpaces. If you delete your Simple AD or AD Connector directory, you can always create a new one when you want to start using WorkSpaces again.
     @Sendable
     @inlinable
-    public func deregisterWorkspaceDirectory(_ input: DeregisterWorkspaceDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterWorkspaceDirectoryResult {
+    public func deregisterWorkspaceDirectory(_ input: DeregisterWorkspaceDirectoryRequest, logger: Logger = .current) async throws -> DeregisterWorkspaceDirectoryResult {
         try await self.client.execute(
             operation: "DeregisterWorkspaceDirectory", 
             path: "/", 
@@ -1039,7 +1039,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func deregisterWorkspaceDirectory(
         directoryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterWorkspaceDirectoryResult {
         let input = DeregisterWorkspaceDirectoryRequest(
             directoryId: directoryId
@@ -1050,7 +1050,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves a list that describes the configuration of Bring Your Own License (BYOL) for the specified account.
     @Sendable
     @inlinable
-    public func describeAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountResult {
+    public func describeAccount(logger: Logger = .current) async throws -> DescribeAccountResult {
         try await self.client.execute(
             operation: "DescribeAccount", 
             path: "/", 
@@ -1063,7 +1063,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves a list that describes modifications to the configuration of Bring Your Own License (BYOL) for the specified account.
     @Sendable
     @inlinable
-    public func describeAccountModifications(_ input: DescribeAccountModificationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountModificationsResult {
+    public func describeAccountModifications(_ input: DescribeAccountModificationsRequest, logger: Logger = .current) async throws -> DescribeAccountModificationsResult {
         try await self.client.execute(
             operation: "DescribeAccountModifications", 
             path: "/", 
@@ -1081,7 +1081,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func describeAccountModifications(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountModificationsResult {
         let input = DescribeAccountModificationsRequest(
             nextToken: nextToken
@@ -1092,7 +1092,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the associations between the application and the specified associated resources.
     @Sendable
     @inlinable
-    public func describeApplicationAssociations(_ input: DescribeApplicationAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationAssociationsResult {
+    public func describeApplicationAssociations(_ input: DescribeApplicationAssociationsRequest, logger: Logger = .current) async throws -> DescribeApplicationAssociationsResult {
         try await self.client.execute(
             operation: "DescribeApplicationAssociations", 
             path: "/", 
@@ -1116,7 +1116,7 @@ public struct WorkSpaces: AWSService {
         associatedResourceTypes: [ApplicationAssociatedResourceType],
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationAssociationsResult {
         let input = DescribeApplicationAssociationsRequest(
             applicationId: applicationId, 
@@ -1130,7 +1130,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the specified applications by filtering based on their compute types, license availability, operating systems, and owners.
     @Sendable
     @inlinable
-    public func describeApplications(_ input: DescribeApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeApplicationsResult {
+    public func describeApplications(_ input: DescribeApplicationsRequest, logger: Logger = .current) async throws -> DescribeApplicationsResult {
         try await self.client.execute(
             operation: "DescribeApplications", 
             path: "/", 
@@ -1160,7 +1160,7 @@ public struct WorkSpaces: AWSService {
         nextToken: String? = nil,
         operatingSystemNames: [OperatingSystemName]? = nil,
         owner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeApplicationsResult {
         let input = DescribeApplicationsRequest(
             applicationIds: applicationIds, 
@@ -1177,7 +1177,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the associations between the applications and the specified bundle.
     @Sendable
     @inlinable
-    public func describeBundleAssociations(_ input: DescribeBundleAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBundleAssociationsResult {
+    public func describeBundleAssociations(_ input: DescribeBundleAssociationsRequest, logger: Logger = .current) async throws -> DescribeBundleAssociationsResult {
         try await self.client.execute(
             operation: "DescribeBundleAssociations", 
             path: "/", 
@@ -1197,7 +1197,7 @@ public struct WorkSpaces: AWSService {
     public func describeBundleAssociations(
         associatedResourceTypes: [BundleAssociatedResourceType],
         bundleId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeBundleAssociationsResult {
         let input = DescribeBundleAssociationsRequest(
             associatedResourceTypes: associatedResourceTypes, 
@@ -1209,7 +1209,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the specified client branding. Client branding allows you to customize the log in page of various device types for your users. You can add your company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in.  Only device types that have branding information configured will be shown in the response.
     @Sendable
     @inlinable
-    public func describeClientBranding(_ input: DescribeClientBrandingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClientBrandingResult {
+    public func describeClientBranding(_ input: DescribeClientBrandingRequest, logger: Logger = .current) async throws -> DescribeClientBrandingResult {
         try await self.client.execute(
             operation: "DescribeClientBranding", 
             path: "/", 
@@ -1227,7 +1227,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func describeClientBranding(
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClientBrandingResult {
         let input = DescribeClientBrandingRequest(
             resourceId: resourceId
@@ -1238,7 +1238,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves a list that describes one or more specified Amazon WorkSpaces clients.
     @Sendable
     @inlinable
-    public func describeClientProperties(_ input: DescribeClientPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClientPropertiesResult {
+    public func describeClientProperties(_ input: DescribeClientPropertiesRequest, logger: Logger = .current) async throws -> DescribeClientPropertiesResult {
         try await self.client.execute(
             operation: "DescribeClientProperties", 
             path: "/", 
@@ -1256,7 +1256,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func describeClientProperties(
         resourceIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeClientPropertiesResult {
         let input = DescribeClientPropertiesRequest(
             resourceIds: resourceIds
@@ -1267,7 +1267,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves a list of Connect Customer client add-ins that have been created.
     @Sendable
     @inlinable
-    public func describeConnectClientAddIns(_ input: DescribeConnectClientAddInsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectClientAddInsResult {
+    public func describeConnectClientAddIns(_ input: DescribeConnectClientAddInsRequest, logger: Logger = .current) async throws -> DescribeConnectClientAddInsResult {
         try await self.client.execute(
             operation: "DescribeConnectClientAddIns", 
             path: "/", 
@@ -1289,7 +1289,7 @@ public struct WorkSpaces: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectClientAddInsResult {
         let input = DescribeConnectClientAddInsRequest(
             maxResults: maxResults, 
@@ -1302,7 +1302,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the permissions that the owner of a connection alias has granted to another Amazon Web Services account for the specified connection alias. For more information, see Cross-Region Redirection for Amazon WorkSpaces.
     @Sendable
     @inlinable
-    public func describeConnectionAliasPermissions(_ input: DescribeConnectionAliasPermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectionAliasPermissionsResult {
+    public func describeConnectionAliasPermissions(_ input: DescribeConnectionAliasPermissionsRequest, logger: Logger = .current) async throws -> DescribeConnectionAliasPermissionsResult {
         try await self.client.execute(
             operation: "DescribeConnectionAliasPermissions", 
             path: "/", 
@@ -1324,7 +1324,7 @@ public struct WorkSpaces: AWSService {
         aliasId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectionAliasPermissionsResult {
         let input = DescribeConnectionAliasPermissionsRequest(
             aliasId: aliasId, 
@@ -1337,7 +1337,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves a list that describes the connection aliases used for cross-Region redirection. For more information, see  Cross-Region Redirection for Amazon WorkSpaces.
     @Sendable
     @inlinable
-    public func describeConnectionAliases(_ input: DescribeConnectionAliasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectionAliasesResult {
+    public func describeConnectionAliases(_ input: DescribeConnectionAliasesRequest, logger: Logger = .current) async throws -> DescribeConnectionAliasesResult {
         try await self.client.execute(
             operation: "DescribeConnectionAliases", 
             path: "/", 
@@ -1361,7 +1361,7 @@ public struct WorkSpaces: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         resourceId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConnectionAliasesResult {
         let input = DescribeConnectionAliasesRequest(
             aliasIds: aliasIds, 
@@ -1375,7 +1375,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves information about a WorkSpace BYOL image being imported via ImportCustomWorkspaceImage.
     @Sendable
     @inlinable
-    public func describeCustomWorkspaceImageImport(_ input: DescribeCustomWorkspaceImageImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeCustomWorkspaceImageImportResult {
+    public func describeCustomWorkspaceImageImport(_ input: DescribeCustomWorkspaceImageImportRequest, logger: Logger = .current) async throws -> DescribeCustomWorkspaceImageImportResult {
         try await self.client.execute(
             operation: "DescribeCustomWorkspaceImageImport", 
             path: "/", 
@@ -1393,7 +1393,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func describeCustomWorkspaceImageImport(
         imageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeCustomWorkspaceImageImportResult {
         let input = DescribeCustomWorkspaceImageImportRequest(
             imageId: imageId
@@ -1404,7 +1404,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the associations between the applications and the specified image.
     @Sendable
     @inlinable
-    public func describeImageAssociations(_ input: DescribeImageAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImageAssociationsResult {
+    public func describeImageAssociations(_ input: DescribeImageAssociationsRequest, logger: Logger = .current) async throws -> DescribeImageAssociationsResult {
         try await self.client.execute(
             operation: "DescribeImageAssociations", 
             path: "/", 
@@ -1424,7 +1424,7 @@ public struct WorkSpaces: AWSService {
     public func describeImageAssociations(
         associatedResourceTypes: [ImageAssociatedResourceType],
         imageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImageAssociationsResult {
         let input = DescribeImageAssociationsRequest(
             associatedResourceTypes: associatedResourceTypes, 
@@ -1436,7 +1436,7 @@ public struct WorkSpaces: AWSService {
     /// Describes one or more of your IP access control groups.
     @Sendable
     @inlinable
-    public func describeIpGroups(_ input: DescribeIpGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIpGroupsResult {
+    public func describeIpGroups(_ input: DescribeIpGroupsRequest, logger: Logger = .current) async throws -> DescribeIpGroupsResult {
         try await self.client.execute(
             operation: "DescribeIpGroups", 
             path: "/", 
@@ -1458,7 +1458,7 @@ public struct WorkSpaces: AWSService {
         groupIds: [String]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIpGroupsResult {
         let input = DescribeIpGroupsRequest(
             groupIds: groupIds, 
@@ -1471,7 +1471,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the specified tags for the specified WorkSpaces resource.
     @Sendable
     @inlinable
-    public func describeTags(_ input: DescribeTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagsResult {
+    public func describeTags(_ input: DescribeTagsRequest, logger: Logger = .current) async throws -> DescribeTagsResult {
         try await self.client.execute(
             operation: "DescribeTags", 
             path: "/", 
@@ -1489,7 +1489,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func describeTags(
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTagsResult {
         let input = DescribeTagsRequest(
             resourceId: resourceId
@@ -1500,7 +1500,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the associations betweens applications and the specified WorkSpace.
     @Sendable
     @inlinable
-    public func describeWorkspaceAssociations(_ input: DescribeWorkspaceAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceAssociationsResult {
+    public func describeWorkspaceAssociations(_ input: DescribeWorkspaceAssociationsRequest, logger: Logger = .current) async throws -> DescribeWorkspaceAssociationsResult {
         try await self.client.execute(
             operation: "DescribeWorkspaceAssociations", 
             path: "/", 
@@ -1520,7 +1520,7 @@ public struct WorkSpaces: AWSService {
     public func describeWorkspaceAssociations(
         associatedResourceTypes: [WorkSpaceAssociatedResourceType],
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceAssociationsResult {
         let input = DescribeWorkspaceAssociationsRequest(
             associatedResourceTypes: associatedResourceTypes, 
@@ -1532,7 +1532,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves a list that describes the available WorkSpace bundles. You can filter the results using either bundle ID or owner, but not both.
     @Sendable
     @inlinable
-    public func describeWorkspaceBundles(_ input: DescribeWorkspaceBundlesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceBundlesResult {
+    public func describeWorkspaceBundles(_ input: DescribeWorkspaceBundlesRequest, logger: Logger = .current) async throws -> DescribeWorkspaceBundlesResult {
         try await self.client.execute(
             operation: "DescribeWorkspaceBundles", 
             path: "/", 
@@ -1554,7 +1554,7 @@ public struct WorkSpaces: AWSService {
         bundleIds: [String]? = nil,
         nextToken: String? = nil,
         owner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceBundlesResult {
         let input = DescribeWorkspaceBundlesRequest(
             bundleIds: bundleIds, 
@@ -1567,7 +1567,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the available directories that are registered with Amazon WorkSpaces.
     @Sendable
     @inlinable
-    public func describeWorkspaceDirectories(_ input: DescribeWorkspaceDirectoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceDirectoriesResult {
+    public func describeWorkspaceDirectories(_ input: DescribeWorkspaceDirectoriesRequest, logger: Logger = .current) async throws -> DescribeWorkspaceDirectoriesResult {
         try await self.client.execute(
             operation: "DescribeWorkspaceDirectories", 
             path: "/", 
@@ -1593,7 +1593,7 @@ public struct WorkSpaces: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         workspaceDirectoryNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceDirectoriesResult {
         let input = DescribeWorkspaceDirectoriesRequest(
             directoryIds: directoryIds, 
@@ -1608,7 +1608,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the permissions that the owner of an image has granted to other Amazon Web Services accounts for an image.
     @Sendable
     @inlinable
-    public func describeWorkspaceImagePermissions(_ input: DescribeWorkspaceImagePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceImagePermissionsResult {
+    public func describeWorkspaceImagePermissions(_ input: DescribeWorkspaceImagePermissionsRequest, logger: Logger = .current) async throws -> DescribeWorkspaceImagePermissionsResult {
         try await self.client.execute(
             operation: "DescribeWorkspaceImagePermissions", 
             path: "/", 
@@ -1630,7 +1630,7 @@ public struct WorkSpaces: AWSService {
         imageId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceImagePermissionsResult {
         let input = DescribeWorkspaceImagePermissionsRequest(
             imageId: imageId, 
@@ -1643,7 +1643,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves a list that describes one or more specified images, if the image identifiers are provided. Otherwise, all images in the account are described.
     @Sendable
     @inlinable
-    public func describeWorkspaceImages(_ input: DescribeWorkspaceImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceImagesResult {
+    public func describeWorkspaceImages(_ input: DescribeWorkspaceImagesRequest, logger: Logger = .current) async throws -> DescribeWorkspaceImagesResult {
         try await self.client.execute(
             operation: "DescribeWorkspaceImages", 
             path: "/", 
@@ -1667,7 +1667,7 @@ public struct WorkSpaces: AWSService {
         imageType: ImageType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceImagesResult {
         let input = DescribeWorkspaceImagesRequest(
             imageIds: imageIds, 
@@ -1681,7 +1681,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the snapshots for the specified WorkSpace.
     @Sendable
     @inlinable
-    public func describeWorkspaceSnapshots(_ input: DescribeWorkspaceSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspaceSnapshotsResult {
+    public func describeWorkspaceSnapshots(_ input: DescribeWorkspaceSnapshotsRequest, logger: Logger = .current) async throws -> DescribeWorkspaceSnapshotsResult {
         try await self.client.execute(
             operation: "DescribeWorkspaceSnapshots", 
             path: "/", 
@@ -1699,7 +1699,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func describeWorkspaceSnapshots(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspaceSnapshotsResult {
         let input = DescribeWorkspaceSnapshotsRequest(
             workspaceId: workspaceId
@@ -1710,7 +1710,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the specified WorkSpaces. You can filter the results by using the bundle identifier, directory identifier, or owner, but you can specify only one filter at a time.
     @Sendable
     @inlinable
-    public func describeWorkspaces(_ input: DescribeWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspacesResult {
+    public func describeWorkspaces(_ input: DescribeWorkspacesRequest, logger: Logger = .current) async throws -> DescribeWorkspacesResult {
         try await self.client.execute(
             operation: "DescribeWorkspaces", 
             path: "/", 
@@ -1740,7 +1740,7 @@ public struct WorkSpaces: AWSService {
         userName: String? = nil,
         workspaceIds: [String]? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspacesResult {
         let input = DescribeWorkspacesRequest(
             bundleId: bundleId, 
@@ -1757,7 +1757,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the connection status of the specified WorkSpaces.
     @Sendable
     @inlinable
-    public func describeWorkspacesConnectionStatus(_ input: DescribeWorkspacesConnectionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspacesConnectionStatusResult {
+    public func describeWorkspacesConnectionStatus(_ input: DescribeWorkspacesConnectionStatusRequest, logger: Logger = .current) async throws -> DescribeWorkspacesConnectionStatusResult {
         try await self.client.execute(
             operation: "DescribeWorkspacesConnectionStatus", 
             path: "/", 
@@ -1777,7 +1777,7 @@ public struct WorkSpaces: AWSService {
     public func describeWorkspacesConnectionStatus(
         nextToken: String? = nil,
         workspaceIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspacesConnectionStatusResult {
         let input = DescribeWorkspacesConnectionStatusRequest(
             nextToken: nextToken, 
@@ -1791,7 +1791,7 @@ public struct WorkSpaces: AWSService {
     /// Amazon WorkSpaces Pools end of support.   Retrieves a list that describes the streaming sessions for a specified pool.
     @Sendable
     @inlinable
-    public func describeWorkspacesPoolSessions(_ input: DescribeWorkspacesPoolSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspacesPoolSessionsResult {
+    public func describeWorkspacesPoolSessions(_ input: DescribeWorkspacesPoolSessionsRequest, logger: Logger = .current) async throws -> DescribeWorkspacesPoolSessionsResult {
         try await self.client.execute(
             operation: "DescribeWorkspacesPoolSessions", 
             path: "/", 
@@ -1817,7 +1817,7 @@ public struct WorkSpaces: AWSService {
         nextToken: String? = nil,
         poolId: String,
         userId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspacesPoolSessionsResult {
         let input = DescribeWorkspacesPoolSessionsRequest(
             limit: limit, 
@@ -1833,7 +1833,7 @@ public struct WorkSpaces: AWSService {
     /// Amazon WorkSpaces Pools end of support.   Describes the specified WorkSpaces Pools.
     @Sendable
     @inlinable
-    public func describeWorkspacesPools(_ input: DescribeWorkspacesPoolsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeWorkspacesPoolsResult {
+    public func describeWorkspacesPools(_ input: DescribeWorkspacesPoolsRequest, logger: Logger = .current) async throws -> DescribeWorkspacesPoolsResult {
         try await self.client.execute(
             operation: "DescribeWorkspacesPools", 
             path: "/", 
@@ -1859,7 +1859,7 @@ public struct WorkSpaces: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         poolIds: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeWorkspacesPoolsResult {
         let input = DescribeWorkspacesPoolsRequest(
             filters: filters, 
@@ -1873,7 +1873,7 @@ public struct WorkSpaces: AWSService {
     /// Disassociates a connection alias from a directory. Disassociating a connection alias disables cross-Region redirection between two directories in different Regions. For more information, see  Cross-Region Redirection for Amazon WorkSpaces.  Before performing this operation, call  DescribeConnectionAliases to make sure that the current state of the connection alias is CREATED.
     @Sendable
     @inlinable
-    public func disassociateConnectionAlias(_ input: DisassociateConnectionAliasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateConnectionAliasResult {
+    public func disassociateConnectionAlias(_ input: DisassociateConnectionAliasRequest, logger: Logger = .current) async throws -> DisassociateConnectionAliasResult {
         try await self.client.execute(
             operation: "DisassociateConnectionAlias", 
             path: "/", 
@@ -1891,7 +1891,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func disassociateConnectionAlias(
         aliasId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateConnectionAliasResult {
         let input = DisassociateConnectionAliasRequest(
             aliasId: aliasId
@@ -1902,7 +1902,7 @@ public struct WorkSpaces: AWSService {
     /// Disassociates the specified IP access control group from the specified directory.
     @Sendable
     @inlinable
-    public func disassociateIpGroups(_ input: DisassociateIpGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateIpGroupsResult {
+    public func disassociateIpGroups(_ input: DisassociateIpGroupsRequest, logger: Logger = .current) async throws -> DisassociateIpGroupsResult {
         try await self.client.execute(
             operation: "DisassociateIpGroups", 
             path: "/", 
@@ -1922,7 +1922,7 @@ public struct WorkSpaces: AWSService {
     public func disassociateIpGroups(
         directoryId: String,
         groupIds: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateIpGroupsResult {
         let input = DisassociateIpGroupsRequest(
             directoryId: directoryId, 
@@ -1934,7 +1934,7 @@ public struct WorkSpaces: AWSService {
     /// Disassociates the specified application from a WorkSpace.
     @Sendable
     @inlinable
-    public func disassociateWorkspaceApplication(_ input: DisassociateWorkspaceApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWorkspaceApplicationResult {
+    public func disassociateWorkspaceApplication(_ input: DisassociateWorkspaceApplicationRequest, logger: Logger = .current) async throws -> DisassociateWorkspaceApplicationResult {
         try await self.client.execute(
             operation: "DisassociateWorkspaceApplication", 
             path: "/", 
@@ -1954,7 +1954,7 @@ public struct WorkSpaces: AWSService {
     public func disassociateWorkspaceApplication(
         applicationId: String,
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateWorkspaceApplicationResult {
         let input = DisassociateWorkspaceApplicationRequest(
             applicationId: applicationId, 
@@ -1966,7 +1966,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves account link information.
     @Sendable
     @inlinable
-    public func getAccountLink(_ input: GetAccountLinkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountLinkResult {
+    public func getAccountLink(_ input: GetAccountLinkRequest, logger: Logger = .current) async throws -> GetAccountLinkResult {
         try await self.client.execute(
             operation: "GetAccountLink", 
             path: "/", 
@@ -1986,7 +1986,7 @@ public struct WorkSpaces: AWSService {
     public func getAccountLink(
         linkedAccountId: String? = nil,
         linkId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetAccountLinkResult {
         let input = GetAccountLinkRequest(
             linkedAccountId: linkedAccountId, 
@@ -1998,7 +1998,7 @@ public struct WorkSpaces: AWSService {
     /// Imports client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. After you import client branding, the default branding experience for the specified platform type is replaced with the imported experience    You must specify at least one platform type when importing client branding.   You can import up to 6 MB of data with each request. If your request exceeds this limit, you can import client branding for different platform types using separate requests.   In each platform type, the SupportEmail and SupportLink parameters are mutually exclusive. You can specify only one parameter for each platform type, but not both.   Imported data can take up to a minute to appear in the WorkSpaces client.
     @Sendable
     @inlinable
-    public func importClientBranding(_ input: ImportClientBrandingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportClientBrandingResult {
+    public func importClientBranding(_ input: ImportClientBrandingRequest, logger: Logger = .current) async throws -> ImportClientBrandingResult {
         try await self.client.execute(
             operation: "ImportClientBranding", 
             path: "/", 
@@ -2028,7 +2028,7 @@ public struct WorkSpaces: AWSService {
         deviceTypeWeb: DefaultImportClientBrandingAttributes? = nil,
         deviceTypeWindows: DefaultImportClientBrandingAttributes? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportClientBrandingResult {
         let input = ImportClientBrandingRequest(
             deviceTypeAndroid: deviceTypeAndroid, 
@@ -2045,7 +2045,7 @@ public struct WorkSpaces: AWSService {
     /// Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces using EC2 Image Builder. The image must be an already licensed image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see  Bring Your Own Windows Desktop Licenses.
     @Sendable
     @inlinable
-    public func importCustomWorkspaceImage(_ input: ImportCustomWorkspaceImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportCustomWorkspaceImageResult {
+    public func importCustomWorkspaceImage(_ input: ImportCustomWorkspaceImageRequest, logger: Logger = .current) async throws -> ImportCustomWorkspaceImageResult {
         try await self.client.execute(
             operation: "ImportCustomWorkspaceImage", 
             path: "/", 
@@ -2079,7 +2079,7 @@ public struct WorkSpaces: AWSService {
         platform: Platform,
         protocol: CustomImageProtocol,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportCustomWorkspaceImageResult {
         let input = ImportCustomWorkspaceImageRequest(
             computeType: computeType, 
@@ -2098,7 +2098,7 @@ public struct WorkSpaces: AWSService {
     /// Imports the specified Windows 10 or 11 Bring Your Own License (BYOL)  image into Amazon WorkSpaces. The image must be an already licensed Amazon EC2 image that is  in your Amazon Web Services account, and you must own the image. For more information about  creating BYOL images, see  Bring Your Own Windows Desktop Licenses.
     @Sendable
     @inlinable
-    public func importWorkspaceImage(_ input: ImportWorkspaceImageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ImportWorkspaceImageResult {
+    public func importWorkspaceImage(_ input: ImportWorkspaceImageRequest, logger: Logger = .current) async throws -> ImportWorkspaceImageResult {
         try await self.client.execute(
             operation: "ImportWorkspaceImage", 
             path: "/", 
@@ -2126,7 +2126,7 @@ public struct WorkSpaces: AWSService {
         imageName: String,
         ingestionProcess: WorkspaceImageIngestionProcess,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ImportWorkspaceImageResult {
         let input = ImportWorkspaceImageRequest(
             applications: applications, 
@@ -2142,7 +2142,7 @@ public struct WorkSpaces: AWSService {
     /// Lists all account links.
     @Sendable
     @inlinable
-    public func listAccountLinks(_ input: ListAccountLinksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountLinksResult {
+    public func listAccountLinks(_ input: ListAccountLinksRequest, logger: Logger = .current) async throws -> ListAccountLinksResult {
         try await self.client.execute(
             operation: "ListAccountLinks", 
             path: "/", 
@@ -2164,7 +2164,7 @@ public struct WorkSpaces: AWSService {
         linkStatusFilter: [AccountLinkStatusEnum]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAccountLinksResult {
         let input = ListAccountLinksRequest(
             linkStatusFilter: linkStatusFilter, 
@@ -2177,7 +2177,7 @@ public struct WorkSpaces: AWSService {
     /// Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks, that you can use for the network management interface when you enable Bring Your Own License (BYOL).  This operation can be run only by Amazon Web Services accounts that are enabled for BYOL. If your account isn't enabled for BYOL, you'll receive an AccessDeniedException error. The management network interface is connected to a secure Amazon WorkSpaces management network. It is used for interactive streaming of the WorkSpace desktop to Amazon WorkSpaces clients, and to allow Amazon WorkSpaces to manage the WorkSpace.
     @Sendable
     @inlinable
-    public func listAvailableManagementCidrRanges(_ input: ListAvailableManagementCidrRangesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableManagementCidrRangesResult {
+    public func listAvailableManagementCidrRanges(_ input: ListAvailableManagementCidrRangesRequest, logger: Logger = .current) async throws -> ListAvailableManagementCidrRangesResult {
         try await self.client.execute(
             operation: "ListAvailableManagementCidrRanges", 
             path: "/", 
@@ -2199,7 +2199,7 @@ public struct WorkSpaces: AWSService {
         managementCidrRangeConstraint: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAvailableManagementCidrRangesResult {
         let input = ListAvailableManagementCidrRangesRequest(
             managementCidrRangeConstraint: managementCidrRangeConstraint, 
@@ -2212,7 +2212,7 @@ public struct WorkSpaces: AWSService {
     /// Migrates a WorkSpace from one operating system or bundle type to another, while retaining the data on the user volume. The migration process recreates the WorkSpace by using a new root volume from the target bundle image and the user volume from the last available snapshot of the original WorkSpace. During migration, the original D:\Users\%USERNAME% user profile folder is renamed to D:\Users\%USERNAME%MMddyyTHHmmss%.NotMigrated. A new D:\Users\%USERNAME%\ folder is generated by the new OS. Certain files in the old user profile are moved to the new user profile. For available migration scenarios, details about what happens during migration, and best practices, see Migrate a WorkSpace.  If the source WorkSpace has nested virtualization enabled and the target bundle does not support nested virtualization, the migration fails.
     @Sendable
     @inlinable
-    public func migrateWorkspace(_ input: MigrateWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> MigrateWorkspaceResult {
+    public func migrateWorkspace(_ input: MigrateWorkspaceRequest, logger: Logger = .current) async throws -> MigrateWorkspaceResult {
         try await self.client.execute(
             operation: "MigrateWorkspace", 
             path: "/", 
@@ -2232,7 +2232,7 @@ public struct WorkSpaces: AWSService {
     public func migrateWorkspace(
         bundleId: String,
         sourceWorkspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> MigrateWorkspaceResult {
         let input = MigrateWorkspaceRequest(
             bundleId: bundleId, 
@@ -2244,7 +2244,7 @@ public struct WorkSpaces: AWSService {
     /// Modifies the configuration of Bring Your Own License (BYOL) for the specified account.
     @Sendable
     @inlinable
-    public func modifyAccount(_ input: ModifyAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyAccountResult {
+    public func modifyAccount(_ input: ModifyAccountRequest, logger: Logger = .current) async throws -> ModifyAccountResult {
         try await self.client.execute(
             operation: "ModifyAccount", 
             path: "/", 
@@ -2264,7 +2264,7 @@ public struct WorkSpaces: AWSService {
     public func modifyAccount(
         dedicatedTenancyManagementCidrRange: String? = nil,
         dedicatedTenancySupport: DedicatedTenancySupportEnum? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyAccountResult {
         let input = ModifyAccountRequest(
             dedicatedTenancyManagementCidrRange: dedicatedTenancyManagementCidrRange, 
@@ -2276,7 +2276,7 @@ public struct WorkSpaces: AWSService {
     /// Modifies the properties of the certificate-based authentication you want to use with your WorkSpaces.
     @Sendable
     @inlinable
-    public func modifyCertificateBasedAuthProperties(_ input: ModifyCertificateBasedAuthPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyCertificateBasedAuthPropertiesResult {
+    public func modifyCertificateBasedAuthProperties(_ input: ModifyCertificateBasedAuthPropertiesRequest, logger: Logger = .current) async throws -> ModifyCertificateBasedAuthPropertiesResult {
         try await self.client.execute(
             operation: "ModifyCertificateBasedAuthProperties", 
             path: "/", 
@@ -2298,7 +2298,7 @@ public struct WorkSpaces: AWSService {
         certificateBasedAuthProperties: CertificateBasedAuthProperties? = nil,
         propertiesToDelete: [DeletableCertificateBasedAuthProperty]? = nil,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyCertificateBasedAuthPropertiesResult {
         let input = ModifyCertificateBasedAuthPropertiesRequest(
             certificateBasedAuthProperties: certificateBasedAuthProperties, 
@@ -2311,7 +2311,7 @@ public struct WorkSpaces: AWSService {
     /// Modifies the properties of the specified Amazon WorkSpaces clients.
     @Sendable
     @inlinable
-    public func modifyClientProperties(_ input: ModifyClientPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyClientPropertiesResult {
+    public func modifyClientProperties(_ input: ModifyClientPropertiesRequest, logger: Logger = .current) async throws -> ModifyClientPropertiesResult {
         try await self.client.execute(
             operation: "ModifyClientProperties", 
             path: "/", 
@@ -2331,7 +2331,7 @@ public struct WorkSpaces: AWSService {
     public func modifyClientProperties(
         clientProperties: ClientProperties,
         resourceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyClientPropertiesResult {
         let input = ModifyClientPropertiesRequest(
             clientProperties: clientProperties, 
@@ -2343,7 +2343,7 @@ public struct WorkSpaces: AWSService {
     /// Modifies the endpoint encryption mode that allows you to configure the specified directory between Standard TLS and FIPS 140-2 validated mode.
     @Sendable
     @inlinable
-    public func modifyEndpointEncryptionMode(_ input: ModifyEndpointEncryptionModeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyEndpointEncryptionModeResponse {
+    public func modifyEndpointEncryptionMode(_ input: ModifyEndpointEncryptionModeRequest, logger: Logger = .current) async throws -> ModifyEndpointEncryptionModeResponse {
         try await self.client.execute(
             operation: "ModifyEndpointEncryptionMode", 
             path: "/", 
@@ -2363,7 +2363,7 @@ public struct WorkSpaces: AWSService {
     public func modifyEndpointEncryptionMode(
         directoryId: String,
         endpointEncryptionMode: EndpointEncryptionMode,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyEndpointEncryptionModeResponse {
         let input = ModifyEndpointEncryptionModeRequest(
             directoryId: directoryId, 
@@ -2375,7 +2375,7 @@ public struct WorkSpaces: AWSService {
     /// Modifies multiple properties related to SAML 2.0 authentication, including the enablement status,  user access URL, and relay state parameter name that are used for configuring federation with an  SAML 2.0 identity provider.
     @Sendable
     @inlinable
-    public func modifySamlProperties(_ input: ModifySamlPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifySamlPropertiesResult {
+    public func modifySamlProperties(_ input: ModifySamlPropertiesRequest, logger: Logger = .current) async throws -> ModifySamlPropertiesResult {
         try await self.client.execute(
             operation: "ModifySamlProperties", 
             path: "/", 
@@ -2397,7 +2397,7 @@ public struct WorkSpaces: AWSService {
         propertiesToDelete: [DeletableSamlProperty]? = nil,
         resourceId: String,
         samlProperties: SamlProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifySamlPropertiesResult {
         let input = ModifySamlPropertiesRequest(
             propertiesToDelete: propertiesToDelete, 
@@ -2410,7 +2410,7 @@ public struct WorkSpaces: AWSService {
     /// Modifies the self-service WorkSpace management capabilities for your users. For more information, see Enable Self-Service WorkSpace Management Capabilities for Your Users.
     @Sendable
     @inlinable
-    public func modifySelfservicePermissions(_ input: ModifySelfservicePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifySelfservicePermissionsResult {
+    public func modifySelfservicePermissions(_ input: ModifySelfservicePermissionsRequest, logger: Logger = .current) async throws -> ModifySelfservicePermissionsResult {
         try await self.client.execute(
             operation: "ModifySelfservicePermissions", 
             path: "/", 
@@ -2430,7 +2430,7 @@ public struct WorkSpaces: AWSService {
     public func modifySelfservicePermissions(
         resourceId: String,
         selfservicePermissions: SelfservicePermissions,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifySelfservicePermissionsResult {
         let input = ModifySelfservicePermissionsRequest(
             resourceId: resourceId, 
@@ -2442,7 +2442,7 @@ public struct WorkSpaces: AWSService {
     /// Modifies the specified streaming properties.
     @Sendable
     @inlinable
-    public func modifyStreamingProperties(_ input: ModifyStreamingPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyStreamingPropertiesResult {
+    public func modifyStreamingProperties(_ input: ModifyStreamingPropertiesRequest, logger: Logger = .current) async throws -> ModifyStreamingPropertiesResult {
         try await self.client.execute(
             operation: "ModifyStreamingProperties", 
             path: "/", 
@@ -2462,7 +2462,7 @@ public struct WorkSpaces: AWSService {
     public func modifyStreamingProperties(
         resourceId: String,
         streamingProperties: StreamingProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyStreamingPropertiesResult {
         let input = ModifyStreamingPropertiesRequest(
             resourceId: resourceId, 
@@ -2474,7 +2474,7 @@ public struct WorkSpaces: AWSService {
     /// Specifies which devices and operating systems users can use to access their WorkSpaces. For more information, see  Control Device Access.
     @Sendable
     @inlinable
-    public func modifyWorkspaceAccessProperties(_ input: ModifyWorkspaceAccessPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyWorkspaceAccessPropertiesResult {
+    public func modifyWorkspaceAccessProperties(_ input: ModifyWorkspaceAccessPropertiesRequest, logger: Logger = .current) async throws -> ModifyWorkspaceAccessPropertiesResult {
         try await self.client.execute(
             operation: "ModifyWorkspaceAccessProperties", 
             path: "/", 
@@ -2494,7 +2494,7 @@ public struct WorkSpaces: AWSService {
     public func modifyWorkspaceAccessProperties(
         resourceId: String,
         workspaceAccessProperties: WorkspaceAccessProperties,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyWorkspaceAccessPropertiesResult {
         let input = ModifyWorkspaceAccessPropertiesRequest(
             resourceId: resourceId, 
@@ -2506,7 +2506,7 @@ public struct WorkSpaces: AWSService {
     /// Modify the default properties used to create WorkSpaces.
     @Sendable
     @inlinable
-    public func modifyWorkspaceCreationProperties(_ input: ModifyWorkspaceCreationPropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyWorkspaceCreationPropertiesResult {
+    public func modifyWorkspaceCreationProperties(_ input: ModifyWorkspaceCreationPropertiesRequest, logger: Logger = .current) async throws -> ModifyWorkspaceCreationPropertiesResult {
         try await self.client.execute(
             operation: "ModifyWorkspaceCreationProperties", 
             path: "/", 
@@ -2526,7 +2526,7 @@ public struct WorkSpaces: AWSService {
     public func modifyWorkspaceCreationProperties(
         resourceId: String,
         workspaceCreationProperties: WorkspaceCreationProperties,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyWorkspaceCreationPropertiesResult {
         let input = ModifyWorkspaceCreationPropertiesRequest(
             resourceId: resourceId, 
@@ -2538,7 +2538,7 @@ public struct WorkSpaces: AWSService {
     /// Modifies the specified WorkSpace properties. For important information about how to modify the size of the root and user volumes, see  Modify a WorkSpace.   The MANUAL running mode value is only supported by Amazon WorkSpaces Core. Contact your account team to be allow-listed to use this value. For more information, see Amazon WorkSpaces Core.
     @Sendable
     @inlinable
-    public func modifyWorkspaceProperties(_ input: ModifyWorkspacePropertiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyWorkspacePropertiesResult {
+    public func modifyWorkspaceProperties(_ input: ModifyWorkspacePropertiesRequest, logger: Logger = .current) async throws -> ModifyWorkspacePropertiesResult {
         try await self.client.execute(
             operation: "ModifyWorkspaceProperties", 
             path: "/", 
@@ -2560,7 +2560,7 @@ public struct WorkSpaces: AWSService {
         dataReplication: DataReplication? = nil,
         workspaceId: String,
         workspaceProperties: WorkspaceProperties? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyWorkspacePropertiesResult {
         let input = ModifyWorkspacePropertiesRequest(
             dataReplication: dataReplication, 
@@ -2573,7 +2573,7 @@ public struct WorkSpaces: AWSService {
     /// Sets the state of the specified WorkSpace. To maintain a WorkSpace without being interrupted, set the WorkSpace state to ADMIN_MAINTENANCE. WorkSpaces in this state do not respond to requests to reboot, stop, start, rebuild, or restore. An AutoStop WorkSpace in this state is not stopped. Users cannot log into a WorkSpace in the ADMIN_MAINTENANCE state.
     @Sendable
     @inlinable
-    public func modifyWorkspaceState(_ input: ModifyWorkspaceStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyWorkspaceStateResult {
+    public func modifyWorkspaceState(_ input: ModifyWorkspaceStateRequest, logger: Logger = .current) async throws -> ModifyWorkspaceStateResult {
         try await self.client.execute(
             operation: "ModifyWorkspaceState", 
             path: "/", 
@@ -2593,7 +2593,7 @@ public struct WorkSpaces: AWSService {
     public func modifyWorkspaceState(
         workspaceId: String,
         workspaceState: TargetWorkspaceState,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ModifyWorkspaceStateResult {
         let input = ModifyWorkspaceStateRequest(
             workspaceId: workspaceId, 
@@ -2605,7 +2605,7 @@ public struct WorkSpaces: AWSService {
     /// Reboots the specified WorkSpaces. You cannot reboot a WorkSpace unless its state is AVAILABLE, UNHEALTHY, or REBOOTING. Reboot a WorkSpace in the REBOOTING  state only if your WorkSpace has been stuck in the REBOOTING state for over 20 minutes. This operation is asynchronous and returns before the WorkSpaces have rebooted.
     @Sendable
     @inlinable
-    public func rebootWorkspaces(_ input: RebootWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RebootWorkspacesResult {
+    public func rebootWorkspaces(_ input: RebootWorkspacesRequest, logger: Logger = .current) async throws -> RebootWorkspacesResult {
         try await self.client.execute(
             operation: "RebootWorkspaces", 
             path: "/", 
@@ -2623,7 +2623,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func rebootWorkspaces(
         rebootWorkspaceRequests: [RebootRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebootWorkspacesResult {
         let input = RebootWorkspacesRequest(
             rebootWorkspaceRequests: rebootWorkspaceRequests
@@ -2634,7 +2634,7 @@ public struct WorkSpaces: AWSService {
     /// Rebuilds the specified WorkSpace. You cannot rebuild a WorkSpace unless its state is AVAILABLE, ERROR, UNHEALTHY, STOPPED, or REBOOTING. Rebuilding a WorkSpace is a potentially destructive action that can result in the loss of data. For more information, see Rebuild a WorkSpace. This operation is asynchronous and returns before the WorkSpaces have been completely rebuilt.
     @Sendable
     @inlinable
-    public func rebuildWorkspaces(_ input: RebuildWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RebuildWorkspacesResult {
+    public func rebuildWorkspaces(_ input: RebuildWorkspacesRequest, logger: Logger = .current) async throws -> RebuildWorkspacesResult {
         try await self.client.execute(
             operation: "RebuildWorkspaces", 
             path: "/", 
@@ -2652,7 +2652,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func rebuildWorkspaces(
         rebuildWorkspaceRequests: [RebuildRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RebuildWorkspacesResult {
         let input = RebuildWorkspacesRequest(
             rebuildWorkspaceRequests: rebuildWorkspaceRequests
@@ -2663,7 +2663,7 @@ public struct WorkSpaces: AWSService {
     /// Registers the specified directory. This operation is asynchronous and returns before the WorkSpace directory is registered. If this is the first time you are registering a directory, you will need to create the workspaces_DefaultRole role before you can register a directory. For more information, see  Creating the workspaces_DefaultRole Role.
     @Sendable
     @inlinable
-    public func registerWorkspaceDirectory(_ input: RegisterWorkspaceDirectoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterWorkspaceDirectoryResult {
+    public func registerWorkspaceDirectory(_ input: RegisterWorkspaceDirectoryRequest, logger: Logger = .current) async throws -> RegisterWorkspaceDirectoryResult {
         try await self.client.execute(
             operation: "RegisterWorkspaceDirectory", 
             path: "/", 
@@ -2703,7 +2703,7 @@ public struct WorkSpaces: AWSService {
         workspaceDirectoryDescription: String? = nil,
         workspaceDirectoryName: String? = nil,
         workspaceType: WorkspaceType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterWorkspaceDirectoryResult {
         let input = RegisterWorkspaceDirectoryRequest(
             activeDirectoryConfig: activeDirectoryConfig, 
@@ -2725,7 +2725,7 @@ public struct WorkSpaces: AWSService {
     /// Rejects the account link invitation.
     @Sendable
     @inlinable
-    public func rejectAccountLinkInvitation(_ input: RejectAccountLinkInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectAccountLinkInvitationResult {
+    public func rejectAccountLinkInvitation(_ input: RejectAccountLinkInvitationRequest, logger: Logger = .current) async throws -> RejectAccountLinkInvitationResult {
         try await self.client.execute(
             operation: "RejectAccountLinkInvitation", 
             path: "/", 
@@ -2745,7 +2745,7 @@ public struct WorkSpaces: AWSService {
     public func rejectAccountLinkInvitation(
         clientToken: String? = nil,
         linkId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RejectAccountLinkInvitationResult {
         let input = RejectAccountLinkInvitationRequest(
             clientToken: clientToken, 
@@ -2757,7 +2757,7 @@ public struct WorkSpaces: AWSService {
     /// Restores the specified WorkSpace to its last known healthy state. You cannot restore a WorkSpace unless its state is  AVAILABLE, ERROR, UNHEALTHY, or STOPPED. Restoring a WorkSpace is a potentially destructive action that can result in the loss of data. For more information, see Restore a WorkSpace. This operation is asynchronous and returns before the WorkSpace is completely restored.
     @Sendable
     @inlinable
-    public func restoreWorkspace(_ input: RestoreWorkspaceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreWorkspaceResult {
+    public func restoreWorkspace(_ input: RestoreWorkspaceRequest, logger: Logger = .current) async throws -> RestoreWorkspaceResult {
         try await self.client.execute(
             operation: "RestoreWorkspace", 
             path: "/", 
@@ -2775,7 +2775,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func restoreWorkspace(
         workspaceId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreWorkspaceResult {
         let input = RestoreWorkspaceRequest(
             workspaceId: workspaceId
@@ -2786,7 +2786,7 @@ public struct WorkSpaces: AWSService {
     /// Removes one or more rules from the specified IP access control group.
     @Sendable
     @inlinable
-    public func revokeIpRules(_ input: RevokeIpRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeIpRulesResult {
+    public func revokeIpRules(_ input: RevokeIpRulesRequest, logger: Logger = .current) async throws -> RevokeIpRulesResult {
         try await self.client.execute(
             operation: "RevokeIpRules", 
             path: "/", 
@@ -2806,7 +2806,7 @@ public struct WorkSpaces: AWSService {
     public func revokeIpRules(
         groupId: String,
         userRules: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RevokeIpRulesResult {
         let input = RevokeIpRulesRequest(
             groupId: groupId, 
@@ -2818,7 +2818,7 @@ public struct WorkSpaces: AWSService {
     /// Starts the specified WorkSpaces. You cannot start a WorkSpace unless it has a running mode of AutoStop or Manual and a state of STOPPED.
     @Sendable
     @inlinable
-    public func startWorkspaces(_ input: StartWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartWorkspacesResult {
+    public func startWorkspaces(_ input: StartWorkspacesRequest, logger: Logger = .current) async throws -> StartWorkspacesResult {
         try await self.client.execute(
             operation: "StartWorkspaces", 
             path: "/", 
@@ -2836,7 +2836,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func startWorkspaces(
         startWorkspaceRequests: [StartRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartWorkspacesResult {
         let input = StartWorkspacesRequest(
             startWorkspaceRequests: startWorkspaceRequests
@@ -2849,7 +2849,7 @@ public struct WorkSpaces: AWSService {
     /// Amazon WorkSpaces Pools end of support.   Starts the specified pool. You cannot start a pool unless it has a running mode of  AutoStop and a state of STOPPED.
     @Sendable
     @inlinable
-    public func startWorkspacesPool(_ input: StartWorkspacesPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartWorkspacesPoolResult {
+    public func startWorkspacesPool(_ input: StartWorkspacesPoolRequest, logger: Logger = .current) async throws -> StartWorkspacesPoolResult {
         try await self.client.execute(
             operation: "StartWorkspacesPool", 
             path: "/", 
@@ -2869,7 +2869,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func startWorkspacesPool(
         poolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartWorkspacesPoolResult {
         let input = StartWorkspacesPoolRequest(
             poolId: poolId
@@ -2880,7 +2880,7 @@ public struct WorkSpaces: AWSService {
     /// Stops the specified WorkSpaces. You cannot stop a WorkSpace unless it has a running mode of AutoStop or Manual and a state of AVAILABLE, IMPAIRED, UNHEALTHY, or ERROR.
     @Sendable
     @inlinable
-    public func stopWorkspaces(_ input: StopWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopWorkspacesResult {
+    public func stopWorkspaces(_ input: StopWorkspacesRequest, logger: Logger = .current) async throws -> StopWorkspacesResult {
         try await self.client.execute(
             operation: "StopWorkspaces", 
             path: "/", 
@@ -2898,7 +2898,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func stopWorkspaces(
         stopWorkspaceRequests: [StopRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopWorkspacesResult {
         let input = StopWorkspacesRequest(
             stopWorkspaceRequests: stopWorkspaceRequests
@@ -2911,7 +2911,7 @@ public struct WorkSpaces: AWSService {
     /// Amazon WorkSpaces Pools end of support.   Stops the specified pool. You cannot stop a WorkSpace pool unless it has a running mode of AutoStop  and a state of AVAILABLE, IMPAIRED, UNHEALTHY, or ERROR.
     @Sendable
     @inlinable
-    public func stopWorkspacesPool(_ input: StopWorkspacesPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopWorkspacesPoolResult {
+    public func stopWorkspacesPool(_ input: StopWorkspacesPoolRequest, logger: Logger = .current) async throws -> StopWorkspacesPoolResult {
         try await self.client.execute(
             operation: "StopWorkspacesPool", 
             path: "/", 
@@ -2931,7 +2931,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func stopWorkspacesPool(
         poolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopWorkspacesPoolResult {
         let input = StopWorkspacesPoolRequest(
             poolId: poolId
@@ -2942,7 +2942,7 @@ public struct WorkSpaces: AWSService {
     /// Terminates the specified WorkSpaces.  Terminating a WorkSpace is a permanent action and cannot be undone. The user's data is destroyed. If you need to archive any user data, contact Amazon Web Services Support before terminating the WorkSpace.  You can terminate a WorkSpace that is in any state except SUSPENDED. This operation is asynchronous and returns before the WorkSpaces have been completely terminated. After a WorkSpace is terminated, the TERMINATED state is returned only briefly before the WorkSpace directory metadata is cleaned up, so this state is rarely returned. To confirm that a WorkSpace is terminated, check for the WorkSpace ID by using  DescribeWorkSpaces. If the WorkSpace ID isn't returned, then the WorkSpace has been successfully terminated.  Simple AD and AD Connector are made available to you free of charge to use with WorkSpaces. If there are no WorkSpaces being used with your Simple AD or AD Connector directory for 30 consecutive days, this directory will be automatically deregistered for use with Amazon WorkSpaces, and you will be charged for this directory as per the Directory Service pricing terms. To delete empty directories, see  Delete the Directory for Your WorkSpaces. If you delete your Simple AD or AD Connector directory, you can always create a new one when you want to start using WorkSpaces again.
     @Sendable
     @inlinable
-    public func terminateWorkspaces(_ input: TerminateWorkspacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateWorkspacesResult {
+    public func terminateWorkspaces(_ input: TerminateWorkspacesRequest, logger: Logger = .current) async throws -> TerminateWorkspacesResult {
         try await self.client.execute(
             operation: "TerminateWorkspaces", 
             path: "/", 
@@ -2960,7 +2960,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func terminateWorkspaces(
         terminateWorkspaceRequests: [TerminateRequest],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateWorkspacesResult {
         let input = TerminateWorkspacesRequest(
             terminateWorkspaceRequests: terminateWorkspaceRequests
@@ -2973,7 +2973,7 @@ public struct WorkSpaces: AWSService {
     /// Amazon WorkSpaces Pools end of support.   Terminates the specified pool.
     @Sendable
     @inlinable
-    public func terminateWorkspacesPool(_ input: TerminateWorkspacesPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateWorkspacesPoolResult {
+    public func terminateWorkspacesPool(_ input: TerminateWorkspacesPoolRequest, logger: Logger = .current) async throws -> TerminateWorkspacesPoolResult {
         try await self.client.execute(
             operation: "TerminateWorkspacesPool", 
             path: "/", 
@@ -2993,7 +2993,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func terminateWorkspacesPool(
         poolId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateWorkspacesPoolResult {
         let input = TerminateWorkspacesPoolRequest(
             poolId: poolId
@@ -3006,7 +3006,7 @@ public struct WorkSpaces: AWSService {
     /// Amazon WorkSpaces Pools end of support.   Terminates the pool session.
     @Sendable
     @inlinable
-    public func terminateWorkspacesPoolSession(_ input: TerminateWorkspacesPoolSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TerminateWorkspacesPoolSessionResult {
+    public func terminateWorkspacesPoolSession(_ input: TerminateWorkspacesPoolSessionRequest, logger: Logger = .current) async throws -> TerminateWorkspacesPoolSessionResult {
         try await self.client.execute(
             operation: "TerminateWorkspacesPoolSession", 
             path: "/", 
@@ -3026,7 +3026,7 @@ public struct WorkSpaces: AWSService {
     @inlinable
     public func terminateWorkspacesPoolSession(
         sessionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TerminateWorkspacesPoolSessionResult {
         let input = TerminateWorkspacesPoolSessionRequest(
             sessionId: sessionId
@@ -3037,7 +3037,7 @@ public struct WorkSpaces: AWSService {
     /// Updates a Connect Customer client add-in. Use this action to update the name and endpoint URL of a Connect Customer client add-in.
     @Sendable
     @inlinable
-    public func updateConnectClientAddIn(_ input: UpdateConnectClientAddInRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectClientAddInResult {
+    public func updateConnectClientAddIn(_ input: UpdateConnectClientAddInRequest, logger: Logger = .current) async throws -> UpdateConnectClientAddInResult {
         try await self.client.execute(
             operation: "UpdateConnectClientAddIn", 
             path: "/", 
@@ -3061,7 +3061,7 @@ public struct WorkSpaces: AWSService {
         name: String? = nil,
         resourceId: String,
         url: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectClientAddInResult {
         let input = UpdateConnectClientAddInRequest(
             addInId: addInId, 
@@ -3075,7 +3075,7 @@ public struct WorkSpaces: AWSService {
     /// Shares or unshares a connection alias with one account by specifying whether that account has permission to associate the connection alias with a directory. If the association permission is granted, the connection alias is shared with that account. If the association permission is revoked, the connection alias is unshared with the account. For more information, see  Cross-Region Redirection for Amazon WorkSpaces.    Before performing this operation, call  DescribeConnectionAliases to make sure that the current state of the connection alias is CREATED.   To delete a connection alias that has been shared, the shared account must first disassociate the connection alias from any directories it has been associated with. Then you must unshare the connection alias from the account it has been shared with. You can delete a connection alias only after it is no longer shared with any accounts or associated with any directories.
     @Sendable
     @inlinable
-    public func updateConnectionAliasPermission(_ input: UpdateConnectionAliasPermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectionAliasPermissionResult {
+    public func updateConnectionAliasPermission(_ input: UpdateConnectionAliasPermissionRequest, logger: Logger = .current) async throws -> UpdateConnectionAliasPermissionResult {
         try await self.client.execute(
             operation: "UpdateConnectionAliasPermission", 
             path: "/", 
@@ -3095,7 +3095,7 @@ public struct WorkSpaces: AWSService {
     public func updateConnectionAliasPermission(
         aliasId: String,
         connectionAliasPermission: ConnectionAliasPermission,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConnectionAliasPermissionResult {
         let input = UpdateConnectionAliasPermissionRequest(
             aliasId: aliasId, 
@@ -3107,7 +3107,7 @@ public struct WorkSpaces: AWSService {
     /// Replaces the current rules of the specified IP access control group with the specified rules.
     @Sendable
     @inlinable
-    public func updateRulesOfIpGroup(_ input: UpdateRulesOfIpGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRulesOfIpGroupResult {
+    public func updateRulesOfIpGroup(_ input: UpdateRulesOfIpGroupRequest, logger: Logger = .current) async throws -> UpdateRulesOfIpGroupResult {
         try await self.client.execute(
             operation: "UpdateRulesOfIpGroup", 
             path: "/", 
@@ -3127,7 +3127,7 @@ public struct WorkSpaces: AWSService {
     public func updateRulesOfIpGroup(
         groupId: String,
         userRules: [IpRuleItem],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateRulesOfIpGroupResult {
         let input = UpdateRulesOfIpGroupRequest(
             groupId: groupId, 
@@ -3139,7 +3139,7 @@ public struct WorkSpaces: AWSService {
     /// Updates a WorkSpace bundle with a new image. For more information about updating WorkSpace bundles, see   Update a Custom WorkSpaces Bundle.  Existing WorkSpaces aren't automatically updated when you update the bundle that they're  based on. To update existing WorkSpaces that are based on a bundle that you've updated, you  must either rebuild the WorkSpaces or delete and recreate them.
     @Sendable
     @inlinable
-    public func updateWorkspaceBundle(_ input: UpdateWorkspaceBundleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceBundleResult {
+    public func updateWorkspaceBundle(_ input: UpdateWorkspaceBundleRequest, logger: Logger = .current) async throws -> UpdateWorkspaceBundleResult {
         try await self.client.execute(
             operation: "UpdateWorkspaceBundle", 
             path: "/", 
@@ -3159,7 +3159,7 @@ public struct WorkSpaces: AWSService {
     public func updateWorkspaceBundle(
         bundleId: String? = nil,
         imageId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceBundleResult {
         let input = UpdateWorkspaceBundleRequest(
             bundleId: bundleId, 
@@ -3171,7 +3171,7 @@ public struct WorkSpaces: AWSService {
     /// Shares or unshares an image with one account in the same Amazon Web Services Region by specifying whether that account has permission to copy the image. If the copy image permission is granted, the image is shared with that account. If the copy image permission is revoked, the image is unshared with the account. After an image has been shared, the recipient account can copy the image to other Regions as needed. In the China (Ningxia) Region, you can copy images only within the same Region. In Amazon Web Services GovCloud (US), to copy images to and from other Regions, contact Amazon Web Services Support. For more information about sharing images, see  Share or Unshare a Custom WorkSpaces Image.    To delete an image that has been shared, you must unshare the image before you delete it.   Sharing Bring Your Own License (BYOL) images across Amazon Web Services accounts isn't supported at this time in Amazon Web Services GovCloud (US). To share BYOL images across accounts in Amazon Web Services GovCloud (US), contact Amazon Web Services Support.
     @Sendable
     @inlinable
-    public func updateWorkspaceImagePermission(_ input: UpdateWorkspaceImagePermissionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspaceImagePermissionResult {
+    public func updateWorkspaceImagePermission(_ input: UpdateWorkspaceImagePermissionRequest, logger: Logger = .current) async throws -> UpdateWorkspaceImagePermissionResult {
         try await self.client.execute(
             operation: "UpdateWorkspaceImagePermission", 
             path: "/", 
@@ -3193,7 +3193,7 @@ public struct WorkSpaces: AWSService {
         allowCopyImage: Bool,
         imageId: String,
         sharedAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspaceImagePermissionResult {
         let input = UpdateWorkspaceImagePermissionRequest(
             allowCopyImage: allowCopyImage, 
@@ -3208,7 +3208,7 @@ public struct WorkSpaces: AWSService {
     /// Amazon WorkSpaces Pools end of support.   Updates the specified pool.
     @Sendable
     @inlinable
-    public func updateWorkspacesPool(_ input: UpdateWorkspacesPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkspacesPoolResult {
+    public func updateWorkspacesPool(_ input: UpdateWorkspacesPoolRequest, logger: Logger = .current) async throws -> UpdateWorkspacesPoolResult {
         try await self.client.execute(
             operation: "UpdateWorkspacesPool", 
             path: "/", 
@@ -3242,7 +3242,7 @@ public struct WorkSpaces: AWSService {
         poolId: String,
         runningMode: PoolsRunningMode? = nil,
         timeoutSettings: TimeoutSettings? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkspacesPoolResult {
         let input = UpdateWorkspacesPoolRequest(
             applicationSettings: applicationSettings, 
@@ -3279,7 +3279,7 @@ extension WorkSpaces {
     @inlinable
     public func describeApplicationAssociationsPaginator(
         _ input: DescribeApplicationAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeApplicationAssociationsRequest, DescribeApplicationAssociationsResult> {
         return .init(
             input: input,
@@ -3301,7 +3301,7 @@ extension WorkSpaces {
         applicationId: String,
         associatedResourceTypes: [ApplicationAssociatedResourceType],
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeApplicationAssociationsRequest, DescribeApplicationAssociationsResult> {
         let input = DescribeApplicationAssociationsRequest(
             applicationId: applicationId, 
@@ -3319,7 +3319,7 @@ extension WorkSpaces {
     @inlinable
     public func describeApplicationsPaginator(
         _ input: DescribeApplicationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeApplicationsRequest, DescribeApplicationsResult> {
         return .init(
             input: input,
@@ -3347,7 +3347,7 @@ extension WorkSpaces {
         maxResults: Int? = nil,
         operatingSystemNames: [OperatingSystemName]? = nil,
         owner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeApplicationsRequest, DescribeApplicationsResult> {
         let input = DescribeApplicationsRequest(
             applicationIds: applicationIds, 
@@ -3368,7 +3368,7 @@ extension WorkSpaces {
     @inlinable
     public func describeWorkspaceBundlesPaginator(
         _ input: DescribeWorkspaceBundlesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeWorkspaceBundlesRequest, DescribeWorkspaceBundlesResult> {
         return .init(
             input: input,
@@ -3388,7 +3388,7 @@ extension WorkSpaces {
     public func describeWorkspaceBundlesPaginator(
         bundleIds: [String]? = nil,
         owner: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeWorkspaceBundlesRequest, DescribeWorkspaceBundlesResult> {
         let input = DescribeWorkspaceBundlesRequest(
             bundleIds: bundleIds, 
@@ -3405,7 +3405,7 @@ extension WorkSpaces {
     @inlinable
     public func describeWorkspaceDirectoriesPaginator(
         _ input: DescribeWorkspaceDirectoriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeWorkspaceDirectoriesRequest, DescribeWorkspaceDirectoriesResult> {
         return .init(
             input: input,
@@ -3429,7 +3429,7 @@ extension WorkSpaces {
         filters: [DescribeWorkspaceDirectoriesFilter]? = nil,
         limit: Int? = nil,
         workspaceDirectoryNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeWorkspaceDirectoriesRequest, DescribeWorkspaceDirectoriesResult> {
         let input = DescribeWorkspaceDirectoriesRequest(
             directoryIds: directoryIds, 
@@ -3448,7 +3448,7 @@ extension WorkSpaces {
     @inlinable
     public func describeWorkspacesPaginator(
         _ input: DescribeWorkspacesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeWorkspacesRequest, DescribeWorkspacesResult> {
         return .init(
             input: input,
@@ -3476,7 +3476,7 @@ extension WorkSpaces {
         userName: String? = nil,
         workspaceIds: [String]? = nil,
         workspaceName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeWorkspacesRequest, DescribeWorkspacesResult> {
         let input = DescribeWorkspacesRequest(
             bundleId: bundleId, 
@@ -3497,7 +3497,7 @@ extension WorkSpaces {
     @inlinable
     public func listAccountLinksPaginator(
         _ input: ListAccountLinksRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAccountLinksRequest, ListAccountLinksResult> {
         return .init(
             input: input,
@@ -3517,7 +3517,7 @@ extension WorkSpaces {
     public func listAccountLinksPaginator(
         linkStatusFilter: [AccountLinkStatusEnum]? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAccountLinksRequest, ListAccountLinksResult> {
         let input = ListAccountLinksRequest(
             linkStatusFilter: linkStatusFilter, 

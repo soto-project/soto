@@ -120,7 +120,7 @@ public struct NovaAct: AWSService {
     /// Creates a new AI task (act) within a session that can interact with tools and perform specific actions.
     @Sendable
     @inlinable
-    public func createAct(_ input: CreateActRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateActResponse {
+    public func createAct(_ input: CreateActRequest, logger: Logger = .current) async throws -> CreateActResponse {
         try await self.client.execute(
             operation: "CreateAct", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions/{sessionId}/acts", 
@@ -148,7 +148,7 @@ public struct NovaAct: AWSService {
         toolSpecs: [ToolSpec]? = nil,
         workflowDefinitionName: String,
         workflowRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateActResponse {
         let input = CreateActRequest(
             clientToken: clientToken, 
@@ -164,7 +164,7 @@ public struct NovaAct: AWSService {
     /// Creates a new session context within a workflow run to manage conversation state and acts.
     @Sendable
     @inlinable
-    public func createSession(_ input: CreateSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSessionResponse {
+    public func createSession(_ input: CreateSessionRequest, logger: Logger = .current) async throws -> CreateSessionResponse {
         try await self.client.execute(
             operation: "CreateSession", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions", 
@@ -186,7 +186,7 @@ public struct NovaAct: AWSService {
         clientToken: String? = CreateSessionRequest.idempotencyToken(),
         workflowDefinitionName: String,
         workflowRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateSessionResponse {
         let input = CreateSessionRequest(
             clientToken: clientToken, 
@@ -199,7 +199,7 @@ public struct NovaAct: AWSService {
     /// Creates a new workflow definition template that can be used to execute multiple workflow runs.
     @Sendable
     @inlinable
-    public func createWorkflowDefinition(_ input: CreateWorkflowDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowDefinitionResponse {
+    public func createWorkflowDefinition(_ input: CreateWorkflowDefinitionRequest, logger: Logger = .current) async throws -> CreateWorkflowDefinitionResponse {
         try await self.client.execute(
             operation: "CreateWorkflowDefinition", 
             path: "/workflow-definitions", 
@@ -223,7 +223,7 @@ public struct NovaAct: AWSService {
         description: String? = nil,
         exportConfig: WorkflowExportConfig? = nil,
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowDefinitionResponse {
         let input = CreateWorkflowDefinitionRequest(
             clientToken: clientToken, 
@@ -237,7 +237,7 @@ public struct NovaAct: AWSService {
     /// Creates a new execution instance of a workflow definition with specified parameters.
     @Sendable
     @inlinable
-    public func createWorkflowRun(_ input: CreateWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkflowRunResponse {
+    public func createWorkflowRun(_ input: CreateWorkflowRunRequest, logger: Logger = .current) async throws -> CreateWorkflowRunResponse {
         try await self.client.execute(
             operation: "CreateWorkflowRun", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs", 
@@ -263,7 +263,7 @@ public struct NovaAct: AWSService {
         logGroupName: String? = nil,
         modelId: String,
         workflowDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateWorkflowRunResponse {
         let input = CreateWorkflowRunRequest(
             clientInfo: clientInfo, 
@@ -278,7 +278,7 @@ public struct NovaAct: AWSService {
     /// Deletes a workflow definition and all associated resources. This operation cannot be undone.
     @Sendable
     @inlinable
-    public func deleteWorkflowDefinition(_ input: DeleteWorkflowDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkflowDefinitionResponse {
+    public func deleteWorkflowDefinition(_ input: DeleteWorkflowDefinitionRequest, logger: Logger = .current) async throws -> DeleteWorkflowDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteWorkflowDefinition", 
             path: "/workflow-definitions/{workflowDefinitionName}", 
@@ -296,7 +296,7 @@ public struct NovaAct: AWSService {
     @inlinable
     public func deleteWorkflowDefinition(
         workflowDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkflowDefinitionResponse {
         let input = DeleteWorkflowDefinitionRequest(
             workflowDefinitionName: workflowDefinitionName
@@ -307,7 +307,7 @@ public struct NovaAct: AWSService {
     /// Terminates and cleans up a workflow run, stopping all associated acts and sessions.
     @Sendable
     @inlinable
-    public func deleteWorkflowRun(_ input: DeleteWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkflowRunResponse {
+    public func deleteWorkflowRun(_ input: DeleteWorkflowRunRequest, logger: Logger = .current) async throws -> DeleteWorkflowRunResponse {
         try await self.client.execute(
             operation: "DeleteWorkflowRun", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}", 
@@ -327,7 +327,7 @@ public struct NovaAct: AWSService {
     public func deleteWorkflowRun(
         workflowDefinitionName: String,
         workflowRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteWorkflowRunResponse {
         let input = DeleteWorkflowRunRequest(
             workflowDefinitionName: workflowDefinitionName, 
@@ -339,7 +339,7 @@ public struct NovaAct: AWSService {
     /// Retrieves the details and configuration of a specific workflow definition.
     @Sendable
     @inlinable
-    public func getWorkflowDefinition(_ input: GetWorkflowDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowDefinitionResponse {
+    public func getWorkflowDefinition(_ input: GetWorkflowDefinitionRequest, logger: Logger = .current) async throws -> GetWorkflowDefinitionResponse {
         try await self.client.execute(
             operation: "GetWorkflowDefinition", 
             path: "/workflow-definitions/{workflowDefinitionName}", 
@@ -357,7 +357,7 @@ public struct NovaAct: AWSService {
     @inlinable
     public func getWorkflowDefinition(
         workflowDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowDefinitionResponse {
         let input = GetWorkflowDefinitionRequest(
             workflowDefinitionName: workflowDefinitionName
@@ -368,7 +368,7 @@ public struct NovaAct: AWSService {
     /// Retrieves the current state, configuration, and execution details of a workflow run.
     @Sendable
     @inlinable
-    public func getWorkflowRun(_ input: GetWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkflowRunResponse {
+    public func getWorkflowRun(_ input: GetWorkflowRunRequest, logger: Logger = .current) async throws -> GetWorkflowRunResponse {
         try await self.client.execute(
             operation: "GetWorkflowRun", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}", 
@@ -388,7 +388,7 @@ public struct NovaAct: AWSService {
     public func getWorkflowRun(
         workflowDefinitionName: String,
         workflowRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetWorkflowRunResponse {
         let input = GetWorkflowRunRequest(
             workflowDefinitionName: workflowDefinitionName, 
@@ -400,7 +400,7 @@ public struct NovaAct: AWSService {
     /// Executes the next step of an act, processing tool call results and returning new tool calls if needed.
     @Sendable
     @inlinable
-    public func invokeActStep(_ input: InvokeActStepRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeActStepResponse {
+    public func invokeActStep(_ input: InvokeActStepRequest, logger: Logger = .current) async throws -> InvokeActStepResponse {
         try await self.client.execute(
             operation: "InvokeActStep", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions/{sessionId}/acts/{actId}/invoke-step/", 
@@ -428,7 +428,7 @@ public struct NovaAct: AWSService {
         sessionId: String,
         workflowDefinitionName: String,
         workflowRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> InvokeActStepResponse {
         let input = InvokeActStepRequest(
             actId: actId, 
@@ -444,7 +444,7 @@ public struct NovaAct: AWSService {
     /// Lists all acts within a specific session with their current status and execution details.
     @Sendable
     @inlinable
-    public func listActs(_ input: ListActsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListActsResponse {
+    public func listActs(_ input: ListActsRequest, logger: Logger = .current) async throws -> ListActsResponse {
         try await self.client.execute(
             operation: "ListActs", 
             path: "/workflow-definitions/{workflowDefinitionName}/acts", 
@@ -472,7 +472,7 @@ public struct NovaAct: AWSService {
         sortOrder: SortOrder? = nil,
         workflowDefinitionName: String,
         workflowRunId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListActsResponse {
         let input = ListActsRequest(
             maxResults: maxResults, 
@@ -488,7 +488,7 @@ public struct NovaAct: AWSService {
     /// Lists all available AI models that can be used for workflow execution, including their status and compatibility information.
     @Sendable
     @inlinable
-    public func listModels(_ input: ListModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListModelsResponse {
+    public func listModels(_ input: ListModelsRequest, logger: Logger = .current) async throws -> ListModelsResponse {
         try await self.client.execute(
             operation: "ListModels", 
             path: "/models", 
@@ -506,7 +506,7 @@ public struct NovaAct: AWSService {
     @inlinable
     public func listModels(
         clientCompatibilityVersion: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListModelsResponse {
         let input = ListModelsRequest(
             clientCompatibilityVersion: clientCompatibilityVersion
@@ -517,7 +517,7 @@ public struct NovaAct: AWSService {
     /// Lists all sessions within a specific workflow run.
     @Sendable
     @inlinable
-    public func listSessions(_ input: ListSessionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSessionsResponse {
+    public func listSessions(_ input: ListSessionsRequest, logger: Logger = .current) async throws -> ListSessionsResponse {
         try await self.client.execute(
             operation: "ListSessions", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}", 
@@ -543,7 +543,7 @@ public struct NovaAct: AWSService {
         sortOrder: SortOrder? = nil,
         workflowDefinitionName: String,
         workflowRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSessionsResponse {
         let input = ListSessionsRequest(
             maxResults: maxResults, 
@@ -558,7 +558,7 @@ public struct NovaAct: AWSService {
     /// Lists all workflow definitions in your account with optional filtering and pagination.
     @Sendable
     @inlinable
-    public func listWorkflowDefinitions(_ input: ListWorkflowDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowDefinitionsResponse {
+    public func listWorkflowDefinitions(_ input: ListWorkflowDefinitionsRequest, logger: Logger = .current) async throws -> ListWorkflowDefinitionsResponse {
         try await self.client.execute(
             operation: "ListWorkflowDefinitions", 
             path: "/workflow-definitions", 
@@ -580,7 +580,7 @@ public struct NovaAct: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowDefinitionsResponse {
         let input = ListWorkflowDefinitionsRequest(
             maxResults: maxResults, 
@@ -593,7 +593,7 @@ public struct NovaAct: AWSService {
     /// Lists all workflow runs for a specific workflow definition with optional filtering and pagination.
     @Sendable
     @inlinable
-    public func listWorkflowRuns(_ input: ListWorkflowRunsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkflowRunsResponse {
+    public func listWorkflowRuns(_ input: ListWorkflowRunsRequest, logger: Logger = .current) async throws -> ListWorkflowRunsResponse {
         try await self.client.execute(
             operation: "ListWorkflowRuns", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs", 
@@ -617,7 +617,7 @@ public struct NovaAct: AWSService {
         nextToken: String? = nil,
         sortOrder: SortOrder? = nil,
         workflowDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListWorkflowRunsResponse {
         let input = ListWorkflowRunsRequest(
             maxResults: maxResults, 
@@ -631,7 +631,7 @@ public struct NovaAct: AWSService {
     /// Updates an existing act's configuration, status, or error information.
     @Sendable
     @inlinable
-    public func updateAct(_ input: UpdateActRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateActResponse {
+    public func updateAct(_ input: UpdateActRequest, logger: Logger = .current) async throws -> UpdateActResponse {
         try await self.client.execute(
             operation: "UpdateAct", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions/{sessionId}/acts/{actId}", 
@@ -659,7 +659,7 @@ public struct NovaAct: AWSService {
         status: ActStatus,
         workflowDefinitionName: String,
         workflowRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateActResponse {
         let input = UpdateActRequest(
             actId: actId, 
@@ -675,7 +675,7 @@ public struct NovaAct: AWSService {
     /// Updates the configuration or state of an active workflow run.
     @Sendable
     @inlinable
-    public func updateWorkflowRun(_ input: UpdateWorkflowRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkflowRunResponse {
+    public func updateWorkflowRun(_ input: UpdateWorkflowRunRequest, logger: Logger = .current) async throws -> UpdateWorkflowRunResponse {
         try await self.client.execute(
             operation: "UpdateWorkflowRun", 
             path: "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}", 
@@ -697,7 +697,7 @@ public struct NovaAct: AWSService {
         status: WorkflowRunStatus,
         workflowDefinitionName: String,
         workflowRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateWorkflowRunResponse {
         let input = UpdateWorkflowRunRequest(
             status: status, 
@@ -729,7 +729,7 @@ extension NovaAct {
     @inlinable
     public func listActsPaginator(
         _ input: ListActsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListActsRequest, ListActsResponse> {
         return .init(
             input: input,
@@ -755,7 +755,7 @@ extension NovaAct {
         sortOrder: SortOrder? = nil,
         workflowDefinitionName: String,
         workflowRunId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListActsRequest, ListActsResponse> {
         let input = ListActsRequest(
             maxResults: maxResults, 
@@ -775,7 +775,7 @@ extension NovaAct {
     @inlinable
     public func listSessionsPaginator(
         _ input: ListSessionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         return .init(
             input: input,
@@ -799,7 +799,7 @@ extension NovaAct {
         sortOrder: SortOrder? = nil,
         workflowDefinitionName: String,
         workflowRunId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSessionsRequest, ListSessionsResponse> {
         let input = ListSessionsRequest(
             maxResults: maxResults, 
@@ -818,7 +818,7 @@ extension NovaAct {
     @inlinable
     public func listWorkflowDefinitionsPaginator(
         _ input: ListWorkflowDefinitionsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowDefinitionsRequest, ListWorkflowDefinitionsResponse> {
         return .init(
             input: input,
@@ -838,7 +838,7 @@ extension NovaAct {
     public func listWorkflowDefinitionsPaginator(
         maxResults: Int? = nil,
         sortOrder: SortOrder? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowDefinitionsRequest, ListWorkflowDefinitionsResponse> {
         let input = ListWorkflowDefinitionsRequest(
             maxResults: maxResults, 
@@ -855,7 +855,7 @@ extension NovaAct {
     @inlinable
     public func listWorkflowRunsPaginator(
         _ input: ListWorkflowRunsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListWorkflowRunsRequest, ListWorkflowRunsResponse> {
         return .init(
             input: input,
@@ -877,7 +877,7 @@ extension NovaAct {
         maxResults: Int? = nil,
         sortOrder: SortOrder? = nil,
         workflowDefinitionName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListWorkflowRunsRequest, ListWorkflowRunsResponse> {
         let input = ListWorkflowRunsRequest(
             maxResults: maxResults, 

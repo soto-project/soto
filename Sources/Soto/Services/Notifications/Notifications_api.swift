@@ -120,7 +120,7 @@ public struct Notifications: AWSService {
     /// Associates a delivery Channel with a particular NotificationConfiguration. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).
     @Sendable
     @inlinable
-    public func associateChannel(_ input: AssociateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateChannelResponse {
+    public func associateChannel(_ input: AssociateChannelRequest, logger: Logger = .current) async throws -> AssociateChannelResponse {
         try await self.client.execute(
             operation: "AssociateChannel", 
             path: "/channels/associate/{arn}", 
@@ -140,7 +140,7 @@ public struct Notifications: AWSService {
     public func associateChannel(
         arn: String,
         notificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateChannelResponse {
         let input = AssociateChannelRequest(
             arn: arn, 
@@ -152,7 +152,7 @@ public struct Notifications: AWSService {
     /// Associates an Account Contact with a particular ManagedNotificationConfiguration.
     @Sendable
     @inlinable
-    public func associateManagedNotificationAccountContact(_ input: AssociateManagedNotificationAccountContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateManagedNotificationAccountContactResponse {
+    public func associateManagedNotificationAccountContact(_ input: AssociateManagedNotificationAccountContactRequest, logger: Logger = .current) async throws -> AssociateManagedNotificationAccountContactResponse {
         try await self.client.execute(
             operation: "AssociateManagedNotificationAccountContact", 
             path: "/contacts/associate-managed-notification/{contactIdentifier}", 
@@ -174,7 +174,7 @@ public struct Notifications: AWSService {
         contactIdentifier: AccountContactType,
         isSensitiveEventsSubscribed: Bool? = nil,
         managedNotificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateManagedNotificationAccountContactResponse {
         let input = AssociateManagedNotificationAccountContactRequest(
             contactIdentifier: contactIdentifier, 
@@ -187,7 +187,7 @@ public struct Notifications: AWSService {
     /// Associates an additional Channel with a particular ManagedNotificationConfiguration. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).
     @Sendable
     @inlinable
-    public func associateManagedNotificationAdditionalChannel(_ input: AssociateManagedNotificationAdditionalChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateManagedNotificationAdditionalChannelResponse {
+    public func associateManagedNotificationAdditionalChannel(_ input: AssociateManagedNotificationAdditionalChannelRequest, logger: Logger = .current) async throws -> AssociateManagedNotificationAdditionalChannelResponse {
         try await self.client.execute(
             operation: "AssociateManagedNotificationAdditionalChannel", 
             path: "/channels/associate-managed-notification/{channelArn}", 
@@ -209,7 +209,7 @@ public struct Notifications: AWSService {
         channelArn: String,
         isSensitiveEventsSubscribed: Bool? = nil,
         managedNotificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateManagedNotificationAdditionalChannelResponse {
         let input = AssociateManagedNotificationAdditionalChannelRequest(
             channelArn: channelArn, 
@@ -222,7 +222,7 @@ public struct Notifications: AWSService {
     /// Associates an organizational unit with a notification configuration.
     @Sendable
     @inlinable
-    public func associateOrganizationalUnit(_ input: AssociateOrganizationalUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateOrganizationalUnitResponse {
+    public func associateOrganizationalUnit(_ input: AssociateOrganizationalUnitRequest, logger: Logger = .current) async throws -> AssociateOrganizationalUnitResponse {
         try await self.client.execute(
             operation: "AssociateOrganizationalUnit", 
             path: "/organizational-units/associate/{organizationalUnitId}", 
@@ -242,7 +242,7 @@ public struct Notifications: AWSService {
     public func associateOrganizationalUnit(
         notificationConfigurationArn: String,
         organizationalUnitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateOrganizationalUnitResponse {
         let input = AssociateOrganizationalUnitRequest(
             notificationConfigurationArn: notificationConfigurationArn, 
@@ -254,7 +254,7 @@ public struct Notifications: AWSService {
     /// Creates an  EventRule  that is associated with a specified NotificationConfiguration.
     @Sendable
     @inlinable
-    public func createEventRule(_ input: CreateEventRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventRuleResponse {
+    public func createEventRule(_ input: CreateEventRuleRequest, logger: Logger = .current) async throws -> CreateEventRuleResponse {
         try await self.client.execute(
             operation: "CreateEventRule", 
             path: "/event-rules", 
@@ -280,7 +280,7 @@ public struct Notifications: AWSService {
         notificationConfigurationArn: String,
         regions: [String],
         source: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventRuleResponse {
         let input = CreateEventRuleRequest(
             eventPattern: eventPattern, 
@@ -295,7 +295,7 @@ public struct Notifications: AWSService {
     /// Creates a new NotificationConfiguration.
     @Sendable
     @inlinable
-    public func createNotificationConfiguration(_ input: CreateNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNotificationConfigurationResponse {
+    public func createNotificationConfiguration(_ input: CreateNotificationConfigurationRequest, logger: Logger = .current) async throws -> CreateNotificationConfigurationResponse {
         try await self.client.execute(
             operation: "CreateNotificationConfiguration", 
             path: "/notification-configurations", 
@@ -319,7 +319,7 @@ public struct Notifications: AWSService {
         description: String,
         name: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateNotificationConfigurationResponse {
         let input = CreateNotificationConfigurationRequest(
             aggregationDuration: aggregationDuration, 
@@ -333,7 +333,7 @@ public struct Notifications: AWSService {
     /// Deletes an EventRule.
     @Sendable
     @inlinable
-    public func deleteEventRule(_ input: DeleteEventRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventRuleResponse {
+    public func deleteEventRule(_ input: DeleteEventRuleRequest, logger: Logger = .current) async throws -> DeleteEventRuleResponse {
         try await self.client.execute(
             operation: "DeleteEventRule", 
             path: "/event-rules/{arn}", 
@@ -351,7 +351,7 @@ public struct Notifications: AWSService {
     @inlinable
     public func deleteEventRule(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventRuleResponse {
         let input = DeleteEventRuleRequest(
             arn: arn
@@ -362,7 +362,7 @@ public struct Notifications: AWSService {
     /// Deletes a NotificationConfiguration.
     @Sendable
     @inlinable
-    public func deleteNotificationConfiguration(_ input: DeleteNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNotificationConfigurationResponse {
+    public func deleteNotificationConfiguration(_ input: DeleteNotificationConfigurationRequest, logger: Logger = .current) async throws -> DeleteNotificationConfigurationResponse {
         try await self.client.execute(
             operation: "DeleteNotificationConfiguration", 
             path: "/notification-configurations/{arn}", 
@@ -380,7 +380,7 @@ public struct Notifications: AWSService {
     @inlinable
     public func deleteNotificationConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteNotificationConfigurationResponse {
         let input = DeleteNotificationConfigurationRequest(
             arn: arn
@@ -391,7 +391,7 @@ public struct Notifications: AWSService {
     /// Deregisters a NotificationHub in the specified Region.  You can't deregister the last NotificationHub in the account. NotificationEvents stored in the deregistered NotificationHub are no longer visible. Recreating a new NotificationHub in the same Region restores access to those NotificationEvents.
     @Sendable
     @inlinable
-    public func deregisterNotificationHub(_ input: DeregisterNotificationHubRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterNotificationHubResponse {
+    public func deregisterNotificationHub(_ input: DeregisterNotificationHubRequest, logger: Logger = .current) async throws -> DeregisterNotificationHubResponse {
         try await self.client.execute(
             operation: "DeregisterNotificationHub", 
             path: "/notification-hubs/{notificationHubRegion}", 
@@ -409,7 +409,7 @@ public struct Notifications: AWSService {
     @inlinable
     public func deregisterNotificationHub(
         notificationHubRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterNotificationHubResponse {
         let input = DeregisterNotificationHubRequest(
             notificationHubRegion: notificationHubRegion
@@ -420,7 +420,7 @@ public struct Notifications: AWSService {
     /// Disables service trust between User Notifications and Amazon Web Services Organizations.
     @Sendable
     @inlinable
-    public func disableNotificationsAccessForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws -> DisableNotificationsAccessForOrganizationResponse {
+    public func disableNotificationsAccessForOrganization(logger: Logger = .current) async throws -> DisableNotificationsAccessForOrganizationResponse {
         try await self.client.execute(
             operation: "DisableNotificationsAccessForOrganization", 
             path: "/organization/access", 
@@ -433,7 +433,7 @@ public struct Notifications: AWSService {
     /// Disassociates a Channel from a specified NotificationConfiguration. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).
     @Sendable
     @inlinable
-    public func disassociateChannel(_ input: DisassociateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateChannelResponse {
+    public func disassociateChannel(_ input: DisassociateChannelRequest, logger: Logger = .current) async throws -> DisassociateChannelResponse {
         try await self.client.execute(
             operation: "DisassociateChannel", 
             path: "/channels/disassociate/{arn}", 
@@ -453,7 +453,7 @@ public struct Notifications: AWSService {
     public func disassociateChannel(
         arn: String,
         notificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateChannelResponse {
         let input = DisassociateChannelRequest(
             arn: arn, 
@@ -465,7 +465,7 @@ public struct Notifications: AWSService {
     /// Disassociates an Account Contact with a particular ManagedNotificationConfiguration.
     @Sendable
     @inlinable
-    public func disassociateManagedNotificationAccountContact(_ input: DisassociateManagedNotificationAccountContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateManagedNotificationAccountContactResponse {
+    public func disassociateManagedNotificationAccountContact(_ input: DisassociateManagedNotificationAccountContactRequest, logger: Logger = .current) async throws -> DisassociateManagedNotificationAccountContactResponse {
         try await self.client.execute(
             operation: "DisassociateManagedNotificationAccountContact", 
             path: "/contacts/disassociate-managed-notification/{contactIdentifier}", 
@@ -485,7 +485,7 @@ public struct Notifications: AWSService {
     public func disassociateManagedNotificationAccountContact(
         contactIdentifier: AccountContactType,
         managedNotificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateManagedNotificationAccountContactResponse {
         let input = DisassociateManagedNotificationAccountContactRequest(
             contactIdentifier: contactIdentifier, 
@@ -497,7 +497,7 @@ public struct Notifications: AWSService {
     /// Disassociates an additional Channel from a particular ManagedNotificationConfiguration. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).
     @Sendable
     @inlinable
-    public func disassociateManagedNotificationAdditionalChannel(_ input: DisassociateManagedNotificationAdditionalChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateManagedNotificationAdditionalChannelResponse {
+    public func disassociateManagedNotificationAdditionalChannel(_ input: DisassociateManagedNotificationAdditionalChannelRequest, logger: Logger = .current) async throws -> DisassociateManagedNotificationAdditionalChannelResponse {
         try await self.client.execute(
             operation: "DisassociateManagedNotificationAdditionalChannel", 
             path: "/channels/disassociate-managed-notification/{channelArn}", 
@@ -517,7 +517,7 @@ public struct Notifications: AWSService {
     public func disassociateManagedNotificationAdditionalChannel(
         channelArn: String,
         managedNotificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateManagedNotificationAdditionalChannelResponse {
         let input = DisassociateManagedNotificationAdditionalChannelRequest(
             channelArn: channelArn, 
@@ -529,7 +529,7 @@ public struct Notifications: AWSService {
     /// Removes the association between an organizational unit and a notification configuration.
     @Sendable
     @inlinable
-    public func disassociateOrganizationalUnit(_ input: DisassociateOrganizationalUnitRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateOrganizationalUnitResponse {
+    public func disassociateOrganizationalUnit(_ input: DisassociateOrganizationalUnitRequest, logger: Logger = .current) async throws -> DisassociateOrganizationalUnitResponse {
         try await self.client.execute(
             operation: "DisassociateOrganizationalUnit", 
             path: "/organizational-units/disassociate/{organizationalUnitId}", 
@@ -549,7 +549,7 @@ public struct Notifications: AWSService {
     public func disassociateOrganizationalUnit(
         notificationConfigurationArn: String,
         organizationalUnitId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateOrganizationalUnitResponse {
         let input = DisassociateOrganizationalUnitRequest(
             notificationConfigurationArn: notificationConfigurationArn, 
@@ -561,7 +561,7 @@ public struct Notifications: AWSService {
     /// Enables service trust between User Notifications and Amazon Web Services Organizations.
     @Sendable
     @inlinable
-    public func enableNotificationsAccessForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws -> EnableNotificationsAccessForOrganizationResponse {
+    public func enableNotificationsAccessForOrganization(logger: Logger = .current) async throws -> EnableNotificationsAccessForOrganizationResponse {
         try await self.client.execute(
             operation: "EnableNotificationsAccessForOrganization", 
             path: "/organization/access", 
@@ -574,7 +574,7 @@ public struct Notifications: AWSService {
     /// Returns a specified EventRule.
     @Sendable
     @inlinable
-    public func getEventRule(_ input: GetEventRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventRuleResponse {
+    public func getEventRule(_ input: GetEventRuleRequest, logger: Logger = .current) async throws -> GetEventRuleResponse {
         try await self.client.execute(
             operation: "GetEventRule", 
             path: "/event-rules/{arn}", 
@@ -592,7 +592,7 @@ public struct Notifications: AWSService {
     @inlinable
     public func getEventRule(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventRuleResponse {
         let input = GetEventRuleRequest(
             arn: arn
@@ -603,7 +603,7 @@ public struct Notifications: AWSService {
     /// Returns the child event of a specific given ManagedNotificationEvent.
     @Sendable
     @inlinable
-    public func getManagedNotificationChildEvent(_ input: GetManagedNotificationChildEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedNotificationChildEventResponse {
+    public func getManagedNotificationChildEvent(_ input: GetManagedNotificationChildEventRequest, logger: Logger = .current) async throws -> GetManagedNotificationChildEventResponse {
         try await self.client.execute(
             operation: "GetManagedNotificationChildEvent", 
             path: "/managed-notification-child-events/{arn}", 
@@ -623,7 +623,7 @@ public struct Notifications: AWSService {
     public func getManagedNotificationChildEvent(
         arn: String,
         locale: LocaleCode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedNotificationChildEventResponse {
         let input = GetManagedNotificationChildEventRequest(
             arn: arn, 
@@ -635,7 +635,7 @@ public struct Notifications: AWSService {
     /// Returns a specified ManagedNotificationConfiguration.
     @Sendable
     @inlinable
-    public func getManagedNotificationConfiguration(_ input: GetManagedNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedNotificationConfigurationResponse {
+    public func getManagedNotificationConfiguration(_ input: GetManagedNotificationConfigurationRequest, logger: Logger = .current) async throws -> GetManagedNotificationConfigurationResponse {
         try await self.client.execute(
             operation: "GetManagedNotificationConfiguration", 
             path: "/managed-notification-configurations/{arn}", 
@@ -653,7 +653,7 @@ public struct Notifications: AWSService {
     @inlinable
     public func getManagedNotificationConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedNotificationConfigurationResponse {
         let input = GetManagedNotificationConfigurationRequest(
             arn: arn
@@ -664,7 +664,7 @@ public struct Notifications: AWSService {
     /// Returns a specified ManagedNotificationEvent.
     @Sendable
     @inlinable
-    public func getManagedNotificationEvent(_ input: GetManagedNotificationEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetManagedNotificationEventResponse {
+    public func getManagedNotificationEvent(_ input: GetManagedNotificationEventRequest, logger: Logger = .current) async throws -> GetManagedNotificationEventResponse {
         try await self.client.execute(
             operation: "GetManagedNotificationEvent", 
             path: "/managed-notification-events/{arn}", 
@@ -684,7 +684,7 @@ public struct Notifications: AWSService {
     public func getManagedNotificationEvent(
         arn: String,
         locale: LocaleCode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetManagedNotificationEventResponse {
         let input = GetManagedNotificationEventRequest(
             arn: arn, 
@@ -696,7 +696,7 @@ public struct Notifications: AWSService {
     /// Returns a specified NotificationConfiguration.
     @Sendable
     @inlinable
-    public func getNotificationConfiguration(_ input: GetNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNotificationConfigurationResponse {
+    public func getNotificationConfiguration(_ input: GetNotificationConfigurationRequest, logger: Logger = .current) async throws -> GetNotificationConfigurationResponse {
         try await self.client.execute(
             operation: "GetNotificationConfiguration", 
             path: "/notification-configurations/{arn}", 
@@ -714,7 +714,7 @@ public struct Notifications: AWSService {
     @inlinable
     public func getNotificationConfiguration(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNotificationConfigurationResponse {
         let input = GetNotificationConfigurationRequest(
             arn: arn
@@ -725,7 +725,7 @@ public struct Notifications: AWSService {
     /// Returns a specified NotificationEvent.  User Notifications stores notifications in the individual Regions you register as notification hubs and the Region of the source event rule. GetNotificationEvent only returns notifications stored in the same Region in which the action is called. User Notifications doesn't backfill notifications to new Regions selected as notification hubs. For this reason, we recommend that you make calls in your oldest registered notification hub. For more information, see Notification hubs in the Amazon Web Services User Notifications User Guide.
     @Sendable
     @inlinable
-    public func getNotificationEvent(_ input: GetNotificationEventRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNotificationEventResponse {
+    public func getNotificationEvent(_ input: GetNotificationEventRequest, logger: Logger = .current) async throws -> GetNotificationEventResponse {
         try await self.client.execute(
             operation: "GetNotificationEvent", 
             path: "/notification-events/{arn}", 
@@ -745,7 +745,7 @@ public struct Notifications: AWSService {
     public func getNotificationEvent(
         arn: String,
         locale: LocaleCode? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetNotificationEventResponse {
         let input = GetNotificationEventRequest(
             arn: arn, 
@@ -757,7 +757,7 @@ public struct Notifications: AWSService {
     /// Returns the AccessStatus of Service Trust Enablement for User Notifications and Amazon Web Services Organizations.
     @Sendable
     @inlinable
-    public func getNotificationsAccessForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws -> GetNotificationsAccessForOrganizationResponse {
+    public func getNotificationsAccessForOrganization(logger: Logger = .current) async throws -> GetNotificationsAccessForOrganizationResponse {
         try await self.client.execute(
             operation: "GetNotificationsAccessForOrganization", 
             path: "/organization/access", 
@@ -770,7 +770,7 @@ public struct Notifications: AWSService {
     /// Returns a list of Channels for a NotificationConfiguration.
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsResponse {
+    public func listChannels(_ input: ListChannelsRequest, logger: Logger = .current) async throws -> ListChannelsResponse {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/channels", 
@@ -792,7 +792,7 @@ public struct Notifications: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         notificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsResponse {
         let input = ListChannelsRequest(
             maxResults: maxResults, 
@@ -805,7 +805,7 @@ public struct Notifications: AWSService {
     /// Returns a list of EventRules according to specified filters, in reverse chronological order (newest first).
     @Sendable
     @inlinable
-    public func listEventRules(_ input: ListEventRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventRulesResponse {
+    public func listEventRules(_ input: ListEventRulesRequest, logger: Logger = .current) async throws -> ListEventRulesResponse {
         try await self.client.execute(
             operation: "ListEventRules", 
             path: "/event-rules", 
@@ -827,7 +827,7 @@ public struct Notifications: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         notificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventRulesResponse {
         let input = ListEventRulesRequest(
             maxResults: maxResults, 
@@ -840,7 +840,7 @@ public struct Notifications: AWSService {
     /// Returns a list of Account contacts and Channels associated with a ManagedNotificationConfiguration, in paginated format.
     @Sendable
     @inlinable
-    public func listManagedNotificationChannelAssociations(_ input: ListManagedNotificationChannelAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedNotificationChannelAssociationsResponse {
+    public func listManagedNotificationChannelAssociations(_ input: ListManagedNotificationChannelAssociationsRequest, logger: Logger = .current) async throws -> ListManagedNotificationChannelAssociationsResponse {
         try await self.client.execute(
             operation: "ListManagedNotificationChannelAssociations", 
             path: "/channels/list-managed-notification-channel-associations", 
@@ -862,7 +862,7 @@ public struct Notifications: AWSService {
         managedNotificationConfigurationArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedNotificationChannelAssociationsResponse {
         let input = ListManagedNotificationChannelAssociationsRequest(
             managedNotificationConfigurationArn: managedNotificationConfigurationArn, 
@@ -875,7 +875,7 @@ public struct Notifications: AWSService {
     /// Returns a list of ManagedNotificationChildEvents for a specified aggregate ManagedNotificationEvent, ordered by creation time in reverse chronological order (newest first).
     @Sendable
     @inlinable
-    public func listManagedNotificationChildEvents(_ input: ListManagedNotificationChildEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedNotificationChildEventsResponse {
+    public func listManagedNotificationChildEvents(_ input: ListManagedNotificationChildEventsRequest, logger: Logger = .current) async throws -> ListManagedNotificationChildEventsResponse {
         try await self.client.execute(
             operation: "ListManagedNotificationChildEvents", 
             path: "/list-managed-notification-child-events/{aggregateManagedNotificationEventArn}", 
@@ -907,7 +907,7 @@ public struct Notifications: AWSService {
         organizationalUnitId: String? = nil,
         relatedAccount: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedNotificationChildEventsResponse {
         let input = ListManagedNotificationChildEventsRequest(
             aggregateManagedNotificationEventArn: aggregateManagedNotificationEventArn, 
@@ -925,7 +925,7 @@ public struct Notifications: AWSService {
     /// Returns a list of Managed Notification Configurations according to specified filters, ordered by creation time in reverse chronological order (newest first).
     @Sendable
     @inlinable
-    public func listManagedNotificationConfigurations(_ input: ListManagedNotificationConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedNotificationConfigurationsResponse {
+    public func listManagedNotificationConfigurations(_ input: ListManagedNotificationConfigurationsRequest, logger: Logger = .current) async throws -> ListManagedNotificationConfigurationsResponse {
         try await self.client.execute(
             operation: "ListManagedNotificationConfigurations", 
             path: "/managed-notification-configurations", 
@@ -947,7 +947,7 @@ public struct Notifications: AWSService {
         channelIdentifier: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedNotificationConfigurationsResponse {
         let input = ListManagedNotificationConfigurationsRequest(
             channelIdentifier: channelIdentifier, 
@@ -960,7 +960,7 @@ public struct Notifications: AWSService {
     /// Returns a list of Managed Notification Events according to specified filters, ordered by creation time in reverse chronological order (newest first).
     @Sendable
     @inlinable
-    public func listManagedNotificationEvents(_ input: ListManagedNotificationEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListManagedNotificationEventsResponse {
+    public func listManagedNotificationEvents(_ input: ListManagedNotificationEventsRequest, logger: Logger = .current) async throws -> ListManagedNotificationEventsResponse {
         try await self.client.execute(
             operation: "ListManagedNotificationEvents", 
             path: "/managed-notification-events", 
@@ -994,7 +994,7 @@ public struct Notifications: AWSService {
         relatedAccount: String? = nil,
         source: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListManagedNotificationEventsResponse {
         let input = ListManagedNotificationEventsRequest(
             endTime: endTime, 
@@ -1013,7 +1013,7 @@ public struct Notifications: AWSService {
     /// Returns a list of member accounts associated with a notification configuration.
     @Sendable
     @inlinable
-    public func listMemberAccounts(_ input: ListMemberAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMemberAccountsResponse {
+    public func listMemberAccounts(_ input: ListMemberAccountsRequest, logger: Logger = .current) async throws -> ListMemberAccountsResponse {
         try await self.client.execute(
             operation: "ListMemberAccounts", 
             path: "/list-member-accounts", 
@@ -1041,7 +1041,7 @@ public struct Notifications: AWSService {
         notificationConfigurationArn: String,
         organizationalUnitId: String? = nil,
         status: MemberAccountNotificationConfigurationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMemberAccountsResponse {
         let input = ListMemberAccountsRequest(
             maxResults: maxResults, 
@@ -1057,7 +1057,7 @@ public struct Notifications: AWSService {
     /// Returns a list of abbreviated NotificationConfigurations according to specified filters, in reverse chronological order (newest first).
     @Sendable
     @inlinable
-    public func listNotificationConfigurations(_ input: ListNotificationConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationConfigurationsResponse {
+    public func listNotificationConfigurations(_ input: ListNotificationConfigurationsRequest, logger: Logger = .current) async throws -> ListNotificationConfigurationsResponse {
         try await self.client.execute(
             operation: "ListNotificationConfigurations", 
             path: "/notification-configurations", 
@@ -1085,7 +1085,7 @@ public struct Notifications: AWSService {
         nextToken: String? = nil,
         status: NotificationConfigurationStatus? = nil,
         subtype: NotificationConfigurationSubtype? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationConfigurationsResponse {
         let input = ListNotificationConfigurationsRequest(
             channelArn: channelArn, 
@@ -1101,7 +1101,7 @@ public struct Notifications: AWSService {
     /// Returns a list of NotificationEvents according to specified filters, in reverse chronological order (newest first).  User Notifications stores notifications in the individual Regions you register as notification hubs and the Region of the source event rule. ListNotificationEvents only returns notifications stored in the same Region in which the action is called. User Notifications doesn't backfill notifications to new Regions selected as notification hubs. For this reason, we recommend that you make calls in your oldest registered notification hub. For more information, see Notification hubs in the Amazon Web Services User Notifications User Guide.
     @Sendable
     @inlinable
-    public func listNotificationEvents(_ input: ListNotificationEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationEventsResponse {
+    public func listNotificationEvents(_ input: ListNotificationEventsRequest, logger: Logger = .current) async throws -> ListNotificationEventsResponse {
         try await self.client.execute(
             operation: "ListNotificationEvents", 
             path: "/notification-events", 
@@ -1135,7 +1135,7 @@ public struct Notifications: AWSService {
         organizationalUnitId: String? = nil,
         source: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationEventsResponse {
         let input = ListNotificationEventsRequest(
             aggregateNotificationEventArn: aggregateNotificationEventArn, 
@@ -1154,7 +1154,7 @@ public struct Notifications: AWSService {
     /// Returns a list of NotificationHubs.
     @Sendable
     @inlinable
-    public func listNotificationHubs(_ input: ListNotificationHubsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNotificationHubsResponse {
+    public func listNotificationHubs(_ input: ListNotificationHubsRequest, logger: Logger = .current) async throws -> ListNotificationHubsResponse {
         try await self.client.execute(
             operation: "ListNotificationHubs", 
             path: "/notification-hubs", 
@@ -1174,7 +1174,7 @@ public struct Notifications: AWSService {
     public func listNotificationHubs(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListNotificationHubsResponse {
         let input = ListNotificationHubsRequest(
             maxResults: maxResults, 
@@ -1186,7 +1186,7 @@ public struct Notifications: AWSService {
     /// Returns a list of organizational units associated with a notification configuration.
     @Sendable
     @inlinable
-    public func listOrganizationalUnits(_ input: ListOrganizationalUnitsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOrganizationalUnitsResponse {
+    public func listOrganizationalUnits(_ input: ListOrganizationalUnitsRequest, logger: Logger = .current) async throws -> ListOrganizationalUnitsResponse {
         try await self.client.execute(
             operation: "ListOrganizationalUnits", 
             path: "/organizational-units", 
@@ -1208,7 +1208,7 @@ public struct Notifications: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         notificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListOrganizationalUnitsResponse {
         let input = ListOrganizationalUnitsRequest(
             maxResults: maxResults, 
@@ -1221,7 +1221,7 @@ public struct Notifications: AWSService {
     /// Returns a list of tags for a specified Amazon Resource Name (ARN). For more information, see Tagging your Amazon Web Services resources in the Tagging Amazon Web Services Resources User Guide.  This is only supported for NotificationConfigurations.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/tags/{arn}", 
@@ -1239,7 +1239,7 @@ public struct Notifications: AWSService {
     @inlinable
     public func listTagsForResource(
         arn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             arn: arn
@@ -1250,7 +1250,7 @@ public struct Notifications: AWSService {
     /// Registers a NotificationHub in the specified Region. There is a maximum of one NotificationHub per Region. You can have a maximum of 3 NotificationHub resources at a time.
     @Sendable
     @inlinable
-    public func registerNotificationHub(_ input: RegisterNotificationHubRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterNotificationHubResponse {
+    public func registerNotificationHub(_ input: RegisterNotificationHubRequest, logger: Logger = .current) async throws -> RegisterNotificationHubResponse {
         try await self.client.execute(
             operation: "RegisterNotificationHub", 
             path: "/notification-hubs", 
@@ -1268,7 +1268,7 @@ public struct Notifications: AWSService {
     @inlinable
     public func registerNotificationHub(
         notificationHubRegion: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterNotificationHubResponse {
         let input = RegisterNotificationHubRequest(
             notificationHubRegion: notificationHubRegion
@@ -1279,7 +1279,7 @@ public struct Notifications: AWSService {
     /// Tags the resource with a tag key and value. For more information, see Tagging your Amazon Web Services resources in the Tagging Amazon Web Services Resources User Guide.  This is only supported for NotificationConfigurations.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/tags/{arn}", 
@@ -1299,7 +1299,7 @@ public struct Notifications: AWSService {
     public func tagResource(
         arn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             arn: arn, 
@@ -1311,7 +1311,7 @@ public struct Notifications: AWSService {
     /// Untags a resource with a specified Amazon Resource Name (ARN). For more information, see Tagging your Amazon Web Services resources in the Tagging Amazon Web Services Resources User Guide.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/tags/{arn}", 
@@ -1331,7 +1331,7 @@ public struct Notifications: AWSService {
     public func untagResource(
         arn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             arn: arn, 
@@ -1343,7 +1343,7 @@ public struct Notifications: AWSService {
     /// Updates an existing EventRule.
     @Sendable
     @inlinable
-    public func updateEventRule(_ input: UpdateEventRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventRuleResponse {
+    public func updateEventRule(_ input: UpdateEventRuleRequest, logger: Logger = .current) async throws -> UpdateEventRuleResponse {
         try await self.client.execute(
             operation: "UpdateEventRule", 
             path: "/event-rules/{arn}", 
@@ -1365,7 +1365,7 @@ public struct Notifications: AWSService {
         arn: String,
         eventPattern: String? = nil,
         regions: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventRuleResponse {
         let input = UpdateEventRuleRequest(
             arn: arn, 
@@ -1378,7 +1378,7 @@ public struct Notifications: AWSService {
     /// Updates the isSensitiveEventsSubscribed property of a particular ManagedNotification channel association.
     @Sendable
     @inlinable
-    public func updateManagedNotificationChannelAssociation(_ input: UpdateManagedNotificationChannelAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateManagedNotificationChannelAssociationResponse {
+    public func updateManagedNotificationChannelAssociation(_ input: UpdateManagedNotificationChannelAssociationRequest, logger: Logger = .current) async throws -> UpdateManagedNotificationChannelAssociationResponse {
         try await self.client.execute(
             operation: "UpdateManagedNotificationChannelAssociation", 
             path: "/channels/update-managed-notification-channel-association", 
@@ -1400,7 +1400,7 @@ public struct Notifications: AWSService {
         channelIdentifier: String,
         isSensitiveEventsSubscribed: Bool? = nil,
         managedNotificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateManagedNotificationChannelAssociationResponse {
         let input = UpdateManagedNotificationChannelAssociationRequest(
             channelIdentifier: channelIdentifier, 
@@ -1413,7 +1413,7 @@ public struct Notifications: AWSService {
     /// Updates a NotificationConfiguration.
     @Sendable
     @inlinable
-    public func updateNotificationConfiguration(_ input: UpdateNotificationConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNotificationConfigurationResponse {
+    public func updateNotificationConfiguration(_ input: UpdateNotificationConfigurationRequest, logger: Logger = .current) async throws -> UpdateNotificationConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateNotificationConfiguration", 
             path: "/notification-configurations/{arn}", 
@@ -1437,7 +1437,7 @@ public struct Notifications: AWSService {
         arn: String,
         description: String? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateNotificationConfigurationResponse {
         let input = UpdateNotificationConfigurationRequest(
             aggregationDuration: aggregationDuration, 
@@ -1470,7 +1470,7 @@ extension Notifications {
     @inlinable
     public func listChannelsPaginator(
         _ input: ListChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         return .init(
             input: input,
@@ -1490,7 +1490,7 @@ extension Notifications {
     public func listChannelsPaginator(
         maxResults: Int? = nil,
         notificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         let input = ListChannelsRequest(
             maxResults: maxResults, 
@@ -1507,7 +1507,7 @@ extension Notifications {
     @inlinable
     public func listEventRulesPaginator(
         _ input: ListEventRulesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventRulesRequest, ListEventRulesResponse> {
         return .init(
             input: input,
@@ -1527,7 +1527,7 @@ extension Notifications {
     public func listEventRulesPaginator(
         maxResults: Int? = nil,
         notificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventRulesRequest, ListEventRulesResponse> {
         let input = ListEventRulesRequest(
             maxResults: maxResults, 
@@ -1544,7 +1544,7 @@ extension Notifications {
     @inlinable
     public func listManagedNotificationChannelAssociationsPaginator(
         _ input: ListManagedNotificationChannelAssociationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedNotificationChannelAssociationsRequest, ListManagedNotificationChannelAssociationsResponse> {
         return .init(
             input: input,
@@ -1564,7 +1564,7 @@ extension Notifications {
     public func listManagedNotificationChannelAssociationsPaginator(
         managedNotificationConfigurationArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedNotificationChannelAssociationsRequest, ListManagedNotificationChannelAssociationsResponse> {
         let input = ListManagedNotificationChannelAssociationsRequest(
             managedNotificationConfigurationArn: managedNotificationConfigurationArn, 
@@ -1581,7 +1581,7 @@ extension Notifications {
     @inlinable
     public func listManagedNotificationChildEventsPaginator(
         _ input: ListManagedNotificationChildEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedNotificationChildEventsRequest, ListManagedNotificationChildEventsResponse> {
         return .init(
             input: input,
@@ -1611,7 +1611,7 @@ extension Notifications {
         organizationalUnitId: String? = nil,
         relatedAccount: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedNotificationChildEventsRequest, ListManagedNotificationChildEventsResponse> {
         let input = ListManagedNotificationChildEventsRequest(
             aggregateManagedNotificationEventArn: aggregateManagedNotificationEventArn, 
@@ -1633,7 +1633,7 @@ extension Notifications {
     @inlinable
     public func listManagedNotificationConfigurationsPaginator(
         _ input: ListManagedNotificationConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedNotificationConfigurationsRequest, ListManagedNotificationConfigurationsResponse> {
         return .init(
             input: input,
@@ -1653,7 +1653,7 @@ extension Notifications {
     public func listManagedNotificationConfigurationsPaginator(
         channelIdentifier: String? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedNotificationConfigurationsRequest, ListManagedNotificationConfigurationsResponse> {
         let input = ListManagedNotificationConfigurationsRequest(
             channelIdentifier: channelIdentifier, 
@@ -1670,7 +1670,7 @@ extension Notifications {
     @inlinable
     public func listManagedNotificationEventsPaginator(
         _ input: ListManagedNotificationEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListManagedNotificationEventsRequest, ListManagedNotificationEventsResponse> {
         return .init(
             input: input,
@@ -1702,7 +1702,7 @@ extension Notifications {
         relatedAccount: String? = nil,
         source: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListManagedNotificationEventsRequest, ListManagedNotificationEventsResponse> {
         let input = ListManagedNotificationEventsRequest(
             endTime: endTime, 
@@ -1725,7 +1725,7 @@ extension Notifications {
     @inlinable
     public func listMemberAccountsPaginator(
         _ input: ListMemberAccountsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMemberAccountsRequest, ListMemberAccountsResponse> {
         return .init(
             input: input,
@@ -1751,7 +1751,7 @@ extension Notifications {
         notificationConfigurationArn: String,
         organizationalUnitId: String? = nil,
         status: MemberAccountNotificationConfigurationStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMemberAccountsRequest, ListMemberAccountsResponse> {
         let input = ListMemberAccountsRequest(
             maxResults: maxResults, 
@@ -1771,7 +1771,7 @@ extension Notifications {
     @inlinable
     public func listNotificationConfigurationsPaginator(
         _ input: ListNotificationConfigurationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotificationConfigurationsRequest, ListNotificationConfigurationsResponse> {
         return .init(
             input: input,
@@ -1797,7 +1797,7 @@ extension Notifications {
         maxResults: Int? = nil,
         status: NotificationConfigurationStatus? = nil,
         subtype: NotificationConfigurationSubtype? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotificationConfigurationsRequest, ListNotificationConfigurationsResponse> {
         let input = ListNotificationConfigurationsRequest(
             channelArn: channelArn, 
@@ -1817,7 +1817,7 @@ extension Notifications {
     @inlinable
     public func listNotificationEventsPaginator(
         _ input: ListNotificationEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotificationEventsRequest, ListNotificationEventsResponse> {
         return .init(
             input: input,
@@ -1849,7 +1849,7 @@ extension Notifications {
         organizationalUnitId: String? = nil,
         source: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotificationEventsRequest, ListNotificationEventsResponse> {
         let input = ListNotificationEventsRequest(
             aggregateNotificationEventArn: aggregateNotificationEventArn, 
@@ -1872,7 +1872,7 @@ extension Notifications {
     @inlinable
     public func listNotificationHubsPaginator(
         _ input: ListNotificationHubsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListNotificationHubsRequest, ListNotificationHubsResponse> {
         return .init(
             input: input,
@@ -1890,7 +1890,7 @@ extension Notifications {
     @inlinable
     public func listNotificationHubsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListNotificationHubsRequest, ListNotificationHubsResponse> {
         let input = ListNotificationHubsRequest(
             maxResults: maxResults
@@ -1906,7 +1906,7 @@ extension Notifications {
     @inlinable
     public func listOrganizationalUnitsPaginator(
         _ input: ListOrganizationalUnitsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListOrganizationalUnitsRequest, ListOrganizationalUnitsResponse> {
         return .init(
             input: input,
@@ -1926,7 +1926,7 @@ extension Notifications {
     public func listOrganizationalUnitsPaginator(
         maxResults: Int? = nil,
         notificationConfigurationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListOrganizationalUnitsRequest, ListOrganizationalUnitsResponse> {
         let input = ListOrganizationalUnitsRequest(
             maxResults: maxResults, 

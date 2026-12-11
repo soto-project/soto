@@ -120,7 +120,7 @@ public struct CloudFrontKeyValueStore: AWSService {
     /// Deletes the key value pair specified by the key.
     @Sendable
     @inlinable
-    public func deleteKey(_ input: DeleteKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKeyResponse {
+    public func deleteKey(_ input: DeleteKeyRequest, logger: Logger = .current) async throws -> DeleteKeyResponse {
         try await self.client.execute(
             operation: "DeleteKey", 
             path: "/key-value-stores/{KvsARN}/keys/{Key}", 
@@ -142,7 +142,7 @@ public struct CloudFrontKeyValueStore: AWSService {
         ifMatch: String,
         key: String,
         kvsARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteKeyResponse {
         let input = DeleteKeyRequest(
             ifMatch: ifMatch, 
@@ -155,7 +155,7 @@ public struct CloudFrontKeyValueStore: AWSService {
     /// Returns metadata information about Key Value Store.
     @Sendable
     @inlinable
-    public func describeKeyValueStore(_ input: DescribeKeyValueStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKeyValueStoreResponse {
+    public func describeKeyValueStore(_ input: DescribeKeyValueStoreRequest, logger: Logger = .current) async throws -> DescribeKeyValueStoreResponse {
         try await self.client.execute(
             operation: "DescribeKeyValueStore", 
             path: "/key-value-stores/{KvsARN}", 
@@ -173,7 +173,7 @@ public struct CloudFrontKeyValueStore: AWSService {
     @inlinable
     public func describeKeyValueStore(
         kvsARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeKeyValueStoreResponse {
         let input = DescribeKeyValueStoreRequest(
             kvsARN: kvsARN
@@ -184,7 +184,7 @@ public struct CloudFrontKeyValueStore: AWSService {
     /// Returns a key value pair.
     @Sendable
     @inlinable
-    public func getKey(_ input: GetKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetKeyResponse {
+    public func getKey(_ input: GetKeyRequest, logger: Logger = .current) async throws -> GetKeyResponse {
         try await self.client.execute(
             operation: "GetKey", 
             path: "/key-value-stores/{KvsARN}/keys/{Key}", 
@@ -204,7 +204,7 @@ public struct CloudFrontKeyValueStore: AWSService {
     public func getKey(
         key: String,
         kvsARN: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetKeyResponse {
         let input = GetKeyRequest(
             key: key, 
@@ -216,7 +216,7 @@ public struct CloudFrontKeyValueStore: AWSService {
     /// Returns a list of key value pairs.
     @Sendable
     @inlinable
-    public func listKeys(_ input: ListKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKeysResponse {
+    public func listKeys(_ input: ListKeysRequest, logger: Logger = .current) async throws -> ListKeysResponse {
         try await self.client.execute(
             operation: "ListKeys", 
             path: "/key-value-stores/{KvsARN}/keys", 
@@ -238,7 +238,7 @@ public struct CloudFrontKeyValueStore: AWSService {
         kvsARN: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListKeysResponse {
         let input = ListKeysRequest(
             kvsARN: kvsARN, 
@@ -251,7 +251,7 @@ public struct CloudFrontKeyValueStore: AWSService {
     /// Creates a new key value pair or replaces the value of an existing key.
     @Sendable
     @inlinable
-    public func putKey(_ input: PutKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutKeyResponse {
+    public func putKey(_ input: PutKeyRequest, logger: Logger = .current) async throws -> PutKeyResponse {
         try await self.client.execute(
             operation: "PutKey", 
             path: "/key-value-stores/{KvsARN}/keys/{Key}", 
@@ -275,7 +275,7 @@ public struct CloudFrontKeyValueStore: AWSService {
         key: String,
         kvsARN: String,
         value: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutKeyResponse {
         let input = PutKeyRequest(
             ifMatch: ifMatch, 
@@ -289,7 +289,7 @@ public struct CloudFrontKeyValueStore: AWSService {
     /// Puts or Deletes multiple key value pairs in a single, all-or-nothing operation.
     @Sendable
     @inlinable
-    public func updateKeys(_ input: UpdateKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKeysResponse {
+    public func updateKeys(_ input: UpdateKeysRequest, logger: Logger = .current) async throws -> UpdateKeysResponse {
         try await self.client.execute(
             operation: "UpdateKeys", 
             path: "/key-value-stores/{KvsARN}/keys", 
@@ -313,7 +313,7 @@ public struct CloudFrontKeyValueStore: AWSService {
         ifMatch: String,
         kvsARN: String,
         puts: [PutKeyRequestListItem]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateKeysResponse {
         let input = UpdateKeysRequest(
             deletes: deletes, 
@@ -346,7 +346,7 @@ extension CloudFrontKeyValueStore {
     @inlinable
     public func listKeysPaginator(
         _ input: ListKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListKeysRequest, ListKeysResponse> {
         return .init(
             input: input,
@@ -366,7 +366,7 @@ extension CloudFrontKeyValueStore {
     public func listKeysPaginator(
         kvsARN: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListKeysRequest, ListKeysResponse> {
         let input = ListKeysRequest(
             kvsARN: kvsARN, 

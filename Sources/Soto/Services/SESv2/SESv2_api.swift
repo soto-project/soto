@@ -133,7 +133,7 @@ public struct SESv2: AWSService {
     /// Associates an S/MIME certificate with an email identity. After the certificate is active, Amazon SES API v2 can add an S/MIME signature to messages that you send from the associated address when signing is enabled on the configuration set used to send the message. The certificate is an X.509 certificate that you manage in Certificate Manager (ACM). You identify it by its Amazon Resource Name (ARN).   If the email identity is a domain, you must specify a FromAddress that belongs to that domain or one of its subdomains. The certificate applies to messages sent from that address.   If the email identity is an email address, FromAddress is optional. If you specify it, it must exactly match the email identity.   When the association is created, the certificate begins provisioning and its status is PROVISIONING. The status changes to ACTIVE when the certificate is ready to use for signing. Each email address can have only one certificate association. If an association already exists for the address, this operation returns an error, unless the existing association is in the DEPROVISIONING state.
     @Sendable
     @inlinable
-    public func associateEmailIdentityCertificate(_ input: AssociateEmailIdentityCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateEmailIdentityCertificateResponse {
+    public func associateEmailIdentityCertificate(_ input: AssociateEmailIdentityCertificateRequest, logger: Logger = .current) async throws -> AssociateEmailIdentityCertificateResponse {
         try await self.client.execute(
             operation: "AssociateEmailIdentityCertificate", 
             path: "/v2/email/identity/certificates", 
@@ -155,7 +155,7 @@ public struct SESv2: AWSService {
         certificateArn: String,
         emailIdentity: String,
         fromAddress: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateEmailIdentityCertificateResponse {
         let input = AssociateEmailIdentityCertificateRequest(
             certificateArn: certificateArn, 
@@ -168,7 +168,7 @@ public struct SESv2: AWSService {
     /// Retrieves batches of metric data collected based on your sending activity. You can execute this operation no more than 16 times per second, and with at most 160 queries from the batches per second (cumulative).
     @Sendable
     @inlinable
-    public func batchGetMetricData(_ input: BatchGetMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetMetricDataResponse {
+    public func batchGetMetricData(_ input: BatchGetMetricDataRequest, logger: Logger = .current) async throws -> BatchGetMetricDataResponse {
         try await self.client.execute(
             operation: "BatchGetMetricData", 
             path: "/v2/email/metrics/batch", 
@@ -186,7 +186,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func batchGetMetricData(
         queries: [BatchGetMetricDataQuery],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> BatchGetMetricDataResponse {
         let input = BatchGetMetricDataRequest(
             queries: queries
@@ -197,7 +197,7 @@ public struct SESv2: AWSService {
     /// Cancels an export job.
     @Sendable
     @inlinable
-    public func cancelExportJob(_ input: CancelExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelExportJobResponse {
+    public func cancelExportJob(_ input: CancelExportJobRequest, logger: Logger = .current) async throws -> CancelExportJobResponse {
         try await self.client.execute(
             operation: "CancelExportJob", 
             path: "/v2/email/export-jobs/{JobId}/cancel", 
@@ -215,7 +215,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func cancelExportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelExportJobResponse {
         let input = CancelExportJobRequest(
             jobId: jobId
@@ -226,7 +226,7 @@ public struct SESv2: AWSService {
     /// Create a configuration set. Configuration sets are groups of rules that you can apply to the emails that you send. You apply a configuration set to an email by specifying the name of the configuration set when you call the Amazon SES API v2. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.
     @Sendable
     @inlinable
-    public func createConfigurationSet(_ input: CreateConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationSetResponse {
+    public func createConfigurationSet(_ input: CreateConfigurationSetRequest, logger: Logger = .current) async throws -> CreateConfigurationSetResponse {
         try await self.client.execute(
             operation: "CreateConfigurationSet", 
             path: "/v2/email/configuration-sets", 
@@ -262,7 +262,7 @@ public struct SESv2: AWSService {
         tags: [Tag]? = nil,
         trackingOptions: TrackingOptions? = nil,
         vdmOptions: VdmOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationSetResponse {
         let input = CreateConfigurationSetRequest(
             archivingOptions: archivingOptions, 
@@ -282,7 +282,7 @@ public struct SESv2: AWSService {
     /// Create an event destination. Events include message sends, deliveries, opens, clicks, bounces, and complaints. Event destinations are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target. A single configuration set can include more than one event destination.
     @Sendable
     @inlinable
-    public func createConfigurationSetEventDestination(_ input: CreateConfigurationSetEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConfigurationSetEventDestinationResponse {
+    public func createConfigurationSetEventDestination(_ input: CreateConfigurationSetEventDestinationRequest, logger: Logger = .current) async throws -> CreateConfigurationSetEventDestinationResponse {
         try await self.client.execute(
             operation: "CreateConfigurationSetEventDestination", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations", 
@@ -304,7 +304,7 @@ public struct SESv2: AWSService {
         configurationSetName: String,
         eventDestination: EventDestinationDefinition,
         eventDestinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateConfigurationSetEventDestinationResponse {
         let input = CreateConfigurationSetEventDestinationRequest(
             configurationSetName: configurationSetName, 
@@ -317,7 +317,7 @@ public struct SESv2: AWSService {
     /// Creates a contact, which is an end-user who is receiving the email, and adds them to a contact list.
     @Sendable
     @inlinable
-    public func createContact(_ input: CreateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactResponse {
+    public func createContact(_ input: CreateContactRequest, logger: Logger = .current) async throws -> CreateContactResponse {
         try await self.client.execute(
             operation: "CreateContact", 
             path: "/v2/email/contact-lists/{ContactListName}/contacts", 
@@ -343,7 +343,7 @@ public struct SESv2: AWSService {
         emailAddress: String,
         topicPreferences: [TopicPreference]? = nil,
         unsubscribeAll: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactResponse {
         let input = CreateContactRequest(
             attributesData: attributesData, 
@@ -358,7 +358,7 @@ public struct SESv2: AWSService {
     /// Creates a contact list.
     @Sendable
     @inlinable
-    public func createContactList(_ input: CreateContactListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContactListResponse {
+    public func createContactList(_ input: CreateContactListRequest, logger: Logger = .current) async throws -> CreateContactListResponse {
         try await self.client.execute(
             operation: "CreateContactList", 
             path: "/v2/email/contact-lists", 
@@ -382,7 +382,7 @@ public struct SESv2: AWSService {
         description: String? = nil,
         tags: [Tag]? = nil,
         topics: [Topic]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateContactListResponse {
         let input = CreateContactListRequest(
             contactListName: contactListName, 
@@ -396,7 +396,7 @@ public struct SESv2: AWSService {
     /// Creates a new custom verification email template. For more information about custom verification email templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createCustomVerificationEmailTemplate(_ input: CreateCustomVerificationEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomVerificationEmailTemplateResponse {
+    public func createCustomVerificationEmailTemplate(_ input: CreateCustomVerificationEmailTemplateRequest, logger: Logger = .current) async throws -> CreateCustomVerificationEmailTemplateResponse {
         try await self.client.execute(
             operation: "CreateCustomVerificationEmailTemplate", 
             path: "/v2/email/custom-verification-email-templates", 
@@ -426,7 +426,7 @@ public struct SESv2: AWSService {
         templateContent: String,
         templateName: String,
         templateSubject: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateCustomVerificationEmailTemplateResponse {
         let input = CreateCustomVerificationEmailTemplateRequest(
             failureRedirectionURL: failureRedirectionURL, 
@@ -443,7 +443,7 @@ public struct SESv2: AWSService {
     /// Create a new pool of dedicated IP addresses. A pool can include one or more dedicated IP addresses that are associated with your Amazon Web Services account. You can associate a pool with a configuration set. When you send an email that uses that configuration set, the message is sent from one of the addresses in the associated pool.
     @Sendable
     @inlinable
-    public func createDedicatedIpPool(_ input: CreateDedicatedIpPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDedicatedIpPoolResponse {
+    public func createDedicatedIpPool(_ input: CreateDedicatedIpPoolRequest, logger: Logger = .current) async throws -> CreateDedicatedIpPoolResponse {
         try await self.client.execute(
             operation: "CreateDedicatedIpPool", 
             path: "/v2/email/dedicated-ip-pools", 
@@ -465,7 +465,7 @@ public struct SESv2: AWSService {
         poolName: String,
         scalingMode: ScalingMode? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDedicatedIpPoolResponse {
         let input = CreateDedicatedIpPoolRequest(
             poolName: poolName, 
@@ -478,7 +478,7 @@ public struct SESv2: AWSService {
     /// Create a new predictive inbox placement test. Predictive inbox placement tests can help you predict how your messages will be handled by various email providers around the world. When you perform a predictive inbox placement test, you provide a sample message that contains the content that you plan to send to your customers. Amazon SES then sends that message to special email addresses spread across several major email providers. After about 24 hours, the test is complete, and you can use the GetDeliverabilityTestReport operation to view the results of the test.
     @Sendable
     @inlinable
-    public func createDeliverabilityTestReport(_ input: CreateDeliverabilityTestReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeliverabilityTestReportResponse {
+    public func createDeliverabilityTestReport(_ input: CreateDeliverabilityTestReportRequest, logger: Logger = .current) async throws -> CreateDeliverabilityTestReportResponse {
         try await self.client.execute(
             operation: "CreateDeliverabilityTestReport", 
             path: "/v2/email/deliverability-dashboard/test", 
@@ -502,7 +502,7 @@ public struct SESv2: AWSService {
         fromEmailAddress: String,
         reportName: String? = nil,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeliverabilityTestReportResponse {
         let input = CreateDeliverabilityTestReportRequest(
             content: content, 
@@ -516,7 +516,7 @@ public struct SESv2: AWSService {
     /// Starts the process of verifying an email identity. An identity is an email address or domain that you use when you send email. Before you can use an identity to send email, you first have to verify it. By verifying an identity, you demonstrate that you're the owner of the identity, and that you've given Amazon SES API v2 permission to send email from the identity. When you verify an email address, Amazon SES sends an email to the address. Your email address is verified as soon as you follow the link in the verification email.   When you verify a domain without specifying the DkimSigningAttributes object, this operation provides a set of DKIM tokens. You can convert these tokens into CNAME records, which you then add to the DNS configuration for your domain. Your domain is verified when Amazon SES detects these records in the DNS configuration for your domain. This verification method is known as Easy DKIM. Alternatively, you can perform the verification process by providing your own public-private key pair. This verification method is known as Bring Your Own DKIM (BYODKIM). To use BYODKIM, your call to the CreateEmailIdentity operation has to include the DkimSigningAttributes object. When you specify this object, you provide a selector (a component of the DNS record name that identifies the public key to use for DKIM authentication) and a private key. When you verify a domain, this operation provides a set of DKIM tokens, which you can convert into CNAME tokens. You add these CNAME tokens to the DNS configuration for your domain. Your domain is verified when Amazon SES detects these records in the DNS configuration for your domain. For some DNS providers, it can take 72 hours or more to complete the domain verification process. Additionally, you can associate an existing configuration set with the email identity that you're verifying.
     @Sendable
     @inlinable
-    public func createEmailIdentity(_ input: CreateEmailIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEmailIdentityResponse {
+    public func createEmailIdentity(_ input: CreateEmailIdentityRequest, logger: Logger = .current) async throws -> CreateEmailIdentityResponse {
         try await self.client.execute(
             operation: "CreateEmailIdentity", 
             path: "/v2/email/identities", 
@@ -540,7 +540,7 @@ public struct SESv2: AWSService {
         dkimSigningAttributes: DkimSigningAttributes? = nil,
         emailIdentity: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEmailIdentityResponse {
         let input = CreateEmailIdentityRequest(
             configurationSetName: configurationSetName, 
@@ -554,7 +554,7 @@ public struct SESv2: AWSService {
     /// Creates the specified sending authorization policy for the given identity (an email address or a domain).  This API is for the identity owner only. If you have not verified the identity, this API will return an error.  Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createEmailIdentityPolicy(_ input: CreateEmailIdentityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEmailIdentityPolicyResponse {
+    public func createEmailIdentityPolicy(_ input: CreateEmailIdentityPolicyRequest, logger: Logger = .current) async throws -> CreateEmailIdentityPolicyResponse {
         try await self.client.execute(
             operation: "CreateEmailIdentityPolicy", 
             path: "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}", 
@@ -576,7 +576,7 @@ public struct SESv2: AWSService {
         emailIdentity: String,
         policy: String,
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEmailIdentityPolicyResponse {
         let input = CreateEmailIdentityPolicyRequest(
             emailIdentity: emailIdentity, 
@@ -589,7 +589,7 @@ public struct SESv2: AWSService {
     /// Creates an email template. Email templates enable you to send personalized email to one or more destinations in a single API operation. For more information, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createEmailTemplate(_ input: CreateEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEmailTemplateResponse {
+    public func createEmailTemplate(_ input: CreateEmailTemplateRequest, logger: Logger = .current) async throws -> CreateEmailTemplateResponse {
         try await self.client.execute(
             operation: "CreateEmailTemplate", 
             path: "/v2/email/templates", 
@@ -611,7 +611,7 @@ public struct SESv2: AWSService {
         tags: [Tag]? = nil,
         templateContent: EmailTemplateContent,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEmailTemplateResponse {
         let input = CreateEmailTemplateRequest(
             tags: tags, 
@@ -624,7 +624,7 @@ public struct SESv2: AWSService {
     /// Creates an export job for a data source and destination. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func createExportJob(_ input: CreateExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExportJobResponse {
+    public func createExportJob(_ input: CreateExportJobRequest, logger: Logger = .current) async throws -> CreateExportJobResponse {
         try await self.client.execute(
             operation: "CreateExportJob", 
             path: "/v2/email/export-jobs", 
@@ -644,7 +644,7 @@ public struct SESv2: AWSService {
     public func createExportJob(
         exportDataSource: ExportDataSource,
         exportDestination: ExportDestination,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExportJobResponse {
         let input = CreateExportJobRequest(
             exportDataSource: exportDataSource, 
@@ -656,7 +656,7 @@ public struct SESv2: AWSService {
     /// Creates an import job for a data destination.
     @Sendable
     @inlinable
-    public func createImportJob(_ input: CreateImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImportJobResponse {
+    public func createImportJob(_ input: CreateImportJobRequest, logger: Logger = .current) async throws -> CreateImportJobResponse {
         try await self.client.execute(
             operation: "CreateImportJob", 
             path: "/v2/email/import-jobs", 
@@ -676,7 +676,7 @@ public struct SESv2: AWSService {
     public func createImportJob(
         importDataSource: ImportDataSource,
         importDestination: ImportDestination,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImportJobResponse {
         let input = CreateImportJobRequest(
             importDataSource: importDataSource, 
@@ -688,7 +688,7 @@ public struct SESv2: AWSService {
     /// Creates a multi-region endpoint (global-endpoint). The primary region is going to be the AWS-Region where the operation is executed. The secondary region has to be provided in request's parameters. From the data flow standpoint there is no difference between primary and secondary regions - sending traffic is divided between the two. The primary region is the region where the resource has been created and where it can be managed.
     @Sendable
     @inlinable
-    public func createMultiRegionEndpoint(_ input: CreateMultiRegionEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMultiRegionEndpointResponse {
+    public func createMultiRegionEndpoint(_ input: CreateMultiRegionEndpointRequest, logger: Logger = .current) async throws -> CreateMultiRegionEndpointResponse {
         try await self.client.execute(
             operation: "CreateMultiRegionEndpoint", 
             path: "/v2/email/multi-region-endpoints", 
@@ -710,7 +710,7 @@ public struct SESv2: AWSService {
         details: Details,
         endpointName: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateMultiRegionEndpointResponse {
         let input = CreateMultiRegionEndpointRequest(
             details: details, 
@@ -723,7 +723,7 @@ public struct SESv2: AWSService {
     /// Create a tenant.  Tenants are logical containers that group related SES resources together. Each tenant can have its own set of resources like email identities, configuration sets, and templates, along with reputation metrics and sending status. This helps isolate and manage email sending for different customers or business units within your Amazon SES API v2 account. You can optionally specify SuppressionAttributes to configure tenant-level suppression at creation time. When tenant-level suppression is enabled, Amazon SES maintains a separate suppression list for the tenant instead of using the account-level suppression list.
     @Sendable
     @inlinable
-    public func createTenant(_ input: CreateTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTenantResponse {
+    public func createTenant(_ input: CreateTenantRequest, logger: Logger = .current) async throws -> CreateTenantResponse {
         try await self.client.execute(
             operation: "CreateTenant", 
             path: "/v2/email/tenants", 
@@ -745,7 +745,7 @@ public struct SESv2: AWSService {
         suppressionAttributes: TenantSuppressionAttributes? = nil,
         tags: [Tag]? = nil,
         tenantName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTenantResponse {
         let input = CreateTenantRequest(
             suppressionAttributes: suppressionAttributes, 
@@ -758,7 +758,7 @@ public struct SESv2: AWSService {
     /// Associate a resource with a tenant.  Resources can be email identities, configuration sets, or email templates. When you associate a resource with a tenant, you can use that resource when sending emails on behalf of that tenant. A single resource can be associated with multiple tenants, allowing for resource sharing across different tenants while maintaining isolation in email sending operations.
     @Sendable
     @inlinable
-    public func createTenantResourceAssociation(_ input: CreateTenantResourceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTenantResourceAssociationResponse {
+    public func createTenantResourceAssociation(_ input: CreateTenantResourceAssociationRequest, logger: Logger = .current) async throws -> CreateTenantResourceAssociationResponse {
         try await self.client.execute(
             operation: "CreateTenantResourceAssociation", 
             path: "/v2/email/tenants/resources", 
@@ -778,7 +778,7 @@ public struct SESv2: AWSService {
     public func createTenantResourceAssociation(
         resourceArn: String,
         tenantName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTenantResourceAssociationResponse {
         let input = CreateTenantResourceAssociationRequest(
             resourceArn: resourceArn, 
@@ -790,7 +790,7 @@ public struct SESv2: AWSService {
     /// Delete an existing configuration set.  Configuration sets are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.
     @Sendable
     @inlinable
-    public func deleteConfigurationSet(_ input: DeleteConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationSetResponse {
+    public func deleteConfigurationSet(_ input: DeleteConfigurationSetRequest, logger: Logger = .current) async throws -> DeleteConfigurationSetResponse {
         try await self.client.execute(
             operation: "DeleteConfigurationSet", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}", 
@@ -808,7 +808,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func deleteConfigurationSet(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationSetResponse {
         let input = DeleteConfigurationSetRequest(
             configurationSetName: configurationSetName
@@ -819,7 +819,7 @@ public struct SESv2: AWSService {
     /// Delete an event destination.  Events include message sends, deliveries, opens, clicks, bounces, and complaints. Event destinations are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.
     @Sendable
     @inlinable
-    public func deleteConfigurationSetEventDestination(_ input: DeleteConfigurationSetEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConfigurationSetEventDestinationResponse {
+    public func deleteConfigurationSetEventDestination(_ input: DeleteConfigurationSetEventDestinationRequest, logger: Logger = .current) async throws -> DeleteConfigurationSetEventDestinationResponse {
         try await self.client.execute(
             operation: "DeleteConfigurationSetEventDestination", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}", 
@@ -839,7 +839,7 @@ public struct SESv2: AWSService {
     public func deleteConfigurationSetEventDestination(
         configurationSetName: String,
         eventDestinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteConfigurationSetEventDestinationResponse {
         let input = DeleteConfigurationSetEventDestinationRequest(
             configurationSetName: configurationSetName, 
@@ -851,7 +851,7 @@ public struct SESv2: AWSService {
     /// Removes a contact from a contact list.
     @Sendable
     @inlinable
-    public func deleteContact(_ input: DeleteContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactResponse {
+    public func deleteContact(_ input: DeleteContactRequest, logger: Logger = .current) async throws -> DeleteContactResponse {
         try await self.client.execute(
             operation: "DeleteContact", 
             path: "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}", 
@@ -871,7 +871,7 @@ public struct SESv2: AWSService {
     public func deleteContact(
         contactListName: String,
         emailAddress: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactResponse {
         let input = DeleteContactRequest(
             contactListName: contactListName, 
@@ -883,7 +883,7 @@ public struct SESv2: AWSService {
     /// Deletes a contact list and all of the contacts on that list.
     @Sendable
     @inlinable
-    public func deleteContactList(_ input: DeleteContactListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactListResponse {
+    public func deleteContactList(_ input: DeleteContactListRequest, logger: Logger = .current) async throws -> DeleteContactListResponse {
         try await self.client.execute(
             operation: "DeleteContactList", 
             path: "/v2/email/contact-lists/{ContactListName}", 
@@ -901,7 +901,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func deleteContactList(
         contactListName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteContactListResponse {
         let input = DeleteContactListRequest(
             contactListName: contactListName
@@ -912,7 +912,7 @@ public struct SESv2: AWSService {
     /// Deletes an existing custom verification email template. For more information about custom verification email templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteCustomVerificationEmailTemplate(_ input: DeleteCustomVerificationEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomVerificationEmailTemplateResponse {
+    public func deleteCustomVerificationEmailTemplate(_ input: DeleteCustomVerificationEmailTemplateRequest, logger: Logger = .current) async throws -> DeleteCustomVerificationEmailTemplateResponse {
         try await self.client.execute(
             operation: "DeleteCustomVerificationEmailTemplate", 
             path: "/v2/email/custom-verification-email-templates/{TemplateName}", 
@@ -930,7 +930,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func deleteCustomVerificationEmailTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteCustomVerificationEmailTemplateResponse {
         let input = DeleteCustomVerificationEmailTemplateRequest(
             templateName: templateName
@@ -941,7 +941,7 @@ public struct SESv2: AWSService {
     /// Delete a dedicated IP pool.
     @Sendable
     @inlinable
-    public func deleteDedicatedIpPool(_ input: DeleteDedicatedIpPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDedicatedIpPoolResponse {
+    public func deleteDedicatedIpPool(_ input: DeleteDedicatedIpPoolRequest, logger: Logger = .current) async throws -> DeleteDedicatedIpPoolResponse {
         try await self.client.execute(
             operation: "DeleteDedicatedIpPool", 
             path: "/v2/email/dedicated-ip-pools/{PoolName}", 
@@ -959,7 +959,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func deleteDedicatedIpPool(
         poolName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDedicatedIpPoolResponse {
         let input = DeleteDedicatedIpPoolRequest(
             poolName: poolName
@@ -970,7 +970,7 @@ public struct SESv2: AWSService {
     /// Deletes an email identity. An identity can be either an email address or a domain name.
     @Sendable
     @inlinable
-    public func deleteEmailIdentity(_ input: DeleteEmailIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEmailIdentityResponse {
+    public func deleteEmailIdentity(_ input: DeleteEmailIdentityRequest, logger: Logger = .current) async throws -> DeleteEmailIdentityResponse {
         try await self.client.execute(
             operation: "DeleteEmailIdentity", 
             path: "/v2/email/identities/{EmailIdentity}", 
@@ -988,7 +988,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func deleteEmailIdentity(
         emailIdentity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEmailIdentityResponse {
         let input = DeleteEmailIdentityRequest(
             emailIdentity: emailIdentity
@@ -999,7 +999,7 @@ public struct SESv2: AWSService {
     /// Deletes the specified sending authorization policy for the given identity (an email address or a domain). This API returns successfully even if a policy with the specified name does not exist.  This API is for the identity owner only. If you have not verified the identity, this API will return an error.  Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteEmailIdentityPolicy(_ input: DeleteEmailIdentityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEmailIdentityPolicyResponse {
+    public func deleteEmailIdentityPolicy(_ input: DeleteEmailIdentityPolicyRequest, logger: Logger = .current) async throws -> DeleteEmailIdentityPolicyResponse {
         try await self.client.execute(
             operation: "DeleteEmailIdentityPolicy", 
             path: "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}", 
@@ -1019,7 +1019,7 @@ public struct SESv2: AWSService {
     public func deleteEmailIdentityPolicy(
         emailIdentity: String,
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEmailIdentityPolicyResponse {
         let input = DeleteEmailIdentityPolicyRequest(
             emailIdentity: emailIdentity, 
@@ -1031,7 +1031,7 @@ public struct SESv2: AWSService {
     /// Deletes an email template. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func deleteEmailTemplate(_ input: DeleteEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEmailTemplateResponse {
+    public func deleteEmailTemplate(_ input: DeleteEmailTemplateRequest, logger: Logger = .current) async throws -> DeleteEmailTemplateResponse {
         try await self.client.execute(
             operation: "DeleteEmailTemplate", 
             path: "/v2/email/templates/{TemplateName}", 
@@ -1049,7 +1049,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func deleteEmailTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEmailTemplateResponse {
         let input = DeleteEmailTemplateRequest(
             templateName: templateName
@@ -1060,7 +1060,7 @@ public struct SESv2: AWSService {
     /// Deletes a multi-region endpoint (global-endpoint). Only multi-region endpoints (global-endpoints) whose primary region is the AWS-Region where operation is executed can be deleted.
     @Sendable
     @inlinable
-    public func deleteMultiRegionEndpoint(_ input: DeleteMultiRegionEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMultiRegionEndpointResponse {
+    public func deleteMultiRegionEndpoint(_ input: DeleteMultiRegionEndpointRequest, logger: Logger = .current) async throws -> DeleteMultiRegionEndpointResponse {
         try await self.client.execute(
             operation: "DeleteMultiRegionEndpoint", 
             path: "/v2/email/multi-region-endpoints/{EndpointName}", 
@@ -1078,7 +1078,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func deleteMultiRegionEndpoint(
         endpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteMultiRegionEndpointResponse {
         let input = DeleteMultiRegionEndpointRequest(
             endpointName: endpointName
@@ -1089,7 +1089,7 @@ public struct SESv2: AWSService {
     /// Removes an email address from the suppression list for your account or for a specific tenant. To target a tenant's suppression list, specify the TenantName parameter. If you omit TenantName, the address is removed from the account-level suppression list.
     @Sendable
     @inlinable
-    public func deleteSuppressedDestination(_ input: DeleteSuppressedDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSuppressedDestinationResponse {
+    public func deleteSuppressedDestination(_ input: DeleteSuppressedDestinationRequest, logger: Logger = .current) async throws -> DeleteSuppressedDestinationResponse {
         try await self.client.execute(
             operation: "DeleteSuppressedDestination", 
             path: "/v2/email/suppression/addresses/{EmailAddress}", 
@@ -1109,7 +1109,7 @@ public struct SESv2: AWSService {
     public func deleteSuppressedDestination(
         emailAddress: String,
         tenantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteSuppressedDestinationResponse {
         let input = DeleteSuppressedDestinationRequest(
             emailAddress: emailAddress, 
@@ -1121,7 +1121,7 @@ public struct SESv2: AWSService {
     /// Delete an existing tenant. When you delete a tenant, its associations with resources are removed, but the resources themselves are not deleted.
     @Sendable
     @inlinable
-    public func deleteTenant(_ input: DeleteTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTenantResponse {
+    public func deleteTenant(_ input: DeleteTenantRequest, logger: Logger = .current) async throws -> DeleteTenantResponse {
         try await self.client.execute(
             operation: "DeleteTenant", 
             path: "/v2/email/tenants/delete", 
@@ -1139,7 +1139,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func deleteTenant(
         tenantName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTenantResponse {
         let input = DeleteTenantRequest(
             tenantName: tenantName
@@ -1150,7 +1150,7 @@ public struct SESv2: AWSService {
     /// Delete an association between a tenant and a resource. When you delete a tenant-resource association, the resource itself is not deleted, only its association with the specific tenant is removed. After removal, the resource will no longer be available for use with that tenant's email sending operations.
     @Sendable
     @inlinable
-    public func deleteTenantResourceAssociation(_ input: DeleteTenantResourceAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTenantResourceAssociationResponse {
+    public func deleteTenantResourceAssociation(_ input: DeleteTenantResourceAssociationRequest, logger: Logger = .current) async throws -> DeleteTenantResourceAssociationResponse {
         try await self.client.execute(
             operation: "DeleteTenantResourceAssociation", 
             path: "/v2/email/tenants/resources/delete", 
@@ -1170,7 +1170,7 @@ public struct SESv2: AWSService {
     public func deleteTenantResourceAssociation(
         resourceArn: String,
         tenantName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTenantResourceAssociationResponse {
         let input = DeleteTenantResourceAssociationRequest(
             resourceArn: resourceArn, 
@@ -1182,7 +1182,7 @@ public struct SESv2: AWSService {
     /// Removes the association between an S/MIME certificate and an email identity. After the association is removed, Amazon SES API v2 stops adding an S/MIME signature to messages sent from that address. If the email identity is a domain, specify the FromAddress whose certificate association you want to remove. This operation is idempotent. If the specified email identity exists but there's no matching certificate association, the operation succeeds without making any changes. Amazon SES API v2 returns a NotFoundException only when the specified email identity doesn't exist.
     @Sendable
     @inlinable
-    public func disassociateEmailIdentityCertificate(_ input: DisassociateEmailIdentityCertificateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateEmailIdentityCertificateResponse {
+    public func disassociateEmailIdentityCertificate(_ input: DisassociateEmailIdentityCertificateRequest, logger: Logger = .current) async throws -> DisassociateEmailIdentityCertificateResponse {
         try await self.client.execute(
             operation: "DisassociateEmailIdentityCertificate", 
             path: "/v2/email/identity/certificates/delete", 
@@ -1202,7 +1202,7 @@ public struct SESv2: AWSService {
     public func disassociateEmailIdentityCertificate(
         emailIdentity: String,
         fromAddress: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateEmailIdentityCertificateResponse {
         let input = DisassociateEmailIdentityCertificateRequest(
             emailIdentity: emailIdentity, 
@@ -1214,7 +1214,7 @@ public struct SESv2: AWSService {
     /// Obtain information about the email-sending status and capabilities of your Amazon SES account in the current Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func getAccount(logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountResponse {
+    public func getAccount(logger: Logger = .current) async throws -> GetAccountResponse {
         try await self.client.execute(
             operation: "GetAccount", 
             path: "/v2/email/account", 
@@ -1227,7 +1227,7 @@ public struct SESv2: AWSService {
     /// Retrieve a list of the blacklists that your dedicated IP addresses appear on.
     @Sendable
     @inlinable
-    public func getBlacklistReports(_ input: GetBlacklistReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlacklistReportsResponse {
+    public func getBlacklistReports(_ input: GetBlacklistReportsRequest, logger: Logger = .current) async throws -> GetBlacklistReportsResponse {
         try await self.client.execute(
             operation: "GetBlacklistReports", 
             path: "/v2/email/deliverability-dashboard/blacklist-report", 
@@ -1245,7 +1245,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getBlacklistReports(
         blacklistItemNames: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetBlacklistReportsResponse {
         let input = GetBlacklistReportsRequest(
             blacklistItemNames: blacklistItemNames
@@ -1256,7 +1256,7 @@ public struct SESv2: AWSService {
     /// Get information about an existing configuration set, including the dedicated IP pool that it's associated with, whether or not it's enabled for sending email, and more.  Configuration sets are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.
     @Sendable
     @inlinable
-    public func getConfigurationSet(_ input: GetConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationSetResponse {
+    public func getConfigurationSet(_ input: GetConfigurationSetRequest, logger: Logger = .current) async throws -> GetConfigurationSetResponse {
         try await self.client.execute(
             operation: "GetConfigurationSet", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}", 
@@ -1274,7 +1274,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getConfigurationSet(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationSetResponse {
         let input = GetConfigurationSetRequest(
             configurationSetName: configurationSetName
@@ -1285,7 +1285,7 @@ public struct SESv2: AWSService {
     /// Retrieve a list of event destinations that are associated with a configuration set.  Events include message sends, deliveries, opens, clicks, bounces, and complaints. Event destinations are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.
     @Sendable
     @inlinable
-    public func getConfigurationSetEventDestinations(_ input: GetConfigurationSetEventDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConfigurationSetEventDestinationsResponse {
+    public func getConfigurationSetEventDestinations(_ input: GetConfigurationSetEventDestinationsRequest, logger: Logger = .current) async throws -> GetConfigurationSetEventDestinationsResponse {
         try await self.client.execute(
             operation: "GetConfigurationSetEventDestinations", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations", 
@@ -1303,7 +1303,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getConfigurationSetEventDestinations(
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetConfigurationSetEventDestinationsResponse {
         let input = GetConfigurationSetEventDestinationsRequest(
             configurationSetName: configurationSetName
@@ -1314,7 +1314,7 @@ public struct SESv2: AWSService {
     /// Returns a contact from a contact list.
     @Sendable
     @inlinable
-    public func getContact(_ input: GetContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactResponse {
+    public func getContact(_ input: GetContactRequest, logger: Logger = .current) async throws -> GetContactResponse {
         try await self.client.execute(
             operation: "GetContact", 
             path: "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}", 
@@ -1334,7 +1334,7 @@ public struct SESv2: AWSService {
     public func getContact(
         contactListName: String,
         emailAddress: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactResponse {
         let input = GetContactRequest(
             contactListName: contactListName, 
@@ -1346,7 +1346,7 @@ public struct SESv2: AWSService {
     /// Returns contact list metadata. It does not return any information about the contacts present in the list.
     @Sendable
     @inlinable
-    public func getContactList(_ input: GetContactListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContactListResponse {
+    public func getContactList(_ input: GetContactListRequest, logger: Logger = .current) async throws -> GetContactListResponse {
         try await self.client.execute(
             operation: "GetContactList", 
             path: "/v2/email/contact-lists/{ContactListName}", 
@@ -1364,7 +1364,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getContactList(
         contactListName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetContactListResponse {
         let input = GetContactListRequest(
             contactListName: contactListName
@@ -1375,7 +1375,7 @@ public struct SESv2: AWSService {
     /// Returns the custom email verification template for the template name you specify. For more information about custom verification email templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func getCustomVerificationEmailTemplate(_ input: GetCustomVerificationEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomVerificationEmailTemplateResponse {
+    public func getCustomVerificationEmailTemplate(_ input: GetCustomVerificationEmailTemplateRequest, logger: Logger = .current) async throws -> GetCustomVerificationEmailTemplateResponse {
         try await self.client.execute(
             operation: "GetCustomVerificationEmailTemplate", 
             path: "/v2/email/custom-verification-email-templates/{TemplateName}", 
@@ -1393,7 +1393,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getCustomVerificationEmailTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetCustomVerificationEmailTemplateResponse {
         let input = GetCustomVerificationEmailTemplateRequest(
             templateName: templateName
@@ -1404,7 +1404,7 @@ public struct SESv2: AWSService {
     /// Get information about a dedicated IP address, including the name of the dedicated IP pool that it's associated with, as well information about the automatic warm-up process for the address.
     @Sendable
     @inlinable
-    public func getDedicatedIp(_ input: GetDedicatedIpRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDedicatedIpResponse {
+    public func getDedicatedIp(_ input: GetDedicatedIpRequest, logger: Logger = .current) async throws -> GetDedicatedIpResponse {
         try await self.client.execute(
             operation: "GetDedicatedIp", 
             path: "/v2/email/dedicated-ips/{Ip}", 
@@ -1422,7 +1422,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getDedicatedIp(
         ip: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDedicatedIpResponse {
         let input = GetDedicatedIpRequest(
             ip: ip
@@ -1433,7 +1433,7 @@ public struct SESv2: AWSService {
     /// Retrieve information about the dedicated pool.
     @Sendable
     @inlinable
-    public func getDedicatedIpPool(_ input: GetDedicatedIpPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDedicatedIpPoolResponse {
+    public func getDedicatedIpPool(_ input: GetDedicatedIpPoolRequest, logger: Logger = .current) async throws -> GetDedicatedIpPoolResponse {
         try await self.client.execute(
             operation: "GetDedicatedIpPool", 
             path: "/v2/email/dedicated-ip-pools/{PoolName}", 
@@ -1451,7 +1451,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getDedicatedIpPool(
         poolName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDedicatedIpPoolResponse {
         let input = GetDedicatedIpPoolRequest(
             poolName: poolName
@@ -1462,7 +1462,7 @@ public struct SESv2: AWSService {
     /// List the dedicated IP addresses that are associated with your Amazon Web Services account.
     @Sendable
     @inlinable
-    public func getDedicatedIps(_ input: GetDedicatedIpsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDedicatedIpsResponse {
+    public func getDedicatedIps(_ input: GetDedicatedIpsRequest, logger: Logger = .current) async throws -> GetDedicatedIpsResponse {
         try await self.client.execute(
             operation: "GetDedicatedIps", 
             path: "/v2/email/dedicated-ips", 
@@ -1484,7 +1484,7 @@ public struct SESv2: AWSService {
         nextToken: String? = nil,
         pageSize: Int? = nil,
         poolName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDedicatedIpsResponse {
         let input = GetDedicatedIpsRequest(
             nextToken: nextToken, 
@@ -1497,7 +1497,7 @@ public struct SESv2: AWSService {
     /// Retrieve information about the status of the Deliverability dashboard for your account. When the Deliverability dashboard is enabled, you gain access to reputation, deliverability, and other metrics for the domains that you use to send email. You also gain the ability to perform predictive inbox placement tests. When you use the Deliverability dashboard, you pay a monthly subscription charge, in addition to any other fees that you accrue by using Amazon SES and other Amazon Web Services services. For more information about the features and cost of a Deliverability dashboard subscription, see Amazon SES Pricing.
     @Sendable
     @inlinable
-    public func getDeliverabilityDashboardOptions(logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeliverabilityDashboardOptionsResponse {
+    public func getDeliverabilityDashboardOptions(logger: Logger = .current) async throws -> GetDeliverabilityDashboardOptionsResponse {
         try await self.client.execute(
             operation: "GetDeliverabilityDashboardOptions", 
             path: "/v2/email/deliverability-dashboard", 
@@ -1510,7 +1510,7 @@ public struct SESv2: AWSService {
     /// Retrieve the results of a predictive inbox placement test.
     @Sendable
     @inlinable
-    public func getDeliverabilityTestReport(_ input: GetDeliverabilityTestReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeliverabilityTestReportResponse {
+    public func getDeliverabilityTestReport(_ input: GetDeliverabilityTestReportRequest, logger: Logger = .current) async throws -> GetDeliverabilityTestReportResponse {
         try await self.client.execute(
             operation: "GetDeliverabilityTestReport", 
             path: "/v2/email/deliverability-dashboard/test-reports/{ReportId}", 
@@ -1528,7 +1528,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getDeliverabilityTestReport(
         reportId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeliverabilityTestReportResponse {
         let input = GetDeliverabilityTestReportRequest(
             reportId: reportId
@@ -1539,7 +1539,7 @@ public struct SESv2: AWSService {
     /// Retrieve all the deliverability data for a specific campaign. This data is available for a campaign only if the campaign sent email by using a domain that the Deliverability dashboard is enabled for.
     @Sendable
     @inlinable
-    public func getDomainDeliverabilityCampaign(_ input: GetDomainDeliverabilityCampaignRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainDeliverabilityCampaignResponse {
+    public func getDomainDeliverabilityCampaign(_ input: GetDomainDeliverabilityCampaignRequest, logger: Logger = .current) async throws -> GetDomainDeliverabilityCampaignResponse {
         try await self.client.execute(
             operation: "GetDomainDeliverabilityCampaign", 
             path: "/v2/email/deliverability-dashboard/campaigns/{CampaignId}", 
@@ -1557,7 +1557,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getDomainDeliverabilityCampaign(
         campaignId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainDeliverabilityCampaignResponse {
         let input = GetDomainDeliverabilityCampaignRequest(
             campaignId: campaignId
@@ -1568,7 +1568,7 @@ public struct SESv2: AWSService {
     /// Retrieve inbox placement and engagement rates for the domains that you use to send email.
     @Sendable
     @inlinable
-    public func getDomainStatisticsReport(_ input: GetDomainStatisticsReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainStatisticsReportResponse {
+    public func getDomainStatisticsReport(_ input: GetDomainStatisticsReportRequest, logger: Logger = .current) async throws -> GetDomainStatisticsReportResponse {
         try await self.client.execute(
             operation: "GetDomainStatisticsReport", 
             path: "/v2/email/deliverability-dashboard/statistics-report/{Domain}", 
@@ -1590,7 +1590,7 @@ public struct SESv2: AWSService {
         domain: String,
         endDate: Date,
         startDate: Date,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDomainStatisticsReportResponse {
         let input = GetDomainStatisticsReportRequest(
             domain: domain, 
@@ -1603,7 +1603,7 @@ public struct SESv2: AWSService {
     /// Provides validation insights about a specific email address, including syntax validation, DNS record checks, mailbox existence, and other deliverability factors.
     @Sendable
     @inlinable
-    public func getEmailAddressInsights(_ input: GetEmailAddressInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEmailAddressInsightsResponse {
+    public func getEmailAddressInsights(_ input: GetEmailAddressInsightsRequest, logger: Logger = .current) async throws -> GetEmailAddressInsightsResponse {
         try await self.client.execute(
             operation: "GetEmailAddressInsights", 
             path: "/v2/email/email-address-insights", 
@@ -1621,7 +1621,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getEmailAddressInsights(
         emailAddress: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEmailAddressInsightsResponse {
         let input = GetEmailAddressInsightsRequest(
             emailAddress: emailAddress
@@ -1632,7 +1632,7 @@ public struct SESv2: AWSService {
     /// Provides information about a specific identity, including the identity's verification status, sending authorization policies, its DKIM authentication status, and its custom Mail-From settings.
     @Sendable
     @inlinable
-    public func getEmailIdentity(_ input: GetEmailIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEmailIdentityResponse {
+    public func getEmailIdentity(_ input: GetEmailIdentityRequest, logger: Logger = .current) async throws -> GetEmailIdentityResponse {
         try await self.client.execute(
             operation: "GetEmailIdentity", 
             path: "/v2/email/identities/{EmailIdentity}", 
@@ -1650,7 +1650,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getEmailIdentity(
         emailIdentity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEmailIdentityResponse {
         let input = GetEmailIdentityRequest(
             emailIdentity: emailIdentity
@@ -1661,7 +1661,7 @@ public struct SESv2: AWSService {
     /// Returns the requested sending authorization policies for the given identity (an email address or a domain). The policies are returned as a map of policy names to policy contents. You can retrieve a maximum of 20 policies at a time.  This API is for the identity owner only. If you have not verified the identity, this API will return an error.  Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func getEmailIdentityPolicies(_ input: GetEmailIdentityPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEmailIdentityPoliciesResponse {
+    public func getEmailIdentityPolicies(_ input: GetEmailIdentityPoliciesRequest, logger: Logger = .current) async throws -> GetEmailIdentityPoliciesResponse {
         try await self.client.execute(
             operation: "GetEmailIdentityPolicies", 
             path: "/v2/email/identities/{EmailIdentity}/policies", 
@@ -1679,7 +1679,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getEmailIdentityPolicies(
         emailIdentity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEmailIdentityPoliciesResponse {
         let input = GetEmailIdentityPoliciesRequest(
             emailIdentity: emailIdentity
@@ -1690,7 +1690,7 @@ public struct SESv2: AWSService {
     /// Displays the template object (which includes the subject line, HTML part and text part) for the template you specify. You can execute this operation no more than 50 times per second.
     @Sendable
     @inlinable
-    public func getEmailTemplate(_ input: GetEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEmailTemplateResponse {
+    public func getEmailTemplate(_ input: GetEmailTemplateRequest, logger: Logger = .current) async throws -> GetEmailTemplateResponse {
         try await self.client.execute(
             operation: "GetEmailTemplate", 
             path: "/v2/email/templates/{TemplateName}", 
@@ -1708,7 +1708,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getEmailTemplate(
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEmailTemplateResponse {
         let input = GetEmailTemplateRequest(
             templateName: templateName
@@ -1719,7 +1719,7 @@ public struct SESv2: AWSService {
     /// Provides information about an export job.
     @Sendable
     @inlinable
-    public func getExportJob(_ input: GetExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportJobResponse {
+    public func getExportJob(_ input: GetExportJobRequest, logger: Logger = .current) async throws -> GetExportJobResponse {
         try await self.client.execute(
             operation: "GetExportJob", 
             path: "/v2/email/export-jobs/{JobId}", 
@@ -1737,7 +1737,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getExportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetExportJobResponse {
         let input = GetExportJobRequest(
             jobId: jobId
@@ -1748,7 +1748,7 @@ public struct SESv2: AWSService {
     /// Provides information about an import job.
     @Sendable
     @inlinable
-    public func getImportJob(_ input: GetImportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportJobResponse {
+    public func getImportJob(_ input: GetImportJobRequest, logger: Logger = .current) async throws -> GetImportJobResponse {
         try await self.client.execute(
             operation: "GetImportJob", 
             path: "/v2/email/import-jobs/{JobId}", 
@@ -1766,7 +1766,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getImportJob(
         jobId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportJobResponse {
         let input = GetImportJobRequest(
             jobId: jobId
@@ -1777,7 +1777,7 @@ public struct SESv2: AWSService {
     /// Provides information about a specific message, including the from address, the subject, the recipient address, email tags, as well as events associated with the message. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func getMessageInsights(_ input: GetMessageInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMessageInsightsResponse {
+    public func getMessageInsights(_ input: GetMessageInsightsRequest, logger: Logger = .current) async throws -> GetMessageInsightsResponse {
         try await self.client.execute(
             operation: "GetMessageInsights", 
             path: "/v2/email/insights/{MessageId}", 
@@ -1795,7 +1795,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getMessageInsights(
         messageId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMessageInsightsResponse {
         let input = GetMessageInsightsRequest(
             messageId: messageId
@@ -1806,7 +1806,7 @@ public struct SESv2: AWSService {
     /// Displays the multi-region endpoint (global-endpoint) configuration. Only multi-region endpoints (global-endpoints) whose primary region is the AWS-Region where operation is executed can be displayed.
     @Sendable
     @inlinable
-    public func getMultiRegionEndpoint(_ input: GetMultiRegionEndpointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMultiRegionEndpointResponse {
+    public func getMultiRegionEndpoint(_ input: GetMultiRegionEndpointRequest, logger: Logger = .current) async throws -> GetMultiRegionEndpointResponse {
         try await self.client.execute(
             operation: "GetMultiRegionEndpoint", 
             path: "/v2/email/multi-region-endpoints/{EndpointName}", 
@@ -1824,7 +1824,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getMultiRegionEndpoint(
         endpointName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetMultiRegionEndpointResponse {
         let input = GetMultiRegionEndpointRequest(
             endpointName: endpointName
@@ -1835,7 +1835,7 @@ public struct SESv2: AWSService {
     /// Retrieve information about a specific reputation entity, including its reputation  management policy, customer-managed status, Amazon Web Services Amazon SES-managed status, and aggregate  sending status.  Reputation entities represent resources in your Amazon SES account that have reputation  tracking and management capabilities. The reputation impact reflects the highest  impact reputation finding for the entity. Reputation findings can be retrieved  using the ListRecommendations operation.
     @Sendable
     @inlinable
-    public func getReputationEntity(_ input: GetReputationEntityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetReputationEntityResponse {
+    public func getReputationEntity(_ input: GetReputationEntityRequest, logger: Logger = .current) async throws -> GetReputationEntityResponse {
         try await self.client.execute(
             operation: "GetReputationEntity", 
             path: "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}", 
@@ -1855,7 +1855,7 @@ public struct SESv2: AWSService {
     public func getReputationEntity(
         reputationEntityReference: String,
         reputationEntityType: ReputationEntityType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetReputationEntityResponse {
         let input = GetReputationEntityRequest(
             reputationEntityReference: reputationEntityReference, 
@@ -1867,7 +1867,7 @@ public struct SESv2: AWSService {
     /// Retrieves information about a specific email address that's on the suppression list for your account or for a specific tenant. To target a tenant's suppression list, specify the TenantName parameter. If you omit TenantName, the operation targets the account-level suppression list.
     @Sendable
     @inlinable
-    public func getSuppressedDestination(_ input: GetSuppressedDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSuppressedDestinationResponse {
+    public func getSuppressedDestination(_ input: GetSuppressedDestinationRequest, logger: Logger = .current) async throws -> GetSuppressedDestinationResponse {
         try await self.client.execute(
             operation: "GetSuppressedDestination", 
             path: "/v2/email/suppression/addresses/{EmailAddress}", 
@@ -1887,7 +1887,7 @@ public struct SESv2: AWSService {
     public func getSuppressedDestination(
         emailAddress: String,
         tenantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetSuppressedDestinationResponse {
         let input = GetSuppressedDestinationRequest(
             emailAddress: emailAddress, 
@@ -1899,7 +1899,7 @@ public struct SESv2: AWSService {
     /// Get information about a specific tenant, including the tenant's name, ID, ARN, creation timestamp, tags, sending status, and suppression attributes.
     @Sendable
     @inlinable
-    public func getTenant(_ input: GetTenantRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTenantResponse {
+    public func getTenant(_ input: GetTenantRequest, logger: Logger = .current) async throws -> GetTenantResponse {
         try await self.client.execute(
             operation: "GetTenant", 
             path: "/v2/email/tenants/get", 
@@ -1917,7 +1917,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func getTenant(
         tenantName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTenantResponse {
         let input = GetTenantRequest(
             tenantName: tenantName
@@ -1928,7 +1928,7 @@ public struct SESv2: AWSService {
     /// List all of the configuration sets associated with your account in the current region.  Configuration sets are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.
     @Sendable
     @inlinable
-    public func listConfigurationSets(_ input: ListConfigurationSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationSetsResponse {
+    public func listConfigurationSets(_ input: ListConfigurationSetsRequest, logger: Logger = .current) async throws -> ListConfigurationSetsResponse {
         try await self.client.execute(
             operation: "ListConfigurationSets", 
             path: "/v2/email/configuration-sets", 
@@ -1948,7 +1948,7 @@ public struct SESv2: AWSService {
     public func listConfigurationSets(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListConfigurationSetsResponse {
         let input = ListConfigurationSetsRequest(
             nextToken: nextToken, 
@@ -1960,7 +1960,7 @@ public struct SESv2: AWSService {
     /// Lists all of the contact lists available. If your output includes a "NextToken" field with a string value, this indicates there may be additional contacts on the filtered list - regardless of the number of contacts returned.
     @Sendable
     @inlinable
-    public func listContactLists(_ input: ListContactListsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactListsResponse {
+    public func listContactLists(_ input: ListContactListsRequest, logger: Logger = .current) async throws -> ListContactListsResponse {
         try await self.client.execute(
             operation: "ListContactLists", 
             path: "/v2/email/contact-lists", 
@@ -1980,7 +1980,7 @@ public struct SESv2: AWSService {
     public func listContactLists(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactListsResponse {
         let input = ListContactListsRequest(
             nextToken: nextToken, 
@@ -1992,7 +1992,7 @@ public struct SESv2: AWSService {
     /// Lists the contacts present in a specific contact list.
     @Sendable
     @inlinable
-    public func listContacts(_ input: ListContactsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContactsResponse {
+    public func listContacts(_ input: ListContactsRequest, logger: Logger = .current) async throws -> ListContactsResponse {
         try await self.client.execute(
             operation: "ListContacts", 
             path: "/v2/email/contact-lists/{ContactListName}/contacts/list", 
@@ -2016,7 +2016,7 @@ public struct SESv2: AWSService {
         filter: ListContactsFilter? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListContactsResponse {
         let input = ListContactsRequest(
             contactListName: contactListName, 
@@ -2030,7 +2030,7 @@ public struct SESv2: AWSService {
     /// Lists the existing custom verification email templates for your account in the current Amazon Web Services Region. For more information about custom verification email templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func listCustomVerificationEmailTemplates(_ input: ListCustomVerificationEmailTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomVerificationEmailTemplatesResponse {
+    public func listCustomVerificationEmailTemplates(_ input: ListCustomVerificationEmailTemplatesRequest, logger: Logger = .current) async throws -> ListCustomVerificationEmailTemplatesResponse {
         try await self.client.execute(
             operation: "ListCustomVerificationEmailTemplates", 
             path: "/v2/email/custom-verification-email-templates", 
@@ -2050,7 +2050,7 @@ public struct SESv2: AWSService {
     public func listCustomVerificationEmailTemplates(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListCustomVerificationEmailTemplatesResponse {
         let input = ListCustomVerificationEmailTemplatesRequest(
             nextToken: nextToken, 
@@ -2062,7 +2062,7 @@ public struct SESv2: AWSService {
     /// List all of the dedicated IP pools that exist in your Amazon Web Services account in the current Region.
     @Sendable
     @inlinable
-    public func listDedicatedIpPools(_ input: ListDedicatedIpPoolsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDedicatedIpPoolsResponse {
+    public func listDedicatedIpPools(_ input: ListDedicatedIpPoolsRequest, logger: Logger = .current) async throws -> ListDedicatedIpPoolsResponse {
         try await self.client.execute(
             operation: "ListDedicatedIpPools", 
             path: "/v2/email/dedicated-ip-pools", 
@@ -2082,7 +2082,7 @@ public struct SESv2: AWSService {
     public func listDedicatedIpPools(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDedicatedIpPoolsResponse {
         let input = ListDedicatedIpPoolsRequest(
             nextToken: nextToken, 
@@ -2094,7 +2094,7 @@ public struct SESv2: AWSService {
     /// Show a list of the predictive inbox placement tests that you've performed, regardless of their statuses. For predictive inbox placement tests that are complete, you can use the GetDeliverabilityTestReport operation to view the results.
     @Sendable
     @inlinable
-    public func listDeliverabilityTestReports(_ input: ListDeliverabilityTestReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeliverabilityTestReportsResponse {
+    public func listDeliverabilityTestReports(_ input: ListDeliverabilityTestReportsRequest, logger: Logger = .current) async throws -> ListDeliverabilityTestReportsResponse {
         try await self.client.execute(
             operation: "ListDeliverabilityTestReports", 
             path: "/v2/email/deliverability-dashboard/test-reports", 
@@ -2114,7 +2114,7 @@ public struct SESv2: AWSService {
     public func listDeliverabilityTestReports(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDeliverabilityTestReportsResponse {
         let input = ListDeliverabilityTestReportsRequest(
             nextToken: nextToken, 
@@ -2126,7 +2126,7 @@ public struct SESv2: AWSService {
     /// Retrieve deliverability data for all the campaigns that used a specific domain to send email during a specified time range. This data is available for a domain only if you enabled the Deliverability dashboard for the domain.
     @Sendable
     @inlinable
-    public func listDomainDeliverabilityCampaigns(_ input: ListDomainDeliverabilityCampaignsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainDeliverabilityCampaignsResponse {
+    public func listDomainDeliverabilityCampaigns(_ input: ListDomainDeliverabilityCampaignsRequest, logger: Logger = .current) async throws -> ListDomainDeliverabilityCampaignsResponse {
         try await self.client.execute(
             operation: "ListDomainDeliverabilityCampaigns", 
             path: "/v2/email/deliverability-dashboard/domains/{SubscribedDomain}/campaigns", 
@@ -2152,7 +2152,7 @@ public struct SESv2: AWSService {
         pageSize: Int? = nil,
         startDate: Date,
         subscribedDomain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDomainDeliverabilityCampaignsResponse {
         let input = ListDomainDeliverabilityCampaignsRequest(
             endDate: endDate, 
@@ -2167,7 +2167,7 @@ public struct SESv2: AWSService {
     /// Returns a list of all of the email identities that are associated with your Amazon Web Services account. An identity can be either an email address or a domain. This operation returns identities that are verified as well as those that aren't. This operation returns identities that are associated with Amazon SES and Amazon Pinpoint.
     @Sendable
     @inlinable
-    public func listEmailIdentities(_ input: ListEmailIdentitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEmailIdentitiesResponse {
+    public func listEmailIdentities(_ input: ListEmailIdentitiesRequest, logger: Logger = .current) async throws -> ListEmailIdentitiesResponse {
         try await self.client.execute(
             operation: "ListEmailIdentities", 
             path: "/v2/email/identities", 
@@ -2187,7 +2187,7 @@ public struct SESv2: AWSService {
     public func listEmailIdentities(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEmailIdentitiesResponse {
         let input = ListEmailIdentitiesRequest(
             nextToken: nextToken, 
@@ -2199,7 +2199,7 @@ public struct SESv2: AWSService {
     /// Lists the S/MIME certificates that are associated with the specified email identity. The results include certificates in all states, such as PROVISIONING, ACTIVE, INACTIVE, DEPROVISIONING, and FAILED. If a certificate has passed its expiration time, it's returned with a status of FAILED. We recommend using pagination to ensure that the operation returns quickly and successfully. When there are more results than fit in a single response, the response includes a NextToken value that you use in a subsequent call to retrieve the next set of results.
     @Sendable
     @inlinable
-    public func listEmailIdentityCertificates(_ input: ListEmailIdentityCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEmailIdentityCertificatesResponse {
+    public func listEmailIdentityCertificates(_ input: ListEmailIdentityCertificatesRequest, logger: Logger = .current) async throws -> ListEmailIdentityCertificatesResponse {
         try await self.client.execute(
             operation: "ListEmailIdentityCertificates", 
             path: "/v2/email/identity/certificates/list", 
@@ -2221,7 +2221,7 @@ public struct SESv2: AWSService {
         emailIdentity: String,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEmailIdentityCertificatesResponse {
         let input = ListEmailIdentityCertificatesRequest(
             emailIdentity: emailIdentity, 
@@ -2234,7 +2234,7 @@ public struct SESv2: AWSService {
     /// Lists the email templates present in your Amazon SES account in the current Amazon Web Services Region. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func listEmailTemplates(_ input: ListEmailTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEmailTemplatesResponse {
+    public func listEmailTemplates(_ input: ListEmailTemplatesRequest, logger: Logger = .current) async throws -> ListEmailTemplatesResponse {
         try await self.client.execute(
             operation: "ListEmailTemplates", 
             path: "/v2/email/templates", 
@@ -2254,7 +2254,7 @@ public struct SESv2: AWSService {
     public func listEmailTemplates(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEmailTemplatesResponse {
         let input = ListEmailTemplatesRequest(
             nextToken: nextToken, 
@@ -2266,7 +2266,7 @@ public struct SESv2: AWSService {
     /// Lists all of the export jobs.
     @Sendable
     @inlinable
-    public func listExportJobs(_ input: ListExportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportJobsResponse {
+    public func listExportJobs(_ input: ListExportJobsRequest, logger: Logger = .current) async throws -> ListExportJobsResponse {
         try await self.client.execute(
             operation: "ListExportJobs", 
             path: "/v2/email/list-export-jobs", 
@@ -2290,7 +2290,7 @@ public struct SESv2: AWSService {
         jobStatus: JobStatus? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListExportJobsResponse {
         let input = ListExportJobsRequest(
             exportSourceType: exportSourceType, 
@@ -2304,7 +2304,7 @@ public struct SESv2: AWSService {
     /// Lists all of the import jobs.
     @Sendable
     @inlinable
-    public func listImportJobs(_ input: ListImportJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportJobsResponse {
+    public func listImportJobs(_ input: ListImportJobsRequest, logger: Logger = .current) async throws -> ListImportJobsResponse {
         try await self.client.execute(
             operation: "ListImportJobs", 
             path: "/v2/email/import-jobs/list", 
@@ -2326,7 +2326,7 @@ public struct SESv2: AWSService {
         importDestinationType: ImportDestinationType? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportJobsResponse {
         let input = ListImportJobsRequest(
             importDestinationType: importDestinationType, 
@@ -2339,7 +2339,7 @@ public struct SESv2: AWSService {
     /// List the multi-region endpoints (global-endpoints). Only multi-region endpoints (global-endpoints) whose primary region is the AWS-Region where operation is executed will be listed.
     @Sendable
     @inlinable
-    public func listMultiRegionEndpoints(_ input: ListMultiRegionEndpointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListMultiRegionEndpointsResponse {
+    public func listMultiRegionEndpoints(_ input: ListMultiRegionEndpointsRequest, logger: Logger = .current) async throws -> ListMultiRegionEndpointsResponse {
         try await self.client.execute(
             operation: "ListMultiRegionEndpoints", 
             path: "/v2/email/multi-region-endpoints", 
@@ -2359,7 +2359,7 @@ public struct SESv2: AWSService {
     public func listMultiRegionEndpoints(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListMultiRegionEndpointsResponse {
         let input = ListMultiRegionEndpointsRequest(
             nextToken: nextToken, 
@@ -2371,7 +2371,7 @@ public struct SESv2: AWSService {
     /// Lists the recommendations present in your Amazon SES account in the current Amazon Web Services Region. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationsResponse {
+    public func listRecommendations(_ input: ListRecommendationsRequest, logger: Logger = .current) async throws -> ListRecommendationsResponse {
         try await self.client.execute(
             operation: "ListRecommendations", 
             path: "/v2/email/vdm/recommendations", 
@@ -2393,7 +2393,7 @@ public struct SESv2: AWSService {
         filter: [ListRecommendationsFilterKey: String]? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListRecommendationsResponse {
         let input = ListRecommendationsRequest(
             filter: filter, 
@@ -2406,7 +2406,7 @@ public struct SESv2: AWSService {
     /// List reputation entities in your Amazon SES account in the current Amazon Web Services Region.  You can filter the results by entity type, reputation impact, sending status,  or entity reference prefix.  Reputation entities represent resources in your account that have reputation  tracking and management capabilities. Use this operation to get an overview of  all entities and their current reputation status.
     @Sendable
     @inlinable
-    public func listReputationEntities(_ input: ListReputationEntitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListReputationEntitiesResponse {
+    public func listReputationEntities(_ input: ListReputationEntitiesRequest, logger: Logger = .current) async throws -> ListReputationEntitiesResponse {
         try await self.client.execute(
             operation: "ListReputationEntities", 
             path: "/v2/email/reputation/entities", 
@@ -2428,7 +2428,7 @@ public struct SESv2: AWSService {
         filter: [ReputationEntityFilterKey: String]? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListReputationEntitiesResponse {
         let input = ListReputationEntitiesRequest(
             filter: filter, 
@@ -2441,7 +2441,7 @@ public struct SESv2: AWSService {
     /// List all tenants associated with a specific resource. This operation returns a list of tenants that are associated with the specified resource. This is useful for understanding which tenants are currently using a particular resource such as an email identity, configuration set, or email template.
     @Sendable
     @inlinable
-    public func listResourceTenants(_ input: ListResourceTenantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceTenantsResponse {
+    public func listResourceTenants(_ input: ListResourceTenantsRequest, logger: Logger = .current) async throws -> ListResourceTenantsResponse {
         try await self.client.execute(
             operation: "ListResourceTenants", 
             path: "/v2/email/resources/tenants/list", 
@@ -2463,7 +2463,7 @@ public struct SESv2: AWSService {
         nextToken: String? = nil,
         pageSize: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListResourceTenantsResponse {
         let input = ListResourceTenantsRequest(
             nextToken: nextToken, 
@@ -2476,7 +2476,7 @@ public struct SESv2: AWSService {
     /// Retrieves a list of email addresses that are on the suppression list for your account or for a specific tenant. To target a tenant's suppression list, specify the TenantName parameter. If you omit TenantName, the operation targets the account-level suppression list.
     @Sendable
     @inlinable
-    public func listSuppressedDestinations(_ input: ListSuppressedDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSuppressedDestinationsResponse {
+    public func listSuppressedDestinations(_ input: ListSuppressedDestinationsRequest, logger: Logger = .current) async throws -> ListSuppressedDestinationsResponse {
         try await self.client.execute(
             operation: "ListSuppressedDestinations", 
             path: "/v2/email/suppression/addresses", 
@@ -2504,7 +2504,7 @@ public struct SESv2: AWSService {
         reasons: [SuppressionListReason]? = nil,
         startDate: Date? = nil,
         tenantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSuppressedDestinationsResponse {
         let input = ListSuppressedDestinationsRequest(
             endDate: endDate, 
@@ -2520,7 +2520,7 @@ public struct SESv2: AWSService {
     /// Retrieve a list of the tags (keys and values) that are associated with a specified resource. A tag is a label that you optionally define and associate with a resource. Each tag consists of a required tag key and an optional associated tag value. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/v2/email/tags", 
@@ -2538,7 +2538,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -2549,7 +2549,7 @@ public struct SESv2: AWSService {
     /// List all resources associated with a specific tenant. This operation returns a list of resources (email identities, configuration sets, or email templates) that are associated with the specified tenant. You can optionally filter the results by resource type.
     @Sendable
     @inlinable
-    public func listTenantResources(_ input: ListTenantResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTenantResourcesResponse {
+    public func listTenantResources(_ input: ListTenantResourcesRequest, logger: Logger = .current) async throws -> ListTenantResourcesResponse {
         try await self.client.execute(
             operation: "ListTenantResources", 
             path: "/v2/email/tenants/resources/list", 
@@ -2573,7 +2573,7 @@ public struct SESv2: AWSService {
         nextToken: String? = nil,
         pageSize: Int? = nil,
         tenantName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTenantResourcesResponse {
         let input = ListTenantResourcesRequest(
             filter: filter, 
@@ -2587,7 +2587,7 @@ public struct SESv2: AWSService {
     /// List all tenants associated with your account in the current Amazon Web Services Region. This operation returns basic information about each tenant, such as tenant name, ID, ARN, and creation timestamp.
     @Sendable
     @inlinable
-    public func listTenants(_ input: ListTenantsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTenantsResponse {
+    public func listTenants(_ input: ListTenantsRequest, logger: Logger = .current) async throws -> ListTenantsResponse {
         try await self.client.execute(
             operation: "ListTenants", 
             path: "/v2/email/tenants/list", 
@@ -2607,7 +2607,7 @@ public struct SESv2: AWSService {
     public func listTenants(
         nextToken: String? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTenantsResponse {
         let input = ListTenantsRequest(
             nextToken: nextToken, 
@@ -2619,7 +2619,7 @@ public struct SESv2: AWSService {
     /// Enable or disable the automatic warm-up feature for dedicated IP addresses.
     @Sendable
     @inlinable
-    public func putAccountDedicatedIpWarmupAttributes(_ input: PutAccountDedicatedIpWarmupAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountDedicatedIpWarmupAttributesResponse {
+    public func putAccountDedicatedIpWarmupAttributes(_ input: PutAccountDedicatedIpWarmupAttributesRequest, logger: Logger = .current) async throws -> PutAccountDedicatedIpWarmupAttributesResponse {
         try await self.client.execute(
             operation: "PutAccountDedicatedIpWarmupAttributes", 
             path: "/v2/email/account/dedicated-ips/warmup", 
@@ -2637,7 +2637,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func putAccountDedicatedIpWarmupAttributes(
         autoWarmupEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountDedicatedIpWarmupAttributesResponse {
         let input = PutAccountDedicatedIpWarmupAttributesRequest(
             autoWarmupEnabled: autoWarmupEnabled
@@ -2648,7 +2648,7 @@ public struct SESv2: AWSService {
     /// Update your Amazon SES account details.
     @Sendable
     @inlinable
-    public func putAccountDetails(_ input: PutAccountDetailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountDetailsResponse {
+    public func putAccountDetails(_ input: PutAccountDetailsRequest, logger: Logger = .current) async throws -> PutAccountDetailsResponse {
         try await self.client.execute(
             operation: "PutAccountDetails", 
             path: "/v2/email/account/details", 
@@ -2676,7 +2676,7 @@ public struct SESv2: AWSService {
         productionAccessEnabled: Bool? = nil,
         useCaseDescription: String? = nil,
         websiteURL: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountDetailsResponse {
         let input = PutAccountDetailsRequest(
             additionalContactEmailAddresses: additionalContactEmailAddresses, 
@@ -2692,7 +2692,7 @@ public struct SESv2: AWSService {
     /// Set the pricing plan for your Amazon SES account.
     @Sendable
     @inlinable
-    public func putAccountPricingAttributes(_ input: PutAccountPricingAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountPricingAttributesResponse {
+    public func putAccountPricingAttributes(_ input: PutAccountPricingAttributesRequest, logger: Logger = .current) async throws -> PutAccountPricingAttributesResponse {
         try await self.client.execute(
             operation: "PutAccountPricingAttributes", 
             path: "/v2/email/account/pricing-attributes", 
@@ -2710,7 +2710,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func putAccountPricingAttributes(
         plan: PricingPlan,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountPricingAttributesResponse {
         let input = PutAccountPricingAttributesRequest(
             plan: plan
@@ -2721,7 +2721,7 @@ public struct SESv2: AWSService {
     /// Enable or disable the ability of your account to send email.
     @Sendable
     @inlinable
-    public func putAccountSendingAttributes(_ input: PutAccountSendingAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountSendingAttributesResponse {
+    public func putAccountSendingAttributes(_ input: PutAccountSendingAttributesRequest, logger: Logger = .current) async throws -> PutAccountSendingAttributesResponse {
         try await self.client.execute(
             operation: "PutAccountSendingAttributes", 
             path: "/v2/email/account/sending", 
@@ -2739,7 +2739,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func putAccountSendingAttributes(
         sendingEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountSendingAttributesResponse {
         let input = PutAccountSendingAttributesRequest(
             sendingEnabled: sendingEnabled
@@ -2750,7 +2750,7 @@ public struct SESv2: AWSService {
     /// Change the settings for the account-level suppression list.
     @Sendable
     @inlinable
-    public func putAccountSuppressionAttributes(_ input: PutAccountSuppressionAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountSuppressionAttributesResponse {
+    public func putAccountSuppressionAttributes(_ input: PutAccountSuppressionAttributesRequest, logger: Logger = .current) async throws -> PutAccountSuppressionAttributesResponse {
         try await self.client.execute(
             operation: "PutAccountSuppressionAttributes", 
             path: "/v2/email/account/suppression", 
@@ -2770,7 +2770,7 @@ public struct SESv2: AWSService {
     public func putAccountSuppressionAttributes(
         suppressedReasons: [SuppressionListReason]? = nil,
         validationAttributes: SuppressionValidationAttributes? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountSuppressionAttributesResponse {
         let input = PutAccountSuppressionAttributesRequest(
             suppressedReasons: suppressedReasons, 
@@ -2782,7 +2782,7 @@ public struct SESv2: AWSService {
     /// Update your Amazon SES account VDM attributes. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func putAccountVdmAttributes(_ input: PutAccountVdmAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountVdmAttributesResponse {
+    public func putAccountVdmAttributes(_ input: PutAccountVdmAttributesRequest, logger: Logger = .current) async throws -> PutAccountVdmAttributesResponse {
         try await self.client.execute(
             operation: "PutAccountVdmAttributes", 
             path: "/v2/email/account/vdm", 
@@ -2800,7 +2800,7 @@ public struct SESv2: AWSService {
     @inlinable
     public func putAccountVdmAttributes(
         vdmAttributes: VdmAttributes,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountVdmAttributesResponse {
         let input = PutAccountVdmAttributesRequest(
             vdmAttributes: vdmAttributes
@@ -2811,7 +2811,7 @@ public struct SESv2: AWSService {
     /// Associate the configuration set with a MailManager archive. When you send email using the SendEmail or SendBulkEmail operations the message as it will be given to the receiving SMTP server will be archived, along with the recipient information.
     @Sendable
     @inlinable
-    public func putConfigurationSetArchivingOptions(_ input: PutConfigurationSetArchivingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationSetArchivingOptionsResponse {
+    public func putConfigurationSetArchivingOptions(_ input: PutConfigurationSetArchivingOptionsRequest, logger: Logger = .current) async throws -> PutConfigurationSetArchivingOptionsResponse {
         try await self.client.execute(
             operation: "PutConfigurationSetArchivingOptions", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/archiving-options", 
@@ -2831,7 +2831,7 @@ public struct SESv2: AWSService {
     public func putConfigurationSetArchivingOptions(
         archiveArn: String? = nil,
         configurationSetName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfigurationSetArchivingOptionsResponse {
         let input = PutConfigurationSetArchivingOptionsRequest(
             archiveArn: archiveArn, 
@@ -2843,7 +2843,7 @@ public struct SESv2: AWSService {
     /// Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools to create groups of dedicated IP addresses for sending specific types of email.
     @Sendable
     @inlinable
-    public func putConfigurationSetDeliveryOptions(_ input: PutConfigurationSetDeliveryOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationSetDeliveryOptionsResponse {
+    public func putConfigurationSetDeliveryOptions(_ input: PutConfigurationSetDeliveryOptionsRequest, logger: Logger = .current) async throws -> PutConfigurationSetDeliveryOptionsResponse {
         try await self.client.execute(
             operation: "PutConfigurationSetDeliveryOptions", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options", 
@@ -2867,7 +2867,7 @@ public struct SESv2: AWSService {
         maxDeliverySeconds: Int64? = nil,
         sendingPoolName: String? = nil,
         tlsPolicy: TlsPolicy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfigurationSetDeliveryOptionsResponse {
         let input = PutConfigurationSetDeliveryOptionsRequest(
             configurationSetName: configurationSetName, 
@@ -2881,7 +2881,7 @@ public struct SESv2: AWSService {
     /// Enable or disable collection of reputation metrics for emails that you send using a particular configuration set in a specific Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func putConfigurationSetReputationOptions(_ input: PutConfigurationSetReputationOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationSetReputationOptionsResponse {
+    public func putConfigurationSetReputationOptions(_ input: PutConfigurationSetReputationOptionsRequest, logger: Logger = .current) async throws -> PutConfigurationSetReputationOptionsResponse {
         try await self.client.execute(
             operation: "PutConfigurationSetReputationOptions", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/reputation-options", 
@@ -2901,7 +2901,7 @@ public struct SESv2: AWSService {
     public func putConfigurationSetReputationOptions(
         configurationSetName: String,
         reputationMetricsEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfigurationSetReputationOptionsResponse {
         let input = PutConfigurationSetReputationOptionsRequest(
             configurationSetName: configurationSetName, 
@@ -2913,7 +2913,7 @@ public struct SESv2: AWSService {
     /// Enable or disable email sending for messages that use a particular configuration set in a specific Amazon Web Services Region.
     @Sendable
     @inlinable
-    public func putConfigurationSetSendingOptions(_ input: PutConfigurationSetSendingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationSetSendingOptionsResponse {
+    public func putConfigurationSetSendingOptions(_ input: PutConfigurationSetSendingOptionsRequest, logger: Logger = .current) async throws -> PutConfigurationSetSendingOptionsResponse {
         try await self.client.execute(
             operation: "PutConfigurationSetSendingOptions", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/sending", 
@@ -2933,7 +2933,7 @@ public struct SESv2: AWSService {
     public func putConfigurationSetSendingOptions(
         configurationSetName: String,
         sendingEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfigurationSetSendingOptionsResponse {
         let input = PutConfigurationSetSendingOptionsRequest(
             configurationSetName: configurationSetName, 
@@ -2945,7 +2945,7 @@ public struct SESv2: AWSService {
     /// Specify the suppression list preferences for a configuration set. You can also use this operation to specify a SuppressionScope to override the suppression scope of the tenant or account for emails sent using this configuration set.
     @Sendable
     @inlinable
-    public func putConfigurationSetSuppressionOptions(_ input: PutConfigurationSetSuppressionOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationSetSuppressionOptionsResponse {
+    public func putConfigurationSetSuppressionOptions(_ input: PutConfigurationSetSuppressionOptionsRequest, logger: Logger = .current) async throws -> PutConfigurationSetSuppressionOptionsResponse {
         try await self.client.execute(
             operation: "PutConfigurationSetSuppressionOptions", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/suppression-options", 
@@ -2969,7 +2969,7 @@ public struct SESv2: AWSService {
         suppressedReasons: [SuppressionListReason]? = nil,
         suppressionScope: SuppressionListScope? = nil,
         validationOptions: SuppressionValidationOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfigurationSetSuppressionOptionsResponse {
         let input = PutConfigurationSetSuppressionOptionsRequest(
             configurationSetName: configurationSetName, 
@@ -2983,7 +2983,7 @@ public struct SESv2: AWSService {
     /// Specify a custom domain to use for open and click tracking elements in email that you send.
     @Sendable
     @inlinable
-    public func putConfigurationSetTrackingOptions(_ input: PutConfigurationSetTrackingOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationSetTrackingOptionsResponse {
+    public func putConfigurationSetTrackingOptions(_ input: PutConfigurationSetTrackingOptionsRequest, logger: Logger = .current) async throws -> PutConfigurationSetTrackingOptionsResponse {
         try await self.client.execute(
             operation: "PutConfigurationSetTrackingOptions", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/tracking-options", 
@@ -3005,7 +3005,7 @@ public struct SESv2: AWSService {
         configurationSetName: String,
         customRedirectDomain: String? = nil,
         httpsPolicy: HttpsPolicy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfigurationSetTrackingOptionsResponse {
         let input = PutConfigurationSetTrackingOptionsRequest(
             configurationSetName: configurationSetName, 
@@ -3018,7 +3018,7 @@ public struct SESv2: AWSService {
     /// Specify VDM preferences for email that you send using the configuration set. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func putConfigurationSetVdmOptions(_ input: PutConfigurationSetVdmOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationSetVdmOptionsResponse {
+    public func putConfigurationSetVdmOptions(_ input: PutConfigurationSetVdmOptionsRequest, logger: Logger = .current) async throws -> PutConfigurationSetVdmOptionsResponse {
         try await self.client.execute(
             operation: "PutConfigurationSetVdmOptions", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/vdm-options", 
@@ -3038,7 +3038,7 @@ public struct SESv2: AWSService {
     public func putConfigurationSetVdmOptions(
         configurationSetName: String,
         vdmOptions: VdmOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutConfigurationSetVdmOptionsResponse {
         let input = PutConfigurationSetVdmOptionsRequest(
             configurationSetName: configurationSetName, 
@@ -3050,7 +3050,7 @@ public struct SESv2: AWSService {
     /// Move a dedicated IP address to an existing dedicated IP pool.  The dedicated IP address that you specify must already exist, and must be associated with your Amazon Web Services account.   The dedicated IP pool you specify must already exist. You can create a new pool by using the CreateDedicatedIpPool operation.
     @Sendable
     @inlinable
-    public func putDedicatedIpInPool(_ input: PutDedicatedIpInPoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDedicatedIpInPoolResponse {
+    public func putDedicatedIpInPool(_ input: PutDedicatedIpInPoolRequest, logger: Logger = .current) async throws -> PutDedicatedIpInPoolResponse {
         try await self.client.execute(
             operation: "PutDedicatedIpInPool", 
             path: "/v2/email/dedicated-ips/{Ip}/pool", 
@@ -3070,7 +3070,7 @@ public struct SESv2: AWSService {
     public func putDedicatedIpInPool(
         destinationPoolName: String,
         ip: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDedicatedIpInPoolResponse {
         let input = PutDedicatedIpInPoolRequest(
             destinationPoolName: destinationPoolName, 
@@ -3082,7 +3082,7 @@ public struct SESv2: AWSService {
     /// Used to convert a dedicated IP pool to a different scaling mode.   MANAGED pools cannot be converted to STANDARD scaling mode.
     @Sendable
     @inlinable
-    public func putDedicatedIpPoolScalingAttributes(_ input: PutDedicatedIpPoolScalingAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDedicatedIpPoolScalingAttributesResponse {
+    public func putDedicatedIpPoolScalingAttributes(_ input: PutDedicatedIpPoolScalingAttributesRequest, logger: Logger = .current) async throws -> PutDedicatedIpPoolScalingAttributesResponse {
         try await self.client.execute(
             operation: "PutDedicatedIpPoolScalingAttributes", 
             path: "/v2/email/dedicated-ip-pools/{PoolName}/scaling", 
@@ -3102,7 +3102,7 @@ public struct SESv2: AWSService {
     public func putDedicatedIpPoolScalingAttributes(
         poolName: String,
         scalingMode: ScalingMode,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDedicatedIpPoolScalingAttributesResponse {
         let input = PutDedicatedIpPoolScalingAttributesRequest(
             poolName: poolName, 
@@ -3113,7 +3113,7 @@ public struct SESv2: AWSService {
 
     @Sendable
     @inlinable
-    public func putDedicatedIpWarmupAttributes(_ input: PutDedicatedIpWarmupAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDedicatedIpWarmupAttributesResponse {
+    public func putDedicatedIpWarmupAttributes(_ input: PutDedicatedIpWarmupAttributesRequest, logger: Logger = .current) async throws -> PutDedicatedIpWarmupAttributesResponse {
         try await self.client.execute(
             operation: "PutDedicatedIpWarmupAttributes", 
             path: "/v2/email/dedicated-ips/{Ip}/warmup", 
@@ -3132,7 +3132,7 @@ public struct SESv2: AWSService {
     public func putDedicatedIpWarmupAttributes(
         ip: String,
         warmupPercentage: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDedicatedIpWarmupAttributesResponse {
         let input = PutDedicatedIpWarmupAttributesRequest(
             ip: ip, 
@@ -3144,7 +3144,7 @@ public struct SESv2: AWSService {
     /// Enable or disable the Deliverability dashboard. When you enable the Deliverability dashboard, you gain access to reputation, deliverability, and other metrics for the domains that you use to send email. You also gain the ability to perform predictive inbox placement tests. When you use the Deliverability dashboard, you pay a monthly subscription charge, in addition to any other fees that you accrue by using Amazon SES and other Amazon Web Services services. For more information about the features and cost of a Deliverability dashboard subscription, see Amazon SES Pricing.
     @Sendable
     @inlinable
-    public func putDeliverabilityDashboardOption(_ input: PutDeliverabilityDashboardOptionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDeliverabilityDashboardOptionResponse {
+    public func putDeliverabilityDashboardOption(_ input: PutDeliverabilityDashboardOptionRequest, logger: Logger = .current) async throws -> PutDeliverabilityDashboardOptionResponse {
         try await self.client.execute(
             operation: "PutDeliverabilityDashboardOption", 
             path: "/v2/email/deliverability-dashboard", 
@@ -3164,7 +3164,7 @@ public struct SESv2: AWSService {
     public func putDeliverabilityDashboardOption(
         dashboardEnabled: Bool = false,
         subscribedDomains: [DomainDeliverabilityTrackingOption]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDeliverabilityDashboardOptionResponse {
         let input = PutDeliverabilityDashboardOptionRequest(
             dashboardEnabled: dashboardEnabled, 
@@ -3176,7 +3176,7 @@ public struct SESv2: AWSService {
     /// Used to associate a configuration set with an email identity.
     @Sendable
     @inlinable
-    public func putEmailIdentityConfigurationSetAttributes(_ input: PutEmailIdentityConfigurationSetAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEmailIdentityConfigurationSetAttributesResponse {
+    public func putEmailIdentityConfigurationSetAttributes(_ input: PutEmailIdentityConfigurationSetAttributesRequest, logger: Logger = .current) async throws -> PutEmailIdentityConfigurationSetAttributesResponse {
         try await self.client.execute(
             operation: "PutEmailIdentityConfigurationSetAttributes", 
             path: "/v2/email/identities/{EmailIdentity}/configuration-set", 
@@ -3196,7 +3196,7 @@ public struct SESv2: AWSService {
     public func putEmailIdentityConfigurationSetAttributes(
         configurationSetName: String? = nil,
         emailIdentity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEmailIdentityConfigurationSetAttributesResponse {
         let input = PutEmailIdentityConfigurationSetAttributesRequest(
             configurationSetName: configurationSetName, 
@@ -3208,7 +3208,7 @@ public struct SESv2: AWSService {
     /// Used to enable or disable DKIM authentication for an email identity.
     @Sendable
     @inlinable
-    public func putEmailIdentityDkimAttributes(_ input: PutEmailIdentityDkimAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEmailIdentityDkimAttributesResponse {
+    public func putEmailIdentityDkimAttributes(_ input: PutEmailIdentityDkimAttributesRequest, logger: Logger = .current) async throws -> PutEmailIdentityDkimAttributesResponse {
         try await self.client.execute(
             operation: "PutEmailIdentityDkimAttributes", 
             path: "/v2/email/identities/{EmailIdentity}/dkim", 
@@ -3228,7 +3228,7 @@ public struct SESv2: AWSService {
     public func putEmailIdentityDkimAttributes(
         emailIdentity: String,
         signingEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEmailIdentityDkimAttributesResponse {
         let input = PutEmailIdentityDkimAttributesRequest(
             emailIdentity: emailIdentity, 
@@ -3240,7 +3240,7 @@ public struct SESv2: AWSService {
     /// Used to configure or change the DKIM authentication settings for an email domain identity. You can use this operation to do any of the following:   Update the signing attributes for an identity that uses Bring Your Own DKIM (BYODKIM).   Update the key length that should be used for Easy DKIM.   Change from using no DKIM authentication to using Easy DKIM.   Change from using no DKIM authentication to using BYODKIM.   Change from using Easy DKIM to using BYODKIM.   Change from using BYODKIM to using Easy DKIM.
     @Sendable
     @inlinable
-    public func putEmailIdentityDkimSigningAttributes(_ input: PutEmailIdentityDkimSigningAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEmailIdentityDkimSigningAttributesResponse {
+    public func putEmailIdentityDkimSigningAttributes(_ input: PutEmailIdentityDkimSigningAttributesRequest, logger: Logger = .current) async throws -> PutEmailIdentityDkimSigningAttributesResponse {
         try await self.client.execute(
             operation: "PutEmailIdentityDkimSigningAttributes", 
             path: "/v2/email/identities/{EmailIdentity}/dkim/signing", 
@@ -3262,7 +3262,7 @@ public struct SESv2: AWSService {
         emailIdentity: String,
         signingAttributes: DkimSigningAttributes? = nil,
         signingAttributesOrigin: DkimSigningAttributesOrigin,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEmailIdentityDkimSigningAttributesResponse {
         let input = PutEmailIdentityDkimSigningAttributesRequest(
             emailIdentity: emailIdentity, 
@@ -3275,7 +3275,7 @@ public struct SESv2: AWSService {
     /// Used to enable or disable feedback forwarding for an identity. This setting determines what happens when an identity is used to send an email that results in a bounce or complaint event. If the value is true, you receive email notifications when bounce or complaint events occur. These notifications are sent to the address that you specified in the Return-Path header of the original email. You're required to have a method of tracking bounces and complaints. If you haven't set up another mechanism for receiving bounce or complaint notifications (for example, by setting up an event destination), you receive an email notification when these events occur (even if this setting is disabled).
     @Sendable
     @inlinable
-    public func putEmailIdentityFeedbackAttributes(_ input: PutEmailIdentityFeedbackAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEmailIdentityFeedbackAttributesResponse {
+    public func putEmailIdentityFeedbackAttributes(_ input: PutEmailIdentityFeedbackAttributesRequest, logger: Logger = .current) async throws -> PutEmailIdentityFeedbackAttributesResponse {
         try await self.client.execute(
             operation: "PutEmailIdentityFeedbackAttributes", 
             path: "/v2/email/identities/{EmailIdentity}/feedback", 
@@ -3295,7 +3295,7 @@ public struct SESv2: AWSService {
     public func putEmailIdentityFeedbackAttributes(
         emailForwardingEnabled: Bool? = nil,
         emailIdentity: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEmailIdentityFeedbackAttributesResponse {
         let input = PutEmailIdentityFeedbackAttributesRequest(
             emailForwardingEnabled: emailForwardingEnabled, 
@@ -3307,7 +3307,7 @@ public struct SESv2: AWSService {
     /// Used to enable or disable the custom Mail-From domain configuration for an email identity.
     @Sendable
     @inlinable
-    public func putEmailIdentityMailFromAttributes(_ input: PutEmailIdentityMailFromAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEmailIdentityMailFromAttributesResponse {
+    public func putEmailIdentityMailFromAttributes(_ input: PutEmailIdentityMailFromAttributesRequest, logger: Logger = .current) async throws -> PutEmailIdentityMailFromAttributesResponse {
         try await self.client.execute(
             operation: "PutEmailIdentityMailFromAttributes", 
             path: "/v2/email/identities/{EmailIdentity}/mail-from", 
@@ -3329,7 +3329,7 @@ public struct SESv2: AWSService {
         behaviorOnMxFailure: BehaviorOnMxFailure? = nil,
         emailIdentity: String,
         mailFromDomain: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEmailIdentityMailFromAttributesResponse {
         let input = PutEmailIdentityMailFromAttributesRequest(
             behaviorOnMxFailure: behaviorOnMxFailure, 
@@ -3342,7 +3342,7 @@ public struct SESv2: AWSService {
     /// Adds an email address to the suppression list for your account or for a specific tenant. To target a tenant's suppression list, specify the TenantName parameter. If you omit TenantName, the address is added to the account-level suppression list.
     @Sendable
     @inlinable
-    public func putSuppressedDestination(_ input: PutSuppressedDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSuppressedDestinationResponse {
+    public func putSuppressedDestination(_ input: PutSuppressedDestinationRequest, logger: Logger = .current) async throws -> PutSuppressedDestinationResponse {
         try await self.client.execute(
             operation: "PutSuppressedDestination", 
             path: "/v2/email/suppression/addresses", 
@@ -3364,7 +3364,7 @@ public struct SESv2: AWSService {
         emailAddress: String,
         reason: SuppressionListReason,
         tenantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutSuppressedDestinationResponse {
         let input = PutSuppressedDestinationRequest(
             emailAddress: emailAddress, 
@@ -3377,7 +3377,7 @@ public struct SESv2: AWSService {
     /// Configure the suppression list preferences for a tenant. Use this operation to enable or disable tenant-level suppression, or to change the suppressed reasons for a tenant. When you set the suppression scope to TENANT, Amazon SES maintains a separate suppression list for the tenant. When you set the scope to ACCOUNT, the tenant uses the account-level suppression list.
     @Sendable
     @inlinable
-    public func putTenantSuppressionAttributes(_ input: PutTenantSuppressionAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTenantSuppressionAttributesResponse {
+    public func putTenantSuppressionAttributes(_ input: PutTenantSuppressionAttributesRequest, logger: Logger = .current) async throws -> PutTenantSuppressionAttributesResponse {
         try await self.client.execute(
             operation: "PutTenantSuppressionAttributes", 
             path: "/v2/email/tenant/suppression", 
@@ -3399,7 +3399,7 @@ public struct SESv2: AWSService {
         suppressedReasons: [SuppressionListReason]? = nil,
         suppressionScope: SuppressionListScope? = nil,
         tenantName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutTenantSuppressionAttributesResponse {
         let input = PutTenantSuppressionAttributesRequest(
             suppressedReasons: suppressedReasons, 
@@ -3412,7 +3412,7 @@ public struct SESv2: AWSService {
     /// Composes an email message to multiple destinations.
     @Sendable
     @inlinable
-    public func sendBulkEmail(_ input: SendBulkEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendBulkEmailResponse {
+    public func sendBulkEmail(_ input: SendBulkEmailRequest, logger: Logger = .current) async throws -> SendBulkEmailResponse {
         try await self.client.execute(
             operation: "SendBulkEmail", 
             path: "/v2/email/outbound-bulk-emails", 
@@ -3452,7 +3452,7 @@ public struct SESv2: AWSService {
         fromEmailAddressIdentityArn: String? = nil,
         replyToAddresses: [String]? = nil,
         tenantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendBulkEmailResponse {
         let input = SendBulkEmailRequest(
             bulkEmailEntries: bulkEmailEntries, 
@@ -3474,7 +3474,7 @@ public struct SESv2: AWSService {
     /// Adds an email address to the list of identities for your Amazon SES account in the current Amazon Web Services Region and attempts to verify it. As a result of executing this operation, a customized verification email is sent to the specified address. To use this operation, you must first create a custom verification email template. For more information about creating and using custom verification email templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func sendCustomVerificationEmail(_ input: SendCustomVerificationEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendCustomVerificationEmailResponse {
+    public func sendCustomVerificationEmail(_ input: SendCustomVerificationEmailRequest, logger: Logger = .current) async throws -> SendCustomVerificationEmailResponse {
         try await self.client.execute(
             operation: "SendCustomVerificationEmail", 
             path: "/v2/email/outbound-custom-verification-emails", 
@@ -3496,7 +3496,7 @@ public struct SESv2: AWSService {
         configurationSetName: String? = nil,
         emailAddress: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendCustomVerificationEmailResponse {
         let input = SendCustomVerificationEmailRequest(
             configurationSetName: configurationSetName, 
@@ -3509,7 +3509,7 @@ public struct SESv2: AWSService {
     /// Sends an email message. You can use the Amazon SES API v2 to send the following types of messages:    Simple – A standard email message. When you create this type of message, you specify the sender, the recipient, and the message body, and Amazon SES assembles the message for you.    Raw – A raw, MIME-formatted email message. When you send this type of email, you have to specify all of the message headers, as well as the message body. You can use this message type to send messages that contain attachments. The message that you specify has to be a valid MIME message.    Templated – A message that contains personalization tags. When you send this type of email, Amazon SES API v2 automatically replaces the tags with values that you specify.
     @Sendable
     @inlinable
-    public func sendEmail(_ input: SendEmailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SendEmailResponse {
+    public func sendEmail(_ input: SendEmailRequest, logger: Logger = .current) async throws -> SendEmailResponse {
         try await self.client.execute(
             operation: "SendEmail", 
             path: "/v2/email/outbound-emails", 
@@ -3551,7 +3551,7 @@ public struct SESv2: AWSService {
         listManagementOptions: ListManagementOptions? = nil,
         replyToAddresses: [String]? = nil,
         tenantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SendEmailResponse {
         let input = SendEmailRequest(
             configurationOverrides: configurationOverrides, 
@@ -3574,7 +3574,7 @@ public struct SESv2: AWSService {
     /// Add one or more tags (keys and values) to a specified resource. A tag is a label that you optionally define and associate with a resource. Tags can help you categorize and manage resources in different ways, such as by purpose, owner, environment, or other criteria. A resource can have as many as 50 tags. Each tag consists of a required tag key and an associated tag value, both of which you define. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws -> TagResourceResponse {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/v2/email/tags", 
@@ -3594,7 +3594,7 @@ public struct SESv2: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TagResourceResponse {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -3606,7 +3606,7 @@ public struct SESv2: AWSService {
     /// Creates a preview of the MIME content of an email when provided with a template and a set of replacement data. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func testRenderEmailTemplate(_ input: TestRenderEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestRenderEmailTemplateResponse {
+    public func testRenderEmailTemplate(_ input: TestRenderEmailTemplateRequest, logger: Logger = .current) async throws -> TestRenderEmailTemplateResponse {
         try await self.client.execute(
             operation: "TestRenderEmailTemplate", 
             path: "/v2/email/templates/{TemplateName}/render", 
@@ -3626,7 +3626,7 @@ public struct SESv2: AWSService {
     public func testRenderEmailTemplate(
         templateData: String,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestRenderEmailTemplateResponse {
         let input = TestRenderEmailTemplateRequest(
             templateData: templateData, 
@@ -3638,7 +3638,7 @@ public struct SESv2: AWSService {
     /// Remove one or more tags (keys and values) from a specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws -> UntagResourceResponse {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/v2/email/tags", 
@@ -3658,7 +3658,7 @@ public struct SESv2: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UntagResourceResponse {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -3670,7 +3670,7 @@ public struct SESv2: AWSService {
     /// Updates an existing configuration set. This operation performs a partial update. Only the attributes that you include in the request are updated; any omitted attribute is left unchanged.
     @Sendable
     @inlinable
-    public func updateConfigurationSet(_ input: UpdateConfigurationSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationSetResponse {
+    public func updateConfigurationSet(_ input: UpdateConfigurationSetRequest, logger: Logger = .current) async throws -> UpdateConfigurationSetResponse {
         try await self.client.execute(
             operation: "UpdateConfigurationSet", 
             path: "/v2/email/update-configuration-sets", 
@@ -3690,7 +3690,7 @@ public struct SESv2: AWSService {
     public func updateConfigurationSet(
         configurationSetName: String,
         messageSecurityOptions: MessageSecurityOptions? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationSetResponse {
         let input = UpdateConfigurationSetRequest(
             configurationSetName: configurationSetName, 
@@ -3702,7 +3702,7 @@ public struct SESv2: AWSService {
     /// Update the configuration of an event destination for a configuration set.  Events include message sends, deliveries, opens, clicks, bounces, and complaints. Event destinations are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.
     @Sendable
     @inlinable
-    public func updateConfigurationSetEventDestination(_ input: UpdateConfigurationSetEventDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConfigurationSetEventDestinationResponse {
+    public func updateConfigurationSetEventDestination(_ input: UpdateConfigurationSetEventDestinationRequest, logger: Logger = .current) async throws -> UpdateConfigurationSetEventDestinationResponse {
         try await self.client.execute(
             operation: "UpdateConfigurationSetEventDestination", 
             path: "/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}", 
@@ -3724,7 +3724,7 @@ public struct SESv2: AWSService {
         configurationSetName: String,
         eventDestination: EventDestinationDefinition,
         eventDestinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateConfigurationSetEventDestinationResponse {
         let input = UpdateConfigurationSetEventDestinationRequest(
             configurationSetName: configurationSetName, 
@@ -3737,7 +3737,7 @@ public struct SESv2: AWSService {
     /// Updates a contact's preferences for a list.  You must specify all existing topic preferences in the TopicPreferences object, not just the ones that need updating; otherwise, all your existing preferences will be removed.
     @Sendable
     @inlinable
-    public func updateContact(_ input: UpdateContactRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactResponse {
+    public func updateContact(_ input: UpdateContactRequest, logger: Logger = .current) async throws -> UpdateContactResponse {
         try await self.client.execute(
             operation: "UpdateContact", 
             path: "/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}", 
@@ -3763,7 +3763,7 @@ public struct SESv2: AWSService {
         emailAddress: String,
         topicPreferences: [TopicPreference]? = nil,
         unsubscribeAll: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactResponse {
         let input = UpdateContactRequest(
             attributesData: attributesData, 
@@ -3778,7 +3778,7 @@ public struct SESv2: AWSService {
     /// Updates contact list metadata. This operation does a complete replacement.
     @Sendable
     @inlinable
-    public func updateContactList(_ input: UpdateContactListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactListResponse {
+    public func updateContactList(_ input: UpdateContactListRequest, logger: Logger = .current) async throws -> UpdateContactListResponse {
         try await self.client.execute(
             operation: "UpdateContactList", 
             path: "/v2/email/contact-lists/{ContactListName}", 
@@ -3800,7 +3800,7 @@ public struct SESv2: AWSService {
         contactListName: String,
         description: String? = nil,
         topics: [Topic]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateContactListResponse {
         let input = UpdateContactListRequest(
             contactListName: contactListName, 
@@ -3813,7 +3813,7 @@ public struct SESv2: AWSService {
     /// Updates an existing custom verification email template. For more information about custom verification email templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateCustomVerificationEmailTemplate(_ input: UpdateCustomVerificationEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomVerificationEmailTemplateResponse {
+    public func updateCustomVerificationEmailTemplate(_ input: UpdateCustomVerificationEmailTemplateRequest, logger: Logger = .current) async throws -> UpdateCustomVerificationEmailTemplateResponse {
         try await self.client.execute(
             operation: "UpdateCustomVerificationEmailTemplate", 
             path: "/v2/email/custom-verification-email-templates/{TemplateName}", 
@@ -3841,7 +3841,7 @@ public struct SESv2: AWSService {
         templateContent: String,
         templateName: String,
         templateSubject: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateCustomVerificationEmailTemplateResponse {
         let input = UpdateCustomVerificationEmailTemplateRequest(
             failureRedirectionURL: failureRedirectionURL, 
@@ -3857,7 +3857,7 @@ public struct SESv2: AWSService {
     /// Updates the specified sending authorization policy for the given identity (an email address or a domain). This API returns successfully even if a policy with the specified name does not exist.  This API is for the identity owner only. If you have not verified the identity, this API will return an error.  Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateEmailIdentityPolicy(_ input: UpdateEmailIdentityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEmailIdentityPolicyResponse {
+    public func updateEmailIdentityPolicy(_ input: UpdateEmailIdentityPolicyRequest, logger: Logger = .current) async throws -> UpdateEmailIdentityPolicyResponse {
         try await self.client.execute(
             operation: "UpdateEmailIdentityPolicy", 
             path: "/v2/email/identities/{EmailIdentity}/policies/{PolicyName}", 
@@ -3879,7 +3879,7 @@ public struct SESv2: AWSService {
         emailIdentity: String,
         policy: String,
         policyName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEmailIdentityPolicyResponse {
         let input = UpdateEmailIdentityPolicyRequest(
             emailIdentity: emailIdentity, 
@@ -3892,7 +3892,7 @@ public struct SESv2: AWSService {
     /// Updates an email template. Email templates enable you to send personalized email to one or more destinations in a single API operation. For more information, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
-    public func updateEmailTemplate(_ input: UpdateEmailTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEmailTemplateResponse {
+    public func updateEmailTemplate(_ input: UpdateEmailTemplateRequest, logger: Logger = .current) async throws -> UpdateEmailTemplateResponse {
         try await self.client.execute(
             operation: "UpdateEmailTemplate", 
             path: "/v2/email/templates/{TemplateName}", 
@@ -3912,7 +3912,7 @@ public struct SESv2: AWSService {
     public func updateEmailTemplate(
         templateContent: EmailTemplateContent,
         templateName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEmailTemplateResponse {
         let input = UpdateEmailTemplateRequest(
             templateContent: templateContent, 
@@ -3924,7 +3924,7 @@ public struct SESv2: AWSService {
     /// Update the customer-managed sending status for a reputation entity. This allows  you to enable, disable, or reinstate sending for the entity. The customer-managed status works in conjunction with the Amazon Web Services Amazon SES-managed status to determine the overall sending capability. When you update the customer-managed status, the Amazon Web Services Amazon SES-managed status remains unchanged. If Amazon Web Services Amazon SES has disabled the entity, it will not be allowed to send regardless of the customer-managed status setting. When you reinstate an entity through the customer-managed status, it can continue sending only if the Amazon Web Services Amazon SES-managed status also permits sending, even if there are active reputation findings, until the findings are resolved or new violations occur.
     @Sendable
     @inlinable
-    public func updateReputationEntityCustomerManagedStatus(_ input: UpdateReputationEntityCustomerManagedStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReputationEntityCustomerManagedStatusResponse {
+    public func updateReputationEntityCustomerManagedStatus(_ input: UpdateReputationEntityCustomerManagedStatusRequest, logger: Logger = .current) async throws -> UpdateReputationEntityCustomerManagedStatusResponse {
         try await self.client.execute(
             operation: "UpdateReputationEntityCustomerManagedStatus", 
             path: "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/customer-managed-status", 
@@ -3946,7 +3946,7 @@ public struct SESv2: AWSService {
         reputationEntityReference: String,
         reputationEntityType: ReputationEntityType,
         sendingStatus: SendingStatus,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReputationEntityCustomerManagedStatusResponse {
         let input = UpdateReputationEntityCustomerManagedStatusRequest(
             reputationEntityReference: reputationEntityReference, 
@@ -3959,7 +3959,7 @@ public struct SESv2: AWSService {
     /// Update the reputation management policy for a reputation entity. The policy  determines how the entity responds to reputation findings, such as automatically  pausing sending when certain thresholds are exceeded. Reputation management policies are Amazon Web Services Amazon SES-managed (predefined policies). You can select from none, standard, and strict policies.
     @Sendable
     @inlinable
-    public func updateReputationEntityPolicy(_ input: UpdateReputationEntityPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateReputationEntityPolicyResponse {
+    public func updateReputationEntityPolicy(_ input: UpdateReputationEntityPolicyRequest, logger: Logger = .current) async throws -> UpdateReputationEntityPolicyResponse {
         try await self.client.execute(
             operation: "UpdateReputationEntityPolicy", 
             path: "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/policy", 
@@ -3981,7 +3981,7 @@ public struct SESv2: AWSService {
         reputationEntityPolicy: String,
         reputationEntityReference: String,
         reputationEntityType: ReputationEntityType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateReputationEntityPolicyResponse {
         let input = UpdateReputationEntityPolicyRequest(
             reputationEntityPolicy: reputationEntityPolicy, 
@@ -4013,7 +4013,7 @@ extension SESv2 {
     @inlinable
     public func getDedicatedIpsPaginator(
         _ input: GetDedicatedIpsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetDedicatedIpsRequest, GetDedicatedIpsResponse> {
         return .init(
             input: input,
@@ -4033,7 +4033,7 @@ extension SESv2 {
     public func getDedicatedIpsPaginator(
         pageSize: Int? = nil,
         poolName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetDedicatedIpsRequest, GetDedicatedIpsResponse> {
         let input = GetDedicatedIpsRequest(
             pageSize: pageSize, 
@@ -4050,7 +4050,7 @@ extension SESv2 {
     @inlinable
     public func listConfigurationSetsPaginator(
         _ input: ListConfigurationSetsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListConfigurationSetsRequest, ListConfigurationSetsResponse> {
         return .init(
             input: input,
@@ -4068,7 +4068,7 @@ extension SESv2 {
     @inlinable
     public func listConfigurationSetsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListConfigurationSetsRequest, ListConfigurationSetsResponse> {
         let input = ListConfigurationSetsRequest(
             pageSize: pageSize
@@ -4084,7 +4084,7 @@ extension SESv2 {
     @inlinable
     public func listContactListsPaginator(
         _ input: ListContactListsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactListsRequest, ListContactListsResponse> {
         return .init(
             input: input,
@@ -4102,7 +4102,7 @@ extension SESv2 {
     @inlinable
     public func listContactListsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactListsRequest, ListContactListsResponse> {
         let input = ListContactListsRequest(
             pageSize: pageSize
@@ -4118,7 +4118,7 @@ extension SESv2 {
     @inlinable
     public func listContactsPaginator(
         _ input: ListContactsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListContactsRequest, ListContactsResponse> {
         return .init(
             input: input,
@@ -4140,7 +4140,7 @@ extension SESv2 {
         contactListName: String,
         filter: ListContactsFilter? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListContactsRequest, ListContactsResponse> {
         let input = ListContactsRequest(
             contactListName: contactListName, 
@@ -4158,7 +4158,7 @@ extension SESv2 {
     @inlinable
     public func listCustomVerificationEmailTemplatesPaginator(
         _ input: ListCustomVerificationEmailTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListCustomVerificationEmailTemplatesRequest, ListCustomVerificationEmailTemplatesResponse> {
         return .init(
             input: input,
@@ -4176,7 +4176,7 @@ extension SESv2 {
     @inlinable
     public func listCustomVerificationEmailTemplatesPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListCustomVerificationEmailTemplatesRequest, ListCustomVerificationEmailTemplatesResponse> {
         let input = ListCustomVerificationEmailTemplatesRequest(
             pageSize: pageSize
@@ -4192,7 +4192,7 @@ extension SESv2 {
     @inlinable
     public func listDedicatedIpPoolsPaginator(
         _ input: ListDedicatedIpPoolsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDedicatedIpPoolsRequest, ListDedicatedIpPoolsResponse> {
         return .init(
             input: input,
@@ -4210,7 +4210,7 @@ extension SESv2 {
     @inlinable
     public func listDedicatedIpPoolsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDedicatedIpPoolsRequest, ListDedicatedIpPoolsResponse> {
         let input = ListDedicatedIpPoolsRequest(
             pageSize: pageSize
@@ -4226,7 +4226,7 @@ extension SESv2 {
     @inlinable
     public func listDeliverabilityTestReportsPaginator(
         _ input: ListDeliverabilityTestReportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDeliverabilityTestReportsRequest, ListDeliverabilityTestReportsResponse> {
         return .init(
             input: input,
@@ -4244,7 +4244,7 @@ extension SESv2 {
     @inlinable
     public func listDeliverabilityTestReportsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDeliverabilityTestReportsRequest, ListDeliverabilityTestReportsResponse> {
         let input = ListDeliverabilityTestReportsRequest(
             pageSize: pageSize
@@ -4260,7 +4260,7 @@ extension SESv2 {
     @inlinable
     public func listDomainDeliverabilityCampaignsPaginator(
         _ input: ListDomainDeliverabilityCampaignsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListDomainDeliverabilityCampaignsRequest, ListDomainDeliverabilityCampaignsResponse> {
         return .init(
             input: input,
@@ -4284,7 +4284,7 @@ extension SESv2 {
         pageSize: Int? = nil,
         startDate: Date,
         subscribedDomain: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListDomainDeliverabilityCampaignsRequest, ListDomainDeliverabilityCampaignsResponse> {
         let input = ListDomainDeliverabilityCampaignsRequest(
             endDate: endDate, 
@@ -4303,7 +4303,7 @@ extension SESv2 {
     @inlinable
     public func listEmailIdentitiesPaginator(
         _ input: ListEmailIdentitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEmailIdentitiesRequest, ListEmailIdentitiesResponse> {
         return .init(
             input: input,
@@ -4321,7 +4321,7 @@ extension SESv2 {
     @inlinable
     public func listEmailIdentitiesPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEmailIdentitiesRequest, ListEmailIdentitiesResponse> {
         let input = ListEmailIdentitiesRequest(
             pageSize: pageSize
@@ -4337,7 +4337,7 @@ extension SESv2 {
     @inlinable
     public func listEmailIdentityCertificatesPaginator(
         _ input: ListEmailIdentityCertificatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEmailIdentityCertificatesRequest, ListEmailIdentityCertificatesResponse> {
         return .init(
             input: input,
@@ -4357,7 +4357,7 @@ extension SESv2 {
     public func listEmailIdentityCertificatesPaginator(
         emailIdentity: String,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEmailIdentityCertificatesRequest, ListEmailIdentityCertificatesResponse> {
         let input = ListEmailIdentityCertificatesRequest(
             emailIdentity: emailIdentity, 
@@ -4374,7 +4374,7 @@ extension SESv2 {
     @inlinable
     public func listEmailTemplatesPaginator(
         _ input: ListEmailTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEmailTemplatesRequest, ListEmailTemplatesResponse> {
         return .init(
             input: input,
@@ -4392,7 +4392,7 @@ extension SESv2 {
     @inlinable
     public func listEmailTemplatesPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEmailTemplatesRequest, ListEmailTemplatesResponse> {
         let input = ListEmailTemplatesRequest(
             pageSize: pageSize
@@ -4408,7 +4408,7 @@ extension SESv2 {
     @inlinable
     public func listExportJobsPaginator(
         _ input: ListExportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListExportJobsRequest, ListExportJobsResponse> {
         return .init(
             input: input,
@@ -4430,7 +4430,7 @@ extension SESv2 {
         exportSourceType: ExportSourceType? = nil,
         jobStatus: JobStatus? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListExportJobsRequest, ListExportJobsResponse> {
         let input = ListExportJobsRequest(
             exportSourceType: exportSourceType, 
@@ -4448,7 +4448,7 @@ extension SESv2 {
     @inlinable
     public func listImportJobsPaginator(
         _ input: ListImportJobsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportJobsRequest, ListImportJobsResponse> {
         return .init(
             input: input,
@@ -4468,7 +4468,7 @@ extension SESv2 {
     public func listImportJobsPaginator(
         importDestinationType: ImportDestinationType? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportJobsRequest, ListImportJobsResponse> {
         let input = ListImportJobsRequest(
             importDestinationType: importDestinationType, 
@@ -4485,7 +4485,7 @@ extension SESv2 {
     @inlinable
     public func listMultiRegionEndpointsPaginator(
         _ input: ListMultiRegionEndpointsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListMultiRegionEndpointsRequest, ListMultiRegionEndpointsResponse> {
         return .init(
             input: input,
@@ -4503,7 +4503,7 @@ extension SESv2 {
     @inlinable
     public func listMultiRegionEndpointsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListMultiRegionEndpointsRequest, ListMultiRegionEndpointsResponse> {
         let input = ListMultiRegionEndpointsRequest(
             pageSize: pageSize
@@ -4519,7 +4519,7 @@ extension SESv2 {
     @inlinable
     public func listRecommendationsPaginator(
         _ input: ListRecommendationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         return .init(
             input: input,
@@ -4539,7 +4539,7 @@ extension SESv2 {
     public func listRecommendationsPaginator(
         filter: [ListRecommendationsFilterKey: String]? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListRecommendationsRequest, ListRecommendationsResponse> {
         let input = ListRecommendationsRequest(
             filter: filter, 
@@ -4556,7 +4556,7 @@ extension SESv2 {
     @inlinable
     public func listReputationEntitiesPaginator(
         _ input: ListReputationEntitiesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListReputationEntitiesRequest, ListReputationEntitiesResponse> {
         return .init(
             input: input,
@@ -4576,7 +4576,7 @@ extension SESv2 {
     public func listReputationEntitiesPaginator(
         filter: [ReputationEntityFilterKey: String]? = nil,
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListReputationEntitiesRequest, ListReputationEntitiesResponse> {
         let input = ListReputationEntitiesRequest(
             filter: filter, 
@@ -4593,7 +4593,7 @@ extension SESv2 {
     @inlinable
     public func listResourceTenantsPaginator(
         _ input: ListResourceTenantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListResourceTenantsRequest, ListResourceTenantsResponse> {
         return .init(
             input: input,
@@ -4613,7 +4613,7 @@ extension SESv2 {
     public func listResourceTenantsPaginator(
         pageSize: Int? = nil,
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListResourceTenantsRequest, ListResourceTenantsResponse> {
         let input = ListResourceTenantsRequest(
             pageSize: pageSize, 
@@ -4630,7 +4630,7 @@ extension SESv2 {
     @inlinable
     public func listSuppressedDestinationsPaginator(
         _ input: ListSuppressedDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSuppressedDestinationsRequest, ListSuppressedDestinationsResponse> {
         return .init(
             input: input,
@@ -4656,7 +4656,7 @@ extension SESv2 {
         reasons: [SuppressionListReason]? = nil,
         startDate: Date? = nil,
         tenantName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSuppressedDestinationsRequest, ListSuppressedDestinationsResponse> {
         let input = ListSuppressedDestinationsRequest(
             endDate: endDate, 
@@ -4676,7 +4676,7 @@ extension SESv2 {
     @inlinable
     public func listTenantResourcesPaginator(
         _ input: ListTenantResourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTenantResourcesRequest, ListTenantResourcesResponse> {
         return .init(
             input: input,
@@ -4698,7 +4698,7 @@ extension SESv2 {
         filter: [ListTenantResourcesFilterKey: String]? = nil,
         pageSize: Int? = nil,
         tenantName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTenantResourcesRequest, ListTenantResourcesResponse> {
         let input = ListTenantResourcesRequest(
             filter: filter, 
@@ -4716,7 +4716,7 @@ extension SESv2 {
     @inlinable
     public func listTenantsPaginator(
         _ input: ListTenantsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTenantsRequest, ListTenantsResponse> {
         return .init(
             input: input,
@@ -4734,7 +4734,7 @@ extension SESv2 {
     @inlinable
     public func listTenantsPaginator(
         pageSize: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTenantsRequest, ListTenantsResponse> {
         let input = ListTenantsRequest(
             pageSize: pageSize

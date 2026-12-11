@@ -170,7 +170,7 @@ public struct CloudWatchLogs: AWSService {
     /// Associates the specified KMS key with either one log group in the account, or with all stored CloudWatch Logs query insights results in the account. When you use AssociateKmsKey, you specify either the logGroupName parameter or the resourceIdentifier parameter. You can't specify both of those parameters in the same operation.   Specify the logGroupName parameter to cause log events ingested into that log group to be encrypted with that key. Only the log events ingested after the key is associated are encrypted with that key. Associating a KMS key with a log group overrides any existing associations between the log group and a KMS key. After a KMS key is associated with a log group, all newly ingested data for the log group is encrypted using the KMS key. This association is stored as long as the data encrypted with the KMS key is still within CloudWatch Logs. This enables CloudWatch Logs to decrypt this data whenever it is requested. Associating a key with a log group does not cause the results of queries of that log group to be encrypted with that key. To have query results encrypted with a KMS key, you must use an AssociateKmsKey operation with the resourceIdentifier parameter that specifies a query-result resource.    Specify the resourceIdentifier parameter with a query-result resource, to use that key to encrypt the stored results of all future StartQuery operations in the account. The response from a GetQueryResults operation will still return the query results in plain text. Even if you have not associated a key with your query results, the query results are encrypted when stored, using the default CloudWatch Logs method. If you run a query from a monitoring account that queries logs in a source account, the query results key from the monitoring account, if any, is used.    If you delete the key that is used to encrypt log events or log group query results, then all the associated stored log events or query results that were encrypted with that key will be unencryptable and unusable.   CloudWatch Logs supports only symmetric KMS keys. Do not associate an asymmetric KMS key with your log group or query results. For more information, see Using Symmetric and Asymmetric Keys.  It can take up to 5 minutes for this operation to take effect. If you attempt to associate a KMS key with a log group but the KMS key does not exist or the KMS key is disabled, you receive an InvalidParameterException error.
     @Sendable
     @inlinable
-    public func associateKmsKey(_ input: AssociateKmsKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func associateKmsKey(_ input: AssociateKmsKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "AssociateKmsKey", 
             path: "/", 
@@ -192,7 +192,7 @@ public struct CloudWatchLogs: AWSService {
         kmsKeyId: String,
         logGroupName: String? = nil,
         resourceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = AssociateKmsKeyRequest(
             kmsKeyId: kmsKeyId, 
@@ -205,7 +205,7 @@ public struct CloudWatchLogs: AWSService {
     /// Associates a data source with an S3 Table Integration for query access in the 'logs' namespace. This enables querying log data using analytics engines that support Iceberg such as Amazon Athena, Amazon Redshift, and Apache Spark.
     @Sendable
     @inlinable
-    public func associateSourceToS3TableIntegration(_ input: AssociateSourceToS3TableIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateSourceToS3TableIntegrationResponse {
+    public func associateSourceToS3TableIntegration(_ input: AssociateSourceToS3TableIntegrationRequest, logger: Logger = .current) async throws -> AssociateSourceToS3TableIntegrationResponse {
         try await self.client.execute(
             operation: "AssociateSourceToS3TableIntegration", 
             path: "/", 
@@ -225,7 +225,7 @@ public struct CloudWatchLogs: AWSService {
     public func associateSourceToS3TableIntegration(
         dataSource: DataSource,
         integrationArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AssociateSourceToS3TableIntegrationResponse {
         let input = AssociateSourceToS3TableIntegrationRequest(
             dataSource: dataSource, 
@@ -237,7 +237,7 @@ public struct CloudWatchLogs: AWSService {
     /// Cancels the specified export task. The task must be in the PENDING or RUNNING state.
     @Sendable
     @inlinable
-    public func cancelExportTask(_ input: CancelExportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func cancelExportTask(_ input: CancelExportTaskRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CancelExportTask", 
             path: "/", 
@@ -255,7 +255,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func cancelExportTask(
         taskId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CancelExportTaskRequest(
             taskId: taskId
@@ -266,7 +266,7 @@ public struct CloudWatchLogs: AWSService {
     /// Cancels an active import task and stops importing data from the CloudTrail Lake Event Data Store.
     @Sendable
     @inlinable
-    public func cancelImportTask(_ input: CancelImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelImportTaskResponse {
+    public func cancelImportTask(_ input: CancelImportTaskRequest, logger: Logger = .current) async throws -> CancelImportTaskResponse {
         try await self.client.execute(
             operation: "CancelImportTask", 
             path: "/", 
@@ -284,7 +284,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func cancelImportTask(
         importId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelImportTaskResponse {
         let input = CancelImportTaskRequest(
             importId: importId
@@ -295,7 +295,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates a delivery. A delivery is a connection between a logical delivery source and a logical delivery destination that you have already created. Only some Amazon Web Services services support being configured as a delivery source using this operation. These services are listed as Supported [V2 Permissions] in the table at Enabling logging from Amazon Web Services services.  A delivery destination can represent a log group in CloudWatch Logs, an Amazon S3 bucket, a delivery stream in Firehose, or X-Ray. To configure logs delivery between a supported Amazon Web Services service and a destination, you must do the following:   Create a delivery source, which is a logical object that represents the resource that is actually sending the logs. For more information, see PutDeliverySource.   Create a delivery destination, which is a logical object that represents the actual delivery destination. For more information, see PutDeliveryDestination.   If you are delivering logs cross-account, you must use PutDeliveryDestinationPolicy in the destination account to assign an IAM policy to the destination. This policy allows delivery to that destination.    Use CreateDelivery to create a delivery by pairing exactly one delivery source and one delivery destination.    You can configure a single delivery source to send logs to multiple destinations by creating multiple deliveries. You can also create multiple deliveries to configure multiple delivery sources to send logs to the same delivery destination. To update an existing delivery configuration, use UpdateDeliveryConfiguration.
     @Sendable
     @inlinable
-    public func createDelivery(_ input: CreateDeliveryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDeliveryResponse {
+    public func createDelivery(_ input: CreateDeliveryRequest, logger: Logger = .current) async throws -> CreateDeliveryResponse {
         try await self.client.execute(
             operation: "CreateDelivery", 
             path: "/", 
@@ -323,7 +323,7 @@ public struct CloudWatchLogs: AWSService {
         recordFields: [String]? = nil,
         s3DeliveryConfiguration: S3DeliveryConfiguration? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDeliveryResponse {
         let input = CreateDeliveryRequest(
             deliveryDestinationArn: deliveryDestinationArn, 
@@ -339,7 +339,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates an export task so that you can efficiently export data from a log group to an Amazon S3 bucket. When you perform a CreateExportTask operation, you must use credentials that have permission to write to the S3 bucket that you specify as the destination. Exporting log data to S3 buckets that are encrypted by KMS is supported. Exporting log data to Amazon S3 buckets that have S3 Object Lock enabled with a retention period is also supported. Exporting to S3 buckets that are encrypted with AES-256 is supported.  This is an asynchronous call. If all the required information is provided, this operation initiates an export task and responds with the ID of the task. After the task has started, you can use DescribeExportTasks to get the status of the export task. Each account can only have one active (RUNNING or PENDING) export task at a time. To cancel an export task, use CancelExportTask. You can export logs from multiple log groups or multiple time ranges to the same S3 bucket. To separate log data for each export task, specify a prefix to be used as the Amazon S3 key prefix for all exported objects.  We recommend that you don't regularly export to Amazon S3 as a way to continuously archive your logs. For that use case, we instead recommend that you use subscriptions. For more information about subscriptions, see Real-time processing of log data with subscriptions.   Time-based sorting on chunks of log data inside an exported file is not guaranteed. You can sort the exported log field data by using Linux utilities.
     @Sendable
     @inlinable
-    public func createExportTask(_ input: CreateExportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExportTaskResponse {
+    public func createExportTask(_ input: CreateExportTaskRequest, logger: Logger = .current) async throws -> CreateExportTaskResponse {
         try await self.client.execute(
             operation: "CreateExportTask", 
             path: "/", 
@@ -369,7 +369,7 @@ public struct CloudWatchLogs: AWSService {
         logStreamNamePrefix: String? = nil,
         taskName: String? = nil,
         to: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateExportTaskResponse {
         let input = CreateExportTaskRequest(
             destination: destination, 
@@ -386,7 +386,7 @@ public struct CloudWatchLogs: AWSService {
     /// Starts an import from a data source to CloudWatch Log and creates a managed log group as the destination for the imported data. Currently, CloudTrail Event Data Store is the only supported data source.  The import task must satisfy the following constraints:   The specified source must be in an ACTIVE state.   The API caller must have permissions to access the data in the provided source and to perform iam:PassRole on the provided import role which has the same permissions, as described below.   The provided IAM role must trust the "cloudtrail.amazonaws.com" principal and have the following permissions:   cloudtrail:GetEventDataStoreData   logs:CreateLogGroup   logs:CreateLogStream   logs:PutResourcePolicy   (If source has an associated Amazon Web Services KMS Key) kms:Decrypt   (If source has an associated Amazon Web Services KMS Key) kms:GenerateDataKey   Example IAM policy for provided import role:  [ { "Effect": "Allow", "Action": "iam:PassRole", "Resource": "arn:aws:iam::123456789012:role/apiCallerCredentials", "Condition": { "StringLike": { "iam:AssociatedResourceARN": "arn:aws:logs:us-east-1:123456789012:log-group:aws/cloudtrail/f1d45bff-d0e3-4868-b5d9-2eb678aa32fb:*" } } }, { "Effect": "Allow", "Action": [ "cloudtrail:GetEventDataStoreData" ], "Resource": [ "arn:aws:cloudtrail:us-east-1:123456789012:eventdatastore/f1d45bff-d0e3-4868-b5d9-2eb678aa32fb" ] }, { "Effect": "Allow", "Action": [ "logs:CreateImportTask", "logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutResourcePolicy" ], "Resource": [ "arn:aws:logs:us-east-1:123456789012:log-group:/aws/cloudtrail/*" ] }, { "Effect": "Allow", "Action": [ "kms:Decrypt", "kms:GenerateDataKey" ], "Resource": [ "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012" ] } ]    If the import source has a customer managed key, the "cloudtrail.amazonaws.com" principal needs permissions to perform kms:Decrypt and kms:GenerateDataKey.   There can be no more than 3 active imports per account at a given time.   The startEventTime must be less than or equal to endEventTime.   The data being imported must be within the specified source's retention period.
     @Sendable
     @inlinable
-    public func createImportTask(_ input: CreateImportTaskRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImportTaskResponse {
+    public func createImportTask(_ input: CreateImportTaskRequest, logger: Logger = .current) async throws -> CreateImportTaskResponse {
         try await self.client.execute(
             operation: "CreateImportTask", 
             path: "/", 
@@ -408,7 +408,7 @@ public struct CloudWatchLogs: AWSService {
         importFilter: ImportFilter? = nil,
         importRoleArn: String,
         importSourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateImportTaskResponse {
         let input = CreateImportTaskRequest(
             importFilter: importFilter, 
@@ -421,7 +421,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates an anomaly detector that regularly scans one or more log groups and look for patterns and anomalies in the logs. An anomaly detector can help surface issues by automatically discovering anomalies in your log event traffic. An anomaly detector uses machine learning algorithms to scan log events and find patterns. A pattern is a shared text structure that recurs among your log fields. Patterns provide a useful tool for analyzing large sets of logs because a large number of log events can often be compressed into a few patterns. The anomaly detector uses pattern recognition to find anomalies, which are unusual log events. It uses the evaluationFrequency to compare current log events and patterns with trained baselines.  Fields within a pattern are called tokens. Fields that vary within a pattern, such as a request ID or timestamp, are referred to as dynamic tokens and represented by .  The following is an example of a pattern:  [INFO] Request time:  ms  This pattern represents log events like [INFO] Request time: 327 ms and other similar log events that differ only by the number, in this csse 327. When the pattern is displayed, the different numbers are replaced by    Any parts of log events that are masked as sensitive data are not scanned for anomalies. For more information about masking sensitive data, see Help protect sensitive log data with masking.
     @Sendable
     @inlinable
-    public func createLogAnomalyDetector(_ input: CreateLogAnomalyDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLogAnomalyDetectorResponse {
+    public func createLogAnomalyDetector(_ input: CreateLogAnomalyDetectorRequest, logger: Logger = .current) async throws -> CreateLogAnomalyDetectorResponse {
         try await self.client.execute(
             operation: "CreateLogAnomalyDetector", 
             path: "/", 
@@ -451,7 +451,7 @@ public struct CloudWatchLogs: AWSService {
         kmsKeyId: String? = nil,
         logGroupArnList: [String],
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLogAnomalyDetectorResponse {
         let input = CreateLogAnomalyDetectorRequest(
             anomalyVisibilityTime: anomalyVisibilityTime, 
@@ -468,7 +468,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates a log group with the specified name. You can create up to 1,000,000 log groups per Region per account. You must use the following guidelines when naming a log group:   Log group names must be unique within a Region for an Amazon Web Services account.   Log group names can be between 1 and 512 characters long.   Log group names consist of the following characters: a-z, A-Z, 0-9, '_' (underscore), '-' (hyphen), '/' (forward slash), '.' (period), and '#' (number sign)   Log group names can't start with the string aws/    When you create a log group, by default the log events in the log group do not expire. To set a retention policy so that events expire and are deleted after a specified time, use PutRetentionPolicy. If you associate an KMS key with the log group, ingested data is encrypted using the KMS key. This association is stored as long as the data encrypted with the KMS key is still within CloudWatch Logs. This enables CloudWatch Logs to decrypt this data whenever it is requested. If you attempt to associate a KMS key with the log group but the KMS key does not exist or the KMS key is disabled, you receive an InvalidParameterException error.   CloudWatch Logs supports only symmetric KMS keys. Do not associate an asymmetric KMS key with your log group. For more information, see Using Symmetric and Asymmetric Keys.
     @Sendable
     @inlinable
-    public func createLogGroup(_ input: CreateLogGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createLogGroup(_ input: CreateLogGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateLogGroup", 
             path: "/", 
@@ -494,7 +494,7 @@ public struct CloudWatchLogs: AWSService {
         logGroupClass: LogGroupClass? = nil,
         logGroupName: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateLogGroupRequest(
             deletionProtectionEnabled: deletionProtectionEnabled, 
@@ -509,7 +509,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates a log stream for the specified log group. A log stream is a sequence of log events that originate from a single source, such as an application instance or a resource that is being monitored. There is no limit on the number of log streams that you can create for a log group. There is a limit of 50 TPS on CreateLogStream operations, after which transactions are throttled. You must use the following guidelines when naming a log stream:   Log stream names must be unique within the log group.   Log stream names can be between 1 and 512 characters long.   Don't use ':' (colon) or '*' (asterisk) characters.
     @Sendable
     @inlinable
-    public func createLogStream(_ input: CreateLogStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func createLogStream(_ input: CreateLogStreamRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "CreateLogStream", 
             path: "/", 
@@ -529,7 +529,7 @@ public struct CloudWatchLogs: AWSService {
     public func createLogStream(
         logGroupName: String,
         logStreamName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = CreateLogStreamRequest(
             logGroupName: logGroupName, 
@@ -541,7 +541,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates a lookup table by uploading CSV data or from CloudWatch Logs query results. You can use lookup tables to enrich log data in CloudWatch Logs queries with reference data such as user details, application names, or error descriptions. The table name must be unique within your account and Region. You must specify either tableBody or queryId, but not both. If you use tableBody, the CSV content must include a header row with column names, use UTF-8 encoding, and not exceed 10 MB.
     @Sendable
     @inlinable
-    public func createLookupTable(_ input: CreateLookupTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLookupTableResponse {
+    public func createLookupTable(_ input: CreateLookupTableRequest, logger: Logger = .current) async throws -> CreateLookupTableResponse {
         try await self.client.execute(
             operation: "CreateLookupTable", 
             path: "/", 
@@ -569,7 +569,7 @@ public struct CloudWatchLogs: AWSService {
         queryId: String? = nil,
         tableBody: String? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateLookupTableResponse {
         let input = CreateLookupTableRequest(
             description: description, 
@@ -585,7 +585,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates a scheduled query that runs CloudWatch Logs Insights queries at regular intervals. Scheduled queries enable proactive monitoring by automatically executing queries to detect patterns and anomalies in your log data. Query results can be delivered to Amazon S3 for analysis or further processing.
     @Sendable
     @inlinable
-    public func createScheduledQuery(_ input: CreateScheduledQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScheduledQueryResponse {
+    public func createScheduledQuery(_ input: CreateScheduledQueryRequest, logger: Logger = .current) async throws -> CreateScheduledQueryResponse {
         try await self.client.execute(
             operation: "CreateScheduledQuery", 
             path: "/", 
@@ -631,7 +631,7 @@ public struct CloudWatchLogs: AWSService {
         state: ScheduledQueryState? = nil,
         tags: [String: String]? = nil,
         timezone: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateScheduledQueryResponse {
         let input = CreateScheduledQueryRequest(
             description: description, 
@@ -656,7 +656,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a CloudWatch Logs account policy. This stops the account-wide policy from applying to log groups or data sources in the account. If you delete a data protection policy or subscription filter policy, any log-group level policies of those types remain in effect. This operation supports deletion of data source-based field index policies, including facet configurations, in addition to log group-based policies. To use this operation, you must be signed on with the correct permissions depending on the type of policy that you are deleting.   To delete a data protection policy, you must have the logs:DeleteDataProtectionPolicy and logs:DeleteAccountPolicy permissions.   To delete a subscription filter policy, you must have the logs:DeleteSubscriptionFilter and logs:DeleteAccountPolicy permissions.   To delete a transformer policy, you must have the logs:DeleteTransformer and logs:DeleteAccountPolicy permissions.   To delete a field index policy, you must have the logs:DeleteIndexPolicy and logs:DeleteAccountPolicy permissions. If you delete a field index policy that included facet configurations, those facets will no longer be available for interactive exploration in the CloudWatch Logs Insights console. However, facet data is retained for up to 30 days.   If you delete a field index policy, the indexing of the log events that happened before you deleted the policy will still be used for up to 30 days to improve CloudWatch Logs Insights queries.
     @Sendable
     @inlinable
-    public func deleteAccountPolicy(_ input: DeleteAccountPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteAccountPolicy(_ input: DeleteAccountPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteAccountPolicy", 
             path: "/", 
@@ -676,7 +676,7 @@ public struct CloudWatchLogs: AWSService {
     public func deleteAccountPolicy(
         policyName: String,
         policyType: PolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteAccountPolicyRequest(
             policyName: policyName, 
@@ -688,7 +688,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the data protection policy from the specified log group.  For more information about data protection policies, see PutDataProtectionPolicy.
     @Sendable
     @inlinable
-    public func deleteDataProtectionPolicy(_ input: DeleteDataProtectionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDataProtectionPolicy(_ input: DeleteDataProtectionPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDataProtectionPolicy", 
             path: "/", 
@@ -706,7 +706,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteDataProtectionPolicy(
         logGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDataProtectionPolicyRequest(
             logGroupIdentifier: logGroupIdentifier
@@ -717,7 +717,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a delivery. A delivery is a connection between a logical delivery source and a logical delivery destination. Deleting a delivery only deletes the connection between the delivery source and delivery destination. It does not delete the delivery destination or the delivery source.
     @Sendable
     @inlinable
-    public func deleteDelivery(_ input: DeleteDeliveryRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDelivery(_ input: DeleteDeliveryRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDelivery", 
             path: "/", 
@@ -735,7 +735,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteDelivery(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeliveryRequest(
             id: id
@@ -746,7 +746,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a delivery destination. A delivery is a connection between a logical delivery source and a logical delivery destination. You can't delete a delivery destination if any current deliveries are associated with it. To find whether any deliveries are associated with this delivery destination, use the DescribeDeliveries operation and check the deliveryDestinationArn field in the results.
     @Sendable
     @inlinable
-    public func deleteDeliveryDestination(_ input: DeleteDeliveryDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeliveryDestination(_ input: DeleteDeliveryDestinationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeliveryDestination", 
             path: "/", 
@@ -764,7 +764,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteDeliveryDestination(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeliveryDestinationRequest(
             name: name
@@ -775,7 +775,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a delivery destination policy. For more information about these policies, see PutDeliveryDestinationPolicy.
     @Sendable
     @inlinable
-    public func deleteDeliveryDestinationPolicy(_ input: DeleteDeliveryDestinationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeliveryDestinationPolicy(_ input: DeleteDeliveryDestinationPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeliveryDestinationPolicy", 
             path: "/", 
@@ -793,7 +793,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteDeliveryDestinationPolicy(
         deliveryDestinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeliveryDestinationPolicyRequest(
             deliveryDestinationName: deliveryDestinationName
@@ -804,7 +804,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a delivery source. A delivery is a connection between a logical delivery source and a logical delivery destination. You can't delete a delivery source if any current deliveries are associated with it. To find whether any deliveries are associated with this delivery source, use the DescribeDeliveries operation and check the deliverySourceName field in the results.
     @Sendable
     @inlinable
-    public func deleteDeliverySource(_ input: DeleteDeliverySourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDeliverySource(_ input: DeleteDeliverySourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDeliverySource", 
             path: "/", 
@@ -822,7 +822,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteDeliverySource(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDeliverySourceRequest(
             name: name
@@ -833,7 +833,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the specified destination, and eventually disables all the subscription filters that publish to it. This operation does not delete the physical resource encapsulated by the destination.
     @Sendable
     @inlinable
-    public func deleteDestination(_ input: DeleteDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteDestination(_ input: DeleteDestinationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteDestination", 
             path: "/", 
@@ -851,7 +851,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteDestination(
         destinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteDestinationRequest(
             destinationName: destinationName
@@ -862,7 +862,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a log-group level field index policy that was applied to a single log group. The indexing of the log events that happened before you delete the policy will still be used for as many as 30 days to improve CloudWatch Logs Insights queries. If the deleted policy included facet configurations, those facets will no longer be available for interactive exploration in the CloudWatch Logs Insights console for this log group. However, facet data is retained for up to 30 days. You can't use this operation to delete an account-level index policy. Instead, use DeleteAccountPolicy. If you delete a log-group level field index policy and there is an account-level field index policy, in a few minutes the log group begins using that account-wide policy to index new incoming log events. This operation only affects log group-level policies, including any facet configurations, and preserves any data source-based account policies that may apply to the log group.
     @Sendable
     @inlinable
-    public func deleteIndexPolicy(_ input: DeleteIndexPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIndexPolicyResponse {
+    public func deleteIndexPolicy(_ input: DeleteIndexPolicyRequest, logger: Logger = .current) async throws -> DeleteIndexPolicyResponse {
         try await self.client.execute(
             operation: "DeleteIndexPolicy", 
             path: "/", 
@@ -880,7 +880,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteIndexPolicy(
         logGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIndexPolicyResponse {
         let input = DeleteIndexPolicyRequest(
             logGroupIdentifier: logGroupIdentifier
@@ -891,7 +891,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the integration between CloudWatch Logs and OpenSearch Service. If your integration has active vended logs dashboards, you must specify true for the force parameter, otherwise the operation will fail. If you delete the integration by setting force to true, all your vended logs dashboards powered by OpenSearch Service will be deleted and the data that was on them will no longer be accessible.
     @Sendable
     @inlinable
-    public func deleteIntegration(_ input: DeleteIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntegrationResponse {
+    public func deleteIntegration(_ input: DeleteIntegrationRequest, logger: Logger = .current) async throws -> DeleteIntegrationResponse {
         try await self.client.execute(
             operation: "DeleteIntegration", 
             path: "/", 
@@ -911,7 +911,7 @@ public struct CloudWatchLogs: AWSService {
     public func deleteIntegration(
         force: Bool? = nil,
         integrationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteIntegrationResponse {
         let input = DeleteIntegrationRequest(
             force: force, 
@@ -923,7 +923,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the specified CloudWatch Logs anomaly detector.
     @Sendable
     @inlinable
-    public func deleteLogAnomalyDetector(_ input: DeleteLogAnomalyDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLogAnomalyDetector(_ input: DeleteLogAnomalyDetectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLogAnomalyDetector", 
             path: "/", 
@@ -941,7 +941,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteLogAnomalyDetector(
         anomalyDetectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLogAnomalyDetectorRequest(
             anomalyDetectorArn: anomalyDetectorArn
@@ -952,7 +952,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the specified log group and permanently deletes all the archived log events associated with the log group.
     @Sendable
     @inlinable
-    public func deleteLogGroup(_ input: DeleteLogGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLogGroup(_ input: DeleteLogGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLogGroup", 
             path: "/", 
@@ -970,7 +970,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteLogGroup(
         logGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLogGroupRequest(
             logGroupName: logGroupName
@@ -981,7 +981,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the specified log stream and permanently deletes all the archived log events associated with the log stream.
     @Sendable
     @inlinable
-    public func deleteLogStream(_ input: DeleteLogStreamRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLogStream(_ input: DeleteLogStreamRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLogStream", 
             path: "/", 
@@ -1001,7 +1001,7 @@ public struct CloudWatchLogs: AWSService {
     public func deleteLogStream(
         logGroupName: String,
         logStreamName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLogStreamRequest(
             logGroupName: logGroupName, 
@@ -1013,7 +1013,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a lookup table permanently. This operation cannot be undone. Queries that reference a deleted table will return an error. Before deleting a lookup table, review any saved queries or dashboards that may reference it.
     @Sendable
     @inlinable
-    public func deleteLookupTable(_ input: DeleteLookupTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteLookupTable(_ input: DeleteLookupTableRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteLookupTable", 
             path: "/", 
@@ -1031,7 +1031,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteLookupTable(
         lookupTableArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteLookupTableRequest(
             lookupTableArn: lookupTableArn
@@ -1042,7 +1042,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the specified metric filter.
     @Sendable
     @inlinable
-    public func deleteMetricFilter(_ input: DeleteMetricFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteMetricFilter(_ input: DeleteMetricFilterRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteMetricFilter", 
             path: "/", 
@@ -1062,7 +1062,7 @@ public struct CloudWatchLogs: AWSService {
     public func deleteMetricFilter(
         filterName: String,
         logGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteMetricFilterRequest(
             filterName: filterName, 
@@ -1074,7 +1074,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a saved CloudWatch Logs Insights query definition. A query definition contains details about a saved CloudWatch Logs Insights query. Each DeleteQueryDefinition operation can delete one query definition. You must have the logs:DeleteQueryDefinition permission to be able to perform this operation.
     @Sendable
     @inlinable
-    public func deleteQueryDefinition(_ input: DeleteQueryDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQueryDefinitionResponse {
+    public func deleteQueryDefinition(_ input: DeleteQueryDefinitionRequest, logger: Logger = .current) async throws -> DeleteQueryDefinitionResponse {
         try await self.client.execute(
             operation: "DeleteQueryDefinition", 
             path: "/", 
@@ -1092,7 +1092,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteQueryDefinition(
         queryDefinitionId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteQueryDefinitionResponse {
         let input = DeleteQueryDefinitionRequest(
             queryDefinitionId: queryDefinitionId
@@ -1103,7 +1103,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a resource policy from this account. This revokes the access of the identities in that policy to put log events to this account.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -1125,7 +1125,7 @@ public struct CloudWatchLogs: AWSService {
         expectedRevisionId: String? = nil,
         policyName: String? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteResourcePolicyRequest(
             expectedRevisionId: expectedRevisionId, 
@@ -1138,7 +1138,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the specified retention policy. Log events do not expire if they belong to log groups without a retention policy.
     @Sendable
     @inlinable
-    public func deleteRetentionPolicy(_ input: DeleteRetentionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteRetentionPolicy(_ input: DeleteRetentionPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteRetentionPolicy", 
             path: "/", 
@@ -1156,7 +1156,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteRetentionPolicy(
         logGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteRetentionPolicyRequest(
             logGroupName: logGroupName
@@ -1167,7 +1167,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a scheduled query and stops all future executions. This operation also removes any configured actions and associated resources.
     @Sendable
     @inlinable
-    public func deleteScheduledQuery(_ input: DeleteScheduledQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduledQueryResponse {
+    public func deleteScheduledQuery(_ input: DeleteScheduledQueryRequest, logger: Logger = .current) async throws -> DeleteScheduledQueryResponse {
         try await self.client.execute(
             operation: "DeleteScheduledQuery", 
             path: "/", 
@@ -1185,7 +1185,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteScheduledQuery(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteScheduledQueryResponse {
         let input = DeleteScheduledQueryRequest(
             identifier: identifier
@@ -1196,7 +1196,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the specified subscription filter.
     @Sendable
     @inlinable
-    public func deleteSubscriptionFilter(_ input: DeleteSubscriptionFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSubscriptionFilter(_ input: DeleteSubscriptionFilterRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSubscriptionFilter", 
             path: "/", 
@@ -1216,7 +1216,7 @@ public struct CloudWatchLogs: AWSService {
     public func deleteSubscriptionFilter(
         filterName: String,
         logGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSubscriptionFilterRequest(
             filterName: filterName, 
@@ -1228,7 +1228,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes a syslog configuration for a log group. After deletion, syslog data is no longer ingested through the specified VPC endpoint.
     @Sendable
     @inlinable
-    public func deleteSyslogConfiguration(_ input: DeleteSyslogConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteSyslogConfiguration(_ input: DeleteSyslogConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteSyslogConfiguration", 
             path: "/", 
@@ -1248,7 +1248,7 @@ public struct CloudWatchLogs: AWSService {
     public func deleteSyslogConfiguration(
         logGroupIdentifier: String,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteSyslogConfigurationRequest(
             logGroupIdentifier: logGroupIdentifier, 
@@ -1260,7 +1260,7 @@ public struct CloudWatchLogs: AWSService {
     /// Deletes the log transformer for the specified log group. As soon as you do this, the transformation of incoming log events according to that transformer stops. If this account has an account-level transformer that applies to this log group, the log group begins using that account-level transformer when this log-group level transformer is deleted. After you delete a transformer, be sure to edit any metric filters or subscription filters that relied on the transformed versions of the log events.
     @Sendable
     @inlinable
-    public func deleteTransformer(_ input: DeleteTransformerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func deleteTransformer(_ input: DeleteTransformerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DeleteTransformer", 
             path: "/", 
@@ -1278,7 +1278,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func deleteTransformer(
         logGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DeleteTransformerRequest(
             logGroupIdentifier: logGroupIdentifier
@@ -1289,7 +1289,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of all CloudWatch Logs account policies in the account. To use this operation, you must be signed on with the correct permissions depending on the type of policy that you are retrieving information for.   To see data protection policies, you must have the logs:GetDataProtectionPolicy and logs:DescribeAccountPolicies permissions.   To see subscription filter policies, you must have the logs:DescribeSubscriptionFilters and logs:DescribeAccountPolicies permissions.   To see transformer policies, you must have the logs:GetTransformer and logs:DescribeAccountPolicies permissions.   To see field index policies, you must have the logs:DescribeIndexPolicies and logs:DescribeAccountPolicies permissions.
     @Sendable
     @inlinable
-    public func describeAccountPolicies(_ input: DescribeAccountPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccountPoliciesResponse {
+    public func describeAccountPolicies(_ input: DescribeAccountPoliciesRequest, logger: Logger = .current) async throws -> DescribeAccountPoliciesResponse {
         try await self.client.execute(
             operation: "DescribeAccountPolicies", 
             path: "/", 
@@ -1313,7 +1313,7 @@ public struct CloudWatchLogs: AWSService {
         nextToken: String? = nil,
         policyName: String? = nil,
         policyType: PolicyType,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeAccountPoliciesResponse {
         let input = DescribeAccountPoliciesRequest(
             accountIdentifiers: accountIdentifiers, 
@@ -1327,7 +1327,7 @@ public struct CloudWatchLogs: AWSService {
     /// Use this operation to return the valid and default values that are used when creating delivery sources, delivery destinations, and deliveries. For more information about deliveries, see CreateDelivery.
     @Sendable
     @inlinable
-    public func describeConfigurationTemplates(_ input: DescribeConfigurationTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConfigurationTemplatesResponse {
+    public func describeConfigurationTemplates(_ input: DescribeConfigurationTemplatesRequest, logger: Logger = .current) async throws -> DescribeConfigurationTemplatesResponse {
         try await self.client.execute(
             operation: "DescribeConfigurationTemplates", 
             path: "/", 
@@ -1355,7 +1355,7 @@ public struct CloudWatchLogs: AWSService {
         nextToken: String? = nil,
         resourceTypes: [String]? = nil,
         service: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeConfigurationTemplatesResponse {
         let input = DescribeConfigurationTemplatesRequest(
             deliveryDestinationTypes: deliveryDestinationTypes, 
@@ -1371,7 +1371,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves a list of the deliveries that have been created in the account. A delivery is a connection between a  delivery source and a  delivery destination . A delivery source represents an Amazon Web Services resource that sends logs to an logs delivery destination. The destination can be CloudWatch Logs, Amazon S3, Firehose or X-Ray. Only some Amazon Web Services services support being configured as a delivery source. These services are listed in Enable logging from Amazon Web Services services.
     @Sendable
     @inlinable
-    public func describeDeliveries(_ input: DescribeDeliveriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDeliveriesResponse {
+    public func describeDeliveries(_ input: DescribeDeliveriesRequest, logger: Logger = .current) async throws -> DescribeDeliveriesResponse {
         try await self.client.execute(
             operation: "DescribeDeliveries", 
             path: "/", 
@@ -1391,7 +1391,7 @@ public struct CloudWatchLogs: AWSService {
     public func describeDeliveries(
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDeliveriesResponse {
         let input = DescribeDeliveriesRequest(
             limit: limit, 
@@ -1403,7 +1403,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves a list of the delivery destinations that have been created in the account.
     @Sendable
     @inlinable
-    public func describeDeliveryDestinations(_ input: DescribeDeliveryDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDeliveryDestinationsResponse {
+    public func describeDeliveryDestinations(_ input: DescribeDeliveryDestinationsRequest, logger: Logger = .current) async throws -> DescribeDeliveryDestinationsResponse {
         try await self.client.execute(
             operation: "DescribeDeliveryDestinations", 
             path: "/", 
@@ -1423,7 +1423,7 @@ public struct CloudWatchLogs: AWSService {
     public func describeDeliveryDestinations(
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDeliveryDestinationsResponse {
         let input = DescribeDeliveryDestinationsRequest(
             limit: limit, 
@@ -1435,7 +1435,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves a list of the delivery sources that have been created in the account.
     @Sendable
     @inlinable
-    public func describeDeliverySources(_ input: DescribeDeliverySourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDeliverySourcesResponse {
+    public func describeDeliverySources(_ input: DescribeDeliverySourcesRequest, logger: Logger = .current) async throws -> DescribeDeliverySourcesResponse {
         try await self.client.execute(
             operation: "DescribeDeliverySources", 
             path: "/", 
@@ -1455,7 +1455,7 @@ public struct CloudWatchLogs: AWSService {
     public func describeDeliverySources(
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDeliverySourcesResponse {
         let input = DescribeDeliverySourcesRequest(
             limit: limit, 
@@ -1467,7 +1467,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists all your destinations. The results are ASCII-sorted by destination name.
     @Sendable
     @inlinable
-    public func describeDestinations(_ input: DescribeDestinationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDestinationsResponse {
+    public func describeDestinations(_ input: DescribeDestinationsRequest, logger: Logger = .current) async throws -> DescribeDestinationsResponse {
         try await self.client.execute(
             operation: "DescribeDestinations", 
             path: "/", 
@@ -1489,7 +1489,7 @@ public struct CloudWatchLogs: AWSService {
         destinationNamePrefix: String? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeDestinationsResponse {
         let input = DescribeDestinationsRequest(
             destinationNamePrefix: destinationNamePrefix, 
@@ -1502,7 +1502,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists the specified export tasks. You can list all your export tasks or filter the results based on task ID or task status.
     @Sendable
     @inlinable
-    public func describeExportTasks(_ input: DescribeExportTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeExportTasksResponse {
+    public func describeExportTasks(_ input: DescribeExportTasksRequest, logger: Logger = .current) async throws -> DescribeExportTasksResponse {
         try await self.client.execute(
             operation: "DescribeExportTasks", 
             path: "/", 
@@ -1526,7 +1526,7 @@ public struct CloudWatchLogs: AWSService {
         nextToken: String? = nil,
         statusCode: ExportTaskStatusCode? = nil,
         taskId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeExportTasksResponse {
         let input = DescribeExportTasksRequest(
             limit: limit, 
@@ -1540,7 +1540,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of field indexes discovered in log data. By default, the response includes the DEFAULT, CUSTOM, and INACTIVE index categories. To return indexes from other categories, use the indexCategories parameter. For more information about field index policies, see PutIndexPolicy.
     @Sendable
     @inlinable
-    public func describeFieldIndexes(_ input: DescribeFieldIndexesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeFieldIndexesResponse {
+    public func describeFieldIndexes(_ input: DescribeFieldIndexesRequest, logger: Logger = .current) async throws -> DescribeFieldIndexesResponse {
         try await self.client.execute(
             operation: "DescribeFieldIndexes", 
             path: "/", 
@@ -1562,7 +1562,7 @@ public struct CloudWatchLogs: AWSService {
         indexCategories: [IndexCategory]? = nil,
         logGroupIdentifiers: [String],
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeFieldIndexesResponse {
         let input = DescribeFieldIndexesRequest(
             indexCategories: indexCategories, 
@@ -1575,7 +1575,7 @@ public struct CloudWatchLogs: AWSService {
     /// Gets detailed information about the individual batches within an import task, including their status and any error messages. For CloudTrail Event Data Store sources, a batch refers to a subset of stored events grouped by their eventTime.
     @Sendable
     @inlinable
-    public func describeImportTaskBatches(_ input: DescribeImportTaskBatchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImportTaskBatchesResponse {
+    public func describeImportTaskBatches(_ input: DescribeImportTaskBatchesRequest, logger: Logger = .current) async throws -> DescribeImportTaskBatchesResponse {
         try await self.client.execute(
             operation: "DescribeImportTaskBatches", 
             path: "/", 
@@ -1599,7 +1599,7 @@ public struct CloudWatchLogs: AWSService {
         importId: String,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImportTaskBatchesResponse {
         let input = DescribeImportTaskBatchesRequest(
             batchImportStatus: batchImportStatus, 
@@ -1613,7 +1613,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists and describes import tasks, with optional filtering by import status and source ARN.
     @Sendable
     @inlinable
-    public func describeImportTasks(_ input: DescribeImportTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImportTasksResponse {
+    public func describeImportTasks(_ input: DescribeImportTasksRequest, logger: Logger = .current) async throws -> DescribeImportTasksResponse {
         try await self.client.execute(
             operation: "DescribeImportTasks", 
             path: "/", 
@@ -1639,7 +1639,7 @@ public struct CloudWatchLogs: AWSService {
         importStatus: ImportStatus? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeImportTasksResponse {
         let input = DescribeImportTasksRequest(
             importId: importId, 
@@ -1654,7 +1654,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns the field index policies of the specified log group. For more information about field index policies, see PutIndexPolicy. If a specified log group has a log-group level index policy, that policy is returned by this operation. If a specified log group doesn't have a log-group level index policy, but an account-wide index policy applies to it, that account-wide policy is returned by this operation. To find information about only account-level policies, use DescribeAccountPolicies instead.
     @Sendable
     @inlinable
-    public func describeIndexPolicies(_ input: DescribeIndexPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeIndexPoliciesResponse {
+    public func describeIndexPolicies(_ input: DescribeIndexPoliciesRequest, logger: Logger = .current) async throws -> DescribeIndexPoliciesResponse {
         try await self.client.execute(
             operation: "DescribeIndexPolicies", 
             path: "/", 
@@ -1674,7 +1674,7 @@ public struct CloudWatchLogs: AWSService {
     public func describeIndexPolicies(
         logGroupIdentifiers: [String],
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeIndexPoliciesResponse {
         let input = DescribeIndexPoliciesRequest(
             logGroupIdentifiers: logGroupIdentifiers, 
@@ -1686,7 +1686,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns information about log groups, including data sources that ingest into each log group. You can return all your log groups or filter the results by prefix. The results are ASCII-sorted by log group name. CloudWatch Logs doesn't support IAM policies that control access to the DescribeLogGroups action by using the aws:ResourceTag/key-name condition key. Other CloudWatch Logs actions do support the use of the aws:ResourceTag/key-name condition key to control access. For more information about using tags to control access, see Controlling access to Amazon Web Services resources using tags. If you are using CloudWatch cross-account observability, you can use this operation in a monitoring account and view data from the linked source accounts. For more information, see CloudWatch cross-account observability.
     @Sendable
     @inlinable
-    public func describeLogGroups(_ input: DescribeLogGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLogGroupsResponse {
+    public func describeLogGroups(_ input: DescribeLogGroupsRequest, logger: Logger = .current) async throws -> DescribeLogGroupsResponse {
         try await self.client.execute(
             operation: "DescribeLogGroups", 
             path: "/", 
@@ -1718,7 +1718,7 @@ public struct CloudWatchLogs: AWSService {
         logGroupNamePattern: String? = nil,
         logGroupNamePrefix: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLogGroupsResponse {
         let input = DescribeLogGroupsRequest(
             accountIdentifiers: accountIdentifiers, 
@@ -1736,7 +1736,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists the log streams for the specified log group. You can list all the log streams or filter the results by prefix. You can also control how the results are ordered. You can specify the log group to search by using either logGroupIdentifier or logGroupName. You must include one of these two parameters, but you can't include both.  This operation has a limit of 25 transactions per second, after which transactions are throttled. If you are using CloudWatch cross-account observability, you can use this operation in a monitoring account and view data from the linked source accounts. For more information, see CloudWatch cross-account observability.
     @Sendable
     @inlinable
-    public func describeLogStreams(_ input: DescribeLogStreamsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLogStreamsResponse {
+    public func describeLogStreams(_ input: DescribeLogStreamsRequest, logger: Logger = .current) async throws -> DescribeLogStreamsResponse {
         try await self.client.execute(
             operation: "DescribeLogStreams", 
             path: "/", 
@@ -1766,7 +1766,7 @@ public struct CloudWatchLogs: AWSService {
         logStreamNamePrefix: String? = nil,
         nextToken: String? = nil,
         orderBy: OrderBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLogStreamsResponse {
         let input = DescribeLogStreamsRequest(
             descending: descending, 
@@ -1783,7 +1783,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves metadata about lookup tables in your account. You can optionally filter the results by table name prefix. Results are sorted by table name in ascending order.
     @Sendable
     @inlinable
-    public func describeLookupTables(_ input: DescribeLookupTablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeLookupTablesResponse {
+    public func describeLookupTables(_ input: DescribeLookupTablesRequest, logger: Logger = .current) async throws -> DescribeLookupTablesResponse {
         try await self.client.execute(
             operation: "DescribeLookupTables", 
             path: "/", 
@@ -1805,7 +1805,7 @@ public struct CloudWatchLogs: AWSService {
         lookupTableNamePrefix: String? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeLookupTablesResponse {
         let input = DescribeLookupTablesRequest(
             lookupTableNamePrefix: lookupTableNamePrefix, 
@@ -1818,7 +1818,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists the specified metric filters. You can list all of the metric filters or filter the results by log name, prefix, metric name, or metric namespace. The results are ASCII-sorted by filter name.
     @Sendable
     @inlinable
-    public func describeMetricFilters(_ input: DescribeMetricFiltersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetricFiltersResponse {
+    public func describeMetricFilters(_ input: DescribeMetricFiltersRequest, logger: Logger = .current) async throws -> DescribeMetricFiltersResponse {
         try await self.client.execute(
             operation: "DescribeMetricFilters", 
             path: "/", 
@@ -1846,7 +1846,7 @@ public struct CloudWatchLogs: AWSService {
         metricName: String? = nil,
         metricNamespace: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeMetricFiltersResponse {
         let input = DescribeMetricFiltersRequest(
             filterNamePrefix: filterNamePrefix, 
@@ -1862,7 +1862,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of CloudWatch Logs Insights queries that are scheduled, running, or have been run recently in this account. You can request all queries or limit it to queries of a specific log group or queries with a certain status. This operation includes both interactive queries started directly by users and automated queries executed by scheduled query configurations. Scheduled query executions appear in the results alongside manually initiated queries, providing visibility into all query activity in your account.
     @Sendable
     @inlinable
-    public func describeQueries(_ input: DescribeQueriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQueriesResponse {
+    public func describeQueries(_ input: DescribeQueriesRequest, logger: Logger = .current) async throws -> DescribeQueriesResponse {
         try await self.client.execute(
             operation: "DescribeQueries", 
             path: "/", 
@@ -1888,7 +1888,7 @@ public struct CloudWatchLogs: AWSService {
         nextToken: String? = nil,
         queryLanguage: QueryLanguage? = nil,
         status: QueryStatus? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQueriesResponse {
         let input = DescribeQueriesRequest(
             logGroupName: logGroupName, 
@@ -1903,7 +1903,7 @@ public struct CloudWatchLogs: AWSService {
     /// This operation returns a paginated list of your saved CloudWatch Logs Insights query definitions. You can retrieve query definitions from the current account or from a source account that is linked to the current account. You can use the queryDefinitionNamePrefix parameter to limit the results to only the query definitions that have names that start with a certain string.
     @Sendable
     @inlinable
-    public func describeQueryDefinitions(_ input: DescribeQueryDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQueryDefinitionsResponse {
+    public func describeQueryDefinitions(_ input: DescribeQueryDefinitionsRequest, logger: Logger = .current) async throws -> DescribeQueryDefinitionsResponse {
         try await self.client.execute(
             operation: "DescribeQueryDefinitions", 
             path: "/", 
@@ -1927,7 +1927,7 @@ public struct CloudWatchLogs: AWSService {
         nextToken: String? = nil,
         queryDefinitionNamePrefix: String? = nil,
         queryLanguage: QueryLanguage? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQueryDefinitionsResponse {
         let input = DescribeQueryDefinitionsRequest(
             maxResults: maxResults, 
@@ -1941,7 +1941,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists the resource policies in this account.
     @Sendable
     @inlinable
-    public func describeResourcePolicies(_ input: DescribeResourcePoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourcePoliciesResponse {
+    public func describeResourcePolicies(_ input: DescribeResourcePoliciesRequest, logger: Logger = .current) async throws -> DescribeResourcePoliciesResponse {
         try await self.client.execute(
             operation: "DescribeResourcePolicies", 
             path: "/", 
@@ -1965,7 +1965,7 @@ public struct CloudWatchLogs: AWSService {
         nextToken: String? = nil,
         policyScope: PolicyScope? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeResourcePoliciesResponse {
         let input = DescribeResourcePoliciesRequest(
             limit: limit, 
@@ -1979,7 +1979,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists the subscription filters for the specified log group. You can list all the subscription filters or filter the results by prefix. The results are ASCII-sorted by filter name.
     @Sendable
     @inlinable
-    public func describeSubscriptionFilters(_ input: DescribeSubscriptionFiltersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSubscriptionFiltersResponse {
+    public func describeSubscriptionFilters(_ input: DescribeSubscriptionFiltersRequest, logger: Logger = .current) async throws -> DescribeSubscriptionFiltersResponse {
         try await self.client.execute(
             operation: "DescribeSubscriptionFilters", 
             path: "/", 
@@ -2003,7 +2003,7 @@ public struct CloudWatchLogs: AWSService {
         limit: Int? = nil,
         logGroupName: String,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeSubscriptionFiltersResponse {
         let input = DescribeSubscriptionFiltersRequest(
             filterNamePrefix: filterNamePrefix, 
@@ -2017,7 +2017,7 @@ public struct CloudWatchLogs: AWSService {
     /// Disassociates the specified KMS key from the specified log group or from all CloudWatch Logs Insights query results in the account. When you use DisassociateKmsKey, you specify either the logGroupName parameter or the resourceIdentifier parameter. You can't specify both of those parameters in the same operation.   Specify the logGroupName parameter to stop using the KMS key to encrypt future log events ingested and stored in the log group. Instead, they will be encrypted with the default CloudWatch Logs method. The log events that were ingested while the key was associated with the log group are still encrypted with that key. Therefore, CloudWatch Logs will need permissions for the key whenever that data is accessed.   Specify the resourceIdentifier parameter with the query-result resource to stop using the KMS key to encrypt the results of all future StartQuery operations in the account. They will instead be encrypted with the default CloudWatch Logs method. The results from queries that ran while the key was associated with the account are still encrypted with that key. Therefore, CloudWatch Logs will need permissions for the key whenever that data is accessed.   It can take up to 5 minutes for this operation to take effect.
     @Sendable
     @inlinable
-    public func disassociateKmsKey(_ input: DisassociateKmsKeyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func disassociateKmsKey(_ input: DisassociateKmsKeyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "DisassociateKmsKey", 
             path: "/", 
@@ -2037,7 +2037,7 @@ public struct CloudWatchLogs: AWSService {
     public func disassociateKmsKey(
         logGroupName: String? = nil,
         resourceIdentifier: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = DisassociateKmsKeyRequest(
             logGroupName: logGroupName, 
@@ -2049,7 +2049,7 @@ public struct CloudWatchLogs: AWSService {
     /// Disassociates a data source from an S3 Table Integration, removing query access and deleting all associated data from the integration.
     @Sendable
     @inlinable
-    public func disassociateSourceFromS3TableIntegration(_ input: DisassociateSourceFromS3TableIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateSourceFromS3TableIntegrationResponse {
+    public func disassociateSourceFromS3TableIntegration(_ input: DisassociateSourceFromS3TableIntegrationRequest, logger: Logger = .current) async throws -> DisassociateSourceFromS3TableIntegrationResponse {
         try await self.client.execute(
             operation: "DisassociateSourceFromS3TableIntegration", 
             path: "/", 
@@ -2067,7 +2067,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func disassociateSourceFromS3TableIntegration(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisassociateSourceFromS3TableIntegrationResponse {
         let input = DisassociateSourceFromS3TableIntegrationRequest(
             identifier: identifier
@@ -2078,7 +2078,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists log events from the specified log group. You can list all the log events or filter the results using one or more of the following:   A filter pattern   A time range   The log stream name, or a log stream name prefix that matches multiple log streams   You must have the logs:FilterLogEvents permission to perform this operation. You can specify the log group to search by using either logGroupIdentifier or logGroupName. You must include one of these two parameters, but you can't include both.   FilterLogEvents is a paginated operation. Each page returned can contain up to 1 MB of log events or up to 10,000 log events. A returned page might only be partially full, or even empty. For example, if the result of a query would return 15,000 log events, the first page isn't guaranteed to have 10,000 log events even if they all fit into 1 MB. Partially full or empty pages don't necessarily mean that pagination is finished. If the results include a nextToken, there might be more log events available. You can return these additional log events by providing the nextToken in a subsequent FilterLogEvents operation. If the results don't include a nextToken, then pagination is finished.  Specifying the limit parameter only guarantees that a single page doesn't return more log events than the specified limit, but it might return fewer events than the limit. This is the expected API behavior. The returned log events are sorted by event timestamp, the timestamp when the event was ingested by CloudWatch Logs, and the ID of the PutLogEvents request. By default, the events are returned in ascending timestamp order (oldest first). To return events in descending timestamp order (newest first), set the startFromHead parameter to false. If you are using CloudWatch cross-account observability, you can use this operation in a monitoring account and view data from the linked source accounts. For more information, see CloudWatch cross-account observability.  If you are using log transformation, the FilterLogEvents operation returns only the original versions of log events, before they were transformed. To view the transformed versions, you must use a CloudWatch Logs query.
     @Sendable
     @inlinable
-    public func filterLogEvents(_ input: FilterLogEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FilterLogEventsResponse {
+    public func filterLogEvents(_ input: FilterLogEventsRequest, logger: Logger = .current) async throws -> FilterLogEventsResponse {
         try await self.client.execute(
             operation: "FilterLogEvents", 
             path: "/", 
@@ -2116,7 +2116,7 @@ public struct CloudWatchLogs: AWSService {
         startFromHead: Bool? = nil,
         startTime: Int64? = nil,
         unmask: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> FilterLogEventsResponse {
         let input = FilterLogEventsRequest(
             endTime: endTime, 
@@ -2137,7 +2137,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns information about a log group data protection policy.
     @Sendable
     @inlinable
-    public func getDataProtectionPolicy(_ input: GetDataProtectionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataProtectionPolicyResponse {
+    public func getDataProtectionPolicy(_ input: GetDataProtectionPolicyRequest, logger: Logger = .current) async throws -> GetDataProtectionPolicyResponse {
         try await self.client.execute(
             operation: "GetDataProtectionPolicy", 
             path: "/", 
@@ -2155,7 +2155,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getDataProtectionPolicy(
         logGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDataProtectionPolicyResponse {
         let input = GetDataProtectionPolicyRequest(
             logGroupIdentifier: logGroupIdentifier
@@ -2166,7 +2166,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns complete information about one logical delivery. A delivery is a connection between a  delivery source and a  delivery destination . A delivery source represents an Amazon Web Services resource that sends logs to an logs delivery destination. The destination can be CloudWatch Logs, Amazon S3, or Firehose. Only some Amazon Web Services services support being configured as a delivery source. These services are listed in Enable logging from Amazon Web Services services.  You need to specify the delivery id in this operation. You can find the IDs of the deliveries in your account with the DescribeDeliveries operation.
     @Sendable
     @inlinable
-    public func getDelivery(_ input: GetDeliveryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeliveryResponse {
+    public func getDelivery(_ input: GetDeliveryRequest, logger: Logger = .current) async throws -> GetDeliveryResponse {
         try await self.client.execute(
             operation: "GetDelivery", 
             path: "/", 
@@ -2184,7 +2184,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getDelivery(
         id: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeliveryResponse {
         let input = GetDeliveryRequest(
             id: id
@@ -2195,7 +2195,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves complete information about one delivery destination.
     @Sendable
     @inlinable
-    public func getDeliveryDestination(_ input: GetDeliveryDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeliveryDestinationResponse {
+    public func getDeliveryDestination(_ input: GetDeliveryDestinationRequest, logger: Logger = .current) async throws -> GetDeliveryDestinationResponse {
         try await self.client.execute(
             operation: "GetDeliveryDestination", 
             path: "/", 
@@ -2213,7 +2213,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getDeliveryDestination(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeliveryDestinationResponse {
         let input = GetDeliveryDestinationRequest(
             name: name
@@ -2224,7 +2224,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves the delivery destination policy assigned to the delivery destination that you specify. For more information about delivery destinations and their policies, see PutDeliveryDestinationPolicy.
     @Sendable
     @inlinable
-    public func getDeliveryDestinationPolicy(_ input: GetDeliveryDestinationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeliveryDestinationPolicyResponse {
+    public func getDeliveryDestinationPolicy(_ input: GetDeliveryDestinationPolicyRequest, logger: Logger = .current) async throws -> GetDeliveryDestinationPolicyResponse {
         try await self.client.execute(
             operation: "GetDeliveryDestinationPolicy", 
             path: "/", 
@@ -2242,7 +2242,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getDeliveryDestinationPolicy(
         deliveryDestinationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeliveryDestinationPolicyResponse {
         let input = GetDeliveryDestinationPolicyRequest(
             deliveryDestinationName: deliveryDestinationName
@@ -2253,7 +2253,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves complete information about one delivery source.
     @Sendable
     @inlinable
-    public func getDeliverySource(_ input: GetDeliverySourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeliverySourceResponse {
+    public func getDeliverySource(_ input: GetDeliverySourceRequest, logger: Logger = .current) async throws -> GetDeliverySourceResponse {
         try await self.client.execute(
             operation: "GetDeliverySource", 
             path: "/", 
@@ -2271,7 +2271,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getDeliverySource(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDeliverySourceResponse {
         let input = GetDeliverySourceRequest(
             name: name
@@ -2282,7 +2282,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns information about one integration between CloudWatch Logs and OpenSearch Service.
     @Sendable
     @inlinable
-    public func getIntegration(_ input: GetIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntegrationResponse {
+    public func getIntegration(_ input: GetIntegrationRequest, logger: Logger = .current) async throws -> GetIntegrationResponse {
         try await self.client.execute(
             operation: "GetIntegration", 
             path: "/", 
@@ -2300,7 +2300,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getIntegration(
         integrationName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetIntegrationResponse {
         let input = GetIntegrationRequest(
             integrationName: integrationName
@@ -2311,7 +2311,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves information about the log anomaly detector that you specify. The KMS key ARN detected is valid.
     @Sendable
     @inlinable
-    public func getLogAnomalyDetector(_ input: GetLogAnomalyDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLogAnomalyDetectorResponse {
+    public func getLogAnomalyDetector(_ input: GetLogAnomalyDetectorRequest, logger: Logger = .current) async throws -> GetLogAnomalyDetectorResponse {
         try await self.client.execute(
             operation: "GetLogAnomalyDetector", 
             path: "/", 
@@ -2329,7 +2329,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getLogAnomalyDetector(
         anomalyDetectorArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLogAnomalyDetectorResponse {
         let input = GetLogAnomalyDetectorRequest(
             anomalyDetectorArn: anomalyDetectorArn
@@ -2340,7 +2340,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists log events from the specified log stream. You can list all of the log events or filter using a time range.  GetLogEvents is a paginated operation. Each page returned can contain up to 1 MB of log events or up to 10,000 log events. A returned page might only be partially full, or even empty. For example, if the result of a query would return 15,000 log events, the first page isn't guaranteed to have 10,000 log events even if they all fit into 1 MB. Partially full or empty pages don't necessarily mean that pagination is finished. As long as the nextBackwardToken or nextForwardToken returned is NOT equal to the nextToken that you passed into the API call, there might be more log events available. The token that you use depends on the direction you want to move in along the log stream. The returned tokens are never null.  If you set startFromHead to true and you don’t include endTime in your request, you can end up in a situation where the pagination doesn't terminate. This can happen when the new log events are being added to the target log streams faster than they are being read. This situation is a good use case for the CloudWatch Logs Live Tail feature.  If you are using CloudWatch cross-account observability, you can use this operation in a monitoring account and view data from the linked source accounts. For more information, see CloudWatch cross-account observability. You can specify the log group to search by using either logGroupIdentifier or logGroupName. You must include one of these two parameters, but you can't include both.   If you are using log transformation, the GetLogEvents operation returns only the original versions of log events, before they were transformed. To view the transformed versions, you must use a CloudWatch Logs query.
     @Sendable
     @inlinable
-    public func getLogEvents(_ input: GetLogEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLogEventsResponse {
+    public func getLogEvents(_ input: GetLogEventsRequest, logger: Logger = .current) async throws -> GetLogEventsResponse {
         try await self.client.execute(
             operation: "GetLogEvents", 
             path: "/", 
@@ -2374,7 +2374,7 @@ public struct CloudWatchLogs: AWSService {
         startFromHead: Bool? = nil,
         startTime: Int64? = nil,
         unmask: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLogEventsResponse {
         let input = GetLogEventsRequest(
             endTime: endTime, 
@@ -2393,7 +2393,7 @@ public struct CloudWatchLogs: AWSService {
     /// Discovers available fields for a specific data source and type. The response includes any field modifications introduced through pipelines, such as new fields or changed field types.
     @Sendable
     @inlinable
-    public func getLogFields(_ input: GetLogFieldsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLogFieldsResponse {
+    public func getLogFields(_ input: GetLogFieldsRequest, logger: Logger = .current) async throws -> GetLogFieldsResponse {
         try await self.client.execute(
             operation: "GetLogFields", 
             path: "/", 
@@ -2413,7 +2413,7 @@ public struct CloudWatchLogs: AWSService {
     public func getLogFields(
         dataSourceName: String,
         dataSourceType: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLogFieldsResponse {
         let input = GetLogFieldsRequest(
             dataSourceName: dataSourceName, 
@@ -2425,7 +2425,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of the fields that are included in log events in the specified log group. Includes the percentage of log events that contain each field. The search is limited to a time period that you specify. This operation is used for discovering fields within log group events. For discovering fields across data sources, use the GetLogFields operation. You can specify the log group to search by using either logGroupIdentifier or logGroupName. You must specify one of these parameters, but you can't specify both.  In the results, fields that start with @ are fields generated by CloudWatch Logs. For example, @timestamp is the timestamp of each log event. For more information about the fields that are generated by CloudWatch logs, see Supported Logs and Discovered Fields. The response results are sorted by the frequency percentage, starting with the highest percentage. If you are using CloudWatch cross-account observability, you can use this operation in a monitoring account and view data from the linked source accounts. For more information, see CloudWatch cross-account observability.
     @Sendable
     @inlinable
-    public func getLogGroupFields(_ input: GetLogGroupFieldsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLogGroupFieldsResponse {
+    public func getLogGroupFields(_ input: GetLogGroupFieldsRequest, logger: Logger = .current) async throws -> GetLogGroupFieldsResponse {
         try await self.client.execute(
             operation: "GetLogGroupFields", 
             path: "/", 
@@ -2447,7 +2447,7 @@ public struct CloudWatchLogs: AWSService {
         logGroupIdentifier: String? = nil,
         logGroupName: String? = nil,
         time: Int64? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLogGroupFieldsResponse {
         let input = GetLogGroupFieldsRequest(
             logGroupIdentifier: logGroupIdentifier, 
@@ -2461,7 +2461,7 @@ public struct CloudWatchLogs: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func getLogObject(_ input: GetLogObjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLogObjectResponse {
+    public func getLogObject(_ input: GetLogObjectRequest, logger: Logger = .current) async throws -> GetLogObjectResponse {
         try await self.client.execute(
             operation: "GetLogObject", 
             path: "/", 
@@ -2483,7 +2483,7 @@ public struct CloudWatchLogs: AWSService {
     public func getLogObject(
         logObjectPointer: String,
         unmask: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLogObjectResponse {
         let input = GetLogObjectRequest(
             logObjectPointer: logObjectPointer, 
@@ -2495,7 +2495,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves all of the fields and values of a single log event. All fields are retrieved, even if the original query that produced the logRecordPointer retrieved only a subset of fields. Fields are returned as field name/field value pairs. The full unparsed log event is returned within @message.
     @Sendable
     @inlinable
-    public func getLogRecord(_ input: GetLogRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLogRecordResponse {
+    public func getLogRecord(_ input: GetLogRecordRequest, logger: Logger = .current) async throws -> GetLogRecordResponse {
         try await self.client.execute(
             operation: "GetLogRecord", 
             path: "/", 
@@ -2515,7 +2515,7 @@ public struct CloudWatchLogs: AWSService {
     public func getLogRecord(
         logRecordPointer: String,
         unmask: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLogRecordResponse {
         let input = GetLogRecordRequest(
             logRecordPointer: logRecordPointer, 
@@ -2527,7 +2527,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves the full content of a lookup table, including the CSV data.
     @Sendable
     @inlinable
-    public func getLookupTable(_ input: GetLookupTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLookupTableResponse {
+    public func getLookupTable(_ input: GetLookupTableRequest, logger: Logger = .current) async throws -> GetLookupTableResponse {
         try await self.client.execute(
             operation: "GetLookupTable", 
             path: "/", 
@@ -2545,7 +2545,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getLookupTable(
         lookupTableArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetLookupTableResponse {
         let input = GetLookupTableRequest(
             lookupTableArn: lookupTableArn
@@ -2556,7 +2556,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns the results from the specified query. Only the fields requested in the query are returned, along with a @ptr field, which is the identifier for the log record. You can use the value of @ptr in a GetLogRecord operation to get the full log record.  GetQueryResults does not start running a query. To run a query, use StartQuery. For more information about how long results of previous queries are available, see CloudWatch Logs quotas. If the value of the Status field in the output is Running, this operation returns only partial results. If you see a value of Scheduled or Running for the status, you can retry the operation later to see the final results.  This operation is used both for retrieving results from interactive queries and from automated scheduled query executions. Scheduled queries use GetQueryResults internally to retrieve query results for processing and delivery to configured destinations. You can retrieve up to 100,000 log event results from a query, if available, by using pagination. Use the nextToken returned in the response to request additional pages of results, with each page returning up to 10,000 log events. This is only supported for Logs Insights QL and is currently not supported for PPL and SQL query languages. If you are using CloudWatch cross-account observability, you can use this operation in a monitoring account to start queries in linked source accounts. For more information, see CloudWatch cross-account observability.
     @Sendable
     @inlinable
-    public func getQueryResults(_ input: GetQueryResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryResultsResponse {
+    public func getQueryResults(_ input: GetQueryResultsRequest, logger: Logger = .current) async throws -> GetQueryResultsResponse {
         try await self.client.execute(
             operation: "GetQueryResults", 
             path: "/", 
@@ -2578,7 +2578,7 @@ public struct CloudWatchLogs: AWSService {
         maxItems: Int? = nil,
         nextToken: String? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryResultsResponse {
         let input = GetQueryResultsRequest(
             maxItems: maxItems, 
@@ -2591,7 +2591,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves details about a specific scheduled query, including its configuration, execution status, and metadata.
     @Sendable
     @inlinable
-    public func getScheduledQuery(_ input: GetScheduledQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScheduledQueryResponse {
+    public func getScheduledQuery(_ input: GetScheduledQueryRequest, logger: Logger = .current) async throws -> GetScheduledQueryResponse {
         try await self.client.execute(
             operation: "GetScheduledQuery", 
             path: "/", 
@@ -2609,7 +2609,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getScheduledQuery(
         identifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScheduledQueryResponse {
         let input = GetScheduledQueryRequest(
             identifier: identifier
@@ -2620,7 +2620,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves the execution history of a scheduled query within a specified time range, including query results and destination processing status.
     @Sendable
     @inlinable
-    public func getScheduledQueryHistory(_ input: GetScheduledQueryHistoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScheduledQueryHistoryResponse {
+    public func getScheduledQueryHistory(_ input: GetScheduledQueryHistoryRequest, logger: Logger = .current) async throws -> GetScheduledQueryHistoryResponse {
         try await self.client.execute(
             operation: "GetScheduledQueryHistory", 
             path: "/", 
@@ -2648,7 +2648,7 @@ public struct CloudWatchLogs: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetScheduledQueryHistoryResponse {
         let input = GetScheduledQueryHistoryRequest(
             endTime: endTime, 
@@ -2664,7 +2664,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns the storage tier policy for the account.
     @Sendable
     @inlinable
-    public func getStorageTierPolicy(logger: Logger = AWSClient.loggingDisabled) async throws -> GetStorageTierPolicyResponse {
+    public func getStorageTierPolicy(logger: Logger = .current) async throws -> GetStorageTierPolicyResponse {
         try await self.client.execute(
             operation: "GetStorageTierPolicy", 
             path: "/", 
@@ -2677,7 +2677,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns the information about the log transformer associated with this log group. This operation returns data only for transformers created at the log group level. To get information for an account-level transformer, use DescribeAccountPolicies.
     @Sendable
     @inlinable
-    public func getTransformer(_ input: GetTransformerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTransformerResponse {
+    public func getTransformer(_ input: GetTransformerRequest, logger: Logger = .current) async throws -> GetTransformerResponse {
         try await self.client.execute(
             operation: "GetTransformer", 
             path: "/", 
@@ -2695,7 +2695,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func getTransformer(
         logGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTransformerResponse {
         let input = GetTransformerRequest(
             logGroupIdentifier: logGroupIdentifier
@@ -2706,7 +2706,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns an aggregate summary of all log groups in the Region grouped by specified data source characteristics. Supports optional filtering by log group class, name patterns, and data sources. If you perform this action in a monitoring account, you can also return aggregated summaries of log groups from source accounts that are linked to the monitoring account. For more information about using cross-account observability to set up monitoring accounts and source accounts, see CloudWatch cross-account observability. The operation aggregates log groups by data source name and type and optionally format, providing counts of log groups that share these characteristics. The operation paginates results. By default, it returns up to 50 results and includes a token to retrieve more results.
     @Sendable
     @inlinable
-    public func listAggregateLogGroupSummaries(_ input: ListAggregateLogGroupSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAggregateLogGroupSummariesResponse {
+    public func listAggregateLogGroupSummaries(_ input: ListAggregateLogGroupSummariesRequest, logger: Logger = .current) async throws -> ListAggregateLogGroupSummariesResponse {
         try await self.client.execute(
             operation: "ListAggregateLogGroupSummaries", 
             path: "/", 
@@ -2738,7 +2738,7 @@ public struct CloudWatchLogs: AWSService {
         logGroupClass: LogGroupClass? = nil,
         logGroupNamePattern: String? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAggregateLogGroupSummariesResponse {
         let input = ListAggregateLogGroupSummariesRequest(
             accountIdentifiers: accountIdentifiers, 
@@ -2756,7 +2756,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of anomalies that log anomaly detectors have found. For details about the structure format of each anomaly object that is returned, see the example in this section.
     @Sendable
     @inlinable
-    public func listAnomalies(_ input: ListAnomaliesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAnomaliesResponse {
+    public func listAnomalies(_ input: ListAnomaliesRequest, logger: Logger = .current) async throws -> ListAnomaliesResponse {
         try await self.client.execute(
             operation: "ListAnomalies", 
             path: "/", 
@@ -2780,7 +2780,7 @@ public struct CloudWatchLogs: AWSService {
         limit: Int? = nil,
         nextToken: String? = nil,
         suppressionState: SuppressionState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListAnomaliesResponse {
         let input = ListAnomaliesRequest(
             anomalyDetectorArn: anomalyDetectorArn, 
@@ -2794,7 +2794,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of integrations between CloudWatch Logs and other services in this account. Currently, only one integration can be created in an account, and this integration must be with OpenSearch Service.
     @Sendable
     @inlinable
-    public func listIntegrations(_ input: ListIntegrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntegrationsResponse {
+    public func listIntegrations(_ input: ListIntegrationsRequest, logger: Logger = .current) async throws -> ListIntegrationsResponse {
         try await self.client.execute(
             operation: "ListIntegrations", 
             path: "/", 
@@ -2816,7 +2816,7 @@ public struct CloudWatchLogs: AWSService {
         integrationNamePrefix: String? = nil,
         integrationStatus: IntegrationStatus? = nil,
         integrationType: IntegrationType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListIntegrationsResponse {
         let input = ListIntegrationsRequest(
             integrationNamePrefix: integrationNamePrefix, 
@@ -2829,7 +2829,7 @@ public struct CloudWatchLogs: AWSService {
     /// Retrieves a list of the log anomaly detectors in the account.
     @Sendable
     @inlinable
-    public func listLogAnomalyDetectors(_ input: ListLogAnomalyDetectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLogAnomalyDetectorsResponse {
+    public func listLogAnomalyDetectors(_ input: ListLogAnomalyDetectorsRequest, logger: Logger = .current) async throws -> ListLogAnomalyDetectorsResponse {
         try await self.client.execute(
             operation: "ListLogAnomalyDetectors", 
             path: "/", 
@@ -2851,7 +2851,7 @@ public struct CloudWatchLogs: AWSService {
         filterLogGroupArn: String? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLogAnomalyDetectorsResponse {
         let input = ListLogAnomalyDetectorsRequest(
             filterLogGroupArn: filterLogGroupArn, 
@@ -2864,7 +2864,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of log groups in the Region in your account. If you are performing this action in a monitoring account, you can choose to also return log groups from source accounts that are linked to the monitoring account. For more information about using cross-account observability to set up monitoring accounts and source accounts, see  CloudWatch cross-account observability. You can optionally filter the results by log group class, log group name pattern, field indexes, data sources, field index names, or log group tags. If you specify more than one filter type, the results include log groups that satisfy all filters. This operation is paginated. By default, your first use of this operation returns 50 results, and includes a token to use in a subsequent operation to return more results.
     @Sendable
     @inlinable
-    public func listLogGroups(_ input: ListLogGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLogGroupsResponse {
+    public func listLogGroups(_ input: ListLogGroupsRequest, logger: Logger = .current) async throws -> ListLogGroupsResponse {
         try await self.client.execute(
             operation: "ListLogGroups", 
             path: "/", 
@@ -2898,7 +2898,7 @@ public struct CloudWatchLogs: AWSService {
         logGroupNamePattern: String? = nil,
         logGroupTags: [TagFilter]? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLogGroupsResponse {
         let input = ListLogGroupsRequest(
             accountIdentifiers: accountIdentifiers, 
@@ -2917,7 +2917,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of the log groups that were analyzed during a single CloudWatch Logs Insights query. This can be useful for queries that use log group name prefixes or the filterIndex command, because the log groups are dynamically selected in these cases. For more information about field indexes, see Create field indexes to improve query performance and reduce costs.
     @Sendable
     @inlinable
-    public func listLogGroupsForQuery(_ input: ListLogGroupsForQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListLogGroupsForQueryResponse {
+    public func listLogGroupsForQuery(_ input: ListLogGroupsForQueryRequest, logger: Logger = .current) async throws -> ListLogGroupsForQueryResponse {
         try await self.client.execute(
             operation: "ListLogGroupsForQuery", 
             path: "/", 
@@ -2939,7 +2939,7 @@ public struct CloudWatchLogs: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListLogGroupsForQueryResponse {
         let input = ListLogGroupsForQueryRequest(
             maxResults: maxResults, 
@@ -2952,7 +2952,7 @@ public struct CloudWatchLogs: AWSService {
     /// Lists all scheduled queries in your account and region. You can filter results by state to show only enabled or disabled queries.
     @Sendable
     @inlinable
-    public func listScheduledQueries(_ input: ListScheduledQueriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScheduledQueriesResponse {
+    public func listScheduledQueries(_ input: ListScheduledQueriesRequest, logger: Logger = .current) async throws -> ListScheduledQueriesResponse {
         try await self.client.execute(
             operation: "ListScheduledQueries", 
             path: "/", 
@@ -2976,7 +2976,7 @@ public struct CloudWatchLogs: AWSService {
         nextToken: String? = nil,
         scheduleType: ScheduleType? = nil,
         state: ScheduledQueryState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListScheduledQueriesResponse {
         let input = ListScheduledQueriesRequest(
             maxResults: maxResults, 
@@ -2990,7 +2990,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of data source associations for a specified S3 Table Integration, showing which data sources are currently associated for query access.
     @Sendable
     @inlinable
-    public func listSourcesForS3TableIntegration(_ input: ListSourcesForS3TableIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSourcesForS3TableIntegrationResponse {
+    public func listSourcesForS3TableIntegration(_ input: ListSourcesForS3TableIntegrationRequest, logger: Logger = .current) async throws -> ListSourcesForS3TableIntegrationResponse {
         try await self.client.execute(
             operation: "ListSourcesForS3TableIntegration", 
             path: "/", 
@@ -3012,7 +3012,7 @@ public struct CloudWatchLogs: AWSService {
         integrationArn: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSourcesForS3TableIntegrationResponse {
         let input = ListSourcesForS3TableIntegrationRequest(
             integrationArn: integrationArn, 
@@ -3025,7 +3025,7 @@ public struct CloudWatchLogs: AWSService {
     /// Returns a list of syslog configurations. You can optionally filter the results by log group or VPC endpoint.
     @Sendable
     @inlinable
-    public func listSyslogConfigurations(_ input: ListSyslogConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSyslogConfigurationsResponse {
+    public func listSyslogConfigurations(_ input: ListSyslogConfigurationsRequest, logger: Logger = .current) async throws -> ListSyslogConfigurationsResponse {
         try await self.client.execute(
             operation: "ListSyslogConfigurations", 
             path: "/", 
@@ -3049,7 +3049,7 @@ public struct CloudWatchLogs: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListSyslogConfigurationsResponse {
         let input = ListSyslogConfigurationsRequest(
             logGroupIdentifier: logGroupIdentifier, 
@@ -3063,7 +3063,7 @@ public struct CloudWatchLogs: AWSService {
     /// Displays the tags associated with a CloudWatch Logs resource. Currently, log groups and destinations support tagging.
     @Sendable
     @inlinable
-    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = .current) async throws -> ListTagsForResourceResponse {
         try await self.client.execute(
             operation: "ListTagsForResource", 
             path: "/", 
@@ -3081,7 +3081,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func listTagsForResource(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsForResourceResponse {
         let input = ListTagsForResourceRequest(
             resourceArn: resourceArn
@@ -3093,7 +3093,7 @@ public struct CloudWatchLogs: AWSService {
     @available(*, deprecated, message: "Please use the generic tagging API ListTagsForResource")
     @Sendable
     @inlinable
-    public func listTagsLogGroup(_ input: ListTagsLogGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsLogGroupResponse {
+    public func listTagsLogGroup(_ input: ListTagsLogGroupRequest, logger: Logger = .current) async throws -> ListTagsLogGroupResponse {
         try await self.client.execute(
             operation: "ListTagsLogGroup", 
             path: "/", 
@@ -3112,7 +3112,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func listTagsLogGroup(
         logGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsLogGroupResponse {
         let input = ListTagsLogGroupRequest(
             logGroupName: logGroupName
@@ -3123,7 +3123,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates an account-level data protection policy, subscription filter policy, field index policy, transformer policy, or metric extraction policy that applies to all log groups, a subset of log groups, or a data source name and type combination in the account.   PutAccountPolicy is an account-wide administrative operation intended for CloudWatch Logs administrators. Because it affects all log groups (or a broad subset) in the account, you should grant logs:PutAccountPolicy permissions only to administrators who manage logging configuration across the account, not to application teams or individual log group owners.   Conflict resolution between account-level and log-group-level policies  When both an account-level policy and a log-group-level policy of the same type apply to a log group, the resolution depends on the policy type:    Data protection — The two policies are cumulative. Any sensitive term specified in either the account-level or the log-group-level policy is masked.    Subscription filters — Account-level and log-group-level subscription filters are additive. A log group can have up to 1 account-level and up to 2 log-group-level subscription filters.    Transformers — A log-group-level transformer overrides the account-level transformer. If a log group has its own transformer, it ignores the account-level transformer policy.    Field index policies — If a log group has its own field index policy (created with PutIndexPolicy), any account-level policy that uses LogGroupNamePrefix selection criteria or has no selection criteria is ignored for that log group. However, account-level policies that use DataSourceName and DataSourceType selection criteria still apply alongside the log-group-level policy.    Metric extraction policies — Metric extraction policies are account-level only and have no log-group-level equivalent, so no conflict resolution applies.   For field index policies, you can configure indexed fields as facets to enable interactive exploration of your logs. Facets provide value distributions and counts for indexed fields in the CloudWatch Logs Insights console without requiring query execution. For more information, see Use facets to group and explore logs. To use this operation, you must be signed on with the correct permissions depending on the type of policy that you are creating.   To create a data protection policy, you must have the logs:PutDataProtectionPolicy and logs:PutAccountPolicy permissions.   To create a subscription filter policy, you must have the logs:PutSubscriptionFilter and logs:PutAccountPolicy permissions.   To create a transformer policy, you must have the logs:PutTransformer and logs:PutAccountPolicy permissions.   To create a field index policy, you must have the logs:PutIndexPolicy and logs:PutAccountPolicy permissions.   To configure facets for field index policies, you must have the logs:PutIndexPolicy and logs:PutAccountPolicy permissions.   To create a metric extraction policy, you must have the logs:PutMetricExtractionPolicy and logs:PutAccountPolicy permissions.    Data protection policy  A data protection policy can help safeguard sensitive data that's ingested by your log groups by auditing and masking the sensitive log data. Each account can have only one account-level data protection policy.  Sensitive data is detected and masked when it is ingested into a log group. When you set a data protection policy, log events ingested into the log groups before that time are not masked.  If you use PutAccountPolicy to create a data protection policy for your whole account, it applies to both existing log groups and all log groups that are created later in this account. The account-level policy is applied to existing log groups with eventual consistency. It might take up to 5 minutes before sensitive data in existing log groups begins to be masked. By default, when a user views a log event that includes masked data, the sensitive data is replaced by asterisks. A user who has the logs:Unmask permission can use a GetLogEvents or FilterLogEvents operation with the unmask parameter set to true to view the unmasked log events. Users with the logs:Unmask can also view unmasked data in the CloudWatch Logs console by running a CloudWatch Logs Insights query with the unmask query command. For more information, including a list of types of data that can be audited and masked, see Protect sensitive log data with masking. To use the PutAccountPolicy operation for a data protection policy, you must be signed on with the logs:PutDataProtectionPolicy and logs:PutAccountPolicy permissions. The PutAccountPolicy operation applies to all log groups in the account. You can use PutDataProtectionPolicy to create a data protection policy that applies to just one log group. If a log group has its own data protection policy and the account also has an account-level data protection policy, then the two policies are cumulative. Any sensitive term specified in either policy is masked.  Subscription filter policy  A subscription filter policy sets up a real-time feed of log events from CloudWatch Logs to other Amazon Web Services services. Account-level subscription filter policies apply to both existing log groups and log groups that are created later in this account. Supported destinations are Kinesis Data Streams, Firehose, and Lambda. When log events are sent to the receiving service, they are Base64 encoded and compressed with the GZIP format. The following destinations are supported for subscription filters:   An Kinesis Data Streams data stream in the same account as the subscription policy, for same-account delivery.   An Firehose data stream in the same account as the subscription policy, for same-account delivery.   A Lambda function in the same account as the subscription policy, for same-account delivery.   A logical destination in a different account created with PutDestination, for cross-account delivery. Kinesis Data Streams and Firehose are supported as logical destinations.   Each account can have one account-level subscription filter policy per Region. If you are updating an existing filter, you must specify the correct name in PolicyName. To perform a PutAccountPolicy subscription filter operation for any destination except a Lambda function, you must also have the iam:PassRole permission.  Transformer policy  Creates or updates a log transformer policy for your account. You use log transformers to transform log events into a different format, making them easier for you to process and analyze. You can also transform logs from different sources into standardized formats that contain relevant, source-specific information. After you have created a transformer, CloudWatch Logs performs this transformation at the time of log ingestion. You can then refer to the transformed versions of the logs during operations such as querying with CloudWatch Logs Insights or creating metric filters or subscription filters. You can also use a transformer to copy metadata from metadata keys into the log events themselves. This metadata can include log group name, log stream name, account ID and Region. A transformer for a log group is a series of processors, where each processor applies one type of transformation to the log events ingested into this log group. For more information about the available processors to use in a transformer, see  Processors that you can use. Having log events in standardized format enables visibility across your applications for your log analysis, reporting, and alarming needs. CloudWatch Logs provides transformation for common log types with out-of-the-box transformation templates for major Amazon Web Services log sources such as VPC flow logs, Lambda, and Amazon RDS. You can use pre-built transformation templates or create custom transformation policies. You can create transformers only for the log groups in the Standard log class. You can have one account-level transformer policy that applies to all log groups in the account. Or you can create as many as 20 account-level transformer policies that are each scoped to a subset of log groups with the selectionCriteria parameter. If you have multiple account-level transformer policies with selection criteria, no two of them can use the same or overlapping log group name prefixes. For example, if you have one policy filtered to log groups that start with my-log, you can't have another transformer policy filtered to my-logpprod or my-logging. You can also set up a transformer at the log-group level. For more information, see PutTransformer. If there is both a log-group level transformer created with PutTransformer and an account-level transformer that could apply to the same log group, the log group uses only the log-group level transformer. It ignores the account-level transformer.  Field index policy  You can use field index policies to create indexes on fields found in log events for a log group or data source name and type combination. Creating field indexes can help lower the scan volume for CloudWatch Logs Insights queries that reference those fields, because these queries attempt to skip the processing of log events that are known to not match the indexed field. Good fields to index are fields that you often need to query for and fields or values that match only a small fraction of the total log events. Common examples of indexes include request ID, session ID, user IDs, or instance IDs. For more information, see Create field indexes to improve query performance and reduce costs  To find the fields that are in your log group events, use the GetLogGroupFields operation. To find the fields for a data source use the GetLogFields operation. For example, suppose you have created a field index for requestId. Then, any CloudWatch Logs Insights query on that log group that includes requestId = value or requestId in [value, value, ...] will attempt to process only the log events where the indexed field matches the specified value. Matches of log events to the names of indexed fields are case-sensitive. For example, an indexed field of RequestId won't match a log event containing requestId. You can have one account-level field index policy that applies to all log groups in the account. Or you can create as many as 20 account-level field index policies that are each scoped to a subset of log groups using LogGroupNamePrefix with the selectionCriteria parameter. You can have another 20 account-level field index policies using DataSourceName and DataSourceType for the selectionCriteria parameter. If you have multiple account-level index policies with LogGroupNamePrefix selection criteria, no two of them can use the same or overlapping log group name prefixes. For example, if you have one policy filtered to log groups that start with my-log, you can't have another field index policy filtered to my-logpprod or my-logging. Similarly, if you have multiple account-level index policies with DataSourceName and DataSourceType selection criteria, no two of them can use the same data source name and type combination. For example, if you have one policy filtered to the data source name amazon_vpc and data source type flow you cannot create another policy with this combination. If you create an account-level field index policy in a monitoring account in cross-account observability, the policy is applied only to the monitoring account and not to any source accounts. CloudWatch Logs provides default field indexes for all log groups in the Standard log class. Default field indexes are automatically available for the following fields:     @logStream     @aws.region     @aws.account     @source.log     @data_source_name     @data_source_type     @data_format     traceId     severityText     attributes.session.id    CloudWatch Logs provides default field indexes for certain data source name and type combinations as well. Default field indexes are automatically available for the following data source name and type combinations as identified in the following list:  amazon_vpc.flow     action     logStatus     region     flowDirection     type     amazon_route53.resolver_query     transport     rcode     aws_waf.access     action     httpRequest.country     aws_cloudtrail.data, aws_cloudtrail.management     eventSource     eventName     awsRegion     userAgent     errorCode     eventType     managementEvent     readOnly     eventCategory     requestId    Default field indexes are in addition to any custom field indexes you define within your policy. Default field indexes are not counted towards your field index quota.  If you want to create a field index policy for a single log group, you can use PutIndexPolicy instead of PutAccountPolicy. If you do so, that log group will use that log-group level policy and any account-level policies that match at the data source level; any account-level policy that matches at the log group level (for example, no selection criteria or log group name prefix selection criteria) will be ignored.  Metric extraction policy  A metric extraction policy controls whether CloudWatch Metrics can be created through the Embedded Metrics Format (EMF) for log groups in your account. By default, EMF metric creation is enabled for all log groups. You can use metric extraction policies to disable EMF metric creation for your entire account or specific log groups. When a policy disables EMF metric creation for a log group, log events in the EMF format are still ingested, but no CloudWatch Metrics are created from them.  Creating a policy disables metrics for Amazon Web Services features that use EMF to create metrics, such as CloudWatch Container Insights and CloudWatch Application Signals. To prevent turning off those features by accident, we recommend that you exclude the underlying log-groups through a selection-criteria such as LogGroupNamePrefix NOT IN ["/aws/containerinsights", "/aws/ecs/containerinsights", "/aws/application-signals/data"].  Each account can have either one account-level metric extraction policy that applies to all log groups, or up to 5 policies that are each scoped to a subset of log groups with the selectionCriteria parameter. The selection criteria supports filtering by LogGroupName and LogGroupNamePrefix using the operators IN and NOT IN. You can specify up to 50 values in each IN or NOT IN list. The selection criteria can be specified in these formats:  LogGroupName IN ["log-group-1", "log-group-2"]   LogGroupNamePrefix NOT IN ["/aws/prefix1", "/aws/prefix2"]  If you have multiple account-level metric extraction policies with selection criteria, no two of them can have overlapping criteria. For example, if you have one policy with selection criteria LogGroupNamePrefix IN ["my-log"], you can't have another metric extraction policy with selection criteria LogGroupNamePrefix IN ["/my-log-prod"] or LogGroupNamePrefix IN ["/my-logging"], as the set of log groups matching these prefixes would be a subset of the log groups matching the first policy's prefix, creating an overlap. When using NOT IN, only one policy with this operator is allowed per account. When combining policies with IN and NOT IN operators, the overlap check ensures that policies don't have conflicting effects. Two policies with IN and NOT IN operators do not overlap if and only if every value in the IN policy is completely contained within some value in the NOT IN policy. For example:   If you have a NOT IN policy for prefix "/aws/lambda", you can create an IN policy for the exact log group name "/aws/lambda/function1" because the set of log groups matching "/aws/lambda/function1" is a subset of the log groups matching "/aws/lambda".   If you have a NOT IN policy for prefix "/aws/lambda", you cannot create an IN policy for prefix "/aws" because the set of log groups matching "/aws" is not a subset of the log groups matching "/aws/lambda".
     @Sendable
     @inlinable
-    public func putAccountPolicy(_ input: PutAccountPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountPolicyResponse {
+    public func putAccountPolicy(_ input: PutAccountPolicyRequest, logger: Logger = .current) async throws -> PutAccountPolicyResponse {
         try await self.client.execute(
             operation: "PutAccountPolicy", 
             path: "/", 
@@ -3149,7 +3149,7 @@ public struct CloudWatchLogs: AWSService {
         policyType: PolicyType,
         scope: Scope? = nil,
         selectionCriteria: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutAccountPolicyResponse {
         let input = PutAccountPolicyRequest(
             policyDocument: policyDocument, 
@@ -3164,7 +3164,7 @@ public struct CloudWatchLogs: AWSService {
     /// Enables or disables bearer token authentication for the specified log group. When enabled on a log group, bearer token authentication is enabled on operations until it is explicitly disabled. For information about the parameters that are common to all actions, see Common Parameters.
     @Sendable
     @inlinable
-    public func putBearerTokenAuthentication(_ input: PutBearerTokenAuthenticationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putBearerTokenAuthentication(_ input: PutBearerTokenAuthenticationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutBearerTokenAuthentication", 
             path: "/", 
@@ -3184,7 +3184,7 @@ public struct CloudWatchLogs: AWSService {
     public func putBearerTokenAuthentication(
         bearerTokenAuthenticationEnabled: Bool,
         logGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutBearerTokenAuthenticationRequest(
             bearerTokenAuthenticationEnabled: bearerTokenAuthenticationEnabled, 
@@ -3196,7 +3196,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates a data protection policy for the specified log group. A data protection policy can help safeguard sensitive data that's ingested by the log group by auditing and masking the sensitive log data.  Sensitive data is detected and masked when it is ingested into the log group. When you set a data protection policy, log events ingested into the log group before that time are not masked.  By default, when a user views a log event that includes masked data, the sensitive data is replaced by asterisks. A user who has the logs:Unmask permission can use a GetLogEvents or FilterLogEvents operation with the unmask parameter set to true to view the unmasked log events. Users with the logs:Unmask can also view unmasked data in the CloudWatch Logs console by running a CloudWatch Logs Insights query with the unmask query command. For more information, including a list of types of data that can be audited and masked, see Protect sensitive log data with masking. The PutDataProtectionPolicy operation applies to only the specified log group. You can also use PutAccountPolicy to create an account-level data protection policy that applies to all log groups in the account, including both existing log groups and log groups that are created level. If a log group has its own data protection policy and the account also has an account-level data protection policy, then the two policies are cumulative. Any sensitive term specified in either policy is masked.
     @Sendable
     @inlinable
-    public func putDataProtectionPolicy(_ input: PutDataProtectionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDataProtectionPolicyResponse {
+    public func putDataProtectionPolicy(_ input: PutDataProtectionPolicyRequest, logger: Logger = .current) async throws -> PutDataProtectionPolicyResponse {
         try await self.client.execute(
             operation: "PutDataProtectionPolicy", 
             path: "/", 
@@ -3216,7 +3216,7 @@ public struct CloudWatchLogs: AWSService {
     public func putDataProtectionPolicy(
         logGroupIdentifier: String,
         policyDocument: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDataProtectionPolicyResponse {
         let input = PutDataProtectionPolicyRequest(
             logGroupIdentifier: logGroupIdentifier, 
@@ -3228,7 +3228,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a logical delivery destination. A delivery destination is an Amazon Web Services resource that represents an Amazon Web Services service that logs can be sent to. CloudWatch Logs, Amazon S3, and Firehose are supported as logs delivery destinations and X-Ray as the trace delivery destination. To configure logs delivery between a supported Amazon Web Services service and a destination, you must do the following:   Create a delivery source, which is a logical object that represents the resource that is actually sending the logs. For more information, see PutDeliverySource.   Use PutDeliveryDestination to create a delivery destination in the same account of the actual delivery destination. The delivery destination that you create is a logical object that represents the actual delivery destination.    If you are delivering logs cross-account, you must use PutDeliveryDestinationPolicy in the destination account to assign an IAM policy to the destination. This policy allows delivery to that destination.    Use CreateDelivery to create a delivery by pairing exactly one delivery source and one delivery destination. For more information, see CreateDelivery.    You can configure a single delivery source to send logs to multiple destinations by creating multiple deliveries. You can also create multiple deliveries to configure multiple delivery sources to send logs to the same delivery destination. Only some Amazon Web Services services support being configured as a delivery source. These services are listed as Supported [V2 Permissions] in the table at Enabling logging from Amazon Web Services services.  If you use this operation to update an existing delivery destination, all the current delivery destination parameters are overwritten with the new parameter values that you specify.
     @Sendable
     @inlinable
-    public func putDeliveryDestination(_ input: PutDeliveryDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDeliveryDestinationResponse {
+    public func putDeliveryDestination(_ input: PutDeliveryDestinationRequest, logger: Logger = .current) async throws -> PutDeliveryDestinationResponse {
         try await self.client.execute(
             operation: "PutDeliveryDestination", 
             path: "/", 
@@ -3254,7 +3254,7 @@ public struct CloudWatchLogs: AWSService {
         name: String,
         outputFormat: OutputFormat? = nil,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDeliveryDestinationResponse {
         let input = PutDeliveryDestinationRequest(
             deliveryDestinationConfiguration: deliveryDestinationConfiguration, 
@@ -3269,7 +3269,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates and assigns an IAM policy that grants permissions to CloudWatch Logs to deliver logs cross-account to a specified destination in this account. To configure the delivery of logs from an Amazon Web Services service in another account to a logs delivery destination in the current account, you must do the following:   Create a delivery source, which is a logical object that represents the resource that is actually sending the logs. For more information, see PutDeliverySource.   Create a delivery destination, which is a logical object that represents the actual delivery destination. For more information, see PutDeliveryDestination.   Use this operation in the destination account to assign an IAM policy to the destination. This policy allows delivery to that destination.    Create a delivery by pairing exactly one delivery source and one delivery destination. For more information, see CreateDelivery.   Only some Amazon Web Services services support being configured as a delivery source. These services are listed as Supported [V2 Permissions] in the table at Enabling logging from Amazon Web Services services.  The contents of the policy must include two statements. One statement enables general logs delivery, and the other allows delivery to the chosen destination. See the examples for the needed policies.
     @Sendable
     @inlinable
-    public func putDeliveryDestinationPolicy(_ input: PutDeliveryDestinationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDeliveryDestinationPolicyResponse {
+    public func putDeliveryDestinationPolicy(_ input: PutDeliveryDestinationPolicyRequest, logger: Logger = .current) async throws -> PutDeliveryDestinationPolicyResponse {
         try await self.client.execute(
             operation: "PutDeliveryDestinationPolicy", 
             path: "/", 
@@ -3289,7 +3289,7 @@ public struct CloudWatchLogs: AWSService {
     public func putDeliveryDestinationPolicy(
         deliveryDestinationName: String,
         deliveryDestinationPolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDeliveryDestinationPolicyResponse {
         let input = PutDeliveryDestinationPolicyRequest(
             deliveryDestinationName: deliveryDestinationName, 
@@ -3301,7 +3301,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a logical delivery source. A delivery source represents an Amazon Web Services resource that sends logs to an logs delivery destination. The destination can be CloudWatch Logs, Amazon S3, Firehose or X-Ray for sending traces. To configure logs delivery between a delivery destination and an Amazon Web Services service that is supported as a delivery source, you must do the following:   Use PutDeliverySource to create a delivery source, which is a logical object that represents the resource that is actually sending the logs.    Use PutDeliveryDestination to create a delivery destination, which is a logical object that represents the actual delivery destination. For more information, see PutDeliveryDestination.   If you are delivering logs cross-account, you must use PutDeliveryDestinationPolicy in the destination account to assign an IAM policy to the destination. This policy allows delivery to that destination.    Use CreateDelivery to create a delivery by pairing exactly one delivery source and one delivery destination. For more information, see CreateDelivery.    You can configure a single delivery source to send logs to multiple destinations by creating multiple deliveries. You can also create multiple deliveries to configure multiple delivery sources to send logs to the same delivery destination. Only some Amazon Web Services services support being configured as a delivery source. These services are listed as Supported [V2 Permissions] in the table at Enabling logging from Amazon Web Services services.  If you use this operation to update an existing delivery source, all the current delivery source parameters are overwritten with the new parameter values that you specify.
     @Sendable
     @inlinable
-    public func putDeliverySource(_ input: PutDeliverySourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDeliverySourceResponse {
+    public func putDeliverySource(_ input: PutDeliverySourceRequest, logger: Logger = .current) async throws -> PutDeliverySourceResponse {
         try await self.client.execute(
             operation: "PutDeliverySource", 
             path: "/", 
@@ -3327,7 +3327,7 @@ public struct CloudWatchLogs: AWSService {
         name: String,
         resourceArn: String,
         tags: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDeliverySourceResponse {
         let input = PutDeliverySourceRequest(
             deliverySourceConfiguration: deliverySourceConfiguration, 
@@ -3342,7 +3342,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a destination. This operation is used only to create destinations for cross-account subscriptions. A destination encapsulates a physical resource (such as an Amazon Kinesis stream). With a destination, you can subscribe to a real-time stream of log events for a different account, ingested using PutLogEvents. Through an access policy, a destination controls what is written to it. By default, PutDestination does not set any access policy with the destination, which means a cross-account user cannot call PutSubscriptionFilter against this destination. To enable this, the destination owner must call PutDestinationPolicy after PutDestination. To perform a PutDestination operation, you must also have the iam:PassRole permission.
     @Sendable
     @inlinable
-    public func putDestination(_ input: PutDestinationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutDestinationResponse {
+    public func putDestination(_ input: PutDestinationRequest, logger: Logger = .current) async throws -> PutDestinationResponse {
         try await self.client.execute(
             operation: "PutDestination", 
             path: "/", 
@@ -3366,7 +3366,7 @@ public struct CloudWatchLogs: AWSService {
         roleArn: String,
         tags: [String: String]? = nil,
         targetArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutDestinationResponse {
         let input = PutDestinationRequest(
             destinationName: destinationName, 
@@ -3380,7 +3380,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates an access policy associated with an existing destination. An access policy is an IAM policy document that is used to authorize claims to register a subscription filter against a given destination.
     @Sendable
     @inlinable
-    public func putDestinationPolicy(_ input: PutDestinationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putDestinationPolicy(_ input: PutDestinationPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutDestinationPolicy", 
             path: "/", 
@@ -3402,7 +3402,7 @@ public struct CloudWatchLogs: AWSService {
         accessPolicy: String,
         destinationName: String,
         forceUpdate: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutDestinationPolicyRequest(
             accessPolicy: accessPolicy, 
@@ -3415,7 +3415,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a field index policy for the specified log group. Only log groups in the Standard log class support field index policies. For more information about log classes, see Log classes. You can use field index policies to create field indexes on fields found in log events in the log group. Creating field indexes speeds up and lowers the costs for CloudWatch Logs Insights queries that reference those field indexes, because these queries attempt to skip the processing of log events that are known to not match the indexed field. Good fields to index are fields that you often need to query for and fields or values that match only a small fraction of the total log events. Common examples of indexes include request ID, session ID, userID, and instance IDs. For more information, see Create field indexes to improve query performance and reduce costs. You can configure indexed fields as facets to enable interactive exploration and filtering of your logs in the CloudWatch Logs Insights console. Facets allow you to view value distributions and counts for indexed fields without running queries. When you create a field index, you can optionally set it as a facet to enable this interactive analysis capability. For more information, see Use facets to group and explore logs. To find the fields that are in your log group events, use the GetLogGroupFields operation. For example, suppose you have created a field index for requestId. Then, any CloudWatch Logs Insights query on that log group that includes requestId = value or requestId IN [value, value, ...] will process fewer log events to reduce costs, and have improved performance. CloudWatch Logs provides default field indexes for all log groups in the Standard log class. Default field indexes are automatically available for the following fields:     @logStream     @aws.region     @aws.account     @source.log     traceId    Default field indexes are in addition to any custom field indexes you define within your policy. Default field indexes are not counted towards your field index quota.  Each index policy has the following quotas and restrictions:   As many as 20 fields can be included in the policy.   Each field name can include as many as 100 characters.   Matches of log events to the names of indexed fields are case-sensitive. For example, a field index of RequestId won't match a log event containing requestId. Log group-level field index policies created with PutIndexPolicy override account-level field index policies created with PutAccountPolicy that apply to log groups. If you use PutIndexPolicy to create a field index policy for a log group, that log group uses only that policy for log group-level indexing, including any facet configurations. The log group ignores any account-wide field index policy that applies to log groups, but data source-based account policies may still apply.
     @Sendable
     @inlinable
-    public func putIndexPolicy(_ input: PutIndexPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutIndexPolicyResponse {
+    public func putIndexPolicy(_ input: PutIndexPolicyRequest, logger: Logger = .current) async throws -> PutIndexPolicyResponse {
         try await self.client.execute(
             operation: "PutIndexPolicy", 
             path: "/", 
@@ -3435,7 +3435,7 @@ public struct CloudWatchLogs: AWSService {
     public func putIndexPolicy(
         logGroupIdentifier: String,
         policyDocument: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutIndexPolicyResponse {
         let input = PutIndexPolicyRequest(
             logGroupIdentifier: logGroupIdentifier, 
@@ -3447,7 +3447,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates an integration between CloudWatch Logs and another service in this account. Currently, only integrations with OpenSearch Service are supported, and currently you can have only one integration in your account. Integrating with OpenSearch Service makes it possible for you to create curated vended logs dashboards, powered by OpenSearch Service analytics. For more information, see Vended log dashboards powered by Amazon OpenSearch Service. You can use this operation only to create a new integration. You can't modify an existing integration.
     @Sendable
     @inlinable
-    public func putIntegration(_ input: PutIntegrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutIntegrationResponse {
+    public func putIntegration(_ input: PutIntegrationRequest, logger: Logger = .current) async throws -> PutIntegrationResponse {
         try await self.client.execute(
             operation: "PutIntegration", 
             path: "/", 
@@ -3469,7 +3469,7 @@ public struct CloudWatchLogs: AWSService {
         integrationName: String,
         integrationType: IntegrationType,
         resourceConfig: ResourceConfig,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutIntegrationResponse {
         let input = PutIntegrationRequest(
             integrationName: integrationName, 
@@ -3482,7 +3482,7 @@ public struct CloudWatchLogs: AWSService {
     /// Uploads a batch of log events to the specified log stream.  The sequence token is now ignored in PutLogEvents actions. PutLogEvents actions are always accepted and never return InvalidSequenceTokenException or DataAlreadyAcceptedException even if the sequence token is not valid. You can use parallel PutLogEvents actions on the same log stream.   The batch of events must satisfy the following constraints:   The maximum batch size is 1,048,576 bytes. This size is calculated as the sum of all event messages in UTF-8, plus 26 bytes for each log event.   Events more than 2 hours in the future are rejected while processing remaining valid events.   Events older than 14 days or preceding the log group's retention period are rejected while processing remaining valid events.   The log events in the batch must be in chronological order by their timestamp. The timestamp is the time that the event occurred, expressed as the number of milliseconds after Jan 1, 1970 00:00:00 UTC. (In Amazon Web Services Tools for PowerShell and the Amazon Web Services SDK for .NET, the timestamp is specified in .NET format: yyyy-mm-ddThh:mm:ss. For example, 2017-09-15T13:45:30.)    A batch of log events in a single request must be in a chronological order. Otherwise, the operation fails.   Each log event can be no larger than 1 MB.   The maximum number of log events in a batch is 10,000.   For valid events (within 14 days in the past to 2 hours in future), the time span in a single batch cannot exceed 24 hours. Otherwise, the operation fails.    The quota of five requests per second per log stream has been removed. Instead, PutLogEvents actions are throttled based on a per-second per-account quota. You can request an increase to the per-second throttling quota by using the Service Quotas service.  If a call to PutLogEvents returns "UnrecognizedClientException" the most likely cause is a non-valid Amazon Web Services access key ID or secret key.
     @Sendable
     @inlinable
-    public func putLogEvents(_ input: PutLogEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLogEventsResponse {
+    public func putLogEvents(_ input: PutLogEventsRequest, logger: Logger = .current) async throws -> PutLogEventsResponse {
         try await self.client.execute(
             operation: "PutLogEvents", 
             path: "/", 
@@ -3508,7 +3508,7 @@ public struct CloudWatchLogs: AWSService {
         logGroupName: String,
         logStreamName: String,
         sequenceToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutLogEventsResponse {
         let input = PutLogEventsRequest(
             entity: entity, 
@@ -3523,7 +3523,7 @@ public struct CloudWatchLogs: AWSService {
     /// Enables or disables deletion protection for the specified log group. When enabled on a log group, deletion protection blocks all deletion operations until it is explicitly disabled. For information about the parameters that are common to all actions, see Common Parameters.
     @Sendable
     @inlinable
-    public func putLogGroupDeletionProtection(_ input: PutLogGroupDeletionProtectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putLogGroupDeletionProtection(_ input: PutLogGroupDeletionProtectionRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutLogGroupDeletionProtection", 
             path: "/", 
@@ -3543,7 +3543,7 @@ public struct CloudWatchLogs: AWSService {
     public func putLogGroupDeletionProtection(
         deletionProtectionEnabled: Bool,
         logGroupIdentifier: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutLogGroupDeletionProtectionRequest(
             deletionProtectionEnabled: deletionProtectionEnabled, 
@@ -3555,7 +3555,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a metric filter and associates it with the specified log group. With metric filters, you can configure rules to extract metric data from log events ingested through PutLogEvents. The maximum number of metric filters that can be associated with a log group is 100. Using regular expressions in filter patterns is supported. For these filters, there is a quota of two regular expression patterns within a single filter pattern. There is also a quota of five regular expression patterns per log group. For more information about using regular expressions in filter patterns, see  Filter pattern syntax for metric filters, subscription filters, filter log events, and Live Tail. When you create a metric filter, you can also optionally assign a unit and dimensions to the metric that is created.  Metrics extracted from log events are charged as custom metrics. To prevent unexpected high charges, do not specify high-cardinality fields such as IPAddress or requestID as dimensions. Each different value found for a dimension is treated as a separate metric and accrues charges as a separate custom metric.  CloudWatch Logs might disable a metric filter if it generates 1,000 different name/value pairs for your specified dimensions within one hour. You can also set up a billing alarm to alert you if your charges are higher than expected. For more information, see  Creating a Billing Alarm to Monitor Your Estimated Amazon Web Services Charges.
     @Sendable
     @inlinable
-    public func putMetricFilter(_ input: PutMetricFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putMetricFilter(_ input: PutMetricFilterRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutMetricFilter", 
             path: "/", 
@@ -3585,7 +3585,7 @@ public struct CloudWatchLogs: AWSService {
         filterPattern: String,
         logGroupName: String,
         metricTransformations: [MetricTransformation],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutMetricFilterRequest(
             applyOnTransformedLogs: applyOnTransformedLogs, 
@@ -3602,7 +3602,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a query definition for CloudWatch Logs Insights. For more information, see Analyzing Log Data with CloudWatch Logs Insights. To update a query definition, specify its queryDefinitionId in your request. The values of name, queryString, and logGroupNames are changed to the values that you specify in your update operation. No current values are retained from the current query definition. For example, imagine updating a current query definition that includes log groups. If you don't specify the logGroupNames parameter in your update operation, the query definition changes to contain no log groups. You must have the logs:PutQueryDefinition permission to be able to perform this operation.
     @Sendable
     @inlinable
-    public func putQueryDefinition(_ input: PutQueryDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutQueryDefinitionResponse {
+    public func putQueryDefinition(_ input: PutQueryDefinitionRequest, logger: Logger = .current) async throws -> PutQueryDefinitionResponse {
         try await self.client.execute(
             operation: "PutQueryDefinition", 
             path: "/", 
@@ -3632,7 +3632,7 @@ public struct CloudWatchLogs: AWSService {
         queryDefinitionId: String? = nil,
         queryLanguage: QueryLanguage? = nil,
         queryString: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutQueryDefinitionResponse {
         let input = PutQueryDefinitionRequest(
             clientToken: clientToken, 
@@ -3649,7 +3649,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a resource policy allowing other Amazon Web Services services to put log events to this account, such as Amazon Route 53. This API has the following restrictions:    Supported actions - Policy only supports logs:PutLogEvents and logs:CreateLogStream  actions    Supported principals - Policy only applies when operations are invoked by Amazon Web Services service principals (not IAM users, roles, or cross-account principals    Policy limits - An account can have a maximum of 10 policies without resourceARN and one per LogGroup resourceARN    Resource policies with actions invoked by non-Amazon Web Services service principals (such as IAM users, roles, or other Amazon Web Services accounts) will not be enforced. For access control involving these principals, use the IAM policies.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -3673,7 +3673,7 @@ public struct CloudWatchLogs: AWSService {
         policyDocument: String? = nil,
         policyName: String? = nil,
         resourceArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             expectedRevisionId: expectedRevisionId, 
@@ -3687,7 +3687,7 @@ public struct CloudWatchLogs: AWSService {
     /// Sets the retention of the specified log group. With a retention policy, you can configure the number of days for which to retain log events in the specified log group.  CloudWatch Logs doesn't immediately delete log events when they reach their retention setting. It typically takes up to 72 hours after that before log events are deleted, but in rare situations might take longer. To illustrate, imagine that you change a log group to have a longer retention setting when it contains log events that are past the expiration date, but haven't been deleted. Those log events will take up to 72 hours to be deleted after the new retention date is reached. To make sure that log data is deleted permanently, keep a log group at its lower retention setting until 72 hours after the previous retention period ends. Alternatively, wait to change the retention setting until you confirm that the earlier log events are deleted.  When log events reach their retention setting they are marked for deletion. After they are marked for deletion, they do not add to your archival storage costs anymore, even if they are not actually deleted until later. These log events marked for deletion are also not included when you use an API to retrieve the storedBytes value to see how many bytes a log group is storing.
     @Sendable
     @inlinable
-    public func putRetentionPolicy(_ input: PutRetentionPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putRetentionPolicy(_ input: PutRetentionPolicyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutRetentionPolicy", 
             path: "/", 
@@ -3707,7 +3707,7 @@ public struct CloudWatchLogs: AWSService {
     public func putRetentionPolicy(
         logGroupName: String,
         retentionInDays: Int,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutRetentionPolicyRequest(
             logGroupName: logGroupName, 
@@ -3719,7 +3719,7 @@ public struct CloudWatchLogs: AWSService {
     /// Sets the storage tier policy for the account. When you set the storage tier to INTELLIGENT_TIERING, the service automatically moves log data to the most cost-effective storage tier based on access frequency.
     @Sendable
     @inlinable
-    public func putStorageTierPolicy(_ input: PutStorageTierPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutStorageTierPolicyResponse {
+    public func putStorageTierPolicy(_ input: PutStorageTierPolicyRequest, logger: Logger = .current) async throws -> PutStorageTierPolicyResponse {
         try await self.client.execute(
             operation: "PutStorageTierPolicy", 
             path: "/", 
@@ -3737,7 +3737,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func putStorageTierPolicy(
         storageTier: StorageTier,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutStorageTierPolicyResponse {
         let input = PutStorageTierPolicyRequest(
             storageTier: storageTier
@@ -3748,7 +3748,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe to a real-time stream of log events ingested through PutLogEvents and have them delivered to a specific destination. When log events are sent to the receiving service, they are Base64 encoded and compressed with the GZIP format. The following destinations are supported for subscription filters:   An Amazon Kinesis data stream belonging to the same account as the subscription filter, for same-account delivery.   A logical destination created with PutDestination that belongs to a different account, for cross-account delivery. We currently support Kinesis Data Streams and Firehose as logical destinations.   An Amazon Kinesis Data Firehose delivery stream that belongs to the same account as the subscription filter, for same-account delivery.   An Lambda function that belongs to the same account as the subscription filter, for same-account delivery.   Each log group can have up to two subscription filters associated with it. If you are updating an existing filter, you must specify the correct name in filterName.  Using regular expressions in filter patterns is supported. For these filters, there is a quotas of quota of two regular expression patterns within a single filter pattern. There is also a quota of five regular expression patterns per log group. For more information about using regular expressions in filter patterns, see  Filter pattern syntax for metric filters, subscription filters, filter log events, and Live Tail. To perform a PutSubscriptionFilter operation for any destination except a Lambda function, you must also have the iam:PassRole permission.
     @Sendable
     @inlinable
-    public func putSubscriptionFilter(_ input: PutSubscriptionFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putSubscriptionFilter(_ input: PutSubscriptionFilterRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutSubscriptionFilter", 
             path: "/", 
@@ -3782,7 +3782,7 @@ public struct CloudWatchLogs: AWSService {
         filterPattern: String,
         logGroupName: String,
         roleArn: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutSubscriptionFilterRequest(
             applyOnTransformedLogs: applyOnTransformedLogs, 
@@ -3801,7 +3801,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a syslog configuration for a log group. This enables ingestion of syslog data through the specified VPC endpoint into the log group.
     @Sendable
     @inlinable
-    public func putSyslogConfiguration(_ input: PutSyslogConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putSyslogConfiguration(_ input: PutSyslogConfigurationRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutSyslogConfiguration", 
             path: "/", 
@@ -3821,7 +3821,7 @@ public struct CloudWatchLogs: AWSService {
     public func putSyslogConfiguration(
         logGroupIdentifier: String,
         vpcEndpointId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutSyslogConfigurationRequest(
             logGroupIdentifier: logGroupIdentifier, 
@@ -3833,7 +3833,7 @@ public struct CloudWatchLogs: AWSService {
     /// Creates or updates a log transformer for a single log group. You use log transformers to transform log events into a different format, making them easier for you to process and analyze. You can also transform logs from different sources into standardized formats that contains relevant, source-specific information. After you have created a transformer, CloudWatch Logs performs the transformations at the time of log ingestion. You can then refer to the transformed versions of the logs during operations such as querying with CloudWatch Logs Insights or creating metric filters or subscription filers. You can also use a transformer to copy metadata from metadata keys into the log events themselves. This metadata can include log group name, log stream name, account ID and Region. A transformer for a log group is a series of processors, where each processor applies one type of transformation to the log events ingested into this log group. The processors work one after another, in the order that you list them, like a pipeline. For more information about the available processors to use in a transformer, see  Processors that you can use. Having log events in standardized format enables visibility across your applications for your log analysis, reporting, and alarming needs. CloudWatch Logs provides transformation for common log types with out-of-the-box transformation templates for major Amazon Web Services log sources such as VPC flow logs, Lambda, and Amazon RDS. You can use pre-built transformation templates or create custom transformation policies. You can create transformers only for the log groups in the Standard log class. You can also set up a transformer at the account level. For more information, see PutAccountPolicy. If there is both a log-group level transformer created with PutTransformer and an account-level transformer that could apply to the same log group, the log group uses only the log-group level transformer. It ignores the account-level transformer.
     @Sendable
     @inlinable
-    public func putTransformer(_ input: PutTransformerRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func putTransformer(_ input: PutTransformerRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "PutTransformer", 
             path: "/", 
@@ -3853,7 +3853,7 @@ public struct CloudWatchLogs: AWSService {
     public func putTransformer(
         logGroupIdentifier: String,
         transformerConfig: [Processor],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = PutTransformerRequest(
             logGroupIdentifier: logGroupIdentifier, 
@@ -3866,7 +3866,7 @@ public struct CloudWatchLogs: AWSService {
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
-    public func startLiveTail(_ input: StartLiveTailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartLiveTailResponse {
+    public func startLiveTail(_ input: StartLiveTailRequest, logger: Logger = .current) async throws -> StartLiveTailResponse {
         try await self.client.execute(
             operation: "StartLiveTail", 
             path: "/", 
@@ -3892,7 +3892,7 @@ public struct CloudWatchLogs: AWSService {
         logGroupIdentifiers: [String],
         logStreamNamePrefixes: [String]? = nil,
         logStreamNames: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartLiveTailResponse {
         let input = StartLiveTailRequest(
             logEventFilterPattern: logEventFilterPattern, 
@@ -3906,7 +3906,7 @@ public struct CloudWatchLogs: AWSService {
     /// Starts a query of one or more log groups or data sources using CloudWatch Logs Insights. You specify the log groups or data sources and time range to query and the query string to use. You can query up to 10 data sources in a single query. For more information, see CloudWatch Logs Insights Query Syntax. After you run a query using StartQuery, the query results are stored by CloudWatch Logs. You can use GetQueryResults to retrieve the results of a query, using the queryId that StartQuery returns.  Interactive queries started with StartQuery share concurrency limits with automated scheduled query executions. Both types of queries count toward the same regional concurrent query quota, so high scheduled query activity may affect the availability of concurrent slots for interactive queries.  To specify the log groups to query, a StartQuery operation must include one of the following:   Either exactly one of the following parameters: logGroupName, logGroupNames, or logGroupIdentifiers    Or the queryString must include a SOURCE command to select log groups for the query. The SOURCE command can select log groups based on log group name prefix, account ID, and log class, or select data sources using dataSource syntax in LogsQL, PPL, and SQL. In LogsQL, the SOURCE command also supports filtering by log group tags.  For more information about the SOURCE command, see SOURCE.    If you have associated a KMS key with the query results in this account, then StartQuery uses that key to encrypt the results when it stores them. If no key is associated with query results, the query results are encrypted with the default CloudWatch Logs encryption method. Queries time out after 60 minutes of runtime. If your queries are timing out, reduce the time range being searched or partition your query into a number of queries. If you are using CloudWatch cross-account observability, you can use this operation in a monitoring account to start a query in a linked source account. For more information, see CloudWatch cross-account observability. For a cross-account StartQuery operation, the query definition must be defined in the monitoring account. You can have up to 100 concurrent CloudWatch Logs insights queries, including queries that have been added to dashboards.
     @Sendable
     @inlinable
-    public func startQuery(_ input: StartQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQueryResponse {
+    public func startQuery(_ input: StartQueryRequest, logger: Logger = .current) async throws -> StartQueryResponse {
         try await self.client.execute(
             operation: "StartQuery", 
             path: "/", 
@@ -3938,7 +3938,7 @@ public struct CloudWatchLogs: AWSService {
         queryLanguage: QueryLanguage? = nil,
         queryString: String,
         startTime: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQueryResponse {
         let input = StartQueryRequest(
             endTime: endTime, 
@@ -3956,7 +3956,7 @@ public struct CloudWatchLogs: AWSService {
     /// Stops a CloudWatch Logs Insights query that is in progress. If the query has already ended, the operation returns an error indicating that the specified query is not running. This operation can be used to cancel both interactive queries and individual scheduled query executions. When used with scheduled queries, StopQuery cancels only the specific execution identified by the query ID, not the scheduled query configuration itself.
     @Sendable
     @inlinable
-    public func stopQuery(_ input: StopQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopQueryResponse {
+    public func stopQuery(_ input: StopQueryRequest, logger: Logger = .current) async throws -> StopQueryResponse {
         try await self.client.execute(
             operation: "StopQuery", 
             path: "/", 
@@ -3974,7 +3974,7 @@ public struct CloudWatchLogs: AWSService {
     @inlinable
     public func stopQuery(
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopQueryResponse {
         let input = StopQueryRequest(
             queryId: queryId
@@ -3986,7 +3986,7 @@ public struct CloudWatchLogs: AWSService {
     @available(*, deprecated, message: "Please use the generic tagging API TagResource")
     @Sendable
     @inlinable
-    public func tagLogGroup(_ input: TagLogGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagLogGroup(_ input: TagLogGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagLogGroup", 
             path: "/", 
@@ -4007,7 +4007,7 @@ public struct CloudWatchLogs: AWSService {
     public func tagLogGroup(
         logGroupName: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagLogGroupRequest(
             logGroupName: logGroupName, 
@@ -4019,7 +4019,7 @@ public struct CloudWatchLogs: AWSService {
     /// Assigns one or more tags (key-value pairs) to the specified CloudWatch Logs resource. Currently, the only CloudWatch Logs resources that can be tagged are log groups and destinations.  Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the TagResource action with a resource that already has tags. If you specify a new tag key for the alarm, this tag is appended to the list of tags associated with the alarm. If you specify a tag key that is already associated with the alarm, the new tag value that you specify replaces the previous value for that tag. You can associate as many as 50 tags with a CloudWatch Logs resource.
     @Sendable
     @inlinable
-    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "TagResource", 
             path: "/", 
@@ -4039,7 +4039,7 @@ public struct CloudWatchLogs: AWSService {
     public func tagResource(
         resourceArn: String,
         tags: [String: String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = TagResourceRequest(
             resourceArn: resourceArn, 
@@ -4051,7 +4051,7 @@ public struct CloudWatchLogs: AWSService {
     /// Tests the filter pattern of a metric filter against a sample of log event messages. You can use this operation to validate the correctness of a metric filter pattern.
     @Sendable
     @inlinable
-    public func testMetricFilter(_ input: TestMetricFilterRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestMetricFilterResponse {
+    public func testMetricFilter(_ input: TestMetricFilterRequest, logger: Logger = .current) async throws -> TestMetricFilterResponse {
         try await self.client.execute(
             operation: "TestMetricFilter", 
             path: "/", 
@@ -4071,7 +4071,7 @@ public struct CloudWatchLogs: AWSService {
     public func testMetricFilter(
         filterPattern: String,
         logEventMessages: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestMetricFilterResponse {
         let input = TestMetricFilterRequest(
             filterPattern: filterPattern, 
@@ -4083,7 +4083,7 @@ public struct CloudWatchLogs: AWSService {
     /// Use this operation to test a log transformer. You enter the transformer configuration and a set of log events to test with. The operation responds with an array that includes the original log events and the transformed versions.
     @Sendable
     @inlinable
-    public func testTransformer(_ input: TestTransformerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TestTransformerResponse {
+    public func testTransformer(_ input: TestTransformerRequest, logger: Logger = .current) async throws -> TestTransformerResponse {
         try await self.client.execute(
             operation: "TestTransformer", 
             path: "/", 
@@ -4103,7 +4103,7 @@ public struct CloudWatchLogs: AWSService {
     public func testTransformer(
         logEventMessages: [String],
         transformerConfig: [Processor],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> TestTransformerResponse {
         let input = TestTransformerRequest(
             logEventMessages: logEventMessages, 
@@ -4116,7 +4116,7 @@ public struct CloudWatchLogs: AWSService {
     @available(*, deprecated, message: "Please use the generic tagging API UntagResource")
     @Sendable
     @inlinable
-    public func untagLogGroup(_ input: UntagLogGroupRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagLogGroup(_ input: UntagLogGroupRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagLogGroup", 
             path: "/", 
@@ -4137,7 +4137,7 @@ public struct CloudWatchLogs: AWSService {
     public func untagLogGroup(
         logGroupName: String,
         tags: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagLogGroupRequest(
             logGroupName: logGroupName, 
@@ -4149,7 +4149,7 @@ public struct CloudWatchLogs: AWSService {
     /// Removes one or more tags from the specified resource.
     @Sendable
     @inlinable
-    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UntagResource", 
             path: "/", 
@@ -4169,7 +4169,7 @@ public struct CloudWatchLogs: AWSService {
     public func untagResource(
         resourceArn: String,
         tagKeys: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UntagResourceRequest(
             resourceArn: resourceArn, 
@@ -4181,7 +4181,7 @@ public struct CloudWatchLogs: AWSService {
     /// Use this operation to suppress anomaly detection for a specified anomaly or pattern. If you suppress an anomaly, CloudWatch Logs won't report new occurrences of that anomaly and won't update that anomaly with new data. If you suppress a pattern, CloudWatch Logs won't report any anomalies related to that pattern. You must specify either anomalyId or patternId, but you can't specify both parameters in the same operation. If you have previously used this operation to suppress detection of a pattern or anomaly, you can use it again to cause CloudWatch Logs to end the suppression. To do this, use this operation and specify the anomaly or pattern to stop suppressing, and omit the suppressionType and suppressionPeriod parameters.
     @Sendable
     @inlinable
-    public func updateAnomaly(_ input: UpdateAnomalyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateAnomaly(_ input: UpdateAnomalyRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateAnomaly", 
             path: "/", 
@@ -4209,7 +4209,7 @@ public struct CloudWatchLogs: AWSService {
         patternId: String? = nil,
         suppressionPeriod: SuppressionPeriod? = nil,
         suppressionType: SuppressionType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateAnomalyRequest(
             anomalyDetectorArn: anomalyDetectorArn, 
@@ -4225,7 +4225,7 @@ public struct CloudWatchLogs: AWSService {
     /// Use this operation to update the configuration of a delivery to change either the S3 path pattern or the format of the delivered logs. You can't use this operation to change the source or destination of the delivery.
     @Sendable
     @inlinable
-    public func updateDeliveryConfiguration(_ input: UpdateDeliveryConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeliveryConfigurationResponse {
+    public func updateDeliveryConfiguration(_ input: UpdateDeliveryConfigurationRequest, logger: Logger = .current) async throws -> UpdateDeliveryConfigurationResponse {
         try await self.client.execute(
             operation: "UpdateDeliveryConfiguration", 
             path: "/", 
@@ -4249,7 +4249,7 @@ public struct CloudWatchLogs: AWSService {
         id: String,
         recordFields: [String]? = nil,
         s3DeliveryConfiguration: S3DeliveryConfiguration? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDeliveryConfigurationResponse {
         let input = UpdateDeliveryConfigurationRequest(
             fieldDelimiter: fieldDelimiter, 
@@ -4263,7 +4263,7 @@ public struct CloudWatchLogs: AWSService {
     /// Updates an existing log anomaly detector.
     @Sendable
     @inlinable
-    public func updateLogAnomalyDetector(_ input: UpdateLogAnomalyDetectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+    public func updateLogAnomalyDetector(_ input: UpdateLogAnomalyDetectorRequest, logger: Logger = .current) async throws {
         try await self.client.execute(
             operation: "UpdateLogAnomalyDetector", 
             path: "/", 
@@ -4289,7 +4289,7 @@ public struct CloudWatchLogs: AWSService {
         enabled: Bool,
         evaluationFrequency: EvaluationFrequency? = nil,
         filterPattern: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws {
         let input = UpdateLogAnomalyDetectorRequest(
             anomalyDetectorArn: anomalyDetectorArn, 
@@ -4304,7 +4304,7 @@ public struct CloudWatchLogs: AWSService {
     /// Updates an existing lookup table by replacing all of its content with new CSV data or CloudWatch Logs query results. After the update completes, queries that use this table use the new data. This is a full replacement operation. All existing content is replaced. You must specify either tableBody or queryId, but not both.
     @Sendable
     @inlinable
-    public func updateLookupTable(_ input: UpdateLookupTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLookupTableResponse {
+    public func updateLookupTable(_ input: UpdateLookupTableRequest, logger: Logger = .current) async throws -> UpdateLookupTableResponse {
         try await self.client.execute(
             operation: "UpdateLookupTable", 
             path: "/", 
@@ -4330,7 +4330,7 @@ public struct CloudWatchLogs: AWSService {
         lookupTableArn: String,
         queryId: String? = nil,
         tableBody: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateLookupTableResponse {
         let input = UpdateLookupTableRequest(
             description: description, 
@@ -4345,7 +4345,7 @@ public struct CloudWatchLogs: AWSService {
     /// Updates an existing scheduled query with new configuration. This operation uses PUT semantics, allowing modification of query parameters, schedule, and destinations.
     @Sendable
     @inlinable
-    public func updateScheduledQuery(_ input: UpdateScheduledQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateScheduledQueryResponse {
+    public func updateScheduledQuery(_ input: UpdateScheduledQueryRequest, logger: Logger = .current) async throws -> UpdateScheduledQueryResponse {
         try await self.client.execute(
             operation: "UpdateScheduledQuery", 
             path: "/", 
@@ -4389,7 +4389,7 @@ public struct CloudWatchLogs: AWSService {
         startTimeOffset: Int64? = nil,
         state: ScheduledQueryState? = nil,
         timezone: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateScheduledQueryResponse {
         let input = UpdateScheduledQueryRequest(
             description: description, 
@@ -4432,7 +4432,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeConfigurationTemplatesPaginator(
         _ input: DescribeConfigurationTemplatesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeConfigurationTemplatesRequest, DescribeConfigurationTemplatesResponse> {
         return .init(
             input: input,
@@ -4458,7 +4458,7 @@ extension CloudWatchLogs {
         logTypes: [String]? = nil,
         resourceTypes: [String]? = nil,
         service: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeConfigurationTemplatesRequest, DescribeConfigurationTemplatesResponse> {
         let input = DescribeConfigurationTemplatesRequest(
             deliveryDestinationTypes: deliveryDestinationTypes, 
@@ -4478,7 +4478,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeDeliveriesPaginator(
         _ input: DescribeDeliveriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDeliveriesRequest, DescribeDeliveriesResponse> {
         return .init(
             input: input,
@@ -4496,7 +4496,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeDeliveriesPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDeliveriesRequest, DescribeDeliveriesResponse> {
         let input = DescribeDeliveriesRequest(
             limit: limit
@@ -4512,7 +4512,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeDeliveryDestinationsPaginator(
         _ input: DescribeDeliveryDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDeliveryDestinationsRequest, DescribeDeliveryDestinationsResponse> {
         return .init(
             input: input,
@@ -4530,7 +4530,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeDeliveryDestinationsPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDeliveryDestinationsRequest, DescribeDeliveryDestinationsResponse> {
         let input = DescribeDeliveryDestinationsRequest(
             limit: limit
@@ -4546,7 +4546,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeDeliverySourcesPaginator(
         _ input: DescribeDeliverySourcesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDeliverySourcesRequest, DescribeDeliverySourcesResponse> {
         return .init(
             input: input,
@@ -4564,7 +4564,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeDeliverySourcesPaginator(
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDeliverySourcesRequest, DescribeDeliverySourcesResponse> {
         let input = DescribeDeliverySourcesRequest(
             limit: limit
@@ -4580,7 +4580,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeDestinationsPaginator(
         _ input: DescribeDestinationsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeDestinationsRequest, DescribeDestinationsResponse> {
         return .init(
             input: input,
@@ -4600,7 +4600,7 @@ extension CloudWatchLogs {
     public func describeDestinationsPaginator(
         destinationNamePrefix: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeDestinationsRequest, DescribeDestinationsResponse> {
         let input = DescribeDestinationsRequest(
             destinationNamePrefix: destinationNamePrefix, 
@@ -4617,7 +4617,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeLogGroupsPaginator(
         _ input: DescribeLogGroupsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeLogGroupsRequest, DescribeLogGroupsResponse> {
         return .init(
             input: input,
@@ -4647,7 +4647,7 @@ extension CloudWatchLogs {
         logGroupIdentifiers: [String]? = nil,
         logGroupNamePattern: String? = nil,
         logGroupNamePrefix: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeLogGroupsRequest, DescribeLogGroupsResponse> {
         let input = DescribeLogGroupsRequest(
             accountIdentifiers: accountIdentifiers, 
@@ -4669,7 +4669,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeLogStreamsPaginator(
         _ input: DescribeLogStreamsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeLogStreamsRequest, DescribeLogStreamsResponse> {
         return .init(
             input: input,
@@ -4697,7 +4697,7 @@ extension CloudWatchLogs {
         logGroupName: String? = nil,
         logStreamNamePrefix: String? = nil,
         orderBy: OrderBy? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeLogStreamsRequest, DescribeLogStreamsResponse> {
         let input = DescribeLogStreamsRequest(
             descending: descending, 
@@ -4718,7 +4718,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeMetricFiltersPaginator(
         _ input: DescribeMetricFiltersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeMetricFiltersRequest, DescribeMetricFiltersResponse> {
         return .init(
             input: input,
@@ -4744,7 +4744,7 @@ extension CloudWatchLogs {
         logGroupName: String? = nil,
         metricName: String? = nil,
         metricNamespace: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeMetricFiltersRequest, DescribeMetricFiltersResponse> {
         let input = DescribeMetricFiltersRequest(
             filterNamePrefix: filterNamePrefix, 
@@ -4764,7 +4764,7 @@ extension CloudWatchLogs {
     @inlinable
     public func describeSubscriptionFiltersPaginator(
         _ input: DescribeSubscriptionFiltersRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<DescribeSubscriptionFiltersRequest, DescribeSubscriptionFiltersResponse> {
         return .init(
             input: input,
@@ -4786,7 +4786,7 @@ extension CloudWatchLogs {
         filterNamePrefix: String? = nil,
         limit: Int? = nil,
         logGroupName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<DescribeSubscriptionFiltersRequest, DescribeSubscriptionFiltersResponse> {
         let input = DescribeSubscriptionFiltersRequest(
             filterNamePrefix: filterNamePrefix, 
@@ -4804,7 +4804,7 @@ extension CloudWatchLogs {
     @inlinable
     public func filterLogEventsPaginator(
         _ input: FilterLogEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<FilterLogEventsRequest, FilterLogEventsResponse> {
         return .init(
             input: input,
@@ -4840,7 +4840,7 @@ extension CloudWatchLogs {
         startFromHead: Bool? = nil,
         startTime: Int64? = nil,
         unmask: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<FilterLogEventsRequest, FilterLogEventsResponse> {
         let input = FilterLogEventsRequest(
             endTime: endTime, 
@@ -4865,7 +4865,7 @@ extension CloudWatchLogs {
     @inlinable
     public func getLogEventsPaginator(
         _ input: GetLogEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetLogEventsRequest, GetLogEventsResponse> {
         return .init(
             input: input,
@@ -4897,7 +4897,7 @@ extension CloudWatchLogs {
         startFromHead: Bool? = nil,
         startTime: Int64? = nil,
         unmask: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetLogEventsRequest, GetLogEventsResponse> {
         let input = GetLogEventsRequest(
             endTime: endTime, 
@@ -4920,7 +4920,7 @@ extension CloudWatchLogs {
     @inlinable
     public func getScheduledQueryHistoryPaginator(
         _ input: GetScheduledQueryHistoryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetScheduledQueryHistoryRequest, GetScheduledQueryHistoryResponse> {
         return .init(
             input: input,
@@ -4946,7 +4946,7 @@ extension CloudWatchLogs {
         identifier: String,
         maxResults: Int? = nil,
         startTime: Int64,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetScheduledQueryHistoryRequest, GetScheduledQueryHistoryResponse> {
         let input = GetScheduledQueryHistoryRequest(
             endTime: endTime, 
@@ -4966,7 +4966,7 @@ extension CloudWatchLogs {
     @inlinable
     public func listAggregateLogGroupSummariesPaginator(
         _ input: ListAggregateLogGroupSummariesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAggregateLogGroupSummariesRequest, ListAggregateLogGroupSummariesResponse> {
         return .init(
             input: input,
@@ -4996,7 +4996,7 @@ extension CloudWatchLogs {
         limit: Int? = nil,
         logGroupClass: LogGroupClass? = nil,
         logGroupNamePattern: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAggregateLogGroupSummariesRequest, ListAggregateLogGroupSummariesResponse> {
         let input = ListAggregateLogGroupSummariesRequest(
             accountIdentifiers: accountIdentifiers, 
@@ -5018,7 +5018,7 @@ extension CloudWatchLogs {
     @inlinable
     public func listAnomaliesPaginator(
         _ input: ListAnomaliesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListAnomaliesRequest, ListAnomaliesResponse> {
         return .init(
             input: input,
@@ -5040,7 +5040,7 @@ extension CloudWatchLogs {
         anomalyDetectorArn: String? = nil,
         limit: Int? = nil,
         suppressionState: SuppressionState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListAnomaliesRequest, ListAnomaliesResponse> {
         let input = ListAnomaliesRequest(
             anomalyDetectorArn: anomalyDetectorArn, 
@@ -5058,7 +5058,7 @@ extension CloudWatchLogs {
     @inlinable
     public func listLogAnomalyDetectorsPaginator(
         _ input: ListLogAnomalyDetectorsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLogAnomalyDetectorsRequest, ListLogAnomalyDetectorsResponse> {
         return .init(
             input: input,
@@ -5078,7 +5078,7 @@ extension CloudWatchLogs {
     public func listLogAnomalyDetectorsPaginator(
         filterLogGroupArn: String? = nil,
         limit: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLogAnomalyDetectorsRequest, ListLogAnomalyDetectorsResponse> {
         let input = ListLogAnomalyDetectorsRequest(
             filterLogGroupArn: filterLogGroupArn, 
@@ -5095,7 +5095,7 @@ extension CloudWatchLogs {
     @inlinable
     public func listLogGroupsForQueryPaginator(
         _ input: ListLogGroupsForQueryRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListLogGroupsForQueryRequest, ListLogGroupsForQueryResponse> {
         return .init(
             input: input,
@@ -5115,7 +5115,7 @@ extension CloudWatchLogs {
     public func listLogGroupsForQueryPaginator(
         maxResults: Int? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListLogGroupsForQueryRequest, ListLogGroupsForQueryResponse> {
         let input = ListLogGroupsForQueryRequest(
             maxResults: maxResults, 
@@ -5132,7 +5132,7 @@ extension CloudWatchLogs {
     @inlinable
     public func listScheduledQueriesPaginator(
         _ input: ListScheduledQueriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListScheduledQueriesRequest, ListScheduledQueriesResponse> {
         return .init(
             input: input,
@@ -5154,7 +5154,7 @@ extension CloudWatchLogs {
         maxResults: Int? = nil,
         scheduleType: ScheduleType? = nil,
         state: ScheduledQueryState? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListScheduledQueriesRequest, ListScheduledQueriesResponse> {
         let input = ListScheduledQueriesRequest(
             maxResults: maxResults, 
@@ -5172,7 +5172,7 @@ extension CloudWatchLogs {
     @inlinable
     public func listSourcesForS3TableIntegrationPaginator(
         _ input: ListSourcesForS3TableIntegrationRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListSourcesForS3TableIntegrationRequest, ListSourcesForS3TableIntegrationResponse> {
         return .init(
             input: input,
@@ -5192,7 +5192,7 @@ extension CloudWatchLogs {
     public func listSourcesForS3TableIntegrationPaginator(
         integrationArn: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListSourcesForS3TableIntegrationRequest, ListSourcesForS3TableIntegrationResponse> {
         let input = ListSourcesForS3TableIntegrationRequest(
             integrationArn: integrationArn, 

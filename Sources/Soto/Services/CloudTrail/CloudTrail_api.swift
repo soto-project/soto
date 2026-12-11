@@ -136,7 +136,7 @@ public struct CloudTrail: AWSService {
     /// Adds one or more tags to a trail, event data store, dashboard, or channel, up to a limit of 50. Overwrites an existing tag's value when a new value is specified for an existing tag key. Tag key names must be unique; you cannot have two keys with the same name but different values. If you specify a key without a value, the tag will be created with the specified key and a value of null. You can tag a trail or event data store that applies to all Amazon Web Services Regions only from the Region in which the trail or event data store was created (also known as its home Region).
     @Sendable
     @inlinable
-    public func addTags(_ input: AddTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AddTagsResponse {
+    public func addTags(_ input: AddTagsRequest, logger: Logger = .current) async throws -> AddTagsResponse {
         try await self.client.execute(
             operation: "AddTags", 
             path: "/", 
@@ -156,7 +156,7 @@ public struct CloudTrail: AWSService {
     public func addTags(
         resourceId: String,
         tagsList: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> AddTagsResponse {
         let input = AddTagsRequest(
             resourceId: resourceId, 
@@ -168,7 +168,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Cancels a query if the query is not in a terminated state, such as CANCELLED, FAILED, TIMED_OUT, or FINISHED. You must specify an ARN value for EventDataStore. The ID of the query that you want to cancel is also required. When you run CancelQuery, the query status might show as CANCELLED even if the operation is not yet finished.
     @Sendable
     @inlinable
-    public func cancelQuery(_ input: CancelQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelQueryResponse {
+    public func cancelQuery(_ input: CancelQueryRequest, logger: Logger = .current) async throws -> CancelQueryResponse {
         try await self.client.execute(
             operation: "CancelQuery", 
             path: "/", 
@@ -188,7 +188,7 @@ public struct CloudTrail: AWSService {
     public func cancelQuery(
         eventDataStoreOwnerAccountId: String? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CancelQueryResponse {
         let input = CancelQueryRequest(
             eventDataStoreOwnerAccountId: eventDataStoreOwnerAccountId, 
@@ -200,7 +200,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Creates a channel for CloudTrail to ingest events from a partner or external source.  After you create a channel, a CloudTrail Lake event data store can log events  from the partner or source that you specify.
     @Sendable
     @inlinable
-    public func createChannel(_ input: CreateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateChannelResponse {
+    public func createChannel(_ input: CreateChannelRequest, logger: Logger = .current) async throws -> CreateChannelResponse {
         try await self.client.execute(
             operation: "CreateChannel", 
             path: "/", 
@@ -224,7 +224,7 @@ public struct CloudTrail: AWSService {
         name: String,
         source: String,
         tags: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateChannelResponse {
         let input = CreateChannelRequest(
             destinations: destinations, 
@@ -240,7 +240,7 @@ public struct CloudTrail: AWSService {
     ///     Custom dashboards - Custom dashboards allow you to query  events in any event data store type. You can add up to 10 widgets to a custom dashboard. You can manually refresh a custom dashboard, or you can set a refresh schedule.    Highlights dashboard - You can create the Highlights dashboard to see a summary of key user activities and API usage across all your event data stores.  CloudTrail Lake manages the Highlights dashboard and refreshes the dashboard every 6 hours. To create the Highlights dashboard, you must set and enable a refresh schedule.    CloudTrail runs queries to populate the dashboard's widgets during a manual or scheduled refresh. CloudTrail must be granted permissions to run the StartQuery operation on your behalf. To provide permissions, run the PutResourcePolicy operation to attach a resource-based policy to each event data store. For more information,  see Example: Allow CloudTrail to run queries to populate a dashboard in the CloudTrail User Guide.   To set a refresh schedule, CloudTrail must be granted permissions to run the StartDashboardRefresh operation to refresh the dashboard on your behalf. To provide permissions, run the PutResourcePolicy operation to attach a resource-based policy to the dashboard. For more information,  see  Resource-based policy example for a dashboard in the CloudTrail User Guide.  For more information about dashboards, see CloudTrail Lake dashboards in the CloudTrail User Guide.
     @Sendable
     @inlinable
-    public func createDashboard(_ input: CreateDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDashboardResponse {
+    public func createDashboard(_ input: CreateDashboardRequest, logger: Logger = .current) async throws -> CreateDashboardResponse {
         try await self.client.execute(
             operation: "CreateDashboard", 
             path: "/", 
@@ -268,7 +268,7 @@ public struct CloudTrail: AWSService {
         tagsList: [Tag]? = nil,
         terminationProtectionEnabled: Bool? = nil,
         widgets: [RequestWidget]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateDashboardResponse {
         let input = CreateDashboardRequest(
             name: name, 
@@ -283,7 +283,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Creates a new event data store.
     @Sendable
     @inlinable
-    public func createEventDataStore(_ input: CreateEventDataStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEventDataStoreResponse {
+    public func createEventDataStore(_ input: CreateEventDataStoreRequest, logger: Logger = .current) async throws -> CreateEventDataStoreResponse {
         try await self.client.execute(
             operation: "CreateEventDataStore", 
             path: "/", 
@@ -319,7 +319,7 @@ public struct CloudTrail: AWSService {
         startIngestion: Bool? = nil,
         tagsList: [Tag]? = nil,
         terminationProtectionEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateEventDataStoreResponse {
         let input = CreateEventDataStoreRequest(
             advancedEventSelectors: advancedEventSelectors, 
@@ -339,7 +339,7 @@ public struct CloudTrail: AWSService {
     /// Creates a trail that specifies the settings for delivery of log data to an Amazon S3 bucket.
     @Sendable
     @inlinable
-    public func createTrail(_ input: CreateTrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrailResponse {
+    public func createTrail(_ input: CreateTrailRequest, logger: Logger = .current) async throws -> CreateTrailResponse {
         try await self.client.execute(
             operation: "CreateTrail", 
             path: "/", 
@@ -381,7 +381,7 @@ public struct CloudTrail: AWSService {
         s3KeyPrefix: String? = nil,
         snsTopicName: String? = nil,
         tagsList: [Tag]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> CreateTrailResponse {
         let input = CreateTrailRequest(
             cloudWatchLogsLogGroupArn: cloudWatchLogsLogGroupArn, 
@@ -404,7 +404,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Deletes a channel.
     @Sendable
     @inlinable
-    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteChannelResponse {
+    public func deleteChannel(_ input: DeleteChannelRequest, logger: Logger = .current) async throws -> DeleteChannelResponse {
         try await self.client.execute(
             operation: "DeleteChannel", 
             path: "/", 
@@ -422,7 +422,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func deleteChannel(
         channel: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteChannelResponse {
         let input = DeleteChannelRequest(
             channel: channel
@@ -434,7 +434,7 @@ public struct CloudTrail: AWSService {
     /// Deletes the specified dashboard. You cannot delete a dashboard that has termination protection enabled.
     @Sendable
     @inlinable
-    public func deleteDashboard(_ input: DeleteDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDashboardResponse {
+    public func deleteDashboard(_ input: DeleteDashboardRequest, logger: Logger = .current) async throws -> DeleteDashboardResponse {
         try await self.client.execute(
             operation: "DeleteDashboard", 
             path: "/", 
@@ -453,7 +453,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func deleteDashboard(
         dashboardId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteDashboardResponse {
         let input = DeleteDashboardRequest(
             dashboardId: dashboardId
@@ -464,7 +464,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Disables the event data store specified by EventDataStore, which accepts an event data store ARN. After you run DeleteEventDataStore, the event data store enters a PENDING_DELETION state, and is automatically deleted after a wait period of seven days. TerminationProtectionEnabled must be set to False on the event data store and the FederationStatus must be DISABLED.  You cannot delete an event data store if TerminationProtectionEnabled  is True or the FederationStatus is ENABLED. After you run DeleteEventDataStore on an event data store, you cannot run ListQueries, DescribeQuery, or GetQueryResults on queries that are using an event data store in a PENDING_DELETION state. An event data store in the PENDING_DELETION state does not incur costs.
     @Sendable
     @inlinable
-    public func deleteEventDataStore(_ input: DeleteEventDataStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteEventDataStoreResponse {
+    public func deleteEventDataStore(_ input: DeleteEventDataStoreRequest, logger: Logger = .current) async throws -> DeleteEventDataStoreResponse {
         try await self.client.execute(
             operation: "DeleteEventDataStore", 
             path: "/", 
@@ -482,7 +482,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func deleteEventDataStore(
         eventDataStore: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteEventDataStoreResponse {
         let input = DeleteEventDataStoreRequest(
             eventDataStore: eventDataStore
@@ -493,7 +493,7 @@ public struct CloudTrail: AWSService {
     ///  Deletes the resource-based policy attached to the CloudTrail event data store, dashboard, or channel.
     @Sendable
     @inlinable
-    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourcePolicyResponse {
+    public func deleteResourcePolicy(_ input: DeleteResourcePolicyRequest, logger: Logger = .current) async throws -> DeleteResourcePolicyResponse {
         try await self.client.execute(
             operation: "DeleteResourcePolicy", 
             path: "/", 
@@ -511,7 +511,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func deleteResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteResourcePolicyResponse {
         let input = DeleteResourcePolicyRequest(
             resourceArn: resourceArn
@@ -522,7 +522,7 @@ public struct CloudTrail: AWSService {
     /// Deletes a trail. This operation must be called from the Region in which the trail was created. DeleteTrail cannot be called on the shadow trails (replicated trails in other Regions) of a trail that is enabled in all Regions.   While deleting a CloudTrail trail is an irreversible action, CloudTrail does not delete log files in the Amazon S3 bucket for that trail, the Amazon S3 bucket itself, or the CloudWatchlog group to which the trail delivers events. Deleting a multi-Region trail will stop logging of events in all Amazon Web Services Regions enabled in your Amazon Web Services account. Deleting a single-Region trail will stop logging of events in that Region only. It will not stop logging of events in other Regions even if the trails in those other Regions have identical names to the deleted trail.  For information about account closure and deletion of CloudTrail trails, see https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-account-closure.html.
     @Sendable
     @inlinable
-    public func deleteTrail(_ input: DeleteTrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTrailResponse {
+    public func deleteTrail(_ input: DeleteTrailRequest, logger: Logger = .current) async throws -> DeleteTrailResponse {
         try await self.client.execute(
             operation: "DeleteTrail", 
             path: "/", 
@@ -540,7 +540,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func deleteTrail(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeleteTrailResponse {
         let input = DeleteTrailRequest(
             name: name
@@ -551,7 +551,7 @@ public struct CloudTrail: AWSService {
     /// Removes CloudTrail delegated administrator permissions from a member account in an organization.
     @Sendable
     @inlinable
-    public func deregisterOrganizationDelegatedAdmin(_ input: DeregisterOrganizationDelegatedAdminRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeregisterOrganizationDelegatedAdminResponse {
+    public func deregisterOrganizationDelegatedAdmin(_ input: DeregisterOrganizationDelegatedAdminRequest, logger: Logger = .current) async throws -> DeregisterOrganizationDelegatedAdminResponse {
         try await self.client.execute(
             operation: "DeregisterOrganizationDelegatedAdmin", 
             path: "/", 
@@ -569,7 +569,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func deregisterOrganizationDelegatedAdmin(
         delegatedAdminAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DeregisterOrganizationDelegatedAdminResponse {
         let input = DeregisterOrganizationDelegatedAdminRequest(
             delegatedAdminAccountId: delegatedAdminAccountId
@@ -580,7 +580,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Returns metadata about a query, including query run time in milliseconds, number of events scanned and matched, and query status. If the query results were delivered to an S3 bucket,  the response also provides the S3 URI and the delivery status. You must specify either QueryId or QueryAlias. Specifying the QueryAlias parameter  returns information about the last query run for the alias. You can provide  RefreshId along with QueryAlias to view the query results  of a dashboard query for the specified RefreshId.
     @Sendable
     @inlinable
-    public func describeQuery(_ input: DescribeQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQueryResponse {
+    public func describeQuery(_ input: DescribeQueryRequest, logger: Logger = .current) async throws -> DescribeQueryResponse {
         try await self.client.execute(
             operation: "DescribeQuery", 
             path: "/", 
@@ -604,7 +604,7 @@ public struct CloudTrail: AWSService {
         queryAlias: String? = nil,
         queryId: String? = nil,
         refreshId: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeQueryResponse {
         let input = DescribeQueryRequest(
             eventDataStoreOwnerAccountId: eventDataStoreOwnerAccountId, 
@@ -618,7 +618,7 @@ public struct CloudTrail: AWSService {
     /// Retrieves settings for one or more trails associated with the current Region for your account.
     @Sendable
     @inlinable
-    public func describeTrails(_ input: DescribeTrailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTrailsResponse {
+    public func describeTrails(_ input: DescribeTrailsRequest, logger: Logger = .current) async throws -> DescribeTrailsResponse {
         try await self.client.execute(
             operation: "DescribeTrails", 
             path: "/", 
@@ -638,7 +638,7 @@ public struct CloudTrail: AWSService {
     public func describeTrails(
         includeShadowTrails: Bool? = nil,
         trailNameList: [String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DescribeTrailsResponse {
         let input = DescribeTrailsRequest(
             includeShadowTrails: includeShadowTrails, 
@@ -650,7 +650,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.   Disables Lake query federation on the specified event data store. When you disable federation, CloudTrail disables  the integration with Glue, Lake Formation, and Amazon Athena.  After disabling Lake query federation, you can no longer query your event data in Amazon Athena. No CloudTrail Lake data is deleted when you disable federation and you can continue to run queries in CloudTrail Lake.
     @Sendable
     @inlinable
-    public func disableFederation(_ input: DisableFederationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableFederationResponse {
+    public func disableFederation(_ input: DisableFederationRequest, logger: Logger = .current) async throws -> DisableFederationResponse {
         try await self.client.execute(
             operation: "DisableFederation", 
             path: "/", 
@@ -668,7 +668,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func disableFederation(
         eventDataStore: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> DisableFederationResponse {
         let input = DisableFederationRequest(
             eventDataStore: eventDataStore
@@ -679,7 +679,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.   Enables Lake query federation on the specified event data store. Federating an event data store lets you view the metadata associated with the event data store in the Glue  Data Catalog and run  SQL queries against your event data using Amazon Athena. The table metadata stored in the Glue Data Catalog  lets the Athena query engine know how to find, read, and process the data that you want to query. When you enable Lake query federation, CloudTrail creates a managed database named aws:cloudtrail (if the database doesn't already exist) and a managed federated table in the Glue Data Catalog. The event data store ID is used for the table name. CloudTrail registers the role ARN and event data store in Lake Formation, the service responsible for allowing fine-grained access control  of the federated resources in the Glue Data Catalog. For more information about Lake query federation, see Federate an event data store.
     @Sendable
     @inlinable
-    public func enableFederation(_ input: EnableFederationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableFederationResponse {
+    public func enableFederation(_ input: EnableFederationRequest, logger: Logger = .current) async throws -> EnableFederationResponse {
         try await self.client.execute(
             operation: "EnableFederation", 
             path: "/", 
@@ -699,7 +699,7 @@ public struct CloudTrail: AWSService {
     public func enableFederation(
         eventDataStore: String,
         federationRoleArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> EnableFederationResponse {
         let input = EnableFederationRequest(
             eventDataStore: eventDataStore, 
@@ -711,7 +711,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.   Generates a query from a natural language prompt. This operation uses generative artificial intelligence (generative AI) to produce a ready-to-use SQL query from the prompt.  The prompt can be a question or a statement about the event data in your event data store. For example, you can enter prompts like "What are my top errors in the past month?" and “Give me a list of users that used SNS.” The prompt must be in English. For information about limitations, permissions, and supported Regions, see  Create CloudTrail Lake queries from natural language prompts  in the CloudTrail  user guide.  Do not include any personally identifying, confidential, or sensitive information in your prompts. This feature uses generative AI large language models (LLMs); we recommend double-checking the LLM response.
     @Sendable
     @inlinable
-    public func generateQuery(_ input: GenerateQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateQueryResponse {
+    public func generateQuery(_ input: GenerateQueryRequest, logger: Logger = .current) async throws -> GenerateQueryResponse {
         try await self.client.execute(
             operation: "GenerateQuery", 
             path: "/", 
@@ -731,7 +731,7 @@ public struct CloudTrail: AWSService {
     public func generateQuery(
         eventDataStores: [String],
         prompt: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GenerateQueryResponse {
         let input = GenerateQueryRequest(
             eventDataStores: eventDataStores, 
@@ -743,7 +743,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Returns information about a specific channel.
     @Sendable
     @inlinable
-    public func getChannel(_ input: GetChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelResponse {
+    public func getChannel(_ input: GetChannelRequest, logger: Logger = .current) async throws -> GetChannelResponse {
         try await self.client.execute(
             operation: "GetChannel", 
             path: "/", 
@@ -761,7 +761,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func getChannel(
         channel: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetChannelResponse {
         let input = GetChannelRequest(
             channel: channel
@@ -773,7 +773,7 @@ public struct CloudTrail: AWSService {
     /// Returns the specified dashboard.
     @Sendable
     @inlinable
-    public func getDashboard(_ input: GetDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDashboardResponse {
+    public func getDashboard(_ input: GetDashboardRequest, logger: Logger = .current) async throws -> GetDashboardResponse {
         try await self.client.execute(
             operation: "GetDashboard", 
             path: "/", 
@@ -792,7 +792,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func getDashboard(
         dashboardId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetDashboardResponse {
         let input = GetDashboardRequest(
             dashboardId: dashboardId
@@ -803,7 +803,7 @@ public struct CloudTrail: AWSService {
     /// Retrieves the current event configuration settings for the specified event data store or trail. The response includes maximum event size configuration, the context key selectors configured for the event data store, and any aggregation settings configured for the trail.
     @Sendable
     @inlinable
-    public func getEventConfiguration(_ input: GetEventConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventConfigurationResponse {
+    public func getEventConfiguration(_ input: GetEventConfigurationRequest, logger: Logger = .current) async throws -> GetEventConfigurationResponse {
         try await self.client.execute(
             operation: "GetEventConfiguration", 
             path: "/", 
@@ -823,7 +823,7 @@ public struct CloudTrail: AWSService {
     public func getEventConfiguration(
         eventDataStore: String? = nil,
         trailName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventConfigurationResponse {
         let input = GetEventConfigurationRequest(
             eventDataStore: eventDataStore, 
@@ -835,7 +835,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Returns information about an event data store specified as either an ARN or the ID portion of the ARN.
     @Sendable
     @inlinable
-    public func getEventDataStore(_ input: GetEventDataStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventDataStoreResponse {
+    public func getEventDataStore(_ input: GetEventDataStoreRequest, logger: Logger = .current) async throws -> GetEventDataStoreResponse {
         try await self.client.execute(
             operation: "GetEventDataStore", 
             path: "/", 
@@ -853,7 +853,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func getEventDataStore(
         eventDataStore: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventDataStoreResponse {
         let input = GetEventDataStoreRequest(
             eventDataStore: eventDataStore
@@ -864,7 +864,7 @@ public struct CloudTrail: AWSService {
     /// Describes the settings for the event selectors that you configured for your trail. The information returned for your event selectors includes the following:   If your event selector includes read-only events, write-only events, or all events. This applies to management events, data events, and network activity events.   If your event selector includes management events.   If your event selector includes network activity events, the event sources  for which you are logging network activity events.   If your event selector includes data events, the resources on which you are logging data events.   For more information about logging management, data, and network activity events, see the following topics in the CloudTrail User Guide:    Logging management events     Logging data events     Logging network activity events
     @Sendable
     @inlinable
-    public func getEventSelectors(_ input: GetEventSelectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEventSelectorsResponse {
+    public func getEventSelectors(_ input: GetEventSelectorsRequest, logger: Logger = .current) async throws -> GetEventSelectorsResponse {
         try await self.client.execute(
             operation: "GetEventSelectors", 
             path: "/", 
@@ -882,7 +882,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func getEventSelectors(
         trailName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetEventSelectorsResponse {
         let input = GetEventSelectorsRequest(
             trailName: trailName
@@ -893,7 +893,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Returns information about a specific import.
     @Sendable
     @inlinable
-    public func getImport(_ input: GetImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImportResponse {
+    public func getImport(_ input: GetImportRequest, logger: Logger = .current) async throws -> GetImportResponse {
         try await self.client.execute(
             operation: "GetImport", 
             path: "/", 
@@ -911,7 +911,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func getImport(
         importId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetImportResponse {
         let input = GetImportRequest(
             importId: importId
@@ -922,7 +922,7 @@ public struct CloudTrail: AWSService {
     /// Describes the settings for the Insights event selectors that you configured for your trail or event data store. GetInsightSelectors shows if CloudTrail Insights logging is enabled  and which Insights types are configured with corresponding event categories. If you run GetInsightSelectors on a trail or event data store that does not have Insights events enabled, the operation throws the exception InsightNotEnabledException  Specify either the EventDataStore parameter to get Insights event selectors for an event data store,  or the TrailName parameter to the get Insights event selectors for a trail. You cannot specify these parameters together. For more information, see Working with CloudTrail Insights in the CloudTrail User Guide.
     @Sendable
     @inlinable
-    public func getInsightSelectors(_ input: GetInsightSelectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInsightSelectorsResponse {
+    public func getInsightSelectors(_ input: GetInsightSelectorsRequest, logger: Logger = .current) async throws -> GetInsightSelectorsResponse {
         try await self.client.execute(
             operation: "GetInsightSelectors", 
             path: "/", 
@@ -942,7 +942,7 @@ public struct CloudTrail: AWSService {
     public func getInsightSelectors(
         eventDataStore: String? = nil,
         trailName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetInsightSelectorsResponse {
         let input = GetInsightSelectorsRequest(
             eventDataStore: eventDataStore, 
@@ -954,7 +954,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Gets event data results of a query. You must specify the QueryID value returned by the StartQuery operation.
     @Sendable
     @inlinable
-    public func getQueryResults(_ input: GetQueryResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQueryResultsResponse {
+    public func getQueryResults(_ input: GetQueryResultsRequest, logger: Logger = .current) async throws -> GetQueryResultsResponse {
         try await self.client.execute(
             operation: "GetQueryResults", 
             path: "/", 
@@ -978,7 +978,7 @@ public struct CloudTrail: AWSService {
         maxQueryResults: Int? = nil,
         nextToken: String? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetQueryResultsResponse {
         let input = GetQueryResultsRequest(
             eventDataStoreOwnerAccountId: eventDataStoreOwnerAccountId, 
@@ -992,7 +992,7 @@ public struct CloudTrail: AWSService {
     ///  Retrieves the JSON text of the resource-based policy document attached to the CloudTrail event data store, dashboard, or channel.
     @Sendable
     @inlinable
-    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyResponse {
+    public func getResourcePolicy(_ input: GetResourcePolicyRequest, logger: Logger = .current) async throws -> GetResourcePolicyResponse {
         try await self.client.execute(
             operation: "GetResourcePolicy", 
             path: "/", 
@@ -1010,7 +1010,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func getResourcePolicy(
         resourceArn: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetResourcePolicyResponse {
         let input = GetResourcePolicyRequest(
             resourceArn: resourceArn
@@ -1021,7 +1021,7 @@ public struct CloudTrail: AWSService {
     /// Returns settings information for a specified trail.
     @Sendable
     @inlinable
-    public func getTrail(_ input: GetTrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrailResponse {
+    public func getTrail(_ input: GetTrailRequest, logger: Logger = .current) async throws -> GetTrailResponse {
         try await self.client.execute(
             operation: "GetTrail", 
             path: "/", 
@@ -1039,7 +1039,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func getTrail(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrailResponse {
         let input = GetTrailRequest(
             name: name
@@ -1050,7 +1050,7 @@ public struct CloudTrail: AWSService {
     /// Returns a JSON-formatted list of information about the specified trail. Fields include information on delivery errors, Amazon SNS and Amazon S3 errors, and start and stop logging times for each trail. This operation returns trail status from a single Region. To return trail status from all Regions, you must call the operation on each Region.
     @Sendable
     @inlinable
-    public func getTrailStatus(_ input: GetTrailStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrailStatusResponse {
+    public func getTrailStatus(_ input: GetTrailStatusRequest, logger: Logger = .current) async throws -> GetTrailStatusResponse {
         try await self.client.execute(
             operation: "GetTrailStatus", 
             path: "/", 
@@ -1068,7 +1068,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func getTrailStatus(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> GetTrailStatusResponse {
         let input = GetTrailStatusRequest(
             name: name
@@ -1079,7 +1079,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Lists the channels in the current account, and their source names.
     @Sendable
     @inlinable
-    public func listChannels(_ input: ListChannelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListChannelsResponse {
+    public func listChannels(_ input: ListChannelsRequest, logger: Logger = .current) async throws -> ListChannelsResponse {
         try await self.client.execute(
             operation: "ListChannels", 
             path: "/", 
@@ -1099,7 +1099,7 @@ public struct CloudTrail: AWSService {
     public func listChannels(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListChannelsResponse {
         let input = ListChannelsRequest(
             maxResults: maxResults, 
@@ -1111,7 +1111,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.   Returns information about all dashboards in the account, in the current Region.
     @Sendable
     @inlinable
-    public func listDashboards(_ input: ListDashboardsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDashboardsResponse {
+    public func listDashboards(_ input: ListDashboardsRequest, logger: Logger = .current) async throws -> ListDashboardsResponse {
         try await self.client.execute(
             operation: "ListDashboards", 
             path: "/", 
@@ -1135,7 +1135,7 @@ public struct CloudTrail: AWSService {
         namePrefix: String? = nil,
         nextToken: String? = nil,
         type: DashboardType? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListDashboardsResponse {
         let input = ListDashboardsRequest(
             maxResults: maxResults, 
@@ -1149,7 +1149,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Returns information about all event data stores in the account, in the current Region.
     @Sendable
     @inlinable
-    public func listEventDataStores(_ input: ListEventDataStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEventDataStoresResponse {
+    public func listEventDataStores(_ input: ListEventDataStoresRequest, logger: Logger = .current) async throws -> ListEventDataStoresResponse {
         try await self.client.execute(
             operation: "ListEventDataStores", 
             path: "/", 
@@ -1169,7 +1169,7 @@ public struct CloudTrail: AWSService {
     public func listEventDataStores(
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListEventDataStoresResponse {
         let input = ListEventDataStoresRequest(
             maxResults: maxResults, 
@@ -1181,7 +1181,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Returns a list of failures for the specified import.
     @Sendable
     @inlinable
-    public func listImportFailures(_ input: ListImportFailuresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportFailuresResponse {
+    public func listImportFailures(_ input: ListImportFailuresRequest, logger: Logger = .current) async throws -> ListImportFailuresResponse {
         try await self.client.execute(
             operation: "ListImportFailures", 
             path: "/", 
@@ -1203,7 +1203,7 @@ public struct CloudTrail: AWSService {
         importId: String,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportFailuresResponse {
         let input = ListImportFailuresRequest(
             importId: importId, 
@@ -1216,7 +1216,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Returns information on all imports, or a select set of imports by ImportStatus or Destination.
     @Sendable
     @inlinable
-    public func listImports(_ input: ListImportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListImportsResponse {
+    public func listImports(_ input: ListImportsRequest, logger: Logger = .current) async throws -> ListImportsResponse {
         try await self.client.execute(
             operation: "ListImports", 
             path: "/", 
@@ -1240,7 +1240,7 @@ public struct CloudTrail: AWSService {
         importStatus: ImportStatus? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListImportsResponse {
         let input = ListImportsRequest(
             destination: destination, 
@@ -1254,7 +1254,7 @@ public struct CloudTrail: AWSService {
     /// Returns Insights events generated on a trail that logs data events. You can list Insights events that occurred in a Region within the last 90 days. ListInsightsData supports the following Dimensions for Insights events:   Event ID   Event name   Event source   All dimensions are optional. The default number of results returned is 50, with a maximum of 50 possible. The response includes a token that you can use to get the next page of results. The rate of ListInsightsData requests is limited to two per second, per account, per Region. If this limit is exceeded, a throttling error occurs.  For data event Insights on organization trails, only the management account and delegated administrator accounts can call ListInsightsData. For these callers, the API returns Insights events only for the caller's own account. Member accounts cannot call this API on organization trails.
     @Sendable
     @inlinable
-    public func listInsightsData(_ input: ListInsightsDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInsightsDataResponse {
+    public func listInsightsData(_ input: ListInsightsDataRequest, logger: Logger = .current) async throws -> ListInsightsDataResponse {
         try await self.client.execute(
             operation: "ListInsightsData", 
             path: "/", 
@@ -1284,7 +1284,7 @@ public struct CloudTrail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInsightsDataResponse {
         let input = ListInsightsDataRequest(
             dataType: dataType, 
@@ -1301,7 +1301,7 @@ public struct CloudTrail: AWSService {
     /// Returns Insights metrics data for trails that have enabled Insights. The request must include the EventSource,  EventName, and InsightType parameters. If the InsightType is set to ApiErrorRateInsight, the request must also include the ErrorCode parameter. The following are the available time periods for ListInsightsMetricData. Each cutoff is inclusive.   Data points with a period of 60 seconds (1-minute) are available for 15 days.   Data points with a period of 300 seconds (5-minute) are available for 63 days.   Data points with a period of 3600 seconds (1 hour) are available for 90 days.   To use ListInsightsMetricData operation, you must have the following permissions:   If ListInsightsMetricData is invoked with TrailName parameter, access to the ListInsightsMetricData API operation is linked to the cloudtrail:LookupEvents action and cloudtrail:ListInsightsData. To use this operation,  you must have permissions to perform the cloudtrail:LookupEvents and cloudtrail:ListInsightsData action on the specific trail.   If ListInsightsMetricData is invoked without TrailName parameter, access to the ListInsightsMetricData API operation is linked to the cloudtrail:LookupEvents action only. To use this operation,  you must have permissions to perform the cloudtrail:LookupEvents action.    For data event Insights on organization trails, only the management account and delegated administrator accounts can call ListInsightsMetricData. For these callers, the API returns Insights metrics only for the caller's own account. Member accounts cannot call this API on organization trails.
     @Sendable
     @inlinable
-    public func listInsightsMetricData(_ input: ListInsightsMetricDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInsightsMetricDataResponse {
+    public func listInsightsMetricData(_ input: ListInsightsMetricDataRequest, logger: Logger = .current) async throws -> ListInsightsMetricDataResponse {
         try await self.client.execute(
             operation: "ListInsightsMetricData", 
             path: "/", 
@@ -1339,7 +1339,7 @@ public struct CloudTrail: AWSService {
         period: Int? = nil,
         startTime: Date? = nil,
         trailName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListInsightsMetricDataResponse {
         let input = ListInsightsMetricDataRequest(
             dataType: dataType, 
@@ -1360,7 +1360,7 @@ public struct CloudTrail: AWSService {
     /// Returns all public keys whose private keys were used to sign the digest files within the specified time range. The public key is needed to validate digest files that were signed with its corresponding private key.  CloudTrail uses different private and public key pairs per Region. Each digest file is signed with a private key unique to its Region. When you validate a digest file from a specific Region, you must look in the same Region for its corresponding public key.
     @Sendable
     @inlinable
-    public func listPublicKeys(_ input: ListPublicKeysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPublicKeysResponse {
+    public func listPublicKeys(_ input: ListPublicKeysRequest, logger: Logger = .current) async throws -> ListPublicKeysResponse {
         try await self.client.execute(
             operation: "ListPublicKeys", 
             path: "/", 
@@ -1382,7 +1382,7 @@ public struct CloudTrail: AWSService {
         endTime: Date? = nil,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListPublicKeysResponse {
         let input = ListPublicKeysRequest(
             endTime: endTime, 
@@ -1395,7 +1395,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Returns a list of queries and query statuses for the past seven days. You must specify an ARN value for EventDataStore. Optionally, to shorten the list of results, you can specify a time range, formatted as timestamps, by adding StartTime and EndTime parameters, and a QueryStatus value. Valid values for QueryStatus include QUEUED, RUNNING, FINISHED, FAILED, TIMED_OUT, or CANCELLED.
     @Sendable
     @inlinable
-    public func listQueries(_ input: ListQueriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueriesResponse {
+    public func listQueries(_ input: ListQueriesRequest, logger: Logger = .current) async throws -> ListQueriesResponse {
         try await self.client.execute(
             operation: "ListQueries", 
             path: "/", 
@@ -1423,7 +1423,7 @@ public struct CloudTrail: AWSService {
         nextToken: String? = nil,
         queryStatus: QueryStatus? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListQueriesResponse {
         let input = ListQueriesRequest(
             endTime: endTime, 
@@ -1439,7 +1439,7 @@ public struct CloudTrail: AWSService {
     /// Lists the tags for the specified trails, event data stores, dashboards, or channels in the current Region.
     @Sendable
     @inlinable
-    public func listTags(_ input: ListTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsResponse {
+    public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
         try await self.client.execute(
             operation: "ListTags", 
             path: "/", 
@@ -1459,7 +1459,7 @@ public struct CloudTrail: AWSService {
     public func listTags(
         nextToken: String? = nil,
         resourceIdList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTagsResponse {
         let input = ListTagsRequest(
             nextToken: nextToken, 
@@ -1471,7 +1471,7 @@ public struct CloudTrail: AWSService {
     /// Lists trails that are in the current account.
     @Sendable
     @inlinable
-    public func listTrails(_ input: ListTrailsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrailsResponse {
+    public func listTrails(_ input: ListTrailsRequest, logger: Logger = .current) async throws -> ListTrailsResponse {
         try await self.client.execute(
             operation: "ListTrails", 
             path: "/", 
@@ -1489,7 +1489,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func listTrails(
         nextToken: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> ListTrailsResponse {
         let input = ListTrailsRequest(
             nextToken: nextToken
@@ -1500,7 +1500,7 @@ public struct CloudTrail: AWSService {
     /// Looks up management events or CloudTrail Insights events that are captured by CloudTrail.  You can look up events that occurred in a Region within the last 90 days.   LookupEvents returns recent Insights events for trails that enable Insights. To view Insights events for an event data store, you can run queries on your  Insights event data store, and you can also view the Lake dashboard for Insights.  Lookup supports the following attributes for management events:   Amazon Web Services access key   Event ID   Event name   Event source   Read only   Resource name   Resource type   User name   Lookup supports the following attributes for Insights events:   Event ID   Event name   Event source   All attributes are optional. The default number of results returned is 50, with a maximum of 50 possible. The response includes a token that you can use to get the next page of results.  The rate of lookup requests is limited to two per second, per account, per Region. If this limit is exceeded, a throttling error occurs.
     @Sendable
     @inlinable
-    public func lookupEvents(_ input: LookupEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> LookupEventsResponse {
+    public func lookupEvents(_ input: LookupEventsRequest, logger: Logger = .current) async throws -> LookupEventsResponse {
         try await self.client.execute(
             operation: "LookupEvents", 
             path: "/", 
@@ -1528,7 +1528,7 @@ public struct CloudTrail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> LookupEventsResponse {
         let input = LookupEventsRequest(
             endTime: endTime, 
@@ -1544,7 +1544,7 @@ public struct CloudTrail: AWSService {
     /// Updates the event configuration settings for the specified event data store or trail. This operation supports updating the maximum event size, adding or modifying context key selectors for event data store, and configuring aggregation settings for the trail.
     @Sendable
     @inlinable
-    public func putEventConfiguration(_ input: PutEventConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEventConfigurationResponse {
+    public func putEventConfiguration(_ input: PutEventConfigurationRequest, logger: Logger = .current) async throws -> PutEventConfigurationResponse {
         try await self.client.execute(
             operation: "PutEventConfiguration", 
             path: "/", 
@@ -1570,7 +1570,7 @@ public struct CloudTrail: AWSService {
         eventDataStore: String? = nil,
         maxEventSize: MaxEventSize? = nil,
         trailName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEventConfigurationResponse {
         let input = PutEventConfigurationRequest(
             aggregationConfigurations: aggregationConfigurations, 
@@ -1585,7 +1585,7 @@ public struct CloudTrail: AWSService {
     /// Configures event selectors (also referred to as basic event selectors) or advanced event selectors for your trail. You can use either AdvancedEventSelectors or EventSelectors, but not both. If you apply AdvancedEventSelectors to a trail, any existing EventSelectors are overwritten. You can use AdvancedEventSelectors to  log management events, data events for all resource types, and network activity events. You can use EventSelectors to log management events and data events for the following resource types:    AWS::DynamoDB::Table     AWS::Lambda::Function     AWS::S3::Object    You can't use EventSelectors to log network activity events. If you want your trail to log Insights events, be sure the event selector or advanced event selector enables  logging of the Insights event types you want configured for your trail. For more information about logging Insights events, see Working with CloudTrail Insights in the CloudTrail User Guide. By default, trails created without specific event selectors are configured to log all read and write management events, and no data events or network activity events. When an event occurs in your account, CloudTrail evaluates the event selectors or advanced event selectors in all trails. For each trail, if the event matches any event selector, the trail processes and logs the event. If the event doesn't match any event selector, the trail doesn't log the event. Example   You create an event selector for a trail and specify that you want to log write-only events.   The EC2 GetConsoleOutput and RunInstances API operations occur in your account.   CloudTrail evaluates whether the events match your event selectors.   The RunInstances is a write-only event and it matches your event selector. The trail logs the event.   The GetConsoleOutput is a read-only event that doesn't match your event selector. The trail doesn't log the event.    The PutEventSelectors operation must be called from the Region in which the trail was created; otherwise, an InvalidHomeRegionException exception is thrown. You can configure up to five event selectors for each trail. You can add advanced event selectors, and conditions for your advanced event selectors, up to a maximum of 500 values for all conditions and selectors on a trail. For more information, see Logging management events, Logging data events, Logging network activity events, and Quotas in CloudTrail in the CloudTrail User Guide.
     @Sendable
     @inlinable
-    public func putEventSelectors(_ input: PutEventSelectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutEventSelectorsResponse {
+    public func putEventSelectors(_ input: PutEventSelectorsRequest, logger: Logger = .current) async throws -> PutEventSelectorsResponse {
         try await self.client.execute(
             operation: "PutEventSelectors", 
             path: "/", 
@@ -1607,7 +1607,7 @@ public struct CloudTrail: AWSService {
         advancedEventSelectors: [AdvancedEventSelector]? = nil,
         eventSelectors: [EventSelector]? = nil,
         trailName: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutEventSelectorsResponse {
         let input = PutEventSelectorsRequest(
             advancedEventSelectors: advancedEventSelectors, 
@@ -1620,7 +1620,7 @@ public struct CloudTrail: AWSService {
     /// Lets you enable Insights event logging on specific event categories by specifying the Insights selectors that you want to enable on an existing trail or event data store. You also use PutInsightSelectors to turn off Insights event logging, by passing an empty list of Insights types. The valid Insights event types are ApiErrorRateInsight and ApiCallRateInsight, and valid EventCategories are Management and Data.   Insights on data events are not supported on event data stores. For event data stores, you can only enable Insights on management events.   To enable Insights on an event data store, you must specify the ARNs (or ID suffix of the ARNs) for the source event data store (EventDataStore) and the destination event data store (InsightsDestination). The source event data store logs management events and enables Insights.  The destination event data store logs Insights events based upon the management event activity of the source event data store. The source and destination event data stores must belong to the same Amazon Web Services account. To log Insights events for a trail, you must specify the name (TrailName) of the CloudTrail trail for which you want to change or add Insights selectors.    For Management events Insights: To log CloudTrail Insights on the API call rate, the trail or event data store must log write management events.  To log CloudTrail Insights on the API error rate, the trail or event data store must log read or write management events.     For Data events Insights: To log CloudTrail Insights on the API call rate or API error rate, the trail must log read or write data events. Data events Insights are not supported on event data store.     To log CloudTrail Insights events on API call volume, the trail or event data store must log write management events. To log CloudTrail Insights events on API error rate, the trail or event data store must log read or write management events. You can call GetEventSelectors on a trail  to check whether the trail logs management events. You can call GetEventDataStore on an  event data store to check whether the event data store logs management events. For more information, see Working with CloudTrail Insights in the CloudTrail User Guide.
     @Sendable
     @inlinable
-    public func putInsightSelectors(_ input: PutInsightSelectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutInsightSelectorsResponse {
+    public func putInsightSelectors(_ input: PutInsightSelectorsRequest, logger: Logger = .current) async throws -> PutInsightSelectorsResponse {
         try await self.client.execute(
             operation: "PutInsightSelectors", 
             path: "/", 
@@ -1644,7 +1644,7 @@ public struct CloudTrail: AWSService {
         insightsDestination: String? = nil,
         insightSelectors: [InsightSelector],
         trailName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutInsightSelectorsResponse {
         let input = PutInsightSelectorsRequest(
             eventDataStore: eventDataStore, 
@@ -1658,7 +1658,7 @@ public struct CloudTrail: AWSService {
     ///  Attaches a resource-based permission policy to a CloudTrail event data store, dashboard, or channel. For more information about resource-based policies, see  CloudTrail resource-based policy examples  in the CloudTrail User Guide.
     @Sendable
     @inlinable
-    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutResourcePolicyResponse {
+    public func putResourcePolicy(_ input: PutResourcePolicyRequest, logger: Logger = .current) async throws -> PutResourcePolicyResponse {
         try await self.client.execute(
             operation: "PutResourcePolicy", 
             path: "/", 
@@ -1678,7 +1678,7 @@ public struct CloudTrail: AWSService {
     public func putResourcePolicy(
         resourceArn: String,
         resourcePolicy: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> PutResourcePolicyResponse {
         let input = PutResourcePolicyRequest(
             resourceArn: resourceArn, 
@@ -1690,7 +1690,7 @@ public struct CloudTrail: AWSService {
     /// Registers an organization’s member account as the CloudTrail delegated administrator.
     @Sendable
     @inlinable
-    public func registerOrganizationDelegatedAdmin(_ input: RegisterOrganizationDelegatedAdminRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterOrganizationDelegatedAdminResponse {
+    public func registerOrganizationDelegatedAdmin(_ input: RegisterOrganizationDelegatedAdminRequest, logger: Logger = .current) async throws -> RegisterOrganizationDelegatedAdminResponse {
         try await self.client.execute(
             operation: "RegisterOrganizationDelegatedAdmin", 
             path: "/", 
@@ -1708,7 +1708,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func registerOrganizationDelegatedAdmin(
         memberAccountId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RegisterOrganizationDelegatedAdminResponse {
         let input = RegisterOrganizationDelegatedAdminRequest(
             memberAccountId: memberAccountId
@@ -1719,7 +1719,7 @@ public struct CloudTrail: AWSService {
     /// Removes the specified tags from a trail, event data store, dashboard, or channel.
     @Sendable
     @inlinable
-    public func removeTags(_ input: RemoveTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RemoveTagsResponse {
+    public func removeTags(_ input: RemoveTagsRequest, logger: Logger = .current) async throws -> RemoveTagsResponse {
         try await self.client.execute(
             operation: "RemoveTags", 
             path: "/", 
@@ -1739,7 +1739,7 @@ public struct CloudTrail: AWSService {
     public func removeTags(
         resourceId: String,
         tagsList: [Tag],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RemoveTagsResponse {
         let input = RemoveTagsRequest(
             resourceId: resourceId, 
@@ -1751,7 +1751,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Restores a deleted event data store specified by EventDataStore, which accepts an event data store ARN. You can only restore a deleted event data store within the seven-day wait period after deletion. Restoring an event data store can take several minutes, depending on the size of the event data store.
     @Sendable
     @inlinable
-    public func restoreEventDataStore(_ input: RestoreEventDataStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreEventDataStoreResponse {
+    public func restoreEventDataStore(_ input: RestoreEventDataStoreRequest, logger: Logger = .current) async throws -> RestoreEventDataStoreResponse {
         try await self.client.execute(
             operation: "RestoreEventDataStore", 
             path: "/", 
@@ -1769,7 +1769,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func restoreEventDataStore(
         eventDataStore: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> RestoreEventDataStoreResponse {
         let input = RestoreEventDataStoreRequest(
             eventDataStore: eventDataStore
@@ -1780,7 +1780,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.   Searches sample queries and returns a list of sample queries that are sorted by relevance.  To search for sample queries, provide a natural language SearchPhrase in English.
     @Sendable
     @inlinable
-    public func searchSampleQueries(_ input: SearchSampleQueriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchSampleQueriesResponse {
+    public func searchSampleQueries(_ input: SearchSampleQueriesRequest, logger: Logger = .current) async throws -> SearchSampleQueriesResponse {
         try await self.client.execute(
             operation: "SearchSampleQueries", 
             path: "/", 
@@ -1802,7 +1802,7 @@ public struct CloudTrail: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         searchPhrase: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> SearchSampleQueriesResponse {
         let input = SearchSampleQueriesRequest(
             maxResults: maxResults, 
@@ -1817,7 +1817,7 @@ public struct CloudTrail: AWSService {
     ///   Each time a dashboard is refreshed, CloudTrail runs queries to populate the dashboard's widgets. CloudTrail must be granted permissions to run the StartQuery operation on your behalf. To provide permissions, run the PutResourcePolicy operation to attach a resource-based policy to each event data store. For more information,  see Example: Allow CloudTrail to run queries to populate a dashboard in the CloudTrail User Guide.
     @Sendable
     @inlinable
-    public func startDashboardRefresh(_ input: StartDashboardRefreshRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDashboardRefreshResponse {
+    public func startDashboardRefresh(_ input: StartDashboardRefreshRequest, logger: Logger = .current) async throws -> StartDashboardRefreshResponse {
         try await self.client.execute(
             operation: "StartDashboardRefresh", 
             path: "/", 
@@ -1839,7 +1839,7 @@ public struct CloudTrail: AWSService {
     public func startDashboardRefresh(
         dashboardId: String,
         queryParameterValues: [String: String]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartDashboardRefreshResponse {
         let input = StartDashboardRefreshRequest(
             dashboardId: dashboardId, 
@@ -1851,7 +1851,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Starts the ingestion of live events on an event data store specified as either an ARN or the ID portion of the ARN. To start ingestion, the event data store Status must be STOPPED_INGESTION  and the eventCategory must be Management, Data, NetworkActivity, or ConfigurationItem.
     @Sendable
     @inlinable
-    public func startEventDataStoreIngestion(_ input: StartEventDataStoreIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartEventDataStoreIngestionResponse {
+    public func startEventDataStoreIngestion(_ input: StartEventDataStoreIngestionRequest, logger: Logger = .current) async throws -> StartEventDataStoreIngestionResponse {
         try await self.client.execute(
             operation: "StartEventDataStoreIngestion", 
             path: "/", 
@@ -1869,7 +1869,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func startEventDataStoreIngestion(
         eventDataStore: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartEventDataStoreIngestionResponse {
         let input = StartEventDataStoreIngestionRequest(
             eventDataStore: eventDataStore
@@ -1880,7 +1880,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Starts an import of logged trail events from a source S3 bucket to a destination event data store. By default, CloudTrail only imports events contained in the S3 bucket's CloudTrail prefix and the prefixes inside the CloudTrail prefix, and does not check prefixes for other Amazon Web Services services. If you want to import CloudTrail events contained in another prefix, you must include the prefix in the S3LocationUri. For more considerations about importing trail events, see Considerations for copying trail events in the CloudTrail User Guide.  When you start a new import, the Destinations and ImportSource parameters are required. Before starting a new import, disable any access control lists (ACLs) attached to the source S3 bucket. For more information about disabling ACLs, see Controlling ownership of objects and disabling ACLs for your bucket.  When you retry an import, the ImportID parameter is required.   If the destination event data store is for an organization, you must use the management account to import trail events. You cannot use the delegated administrator account for the organization.
     @Sendable
     @inlinable
-    public func startImport(_ input: StartImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportResponse {
+    public func startImport(_ input: StartImportRequest, logger: Logger = .current) async throws -> StartImportResponse {
         try await self.client.execute(
             operation: "StartImport", 
             path: "/", 
@@ -1906,7 +1906,7 @@ public struct CloudTrail: AWSService {
         importId: String? = nil,
         importSource: ImportSource? = nil,
         startEventTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartImportResponse {
         let input = StartImportRequest(
             destinations: destinations, 
@@ -1921,7 +1921,7 @@ public struct CloudTrail: AWSService {
     /// Starts the recording of Amazon Web Services API calls and log file delivery for a trail. For a trail that is enabled in all Regions, this operation must be called from the Region in which the trail was created. This operation cannot be called on the shadow trails (replicated trails in other Regions) of a trail that is enabled in all Regions.
     @Sendable
     @inlinable
-    public func startLogging(_ input: StartLoggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartLoggingResponse {
+    public func startLogging(_ input: StartLoggingRequest, logger: Logger = .current) async throws -> StartLoggingResponse {
         try await self.client.execute(
             operation: "StartLogging", 
             path: "/", 
@@ -1939,7 +1939,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func startLogging(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartLoggingResponse {
         let input = StartLoggingRequest(
             name: name
@@ -1950,7 +1950,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Starts a CloudTrail Lake query. Use the QueryStatement parameter to provide your SQL query, enclosed in single quotation marks. Use the optional DeliveryS3Uri parameter to deliver the query results to an S3 bucket.  StartQuery requires you specify either the QueryStatement parameter, or a QueryAlias and any QueryParameters. In the current release,  the QueryAlias and QueryParameters parameters are used only for the queries that populate the CloudTrail Lake dashboards.
     @Sendable
     @inlinable
-    public func startQuery(_ input: StartQueryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartQueryResponse {
+    public func startQuery(_ input: StartQueryRequest, logger: Logger = .current) async throws -> StartQueryResponse {
         try await self.client.execute(
             operation: "StartQuery", 
             path: "/", 
@@ -1976,7 +1976,7 @@ public struct CloudTrail: AWSService {
         queryAlias: String? = nil,
         queryParameters: [String]? = nil,
         queryStatement: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StartQueryResponse {
         let input = StartQueryRequest(
             deliveryS3Uri: deliveryS3Uri, 
@@ -1991,7 +1991,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Stops the ingestion of live events on an event data store specified as either an ARN or the ID portion of the ARN. To stop ingestion, the event data store Status must be ENABLED  and the eventCategory must be Management, Data, NetworkActivity, or ConfigurationItem.
     @Sendable
     @inlinable
-    public func stopEventDataStoreIngestion(_ input: StopEventDataStoreIngestionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopEventDataStoreIngestionResponse {
+    public func stopEventDataStoreIngestion(_ input: StopEventDataStoreIngestionRequest, logger: Logger = .current) async throws -> StopEventDataStoreIngestionResponse {
         try await self.client.execute(
             operation: "StopEventDataStoreIngestion", 
             path: "/", 
@@ -2009,7 +2009,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func stopEventDataStoreIngestion(
         eventDataStore: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopEventDataStoreIngestionResponse {
         let input = StopEventDataStoreIngestionRequest(
             eventDataStore: eventDataStore
@@ -2020,7 +2020,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Stops a specified import.
     @Sendable
     @inlinable
-    public func stopImport(_ input: StopImportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopImportResponse {
+    public func stopImport(_ input: StopImportRequest, logger: Logger = .current) async throws -> StopImportResponse {
         try await self.client.execute(
             operation: "StopImport", 
             path: "/", 
@@ -2038,7 +2038,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func stopImport(
         importId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopImportResponse {
         let input = StopImportRequest(
             importId: importId
@@ -2049,7 +2049,7 @@ public struct CloudTrail: AWSService {
     /// Suspends the recording of Amazon Web Services API calls and log file delivery for the specified trail. Under most circumstances, there is no need to use this action. You can update a trail without stopping it first. This action is the only way to stop recording. For a trail enabled in all Regions, this operation must be called from the Region in which the trail was created, or an InvalidHomeRegionException will occur. This operation cannot be called on the shadow trails (replicated trails in other Regions) of a trail enabled in all Regions.
     @Sendable
     @inlinable
-    public func stopLogging(_ input: StopLoggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopLoggingResponse {
+    public func stopLogging(_ input: StopLoggingRequest, logger: Logger = .current) async throws -> StopLoggingResponse {
         try await self.client.execute(
             operation: "StopLogging", 
             path: "/", 
@@ -2067,7 +2067,7 @@ public struct CloudTrail: AWSService {
     @inlinable
     public func stopLogging(
         name: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> StopLoggingResponse {
         let input = StopLoggingRequest(
             name: name
@@ -2078,7 +2078,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Updates a channel specified by a required channel ARN or UUID.
     @Sendable
     @inlinable
-    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChannelResponse {
+    public func updateChannel(_ input: UpdateChannelRequest, logger: Logger = .current) async throws -> UpdateChannelResponse {
         try await self.client.execute(
             operation: "UpdateChannel", 
             path: "/", 
@@ -2100,7 +2100,7 @@ public struct CloudTrail: AWSService {
         channel: String,
         destinations: [Destination]? = nil,
         name: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateChannelResponse {
         let input = UpdateChannelRequest(
             channel: channel, 
@@ -2115,7 +2115,7 @@ public struct CloudTrail: AWSService {
     ///   To set a refresh schedule, CloudTrail must be granted permissions to run the StartDashboardRefresh operation to refresh the dashboard on your behalf. To provide permissions, run the PutResourcePolicy operation to attach a resource-based policy to the dashboard. For more information,  see  Resource-based policy example for a dashboard in the CloudTrail User Guide.   CloudTrail runs queries to populate the dashboard's widgets during a manual or scheduled refresh. CloudTrail must be granted permissions to run the StartQuery operation on your behalf. To provide permissions, run the PutResourcePolicy operation to attach a resource-based policy to each event data store. For more information,  see Example: Allow CloudTrail to run queries to populate a dashboard in the CloudTrail User Guide.
     @Sendable
     @inlinable
-    public func updateDashboard(_ input: UpdateDashboardRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDashboardResponse {
+    public func updateDashboard(_ input: UpdateDashboardRequest, logger: Logger = .current) async throws -> UpdateDashboardResponse {
         try await self.client.execute(
             operation: "UpdateDashboard", 
             path: "/", 
@@ -2141,7 +2141,7 @@ public struct CloudTrail: AWSService {
         refreshSchedule: RefreshSchedule? = nil,
         terminationProtectionEnabled: Bool? = nil,
         widgets: [RequestWidget]? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateDashboardResponse {
         let input = UpdateDashboardRequest(
             dashboardId: dashboardId, 
@@ -2155,7 +2155,7 @@ public struct CloudTrail: AWSService {
     ///  CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see CloudTrail Lake availability change.  Updates an event data store. The required EventDataStore value is an ARN or the ID portion of the ARN. Other parameters are optional, but at least one optional parameter must be specified, or CloudTrail throws an error. RetentionPeriod is in days, and valid values are integers between 7 and 3653 if the BillingMode is set to EXTENDABLE_RETENTION_PRICING, or between 7 and 2557 if BillingMode is set to FIXED_RETENTION_PRICING. By default, TerminationProtection is enabled. For event data stores for CloudTrail events, AdvancedEventSelectors includes or excludes management, data, or network activity events in your event data store. For more information about AdvancedEventSelectors, see AdvancedEventSelectors. For event data stores for CloudTrail Insights events, Config configuration items, Audit Manager evidence, or non-Amazon Web Services events, AdvancedEventSelectors includes events of that type in your event data store.
     @Sendable
     @inlinable
-    public func updateEventDataStore(_ input: UpdateEventDataStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateEventDataStoreResponse {
+    public func updateEventDataStore(_ input: UpdateEventDataStoreRequest, logger: Logger = .current) async throws -> UpdateEventDataStoreResponse {
         try await self.client.execute(
             operation: "UpdateEventDataStore", 
             path: "/", 
@@ -2189,7 +2189,7 @@ public struct CloudTrail: AWSService {
         organizationEnabled: Bool? = nil,
         retentionPeriod: Int? = nil,
         terminationProtectionEnabled: Bool? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateEventDataStoreResponse {
         let input = UpdateEventDataStoreRequest(
             advancedEventSelectors: advancedEventSelectors, 
@@ -2208,7 +2208,7 @@ public struct CloudTrail: AWSService {
     /// Updates trail settings that control what events you are logging, and how to handle log files. Changes to a trail do not require stopping the CloudTrail service. Use this action to designate an existing bucket for log delivery. If the existing bucket has previously been a target for CloudTrail log files, an IAM policy exists for the bucket. UpdateTrail must be called from the Region in which the trail was created; otherwise, an InvalidHomeRegionException is thrown.
     @Sendable
     @inlinable
-    public func updateTrail(_ input: UpdateTrailRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTrailResponse {
+    public func updateTrail(_ input: UpdateTrailRequest, logger: Logger = .current) async throws -> UpdateTrailResponse {
         try await self.client.execute(
             operation: "UpdateTrail", 
             path: "/", 
@@ -2248,7 +2248,7 @@ public struct CloudTrail: AWSService {
         s3BucketName: String? = nil,
         s3KeyPrefix: String? = nil,
         snsTopicName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) async throws -> UpdateTrailResponse {
         let input = UpdateTrailRequest(
             cloudWatchLogsLogGroupArn: cloudWatchLogsLogGroupArn, 
@@ -2289,7 +2289,7 @@ extension CloudTrail {
     @inlinable
     public func getQueryResultsPaginator(
         _ input: GetQueryResultsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<GetQueryResultsRequest, GetQueryResultsResponse> {
         return .init(
             input: input,
@@ -2311,7 +2311,7 @@ extension CloudTrail {
         eventDataStoreOwnerAccountId: String? = nil,
         maxQueryResults: Int? = nil,
         queryId: String,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<GetQueryResultsRequest, GetQueryResultsResponse> {
         let input = GetQueryResultsRequest(
             eventDataStoreOwnerAccountId: eventDataStoreOwnerAccountId, 
@@ -2329,7 +2329,7 @@ extension CloudTrail {
     @inlinable
     public func listChannelsPaginator(
         _ input: ListChannelsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         return .init(
             input: input,
@@ -2347,7 +2347,7 @@ extension CloudTrail {
     @inlinable
     public func listChannelsPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListChannelsRequest, ListChannelsResponse> {
         let input = ListChannelsRequest(
             maxResults: maxResults
@@ -2363,7 +2363,7 @@ extension CloudTrail {
     @inlinable
     public func listEventDataStoresPaginator(
         _ input: ListEventDataStoresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListEventDataStoresRequest, ListEventDataStoresResponse> {
         return .init(
             input: input,
@@ -2381,7 +2381,7 @@ extension CloudTrail {
     @inlinable
     public func listEventDataStoresPaginator(
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListEventDataStoresRequest, ListEventDataStoresResponse> {
         let input = ListEventDataStoresRequest(
             maxResults: maxResults
@@ -2397,7 +2397,7 @@ extension CloudTrail {
     @inlinable
     public func listImportFailuresPaginator(
         _ input: ListImportFailuresRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportFailuresRequest, ListImportFailuresResponse> {
         return .init(
             input: input,
@@ -2417,7 +2417,7 @@ extension CloudTrail {
     public func listImportFailuresPaginator(
         importId: String,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportFailuresRequest, ListImportFailuresResponse> {
         let input = ListImportFailuresRequest(
             importId: importId, 
@@ -2434,7 +2434,7 @@ extension CloudTrail {
     @inlinable
     public func listImportsPaginator(
         _ input: ListImportsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListImportsRequest, ListImportsResponse> {
         return .init(
             input: input,
@@ -2456,7 +2456,7 @@ extension CloudTrail {
         destination: String? = nil,
         importStatus: ImportStatus? = nil,
         maxResults: Int? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListImportsRequest, ListImportsResponse> {
         let input = ListImportsRequest(
             destination: destination, 
@@ -2474,7 +2474,7 @@ extension CloudTrail {
     @inlinable
     public func listInsightsDataPaginator(
         _ input: ListInsightsDataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInsightsDataRequest, ListInsightsDataResponse> {
         return .init(
             input: input,
@@ -2502,7 +2502,7 @@ extension CloudTrail {
         insightSource: String,
         maxResults: Int? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInsightsDataRequest, ListInsightsDataResponse> {
         let input = ListInsightsDataRequest(
             dataType: dataType, 
@@ -2523,7 +2523,7 @@ extension CloudTrail {
     @inlinable
     public func listInsightsMetricDataPaginator(
         _ input: ListInsightsMetricDataRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListInsightsMetricDataRequest, ListInsightsMetricDataResponse> {
         return .init(
             input: input,
@@ -2559,7 +2559,7 @@ extension CloudTrail {
         period: Int? = nil,
         startTime: Date? = nil,
         trailName: String? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListInsightsMetricDataRequest, ListInsightsMetricDataResponse> {
         let input = ListInsightsMetricDataRequest(
             dataType: dataType, 
@@ -2584,7 +2584,7 @@ extension CloudTrail {
     @inlinable
     public func listPublicKeysPaginator(
         _ input: ListPublicKeysRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListPublicKeysRequest, ListPublicKeysResponse> {
         return .init(
             input: input,
@@ -2604,7 +2604,7 @@ extension CloudTrail {
     public func listPublicKeysPaginator(
         endTime: Date? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListPublicKeysRequest, ListPublicKeysResponse> {
         let input = ListPublicKeysRequest(
             endTime: endTime, 
@@ -2621,7 +2621,7 @@ extension CloudTrail {
     @inlinable
     public func listQueriesPaginator(
         _ input: ListQueriesRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListQueriesRequest, ListQueriesResponse> {
         return .init(
             input: input,
@@ -2647,7 +2647,7 @@ extension CloudTrail {
         maxResults: Int? = nil,
         queryStatus: QueryStatus? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListQueriesRequest, ListQueriesResponse> {
         let input = ListQueriesRequest(
             endTime: endTime, 
@@ -2667,7 +2667,7 @@ extension CloudTrail {
     @inlinable
     public func listTagsPaginator(
         _ input: ListTagsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTagsRequest, ListTagsResponse> {
         return .init(
             input: input,
@@ -2685,7 +2685,7 @@ extension CloudTrail {
     @inlinable
     public func listTagsPaginator(
         resourceIdList: [String],
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTagsRequest, ListTagsResponse> {
         let input = ListTagsRequest(
             resourceIdList: resourceIdList
@@ -2701,7 +2701,7 @@ extension CloudTrail {
     @inlinable
     public func listTrailsPaginator(
         _ input: ListTrailsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<ListTrailsRequest, ListTrailsResponse> {
         return .init(
             input: input,
@@ -2717,7 +2717,7 @@ extension CloudTrail {
     ///   - logger: Logger used for logging
     @inlinable
     public func listTrailsPaginator(
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTrailsRequest, ListTrailsResponse> {
         let input = ListTrailsRequest(
         )
@@ -2732,7 +2732,7 @@ extension CloudTrail {
     @inlinable
     public func lookupEventsPaginator(
         _ input: LookupEventsRequest,
-        logger: Logger = AWSClient.loggingDisabled
+        logger: Logger = .current
     ) -> AWSClient.PaginatorSequence<LookupEventsRequest, LookupEventsResponse> {
         return .init(
             input: input,
@@ -2758,7 +2758,7 @@ extension CloudTrail {
         lookupAttributes: [LookupAttribute]? = nil,
         maxResults: Int? = nil,
         startTime: Date? = nil,
-        logger: Logger = AWSClient.loggingDisabled        
+        logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<LookupEventsRequest, LookupEventsResponse> {
         let input = LookupEventsRequest(
             endTime: endTime, 
